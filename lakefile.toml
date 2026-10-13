@@ -27,3 +27,14 @@ leanOptions = { weak.linter.style.header = false }
 name = "WellDefinedConjectures"
 globs = ["WellDefinedConjectures.+"]
 leanOptions = { weak.linter.style.header = false }
+
+# Frozen snapshot of the attribute before the redesign (see `old/`).
+[[lean_lib]]
+name = "WellDefinedOld"
+srcDir = "old"
+
+[[lean_lib]]
+name = "WellDefinedOldTest"
+srcDir = "old"
+globs = ["WellDefinedOldTest.+"]
+leanOptions = { weak.linter.style.header = false }

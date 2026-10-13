@@ -1,0 +1,10 @@
+import WellDefinedOldTest.Basic
+import WellDefinedOldTest.Mathlib
+import WellDefinedOldTest.Instances.Unfold
+import WellDefinedOldTest.Instances.Pattern
+import WellDefinedOldTest.Statement.Basic
+import WellDefinedOldTest.Statement.Mathlib
+import WellDefinedOldTest.Statement.Compositional
+import WellDefinedOldTest.Statement.Features
+import WellDefinedOldTest.Statement.Regressions
+import WellDefinedOldTest.Statement.Specs
