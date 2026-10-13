@@ -1,0 +1,10 @@
+import WellDefinedTest.Basic
+import WellDefinedTest.Mathlib
+import WellDefinedTest.Instances.Unfold
+import WellDefinedTest.Instances.Pattern
+import WellDefinedTest.Statement.Basic
+import WellDefinedTest.Statement.Mathlib
+import WellDefinedTest.Statement.Compositional
+import WellDefinedTest.Statement.Features
+import WellDefinedTest.Statement.Regressions
+import WellDefinedTest.Statement.Specs
