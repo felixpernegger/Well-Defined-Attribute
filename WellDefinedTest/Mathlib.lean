@@ -28,30 +28,40 @@ example (s : ℂ) (h : well_defined% riemannZeta s) :
 declare_well_defined (x : ℝ) : Real.log x if [0 < x]
 declare_well_defined (x : ℝ) : Real.sqrt x if [0 ≤ x]
 
-theorem a : Real.sqrt 1 = 1 := by sorry
+/-! Statements of theorems are checked by `@[well_defined]` (their proofs do not matter). -/
 
-prove_well_defined a
+@[well_defined]
+theorem a : Real.sqrt 1 = 1 := Real.sqrt_one
 
-theorem a' : Real.sqrt (-1) = 1 := by sorry
+/--
+error: could not prove that 'a'' is well defined assuming its conditions, unsolved obligations:
+⊢ 0 ≤ -1
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations a'` lists all obligations)
+-/
+#guard_msgs in
+@[well_defined]
+theorem a' : Real.sqrt (-1) = 0 := Real.sqrt_eq_zero_of_nonpos (by norm_num)
 
-prove_well_defined a'
+/-! A function passed as an argument has to be well defined everywhere, unless the consumer says
+how much of its domain it needs with `DefinedAt`. -/
 
-theorem a'' : Set.InjOn Real.sqrt (Set.Ici 0) := by sorry
+/--
+error: could not prove that 'a''' is well defined assuming its conditions, unsolved obligations:
+x : ℝ
+⊢ 0 ≤ x
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations a''` lists all obligations)
+-/
+#guard_msgs in
+@[well_defined]
+theorem a'' : Set.InjOn Real.sqrt (Set.Ici 0) := fun _ hx _ hy h => (Real.sqrt_inj hx hy).1 h
 
-prove_well_defined a''
-
-@[well_defined for body]
-def InjOn' (f : α → β) (s : Set α) : Prop :=
+-- The value applies `f` only on `s`, which is what the condition says.
+@[well_defined if ∀ x ∈ s, WellDefined.DefinedAt f x]
+def InjOn' {α β : Type*} (f : α → β) (s : Set α) : Prop :=
   ∀ ⦃x₁ : α⦄, x₁ ∈ s → ∀ ⦃x₂ : α⦄, x₂ ∈ s → f x₁ = f x₂ → x₁ = x₂
 
-#well_defined_obligations InjOn'
-
-theorem a''' : InjOn' Real.sqrt (Set.Ici 0) := by sorry
-
-
-
-prove_well_defined a'''
-
+@[well_defined]
+theorem a''' : InjOn' Real.sqrt (Set.Ici 0) := fun _ hx _ hy h => (Real.sqrt_inj hx hy).1 h
 
 /--
 info: Real.log x is well defined if

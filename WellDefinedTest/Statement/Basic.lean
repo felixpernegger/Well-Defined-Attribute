@@ -1,6 +1,6 @@
 import WellDefined
 
-/-! Tests for `prove_well_defined` that only need core Lean. -/
+/-! Tests for the checks of `@[well_defined]` that only need core Lean. -/
 
 set_option linter.unusedVariables false
 
@@ -11,7 +11,7 @@ declare_well_defined (a b : Nat) : a - b if [b ≤ a]
 
 theorem t1 (a b : Nat) (h : b ≠ 0) : a / b * b ≤ a := Nat.div_mul_le_self a b
 
-prove_well_defined t1
+attribute [well_defined] t1
 
 /-- info: t1.well_defined (b : Nat) (h : b ≠ 0) : b ≠ 0 -/
 #guard_msgs in
@@ -20,12 +20,13 @@ prove_well_defined t1
 theorem t2 (a b : Nat) : a / b * b ≤ a := Nat.div_mul_le_self a b
 
 /--
-error: could not prove that 't2' is well defined, unsolved obligations:
+error: could not prove that 't2' is well defined assuming its conditions, unsolved obligations:
 b : Nat
 ⊢ b ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations t2` lists all obligations)
 -/
 #guard_msgs in
-prove_well_defined t2
+attribute [well_defined] t2
 
 /--
 info: well-definedness obligations of 't2':
@@ -38,41 +39,43 @@ info: well-definedness obligations of 't2':
 theorem t3 (a b : Nat) (h : a / b = 1) (hb : b ≠ 0) : True := trivial
 
 /--
-error: could not prove that 't3' is well defined, unsolved obligations:
+error: could not prove that 't3' is well defined assuming its conditions, unsolved obligations:
 b : Nat
 ⊢ b ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations t3` lists all obligations)
 -/
 #guard_msgs in
-prove_well_defined t3
+attribute [well_defined] t3
 
 theorem t4 (a b : Nat) (hb : b ≠ 0) (h : a / b = 1) : True := trivial
 
-prove_well_defined t4
+attribute [well_defined] t4
 
 /-! ## Short-circuiting `∧`, `∨`, `if` -/
 
 theorem t5 (a b : Nat) : b ≠ 0 ∧ a / b = 1 → True := fun _ => trivial
 
-prove_well_defined t5
+attribute [well_defined] t5
 
 theorem t6 : ∀ a b : Nat, b = 0 ∨ a / b ≤ a := fun _ _ => .inr (Nat.div_le_self _ _)
 
-prove_well_defined t6
+attribute [well_defined] t6
 
 -- The order matters: the right disjunct may assume the negation of the left one, not vice versa.
 theorem t6' : ∀ a b : Nat, a / b ≤ a ∨ b = 0 := fun _ _ => .inl (Nat.div_le_self _ _)
 
 /--
-error: could not prove that 't6'' is well defined, unsolved obligations:
+error: could not prove that 't6'' is well defined assuming its conditions, unsolved obligations:
 b : Nat
 ⊢ b ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations t6'` lists all obligations)
 -/
 #guard_msgs in
-prove_well_defined t6'
+attribute [well_defined] t6'
 
 /-! ## Bodies of definitions
 
-`prove_well_defined` also checks the value of a definition, assuming the definition's conditions
+`@[well_defined]` also checks the value of a definition, assuming the definition's conditions
 (uses have to establish them before the value is reached). -/
 
 def f1 (a b : Nat) : Nat := if b = 0 then 0 else a / b
@@ -84,7 +87,7 @@ info: well-definedness obligations of 'f1':
 #guard_msgs in
 #well_defined_obligations f1
 
-prove_well_defined f1
+attribute [well_defined] f1
 
 def f2 (a b : Nat) : Nat := if h : b = 0 then 0 else a / b
 
@@ -106,23 +109,22 @@ info: well-definedness obligations of 'f3':
 #well_defined_obligations f3
 
 /--
-error: could not prove that 'f3' is well defined, unsolved obligations:
+error: could not prove that 'f3' is well defined assuming its conditions, unsolved obligations:
 b : Nat
 ⊢ b ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations f3` lists all obligations)
 -/
 #guard_msgs in
-prove_well_defined f3
+attribute [well_defined] f3
 
 -- Conditions covering the body.
 @[well_defined if [b ≠ 0]]
 def f4 (a b : Nat) : Nat := a / b
 
-prove_well_defined f4
-
 -- Uses of `f4` must respect its conditions.
 theorem t7 (a : Nat) : f4 a 2 ≤ a := Nat.div_le_self _ _
 
-prove_well_defined t7
+attribute [well_defined] t7
 
 /-! ## Recursive definitions: recursive calls are checked against the own conditions -/
 
@@ -141,9 +143,17 @@ info: well-definedness obligations of 'g':
 #guard_msgs in
 #well_defined_obligations g
 
-prove_well_defined g
-
 -- The recursive call `bad k` needs `0 < k`, which does not follow from `0 < n`.
+/--
+error: could not prove that 'bad' is well defined assuming its conditions, unsolved obligations:
+n : Nat
+h_wd : 0 < n
+k : Nat
+h : n = k.succ
+⊢ 0 < k
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations bad` lists all obligations)
+-/
+#guard_msgs in
 @[well_defined if [0 < n]]
 def bad (n : Nat) : Nat :=
   match n with
@@ -161,11 +171,11 @@ info: well-definedness obligations of 'bad':
 
 theorem t8 : ∃ n : Nat, 10 / (n + 1) = 5 := ⟨1, rfl⟩
 
-prove_well_defined t8
+attribute [well_defined] t8
 
 theorem t9 (a b c : Nat) (hc : c ≠ 0) (h : b / c ≠ 0) : a / (b / c) ≤ a := Nat.div_le_self _ _
 
-prove_well_defined t9
+attribute [well_defined] t9
 
 /--
 info: well-definedness obligations of 't9':
@@ -183,31 +193,34 @@ def Good (b : Nat) : Prop := b ≠ 0
 theorem t10 (a b : Nat) (h : Good b) : a / b ≤ a := Nat.div_le_self _ _
 
 /--
-error: could not prove that 't10' is well defined, unsolved obligations:
+error: could not prove that 't10' is well defined assuming its conditions, unsolved obligations:
 b : Nat
 h : Good b
 ⊢ b ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations t10` lists all obligations)
 -/
 #guard_msgs in
-prove_well_defined t10
+attribute [well_defined] t10
 
-prove_well_defined t10 by exact h
+attribute [well_defined by exact h] t10
 
 theorem t11 (a b : Nat) (h : b ≠ 0) : a / b ≤ a := Nat.div_le_self _ _
 
 /-- warning: all obligations were discharged automatically, the tactic is unused -/
 #guard_msgs in
-prove_well_defined t11 by exact h
+attribute [well_defined by exact h] t11
 
-/-- error: 't11' has already been proven well defined -/
+/--
+error: cannot generate the certificate 't11.well_defined': a declaration with this name already exists (is 't11' already tagged `@[well_defined]`?)
+-/
 #guard_msgs in
-prove_well_defined t11
+attribute [well_defined] t11
 
 /-! ## No obligations -/
 
 theorem t12 : 1 + 1 = 2 := rfl
 
-prove_well_defined t12
+attribute [well_defined] t12
 
 /-- info: t12.well_defined : True -/
 #guard_msgs in
@@ -224,7 +237,7 @@ theorem t13 (a b c : Nat) (hb : b ≠ 0) (hc : c ≤ a) : a / b + (a - c) ≤ 2 
 
 -- Without the discharger, every obligation must be proven by hand ...
 /--
-error: could not prove that 't13' is well defined, unsolved obligations:
+error: could not prove that 't13' is well defined assuming its conditions, unsolved obligations:
 b : Nat
 hb : b ≠ 0
 ⊢ b ≠ 0
@@ -232,10 +245,11 @@ hb : b ≠ 0
 a c : Nat
 hc : c ≤ a
 ⊢ c ≤ a
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations t13` lists all obligations)
 -/
 #guard_msgs in
 set_option well_defined.autoDischarge false in
-prove_well_defined t13
+attribute [well_defined] t13
 
 /--
 info: well-definedness obligations of 't13':
@@ -248,9 +262,9 @@ set_option well_defined.autoDischarge false in
 
 -- ... in the order listed by `#well_defined_obligations`.
 set_option well_defined.autoDischarge false in
-prove_well_defined t13 by
+attribute [well_defined by
   · exact hb
-  · exact hc
+  · exact hc] t13
 
 /-- info: t13.well_defined : (∀ (b : Nat), b ≠ 0 → b ≠ 0) ∧ ∀ (a c : Nat), c ≤ a → c ≤ a -/
 #guard_msgs in
@@ -262,10 +276,10 @@ set_option well_defined.autoDischarge false
 
 theorem t14 (a b : Nat) (h : b ≠ 0) : a / b ≤ a := Nat.div_le_self _ _
 
-prove_well_defined t14 by exact h
+attribute [well_defined by exact h] t14
 
 end Manual
 
 theorem t15 (a b : Nat) (h : b ≠ 0) : a / b ≤ a := Nat.div_le_self _ _
 
-prove_well_defined t15
+attribute [well_defined] t15

@@ -39,20 +39,11 @@ counted with multiplicity (i.e. $\Omega(p - 2)$ is odd)?
 ## This was changed: `p ≠ 2` was added. Before, `Ω 0` was used for `p = 2` (this does not change
 the set, since `Ω 0 = 0` is even).
 -/
-@[well_defined for body]
+@[well_defined by all_goals have := ‹Nat.Prime _›.two_le; omega]
 def green_64 : Prop :=
   {p : ℕ | p.Prime ∧ p ≠ 2 ∧ Odd (Ω (p - 2))}.Infinite
 
 #well_defined_obligations green_64
-
-well_defined_iff : green_64 if [] := by
-  wd_unfold
-  simp only [iff_true]
-  refine ⟨fun p hp _ => hp.two_le, fun p hp h2 => ?_⟩
-  have := hp.two_le
-  omega
-
-prove_well_defined green_64
 
 end Green64
 
@@ -81,17 +72,13 @@ We formalize this as an eventual statement for sufficiently large real $X$.
 ## This was changed: `0 ≤ X →` was added. Before, `X ^ (1 / 4 : ℝ)` was used for negative `X`
 (this does not change the statement, since it is only about large `X`).
 -/
-@[well_defined for body]
+@[well_defined]
 def green_66 : Prop :=
   ∀ᶠ X : ℝ in atTop, 0 ≤ X →
         ∃ n : ℕ, IsSumOfTwoSquares n ∧
           (n : ℝ) ∈ Set.Icc (X - (1 / 10 : ℝ) * X ^ (1 / 4 : ℝ)) X
 
 #well_defined_obligations green_66
-
-well_defined_iff : green_66 if []
-
-prove_well_defined green_66
 
 end Green66
 
@@ -112,7 +99,7 @@ namespace Green60
 Is there an absolute constant $c > 0$ such that, whenever $A ⊆ \mathbb{N}$ is a set of squares
 with $|A| ≥ 2$, the sumset $A + A$ satisfies $|A + A| ≥ |A|^{1 + c}$?
 -/
-@[well_defined for body]
+@[well_defined]
 def green_60 : Prop :=
   ∃ c > (0 : ℝ),
       ∀ (A : Finset ℕ),
@@ -121,10 +108,6 @@ def green_60 : Prop :=
           ((A + A).card : ℝ) ≥ (A.card : ℝ) ^ (1 + c)
 
 #well_defined_obligations green_60
-
-well_defined_iff : green_60 if []
-
-prove_well_defined green_60
 
 end Green60
 

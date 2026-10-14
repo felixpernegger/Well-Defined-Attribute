@@ -27,8 +27,9 @@ specific, all of their conditions apply. Patterns for a partial application (`f 
 patterns for each number of arguments all apply. Declarations can be `local` or `scoped`, and the
 same pattern may be declared in several modules.
 
-For a definition of the current module, `@[well_defined if [...]]` is a shorthand, see
-`WellDefined.Attribute`.
+These declarations are trusted: the conditions are not checked against the declaration's value.
+For a definition of the current module, use `@[well_defined if ...]` instead, which also checks
+that the conditions make its value well defined, see `WellDefined.Attribute`.
 -/
 
 namespace WellDefined
@@ -44,8 +45,11 @@ declare_well_defined {f : ℂ → ℂ} {s : ℂ} : DifferentiableAt ℂ f s if [
 ```
 When checking a statement, it is replaced by the well-definedness conditions of `f x`, and the
 argument `f` is not required to be well defined everywhere. Outside of conditions it is just
-`True`. -/
-def DefinedAt {α : Sort u} {β : α → Sort v} (_f : (a : α) → β a) (_x : α) : Prop := True
+`True` (irreducible, so that a discharger cannot prove it by unfolding). A function
+*parameter* `f` of a definition may be constrained by `DefinedAt f x` in the definition's own
+conditions; its value is then checked to apply `f` only where `DefinedAt f x` holds. -/
+@[irreducible] def DefinedAt {α : Sort u} {β : α → Sort v} (_f : (a : α) → β a) (_x : α) : Prop :=
+  True
 
 /-- Elaborate `conds` as propositions. -/
 def elabConditions (conds : Array Term) : TermElabM (Array Expr) :=
@@ -56,11 +60,6 @@ def elabConditions (conds : Array Term) : TermElabM (Array Expr) :=
     if e.hasMVar then
       throwError "could not fully elaborate the condition{indentExpr e}"
     return e
-
-/-- A term that stops before the keyword `for` (used for the pattern in
-`declare_well_defined (xs) : p for body`). -/
-@[run_parser_attribute_hooks]
-def termBeforeFor : Parser.Parser := Parser.withForbidden "for" Parser.termParser
 
 /-- Well-definedness conditions: a list `[c₁, …, cₙ]`, or a single condition `c` without brackets
 (a single condition starting with a list literal needs the brackets, `[[1, 2] ≠ []]`). -/
@@ -89,9 +88,6 @@ structure PatternEntry where
   pattern : Expr
   /-- The conditions, each a closed term `fun xs => cᵢ`. -/
   conds : Array Expr
-  /-- The `well_defined_iff` lemmas the conditions rely on (for `for body`), which certificates
-  using the pattern depend on. -/
-  lemmas : Array Name := #[]
   deriving Inhabited, BEq
 
 /-- Environment extension storing the well-definedness patterns. It is scoped, so that patterns
@@ -118,8 +114,8 @@ partial def unfoldArrowAliases (type : Expr) : MetaM Expr :=
 
 /-- Build the pattern entry for the pattern `p` with conditions `cs`, both in terms of the
 variables `xs`. -/
-def mkPatternEntry (xs : Array Expr) (p : Expr) (cs : Array Expr) (ref : Syntax)
-    (lemmas : Array Name := #[]) : TermElabM PatternEntry := do
+def mkPatternEntry (xs : Array Expr) (p : Expr) (cs : Array Expr) (ref : Syntax) :
+    TermElabM PatternEntry := do
   let p ← instantiateMVars p
   for x in xs do
     unless (← x.fvarId!.getBinderInfo).isInstImplicit || p.containsFVar x.fvarId! do
@@ -142,7 +138,7 @@ def mkPatternEntry (xs : Array Expr) (p : Expr) (cs : Array Expr) (ref : Syntax)
     return (p.getAppFn.constName?, ← DiscrTree.mkPath p)
   let some head := head
     | throwErrorAt ref "the head of the pattern must be a constant"
-  return { head, keys, levelParams := levelParams.toList, pattern, conds, lemmas }
+  return { head, keys, levelParams := levelParams.toList, pattern, conds }
 
 /-- The section variables among `vars` that occur in `es`, together with the section variables
 their types depend on (in the order of `vars`). -/

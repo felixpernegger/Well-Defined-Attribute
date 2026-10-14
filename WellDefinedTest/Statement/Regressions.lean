@@ -23,83 +23,7 @@ does not occur in the pattern
 #guard_msgs in
 declare_well_defined (n : Nat) : lv n if [n ≠ 0, Nonempty PUnit]
 
-/-! ## `well_defined_iff`: universe levels -/
-
-universe u v
-
-@[well_defined for body]
-def pd {α : Type u} {β : Type v} (_a : α) (_b : β) (n d : Nat) : Nat := n / d
-
--- An equivalence stated for equal universe levels only applies where they are equal (it used to
--- be applied at all levels, giving ill-typed conditions).
-well_defined_iff {α β : Type u} (a : α) (b : β) (n d : Nat) : pd a b n d if d ≠ 0
-
-/--
-info: pd 1 2 3 0 is well defined if
-  0 ≠ 0
-by the pattern
-  fun {α} {β} _a _b n d ↦ pd _a _b n d
-simplified by 'pd.wellDefinedAt_iff'
--/
-#guard_msgs in
-#well_defined_at pd (1 : Nat) (2 : Nat) 3 0
-
-/--
-info: pd 1 Nat 3 0 is well defined if
-  pd.WellDefinedAt 1 Nat 3 0
-by the pattern
-  fun {α} {β} _a _b n d ↦ pd _a _b n d
--/
-#guard_msgs in
-#well_defined_at pd (1 : Nat) (Nat : Type) 3 0
-
-@[well_defined for body]
-def pw (n d : Nat) : Nat := n / d
-
-/--
-error: the universe level 'v' of the condition
-  fun n d ↦ Nonempty (ULift Nat)
-does not occur in the pattern
-  fun n d ↦ pw n d
--/
-#guard_msgs in
-well_defined_iff (n d : Nat) : pw n d if [d ≠ 0, Nonempty (ULift.{v} Nat)] := by
-  intro n d; unfold pw.WellDefinedAt; exact ⟨fun h => ⟨h, ⟨⟨0⟩⟩⟩, fun h => h.1⟩
-
-/-! ## `well_defined_iff`: section variables in the conditions -/
-
-@[well_defined for body]
-def kd2 (a b : Nat) : Nat := a / b
-
-section
-
-variable (k : Nat)
-
-/--
-error: the variable 'k' does not occur in the pattern
-  kd2 a b
--/
-#guard_msgs in
-well_defined_iff (a b : Nat) : kd2 a b if b ≠ 0 ∧ k = k
-
-end
-
-/-! ## `well_defined_iff`: the new conditions may mention the replaced ones
-
-A simplification is applied once (not repeatedly), so this does not loop. -/
-
-well_defined_iff (a b : Nat) : kd2 a b if [kd2.WellDefinedAt a b, kd2.WellDefinedAt a b] := by
-  intro a b; exact ⟨fun h => ⟨h, h⟩, fun h => h.1⟩
-
-/--
-info: kd2 a b is well defined if
-  kd2.WellDefinedAt a b
-where kd2.WellDefinedAt a b unfolds to
-  b ≠ 0
-simplified by 'kd2.wellDefinedAt_iff'
--/
-#guard_msgs in
-#well_defined kd2
+universe u
 
 /-! ## The attribute can name the universe levels of the declaration -/
 
@@ -115,16 +39,37 @@ info: attrUniverse x is well defined if
 
 /-! ## Deeply nested conditions and cycles are errors, not silently unchecked -/
 
-@[well_defined if False] def p9 (n : Nat) : Nat := n
-@[well_defined if p9 n = n] def p8 (n : Nat) : Nat := n
-@[well_defined if p8 n = n] def p7 (n : Nat) : Nat := n
-@[well_defined if p7 n = n] def p6 (n : Nat) : Nat := n
-@[well_defined if p6 n = n] def p5 (n : Nat) : Nat := n
-@[well_defined if p5 n = n] def p4 (n : Nat) : Nat := n
-@[well_defined if p4 n = n] def p3 (n : Nat) : Nat := n
-@[well_defined if p3 n = n] def p2 (n : Nat) : Nat := n
-@[well_defined if p2 n = n] def p1 (n : Nat) : Nat := n
-@[well_defined if p1 n = n] def p0 (n : Nat) : Nat := n
+-- (Declared with the trusted `declare_well_defined`: the tag would reject the condition of `p8`,
+-- whose well-definedness needs `False`.)
+def p9 (n : Nat) : Nat := n
+def p8 (n : Nat) : Nat := n
+def p7 (n : Nat) : Nat := n
+def p6 (n : Nat) : Nat := n
+def p5 (n : Nat) : Nat := n
+def p4 (n : Nat) : Nat := n
+def p3 (n : Nat) : Nat := n
+def p2 (n : Nat) : Nat := n
+def p1 (n : Nat) : Nat := n
+def p0 (n : Nat) : Nat := n
+declare_well_defined (n : Nat) : p9 n if False
+declare_well_defined (n : Nat) : p8 n if p9 n = n
+declare_well_defined (n : Nat) : p7 n if p8 n = n
+declare_well_defined (n : Nat) : p6 n if p7 n = n
+declare_well_defined (n : Nat) : p5 n if p6 n = n
+declare_well_defined (n : Nat) : p4 n if p5 n = n
+declare_well_defined (n : Nat) : p3 n if p4 n = n
+declare_well_defined (n : Nat) : p2 n if p3 n = n
+declare_well_defined (n : Nat) : p1 n if p2 n = n
+declare_well_defined (n : Nat) : p0 n if p1 n = n
+
+-- The tag checks that the conditions are well defined.
+/--
+error: could not prove that 'p8'' is well defined assuming its conditions, unsolved obligations:
+⊢ False
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations p8'` lists all obligations)
+-/
+#guard_msgs in
+@[well_defined if p9 n = n] def p8' (n : Nat) : Nat := n
 
 theorem usesP0 (n : Nat) : p0 n = n := rfl
 
@@ -196,57 +141,26 @@ info: False : Prop
 #guard_msgs in
 #check (well_defined% forbidden)
 
-/-! ## `for body` and mutual recursion -/
+/-! ## Mutual recursion: a partner without conditions is not silently trusted -/
 
 /--
-error: `well_defined for body` cannot be used for the recursive definition 'fa'; state its conditions explicitly
+error: the value of 'fa' uses 'gb' of the same mutual block, which has no well-definedness conditions yet; declare them first with `declare_well_defined`, then tag 'fa' with `attribute [well_defined …] fa`
 ---
-error: `well_defined for body` cannot be used for the recursive definition 'gb'; state its conditions explicitly
+error: could not prove that 'gb' is well defined assuming its conditions, unsolved obligations:
+a✝ n : Nat
+h : a✝ = n.succ
+⊢ n ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations gb` lists all obligations)
 -/
 #guard_msgs in
 mutual
-@[well_defined for body] def fa : Nat → Nat
+@[well_defined] def fa : Nat → Nat
   | 0 => 0
   | n + 1 => gb n
-@[well_defined for body] def gb : Nat → Nat
+@[well_defined] def gb : Nat → Nat
   | 0 => 0
   | n + 1 => 10 / n + fa n
 end
-
-/-! ## `local` `for body` -/
-
-def lb (a b : Nat) : Nat := a / b
-
-section
-
-local declare_well_defined (a b : Nat) : lb a b for body
-
-/--
-info: lb a b is well defined if
-  lb.WellDefinedAt a b
-where lb.WellDefinedAt a b unfolds to
-  b ≠ 0
--/
-#guard_msgs in
-#well_defined lb
-
-end
-
-/-- info: lb a b is always well defined (no conditions are known) -/
-#guard_msgs in
-#well_defined lb
-
--- The predicate generated by the `local` declaration is reused.
-declare_well_defined (a b : Nat) : lb a b for body
-
-/--
-info: lb a b is well defined if
-  lb.WellDefinedAt a b
-where lb.WellDefinedAt a b unfolds to
-  b ≠ 0
--/
-#guard_msgs in
-#well_defined lb
 
 /-! ## Proofs using `sorry` do not discharge obligations -/
 
@@ -254,38 +168,16 @@ section
 
 local macro_rules | `(tactic| wd_discharger) => `(tactic| sorry)
 
-@[well_defined for body] def sd (a b : Nat) : Nat := a / b
-
 /--
-info: sd a b is well defined if
-  sd.WellDefinedAt a b
-where sd.WellDefinedAt a b unfolds to
-  b ≠ 0
+error: could not prove that 'sd' is well defined assuming its conditions, unsolved obligations:
+b : Nat
+⊢ b ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations sd` lists all obligations)
 -/
 #guard_msgs in
-#well_defined sd
+@[well_defined] def sd (a b : Nat) : Nat := a / b
 
 end
-
-/-! ## Certificates depend on the `well_defined_iff` lemmas they use -/
-
-@[well_defined for body] def kd (a b : Nat) : Nat := a / b
-
-/--
-warning: declaration uses `sorry`
--/
-#guard_msgs in
-well_defined_iff (a b : Nat) : kd a b if True := sorry
-
-theorem useKd : kd 1 0 = 0 := rfl
-
-prove_well_defined useKd
-
-/--
-info: 'useKd.well_defined' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms useKd.well_defined
 
 /-! ## `let` does not make collecting obligations exponential -/
 
@@ -349,23 +241,19 @@ by the patterns
 
 abbrev NatFn := Nat → Nat
 
-@[well_defined for body]
+-- The value is checked at the arguments hidden behind the alias.
+/--
+error: could not prove that 'aliasBody' is well defined assuming its conditions, unsolved obligations:
+a✝ : Nat
+⊢ a✝ ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations aliasBody` lists all obligations)
+-/
+#guard_msgs in
+@[well_defined]
 def aliasBody : NatFn := fun n => 10 / n
 
-/--
-info: aliasBody.WellDefinedAt : Nat → Prop
--/
-#guard_msgs in
-#check aliasBody.WellDefinedAt
-
-/--
-info: aliasBody 5 is well defined if
-  aliasBody.WellDefinedAt 5
-by the pattern
-  fun a ↦ aliasBody a
--/
-#guard_msgs in
-#well_defined_at aliasBody 5
+@[well_defined n if n ≠ 0]
+def aliasBody' : NatFn := fun n => 10 / n
 
 @[well_defined n if n ≠ 1]
 def aliasCond : NatFn := fun n => n
@@ -376,19 +264,6 @@ info: aliasCond n is well defined if
 -/
 #guard_msgs in
 #well_defined aliasCond
-
-def aliasCmd : NatFn := fun n => 20 / n
-
-declare_well_defined (n : Nat) : aliasCmd n for body
-
-/--
-info: aliasCmd n is well defined if
-  aliasCmd.WellDefinedAt n
-where aliasCmd.WellDefinedAt n unfolds to
-  n ≠ 0
--/
-#guard_msgs in
-#well_defined aliasCmd
 
 /-! ## `#well_defined` names the arguments like the pattern variables -/
 
@@ -409,41 +284,6 @@ info: vg k n is well defined if
 -/
 #guard_msgs in
 #well_defined vg
-
-/-! ## `wd_unfold` unfolds the generated predicate, not a declaration with the same relative name -/
-
-namespace X
-
-@[well_defined for body]
-def f (a b : Nat) : Nat := a / b
-
-end X
-
-namespace Y
-
-def X.f.WellDefinedAt (_a _b : Nat) : Prop := False
-
-theorem useF (a b : Nat) (_h : b ≠ 0) : X.f a b ≥ 0 := Nat.zero_le _
-
-/--
-info: well-definedness obligations of 'useF':
-  ✓ ∀ (a b : Nat), b ≠ 0 → _root_.X.f.WellDefinedAt a b
--/
-#guard_msgs in
-#well_defined_obligations useF
-
-end Y
-
-/-! ## `#well_defined_status` uses the `pruneContext` setting of the certificate -/
-
-theorem pruned (a b c : Nat) (_hc : c = 1) (_h : b ≠ 0) : a / b ≤ a := Nat.div_le_self _ _
-
-set_option well_defined.pruneContext false in
-prove_well_defined pruned
-
-/-- info: 'pruned' is proven well defined by 'pruned.well_defined' -/
-#guard_msgs in
-#well_defined_status pruned
 
 /-! ## `bif` assumes the value of the condition in each branch -/
 
@@ -476,42 +316,8 @@ info: well-definedness obligations of 'markerLater':
 #guard_msgs in
 #well_defined_obligations markerLater
 
-/-! ## Names of `well_defined_iff` theorems do not clash across modules
+/-! ## Obligations that `wd_discharger` cannot prove are proven by hand -/
 
-For a head constant declared in another module (here `HMod.hMod`), the name contains the current
-module's name. -/
-
-declare_well_defined (a b : Nat) : a % b if b ≠ 0
-
-well_defined_iff (a b : Nat) : a % b if 0 < b
-
-open Lean in
-run_meta do
-  let name := `HMod.hMod.wellDefinedAt_iff ++ (← getEnv).mainModule
-  unless (← getEnv).contains name do throwError "missing {name}"
-
-/-! ## `#well_defined_obligations` of a `for body` definition after `well_defined_iff`
-
-The obligations of the body are the definition's conditions. Once `well_defined_iff` has proven
-them, this is reported (instead of listing them as failing, even if `wd_discharger` cannot prove
-them). -/
-
-@[well_defined for body]
+-- The obligation is a goal in the context in which it arises (here `n` and `a n ≠ 0`).
+@[well_defined by exact Nat.mul_ne_zero ‹_› ‹_›]
 def sqDivProp (a : Nat → Nat) : Prop := ∀ n, a n ≠ 0 → 10 / (a n * a n) = 0
-
-/--
-info: 'sqDivProp' is well defined where its parameters, type and body are: its conditions 'sqDivProp.WellDefinedAt', which its uses have to establish:
-  ✗ ∀ (a : Nat → Nat) (n : Nat), a n ≠ 0 → a n * a n ≠ 0
--/
-#guard_msgs in
-#well_defined_obligations sqDivProp
-
-well_defined_iff (a : Nat → Nat) : sqDivProp a if [] := by
-  intro a; unfold sqDivProp.WellDefinedAt; simp only [iff_true]; intro n h
-  exact Nat.mul_ne_zero h h
-
-/--
-info: the parameters, type and body of 'sqDivProp' are well defined (proven by 'sqDivProp.wellDefinedAt_iff')
--/
-#guard_msgs in
-#well_defined_obligations sqDivProp

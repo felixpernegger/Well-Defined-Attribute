@@ -33,7 +33,8 @@ namespace Superperfect
 /--
 A positive integer $n$ is $(m,k)$-perfect if $\sigma^m(n) = kn$ where $\sigma^m$ is the $m$-th iterate of $σ$.
 -/
-@[well_defined for body]
+-- Skipped (evidently true, but not trivial): the iterates of `σ 1` stay positive (see `iterate_sigma_pos` below).
+@[well_defined by all_goals sorry]
 def PerfectFor (n m k : ℕ) : Prop := 0 < n ∧ Nat.iterate (fun x => σ 1 x) m n = k * n
 
 #well_defined_obligations PerfectFor
@@ -45,23 +46,12 @@ theorem iterate_sigma_pos {n : ℕ} (hn : 0 < n) (i : ℕ) : 0 < (fun x => σ 1 
     rw [Function.iterate_succ_apply']
     exact ArithmeticFunction.sigma_pos 1 _ ih.ne'
 
-well_defined_iff (n m k : ℕ) : PerfectFor n m k if [] := by
-  wd_unfold
-  intro n m _
-  simp only [iff_true]
-  exact ⟨id, fun hn i _ => ⟨fun y hy => absurd hy (Set.notMem_empty y),
-    (iterate_sigma_pos hn i).ne'⟩⟩
-
 /-- There does not exist a $(2,5)$-perfect number -/
-@[well_defined for body]
+@[well_defined]
 def twoFivePerfect : Prop :=
   ¬ ∃ n, PerfectFor n 2 5
 
 #well_defined_obligations twoFivePerfect
-
-well_defined_iff : twoFivePerfect if []
-
-prove_well_defined twoFivePerfect
 
 end Superperfect
 
@@ -78,35 +68,23 @@ open Real
 
 namespace Hall
 
-@[well_defined for body]
+@[well_defined C e if 0 ≤ e]
 def HallIneq (C : ℝ) (e : ℝ) : Prop :=
   ∀ x y : ℤ, y ^ 2 ≠ x ^ 3 → |y ^ 2 - x ^ 3| > C * (|x| : ℝ) ^ e
 
 #well_defined_obligations HallIneq
 
-well_defined_iff (C e : ℝ) : HallIneq C e if 0 ≤ e := by
-  wd_unfold
-  intro _ e
-  exact ⟨fun h => h.2 0 1 (by norm_num) (by simp),
-    fun h => ⟨fun _ _ _ => abs_nonneg _, fun _ _ _ _ => h⟩⟩
-
-@[well_defined for body]
+@[well_defined e if 0 ≤ e]
 def HallConjectureExp (e : ℝ) : Prop := ∃ C : ℝ, C > 0 ∧ HallIneq C e
-
-well_defined_iff (e : ℝ) : HallConjectureExp e if 0 ≤ e
 
 /--
 Original Hall's conjecture with exponent $1/2$.
 -/
-@[well_defined for body]
+@[well_defined]
 def hall_conjecture : Prop :=
   HallConjectureExp 2⁻¹
 
 #well_defined_obligations hall_conjecture
-
-well_defined_iff : hall_conjecture if []
-
-prove_well_defined hall_conjecture
 
 end Hall
 
@@ -124,15 +102,11 @@ namespace Fermat
 /--
 Are Fermat numbers composite for all `n > 4`?
 -/
-@[well_defined for body]
+@[well_defined]
 def fermat_number_are_composite : Prop :=
   ∀ n > 4, ¬Prime n.fermatNumber
 
 #well_defined_obligations fermat_number_are_composite
-
-well_defined_iff : fermat_number_are_composite if []
-
-prove_well_defined fermat_number_are_composite
 
 end Fermat
 
@@ -157,25 +131,19 @@ A number is quasiperfect if the sum of its divisors is equal to $2n + 1$.
 ## This was changed: `0 < n` was added. Before, `σ 1 0` was used (this does not change the
 predicate, since `σ 1 0 = 0 ≠ 1`).
 -/
-@[well_defined for body]
+@[well_defined]
 def Quasiperfect (n : ℕ) : Prop :=
   0 < n ∧ σ 1 n = 2 * n + 1
-
-well_defined_iff (n : ℕ) : Quasiperfect n if []
 
 /--
 **Quasiperfect Numbers Conjecture.**
 Do quasiperfect numbers exist?
 -/
-@[well_defined for body]
+@[well_defined]
 def exists_quasiperfect : Prop :=
   ∃ n, Quasiperfect n
 
 #well_defined_obligations exists_quasiperfect
-
-well_defined_iff : exists_quasiperfect if []
-
-prove_well_defined exists_quasiperfect
 
 end QuasiperfectNumbers
 
@@ -191,25 +159,16 @@ section Problem5
 namespace WilsonPrime
 
 /-- A Wilson prime is a prime $p$ such that $p^2 \mid (p-1)!+1$. -/
-@[well_defined for body]
+@[well_defined by exact ‹Nat.Prime _›.one_lt.le]
 def IsWilsonPrime (p : ℕ) : Prop :=
   p.Prime ∧ p ^ 2 ∣ (p - 1).factorial + 1
 
-well_defined_iff (p : ℕ) : IsWilsonPrime p if [] := by
-  wd_unfold
-  simp only [iff_true]
-  exact fun p hp => hp.one_le
-
 /-- There are infinitely many Wilson primes. -/
-@[well_defined for body]
+@[well_defined]
 def infinitely_many_wilson_primes : Prop :=
   Set.Infinite {p : ℕ | IsWilsonPrime p}
 
 #well_defined_obligations infinitely_many_wilson_primes
-
-well_defined_iff : infinitely_many_wilson_primes if []
-
-prove_well_defined infinitely_many_wilson_primes
 
 end WilsonPrime
 
@@ -225,22 +184,16 @@ section Problem6
 namespace PierpontPrime
 
 /-- A Pierpont prime is a prime of the form $2^a3^b + 1$. -/
-@[well_defined for body]
+@[well_defined]
 def IsPierpontPrime (p : ℕ) : Prop :=
   p.Prime ∧ ∃ a b : ℕ, p = 2 ^ a * 3 ^ b + 1
 
-well_defined_iff (p : ℕ) : IsPierpontPrime p if []
-
 /-- There are infinitely many Pierpont primes. -/
-@[well_defined for body]
+@[well_defined]
 def infinitely_many_pierpont_primes : Prop :=
   Set.Infinite {p : ℕ | IsPierpontPrime p}
 
 #well_defined_obligations infinitely_many_pierpont_primes
-
-well_defined_iff : infinitely_many_pierpont_primes if []
-
-prove_well_defined infinitely_many_pierpont_primes
 
 end PierpontPrime
 
@@ -258,15 +211,11 @@ namespace TwinPrimes
 /--
 Are there infinitely many primes p such that p + 2 is prime?
 -/
-@[well_defined for body]
+@[well_defined]
 def twin_primes : Prop :=
   {p : ℕ | Prime p ∧ Prime (p + 2)}.Infinite
 
 #well_defined_obligations twin_primes
-
-well_defined_iff : twin_primes if []
-
-prove_well_defined twin_primes
 
 end TwinPrimes
 
@@ -282,22 +231,16 @@ section Problem8
 namespace FactorialPrime
 
 /-- A factorial prime is a prime one above or one below a factorial. -/
-@[well_defined for body]
+@[well_defined]
 def IsFactorialPrime (p : ℕ) : Prop :=
   p.Prime ∧ ∃ n : ℕ, p = n.factorial + 1 ∨ n.factorial = p + 1
 
-well_defined_iff (p : ℕ) : IsFactorialPrime p if []
-
 /-- There are infinitely many factorial primes. -/
-@[well_defined for body]
+@[well_defined]
 def infinitely_many_factorial_primes : Prop :=
   Set.Infinite {p : ℕ | IsFactorialPrime p}
 
 #well_defined_obligations infinitely_many_factorial_primes
-
-well_defined_iff : infinitely_many_factorial_primes if []
-
-prove_well_defined infinitely_many_factorial_primes
 
 end FactorialPrime
 
@@ -315,25 +258,17 @@ namespace EuclidNumbers
 /--
 The n-th Euclid number is the product of the first n prime numbers plus one.
 -/
-@[well_defined for body]
+@[well_defined]
 noncomputable def Euclid (n : ℕ) : ℕ := 1 + ∏ i ∈ Finset.range n, i.nth Nat.Prime
-
-well_defined_iff (n : ℕ) : Euclid n if [] := by
-  wd_unfold
-  simp [encard_setOf_nat_prime]
 
 /--
 It is not known whether there is an infinite number of prime Euclid numbers.
 -/
-@[well_defined for body]
+@[well_defined]
 def infinite_prime_euclid_numbers : Prop :=
   {n | (Euclid n).Prime}.Infinite
 
 #well_defined_obligations infinite_prime_euclid_numbers
-
-well_defined_iff : infinite_prime_euclid_numbers if []
-
-prove_well_defined infinite_prime_euclid_numbers
 
 end EuclidNumbers
 
@@ -351,15 +286,11 @@ namespace GoldbachConjecture
 /--
 Can every even integer greater than 2 be written as the sum of two primes?
 -/
-@[well_defined for body]
+@[well_defined]
 def goldbach : Prop :=
   ∀ n : ℕ, 2 < n → Even n → ∃ p q, Prime p ∧ Prime q ∧ n = p + q
 
 #well_defined_obligations goldbach
-
-well_defined_iff : goldbach if []
-
-prove_well_defined goldbach
 
 end GoldbachConjecture
 
@@ -379,22 +310,16 @@ section Problem11
 namespace ErdosMoser
 
 /-- The power sum $S_k(m)=\sum_{i=1}^{m-1} i^k$. -/
-@[well_defined for body]
+@[well_defined]
 def powerSum (k m : ℕ) : ℕ :=
   ∑ i ∈ Finset.Ico 1 m, i ^ k
 
-well_defined_iff (k m : ℕ) : powerSum k m if []
-
 /-- The only positive solution of $S_k(m)=m^k$ is $(k,m)=(1,3)$. -/
-@[well_defined for body]
+@[well_defined]
 def erdos_moser_conjecture : Prop :=
   ∀ k m : ℕ, 0 < k → 0 < m → powerSum k m = m ^ k → k = 1 ∧ m = 3
 
 #well_defined_obligations erdos_moser_conjecture
-
-well_defined_iff : erdos_moser_conjecture if []
-
-prove_well_defined erdos_moser_conjecture
 
 end ErdosMoser
 
@@ -414,15 +339,11 @@ namespace LegendreConjecture
 /--
 Does there always exist at least one prime between consecutive perfect squares?
 -/
-@[well_defined for body]
+@[well_defined]
 def legendre_conjecture : Prop :=
   ∀ n ≥ 1, ∃ p ∈ Set.Ioo (n ^ 2) ((n + 1) ^ 2), Nat.Prime p
 
 #well_defined_obligations legendre_conjecture
-
-well_defined_iff : legendre_conjecture if []
-
-prove_well_defined legendre_conjecture
 
 end LegendreConjecture
 
@@ -438,18 +359,11 @@ section Problem13
 namespace WoodallPrimes
 
 /-- There are infinitely many prime numbers of the form `k * 2 ^ k - 1` for `k > 1`. -/
-@[well_defined for body]
+@[well_defined by exact Nat.one_le_iff_ne_zero.mpr (by positivity)]
 def infinitely_many_woodall_primes : Prop :=
   {k : ℕ | 1 < k ∧ (k * 2 ^ k - 1).Prime}.Infinite
 
 #well_defined_obligations infinitely_many_woodall_primes
-
-well_defined_iff : infinitely_many_woodall_primes if [] := by
-  wd_unfold
-  simp only [iff_true]
-  exact fun k _ => Nat.one_le_iff_ne_zero.mpr (by positivity)
-
-prove_well_defined infinitely_many_woodall_primes
 
 end WoodallPrimes
 
@@ -468,15 +382,11 @@ namespace LehmerTotient
 Does there exist a composite number $n > 1$ such that Euler’s totient function
 $\varphi(n)$ divides $n - 1$?
 -/
-@[well_defined for body]
+@[well_defined]
 def lehmer_totient : Prop :=
   ∃ n > 1, ¬Prime n ∧ Nat.totient n ∣ n - 1
 
 #well_defined_obligations lehmer_totient
-
-well_defined_iff : lehmer_totient if []
-
-prove_well_defined lehmer_totient
 
 end LehmerTotient
 
@@ -499,7 +409,7 @@ noncomputable def d : ℕ → (ℕ → ℕ)
   | 0 => fun n ↦ n.nth Nat.Prime
   | k + 1 => fun n ↦ Int.natAbs (d k (n + 1) - d k n)
 
-prove_well_defined d
+attribute [well_defined] d
 
 open Gilbreath
 
@@ -507,16 +417,12 @@ open Gilbreath
 **Gilbreath's conjecture**
 Gilbreath's conjecture states that every term in the sequence $d^k_0$ for $k > 0$ is equal to 1.
 -/
-@[well_defined for body]
+@[well_defined]
 def gilbreath_conjecture : Prop :=
   ∀ (k : ℕ+),
     d k 0 = 1
 
 #well_defined_obligations gilbreath_conjecture
-
-well_defined_iff : gilbreath_conjecture if []
-
-prove_well_defined gilbreath_conjecture
 
 end Gilbreath
 

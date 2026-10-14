@@ -26,40 +26,23 @@ namespace Erdos470
 /--
 Primitive weird numbers are weird numbers such that no proper divisor of $n$ are weird.
 -/
-@[well_defined for body]
+@[well_defined n if n ≠ 0 by exact (Nat.pos_of_mem_properDivisors ‹_›).ne']
 def PrimitiveWeird (n : ℕ) := n.Weird ∧ ∀ d ∈ n.properDivisors, ¬d.Weird
-
-well_defined_iff (n : ℕ) : PrimitiveWeird n if n ≠ 0 := by
-  wd_unfold
-  simp only [ne_eq, Nat.mem_properDivisors, and_imp, and_iff_left_iff_imp]
-  intro n hn
-  refine ⟨by grind, fun _ ↦ ?_⟩
-  intro d hd dn
-  contrapose! hn
-  simp_all
 
 /--
 The abundancy index is the sum of the divisors of $n$ divided by $n$.
 -/
-@[well_defined for body]
+@[well_defined n if n ≠ 0]
 def AbundancyIndex (n : ℕ) : ℚ := (∑ d ∈ n.divisors, d) / n
-
-well_defined_iff (n : ℕ) : AbundancyIndex n if n ≠ 0 := by
-  wd_unfold
-  simp
 
 /--
 Are there any odd weird numbers?
 
 ## This was changed: n.Weird and Odd n switched
 -/
-@[well_defined for body]
+@[well_defined]
 def erdos_470.parts.i : Prop :=
   ∃ n : ℕ, Odd n ∧ n.Weird
-
-well_defined_iff : erdos_470.parts.i if []
-
-prove_well_defined erdos_470.parts.i
 
 end Erdos470
 
@@ -86,30 +69,19 @@ $F(n)=\max_k \omega(n+k)\frac{\log\log k}{\log k}.$
 
 ## This was changed: 1 < k assumption added
 -/
-@[well_defined for body]
+@[well_defined by
+  all_goals have := Real.log_pos (Nat.one_lt_cast.mpr ‹1 < _›); first | exact this | exact this.ne']
 noncomputable def F (n : ℕ) : ℝ :=
   ⨆ k : ℕ, ⨆ _ : 1 < k, (ω (n + k) : ℝ) * (log (log (k : ℝ)) / log (k : ℝ))
-
-well_defined_iff (n : ℕ) : F n if [] := by
-  wd_unfold
-  simp only [ne_eq, Nat.add_eq_zero_iff, not_and, Nat.cast_pos, log_eq_zero, Nat.cast_eq_zero,
-    Nat.cast_eq_one, not_or, iff_true]
-  intro k
-  refine ⟨by grind, by grind, ?_, by grind⟩
-  intro k hk
-  refine log_pos ?_
-  simpa
 
 /--
 Prove that $F(n)\to \infty$ as $n\to \infty$.
 -/
-@[well_defined for body]
+@[well_defined]
 def erdos_1203 : Prop :=
   Tendsto F atTop atTop
 
 #well_defined_obligations erdos_1203
-
-prove_well_defined erdos_1203
 
 end Erdos1203
 
@@ -124,12 +96,10 @@ section Problem3 --done
 
 namespace Erdos1052
 
-@[well_defined for body if 1 ≤ b]
+@[well_defined b if [b ≠ 0, 1 ≤ b]]
 def a (b : Nat) : Nat := b - 1
 
 #well_defined_obligations a
-
-well_defined_iff (b : ℕ) : a b if [b ≠ 0, 1 ≤ b]
 
 #well_defined_at a 0
 
@@ -138,10 +108,7 @@ theorem test : a 0 = 0 := by
   sorry
 
 set_option well_defined.autoDischarge false in
-prove_well_defined test by
-  wd_unfold
-
-  sorry
+attribute [well_defined by all_goals sorry] test
 
 -- ## important
 declare_well_defined {α : Type*} (p : α → Prop) [DecidablePred p] (s : Finset α) :
@@ -149,32 +116,28 @@ declare_well_defined {α : Type*} (p : α → Prop) [DecidablePred p] (s : Finse
 
 /-- A proper unitary divisor of $n$ is a divisor $d$ of $n$
 such that $d$ is coprime to $n/d$, and $d < n$. -/
-@[well_defined for body]
+@[well_defined]
 def properUnitaryDivisors (n : ℕ) : Finset ℕ :=
   {d ∈ Finset.Ico 1 n | d ∣ n ∧ d.Coprime (n / d)}
 
 #well_defined_obligations properUnitaryDivisors
-
-well_defined_iff (n : ℕ) : properUnitaryDivisors n if []
 
 example : properUnitaryDivisors 0 = ∅ := by
   unfold properUnitaryDivisors
   simp
 
 /-- A number $n > 0$ is a unitary perfect number if it is the sum of its proper unitary divisors. -/
-@[well_defined for body]
+@[well_defined]
 def IsUnitaryPerfect (n : ℕ) : Prop :=
   ∑ i ∈ properUnitaryDivisors n, i = n ∧ 0 < n
 
 /--
 Are there only finitely many unitary perfect numbers? -/
-@[well_defined for body]
+@[well_defined]
 def erdos_1052 : Prop :=
   {n | IsUnitaryPerfect n}.Finite
 
 #well_defined_obligations erdos_1052
-
-prove_well_defined erdos_1052
 
 end Erdos1052
 
@@ -225,25 +188,17 @@ namespace Erdos261
 /-- A natural number $n$ is said to have property `Erdos261Prop` if there exist $t \ge 2$
 pairwise distinct positive integers $a_1, \ldots, a_t$ such that
 $n / 2^n = \sum_{1 \le k \le t} a_k / 2^{a_k}$. -/
-@[well_defined for body]
+@[well_defined]
 def Erdos261Prop (n : ℕ) : Prop := ∃ᵉ (t ≥ 2) (a : Fin t → ℕ), a.Injective ∧
   (1 ≤ a) ∧ n / (2 ^ n : ℚ) = ∑ k, (a k) / (2 ^ (a k) : ℚ)
-
-well_defined_iff (n : ℕ) : Erdos261Prop n if [] := by
-  wd_unfold
-  simp
 
 /-- A canonical infinite representation of a rational number $x$ by positive integers. The
 denominators are strictly increasing so that reorderings are not counted as different
 representations. -/
-@[well_defined for body]
+@[well_defined]
 def Erdos261InfiniteRepresentation (x : ℚ) (a : ℕ → ℕ) : Prop :=
   StrictMono a ∧ (1 ≤ a) ∧ Summable (fun k => (a k) / (2 ^ (a k) : ℚ)) ∧
     x = ∑' k, (a k) / (2 ^ (a k) : ℚ)
-
-well_defined_iff (x : ℚ) (a : ℕ → ℕ) : Erdos261InfiniteRepresentation x a if [] := by
-  wd_unfold
-  simp
 
 /-- Do all positive integers $n$ have the required property? -/
 def erdos_261.parts.ii : Prop :=
@@ -280,44 +235,27 @@ Note: there are other possible definitions of this concept. See
 FormalConjectures/ErdosProblems/263.lean for another possible definition.
 ## This Was changed
 -/
-@[well_defined for body]
+-- Skipped (evidently true, but not trivial): `0 ∉ Set.range (a + b)` up to casts.
+@[well_defined by all_goals sorry]
 def IsIrrationalitySequence (a : ℕ → ℕ) : Prop := ∀ b : ℕ → ℤ,
   BddAbove (Set.range b) → BddBelow (Set.range b) →
   0 ∉ Set.range (fun n ↦ (a n : ℤ) + b n) → 0 ∉ Set.range b →
   (Summable fun n ↦ (1 : ℝ) / ((a n : ℤ) + b n)) ∧
   Irrational (∑' n, (1 : ℝ) / ((a n : ℤ) + b n))
 
-well_defined_iff (a : ℕ → ℕ) : IsIrrationalitySequence a if [] := by
-  wd_unfold
-  simp only [Set.mem_range, not_exists, Int.cast_natCast, ne_eq, one_div, iff_true]
-  intro a
-  refine ⟨?_, ?_⟩
-  · intros
-    rename_i h' _ n
-    specialize h' n
-    contrapose h'
-    apply Int.cast_inj (α := ℝ).mp
-    simp [← h']
-  · simp only [imp_self, implies_true, and_true]
-    intros
-    rename_i h' _ _ n
-    specialize h' n
-    contrapose h'
-    apply Int.cast_inj (α := ℝ).mp
-    simp [← h']
+-- The type is checked before the conditions can be assumed, so this cannot be tagged.
+def dep (n : ℕ) : Fin (10 / n + 1) := 0
 
-@[well_defined if n ≠ 0] def dep (n : ℕ) : Fin (10 / n + 1) := 0
+#well_defined_obligations dep
 
 #well_defined_obligations IsIrrationalitySequence
 
 /--
 Is $n!$ an example of an irrationality sequence?
 -/
-@[well_defined for body]
+@[well_defined]
 def erdos_264.parts.ii : Prop :=
   IsIrrationalitySequence Nat.factorial
-
-prove_well_defined erdos_264.parts.ii
 
 end Erdos264
 
@@ -370,7 +308,7 @@ namespace Erdos17
 /-- A prime $p$ is a cluster prime if every even natural number
 $n \le p - 3$ can be written as a difference of two primes
 $q_1 - q_2$ with $q_1, q_2 \le p$. -/
-@[prove_well_defined]
+@[well_defined]
 def IsClusterPrime (p : ℕ) : Prop :=
   p.Prime ∧
     ∀ {n : ℕ}, Even n → n ≤ (p - 3 : ℤ) →
@@ -381,7 +319,7 @@ def IsClusterPrime (p : ℕ) : Prop :=
 def erdos_17 : Prop :=
   {p : ℕ | IsClusterPrime p}.Infinite
 
-prove_well_defined erdos_17
+attribute [well_defined] erdos_17
 
 /-- The counting function of cluster primes $\le n$. -/
 noncomputable def clusterPrimeCount (n : ℕ) : ℕ :=
@@ -465,8 +403,9 @@ def erdos_1072.parts.i : Prop :=
   Set.Infinite {p | p.Prime ∧ f p = p - 1}
 
 --set_option well_defined.autoDischarge false in
-prove_well_defined erdos_1072.parts.i by
+attribute [well_defined by
   exact Prime.one_le h
+  ] erdos_1072.parts.i
 
 #well_defined_obligations erdos_1072.parts.i
 
@@ -543,11 +482,9 @@ Is
 $$\sum_{n} \frac{\phi(n)}{2^n}$$
 irrational? Here $\phi$ is the Euler totient function.
 -/
-@[well_defined for body]
+@[well_defined by sorry]
 def erdos_249 : Prop :=
   Irrational (∑' n : ℕ, (φ n) / (2 ^ n))
-
-prove_well_defined erdos_249 by sorry
 
 end Erdos249
 

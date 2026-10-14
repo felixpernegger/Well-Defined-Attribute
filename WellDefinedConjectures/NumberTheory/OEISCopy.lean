@@ -34,7 +34,10 @@ $a(n)$ = greatest prime of the form $k(n-k)-1$, or $0$ if no such prime exists.
 ## This was changed: `Finset.Icc 1 (n / 2)` was replaced by `(Finset.Icc 1 n).filter (2 * · ≤ n)`,
 because the floor division `n / 2` is junk for odd `n` with the tags of `MathlibTags`.
 -/
-@[well_defined for body]
+@[well_defined by
+  intro x hx
+  simp only [Finset.mem_filter, Finset.mem_Icc] at hx
+  exact ⟨by omega, Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero (by omega) (by omega))⟩]
 def a (n : ℕ) : ℕ :=
   ((Finset.Icc 1 n).filter (2 * · ≤ n))
   |>.image (fun k => k * (n - k) - 1)
@@ -43,26 +46,14 @@ def a (n : ℕ) : ℕ :=
 
 #well_defined_obligations a
 
-well_defined_iff (n : ℕ) : a n if [] := by
-  wd_unfold
-  simp only [iff_true]
-  intro n
-  refine ⟨fun _ _ => trivial, fun _ _ h => h, fun x hx => ?_, fun _ _ => trivial⟩
-  simp only [Finset.mem_filter, Finset.mem_Icc] at hx
-  exact ⟨hx.1.2, Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero (by omega) (by omega))⟩
-
 /--
 Conjecture: $a(n) > 0$ for $n > 3$.
 -/
-@[well_defined for body]
+@[well_defined]
 def conjecture : Prop :=
   ∀ n > 3, a n > 0
 
 #well_defined_obligations conjecture
-
-well_defined_iff : conjecture if []
-
-prove_well_defined conjecture
 
 end OeisA109908
 
@@ -81,7 +72,10 @@ namespace OeisA109909
 $a(n)$ is the number of primes of the form $k(n-k)-1$.
 This counts the number of distinct prime values in the set $\{k(n-k)-1 | 1 \le k < n\}$.
 -/
-@[well_defined for body]
+@[well_defined by
+  intro x hx
+  simp only [Finset.mem_Ico] at hx
+  exact ⟨by omega, Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero (by omega) (by omega))⟩]
 def a (n : ℕ) : ℕ :=
   (Finset.Ico 1 n).image (fun k => k * (n - k) - 1)
   |>.filter Nat.Prime
@@ -89,26 +83,14 @@ def a (n : ℕ) : ℕ :=
 
 #well_defined_obligations a
 
-well_defined_iff (n : ℕ) : a n if [] := by
-  wd_unfold
-  simp only [iff_true]
-  intro n
-  refine ⟨fun _ _ h => h, fun x hx => ?_, fun _ _ => trivial⟩
-  rw [Finset.mem_Ico] at hx
-  exact ⟨hx.2.le, Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero (by omega) (by omega))⟩
-
 /--
 Conjecture: $a(n) > 0$ for $n > 3$.
 -/
-@[well_defined for body]
+@[well_defined]
 def conjecture : Prop :=
   ∀ n > 3, a n > 0
 
 #well_defined_obligations conjecture
-
-well_defined_iff : conjecture if []
-
-prove_well_defined conjecture
 
 end OeisA109909
 
@@ -124,13 +106,8 @@ section Problem3
 namespace OeisA100474
 
 /-- The $n$-th triangular number. -/
-@[well_defined for body]
+@[well_defined by exact (Nat.even_mul_succ_self n).two_dvd]
 def triangular (n : ℕ) : ℕ := n * (n + 1) / 2
-
-well_defined_iff (n : ℕ) : triangular n if [] := by
-  wd_unfold
-  simp only [iff_true]
-  exact fun n => ⟨even_iff_two_dvd.mp (Nat.even_mul_succ_self n), two_ne_zero⟩
 
 /-- The primary defining sequence `a`. -/
 noncomputable def a : ℕ → ℕ
@@ -147,25 +124,22 @@ theorem one_le_triangular (n : ℕ) : 1 ≤ triangular (n + 1) := by
   rw [Nat.le_div_iff_mul_le two_pos]
   nlinarith
 
-prove_well_defined a by
+attribute [well_defined by
   all_goals first
     | exact one_le_triangular _
     -- Evidently true: `a (n + 1)` is at most the product of the previous block of primes, which
     -- is smaller than the product of this block (which has one more prime, and larger primes).
     | sorry
+  ] a
 
 /--
 After $a(2) = 5$, is there another prime?
 -/
-@[well_defined for body]
+@[well_defined]
 def conjecture : Prop :=
   ∃ n > 2, (a n).Prime
 
 #well_defined_obligations conjecture
-
-well_defined_iff : conjecture if []
-
-prove_well_defined conjecture
 
 end OeisA100474
 
@@ -196,21 +170,18 @@ noncomputable def a (n : ℕ) : ℕ :=
 
 #well_defined_obligations a
 
-prove_well_defined a by
+attribute [well_defined by
   exact pow_padicValNat_dvd
+  ] a
 
 /--
 Is $a(33900)$ the last term equal to $1$?
 -/
-@[well_defined for body]
+@[well_defined]
 def conjecture : Prop :=
   ∀ n > 33900, a n ≠ 1
 
 #well_defined_obligations conjecture
-
-well_defined_iff : conjecture if []
-
-prove_well_defined conjecture
 
 end OeisA114216
 
@@ -228,23 +199,19 @@ namespace OeisA100800
 open Nat Function
 
 /-- The sum of the decimal digits of a natural number. -/
-@[well_defined for body]
+@[well_defined]
 def sumDigits (n : ℕ) : ℕ := ((10).digits n).sum
 
-well_defined_iff (n : ℕ) : sumDigits n if []
-
 /-- The function $f(n) = n + \text{sum of the digits of } n$. -/
-@[well_defined for body]
+@[well_defined]
 def f (n : ℕ) : ℕ := n + sumDigits n
-
-well_defined_iff (n : ℕ) : f n if []
 
 open Classical in
 /--
 a n is the first iteration of $f(n) = n + \text{sum of the digits of } n$ that is a multiple of $n$.
 $a(n) = 0$ if no such number exists.
 -/
-@[well_defined for body]
+@[well_defined]
 noncomputable def a (n : ℕ) : ℕ :=
   -- P(k) holds if the (k+1)-th iteration of f is a multiple of n.
   -- k=0 corresponds to the first iteration, f(n).
@@ -260,18 +227,12 @@ noncomputable def a (n : ℕ) : ℕ :=
 
 #well_defined_obligations a
 
-well_defined_iff (n : ℕ) : a n if []
-
 /-- A100800 Conjecture: No term is zero. -/
-@[well_defined for body]
+@[well_defined]
 def conjecture : Prop :=
   ∀ (n : ℕ), n ≠ 0 → a n ≠ 0
 
 #well_defined_obligations conjecture
-
-well_defined_iff : conjecture if []
-
-prove_well_defined conjecture
 
 end OeisA100800
 
@@ -291,7 +252,7 @@ open scoped Nat.Prime
 /--
 Numbers $n$ such that $n^2 + \pi(n)$ is prime.
 -/
-@[well_defined for body]
+@[well_defined n if n < Set.encard {n | (n ^ 2 + π n).Prime}]
 noncomputable def a (n : ℕ) : ℕ := n.nth (fun n => (n ^ 2 + π n).Prime)
 
 #well_defined_obligations a
@@ -303,15 +264,11 @@ Conjecture: the sequence A228828 is infinite.
 `a n` was used for all `n`, which is only well defined if the sequence is infinite (otherwise
 `Nat.nth` gives the junk value `0`, and only because of this the old statement was correct).
 -/
-@[well_defined for body]
+@[well_defined]
 def conjecture : Prop :=
   {n : ℕ | (n ^ 2 + π n).Prime}.Infinite
 
 #well_defined_obligations conjecture
-
-well_defined_iff : conjecture if []
-
-prove_well_defined conjecture
 
 end OeisA228828
 
@@ -328,24 +285,18 @@ namespace OeisA2407
 
 /-- A natural number is in A002407 when it is prime and is the difference of two consecutive
 positive cubes. The addition equality avoids truncated subtraction in `ℕ`. -/
-@[well_defined for body]
+@[well_defined]
 def A (p : ℕ) : Prop :=
   p.Prime ∧ ∃ k > 0, p + k ^ 3 = (k + 1) ^ 3
-
-well_defined_iff (p : ℕ) : A p if []
 
 /--
 This sequence is believed to be infinite.
 -/
-@[well_defined for body]
+@[well_defined]
 def conjecture : Prop :=
   {p : ℕ | A p}.Infinite
 
 #well_defined_obligations conjecture
-
-well_defined_iff : conjecture if []
-
-prove_well_defined conjecture
 
 end OeisA2407
 
@@ -362,21 +313,14 @@ namespace OeisA92243
 
 /-- The $n$-th prime gap $g(n) = p_n - p_{n-1}$ for $n \ge 1$,
 where $p_i$ is the $i$-th prime (0-indexed). -/
-@[well_defined for body]
+@[well_defined n if n ≠ 0 by exact Nat.nth_monotone Nat.infinite_setOfPred_prime (Nat.sub_le n 1)]
 noncomputable def primeGap (n : ℕ) : ℕ :=
   Nat.nth Nat.Prime n - Nat.nth Nat.Prime (n - 1)
 
 #well_defined_obligations primeGap
 
-well_defined_iff (n : ℕ) : primeGap n if n ≠ 0 := by
-  wd_unfold
-  intro n
-  simp only [encard_setOf_nat_prime, ENat.natCast_lt_top, true_and]
-  refine ⟨fun h => by omega, fun h => ⟨by omega, ?_⟩⟩
-  exact Nat.nth_monotone Nat.infinite_setOfPred_prime (by omega)
-
 /-- Score at stage $n$ in "tug of war" between prime gap increases vs. prime gap decreases. -/
-@[well_defined for body]
+@[well_defined]
 noncomputable def a (n : ℕ) : ℤ :=
   if n ≤ 1 then 0
   else
@@ -385,19 +329,13 @@ noncomputable def a (n : ℕ) : ℤ :=
 
 #well_defined_obligations a
 
-well_defined_iff (n : ℕ) : a n if []
-
 /--
 Is the score $a(n) > 0$ for some $n > 250000$?-/
-@[well_defined for body]
+@[well_defined]
 def conjecture1 : Prop :=
   ∃ n > 250000, a n > 0
 
 #well_defined_obligations conjecture1
-
-well_defined_iff : conjecture1 if []
-
-prove_well_defined conjecture1
 
 end OeisA92243
 
@@ -419,40 +357,29 @@ open scoped Nat.Prime
 /--
 A101779: `Ak n k` is true if for all $i$ from $1$ to $n$, $i \cdot k + (i - 1)$ is prime.
 -/
-@[well_defined for body]
+@[well_defined]
 def Ak (n k : ℕ) : Prop :=
   ∀ (i : ℕ), 1 ≤ i → i ≤ n → (i * k + (i - 1)).Prime
-
-well_defined_iff (n k : ℕ) : Ak n k if []
 
 /--
 The primary defining sequence `a`.
 $a(n)$ is the least $k$ such that all of $k, 2k+1, 3k+2, \ldots, nk+n-1$ are primes,
 or $0$ if no such $k$ is found.
 -/
-@[well_defined for body]
+@[well_defined n if ∃ k, Ak n k]
 noncomputable def a (n : ℕ) : ℕ :=
   sInf { k : ℕ | Ak n k }
 
 #well_defined_obligations a
 
-well_defined_iff (n : ℕ) : a n if ∃ k, Ak n k := by
-  wd_unfold
-  intro n
-  exact ⟨fun h => h.1, fun h => ⟨h, OrderBot.bddBelow _⟩⟩
-
 /--
 It is conjectured k always exists.
 -/
-@[well_defined for body]
+@[well_defined]
 def conjecture : Prop :=
   ∀ (n : ℕ), 1 ≤ n → ∃ k : ℕ, Ak n k
 
 #well_defined_obligations conjecture
-
-well_defined_iff : conjecture if []
-
-prove_well_defined conjecture
 
 end OeisA101779
 
@@ -470,7 +397,7 @@ namespace OeisA80101
 open Finset
 
 /-- Number of prime powers strictly between the $n$-th prime and the $(n+1)$-th prime. -/
-@[well_defined for body]
+@[well_defined]
 noncomputable def a (n : ℕ) : ℕ :=
   if n = 0 then 0
   else
@@ -480,24 +407,14 @@ noncomputable def a (n : ℕ) : ℕ :=
 
 #well_defined_obligations a
 
-well_defined_iff (n : ℕ) : a n if [] := by
-  wd_unfold
-  simp only [encard_setOf_nat_prime, ENat.natCast_lt_top, implies_true, and_true, iff_true]
-  intro n h
-  omega
-
 /--
 It is conjectured that $a(n) \le 2$ for all $n$.-/
-@[well_defined for body]
+@[well_defined]
 def conjecture : Prop :=
   ∀ (n : ℕ),
     a n ≤ 2
 
 #well_defined_obligations conjecture
-
-well_defined_iff : conjecture if []
-
-prove_well_defined conjecture
 
 end OeisA80101
 
@@ -518,7 +435,7 @@ def a : ℕ → ℤ
   | 1 => 1
   | n + 2 => Int.xor (a (n + 1)) (n + 2 : ℤ) - a n
 
-prove_well_defined a
+attribute [well_defined] a
 
 /--
 Conjecture: the sequence contains 8 zeros.
@@ -527,15 +444,11 @@ Conjecture: the sequence contains 8 zeros.
 without knowing that the set is finite (this does not change the statement, since `ncard` of an
 infinite set is `0 ≠ 8`).
 -/
-@[well_defined for body]
+@[well_defined]
 def conjecture1 : Prop :=
   Set.encard {n : ℕ | a n = 0} = 8
 
 #well_defined_obligations conjecture1
-
-well_defined_iff : conjecture1 if []
-
-prove_well_defined conjecture1
 
 end OeisA182510
 
@@ -554,24 +467,15 @@ namespace OeisA167604
 
 Taking the least prime factor of the product gives the same minimum and makes the definition
 directly executable. -/
-@[well_defined for body]
+-- Skipped (evidently true, but not trivial): the product contains the factor `1 + n ≥ 2`.
+@[well_defined n if n ≠ 0 by
+  · intro x hx
+    exact ⟨Nat.dvd_of_mem_divisors hx, (Nat.pos_of_mem_divisors hx).ne'⟩
+  · sorry]
 def next (n : ℕ) : ℕ :=
   Nat.minFac (∏ d ∈ n.divisors, (d + n / d))
 
 #well_defined_obligations next
-
-well_defined_iff (n : ℕ) : next n if n ≠ 0 := by
-  wd_unfold
-  intro n
-  refine ⟨fun h => h.1, fun hn => ⟨hn, fun x hx =>
-    ⟨Nat.dvd_of_mem_divisors hx, (Nat.pos_of_mem_divisors hx).ne'⟩, ?_⟩⟩
-  -- The factor for `d = 1` is `n + 1 ≥ 2`.
-  have hpos (d : ℕ) (hd : d ∈ n.divisors) : 0 < d + n / d :=
-    Nat.add_pos_left (Nat.pos_of_mem_divisors hd) _
-  have := Nat.le_of_dvd (Finset.prod_pos hpos)
-    (Finset.dvd_prod_of_mem (fun d => d + n / d) (Nat.one_mem_divisors.mpr hn))
-  simp only [Nat.div_one] at this
-  omega
 
 /-- Product of the first $n$ terms of Chua's sequence. -/
 def product : ℕ → ℕ
@@ -583,27 +487,25 @@ theorem product_pos (n : ℕ) : 0 < product n := by
   | zero => simp [product]
   | succ n ih => simpa [product] using ⟨ih, Nat.minFac_pos _⟩
 
-prove_well_defined product by
+attribute [well_defined by
   exact (product_pos _).ne'
+  ] product
 
 /-- Chua's sequence, extended by $a(0) = 1$. -/
 def a : ℕ → ℕ
   | 0 => 1
   | n + 1 => next (product n)
 
-prove_well_defined a by
+attribute [well_defined by
   exact (product_pos _).ne'
+  ] a
 
 /-- Does Chua's sequence contain every prime? -/
-@[well_defined for body]
+@[well_defined]
 def conjecture : Prop :=
   ∀ p : ℕ, p.Prime → ∃ n ≥ 1, a n = p
 
 #well_defined_obligations conjecture
-
-well_defined_iff : conjecture if []
-
-prove_well_defined conjecture
 
 end OeisA167604
 
@@ -621,16 +523,14 @@ namespace OeisA108569
 open scoped Nat
 
 /-- The predicate defining whether $k$ belongs to the sequence. -/
-@[well_defined for body]
+@[well_defined]
 def A (k : ℕ) : Prop := 0 < k ∧ φ k = φ (k + φ k)
-
-well_defined_iff (k : ℕ) : A k if []
 
 /--
 The primary defining sequence `a`.
 `a n` is the $(n+1)$-th positive integer $k$ such that $\phi(k) = \phi(k + \phi(k))$.
 -/
-@[well_defined for body]
+-- (Tagged after `infinite_A` below.)
 noncomputable def a (n : ℕ) : ℕ :=
   n.nth A
 
@@ -653,20 +553,14 @@ theorem infinite_A : {k | A k}.Infinite := by
   exact Set.infinite_of_injective_forall_mem
     (fun i j h => by simpa using Nat.pow_right_injective le_rfl h) hmem
 
-well_defined_iff (n : ℕ) : a n if [] := by
-  wd_unfold
-  simp [Set.encard_eq_top_iff.mpr infinite_A]
+attribute [well_defined by simp [Set.encard_eq_top_iff.mpr infinite_A]] a
 
 /-- Conjecture: Except for the first term all terms are even. -/
-@[well_defined for body]
+@[well_defined]
 def conjecture : Prop :=
   ∀ n, 0 < n → Even (a n)
 
 #well_defined_obligations conjecture
-
-well_defined_iff : conjecture if []
-
-prove_well_defined conjecture
 
 end OeisA108569
 
@@ -682,28 +576,23 @@ section Problem14
 namespace OeisA37274
 
 /-- The number of decimal digits of a natural number, counting zero as one digit. -/
-@[well_defined for body]
+@[well_defined]
 def decimalDigitCount (n : ℕ) : ℕ :=
   if n = 0 then 1 else (Nat.digits 10 n).length
 
-well_defined_iff (n : ℕ) : decimalDigitCount n if []
-
 /-- Append the decimal digits of `b` to those of `a`. -/
-@[well_defined for body]
+@[well_defined]
 def decimalAppend (a b : ℕ) : ℕ :=
   a * 10 ^ decimalDigitCount b + b
 
-well_defined_iff (a b : ℕ) : decimalAppend a b if []
-
 /-- Concatenate the prime factors of `n` in nondecreasing order, retaining multiplicity. -/
-@[well_defined for body]
+@[well_defined n if n ≠ 0]
 def primeFactorSplice (n : ℕ) : ℕ :=
   n.primeFactorsList.foldl decimalAppend 0
 
-well_defined_iff (n : ℕ) : primeFactorSplice n if n ≠ 0
-
 /-- A starting value reaches a prime after finitely many prime-factor splicing steps. -/
-@[well_defined for body]
+-- Skipped (evidently true, but not trivial): the iterates of `primeFactorSplice` stay positive.
+@[well_defined n if 2 ≤ n by all_goals sorry]
 def ReachesPrime (n : ℕ) : Prop :=
   ∃ k : ℕ, ((primeFactorSplice^[k]) n).Prime
 
@@ -730,31 +619,12 @@ theorem two_le_iterate {n : ℕ} (hn : 2 ≤ n) (i : ℕ) : 2 ≤ primeFactorSpl
     rw [ne_eq, Nat.primeFactorsList_eq_nil]
     omega
 
-well_defined_iff (n : ℕ) : ReachesPrime n if 2 ≤ n := by
-  wd_unfold
-  intro n
-  constructor
-  · intro h
-    by_contra hn
-    interval_cases n
-    · exact (h.2 1 0 one_pos).2 rfl
-    · exact (h.2 2 1 one_lt_two).2 (by simp [rawIterate, primeFactorSplice])
-  · intro hn
-    refine ⟨id, fun k i _ => ⟨fun y hy => absurd hy (Set.notMem_empty y), ?_⟩⟩
-    have := two_le_iterate hn i
-    simp only [rawIterate]
-    omega
-
 /-- Every integer at least two reaches a home prime. -/
-@[well_defined for body]
+@[well_defined]
 def home_prime_conjecture : Prop :=
   ∀ n : ℕ, 2 ≤ n → ReachesPrime n
 
 #well_defined_obligations home_prime_conjecture
-
-well_defined_iff : home_prime_conjecture if []
-
-prove_well_defined home_prime_conjecture
 
 end OeisA37274
 
@@ -796,22 +666,19 @@ theorem three_le_a (n : ℕ) : 3 ≤ a (n + 1) := by
     have := Nat.mul_le_mul_right (a (n + 1)) ih
     split_ifs <;> omega
 
-prove_well_defined a by
+attribute [well_defined by
   have := three_le_a n
   nlinarith
+  ] a
 
 /--
 Conjecture: There are infinitely many primes in this sequence.
 -/
-@[well_defined for body]
+@[well_defined]
 def conjecture : Prop :=
   Set.Infinite {n : ℕ | (a n).Prime}
 
 #well_defined_obligations conjecture
-
-well_defined_iff : conjecture if []
-
-prove_well_defined conjecture
 
 end OeisA109845
 

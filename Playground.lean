@@ -6,15 +6,14 @@ import Mathlib
 
 Run `lake env lean Playground.lean` or open it in the editor and read the infoview.
 
-1. Patterns: `declare_well_defined … if …`
+1. Patterns for other modules: `declare_well_defined … if …`
 2. Inspecting conditions: `#well_defined`, `#well_defined_at`, `well_defined%`
-3. The attribute: `@[well_defined]`, `@[well_defined if …]`, argument names
-4. Inferring conditions: `@[well_defined for body]`, `declare_well_defined … for body`
-5. Simplifying conditions: `well_defined_iff`
-6. Certifying statements: `prove_well_defined`, `@[prove_well_defined]`
-7. What the checker understands: `∧`, `∨`, `if`, `match`, `∘`, functions as arguments, `DefinedAt`
-8. Proving obligations: the discharger, manual proofs, `wd_unfold`
-9. Options
+3. The attribute: `@[well_defined if …]` defines the conditions *and* checks them
+4. Theorems and statements: `@[well_defined]` checks the statement
+5. Proving obligations: the discharger, `by`, extending the discharger
+6. What the checker understands: `∧`, `∨`, `if`, `match`, recursion, `∘`, functions as arguments
+7. `DefinedAt` on function parameters
+8. Options and the linter
 -/
 
 set_option linter.unusedVariables false
@@ -24,8 +23,8 @@ open WellDefined
 
 /-! ## 1. Patterns: `declare_well_defined (xs) : pattern if [conditions]`
 
-A pattern says where a (Mathlib/core) function is well defined, i.e. where it does not return a
-junk value. Typical examples: division and subtraction on `ℕ`. -/
+A pattern says where a function of another module (Mathlib, core) is well defined, i.e. where it
+does not return a junk value. Patterns are trusted: nothing is checked. -/
 
 declare_well_defined (a b : ℕ) : a / b if [b ≠ 0]
 
@@ -37,13 +36,14 @@ declare_well_defined {α : Type*} [DivisionRing α] (a b : α) : a / b if b ≠ 
 
 -- Any function application can be a pattern.
 declare_well_defined (x : ℝ) : Real.log x if 0 < x
+declare_well_defined (x : ℝ) : Real.sqrt x if 0 ≤ x
 
 -- Patterns are matched through instances: a pattern on `Nat.mod` also covers `a % b`
 -- (`a % b` ~> `Mod.mod a b` ~> `Nat.mod a b`).
 declare_well_defined (x y : ℕ) : Nat.mod x y if y ≠ 0
 
--- `local` (and `scoped`) patterns, as for attributes. Here also: the most specific pattern wins
--- (the type `ℕ` is more specific than the type variable `α`).
+-- `local` (and `scoped`) patterns. Here also: the most specific pattern wins (the type `ℕ` is
+-- more specific than the type variable `α`).
 section
 local declare_well_defined {α : Type} [HPow α ℕ α] [OfNat α 0] (a : α) (n : ℕ) : a ^ n if a ≠ 0
 local declare_well_defined (a n : ℕ) : a ^ n if 0 < a
@@ -84,37 +84,57 @@ end
 example : well_defined% ((6 : ℕ) / 3) := by decide
 example (b : ℕ) (h : well_defined% (10 / b)) : 0 < b := Nat.pos_of_ne_zero h
 
-/-! ## 3. The attribute `@[well_defined …]` (for definitions of the current file)
+/-! ## 3. The attribute `@[well_defined if …]` (for declarations of the current file)
 
-`@[well_defined if [c₁, …]]` is the same as a `declare_well_defined` pattern for the definition
-applied to all its arguments. -/
+The tag does two things at once:
+1. it *defines* the conditions of the definition: uses have to establish them, and they are
+   exactly what the tag says (they only have to be sufficient, not necessary);
+2. it *checks* that the definition is well defined assuming them: the types of its parameters,
+   its result type, the conditions themselves and its value. On success, the certificate
+   `foo.well_defined` is added. -/
 
--- Conditions: uses of `safeDiv a b` have to establish `b ≠ 0`.
+-- `a / b` needs `b ≠ 0`, which is the condition: checked by `grind`.
 @[well_defined if b ≠ 0]
 def safeDiv (a b : ℕ) : ℕ := a / b
 
 #well_defined safeDiv
+#check safeDiv.well_defined
+
+-- `n - 1` needs `1 ≤ n`, which follows from `n ≠ 0`.
+@[well_defined if n ≠ 0]
+def subOne (n : ℕ) : ℕ := n - 1
 
 -- Several conditions; a condition may use the previous ones (`a - b` needs `b ≤ a`).
 @[well_defined if [b ≤ a, 0 < a - b]]
 def gap (a b : ℕ) : ℕ := a - b
 
-#well_defined gap
+-- Conditions that do not cover the value are rejected (they stay registered, so uses still
+-- have to establish them).
+/--
+error: could not prove that 'uncovered' is well defined assuming its conditions, unsolved obligations:
+b : ℕ
+⊢ b ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations uncovered` lists all obligations)
+-/
+#guard_msgs in
+@[well_defined if a < 100]
+def uncovered (a b : ℕ) : ℕ := a / b
 
--- `@[well_defined]` without conditions: reviewed and always well defined.
+-- `@[well_defined]` without conditions: always well defined, which is checked.
 @[well_defined]
-def double (n : ℕ) : ℕ := 2 * n
+def guardedDiv (a b : ℕ) : ℕ := if b = 0 then 0 else a / b
 
-#well_defined double
+#well_defined guardedDiv
 
--- Untagged definitions are also treated as always well defined (only their arguments are
--- checked at uses), but `#well_defined` says that nothing is known.
+-- Untagged definitions are treated as always well defined (only their arguments are checked at
+-- uses), but `#well_defined` says that nothing is known.
 def triple (n : ℕ) : ℕ := 3 * n
 
 #well_defined triple
 
--- Point-free definitions: name the explicit arguments (`_` skips one; it stays inaccessible).
-@[well_defined n if n ≠ 0]
+-- Point-free definitions: name the explicit arguments (`_` skips one). (`grind` does not prove
+-- the cast `(n : ℚ) ≠ 0`, hence the `by`; see section 5.)
+@[well_defined n if n ≠ 0 by exact_mod_cast h_wd]
 def recip : ℕ → ℚ := fun n => 1 / n
 
 @[well_defined _ d if d ≠ 0]
@@ -123,7 +143,7 @@ def divBy : ℕ → ℕ → ℕ := Nat.div
 #well_defined recip
 #well_defined divBy
 
--- `local` attributes work as usual.
+-- `local` attributes work as usual (for the conditions; the check is done once).
 section
 @[local well_defined if n ≠ 0]
 def localOnly (n : ℕ) : ℕ := n
@@ -131,125 +151,30 @@ def localOnly (n : ℕ) : ℕ := n
 end
 #well_defined localOnly
 
--- For definitions of other modules, use `declare_well_defined` (the attribute gives an error):
+-- Declarations of other modules cannot be tagged (use `declare_well_defined`):
 -- `attribute [well_defined if n ≠ 0] Nat.succ` fails.
 
--- `declare_well_defined` also takes section variables (only those occurring are used).
-section
-variable (k : ℕ)
-declare_well_defined : triple k if k < 1000
-end
+/-! ## 4. Theorems and statements
 
-#well_defined triple
+On a theorem, `@[well_defined]` checks the statement (not the proof): the types of the
+parameters and the result type, left to right, where each may only assume the hypotheses before
+it (and guards like `∧`, `→`, `if` inside it). -/
 
-/-! ## 4. Inferring conditions: `@[well_defined for body]`
-
-The definition is well defined exactly where its parameters' types, its result type and its body
-are. These obligations become a predicate `foo.WellDefinedAt`, which uses have to establish. -/
-
-@[well_defined for body]
-def avg (a b : ℕ) : ℕ := (a + b) / 2 + a / b
-
-#well_defined avg
-
--- Callers refer to the predicates (no blowup when definitions are stacked).
-@[well_defined for body]
-def avg2 (a b : ℕ) : ℕ := avg a b + avg b a
-
-#well_defined avg2
-
--- `if`-guards are taken into account.
-@[well_defined for body]
-def guardedDiv (a b : ℕ) : ℕ := if b = 0 then 0 else a / b
-
-#well_defined guardedDiv
-
--- `for body if [c]`: explicit conditions, which the body may assume.
-@[well_defined for body if [b ≠ 0, b ≤ a]]
-def subDiv (a b : ℕ) : ℕ := (a - b) / b
-
-#well_defined subDiv
-
--- For definitions of other modules: `declare_well_defined … for body`
--- (`Nat.lcm m n = m * n / Nat.gcd m n` in core).
-declare_well_defined (m n : ℕ) : Nat.lcm m n for body
-
-#well_defined Nat.lcm
-
--- Recursive definitions are rejected (state their conditions explicitly instead):
--- `@[well_defined for body] def r : ℕ → ℕ | 0 => 0 | k + 1 => 10 / k + r k` fails.
-
-/-! ## 5. Simplifying conditions: `well_defined_iff (xs) : f xs if [d] [:= proof]`
-
-Proves `f.WellDefinedAt xs ↔ d` (or, for explicit conditions, `conditions ↔ d`) and from then on
-uses `d`. Without a proof, `intros; (try wd_unfold); grind` is tried. -/
-
-well_defined_iff (a b : ℕ) : avg a b if b ≠ 0          -- proven by `grind`
-
-#well_defined avg
-#check avg.wellDefinedAt_iff
-
--- `if []`: always well defined.
-well_defined_iff (a b : ℕ) : guardedDiv a b if []
-
-#well_defined guardedDiv
-
--- The explicit conditions of `subDiv` cover its body.
-well_defined_iff (a b : ℕ) : subDiv a b if [b ≠ 0, b ≤ a]
-
-#well_defined subDiv
-
--- With an explicit proof.
-well_defined_iff (m n : ℕ) : Nat.lcm m n if m ≠ 0 ∨ n ≠ 0 := by
-  intro m n
-  unfold Nat.lcm.WellDefinedAt
-  simp [Nat.gcd_eq_zero_iff]
-  omega
-
-#well_defined Nat.lcm
-
--- `avg2` now refers to the simplified conditions of `avg`.
-#well_defined avg2
-well_defined_iff (a b : ℕ) : avg2 a b if [a ≠ 0, b ≠ 0]
-#well_defined avg2
-
--- Only true equivalences are accepted (`b ≠ 0` is not the same as `1 < b`).
-/--
-error: could not prove the equivalence automatically
-  ∀ (a b : ℕ), b ≠ 0 ↔ 1 < b
-provide a proof with `well_defined_iff … if … := proof`
--/
-#guard_msgs in
-well_defined_iff (a b : ℕ) : safeDiv a b if 1 < b
-
-/-! ## 6. Certifying statements: `prove_well_defined c [by tac]`
-
-Checks that the statement (or definition) `c` avoids junk values:
-* the types of the parameters and the result type, left to right: each may only assume the
-  hypotheses before it (and guards like `∧`, `→`, `if` inside it);
-* for a definition: its own conditions, and its value assuming them.
-
-On success, it adds the certificate `c.well_defined`. -/
-
+@[well_defined]
 theorem div_mul_le (a b : ℕ) (hb : b ≠ 0) : a / b * b ≤ a := Nat.div_mul_le_self a b
 
-prove_well_defined div_mul_le
-
 #check div_mul_le.well_defined
-#well_defined_status div_mul_le
 
 -- Junk is found: here `b = 0` is allowed.
-theorem div_mul_le' (a b : ℕ) : a / b * b ≤ a := Nat.div_mul_le_self a b
-
-#well_defined_obligations div_mul_le'
-
 /--
-error: could not prove that 'div_mul_le'' is well defined, unsolved obligations:
+error: could not prove that 'div_mul_le'' is well defined assuming its conditions, unsolved obligations:
 b : ℕ
 ⊢ b ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations div_mul_le'` lists all obligations)
 -/
 #guard_msgs in
-prove_well_defined div_mul_le'
+@[well_defined]
+theorem div_mul_le' (a b : ℕ) : a / b * b ≤ a := Nat.div_mul_le_self a b
 
 -- The order of hypotheses matters: a hypothesis may only use the earlier ones.
 theorem badOrder (a b : ℕ) (h : a / b = 1) (hb : b ≠ 0) : True := trivial
@@ -257,45 +182,56 @@ theorem badOrder (a b : ℕ) (h : a / b = 1) (hb : b ≠ 0) : True := trivial
 #well_defined_obligations badOrder
 
 -- Uses of tagged definitions have to establish their conditions.
-theorem avg_le (a b : ℕ) (hb : 0 < b) : avg a b ≤ 2 * a + b := by
-  unfold avg; have := Nat.div_le_self (a + b) 2; have := Nat.div_le_self a b; omega
+@[well_defined]
+theorem safeDiv_le (a b : ℕ) (hb : 0 < b) : safeDiv a b ≤ a := Nat.div_le_self a b
 
-prove_well_defined avg_le
-
-/-! Conjectures stated as definitions `def X : Prop := …`: `prove_well_defined` checks the value
-(the statement). The convention used in `WellDefinedConjectures`: `@[well_defined for body]`, then
-`well_defined_iff : X if []` (proving that the statement has no junk), then `prove_well_defined`. -/
-
--- Is every number `n > 1` the sum of `n / 2` and `n - n / 2`? (A silly "conjecture".)
-@[well_defined for body]
+-- Conjectures stated as definitions `def X : Prop := …`: the value (the statement) is checked.
+@[well_defined]
 def silly : Prop := ∀ n : ℕ, 1 < n → n = n / 2 + (n - n / 2)
 
-#well_defined_obligations silly
+/-! ## 5. Proving obligations
 
-well_defined_iff : silly if []
+The discharger `wd_discharger` (`grind`) is tried on every obligation. The remaining ones are
+proven by the tactic after `by`, like `decreasing_by`: it runs on all remaining goals, which live
+in the context in which they arise (the conditions are `h_wd`, or `h_wd_1`, `h_wd_2`, … for
+several). -/
 
-prove_well_defined silly
+def Good (b : ℕ) : Prop := b ≠ 0
 
--- The attribute form `@[prove_well_defined]`.
-@[prove_well_defined]
-theorem log_pos' (x : ℝ) (hx : 1 < x) : 0 < Real.log x := Real.log_pos hx
+-- `#well_defined_obligations` lists the obligations (✓: closed by the discharger).
+@[well_defined if Good b by exact h_wd]
+def goodDiv (a b : ℕ) : ℕ := a / b
 
--- Definitions: the value may assume the definition's conditions.
-@[well_defined if b ≠ 0, prove_well_defined]
-def safeDiv2 (a b : ℕ) : ℕ := a / b
+#well_defined_obligations goodDiv
 
--- Certificates become out of date when the patterns change.
-theorem mod_one' (a : ℕ) : a % 1 = 0 := Nat.mod_one a
+-- Several remaining goals; switch the discharger off to prove everything by hand.
+set_option well_defined.autoDischarge false in
+@[well_defined if [b ≠ 0, b ≤ a] by
+  · exact h_wd_2
+  · exact h_wd_1]
+def subDiv (a b : ℕ) : ℕ := (a - b) / b
 
-prove_well_defined mod_one'
-#well_defined_status mod_one'
+-- Tagging after the fact, e.g. when the proof needs lemmas about the definition itself.
+def Pos (n : ℕ) : Prop := 0 < n
+def posDiv (a b : ℕ) : ℕ := a / b
+theorem Pos.ne_zero {n : ℕ} (h : Pos n) : n ≠ 0 := Nat.pos_iff_ne_zero.mp h
+attribute [well_defined if Pos b by exact h_wd.ne_zero] posDiv
 
-section
-local declare_well_defined (a b : ℕ) : a % b if b ≠ 1   -- a (silly) new pattern for `%`
-#well_defined_status mod_one'
-end
+-- `sorry` for evidently true but hard obligations (it shows up in `#print axioms`).
+@[well_defined if Good b by sorry]
+def sorryDiv (a b : ℕ) : ℕ := a / b
 
-/-! ## 7. What the checker understands -/
+#print axioms sorryDiv.well_defined
+
+-- The discharger can be extended with `macro_rules` (alternatives are tried in turn).
+theorem pos_div (a b : ℕ) (h : Pos b) : a / b ≤ a := Nat.div_le_self _ _
+
+#well_defined_obligations pos_div                  -- ✗: `grind` does not unfold `Pos`
+macro_rules | `(tactic| wd_discharger) => `(tactic| (unfold Pos at *; omega))
+#well_defined_obligations pos_div                  -- ✓
+attribute [well_defined] pos_div
+
+/-! ## 6. What the checker understands -/
 
 -- `∧`: the right side may assume the left one. `∨`: the right side may assume the left is false.
 def and_ok (a b : ℕ) : Prop := b ≠ 0 ∧ a / b ≤ a
@@ -322,7 +258,6 @@ def sumDivs (n b : ℕ) : ℕ :=
   match n with
   | 0 => 0
   | k + 1 => k / b + sumDivs k b
-prove_well_defined sumDivs
 
 -- Untagged definitions count as total: only their arguments are checked ...
 def junky (x : ℕ) : ℕ := 10 / x
@@ -342,83 +277,53 @@ theorem map_ok : ([1, 2].map (10 / ·)).length = 2 := rfl
 #well_defined_obligations map_ok
 
 -- Applied compositions are checked pointwise.
+@[well_defined]
 theorem comp_ok (b : ℕ) (hb : b ≠ 0) : ((· / b) ∘ (· + 1)) 3 = 4 / b := rfl
-prove_well_defined comp_ok
 
 -- The conditions themselves have to be well defined (each may assume the previous ones).
-@[well_defined if [0 < 10 / d]]
-def badCond (d : ℕ) : ℕ := d
-theorem uses_badCond (d : ℕ) : badCond d = d := rfl
-#well_defined_obligations uses_badCond
+#well_defined_obligations safeDiv   -- nothing to check for `b ≠ 0`
+@[well_defined if [d ≠ 0, 0 < 10 / d]]
+def goodCond (d : ℕ) : ℕ := d
 
--- Types are checked too: a dependent type must not use junk.
-@[well_defined if n ≠ 0]
+-- Types are checked too, before any condition is established.
 def dep (n : ℕ) : Fin (10 / n + 1) := 0
 #well_defined_obligations dep
 
-/-! ## 8. Proving obligations
+/-! ## 7. `DefinedAt` on function parameters
 
-By default the discharger `wd_discharger` (`grind`, also after `wd_unfold`) is tried on every
-obligation; the rest can be proven by hand, in the order listed by `#well_defined_obligations`. -/
+The conditions of a definition may constrain a function parameter `f` with `DefinedAt f x`: the
+value may then only apply `f` where this holds, and uses replace `DefinedAt f x` by the
+conditions of the function passed. Unconstrained function parameters are assumed to be total. -/
 
-def Good (b : ℕ) : Prop := b ≠ 0
+@[well_defined if ∀ x ∈ s, DefinedAt f x]
+def InjOn' {α β : Type*} (f : α → β) (s : Set α) : Prop :=
+  ∀ ⦃x₁ : α⦄, x₁ ∈ s → ∀ ⦃x₂ : α⦄, x₂ ∈ s → f x₁ = f x₂ → x₁ = x₂
 
-theorem good_div (a b : ℕ) (h : Good b) : a / b ≤ a := Nat.div_le_self _ _
+-- `Real.sqrt` is only well defined on `[0, ∞)`, which is all that `InjOn'` needs here ...
+@[well_defined]
+theorem sqrt_injOn : InjOn' Real.sqrt (Set.Ici 0) := fun _ hx _ hy h => (Real.sqrt_inj hx hy).1 h
 
-#well_defined_obligations good_div
-prove_well_defined good_div by exact h
+-- ... while `Set.InjOn` (untagged) needs it everywhere.
+#well_defined_obligations Set.InjOn
+theorem sqrt_injOn' : Set.InjOn Real.sqrt (Set.Ici 0) := fun _ hx _ hy h => (Real.sqrt_inj hx hy).1 h
+#well_defined_obligations sqrt_injOn'
 
--- Switch the discharger off to prove everything manually.
-theorem two_obls (a b c : ℕ) (hb : b ≠ 0) (hc : c ≤ a) : a / b + (a - c) ≤ 2 * a := by
-  have := Nat.div_le_self a b; omega
+-- Applying `f` outside of the stated domain is rejected.
+#well_defined_obligations InjOn'
 
-set_option well_defined.autoDischarge false in
-#well_defined_obligations two_obls      -- `·`: not attempted
+/-! ## 8. Options and the linter -/
 
-set_option well_defined.autoDischarge false in
-prove_well_defined two_obls by
-  · exact hb
-  · exact hc
-
--- `wd_unfold` unfolds the generated predicates `foo.WellDefinedAt`.
-@[well_defined for body]
-def half (n : ℕ) : ℕ := n / 2 + n / (n + 1)
-
-example (n : ℕ) : half.WellDefinedAt n := by
-  wd_unfold
-  omega
-
--- The discharger can be extended with `macro_rules` (alternatives are tried in turn).
-def Pos (n : ℕ) : Prop := 0 < n
-theorem pos_div (a b : ℕ) (h : Pos b) : a / b ≤ a := Nat.div_le_self _ _
-
-#well_defined_obligations pos_div                  -- ✗: `grind` does not unfold `Pos`
-macro_rules | `(tactic| wd_discharger) => `(tactic| (unfold Pos at *; omega))
-#well_defined_obligations pos_div                  -- ✓
-prove_well_defined pos_div
-
-/-! ## 9. Options -/
-
--- `well_defined.checkValues false`: only the parameters and the type are checked, not the value.
-def conj : Prop := ∀ n : ℕ, 10 / n = 2
+-- `well_defined.checkValues false`: the value is not checked, so the conditions are trusted to
+-- cover it. The linter `linter.wellDefined.uncheckedValue` warns about this.
 set_option well_defined.checkValues false in
-#well_defined_obligations conj
-#well_defined_obligations conj
+@[well_defined]
+def trusted (a b : ℕ) : ℕ := a / b
 
--- `well_defined.pruneContext false`: keep unrelated binders and hypotheses.
+-- `well_defined.pruneContext false`: keep unrelated binders and hypotheses in the obligations.
 theorem prune (a b c : ℕ) (hc : c = 1) (h : b ≠ 0) : a / b ≤ a := Nat.div_le_self _ _
 #well_defined_obligations prune
 set_option well_defined.pruneContext false in
 #well_defined_obligations prune
 
--- `well_defined.forBodyAutoDischarge true`: `for body` drops the obligations the discharger
--- proves (off by default, so that the predicate is exactly what the code shows).
-set_option well_defined.forBodyAutoDischarge true in
-@[well_defined for body]
-def half' (n : ℕ) : ℕ := n / 2 + n / (n + 1)
-#well_defined half
-#well_defined half'
-
--- `well_defined.unfoldDepth` (how deep `wd_unfold` unfolds, default 8) and
--- `well_defined.maxConditionDepth` (how deeply conditions of conditions are checked, default 8)
--- are rarely needed.
+-- `well_defined.autoDischarge false` (see above) and `well_defined.maxConditionDepth` (how
+-- deeply conditions of conditions are checked, default 8) are rarely needed.

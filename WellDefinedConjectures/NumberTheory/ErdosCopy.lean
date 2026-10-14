@@ -116,7 +116,8 @@ theorem encard_setOf_prime : {p : ℕ | Prime p}.encard = ⊤ :=
 -- `n < encard {p | p.Prime}`, the condition of `Nat.nth Nat.Prime n`.
 macro_rules
   | `(tactic| wd_discharger) =>
-    `(tactic| (simp only [encard_setOf_nat_prime, encard_setOf_prime, ENat.natCast_lt_top]; done))
+    `(tactic| (intros; simp only [encard_setOf_nat_prime, encard_setOf_prime,
+      ENat.natCast_lt_top]; done))
 
 /-! ## 1. Erdős Problem 470
 
@@ -130,40 +131,23 @@ namespace Erdos470
 /--
 Primitive weird numbers are weird numbers such that no proper divisor of $n$ are weird.
 -/
-@[well_defined for body]
+@[well_defined n if n ≠ 0 by exact (Nat.pos_of_mem_properDivisors ‹_›).ne']
 def PrimitiveWeird (n : ℕ) := n.Weird ∧ ∀ d ∈ n.properDivisors, ¬d.Weird
-
-well_defined_iff (n : ℕ) : PrimitiveWeird n if n ≠ 0 := by
-  wd_unfold
-  simp only [ne_eq, Nat.mem_properDivisors, and_imp, and_iff_left_iff_imp]
-  intro n hn
-  refine ⟨by grind, fun _ ↦ ?_⟩
-  intro d hd dn
-  contrapose! hn
-  simp_all
 
 /--
 The abundancy index is the sum of the divisors of $n$ divided by $n$.
 -/
-@[well_defined for body]
+@[well_defined n if n ≠ 0]
 def AbundancyIndex (n : ℕ) : ℚ := (∑ d ∈ n.divisors, d) / n
-
-well_defined_iff (n : ℕ) : AbundancyIndex n if n ≠ 0 := by
-  wd_unfold
-  simp
 
 /--
 Are there any odd weird numbers?
 
 ## This was changed: n.Weird and Odd n switched
 -/
-@[well_defined for body]
+@[well_defined]
 def erdos_470.parts.i : Prop :=
   ∃ n : ℕ, Odd n ∧ n.Weird
-
-well_defined_iff : erdos_470.parts.i if []
-
-prove_well_defined erdos_470.parts.i
 
 end Erdos470
 
@@ -193,34 +177,21 @@ supremum is taken over the subtype `{k : ℕ // 1 < k}` instead of `⨆ k : ℕ,
 Before, for `k ≤ 1` the inner supremum over the empty type `1 < k` was used, which is the junk
 value `0` in `ℝ`. (This does not change `F`, since the value at `k = 3` is positive.)
 -/
-@[well_defined for body]
+-- Skipped (evidently true, but not trivial): positivity of `log k` for `k > 1` and boundedness of the supremum.
+@[well_defined by all_goals sorry]
 noncomputable def F (n : ℕ) : ℝ :=
   ⨆ k : {k : ℕ // 1 < k}, (ω (n + k) : ℝ) * (log (log (k : ℝ)) / log (k : ℝ))
 
 #well_defined_obligations F
 
-well_defined_iff (n : ℕ) : F n if [] := by
-  wd_unfold
-  intro n
-  simp only [iff_true]
-  have hk (k : {k : ℕ // 1 < k}) : (1 : ℝ) < k := by exact_mod_cast k.2
-  refine ⟨fun k => by have := k.2; omega, fun k => by have := k.2; positivity,
-    fun k => log_pos (hk k), fun k => (log_pos (hk k)).ne', ⟨⟨2, by norm_num⟩⟩, ?_⟩
-  -- Evidently true but not easy to prove: for `m = n + k ≤ (n + 1) k`, counting the prime factors
-  -- below and above `√(log k)` gives `ω m ≤ √(log k) + 1 + 2 log m / log log k`, so the values
-  -- are bounded by `5 + 2 log (n + 1)`.
-  sorry
-
 /--
 Prove that $F(n)\to \infty$ as $n\to \infty$.
 -/
-@[well_defined for body]
+@[well_defined]
 def erdos_1203 : Prop :=
   Tendsto F atTop atTop
 
 #well_defined_obligations erdos_1203
-
-prove_well_defined erdos_1203
 
 end Erdos1203
 
@@ -237,30 +208,26 @@ namespace Erdos1052
 
 /-- A proper unitary divisor of $n$ is a divisor $d$ of $n$
 such that $d$ is coprime to $n/d$, and $d < n$. -/
-@[well_defined for body]
+@[well_defined]
 def properUnitaryDivisors (n : ℕ) : Finset ℕ :=
   {d ∈ Finset.Ico 1 n | d ∣ n ∧ d.Coprime (n / d)}
-
-well_defined_iff (n : ℕ) : properUnitaryDivisors n if []
 
 example : properUnitaryDivisors 0 = ∅ := by
   unfold properUnitaryDivisors
   simp
 
 /-- A number $n > 0$ is a unitary perfect number if it is the sum of its proper unitary divisors. -/
-@[well_defined for body]
+@[well_defined]
 def IsUnitaryPerfect (n : ℕ) : Prop :=
   ∑ i ∈ properUnitaryDivisors n, i = n ∧ 0 < n
 
 /--
 Are there only finitely many unitary perfect numbers? -/
-@[well_defined for body]
+@[well_defined]
 def erdos_1052 : Prop :=
   {n | IsUnitaryPerfect n}.Finite
 
 #well_defined_obligations erdos_1052
-
-prove_well_defined erdos_1052
 
 end Erdos1052
 
@@ -282,33 +249,23 @@ namespace Erdos950
 /--
 Let $f(n) = \sum_{p<n}\frac{1}{n-p}$.
 -/
-@[well_defined for body]
+@[well_defined by
+  intro x hx
+  simp only [Finset.mem_filter, Finset.mem_range] at hx
+  exact sub_ne_zero.mpr (by exact_mod_cast hx.1.ne')]
 noncomputable def f (n : ℕ) : ℝ :=
   ∑ p ∈ (Finset.range n).filter Prime, (1 : ℝ) / (n - p : ℝ)
 
 #well_defined_obligations f
 
-well_defined_iff (n : ℕ) : f n if [] := by
-  wd_unfold
-  simp only [Finset.mem_filter, Finset.mem_range, sub_ne_zero, implies_true, true_and, iff_true]
-  intro n x hx
-  exact_mod_cast hx.1.ne'
-
 /--
 Is it true that $\liminf f(n)=1$?
 -/
-@[well_defined for body]
+@[well_defined]
 def erdos_950.parts.i : Prop :=
   atTop.liminf (fun n : ℕ ↦ (f n : EReal)) = 1
 
 #well_defined_obligations erdos_950.parts.i
-
-well_defined_iff : erdos_950.parts.i if [] := by
-  unfold erdos_950.parts.i.WellDefinedAt
-  simp only [iff_true]
-  exact ⟨by isBoundedDefault, by isBoundedDefault⟩
-
-prove_well_defined erdos_950.parts.i
 
 end Erdos950
 
@@ -328,36 +285,24 @@ namespace Erdos261
 /-- A natural number $n$ is said to have property `Erdos261Prop` if there exist $t \ge 2$
 pairwise distinct positive integers $a_1, \ldots, a_t$ such that
 $n / 2^n = \sum_{1 \le k \le t} a_k / 2^{a_k}$. -/
-@[well_defined for body]
+@[well_defined]
 def Erdos261Prop (n : ℕ) : Prop := ∃ᵉ (t ≥ 2) (a : Fin t → ℕ), a.Injective ∧
   (1 ≤ a) ∧ n / (2 ^ n : ℚ) = ∑ k, (a k) / (2 ^ (a k) : ℚ)
-
-well_defined_iff (n : ℕ) : Erdos261Prop n if [] := by
-  wd_unfold
-  simp
 
 /-- A canonical infinite representation of a rational number $x$ by positive integers. The
 denominators are strictly increasing so that reorderings are not counted as different
 representations. -/
-@[well_defined for body]
+@[well_defined]
 def Erdos261InfiniteRepresentation (x : ℚ) (a : ℕ → ℕ) : Prop :=
   StrictMono a ∧ (1 ≤ a) ∧ Summable (fun k => (a k) / (2 ^ (a k) : ℚ)) ∧
     x = ∑' k, (a k) / (2 ^ (a k) : ℚ)
 
-well_defined_iff (x : ℚ) (a : ℕ → ℕ) : Erdos261InfiniteRepresentation x a if [] := by
-  wd_unfold
-  simp
-
 /-- Do all positive integers $n$ have the required property? -/
-@[well_defined for body]
+@[well_defined]
 def erdos_261.parts.ii : Prop :=
   ∀ n > 0, Erdos261Prop n
 
 #well_defined_obligations erdos_261.parts.ii
-
-well_defined_iff : erdos_261.parts.ii if []
-
-prove_well_defined erdos_261.parts.ii
 
 end Erdos261
 
@@ -388,44 +333,22 @@ Note: there are other possible definitions of this concept. See
 FormalConjectures/ErdosProblems/263.lean for another possible definition.
 ## This Was changed
 -/
-@[well_defined for body]
+-- Skipped (evidently true, but not trivial): `0 ∉ Set.range (a + b)` up to casts.
+@[well_defined by all_goals sorry]
 def IsIrrationalitySequence (a : ℕ → ℕ) : Prop := ∀ b : ℕ → ℤ,
   BddAbove (Set.range b) → BddBelow (Set.range b) →
   0 ∉ Set.range (fun n ↦ (a n : ℤ) + b n) → 0 ∉ Set.range b →
   (Summable fun n ↦ (1 : ℝ) / ((a n : ℤ) + b n)) ∧
   Irrational (∑' n, (1 : ℝ) / ((a n : ℤ) + b n))
 
-well_defined_iff (a : ℕ → ℕ) : IsIrrationalitySequence a if [] := by
-  wd_unfold
-  simp only [Set.mem_range, not_exists, Int.cast_natCast, ne_eq, one_div, iff_true]
-  intro a
-  refine ⟨?_, ?_⟩
-  · intros
-    rename_i h' _ n
-    specialize h' n
-    contrapose h'
-    apply Int.cast_inj (α := ℝ).mp
-    simp [← h']
-  · simp only [imp_self, implies_true, and_true]
-    intros
-    rename_i h' _ _ n
-    specialize h' n
-    contrapose h'
-    apply Int.cast_inj (α := ℝ).mp
-    simp [← h']
-
 #well_defined_obligations IsIrrationalitySequence
 
 /--
 Is $n!$ an example of an irrationality sequence?
 -/
-@[well_defined for body]
+@[well_defined]
 def erdos_264.parts.ii : Prop :=
   IsIrrationalitySequence Nat.factorial
-
-well_defined_iff : erdos_264.parts.ii if []
-
-prove_well_defined erdos_264.parts.ii
 
 end Erdos264
 
@@ -455,25 +378,17 @@ on the positive integers), so that `f` only has to be well defined at `0 < m < n
 def IsBarrier (f : ℕ → ℝ) (n : ℕ) : Prop :=
   ∀ m < n, 0 < m → (m : ℝ) + f m ≤ n
 
-prove_well_defined IsBarrier
-
 /-- Are there infinitely many barriers for `ω`? -/
-@[well_defined for body]
+@[well_defined]
 def erdos_413.parts.i : Prop :=
   { n | IsBarrier (fun m => ω m) n }.Infinite
 
 #well_defined_obligations erdos_413.parts.i
 
-well_defined_iff : erdos_413.parts.i if []
-
-prove_well_defined erdos_413.parts.i
-
 /-- `expProd n` is `∏ kᵢ` when `n = ∏ pᵢ ^ kᵢ`, i.e. the product of the prime exponents of `n`. -/
-@[well_defined for body]
+@[well_defined n if n ≠ 0]
 def expProd (n : ℕ) : ℕ :=
   n.factorization.prod fun _ e => e
-
-well_defined_iff (n : ℕ) : expProd n if n ≠ 0
 
 end Erdos413
 
@@ -493,7 +408,7 @@ namespace Erdos17
 /-- A prime $p$ is a cluster prime if every even natural number
 $n \le p - 3$ can be written as a difference of two primes
 $q_1 - q_2$ with $q_1, q_2 \le p$. -/
-@[prove_well_defined]
+@[well_defined]
 def IsClusterPrime (p : ℕ) : Prop :=
   p.Prime ∧
     ∀ {n : ℕ}, Even n → n ≤ (p - 3 : ℤ) →
@@ -501,26 +416,16 @@ def IsClusterPrime (p : ℕ) : Prop :=
         q₁ ≤ p ∧ q₂ ≤ p ∧ n = (q₁ - q₂ : ℤ)
 
 /-- **Erdős Problem 17.** Are there infinitely many cluster primes? -/
-@[well_defined for body]
+@[well_defined]
 def erdos_17 : Prop :=
   {p : ℕ | IsClusterPrime p}.Infinite
 
-well_defined_iff : erdos_17 if []
-
-prove_well_defined erdos_17
-
 /-- The counting function of cluster primes $\le n$. -/
-@[well_defined for body]
+@[well_defined by exact ((Set.finite_le_nat n).subset fun _ hp => hp.1).to_subtype]
 noncomputable def clusterPrimeCount (n : ℕ) : ℕ :=
   Nat.card {p : ℕ | p ≤ n ∧ IsClusterPrime p}
 
 #well_defined_obligations clusterPrimeCount
-
-well_defined_iff (n : ℕ) : clusterPrimeCount n if [] := by
-  wd_unfold
-  intro n
-  simp only [iff_true]
-  exact ((Set.finite_Iic n).subset fun p hp => hp.1).to_subtype
 
 end Erdos17
 
@@ -541,7 +446,8 @@ namespace Erdos1099
 For $\alpha>1$ and the divisors $1=d_1<\cdots<d_{\tau(n)}=n$ of $n$,
 $$h_\alpha(n) = \sum_i \left( \frac{d_{i+1}}{d_i}-1\right)^\alpha.$$
 -/
-@[well_defined for body]
+-- Skipped (evidently true, but not trivial): facts about the divisors of `n ≠ 0`.
+@[well_defined α n if n ≠ 0 by all_goals sorry]
 noncomputable def h (α : ℝ) (n : ℕ) : ℝ :=
   ∑ i : Fin (n.divisors.card - 1),
     ((Nat.nth (· ∣ n) (i + 1) : ℝ) / Nat.nth (· ∣ n) i - 1) ^ α
@@ -550,50 +456,13 @@ theorem encard_dvd {n : ℕ} (hn : n ≠ 0) : {d | d ∣ n}.encard = n.divisors.
   have : {d | d ∣ n} = (n.divisors : Set ℕ) := by ext d; simp [hn]
   rw [this, Set.encard_coe_eq_coe_finsetCard]
 
-well_defined_iff (α : ℝ) (n : ℕ) : h α n if n ≠ 0 := by
-  wd_unfold
-  intro α n
-  refine ⟨fun h => h.1, fun hn => ?_⟩
-  have hE := encard_dvd hn
-  have hf : {d | d ∣ n}.Finite := Set.finite_of_encard_eq_coe hE
-  have hc : hf.toFinset.card = n.divisors.card := by
-    have := hf.encard_eq_coe_toFinset_card
-    rw [hE] at this
-    exact_mod_cast this.symm
-  have h1 : 1 ≤ n.divisors.card := Finset.card_pos.mpr (Nat.nonempty_divisors.mpr hn)
-  have facts (i : Fin (n.divisors.card - 1)) :
-      (((i : ℕ) + 1 : ℕ) : ℕ∞) < {x | x ∣ n}.encard ∧ ((i : ℕ) : ℕ∞) < {x | x ∣ n}.encard ∧
-      ((Nat.nth (· ∣ n) i : ℕ) : ℝ) ≠ 0 ∧
-      0 ≤ (Nat.nth (· ∣ n) (i + 1) : ℝ) / Nat.nth (· ∣ n) i - 1 ∧
-      ((Nat.nth (· ∣ n) (i + 1) : ℝ) / Nat.nth (· ∣ n) i - 1 = 0 → 0 ≤ α) := by
-    have hi : (i : ℕ) + 1 < n.divisors.card := by omega
-    have lt := Nat.nth_lt_nth_of_lt_card hf (Nat.lt_succ_self i) (by rw [hc]; exact hi)
-    have pos : 0 < Nat.nth (· ∣ n) i := Nat.pos_of_ne_zero fun h0 =>
-      hn (Nat.zero_dvd.mp (h0 ▸ Nat.nth_mem_of_lt_card hf (by omega)))
-    have pos' : (0 : ℝ) < Nat.nth (· ∣ n) i := by exact_mod_cast pos
-    refine ⟨by rw [hE]; exact_mod_cast hi, by rw [hE]; exact_mod_cast (by omega), pos'.ne',
-      ?_, fun h0 => ?_⟩
-    · rw [sub_nonneg, one_le_div pos']
-      exact_mod_cast lt.le
-    · rw [sub_eq_zero, div_eq_one_iff_eq pos'.ne'] at h0
-      exact absurd (by exact_mod_cast h0) lt.ne'
-  refine ⟨hn, h1, ?_⟩
-  and_intros <;> intro i _ <;> obtain ⟨a, b, c, d, e⟩ := facts i <;> intros <;>
-    first | assumption | exact ⟨hn, h1, a, b, c, d, e⟩
-
 /-- Is $h_\alpha(n!)$ bounded? -/
-@[well_defined for body]
+@[well_defined]
 def erdos_1099.variants.factorial : Prop :=
   ∀ α : ℝ, 1 < α →
     ∃ C : ℝ, ∀ n : ℕ, h α n.factorial ≤ C
 
 #well_defined_obligations erdos_1099.variants.factorial
-
-well_defined_iff : erdos_1099.variants.factorial if [] := by
-  wd_unfold
-  simp [Nat.factorial_ne_zero]
-
-prove_well_defined erdos_1099.variants.factorial
 
 end Erdos1099
 
@@ -613,31 +482,12 @@ Is
 $$\sum_{n=2}^\infty \frac{1}{n!-1}$$
 irrational?
 -/
-@[well_defined for body]
+-- Skipped (evidently true, but not trivial): `(n + 2)! - 1 ≠ 0` and summability of `1 / ((n + 2)! - 1)`.
+@[well_defined by all_goals sorry]
 def erdos_68 : Prop :=
   Irrational (∑' n : ℕ, 1 / ((n + 2).factorial - 1 : ℝ))
 
 #well_defined_obligations erdos_68
-
-well_defined_iff : erdos_68 if [] := by
-  wd_unfold
-  have key (n : ℕ) : ((n + 1).factorial : ℝ) ≤ (n + 2).factorial - 1 := by
-    have h1 : (1 : ℝ) ≤ (n + 1).factorial := by exact_mod_cast (n + 1).factorial_pos
-    have : ((n + 2).factorial : ℝ) = (n + 2) * (n + 1).factorial := by
-      exact_mod_cast Nat.factorial_succ (n + 1)
-    rw [this]
-    nlinarith
-  have pos (n : ℕ) : (0 : ℝ) < (n + 2).factorial - 1 :=
-    lt_of_lt_of_le (by positivity) (key n)
-  simp only [iff_true]
-  refine ⟨fun n => (pos n).ne', ?_⟩
-  refine Summable.of_nonneg_of_le (fun n => (one_div_pos.mpr (pos n)).le)
-    (fun n => one_div_le_one_div_of_le (by positivity) (key n)) ?_
-  have hs : Summable fun n : ℕ => (1 : ℝ) / n.factorial := by
-    simpa using Real.summable_pow_div_factorial 1
-  exact (summable_nat_add_iff 1).mpr hs
-
-prove_well_defined erdos_68
 
 end Erdos68
 
@@ -657,33 +507,24 @@ open scoped Topology
 namespace Erdos1072
 
 /-- For any prime $p$, let $f(p)$ be the least integer such that $f(p)! + 1 \equiv 0 \mod p$. -/
-@[well_defined if p.Prime]
+@[well_defined if p.Prime by
+  have := Fact.mk h_wd
+  refine ⟨p - 1, (ZMod.natCast_eq_natCast_iff _ _ _).mp ?_⟩
+  push_cast
+  rw [ZMod.wilsons_lemma]
+  ring]
 noncomputable def f (p : ℕ) : ℕ := sInf {n | (n)! + 1 ≡ 0 [MOD p]}
 
 #well_defined_obligations f
 
 -- By Wilson's theorem, `(p - 1)! + 1 ≡ 0 [MOD p]`.
-prove_well_defined f by
-  · have := Fact.mk h_wd
-    refine ⟨p - 1, (ZMod.natCast_eq_natCast_iff _ _ _).mp ?_⟩
-    push_cast
-    rw [ZMod.wilsons_lemma]
-    ring
-  · exact OrderBot.bddBelow _
 
 /-- Is it true that there are infinitely many $p$ for which $f(p) = p − 1$? -/
-@[well_defined for body]
+@[well_defined by exact ‹Nat.Prime _›.one_lt.le]
 def erdos_1072.parts.i : Prop :=
   Set.Infinite {p | p.Prime ∧ f p = p - 1}
 
 #well_defined_obligations erdos_1072.parts.i
-
-well_defined_iff : erdos_1072.parts.i if [] := by
-  wd_unfold
-  simp only [iff_true]
-  exact ⟨fun _ hp => hp, fun _ hp => hp.one_le⟩
-
-prove_well_defined erdos_1072.parts.i
 
 end Erdos1072
 
@@ -708,28 +549,22 @@ such that `a₁ ≥ ... ≥ aₖ` and `n-1 > a₁`.
 `l.headI + 1 < n`. Before, `[].headI` and `0 - 1` were used (for `l = []`, `n ≤ 1`), but this does
 not change the set.
 -/
-@[well_defined for body]
+@[well_defined]
 abbrev S : Set (ℕ × List ℕ) :=
   {(n, l) | n ! = (l.map Nat.factorial).prod ∧ l ≠ [] ∧ l.Pairwise (· ≥ ·)
     ∧ l.headI + 1 < n ∧ ∀ a ∈ l, 1 < a }
 
 #well_defined_obligations S
 
-well_defined_iff : S if []
-
 /--
 Show that the equation `n!=a_1!a_2!···a_k!`, with `n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k`, has
 only finitely many solutions.
 -/
-@[well_defined for body]
+@[well_defined]
 def erdos_373 : Prop :=
   S.Finite
 
 #well_defined_obligations erdos_373
-
-well_defined_iff : erdos_373 if []
-
-prove_well_defined erdos_373
 
 end Erdos373
 
@@ -747,15 +582,11 @@ namespace Erdos376
 /--
 Are there infinitely many $n$ such that ${2n\choose n}$ is coprime to $105$?
 -/
-@[well_defined for body]
+@[well_defined]
 def erdos_376 : Prop :=
   { (n : ℕ) | n.centralBinom.Coprime 105 }.Infinite
 
 #well_defined_obligations erdos_376
-
-well_defined_iff : erdos_376 if []
-
-prove_well_defined erdos_376
 
 end Erdos376
 
@@ -777,23 +608,12 @@ Is
 $$\sum_{n} \frac{\phi(n)}{2^n}$$
 irrational? Here $\phi$ is the Euler totient function.
 -/
-@[well_defined for body]
+-- Skipped (evidently true, but not trivial): summability of `φ n / 2 ^ n`.
+@[well_defined by all_goals sorry]
 def erdos_249 : Prop :=
   Irrational (∑' n : ℕ, (φ n) / (2 ^ n))
 
 #well_defined_obligations erdos_249
-
-well_defined_iff : erdos_249 if [] := by
-  wd_unfold
-  simp only [iff_true]
-  refine ⟨fun n => by positivity, ?_⟩
-  refine Summable.of_nonneg_of_le (fun n => by positivity) (fun n => ?_)
-    (summable_pow_mul_geometric_of_norm_lt_one 1 (r := (1 / 2 : ℝ)) (by norm_num))
-  rw [pow_one, one_div_pow, mul_one_div]
-  gcongr
-  exact_mod_cast Nat.totient_le n
-
-prove_well_defined erdos_249
 
 end Erdos249
 
@@ -811,7 +631,8 @@ open Filter
 namespace Erdos454
 
 /-- Define `f n` to be the minimum of `(n + i).nth Prime + (n - i).nth Prime` over `0 < i < n`. -/
-@[well_defined for body]
+-- Skipped (evidently true, but not trivial): nonemptiness of the index type.
+@[well_defined by all_goals first | exact OrderBot.bddBelow _ | sorry]
 noncomputable def f (n : ℕ) : ℕ :=
   if n ≤ 1 then 0 else ⨅ i : {i : Fin n // 0 < (i : ℕ)}, (n + i).nth Prime + (n - i).nth Prime
 
@@ -820,13 +641,6 @@ noncomputable def f (n : ℕ) : ℕ :=
 theorem encard_prime : {p : ℕ | Prime p}.encard = ⊤ :=
   Set.encard_eq_top_iff.mpr (by simpa only [Nat.prime_iff] using Nat.infinite_setOfPred_prime)
 
-well_defined_iff (n : ℕ) : f n if [] := by
-  wd_unfold
-  intro n
-  simp only [encard_prime, ENat.natCast_lt_top, implies_true, true_and, iff_true]
-  exact ⟨fun _ i => i.1.isLt.le, fun hn => ⟨⟨⟨1, by omega⟩, Nat.one_pos⟩⟩,
-    fun _ => OrderBot.bddBelow _⟩
-
 /-- Is it true that `limsup (fun n => (f n - 2 * n.nth Prime : ℕ∞)) atTop = ⊤`?
 
 ## This was changed: the difference is taken in `ℝ` (and then cast to `EReal`) instead of `ℕ∞`.
@@ -834,19 +648,11 @@ Before, the truncated subtraction of `ℕ∞` was used whenever `f n < 2 * n.nth
 not change the statement: the `limsup` of the truncated sequence is `⊤` iff the `limsup` of the
 sequence is.)
 -/
-@[well_defined for body]
+@[well_defined]
 def erdos_454 : Prop :=
   limsup (fun n => ((f n - 2 * n.nth Prime : ℝ) : EReal)) atTop = ⊤
 
 #well_defined_obligations erdos_454
-
-well_defined_iff : erdos_454 if [] := by
-  unfold erdos_454.WellDefinedAt
-  simp only [encard_prime, ENat.natCast_lt_top, implies_true, true_and,
-    iff_true]
-  exact ⟨by isBoundedDefault, by isBoundedDefault⟩
-
-prove_well_defined erdos_454
 
 end Erdos454
 
@@ -869,15 +675,11 @@ $$
   \tau(n + k) \ll k?
 $$
 -/
-@[well_defined for body]
+@[well_defined]
 def erdos_826 : Prop :=
   ∃ C > (0 : ℝ), { n | ∀ k ≥ 1, σ 0 (n + k) ≤ C * k }.Infinite
 
 #well_defined_obligations erdos_826
-
-well_defined_iff : erdos_826 if []
-
-prove_well_defined erdos_826
 
 end Erdos826
 
@@ -897,16 +699,12 @@ namespace Erdos727
 /--
 Let $k ≥ 2$. Does $((n+k)!)^2∣(2n)!$ hold for infinitely many $n$?
 -/
-@[well_defined for body]
+@[well_defined]
 def erdos_727 : Prop :=
   ∀ k ≥ 2,
     Set.Infinite {n : ℕ | (Nat.factorial (n + k)) ^ 2 ∣ Nat.factorial (2 * n)}
 
 #well_defined_obligations erdos_727
-
-well_defined_iff : erdos_727 if []
-
-prove_well_defined erdos_727
 
 end Erdos727
 

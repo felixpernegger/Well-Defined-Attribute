@@ -1,34 +1,40 @@
-import WellDefined.Pattern
+import WellDefined.Check
 
 /-!
 # The `well_defined` attribute
 
-For a declaration of the current module, `@[well_defined if [c₁, …, cₙ]]` is a shorthand for
-`declare_well_defined (xs) : foo xs if [c₁, …, cₙ]`, where `xs` are the binders of `foo`'s type:
+`@[well_defined if [c₁, …, cₙ]]` does two things at once:
+
+1. It *defines* when the declaration is well defined: exactly where the conditions `cᵢ` hold. Uses
+   of the declaration have to establish them. They are read off the tag and never change; they
+   need only be sufficient, not necessary.
+2. It *checks* that the declaration is well defined assuming its conditions (see
+   `WellDefined.Check`): the types of its parameters and its result type, the conditions
+   themselves and its value. The obligations are closed by `wd_discharger` (`grind`); the
+   remaining ones by the tactic given with `by`, like `decreasing_by`. On success, the certificate
+   `foo.well_defined` is added.
 
 ```lean
-@[well_defined if [b ≠ 0]]
-def myDiv (a b : Nat) : Nat := a / b
+@[well_defined if n ≠ 0]           -- `n - 1` needs `1 ≤ n`, which `grind` proves from `n ≠ 0`
+def subOne (n : ℕ) : ℕ := n - 1
+
+@[well_defined if 0 ≤ x by positivity]
+def f (x : ℝ) : ℝ := Real.sqrt (Real.sqrt x)
+
+@[well_defined] theorem foo : … := …      -- checks the statement (not the proof)
 ```
 
-The conditions may refer to the binders by name. The attribute can be `local` or `scoped`.
+The conditions may refer to the binders by name, and to universe parameters. A function
+parameter `f` may be constrained by `DefinedAt f x` in the conditions; the value may then only
+apply `f` where this holds. The attribute can be `local` or `scoped` (for the conditions; the
+check and the certificate are global).
 
-The conditions *define* when a use of the declaration is fine; they are not checked against its
-body:
-* `@[well_defined]` without conditions: well defined on all inputs. A declaration without any
-  tag is treated the same way; the tag records that it was reviewed (`isMarkedAlwaysWellDefined`).
-* `@[well_defined if [c₁, …]]`: well defined where the `cᵢ` hold.
-* `@[well_defined for body]`: well defined where its parameters, its type and its body are. The
-  well-definedness obligations of the types of its parameters, its result type and its body become
-  the predicate `foo.WellDefinedAt`, so no junk value is hidden by accident.
-  `@[well_defined for body if [c₁, …]]` additionally requires the `cᵢ`.
+`set_option well_defined.checkValues false` skips checking the value: the conditions are then
+trusted to make the value well defined. The linter `linter.wellDefined.uncheckedValue` warns
+about this.
 
-`well_defined_iff` (in `WellDefined.Statement`) replaces the conditions of a declaration by
-simpler ones, proving that they are equivalent; e.g. `well_defined_iff (xs) : foo xs if []` proves
-that the body of a `for body` definition is well defined on all inputs.
-
-Declarations of other modules are given conditions with `declare_well_defined`, where the
-variables are spelled out.
+Declarations of other modules are given (trusted) conditions with `declare_well_defined`, where
+the variables are spelled out. A declaration without any tag is treated as always well defined.
 
 `#well_defined foo` prints the conditions of `foo`.
 -/
@@ -37,66 +43,39 @@ namespace WellDefined
 
 open Lean Meta Elab Term Command
 
-/-- `if [c₁, …, cₙ]`: explicit well-definedness conditions. -/
+register_option linter.wellDefined.uncheckedValue : Bool := {
+  defValue := true
+  descr := "warn when `@[well_defined]` is applied to a definition with \
+    `well_defined.checkValues false`, i.e. without checking that its conditions make its value \
+    well defined"
+}
+
+/-- `if [c₁, …, cₙ]`: the well-definedness conditions. -/
 syntax wellDefinedIf := " if " wellDefinedConds
 
-/-- `for body`, optionally followed by `if [c₁, …, cₙ]`: the obligations of the body (and the
-explicit conditions) are the well-definedness conditions. -/
-syntax wellDefinedForBody := " for " &"body" (wellDefinedIf)?
-
-/-- The explicit conditions of a `wellDefinedIf` node. -/
-def wellDefinedIfTerms (stx : Syntax) : Array Term :=
-  -- `" if " wellDefinedConds`
-  wellDefinedCondsTerms stx[1]
-
-/-- The explicit conditions of a `wellDefinedForBody` node (none without `if`). -/
-def wellDefinedForBodyTerms (stx : Syntax) : Array Term :=
-  -- `" for " "body" (wellDefinedIf)?`
-  match stx[2].getOptional? with
-  | some i => wellDefinedIfTerms i
-  | none => #[]
+/-- `by tac`: proves the well-definedness obligations that `wd_discharger` does not close. (A `by`
+term node, so that the macros in `tac` are not expanded with the attribute, which would hide the
+original tactics from the info trees and linters.) -/
+syntax wellDefinedBy := Lean.Parser.Term.byTactic
 
 /--
 `@[well_defined if [c₁, …, cₙ]]` records that a `def`, `abbrev`, `opaque`, `axiom` or constructor
 of the current module only produces meaningful values when the propositions `cᵢ` hold (a single
-condition can be given without brackets, `@[well_defined if b ≠ 0]`). The conditions may refer to
-the binders of the declaration by name. It is a shorthand for
-`declare_well_defined (xs) : foo xs if [c₁, …, cₙ]`.
+condition can be given without brackets, `@[well_defined if b ≠ 0]`), and checks that its
+parameters' types, its result type, the conditions and its value are well defined assuming the
+`cᵢ`. The conditions may refer to the binders of the declaration by name. `@[well_defined]`
+without conditions records that the declaration is well defined on all inputs, and checks this.
 
-`@[well_defined]` without conditions records that the declaration is well defined on all inputs
-(without checking its body; for that, use `@[well_defined for body]` and `well_defined_iff`).
+On a `theorem`, `@[well_defined]` (without conditions) checks that its statement is well defined.
 
-`@[well_defined for body]` (for a non-recursive `def`) takes as conditions the well-definedness
-obligations of the types of its parameters, its result type and its body (not for a proof),
-packaged as the generated predicate `foo.WellDefinedAt`: the definition is well defined exactly
-where its parameters, type and body are. All obligations are kept, also trivial ones, so that
-the conditions are exactly what the code shows; `well_defined_iff` simplifies them (e.g.
-`well_defined_iff (xs) : foo xs if []` proves that the body is well defined on all inputs). With
-`set_option well_defined.forBodyAutoDischarge true`, obligations closed by `wd_discharger` are
-dropped instead. The conditions are
-computed once, with the patterns known at that point. `@[well_defined for body if [c₁, …]]`
-takes the `cᵢ` and the obligations of the body. `well_defined_iff` can then prove that they are
-equivalent to simpler conditions.
+The obligations are closed by `wd_discharger`; `@[well_defined … by tac]` runs `tac` on the
+remaining ones (`#well_defined_obligations foo` lists them).
 
 `@[well_defined x y if [...]]` first names the explicit arguments `x y …` in order (`_` keeps a
 name), which is needed for point-free definitions like `def f : ℕ → ℕ := …`.
 -/
-syntax (name := well_defined) "well_defined" (ppSpace binderIdent)*
-  (wellDefinedForBody <|> wellDefinedIf)? : attr
-
-/-- How the conditions of `@[well_defined]` are given. -/
-inductive ConditionSpec where
-  /-- Explicit conditions. -/
-  | terms (conds : Array Term)
-  /-- Explicit conditions and the obligations of the body (`@[well_defined for body if …]`). -/
-  | body (conds : Array Term)
-
-/-- Computes the well-definedness obligations of the body of the definition `info` applied to
-`xs`, assuming the explicit conditions (the third argument), that are not closed automatically,
-and the `well_defined_iff` lemmas they rely on. Set by `WellDefined.Statement`. -/
-initialize bodyConditionsRef :
-    IO.Ref (ConstantInfo → Array Expr → Array Expr → TermElabM (Array Expr × Array Name)) ←
-  IO.mkRef fun _ _ _ => throwError "`well_defined for body` requires `WellDefined.Statement`"
+syntax (name := well_defined) "well_defined" (ppSpace binderIdent)* (wellDefinedIf)?
+  (wellDefinedBy)? : attr
 
 /-- Run `k` in a local context where the explicit fvars among `xs` are renamed to `names` (in
 order, `_` keeps a name). -/
@@ -112,116 +91,77 @@ def withArgNames {α : Type} (decl : Name) (xs : Array Expr) (names : Array Synt
       lctx := lctx.setUserName x.fvarId! n[0].getId
   withLCtx lctx (← getLocalInstances) k
 
-/-- The pattern entry for `@[well_defined for body if [conds]]` on the definition `info`, in the
-local context of its arguments `xs`: the explicit conditions, then the obligations of the body
-(as `foo.WellDefinedAt xs`, see `bodyConditionsRef`). -/
-def mkForBodyEntry (info : ConstantInfo) (xs : Array Expr) (conds : Array Term) (ref : Syntax) :
-    TermElabM PatternEntry := do
-  unless info matches .defnInfo _ do
-    throwError "`well_defined for body` can only be applied to a `def` or `abbrev`, but \
-      '{.ofConstName info.name}' is not one"
-  let app := mkAppN (.const info.name (info.levelParams.map mkLevelParam)) xs
-  let cs ← elabConditions conds
-  -- Check the explicit conditions before generating `foo.WellDefinedAt`.
-  discard <| mkPatternEntry xs app cs ref
-  let (bs, lemmas) ← (← bodyConditionsRef.get) info xs cs
-  mkPatternEntry xs app (cs ++ bs) ref lemmas
+/-- Fail if the value of `info` uses another definition of its mutual block that has no
+well-definedness conditions yet: it would silently be treated as always well defined. -/
+def checkMutualPartners (info : ConstantInfo) : MetaM Unit := do
+  let .defnInfo d := info | return
+  if d.all.length ≤ 1 then return
+  -- The value as checked (from the unfolding equation, where the recursive calls are visible).
+  let some v ← forallTelescope (← unfoldArrowAliases info.type) fun ys _ => valueOf? info ys
+    | return
+  for p in d.all do
+    if p == info.name || !(patternsFor (← getEnv) p).isEmpty then continue
+    if (v.find? (·.isConstOf p)).isSome then
+      throwError "the value of '{.ofConstName info.name}' uses '{.ofConstName p}' of the same \
+        mutual block, which has no well-definedness conditions yet; declare them first with \
+        `declare_well_defined`, then tag '{.ofConstName info.name}' with \
+        `attribute [well_defined …] {.ofConstName info.name}`"
 
-/-- Register the conditions `spec` for the declaration `decl` of the current module, naming its
-explicit arguments `names`. -/
-def addWellDefined (decl : Name) (names : Array Syntax) (spec : ConditionSpec)
-    (kind : AttributeKind) : AttrM Unit := do
+/-- Register the conditions `conds` for the declaration `decl` of the current module, naming its
+explicit arguments `names`, and check that `decl` is well defined assuming them (closing the
+remaining obligations with `tac?`). -/
+def addWellDefined (decl : Name) (names : Array Syntax) (conds? : Option (Array Term))
+    (tac? : Option (TSyntax ``Lean.Parser.Tactic.tacticSeq)) (kind : AttributeKind) :
+    AttrM Unit := do
   let info ← getConstInfo decl
-  unless info matches .defnInfo _ | .opaqueInfo _ | .axiomInfo _ | .ctorInfo _ do
-    throwError "`well_defined` can only be applied to a `def`, `abbrev`, `opaque`, `axiom` or \
-      constructor, but '{.ofConstName decl}' is not one"
+  unless info matches .defnInfo _ | .thmInfo _ | .opaqueInfo _ | .axiomInfo _ | .ctorInfo _ do
+    throwError "`well_defined` can only be applied to a `def`, `abbrev`, `theorem`, `opaque`, \
+      `axiom` or constructor, but '{.ofConstName decl}' is not one"
   if ((← getEnv).getModuleIdxFor? decl).isSome then
     throwError "`well_defined` can only be applied to declarations of the current module; use \
       `declare_well_defined (x : α) … : {.ofConstName decl} x … if [...]` instead"
-  -- The conditions may name the universe parameters of `decl`.
-  let entry ← MetaM.run' <| TermElabM.run' <| withLevelNames info.levelParams <|
+  let isThm := info matches .thmInfo _
+  if isThm && conds?.isSome then
+    throwError "a theorem has no well-definedness conditions; `@[well_defined]` checks that its \
+      statement is well defined"
+  if (← getEnv).contains (certificateName decl) then
+    throwError "cannot generate the certificate '{.ofConstName (certificateName decl)}': a \
+      declaration with this name already exists (is '{.ofConstName decl}' already tagged \
+      `@[well_defined]`?)"
+  let ref ← getRef
+  -- `withSaveInfoContext`: the info trees of `tac?` get a context (e.g. for linters).
+  MetaM.run' <| TermElabM.run' <| withSaveInfoContext <| withLevelNames info.levelParams <|
       withoutErrToSorry do
-    forallTelescope (← unfoldArrowAliases info.type) fun xs _ => withArgNames decl xs names do
-      match spec with
-      | .terms conds =>
-        let us := info.levelParams.map mkLevelParam
-        mkPatternEntry xs (mkAppN (.const decl us) xs) (← elabConditions conds) (← getRef)
-      | .body conds => mkForBodyEntry info xs conds (← getRef)
-  addPattern entry kind
-
-/-- Register `decl` (of any module) as well defined where its body is and the conditions `conds`
-hold, as for `@[well_defined for body if [conds]]`, naming its arguments `names`. -/
-def addWellDefinedForBody (decl : Name) (names : Array Name) (conds : Array Term)
-    (kind : AttributeKind) : CoreM Unit := do
-  let info ← getConstInfo decl
-  let entry ← MetaM.run' <| TermElabM.run' <| withLevelNames info.levelParams <|
-      withoutErrToSorry do
-    forallTelescope (← unfoldArrowAliases info.type) fun xs _ => do
-      let mut lctx ← getLCtx
-      for x in xs, n in names do
-        lctx := lctx.setUserName x.fvarId! n
-      withLCtx lctx (← getLocalInstances) do
-        mkForBodyEntry info xs conds (← getRef)
-  addPattern entry kind
-
-/-- `declare_well_defined (xs) : foo xs for body` declares that `foo` (e.g. an imported
-definition) is well defined exactly where its body is, like `@[well_defined for body]`: its
-conditions are inferred from the body and packaged as `foo.WellDefinedAt`, which is generated in
-the current module. `declare_well_defined (xs) : foo xs for body if [c₁, …]` additionally requires
-the `cᵢ`, which may refer to the variables `xs`. The pattern must be `foo` applied to all of its
-arguments, which are named by the binders. Since `foo.WellDefinedAt` is a declaration, this should
-be done in only one module for each `foo`; declaring it again (e.g. after a `local` declaration)
-reuses `foo.WellDefinedAt`. Like the predicate, the conditions are computed once, with the
-patterns known at that point: patterns declared later (e.g. for functions used in the body) are
-not taken into account. -/
-syntax (name := declareWellDefinedForBody) Lean.Parser.Term.attrKind
-  "declare_well_defined" (ppSpace bracketedBinder)* " : " termBeforeFor wellDefinedForBody : command
-
-@[command_elab declareWellDefinedForBody, inherit_doc declareWellDefinedForBody]
-def elabDeclareWellDefinedForBody : CommandElab := fun stx => do
-  -- `attrKind "declare_well_defined" binders* ":" pattern wellDefinedForBody` (the pattern is
-  -- parsed by `termBeforeFor`, which has no syntax kind to match on in a quotation)
-  let kind ← liftMacroM <| toAttributeKind stx[0]
-  let bs : Array (TSyntax ``Lean.Parser.Term.bracketedBinder) := stx[2].getArgs.map (⟨·⟩)
-  let pat : Term := ⟨stx[4]⟩
-  let conds := wellDefinedForBodyTerms stx[5]
-  let (decl, names) ← runTermElabM fun vars => withoutErrToSorry <| elabBinders bs fun xs => do
-    let p ← elabTerm pat none
-    synthesizeSyntheticMVarsNoPostponing
-    let p ← instantiateMVars p
-    -- Section variables occurring in the pattern (or the binders' types) are included.
-    let xs := (← usedSectionVars vars (#[p] ++ (← xs.mapM (inferType ·)))) ++ xs
-    let .const decl _ := p.getAppFn
-      | throwErrorAt pat "the pattern must be a definition applied to all of its arguments"
-    let info ← getConstInfo decl
-    unless info matches .defnInfo _ do
-      throwErrorAt pat "`for body` can only be used for a `def` or `abbrev`, but \
-        '{.ofConstName decl}' is not one"
-    let args := p.getAppArgs
-    let arity := (← unfoldArrowAliases info.type).getForallArity
-    unless args.all (·.isFVar) && args.toList.eraseDups.length == args.size &&
-        xs.all args.contains && args.size == arity do
-      throwErrorAt pat "the pattern must be '{.ofConstName decl}' applied to all of its \
-        arguments, as variables"
-    return (decl, ← args.mapM fun a => return (← a.fvarId!.getDecl).userName)
-  -- The conditions are elaborated with the arguments of `decl`, named like the binders.
-  liftCoreM <| addWellDefinedForBody decl names conds kind
+    -- The conditions are registered before checking, so that recursive calls are checked
+    -- against them. (If the check fails, they stay registered, which avoids follow-up errors.)
+    unless isThm do
+      -- The conditions may name the universe parameters of `decl`.
+      let entry ← forallTelescope (← unfoldArrowAliases info.type) fun xs _ =>
+        withArgNames decl xs names do
+          let us := info.levelParams.map mkLevelParam
+          mkPatternEntry xs (mkAppN (.const decl us) xs) (← elabConditions (conds?.getD #[])) ref
+      addPattern entry kind
+    let checkValues := well_defined.checkValues.get (← getOptions)
+    if checkValues then checkMutualPartners info
+    checkWellDefined decl tac?
+    if !checkValues && info matches .defnInfo _ && !(← isProp info.type) then
+      Linter.logLintIf linter.wellDefined.uncheckedValue ref m!"'{.ofConstName decl}' is tagged \
+        `@[well_defined]` without checking that its conditions make its value well defined \
+        (`well_defined.checkValues` is `false`)"
 
 initialize registerBuiltinAttribute {
   name := `well_defined
-  descr := "records the conditions under which a definition produces meaningful values"
-  -- After compilation, so that the unfolding equation used by `for body` can be generated.
+  descr := "records the conditions under which a declaration produces meaningful values, and \
+    checks that it is well defined assuming them"
+  -- After compilation, so that the unfolding equation of the value can be generated.
   applicationTime := .afterCompilation
   add := fun decl stx kind => do
-    -- `"well_defined" binderIdent* (wellDefinedForBody <|> wellDefinedIf)?`
+    -- `"well_defined" binderIdent* (wellDefinedIf)? (wellDefinedBy)?`, where `wellDefinedBy` is
+    -- `"by" tacticSeq` (inside a `byTactic` node)
     let names := stx[1].getArgs
-    let spec ← match stx[2].getOptional? with
-      | none => pure (.terms #[])
-      | some s =>
-        if s.getKind == ``wellDefinedIf then pure (.terms (wellDefinedIfTerms s))
-        else if s.getKind == ``wellDefinedForBody then pure (.body (wellDefinedForBodyTerms s))
-        else throwUnsupportedSyntax
-    addWellDefined decl names spec kind
+    let conds? := stx[2].getOptional?.map (wellDefinedCondsTerms ·[1])
+    let tac? := stx[3].getOptional?.map (⟨·[0][1]⟩)
+    addWellDefined decl names conds? tac? kind
 }
 
 end WellDefined

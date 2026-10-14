@@ -1,7 +1,7 @@
 import WellDefined
 
-/-! Tests for `prove_well_defined` on functions as arguments, untagged definitions, and
-`match`. -/
+/-! Tests for the checks of `@[well_defined]` on functions as arguments (also with `DefinedAt`),
+untagged definitions, and `match`. -/
 
 set_option linter.unusedVariables false
 
@@ -18,32 +18,34 @@ def safeDiv (a b : Nat) : Nat := a / b
 theorem h1 (l : List Nat) : (l.map (safeDiv 10)).length = l.length := List.length_map ..
 
 /--
-error: could not prove that 'h1' is well defined, unsolved obligations:
+error: could not prove that 'h1' is well defined assuming its conditions, unsolved obligations:
 b : Nat
 ⊢ b ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations h1` lists all obligations)
 -/
 #guard_msgs in
-prove_well_defined h1
+attribute [well_defined] h1
 
 theorem h2 (l : List Nat) : (l.map (10 / ·)).length = l.length := List.length_map ..
 
 /--
-error: could not prove that 'h2' is well defined, unsolved obligations:
+error: could not prove that 'h2' is well defined assuming its conditions, unsolved obligations:
 x✝ : Nat
 ⊢ x✝ ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations h2` lists all obligations)
 -/
 #guard_msgs in
-prove_well_defined h2
+attribute [well_defined] h2
 
 -- Variables and total functions need nothing.
 theorem h3 (f : Nat → Nat) : (List.map f [1, 2]).length = 2 := rfl
 
-prove_well_defined h3
+attribute [well_defined] h3
 
 -- A fully applied composition is checked pointwise.
 theorem h4 (b : Nat) (hb : b ≠ 0) : ((· / b) ∘ (· + 1)) 3 = 4 / b := rfl
 
-prove_well_defined h4
+attribute [well_defined] h4
 
 /-! ## ... unless the consumer says how much of the domain it needs, using `DefinedAt` -/
 
@@ -51,7 +53,7 @@ declare_well_defined {α β : Type} (f : α → β) (l : List α) : l.map f if [
 
 theorem h5 : ([1, 2].map (safeDiv 10)).length = 2 := rfl
 
-prove_well_defined h5
+attribute [well_defined] h5
 
 /--
 info: well-definedness obligations of 'h5':
@@ -63,11 +65,12 @@ info: well-definedness obligations of 'h5':
 theorem h6 : ([0, 2].map (safeDiv 10)).length = 2 := rfl
 
 /--
-error: could not prove that 'h6' is well defined, unsolved obligations:
+error: could not prove that 'h6' is well defined assuming its conditions, unsolved obligations:
 ⊢ ∀ (x : Nat), x ∈ [0, 2] → x ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations h6` lists all obligations)
 -/
 #guard_msgs in
-prove_well_defined h6
+attribute [well_defined] h6
 
 /-! ## Untagged definitions are treated like `@[well_defined if []]` -/
 
@@ -84,12 +87,13 @@ theorem u1 (x : Nat) : helper x ≤ 10 := Nat.div_le_self _ _
 theorem u2 (b : Nat) : helper (10 / b) ≤ 10 := Nat.div_le_self _ _
 
 /--
-error: could not prove that 'u2' is well defined, unsolved obligations:
+error: could not prove that 'u2' is well defined assuming its conditions, unsolved obligations:
 b : Nat
 ⊢ b ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations u2` lists all obligations)
 -/
 #guard_msgs in
-prove_well_defined u2
+attribute [well_defined] u2
 
 -- Arguments are checked even if the body of the definition does not use them.
 def constFun (_ : Nat) : Nat := 5
@@ -97,11 +101,12 @@ def constFun (_ : Nat) : Nat := 5
 theorem u3 : constFun (1 / 0) = 5 := rfl
 
 /--
-error: could not prove that 'u3' is well defined, unsolved obligations:
+error: could not prove that 'u3' is well defined assuming its conditions, unsolved obligations:
 ⊢ 0 ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations u3` lists all obligations)
 -/
 #guard_msgs in
-prove_well_defined u3
+attribute [well_defined] u3
 
 -- Whether the body of the untagged definition is well defined is a separate question, listed by
 -- `#well_defined_obligations` ...
@@ -112,19 +117,97 @@ info: well-definedness obligations of 'helper':
 #guard_msgs in
 #well_defined_obligations helper
 
--- ... and `@[well_defined for body]` makes the junk values of the body visible to callers.
-@[well_defined for body]
-def helper' (x : Nat) : Nat := 10 / x
-
-theorem u4 (x : Nat) : helper' x ≤ 10 := Nat.div_le_self _ _
-
+-- ... and tagging it makes its junk values visible to callers: the tag checks the body.
 /--
-error: could not prove that 'u4' is well defined, unsolved obligations:
+error: could not prove that 'helper'' is well defined assuming its conditions, unsolved obligations:
 x : Nat
-⊢ helper'.WellDefinedAt x
+⊢ x ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations helper'` lists all obligations)
 -/
 #guard_msgs in
-prove_well_defined u4
+@[well_defined]
+def helper' (x : Nat) : Nat := 10 / x
+
+@[well_defined if x ≠ 0]
+def helper'' (x : Nat) : Nat := 10 / x
+
+theorem u4 (x : Nat) : helper'' x ≤ 10 := Nat.div_le_self _ _
+
+/--
+error: could not prove that 'u4' is well defined assuming its conditions, unsolved obligations:
+x : Nat
+⊢ x ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations u4` lists all obligations)
+-/
+#guard_msgs in
+attribute [well_defined] u4
+
+/-! ## `DefinedAt` on the function parameters of a definition
+
+The conditions of a definition may constrain a function parameter `f` with `DefinedAt f x`. Its
+value may then only apply `f` where this holds; uses replace `DefinedAt f x` by the conditions of
+the function passed. -/
+
+@[well_defined if ∀ m, m < n → DefinedAt f m]
+def sumBelow (f : Nat → Nat) (n : Nat) : Nat :=
+  match n with
+  | 0 => 0
+  | k + 1 => f k + sumBelow f k
+
+-- Applying `f` (and the recursive call, by the condition of `sumBelow`) gives `DefinedAt`
+-- obligations, closed by the condition.
+/--
+info: well-definedness obligations of 'sumBelow':
+  ✓ ∀ (f : Nat → Nat) (n : Nat), (∀ (m : Nat), m < n → DefinedAt f m) → ∀ (k : Nat), n = k.succ → DefinedAt f k
+  ✓ ∀ (f : Nat → Nat) (n : Nat),
+    (∀ (m : Nat), m < n → DefinedAt f m) → ∀ (k : Nat), n = k.succ → ∀ (m : Nat), m < k → DefinedAt f m
+-/
+#guard_msgs in
+#well_defined_obligations sumBelow
+
+-- The condition is not enough to apply `f` elsewhere.
+/--
+error: could not prove that 'sumUpTo' is well defined assuming its conditions, unsolved obligations:
+f : Nat → Nat
+n : Nat
+h_wd : ∀ (m : Nat), m < n → DefinedAt f m
+⊢ DefinedAt f n
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations sumUpTo` lists all obligations)
+-/
+#guard_msgs in
+@[well_defined if ∀ m, m < n → DefinedAt f m]
+def sumUpTo (f : Nat → Nat) (n : Nat) : Nat := f n + sumBelow f n
+
+-- Passing `f` to a consumer without `DefinedAt` conditions needs it everywhere.
+/--
+error: could not prove that 'mapAll' is well defined assuming its conditions, unsolved obligations:
+f : Nat → Nat
+n : Nat
+h_wd : ∀ (m : Nat), m < n → DefinedAt f m
+a✝ : Nat
+⊢ DefinedAt f a✝
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations mapAll` lists all obligations)
+-/
+#guard_msgs in
+@[well_defined if ∀ m, m < n → DefinedAt f m]
+def mapAll (f : Nat → Nat) (n : Nat) : List Nat := Option.map f (some n) |>.toList
+
+-- A parameter not constrained by `DefinedAt` is assumed to be total.
+@[well_defined]
+def sumTotal (f : Nat → Nat) (n : Nat) : Nat := sumBelow f n + f n
+
+-- At uses, `DefinedAt f m` becomes the conditions of the function passed.
+@[well_defined]
+def useSum : Nat := sumBelow (fun m => safeDiv 10 (m + 1)) 5
+
+/--
+error: could not prove that 'useSumBad' is well defined assuming its conditions, unsolved obligations:
+⊢ ∀ (m : Nat), m < 5 → m ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations useSumBad` lists all obligations)
+-/
+#guard_msgs in
+@[well_defined]
+def useSumBad : Nat := sumBelow (safeDiv 10) 5
 
 /-! ## `match`: each alternative knows its pattern -/
 

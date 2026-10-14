@@ -87,13 +87,9 @@ def total (n : Nat) : Nat := n
 
 example : well_defined% total 7 := trivial
 
--- `@[well_defined]` without conditions records that `total` was reviewed as always well defined.
--- A certificate of `prove_well_defined` is about the statement (type) of a declaration, so it does
--- not mark it.
-@[prove_well_defined]
+-- `@[well_defined]` without conditions records that `total` was reviewed as always well defined;
+-- an untagged declaration is treated the same way, but not marked.
 def total2 (n : Nat) : Nat := n + 1
-
-prove_well_defined myDiv
 
 /-- info: total2 n is always well defined (no conditions are known) -/
 #guard_msgs in
@@ -288,10 +284,16 @@ but is expected to have type
 @[well_defined if [a]] def e2 (a : Nat) : Nat := a
 
 /--
-error: `well_defined` can only be applied to a `def`, `abbrev`, `opaque`, `axiom` or constructor, but 'e3' is not one
+error: a theorem has no well-definedness conditions; `@[well_defined]` checks that its statement is well defined
 -/
 #guard_msgs in
 @[well_defined if [True]] theorem e3 : True := trivial
+
+/--
+error: `well_defined` can only be applied to a `def`, `abbrev`, `theorem`, `opaque`, `axiom` or constructor, but 'Nat.rec' is not one
+-/
+#guard_msgs in
+attribute [well_defined] Nat.rec
 
 -- Declarations of other modules need `declare_well_defined`.
 /--
