@@ -58,6 +58,28 @@ instance : ToMessageData Source where
     | .patterns #[p] => m!"the pattern{indentExpr p}"
     | .patterns ps => m!"the patterns{indentD (.joinSep (ps.toList.map .ofExpr) "\n")}"
 
+/-- Run `k` with the arguments `xs` of `decl` named like the variables of a pattern `decl ys` (for
+distinct variables `ys`), if there is one: e.g. named by `@[well_defined n if ...]` for a point-free
+definition, whose arguments are otherwise inaccessible. -/
+def withPatternNames {α : Type} {m : Type → Type} [Monad m] [MonadEnv m] [MonadLCtx m]
+    [MonadLiftT MetaM m] [MonadControlT MetaM m] (decl : Name) (xs : Array Expr) (k : m α) :
+    m α := do
+  let full := (patternsFor (← getEnv) decl).find? fun e =>
+    let args := e.pattern.getLambdaBody.getAppArgs
+    args.size == xs.size && args.all (·.isBVar) && args.toList.eraseDups.length == args.size
+  let some e := full | k
+  let mut p := e.pattern
+  let mut names := #[]
+  while p.isLambda do
+    names := names.push p.bindingName!
+    p := p.bindingBody!
+  let mut lctx ← getLCtx
+  for x in xs, a in p.getAppArgs do
+    if let .bvar j := a then
+      if h : j < names.size then
+        lctx := lctx.setUserName x.fvarId! names[names.size - 1 - j]
+  withLCtx lctx (← getLocalInstances) k
+
 /-- `#well_defined_at e` prints the well-definedness conditions of the term `e` and where they
 come from. Section variables may be used in `e`. -/
 elab "#well_defined_at " t:term : command => runTermElabM fun _ => do
@@ -76,25 +98,7 @@ type) is well defined. -/
 elab "#well_defined " id:ident : command => liftTermElabM do
   let decl ← realizeGlobalConstNoOverloadWithInfo id
   let info ← getConstInfo decl
-  forallTelescope (← unfoldArrowAliases info.type) fun xs _ => do
-    -- Use the variable names of a pattern `decl ys` (for distinct variables `ys`) if there is one
-    -- (e.g. named by `@[well_defined n if ...]` for a point-free definition): each argument is
-    -- named like the pattern variable it is.
-    let mut lctx ← getLCtx
-    let full := (patternsFor (← getEnv) decl).find? fun e =>
-      let args := e.pattern.getLambdaBody.getAppArgs
-      args.size == xs.size && args.all (·.isBVar) && args.toList.eraseDups.length == args.size
-    if let some e := full then
-      let mut p := e.pattern
-      let mut names := #[]
-      while p.isLambda do
-        names := names.push p.bindingName!
-        p := p.bindingBody!
-      for x in xs, a in p.getAppArgs do
-        if let .bvar j := a then
-          if h : j < names.size then
-            lctx := lctx.setUserName x.fvarId! names[names.size - 1 - j]
-    withLCtx lctx (← getLocalInstances) do
+  forallTelescope (← unfoldArrowAliases info.type) fun xs _ => withPatternNames decl xs do
     let app := mkAppN (.const decl (info.levelParams.map mkLevelParam)) xs
     let some r ← resolveWellDefined? app
       | logInfo m!"{app} is always well defined (no conditions are known)"

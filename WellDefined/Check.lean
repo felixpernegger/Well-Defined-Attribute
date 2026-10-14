@@ -394,7 +394,9 @@ def collectDecl (decl : Name) : CollectM Unit := do
   let info ← getConstInfo decl
   collect info.type
   let checkValue := well_defined.checkValues.get (← getOptions)
-  forallTelescope (← unfoldArrowAliases info.type) fun ys _ => do
+  -- The arguments are named like the variables of the definition's pattern, if any (e.g. for
+  -- `@[well_defined n if ...]` on a point-free definition).
+  forallTelescope (← unfoldArrowAliases info.type) fun ys _ => withPatternNames decl ys do
     let us := info.levelParams.map mkLevelParam
     let conds := (← resolveConditions? (mkAppN (.const decl us) ys)).getD #[]
     let abstractFns := (conds.foldl (fun acc c => definedAtFns c acc) #[]).filter ys.contains

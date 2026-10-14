@@ -255,6 +255,18 @@ def aliasBody : NatFn := fun n => 10 / n
 @[well_defined n if n ≠ 0]
 def aliasBody' : NatFn := fun n => 10 / n
 
+-- Obligations use the argument names given in the tag.
+/--
+error: could not prove that 'aliasNamed' is well defined assuming its conditions, unsolved obligations:
+n : Nat
+h_wd : n < 5
+⊢ n ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations aliasNamed` lists all obligations)
+-/
+#guard_msgs in
+@[well_defined n if n < 5]
+def aliasNamed : NatFn := fun n => 10 / n
+
 @[well_defined n if n ≠ 1]
 def aliasCond : NatFn := fun n => n
 
