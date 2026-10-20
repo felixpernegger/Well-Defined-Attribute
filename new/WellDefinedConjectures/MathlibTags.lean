@@ -13,7 +13,7 @@ This file collects the well-definedness conditions for Mathlib definitions (e.g.
 
 Be quite restrictive to what counts as well defined.
 General rule:
-If from the docstring it is not explcitly mentioned how edge cases are defined; tag it.
+If from the docstring it is not explicitly mentioned how edge cases are defined; tag it.
 
 We do not tag hypothesis which are "almost ever used", like T2 for manifolds.
 
@@ -59,13 +59,12 @@ declare_well_defined (n : ℕ) : Nat.divisors n if n ≠ 0
 declare_well_defined (n : ℕ) : Nat.properDivisors n if n ≠ 0
 
 -- The conditions of these are those of their bodies (`#well_defined_obligations` lists them).
---think
+-- TODO: decide whether predicates should get conditions at all (`Nat.Abundant 0` is false, not
+-- junk; see the open design questions in `old/AUDIT.md` §4).
 declare_well_defined (n : ℕ) : Nat.Pseudoperfect n if []
 
---think
 declare_well_defined (n : ℕ) : Nat.Abundant n if n ≠ 0
 
---think
 declare_well_defined (n : ℕ) : Nat.Weird n if n ≠ 0
 
 declare_well_defined (p : ℕ → Prop) (n : ℕ) : Nat.nth p n if
@@ -74,13 +73,3 @@ declare_well_defined (p : ℕ → Prop) (n : ℕ) : Nat.nth p n if
 declare_well_defined [AddCommMonoid α] [TopologicalSpace α] (f : β → α) : tsum f if Summable f
 
 declare_well_defined (n : ℕ) : ArithmeticFunction.cardDistinctFactors n if n ≠ 0
-
-#check Nat.nth
-
-#check tsum
-
-#check Summable
-
-#check Nat.card
-
-#check DefinedAt

@@ -1,8 +1,9 @@
 name = "WellDefined"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["WellDefined"]
-testDriver = "WellDefinedTest"
+# `old/` is the design being worked on; `new/` (the redesign) is kept for reference.
+defaultTargets = ["WellDefinedOld", "WellDefined"]
+testDriver = "WellDefinedOldTest"   # `lake build WellDefinedTest` runs the tests of `new/`
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
