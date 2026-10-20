@@ -17,18 +17,21 @@ rev = "v4.35.0-rc2"
 
 [[lean_lib]]
 name = "WellDefined"
+srcDir = "new"
 
 [[lean_lib]]
 name = "WellDefinedTest"
+srcDir = "new"
 globs = ["WellDefinedTest.+"]
 leanOptions = { weak.linter.style.header = false }
 
 [[lean_lib]]
 name = "WellDefinedConjectures"
+srcDir = "new"
 globs = ["WellDefinedConjectures.+"]
 leanOptions = { weak.linter.style.header = false }
 
-# Frozen snapshot of the attribute before the redesign (see `old/`).
+# Frozen snapshot of the attribute before the redesign (`old/`); the current library is in `new/`.
 [[lean_lib]]
 name = "WellDefinedOld"
 srcDir = "old"
