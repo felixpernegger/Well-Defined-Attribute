@@ -515,3 +515,69 @@ info: the parameters, type and body of 'sqDivProp' are well defined (proven by '
 -/
 #guard_msgs in
 #well_defined_obligations sqDivProp
+
+/-! ## `for body` only reuses `foo.WellDefinedAt` if its explicit conditions are still required
+
+The obligations in `foo.WellDefinedAt` assume the explicit conditions it was generated with. Reusing
+it without them (e.g. after a `local` declaration) turned `b ≠ 0 → b ≠ 0` into the only condition
+of `a / b`, which certified divisions by zero. -/
+
+def reuseDiv (a b : Nat) : Nat := a / b
+
+section
+attribute [local well_defined for body if b ≠ 0] reuseDiv
+end
+
+/--
+error: cannot reuse 'reuseDiv.WellDefinedAt': its obligations assume the explicit condition
+  b ≠ 0
+which is not among the conditions given here
+-/
+#guard_msgs in
+attribute [well_defined for body] reuseDiv
+
+/-- info: reuseDiv a b is always well defined (no conditions are known) -/
+#guard_msgs in
+#well_defined reuseDiv
+
+-- The same through `declare_well_defined`; requiring further conditions is fine.
+def reuseDiv2 (a b : Nat) : Nat := a / b
+
+section
+local declare_well_defined (a b : Nat) : reuseDiv2 a b for body if [b ≠ 0]
+end
+
+/--
+error: cannot reuse 'reuseDiv2.WellDefinedAt': its obligations assume the explicit condition
+  y ≠ 0
+which is not among the conditions given here
+-/
+#guard_msgs in
+declare_well_defined (x y : Nat) : reuseDiv2 x y for body if [x < 10]
+
+declare_well_defined (x y : Nat) : reuseDiv2 x y for body if [x < 10, y ≠ 0]
+
+/--
+info: reuseDiv2 x y is well defined if
+  x < 10
+  y ≠ 0
+  reuseDiv2.WellDefinedAt x y
+where reuseDiv2.WellDefinedAt x y unfolds to
+  y ≠ 0 → y ≠ 0
+-/
+#guard_msgs in
+#well_defined reuseDiv2
+
+/-! ## `#well_defined_obligations` of a `for body if` definition shows the explicit conditions -/
+
+@[well_defined for body if a < 100]
+def smallDivObl (a b : Nat) : Nat := a / b
+
+/--
+info: 'smallDivObl' is well defined where its explicit conditions
+  ∀ (a : Nat), a < 100
+and its parameters, type and body are: its conditions 'smallDivObl.WellDefinedAt', which its uses have to establish:
+  ✗ ∀ (b : Nat), b ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations smallDivObl

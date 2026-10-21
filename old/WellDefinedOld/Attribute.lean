@@ -171,7 +171,8 @@ the current module. `declare_well_defined (xs) : foo xs for body if [c₁, …]`
 the `cᵢ`, which may refer to the variables `xs`. The pattern must be `foo` applied to all of its
 arguments, which are named by the binders. Since `foo.WellDefinedAt` is a declaration, this should
 be done in only one module for each `foo`; declaring it again (e.g. after a `local` declaration)
-reuses `foo.WellDefinedAt`. Like the predicate, the conditions are computed once, with the
+reuses `foo.WellDefinedAt`, which requires the explicit conditions it was generated with (its
+obligations assume them). Like the predicate, the conditions are computed once, with the
 patterns known at that point: patterns declared later (e.g. for functions used in the body) are
 not taken into account. -/
 syntax (name := declareWellDefinedForBody) Lean.Parser.Term.attrKind
