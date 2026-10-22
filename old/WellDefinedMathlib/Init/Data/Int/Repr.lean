@@ -1,6 +1,8 @@
 import Init.Data.Int.Repr
 import WellDefinedOld
-import WellDefinedMathlib.Init.Data.Nat.PowMod
+import WellDefinedMathlib.Init.Data.Fin.Lemmas
+import WellDefinedMathlib.Init.Data.Function
+import WellDefinedMathlib.Init.Data.Option.Lemmas
 
 /-!
 # Well-definedness tags for `Init.Data.Int.Repr`

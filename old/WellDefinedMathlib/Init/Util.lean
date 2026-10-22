@@ -1,7 +1,7 @@
 import Init.Util
 import WellDefinedOld
+import WellDefinedMathlib.Init.Data.Char.Basic
 import WellDefinedMathlib.Init.Data.Int.Basic
-import WellDefinedMathlib.Init.Data.Nat.Bitwise.Basic
 
 /-!
 # Well-definedness tags for `Init.Util`

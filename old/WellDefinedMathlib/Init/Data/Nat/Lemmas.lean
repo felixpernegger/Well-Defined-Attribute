@@ -1,8 +1,10 @@
 import Init.Data.Nat.Lemmas
 import WellDefinedOld
+import WellDefinedMathlib.Init.Data.Bool
 import WellDefinedMathlib.Init.Data.Int.DivMod.Basic
 import WellDefinedMathlib.Init.Data.Nat.Gcd
 import WellDefinedMathlib.Init.Data.Nat.Log2
+import WellDefinedMathlib.Init.Data.Prod
 
 /-!
 # Well-definedness tags for `Init.Data.Nat.Lemmas`

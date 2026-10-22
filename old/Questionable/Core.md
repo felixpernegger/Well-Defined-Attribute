@@ -36,6 +36,21 @@ restrictive review rule a statement that relies on them may not say what it seem
   docstring defines `⌊max 0 (log₂ n)⌋`, so `Nat.log2 0 = 0` is stated.
 - `Nat.powMod` ([mirror](../WellDefinedMathlib/Init/Data/Nat/PowMod.lean)): tagged `m ≠ 0`, since
   it is `b ^ e % m` and inherits the convention of `%`.
+- `Fin.div`, `Fin.mod`, `Fin.modn`, `Fin.log2` ([mirror](../WellDefinedMathlib/Init/Data/Fin/Basic.lean),
+  [`Fin.log2`](../WellDefinedMathlib/Init/Data/Fin/Log2.lean)): tagged like `Nat.div`, `Nat.mod`
+  and `Nat.log2`, whose values they compute.
+
+## Wrap-around of `Fin`
+
+`Fin n` arithmetic is documentedly modular, which is the intended meaning when `Fin n` stands for
+`ZMod n`. When `Fin n` is meant as `{0, …, n-1}`, the wrap-around is junk. These are tagged
+with "no wrap-around":
+
+- `Fin.ofNat`, `Fin.add`, `Fin.mul`, `Fin.sub`, `Fin.lor`, `Fin.xor`, `Fin.shiftLeft`
+  ([mirror](../WellDefinedMathlib/Init/Data/Fin/Basic.lean)).
+- `Fin.intCast`, `Fin.npow` ([mirror](../WellDefinedMathlib/Init/Data/Fin/Lemmas.lean)).
+
+Alternative: drop these tags, since modular arithmetic is the documented meaning.
 
 ## Rounding
 

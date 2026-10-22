@@ -1,6 +1,7 @@
 import Init.Data.Nat.Fold
 import WellDefinedOld
-import WellDefinedMathlib.Init.Data.Nat.PowMod
+import WellDefinedMathlib.Init.Data.Fin.Fold
+import WellDefinedMathlib.Init.Data.Option.Lemmas
 
 /-!
 # Well-definedness tags for `Init.Data.Nat.Fold`

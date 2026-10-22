@@ -13,7 +13,8 @@ set_option linter.unusedVariables false
 open WellDefined
 
 section
-variable (n m : Nat) (a b : Int) (l : List Nat) (xs : Array Nat)
+variable (n m : Nat) (a b : Int) (l : List Nat) (xs : Array Nat) (o : Option Nat) (q r : Rat)
+  (i j : Fin 5)
 
 -- `-` on `Nat` resolves to the tag of `Nat.sub` by unfolding the instance.
 /--
@@ -142,6 +143,40 @@ by the pattern
 -/
 #guard_msgs in
 #well_defined_at Char.ofNat n
+
+-- `Option.get!` panics on `none`.
+/--
+info: o.get! is well defined if
+  o ≠ none
+by the pattern
+  fun {α} [Inhabited α] o ↦ o.get!
+-/
+#guard_msgs in
+#well_defined_at o.get!
+
+-- `/` on `Rat` is `Rat.div`, with `q / 0 = 0`.
+/--
+info: q / r is well defined if
+  r ≠ 0
+by the pattern
+  fun a b ↦ a.div b
+after unfolding to
+  q.div r
+-/
+#guard_msgs in
+#well_defined_at q / r
+
+-- `Fin` subtraction wraps around (a questionable tag, see `old/Questionable/Core.md`).
+/--
+info: i - j is well defined if
+  j ≤ i
+by the pattern
+  fun {n} a b ↦ a.sub b
+after unfolding to
+  i.sub j
+-/
+#guard_msgs in
+#well_defined_at i - j
 
 end
 

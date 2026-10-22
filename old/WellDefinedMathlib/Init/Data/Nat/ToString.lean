@@ -1,10 +1,6 @@
 import Init.Data.Nat.ToString
 import WellDefinedOld
-import WellDefinedMathlib.Init.Data.Int.Bitwise.Basic
-import WellDefinedMathlib.Init.Data.Int.Gcd
-import WellDefinedMathlib.Init.Data.Int.Repr
-import WellDefinedMathlib.Init.Data.Nat.Bitwise.Lemmas
-import WellDefinedMathlib.Init.Data.Nat.Coprime
+import WellDefinedMathlib.Init.Data.Char.Lemmas
 
 /-!
 # Well-definedness tags for `Init.Data.Nat.ToString`

@@ -1,6 +1,7 @@
 import Init.Data.Nat.Power2.Basic
 import WellDefinedOld
-import WellDefinedMathlib.Init.GetElem
+import WellDefinedMathlib.Init.Data.Bool
+import WellDefinedMathlib.Init.Data.Prod
 
 /-!
 # Well-definedness tags for `Init.Data.Nat.Power2.Basic`

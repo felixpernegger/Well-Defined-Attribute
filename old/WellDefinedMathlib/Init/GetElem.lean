@@ -1,5 +1,6 @@
 import Init.GetElem
 import WellDefinedOld
+import WellDefinedMathlib.Init.Data.Option.Basic
 import WellDefinedMathlib.Init.Util
 
 /-!

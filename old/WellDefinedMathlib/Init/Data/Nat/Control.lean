@@ -1,5 +1,6 @@
 import Init.Data.Nat.Control
 import WellDefinedOld
+import WellDefinedMathlib.Init.Data.Bool
 import WellDefinedMathlib.Init.Data.Int.DivMod.Basic
 import WellDefinedMathlib.Init.Data.Nat.Gcd
 

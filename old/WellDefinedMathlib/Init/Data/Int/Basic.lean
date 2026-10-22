@@ -1,5 +1,6 @@
 import Init.Data.Int.Basic
 import WellDefinedOld
+import WellDefinedMathlib.Init.Data.Cast
 import WellDefinedMathlib.Init.Data.Nat.Basic
 
 /-!
