@@ -1,8 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.Complex.Trigonometric
-import WellDefinedMathlib.Mathlib.Data.Set.Card
-import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
+import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!

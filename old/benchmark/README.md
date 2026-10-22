@@ -27,8 +27,6 @@ Benchmark-local additions, at the top of each file:
 
 - `wd_discharger` is extended twice, with `positivity`/`norm_num` and with a hypothesis-aware
   chain (`casesm`, `Finset` membership, `omega`, `norm_cast`, `nlinarith`, `Real.log_pos`).
-- `local declare_well_defined` tags for `a⁻¹` (`DivisionRing`, `ZMod n`), which
-  `WellDefinedMathlib` lacks.
 
 Markers in the files:
 

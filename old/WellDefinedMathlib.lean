@@ -47,6 +47,7 @@ import WellDefinedMathlib.Mathlib.Data.Nat.Factors
 import WellDefinedMathlib.Mathlib.Data.Nat.MaxPrimeFac
 import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 import WellDefinedMathlib.Mathlib.Data.Set.Card
+import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 import WellDefinedMathlib.Mathlib.Dynamics.Newton
 import WellDefinedMathlib.Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import WellDefinedMathlib.Mathlib.Geometry.Manifold.VectorBundle.Tangent

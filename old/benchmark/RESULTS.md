@@ -74,14 +74,16 @@ division in exponents (`x ^ (1 / 3)`).
    would accept exactly the cases where the junk instance is self-refuting. Every self-guarding
    and self-refuting case above would then pass, while the genuine junk would still be flagged:
    `170`, `270`, `282` and the like still fail under `P`.
-2. **`⁻¹` has no tag.** The benchmark declares two file-local tags: `a⁻¹ if a ≠ 0` for
-   `DivisionRing`, and `a⁻¹ if IsUnit a` for `ZMod n`. They caught `mathd_numbertheory_780` and
-   `mathd_algebra_129`, and produced 7 true `ZMod` obligations. They belong in the mirror.
-3. **Runtime exceptions escape the discharger.** `discharge` (`Statement.lean`) uses
+2. **`⁻¹` had no tag.** It is now tagged in the mirror: `a⁻¹ if a ≠ 0` for `DivisionRing`
+   (`Mathlib.Algebra.Field.Defs`) and `a⁻¹ if IsUnit a` for `ZMod n` (`Mathlib.Data.ZMod.Basic`).
+   They caught `mathd_numbertheory_780` and `mathd_algebra_129`, and produced 7 true `ZMod`
+   obligations. The results are unchanged from the earlier run with file-local tags.
+3. **Runtime exceptions escaped the discharger** (fixed). `discharge` (`Statement.lean`) used
    `try … catch _`, which does not catch runtime exceptions. In `amc12a_2003_p1` and
-   `imo_1981_p6`, `maximum recursion depth` from inside `wd_discharger` aborts
-   `#well_defined_obligations` and `prove_well_defined`, so those two run with
-   `autoDischarge false`. It should count as a failed attempt (`tryCatchRuntimeEx`).
+   `imo_1981_p6`, `maximum recursion depth` from inside `wd_discharger` aborted
+   `#well_defined_obligations` and `prove_well_defined`. It now counts as a failed attempt
+   (`tryCatchRuntimeEx`; regression test in `Statement/Regressions.lean`). The two problems still
+   run with `autoDischarge false`: hitting the limit is slow, and those proofs are manual anyway.
 4. **`grind` misses hypothesis-aware arithmetic.** Typical misses were casts with `∧`-hypotheses
    (`0 < m ∧ 0 < a ⊢ (a : ℝ) ≠ 0`), `Finset.Icc` membership, `x ^ 2 ≠ 0` from `0 < x`, and
    `Real.log x ≠ 0` from `1 < x`. The benchmark's discharger extension (`casesm`, `omega`,

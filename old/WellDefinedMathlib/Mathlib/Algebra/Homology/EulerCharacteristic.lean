@@ -1,9 +1,7 @@
 import Mathlib.Algebra.Homology.EulerCharacteristic
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
-import WellDefinedMathlib.Mathlib.Data.Set.Card
-import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
-import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
+import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Homology.EulerCharacteristic`

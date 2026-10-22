@@ -38,10 +38,6 @@ macro_rules
         | (apply ne_of_lt; nlinarith)
         | nlinarith))
 
--- Benchmark-local: `⁻¹` is not tagged in `WellDefinedMathlib` yet.
-local declare_well_defined {α : Type*} [DivisionRing α] (a : α) : a⁻¹ if [a ≠ 0]
-local declare_well_defined (n : ℕ) (a : ZMod n) : a⁻¹ if [IsUnit a]
-
 namespace MiniF2F.V1
 
 /-! ## aime_1983_p1 -/

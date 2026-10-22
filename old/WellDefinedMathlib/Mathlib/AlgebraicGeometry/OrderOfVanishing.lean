@@ -3,8 +3,8 @@ import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
 import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Circuit
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
+import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
 import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
 import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs

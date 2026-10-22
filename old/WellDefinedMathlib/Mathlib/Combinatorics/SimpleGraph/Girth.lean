@@ -1,8 +1,7 @@
 import Mathlib.Combinatorics.SimpleGraph.Girth
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Metric
-import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
-import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
+import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Girth`
