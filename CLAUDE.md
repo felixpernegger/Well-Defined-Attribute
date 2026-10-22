@@ -48,8 +48,9 @@ Tags for Mathlib declarations live in a sparse mirror of Mathlib: `WellDefinedMa
 (their *home*: a minimal module importing every constant of the pattern, conditions and binder
 types; often an instance's module, e.g. `a / b` for `DivisionRing` lives in
 `Mathlib.Algebra.Field.Defs`). Tags only mentioning core/Batteries go into the hand-written
-`WellDefinedMathlib/Core.lean`. The vendored `FormalConjecturesForMathlib` is mirrored the same
-way (`WellDefinedMathlib.FormalConjecturesForMathlib.M`, fully: every module with definitions).
+`WellDefinedMathlib/Core.lean`. The vendored `FormalConjecturesForMathlib` can be mirrored the same
+way (`WellDefinedMathlib.FormalConjecturesForMathlib.M`); no such mirror modules exist yet (deferred:
+`mirror.py add` them when needed).
 Each mirror module imports its mirrored module, `Core` and the
 mirrors of its nearest mirrored ancestors, so `declare_well_defined … for body` there sees every
 pattern its body can use. Files outside the mirror only tag their own declarations.
