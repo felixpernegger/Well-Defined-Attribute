@@ -82,6 +82,16 @@ import WellDefinedMathlib.Init.Data.Range.Polymorphic.Basic
 import WellDefinedMathlib.Init.Data.Range.Polymorphic.PRange
 import WellDefinedMathlib.Init.Data.Rat.Basic
 import WellDefinedMathlib.Init.Data.Rat.Lemmas
+import WellDefinedMathlib.Init.Data.String.Basic
+import WellDefinedMathlib.Init.Data.String.Bootstrap
+import WellDefinedMathlib.Init.Data.String.Defs
+import WellDefinedMathlib.Init.Data.String.Extra
+import WellDefinedMathlib.Init.Data.String.Legacy
+import WellDefinedMathlib.Init.Data.String.Length
+import WellDefinedMathlib.Init.Data.String.Modify
+import WellDefinedMathlib.Init.Data.String.Search
+import WellDefinedMathlib.Init.Data.String.Substring
+import WellDefinedMathlib.Init.Data.String.TakeDrop
 import WellDefinedMathlib.Init.Data.Sum.Basic
 import WellDefinedMathlib.Init.Data.Vector.Algebra
 import WellDefinedMathlib.Init.Data.Vector.Attach

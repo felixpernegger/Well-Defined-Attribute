@@ -1,6 +1,6 @@
 import Init.Data.Nat.ToString
 import WellDefinedOld
-import WellDefinedMathlib.Init.Data.Char.Lemmas
+import WellDefinedMathlib.Init.Data.String.Length
 
 /-!
 # Well-definedness tags for `Init.Data.Nat.ToString`

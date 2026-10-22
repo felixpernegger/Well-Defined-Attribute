@@ -14,7 +14,7 @@ open WellDefined
 
 section
 variable (n m : Nat) (a b : Int) (l : List Nat) (xs : Array Nat) (o : Option Nat) (q r : Rat)
-  (i j : Fin 5)
+  (i j : Fin 5) (s : String)
 
 -- `-` on `Nat` resolves to the tag of `Nat.sub` by unfolding the instance.
 /--
@@ -177,6 +177,25 @@ after unfolding to
 -/
 #guard_msgs in
 #well_defined_at i - j
+
+-- `!` operations panic with the value `default`.
+/--
+info: l.head! is well defined if
+  l ≠ []
+by the pattern
+  fun {α} [Inhabited α] l ↦ l.head!
+-/
+#guard_msgs in
+#well_defined_at l.head!
+
+/--
+info: s.toNat! is well defined if
+  s.isNat = true
+by the pattern
+  fun s ↦ s.toNat!
+-/
+#guard_msgs in
+#well_defined_at s.toNat!
 
 end
 

@@ -1,6 +1,6 @@
 import Init.Data.Int.Repr
 import WellDefinedOld
-import WellDefinedMathlib.Init.Data.Array.Lemmas
+import WellDefinedMathlib.Init.Data.String.Defs
 
 /-!
 # Well-definedness tags for `Init.Data.Int.Repr`

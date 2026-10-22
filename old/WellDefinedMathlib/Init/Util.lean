@@ -1,8 +1,7 @@
 import Init.Util
 import WellDefinedOld
-import WellDefinedMathlib.Init.Data.Char.Basic
 import WellDefinedMathlib.Init.Data.Int.Basic
-import WellDefinedMathlib.Init.Data.List.Basic
+import WellDefinedMathlib.Init.Data.String.Bootstrap
 
 /-!
 # Well-definedness tags for `Init.Util`
