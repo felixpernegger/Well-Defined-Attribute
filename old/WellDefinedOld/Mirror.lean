@@ -7,9 +7,9 @@ Tags for Mathlib declarations are kept in `WellDefinedMathlib`, a mirror of Math
 can first be stated in the module `Mathlib.M` live in the module `WellDefinedMathlib.Mathlib.M`,
 which imports `Mathlib.M` and the mirrors of `Mathlib.M`'s ancestors (see `old/scripts/mirror.py`).
 The vendored `FormalConjecturesForMathlib` and the core libraries `Init` and `Std` are mirrored the
-same way (`WellDefinedMathlib.Init.Data.List.Basic`, …). Tags that only need declarations from
-outside these libraries (`Lean`, Batteries, …) live in the module `WellDefinedMathlib.Core`, which
-also imports every mirror of a core module.
+same way (`WellDefinedMathlib.Init.Data.List.Basic`, …). Tags that need declarations from outside
+these libraries (`Lean`, Batteries, …) and otherwise only from core live in the module
+`WellDefinedMathlib.Core`, which also imports every mirror of a core module.
 
 The *home* of a tag is a minimal module importing every module that declares a constant of its
 pattern, its conditions or its binders' types; e.g. `a / b` for a `DivisionRing` belongs where
@@ -29,6 +29,9 @@ def mirrorCore : Name := mirrorRoot ++ `Core
 
 /-- The libraries that are mirrored. -/
 def mirroredRoots : List Name := [`Mathlib, `FormalConjecturesForMathlib, `Init, `Std]
+
+/-- The mirrored libraries of core, whose mirrors `WellDefinedMathlib.Core` imports. -/
+def coreRoots : List Name := [`Init, `Std]
 
 /-- The mirror of the module `mod`, e.g. `WellDefinedMathlib.Mathlib.Data.Nat.Defs`. -/
 def mirrorOf (mod : Name) : Name := mirrorRoot ++ mod
@@ -63,11 +66,16 @@ partial def constantModules (env : Environment) (cs : Array Name) : NameSet := I
   return mods
 
 /-- The homes of a tag mentioning the constants `cs`: the mirrors of the minimal modules of the
-mirrored libraries importing all modules of `cs`, or `[WellDefinedMathlib.Core]` if these are all
-outside the mirrored libraries (e.g. in `Lean`). -/
+mirrored libraries importing all modules of `cs`, or `[WellDefinedMathlib.Core]` if these are
+outside the mirrored libraries (e.g. in `Lean` or Batteries) or in core. -/
 def homeModules (env : Environment) (cs : Array Name) : Array Name := Id.run do
   let mods := constantModules env cs
-  unless mods.any (mirroredRoots.contains ·.getRoot) do return #[mirrorCore]
+  -- A tag of Batteries mentions `Init` (`List`, `Nat`), but no mirror of core imports Batteries,
+  -- and a mirror of Mathlib that does cannot be imported by `Core`.
+  let pureCore := !mods.isEmpty && mods.all (coreRoots.contains ·.getRoot)
+  let beyondCore := mods.any fun m =>
+    mirroredRoots.contains m.getRoot && !coreRoots.contains m.getRoot
+  unless pureCore || beyondCore do return #[mirrorCore]
   let names := env.header.moduleNames
   let data := env.header.moduleData
   let idx : Std.HashMap Name Nat := names.foldl (init := {}) fun m n => m.insert n m.size

@@ -140,6 +140,15 @@ info: belongs in 'WellDefinedMathlib.Core'
 #guard_msgs in
 #well_defined_home (j : Lean.Json) : j.compress if []
 
+-- Batteries is not mirrored either: its tags also mention core (`List`), and go to
+-- `WellDefinedMathlib.Core`, not to the first module of Mathlib importing Batteries.
+/--
+info: belongs in 'WellDefinedMathlib.Core'
+(old/WellDefinedMathlib/Core.lean)
+-/
+#guard_msgs in
+#well_defined_home {α : Type*} [Inhabited α] [Max α] (xs : List α) : xs.max! if xs ≠ []
+
 -- The home is where `DivisionRing` is declared, not where `/` is.
 /--
 info: belongs in 'WellDefinedMathlib.Mathlib.Algebra.Field.Defs'
