@@ -97,6 +97,7 @@ SCAN_FILE = REPO / ".lake" / "wd_scan.json"
 SCAN_SCRIPT = OLD / "scripts" / "MirrorScan.lean"
 USAGE_SCRIPT = OLD / "scripts" / "StatementUsage.lean"
 USAGE_FILE = OLD / "scripts" / "data" / "statement_usage.tsv"
+THEOREMS_FILE = OLD / "scripts" / "data" / "statement_theorems.tsv"
 USAGE_ROOT = "FormalConjectures"
 PRIORITY_FILE = OLD / "Priority.md"
 
@@ -730,6 +731,8 @@ def cmd_check(verbose):
         print(f"\nPriority coverage: {len(done)} of {len(cands)} candidates reviewed, "
               f"{sum(c.statements for c in done) / max(weight, 1):.0%} of their uses in "
               f"statements (see {PRIORITY_FILE.relative_to(REPO)})")
+        if THEOREMS_FILE.exists():
+            print(statement_coverage(data, mods))
     return problems
 
 
@@ -817,20 +820,26 @@ def cmd_usage(root):
     src = root / USAGE_ROOT
     if not src.is_dir():
         sys.exit(f"{src} does not exist")
+    # Only built modules can be imported; the checkout is not built from here.
+    build = root / ".lake" / "build" / "lib" / "lean"
+    paths = sorted(src.rglob("*.lean"))
+    built = [p for p in paths if (build / p.relative_to(root)).with_suffix(".olean").exists()]
+    if len(built) < len(paths):
+        print(f"skipping {len(paths) - len(built)} modules that are not built in {root}")
     # Components are quoted one by one: some contain dots (`FormalConjectures.Arxiv.«0805.3777»`).
-    mods = sorted(".".join(c if IDENT_RE.match(c) else f"«{c}»"
-                           for c in p.relative_to(root).with_suffix("").parts)
-                  for p in src.rglob("*.lean"))
+    mods = [".".join(c if IDENT_RE.match(c) else f"«{c}»"
+                     for c in p.relative_to(root).with_suffix("").parts) for p in built]
     stdin = "".join(f"import {m}\n" for m in mods) + USAGE_SCRIPT.read_text(encoding="utf-8")
     USAGE_FILE.parent.mkdir(parents=True, exist_ok=True)
-    env = dict(os.environ, WD_USAGE_OUT=str(USAGE_FILE), WD_USAGE_ROOT=USAGE_ROOT)
+    env = dict(os.environ, WD_USAGE_OUT=str(USAGE_FILE), WD_USAGE_ROOT=USAGE_ROOT,
+               WD_USAGE_THEOREMS_OUT=str(THEOREMS_FILE))
     print(f"$ lake env lean --stdin  (in {root}, {len(mods)} imports)", flush=True)
     r = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=root, env=env, input=stdin,
                        capture_output=True, text=True)
     if r.returncode != 0:
         print(r.stdout[-4000:] + r.stderr[-2000:])
         sys.exit("counting the statements failed")
-    print(f"wrote {USAGE_FILE.relative_to(REPO)}")
+    print(f"wrote {USAGE_FILE.relative_to(REPO)} and {THEOREMS_FILE.relative_to(REPO)}")
 
 
 def load_usage():
@@ -877,6 +886,40 @@ def candidates(scan, usage):
         if reasons:
             out[d["name"]] = Candidate(d, n, reasons)
     return out
+
+
+def statement_coverage(data, mods):
+    """How many statements of formal-conjectures have all their definitions of Mathlib that
+    return data reviewed (definitions of `FormalConjecturesForMathlib` are counted apart)."""
+    scan = {d["name"]: d for d in load_scan()}
+    tagged = tagged_decls(data)
+    marked = {}
+    for mod in mods:
+        marked.update(markers(mod))
+    total = mathlib = full = 0
+    for line in THEOREMS_FILE.read_text(encoding="utf-8").splitlines():
+        _, _, names = line.partition("\t")
+        total += 1
+        names = names.split()
+        todo = [n for n in names if n in scan and scan[n]["result"] == "data"
+                and not PLAN_EXCLUDED.match(scan[n]["module"])
+                and n not in tagged and n not in marked]
+        if not todo:
+            mathlib += 1
+            if not any(n in vendored_names() for n in names):
+                full += 1
+    return (f"Statements of formal-conjectures whose definitions of Mathlib are all reviewed: "
+            f"{mathlib} of {total} ({mathlib / max(total, 1):.0%}); "
+            f"without definitions of {VENDORED}: {full}")
+
+
+def vendored_names():
+    """The definitions of the vendored library used by the statements, from the usage counts."""
+    if not hasattr(vendored_names, "cache"):
+        vendored_names.cache = {
+            line.split("\t")[2] for line in USAGE_FILE.read_text(encoding="utf-8").splitlines()
+            if not line.startswith("#") and line.split("\t")[3].startswith(VENDORED)}
+    return vendored_names.cache
 
 
 def review_status(data, mods, cands):

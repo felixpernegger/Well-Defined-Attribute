@@ -8,7 +8,9 @@ of which junk values matter. `old/scripts/mirror.py usage ROOT` runs this file w
 --stdin` inside a checkout of formal-conjectures, after inserting the imports of all its modules
 of `FormalConjectures` (it cannot be run from this repository). The environment variables are
 `WD_USAGE_ROOT` (the root of the statement library, `FormalConjectures`) and `WD_USAGE_OUT` (the
-output file).
+output file), and optionally `WD_USAGE_THEOREMS_OUT`, a file listing each theorem with the
+definitions it mentions (`def` keys, separated by spaces), for counting the fully reviewed
+statements.
 
 A theorem mentions the constants of its statement and, transitively, those of the statement
 library's own definitions it mentions (types and values), e.g. the Mathlib definitions used by
@@ -83,6 +85,13 @@ def usageMain : MetaM Unit := do
       keys := keys.insert s!"{op} {" ".intercalate strs.toList}"
     direct := direct.insert n (cs, keys)
     if ci matches .thmInfo _ then theorems := theorems.push n
+  let counted (c : Name) : Bool :=
+    match env.find? c with
+    | some (.defnInfo _) | some (.opaqueInfo _) =>
+      countedRoots.contains (modOf c).getRoot && !isInstanceCore env c
+    | _ => false
+  let theoremsOut ← IO.getEnv "WD_USAGE_THEOREMS_OUT"
+  let mut perTheorem := #[]
   let mut defs : Std.HashMap Name Nat := {}
   let mut ops : Std.HashMap String Nat := {}
   for t in theorems do
@@ -102,20 +111,21 @@ def usageMain : MetaM Unit := do
       let some (cs', keys') := direct[c]? | continue
       cs := cs.append cs'
       keys := keys.insertMany keys'
-    for c in cs do defs := defs.insert c (defs.getD c 0 + 1)
+    let found := cs.toArray.filter counted
+    for c in found do defs := defs.insert c (defs.getD c 0 + 1)
+    if theoremsOut.isSome then
+      perTheorem := perTheorem.push s!"{t}\t{" ".intercalate (found.toList.map toString)}"
     for k in keys do ops := ops.insert k (ops.getD k 0 + 1)
   let mut lines := #[]
   for (c, k) in defs.toList do
-    let some ci := env.find? c | continue
-    unless ci matches .defnInfo _ || ci matches .opaqueInfo _ do continue
-    unless countedRoots.contains (modOf c).getRoot do continue
-    if isInstanceCore env c then continue
     lines := lines.push (k, s!"{k}\tdef\t{c}\t{modOf c}")
   for (o, k) in ops.toList do
     lines := lines.push (k, s!"{k}\top\t{o}\t-")
   let sorted := lines.qsort fun a b => a.1 > b.1 || (a.1 == b.1 && a.2 < b.2)
   IO.FS.writeFile outFile <| "\n".intercalate
     (s!"# theorems of {root}: {theorems.size}" :: (sorted.map (·.2)).toList) ++ "\n"
+  if let some file := theoremsOut then
+    IO.FS.writeFile file ("\n".intercalate (perTheorem.qsort (· < ·)).toList ++ "\n")
 
 end WellDefined.StatementUsage
 
