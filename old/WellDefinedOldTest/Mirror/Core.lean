@@ -199,9 +199,8 @@ by the pattern
 
 end
 
--- `panic!` expands to `panicWithPos`, whose condition is `False`. Without
--- `well_defined.pruneContext false` the guard `n = 0` would be pruned (the goal `False` mentions
--- no variable), leaving the unprovable `False` even for a contradictory guard.
+-- `panic!` expands to `panicWithPos`, whose condition is `False`; the obligation keeps the
+-- condition of its branch.
 theorem panic_branch (n : Nat) : (if n = 0 then (panic! "zero" : Nat) else n) ≥ 0 :=
   Nat.zero_le _
 
@@ -210,7 +209,6 @@ info: well-definedness obligations of 'panic_branch':
   ✗ ∀ (n : Nat), n = 0 → False
 -/
 #guard_msgs in
-set_option well_defined.pruneContext false in
 #well_defined_obligations panic_branch
 
 -- Obligations of `xs[i]!` and `-` are discharged from the hypotheses.

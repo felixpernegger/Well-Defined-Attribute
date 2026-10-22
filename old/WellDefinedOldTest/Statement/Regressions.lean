@@ -617,3 +617,83 @@ prove_well_defined loopDiv
 prove_well_defined loopDiv by exact hb
 
 end
+
+/-! ## An obligation mentioning no variable keeps the branch conditions it lies in
+
+Pruning keeps the hypotheses sharing a variable with an obligation. An obligation like `False`
+(the condition of `panic!`) shares none, so all branch conditions used to be dropped, leaving the
+unprovable `False` even in an unreachable branch (found tagging `panic` in the mirror of core). -/
+
+section
+
+set_option linter.unusedVariables false
+
+/-- Always junk, like `panic!`. -/
+def unreachable (n : Nat) : Nat := n
+
+declare_well_defined (n : Nat) : unreachable n if False
+
+-- The guard `n < 0` is contradictory, so the obligation holds.
+theorem unreachableIf (n : Nat) : (if n < 0 then unreachable 0 else n) = n := by simp
+
+/--
+info: well-definedness obligations of 'unreachableIf':
+  ✓ ∀ (n : Nat), n < 0 → False
+-/
+#guard_msgs in
+#well_defined_obligations unreachableIf
+
+prove_well_defined unreachableIf
+
+-- The same for `dite`, `cond` and `match`.
+theorem unreachableDite (n : Nat) : (if h : n < 0 then unreachable 0 else n) = n := by simp
+
+/--
+info: well-definedness obligations of 'unreachableDite':
+  ✓ ∀ (n : Nat), n < 0 → False
+-/
+#guard_msgs in
+#well_defined_obligations unreachableDite
+
+theorem unreachableCond (n : Nat) : cond (decide (n < 0)) (unreachable 0) n = n := by simp
+
+/--
+info: well-definedness obligations of 'unreachableCond':
+  ✓ ∀ (n : Nat), decide (n < 0) = true → False
+-/
+#guard_msgs in
+#well_defined_obligations unreachableCond
+
+theorem unreachableMatch (n : Nat) :
+    (match n, n + 1 with | _, 0 => unreachable 0 | m, _ + 1 => m) = n := by
+  split <;> simp_all
+
+/--
+info: well-definedness obligations of 'unreachableMatch':
+  ✓ ∀ (n x : Nat), n = x → n + 1 = 0 → False
+-/
+#guard_msgs in
+#well_defined_obligations unreachableMatch
+
+-- A reachable branch is still flagged.
+theorem reachableIf (n : Nat) : (if n = 0 then unreachable 0 else n) ≤ n := by
+  split <;> simp [unreachable]
+
+/--
+info: well-definedness obligations of 'reachableIf':
+  ✗ ∀ (n : Nat), n = 0 → False
+-/
+#guard_msgs in
+#well_defined_obligations reachableIf
+
+-- Outside of branches, an obligation mentioning no variable stays as it is.
+theorem closedDiv (n : Nat) (h : 0 < n) : n / 2 ≤ n := Nat.div_le_self n 2
+
+/--
+info: well-definedness obligations of 'closedDiv':
+  ✓ 2 ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations closedDiv
+
+end

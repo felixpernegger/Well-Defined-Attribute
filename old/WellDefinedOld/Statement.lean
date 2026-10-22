@@ -42,9 +42,11 @@ For every declaration, `prove_well_defined` checks
 `well_defined_iff (xs) : foo xs if []` proves that it is well defined on all inputs.
 
 Every obligation is a goal in the local context in which it arises, pruned to the binders and
-hypotheses related to it through shared variables (hypotheses mentioning no binder are kept);
-`set_option well_defined.pruneContext false` keeps the whole context. Identical obligations are
-merged.
+hypotheses related to it through shared variables (hypotheses mentioning no binder are kept). An
+obligation mentioning no binder (e.g. `False` for `panic!`) keeps the conditions of the branches
+of `if`, `cond`, `dite` and `match` it lies in: it can only hold if they are contradictory, i.e. if
+the branch is unreachable. `set_option well_defined.pruneContext false` keeps the whole context.
+Identical obligations are merged.
 
 `prove_well_defined foo` tries `wd_discharger` on each obligation; `prove_well_defined foo by tac`
 then runs `tac` on the remaining goals. With `set_option well_defined.autoDischarge false`,
@@ -158,6 +160,9 @@ structure CollectContext where
   definition whose body is checked): they relate hypotheses when pruning the context, but are not
   quantified over. -/
   outer : Array Expr := #[]
+  /-- The hypotheses among `fvars` that are conditions of the branches of `if`, `cond`, `dite` and
+  `match` (see `withGuard`). -/
+  guards : Array Expr := #[]
   /-- How deeply nested in the well-definedness check of conditions we are. -/
   condDepth : Nat := 0
   /-- The conditions whose well-definedness is being checked (to detect cycles). -/
@@ -199,16 +204,25 @@ def withBinder {α : Type} (n : Name) (bi : BinderInfo) (t : Expr) (k : Expr →
     CollectM α :=
   withLocalDecl n bi t fun x => withReader (fun c => { c with fvars := c.fvars.push x }) (k x)
 
+/-- Run `k` with the branch condition `t` (of an `if`, `cond`, `dite` or `match`) added to the
+context of the obligations, as a guard (see `relevantContext`). -/
+def withGuard {α : Type} (t : Expr) (k : Expr → CollectM α) : CollectM α :=
+  withBinder `h .default t fun h => withReader (fun c => { c with guards := c.guards.push h }) (k h)
+
 /-- The elements of `ctx` relevant for `cond`: the variables occurring in `cond`, the hypotheses
 sharing a variable with a relevant element (or mentioning none of `ctx` and `outer`), and
 everything the types of relevant elements depend on. The variables `outer` only relate
-hypotheses; they are not part of the result. -/
-def relevantContext (ctx : Array Expr) (cond : Expr) (outer : Array Expr := #[]) :
-    MetaM (Array Expr) := do
+hypotheses; they are not part of the result. If `cond` mentions none of `ctx` and `outer` (e.g.
+`False`), sharing variables says nothing: it can only be proven from a contradiction, so the
+`guards` (the conditions of the branches it lies in) are relevant. -/
+def relevantContext (ctx : Array Expr) (cond : Expr) (outer : Array Expr := #[])
+    (guards : Array Expr := #[]) : MetaM (Array Expr) := do
   let ctxIds : FVarIdSet := (ctx ++ outer).foldl (fun s x => s.insert x.fvarId!) {}
   let fvarsOf (e : Expr) : FVarIdSet :=
     (collectFVars {} e).fvarSet.foldl (fun s x => if ctxIds.contains x then s.insert x else s) {}
   let mut keep := fvarsOf cond
+  if keep.isEmpty then
+    keep := guards.foldl (fun s g => if ctxIds.contains g.fvarId! then s.insert g.fvarId! else s) {}
   let mut changed := true
   while changed do
     changed := false
@@ -229,7 +243,7 @@ context is pruned to the relevant part (see `relevantContext`). -/
 def addObligation (cond : Expr) : CollectM Unit := do
   let ctx := (← read).fvars
   let kept ← if well_defined.pruneContext.get (← getOptions) then
-      relevantContext ctx cond (← read).outer
+      relevantContext ctx cond (← read).outer (← read).guards
     else pure ctx
   let type ← mkForallFVars kept cond
   if (← get).obligations.any (·.type == type) then return
@@ -332,12 +346,16 @@ partial def collectApp (e : Expr) : CollectM Unit := do
     withBinder `h .default (mkNot a) fun _ => collect b
   | some ``ite, #[_, c, _, t, f] =>
     collect c
-    withBinder `h .default c fun _ => collect t
-    withBinder `h .default (mkNot c) fun _ => collect f
+    withGuard c fun _ => collect t
+    withGuard (mkNot c) fun _ => collect f
+  | some ``dite, #[_, c, _, t, f] =>
+    collect c
+    withGuard c fun h => collect (t.beta #[h])
+    withGuard (mkNot c) fun h => collect (f.beta #[h])
   | some ``cond, #[_, c, t, f] =>
     collect c
-    withBinder `h .default (← mkEq c (mkConst ``Bool.true)) fun _ => collect t
-    withBinder `h .default (← mkEq c (mkConst ``Bool.false)) fun _ => collect f
+    withGuard (← mkEq c (mkConst ``Bool.true)) fun _ => collect t
+    withGuard (← mkEq c (mkConst ``Bool.false)) fun _ => collect f
   | some ``Function.comp, _ =>
     if h : 5 < args.size then
       return ← collect (mkAppN (mkApp args[3] (mkApp args[4] args[5])) (args.extract 6)).headBeta
@@ -387,7 +405,7 @@ partial def collectMatcher (m : MatcherApp) : CollectM Unit := do
           let d := m.discrs[j]!
           let p := pats[j].beta ys
           if ← isDefEq (← inferType d) (← inferType p) then
-            withBinder `h .default (← mkEq d p) fun _ => assume (j + 1)
+            withGuard (← mkEq d p) fun _ => assume (j + 1)
           else
             assume (j + 1)
         else
