@@ -40,6 +40,19 @@ Commands (run from anywhere; Lean runs one process at a time):
                 most likely junk first, with their signals
   bump          after updating Mathlib or the toolchain: `sync` and `check`, reporting removed
                 modules and declarations and new declarations
+  scan          write the scan of all of Mathlib (`old/scripts/MirrorScan.lean`): each definition
+                with its uses in Mathlib's statements, junk lemmas and signals (~10 min)
+  usage ROOT    count the definitions used by the statements of the formal-conjectures checkout
+                `ROOT` (`old/scripts/StatementUsage.lean`, ~7 min), into `USAGE_FILE`
+  plan [--next K]
+                rank the modules of Mathlib for tagging (from the scan and the usage counts) and
+                write `old/Priority.md`; with `--next K`, only print the first K unmirrored ones
+
+Which modules to tag: a definition of Mathlib returning data is a *candidate* if formal-conjectures
+uses it in `MIN_STATEMENTS` statements, or it has a junk lemma (`¬p → f x = 0`, see
+`WellDefinedOld.MirrorScan`) and `MIN_USES_JUNK` uses in Mathlib's statements, or it has a triage
+signal and `MIN_USES_SIGNAL` uses. Modules are ranked by the weights of their candidates
+(`candidate_weight`); `plan --next 15` gives the next batch for `add`.
 """
 
 import json
@@ -80,6 +93,12 @@ DUMP_FILE = REPO / ".lake" / "wd_mirror.json"
 CORE_DUMP_FILE = REPO / ".lake" / "wd_mirror_core.json"
 DUMP_SCRIPT = OLD / "scripts" / "MirrorDump.lean"
 CORE_DUMP_SCRIPT = OLD / "scripts" / "MirrorDumpCore.lean"
+SCAN_FILE = REPO / ".lake" / "wd_scan.json"
+SCAN_SCRIPT = OLD / "scripts" / "MirrorScan.lean"
+USAGE_SCRIPT = OLD / "scripts" / "StatementUsage.lean"
+USAGE_FILE = OLD / "scripts" / "data" / "statement_usage.tsv"
+USAGE_ROOT = "FormalConjectures"
+PRIORITY_FILE = OLD / "Priority.md"
 
 PREFIX = "WellDefinedMathlib."
 CORE = "WellDefinedMathlib.Core"
@@ -701,6 +720,14 @@ def cmd_check(verbose):
         if verbose:
             for d in todo:
                 print(f"    {d['name']}")
+    if SCAN_FILE.exists() and USAGE_FILE.exists():
+        cands = candidates(load_scan(), load_usage()[0])
+        status = review_status(data, mods, cands)
+        done = [c for c in cands.values() if status[c.name] in REVIEWED]
+        weight = sum(c.statements for c in cands.values())
+        print(f"\nPriority coverage: {len(done)} of {len(cands)} candidates reviewed, "
+              f"{sum(c.statements for c in done) / max(weight, 1):.0%} of their uses in "
+              f"statements (see {PRIORITY_FILE.relative_to(REPO)})")
     return problems
 
 
@@ -712,18 +739,27 @@ DOC_SIGNAL = re.compile(
     r"|not found|invalid|junk|truncat|saturat|wraps? around|wrapping|clamp|unspecified"
     r"|returns? (?:`?0`?|zero|the length|`?\[\]`?|`?none`?)\b"
     r"|if .{0,40}\b(?:is|are) (?:zero|`?0`?|empty)", re.IGNORECASE)
-SCORES = {"bang": 3, "panic": 3, "default": 2, "doc": 2, "guarded": -2}
+SCORES = {"bang": 3, "panic": 3, "default": 2, "doc": 2, "guarded": -2, "junk lemma": 3,
+          "statements": 2}
 
 
-def decl_signals(d):
+def decl_signals(d, scan=None, usage=None):
+    """The signals of the declaration `d` (of a dump or the scan); with the scan and the usage
+    counts, also `junk lemma` (it has one) and `statements` (formal-conjectures uses it)."""
     sigs = list(d.get("signals", []))
     if d["doc"] and DOC_SIGNAL.search(d["doc"]):
         sigs.append("doc")
+    if scan and scan.get(d["name"], {}).get("njunk"):
+        sigs.append("junk lemma")
+    if usage and usage.get(d["name"], 0) >= MIN_STATEMENTS:
+        sigs.append("statements")
     return sigs
 
 
 def cmd_triage(prefix):
     data = load_dump()
+    scan = {d["name"]: d for d in load_scan()} if SCAN_FILE.exists() else None
+    usage = load_usage()[0] if USAGE_FILE.exists() else None
     mods, _ = existing_and_orphans()
     tagged = tagged_decls(data)
     rows = []
@@ -734,7 +770,7 @@ def cmd_triage(prefix):
         for d in data["decls"].get(mod, []):
             if d["kind"] == "instance" or d["name"] in tagged or d["name"] in marked:
                 continue
-            sigs = decl_signals(d)
+            sigs = decl_signals(d, scan, usage)
             rows.append((sum(SCORES[s] for s in sigs), mod, d, sigs))
     rows.sort(key=lambda r: (-r[0], r[1], r[2]["line"]))
     for score, mod, d, sigs in rows:
@@ -743,6 +779,192 @@ def cmd_triage(prefix):
         if doc:
             print(f"      {doc}")
     print(f"\n{len(rows)} unreviewed declarations")
+
+
+# Priorities: which modules of Mathlib to tag (see the module docstring)
+
+MIN_STATEMENTS = 3
+MIN_USES_JUNK = 20
+MIN_USES_SIGNAL = 100
+PLAN_EXCLUDED = re.compile(r"Mathlib\.(Tactic|Util|Lean|Deprecated|Testing|Mathport)\b")
+REVIEWED = ("tagged", "total", "skip")
+
+
+def cmd_scan():
+    r = run(["lake", "build", LIBRARY])
+    if r.returncode != 0:
+        print(r.stdout[-4000:] + r.stderr[-2000:])
+        sys.exit(f"{LIBRARY} does not build")
+    env = dict(os.environ, WD_SCAN_OUT=str(SCAN_FILE))
+    r = run(["lake", "env", "lean", str(SCAN_SCRIPT.relative_to(REPO))], env)
+    if r.returncode != 0:
+        print(r.stdout[-4000:] + r.stderr[-2000:])
+        sys.exit("the scan failed")
+    print(f"wrote {SCAN_FILE.relative_to(REPO)}")
+
+
+def load_scan():
+    if not SCAN_FILE.exists():
+        sys.exit(f"no scan at {SCAN_FILE}; run `scan` first")
+    return json.loads(SCAN_FILE.read_text(encoding="utf-8"))["decls"]
+
+
+def cmd_usage(root):
+    """Run `USAGE_SCRIPT` in the formal-conjectures checkout `root`, importing its statements."""
+    root = Path(root).resolve()
+    src = root / USAGE_ROOT
+    if not src.is_dir():
+        sys.exit(f"{src} does not exist")
+    # Components are quoted one by one: some contain dots (`FormalConjectures.Arxiv.«0805.3777»`).
+    mods = sorted(".".join(c if IDENT_RE.match(c) else f"«{c}»"
+                           for c in p.relative_to(root).with_suffix("").parts)
+                  for p in src.rglob("*.lean"))
+    stdin = "".join(f"import {m}\n" for m in mods) + USAGE_SCRIPT.read_text(encoding="utf-8")
+    USAGE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ, WD_USAGE_OUT=str(USAGE_FILE), WD_USAGE_ROOT=USAGE_ROOT)
+    print(f"$ lake env lean --stdin  (in {root}, {len(mods)} imports)", flush=True)
+    r = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=root, env=env, input=stdin,
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        print(r.stdout[-4000:] + r.stderr[-2000:])
+        sys.exit("counting the statements failed")
+    print(f"wrote {USAGE_FILE.relative_to(REPO)}")
+
+
+def load_usage():
+    """The usage counts: of definitions, and of operations by carrier."""
+    defs, ops = {}, {}
+    for line in USAGE_FILE.read_text(encoding="utf-8").splitlines():
+        if line.startswith("#"):
+            continue
+        count, kind, key, _ = line.split("\t")
+        (defs if kind == "def" else ops)[key] = int(count)
+    return defs, ops
+
+
+class Candidate:
+    """A definition of Mathlib worth reviewing (see the module docstring)."""
+
+    def __init__(self, decl, statements, reasons):
+        self.name = decl["name"]
+        self.module = decl["module"]
+        self.decl = decl
+        self.statements = statements
+        self.reasons = reasons
+
+    def weight(self):
+        """Uses in statements first; uses in Mathlib and junk lemmas break ties."""
+        return (self.statements + 10 * min(self.decl["uses"], 2000) / 2000
+                + (5 if self.decl["njunk"] else 0))
+
+
+def candidates(scan, usage):
+    out = {}
+    for d in scan:
+        if d["result"] != "data" or PLAN_EXCLUDED.match(d["module"]):
+            continue
+        n = usage.get(d["name"], 0)
+        reasons = []
+        if n >= MIN_STATEMENTS:
+            reasons.append(f"{n} statements")
+        if d["njunk"] and d["uses"] >= MIN_USES_JUNK:
+            reasons.append(f"junk lemma `{d['junk'][0]}`")
+        sigs = set(decl_signals(d)) & {"bang", "panic", "default", "doc"}
+        if sigs and d["uses"] >= MIN_USES_SIGNAL:
+            reasons.append("signal " + "/".join(sorted(sigs)))
+        if reasons:
+            out[d["name"]] = Candidate(d, n, reasons)
+    return out
+
+
+def review_status(data, mods, cands):
+    """For each candidate: `tagged`, `total`, `skip`, `open` (in a mirrored module) or
+    `unmirrored`."""
+    tagged = tagged_decls(data)
+    mirrored = set(mods)
+    marked = {}
+    for mod in {c.module for c in cands.values()} & mirrored:
+        marked.update(markers(mod))
+    status = {}
+    for c in cands.values():
+        if c.name in tagged:
+            status[c.name] = "tagged"
+        elif c.name in marked:
+            status[c.name] = marked[c.name]
+        else:
+            status[c.name] = "open" if c.module in mirrored else "unmirrored"
+    return status
+
+
+def ranked_modules(cands):
+    by_mod = {}
+    for c in cands.values():
+        by_mod.setdefault(c.module, []).append(c)
+    order = sorted(by_mod, key=lambda m: (-sum(c.weight() for c in by_mod[m]), m))
+    return [(m, sorted(by_mod[m], key=lambda c: -c.weight())) for m in order]
+
+
+def module_status(data, mod, mods, tagged):
+    """`unmirrored`, `done`, or the number of open checklist entries of the mirror of `mod`."""
+    if mod not in mods:
+        return "unmirrored"
+    if mod not in data["decls"]:
+        return "not dumped"
+    marked = markers(mod)
+    todo = [d for d in data["decls"][mod] if d["kind"] != "instance"
+            and d["name"] not in tagged and d["name"] not in marked]
+    return f"{len(todo)} open" if todo else "done"
+
+
+def cmd_plan(next_k):
+    scan, (usage, ops) = load_scan(), load_usage()
+    cands = candidates(scan, usage)
+    ranked = ranked_modules(cands)
+    mods, _ = existing_and_orphans()
+    if next_k is not None:
+        print(" ".join([m for m, _ in ranked if m not in mods][:next_k]))
+        return
+    data = load_dump()
+    tagged = tagged_decls(data)
+    status = review_status(data, mods, cands)
+    total = sum(c.statements for c in cands.values())
+    header = USAGE_FILE.read_text(encoding="utf-8").splitlines()[0].lstrip("# ")
+    lines = [
+        "# Priorities for tagging Mathlib",
+        "",
+        "Generated by `python3 old/scripts/mirror.py plan`; do not edit. The rules are in the",
+        "docstring of `old/scripts/mirror.py`: a *candidate* is a definition returning data that",
+        "the statements of formal-conjectures use, or that has a junk lemma or a triage signal and",
+        f"is used often in Mathlib. Statements: {header}.",
+        "",
+        f"{len(cands)} candidates in {len(ranked)} modules; "
+        f"{sum(1 for c in cands.values() if status[c.name] in REVIEWED)} reviewed.",
+        "",
+        "| rank | module | status | cumulative uses | candidates (✓ reviewed) |",
+        "|---:|---|---|---:|---|",
+    ]
+    acc = 0
+    for i, (mod, cs) in enumerate(ranked, 1):
+        acc += sum(c.statements for c in cs)
+        names = ", ".join(f"`{c.name}`{' ✓' if status[c.name] in REVIEWED else ''} "
+                          f"({'; '.join(c.reasons)})" for c in cs)
+        lines.append(f"| {i} | `{mod}` | {module_status(data, mod, mods, tagged)} | "
+                     f"{acc / max(total, 1):.0%} | {names} |")
+    lines += [
+        "",
+        "## Operations by carrier",
+        "",
+        "Junk values of notation (`a - b` in `ℝ≥0∞`) are tagged where the instance's class is",
+        "declared, so they do not show up above. Number of statements using each:",
+        "",
+        "| statements | operation |",
+        "|---:|---|",
+    ]
+    lines += [f"| {n} | `{op}` |" for op, n in sorted(ops.items(), key=lambda kv: -kv[1])
+              if n >= MIN_STATEMENTS]
+    write_if_changed(PRIORITY_FILE, "\n".join(lines) + "\n")
+    print(f"wrote {PRIORITY_FILE.relative_to(REPO)}: {len(cands)} candidates in {len(ranked)} "
+          f"modules")
 
 
 def cmd_bump():
@@ -777,6 +999,12 @@ def main(argv):
         cmd_triage(args[0] if args else None)
     elif cmd == "bump":
         return 1 if cmd_bump() else 0
+    elif cmd == "scan":
+        cmd_scan()
+    elif cmd == "usage" and len(args) == 1:
+        cmd_usage(args[0])
+    elif cmd == "plan":
+        cmd_plan(int(args[args.index("--next") + 1]) if "--next" in args else None)
     else:
         print(__doc__)
         return 2
