@@ -1,7 +1,9 @@
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
 import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
+import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.ArithmeticFunction.Misc`

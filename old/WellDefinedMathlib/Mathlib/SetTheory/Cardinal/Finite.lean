@@ -1,6 +1,7 @@
 import Mathlib.SetTheory.Cardinal.Finite
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
 import WellDefinedMathlib.Mathlib.Data.ENat.Basic
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 

@@ -1,6 +1,6 @@
 import Mathlib.Topology.Algebra.InfiniteSum.Defs
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
 import WellDefinedMathlib.Mathlib.Order.LiminfLimsup
 
 /-!

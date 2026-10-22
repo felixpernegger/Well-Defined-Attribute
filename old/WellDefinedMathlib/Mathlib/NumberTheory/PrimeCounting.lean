@@ -3,6 +3,7 @@ import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
 import WellDefinedMathlib.Mathlib.Data.Set.Card
 import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
+import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.PrimeCounting`

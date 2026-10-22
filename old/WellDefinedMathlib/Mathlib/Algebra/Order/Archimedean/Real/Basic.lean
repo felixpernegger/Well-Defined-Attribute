@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
 import WellDefinedMathlib.Mathlib.Data.List.Defs
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 

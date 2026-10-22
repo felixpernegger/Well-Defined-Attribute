@@ -1,6 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.Basic
+import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Pow.Real`

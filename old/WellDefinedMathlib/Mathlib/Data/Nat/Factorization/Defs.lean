@@ -2,6 +2,7 @@ import Mathlib.Data.Nat.Factorization.Defs
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
 import WellDefinedMathlib.Mathlib.Data.ENat.Basic
 import WellDefinedMathlib.Mathlib.Data.Nat.Factors
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic

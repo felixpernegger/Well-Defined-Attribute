@@ -1,5 +1,6 @@
 import Mathlib.Logic.Function.Iterate
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Logic.Function.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Logic.Function.Iterate`
