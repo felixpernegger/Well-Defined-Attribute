@@ -29,6 +29,8 @@ Work happens in `old/`; `new/` is listed for completeness.
 | `old/WellDefinedOld/` | `WellDefinedOld` | no | **the design we work on**: `Pattern`, `Attribute`, `Resolve`, `Statement` |
 | `old/WellDefinedOldTest/` | `WellDefinedOldTest` (test driver) | some files | its `#guard_msgs` tests |
 | `old/AUDIT.md` | – | – | audit of the old design, see below |
+| `old/WellDefinedMathlib/` | `WellDefinedMathlib` | **parts** | tags for Mathlib declarations, one module per Mathlib module; `Core.lean` for core/Batteries. See below |
+| `old/scripts/` | – | – | `mirror.py` (maintains the mirror) and `MirrorDump.lean` |
 | `new/WellDefined/` | `WellDefined` | no | the redesign (commit `9540d9a`), reference only: `Pattern`, `Resolve`, `Check`, `Attribute` |
 | `new/WellDefinedTest/` | `WellDefinedTest` | some files | its tests, derived file-by-file from the old ones |
 | `new/WellDefinedConjectures/` | `WellDefinedConjectures` | **all of Mathlib** | conjectures tagged with the *new* attribute; `MathlibTags.lean` + `NumberTheory/{Erdos,OEIS,Wikipedia,Green}.lean`, each with a tagged `…Copy.lean` |
@@ -37,6 +39,33 @@ Work happens in `old/`; `new/` is listed for completeness.
 
 Both trees use `namespace WellDefined` and define the same command/attribute names, so a file can
 import `WellDefinedOld` or `WellDefined`, never both. `WellDefinedConjectures` imports the new one.
+
+## Tags for Mathlib: the mirror `WellDefinedMathlib`
+
+Tags for Mathlib declarations live in a sparse mirror of Mathlib: `WellDefinedMathlib.Mathlib.M`
+(`old/WellDefinedMathlib/Mathlib/M.lean`) holds the tags that can first be stated in `Mathlib.M`
+(their *home*: a minimal module importing every constant of the pattern, conditions and binder
+types; often an instance's module, e.g. `a / b` for `DivisionRing` lives in
+`Mathlib.Algebra.Field.Defs`). Tags only mentioning core/Batteries go into the hand-written
+`WellDefinedMathlib/Core.lean`. Each mirror module imports its Mathlib module, `Core` and the
+mirrors of its nearest mirrored ancestors, so `declare_well_defined … for body` there sees every
+pattern its body can use. Files outside the mirror only tag their own declarations.
+
+- `#well_defined_home (xs) : p if [cs]` (in a scratch file importing Mathlib) prints the home.
+- `python3 old/scripts/mirror.py add Mathlib.M` creates a mirror module; `sync` rewires imports,
+  builds one module at a time, dumps, and refreshes the checklists; `check [-v]` reports
+  misplaced tags, stale imports and review coverage; `bump` after a Mathlib update.
+- In a mirror module the import block and the `--|` lines (checklist: signature + docstring of
+  each declaration of `Mathlib.M`) are generated; the rest is hand-written. A tag goes below the
+  checklist entry of its head; `if []` marks a declaration as reviewed and total. Tags whose head
+  is declared elsewhere go below `## Tags of operations not declared in this module`.
+- Review rule (from `MathlibTags.lean`): be restrictive about what counts as well defined; if the
+  docstring does not say explicitly how edge cases are defined, tag it; do not tag hypotheses that
+  are almost always present (e.g. T2 for manifolds); when in doubt tag, and comment questionable
+  tags.
+- `sync`, `bump` and `dump` each run one Mathlib-sized Lean process at a time; do not build
+  `WellDefinedMathlib` with plain `lake build` after changing `WellDefinedOld` (it rebuilds the
+  mirror in parallel), use `mirror.py build`.
 
 ## Running Lean (hard rules)
 
@@ -85,8 +114,9 @@ staleness), F18 (conflicting patterns from sibling modules combine without a war
    "range of well-definedness", only a statement to check). Tag the *definitions* a conjecture
    introduces with `@[well_defined for body]` and simplify with `well_defined_iff` where that helps
    (`old/Playground.lean` §4–6). Because of the namespace clash this needs its own tree importing
-   `WellDefinedOld` (e.g. a new `lean_lib` with `srcDir = "old"`) and its own copy of the Mathlib
-   tags; it cannot reuse `new/WellDefinedConjectures/MathlibTags.lean`.
+   `WellDefinedOld` (e.g. a new `lean_lib` with `srcDir = "old"`); Mathlib tags come from
+   `WellDefinedMathlib` (seeded from `new/WellDefinedConjectures/MathlibTags.lean` and the
+   `…Copy.lean` files), not from `MathlibTags.lean`.
 
 ## Conventions
 

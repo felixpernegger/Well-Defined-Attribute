@@ -1,0 +1,511 @@
+#!/usr/bin/env python3
+"""Maintain `WellDefinedMathlib`, the mirror of Mathlib holding its well-definedness tags.
+
+The tags that can first be stated in the Mathlib module `Mathlib.M` live in the mirror module
+`WellDefinedMathlib.Mathlib.M` (file `old/WellDefinedMathlib/Mathlib/M.lean`), which imports
+`Mathlib.M`, `WellDefinedMathlib.Core` and the mirrors of the nearest mirrored ancestors of
+`Mathlib.M`. Only modules with tags are mirrored. Tags of declarations from outside Mathlib live
+in the hand-written `WellDefinedMathlib.Core`. `#well_defined_home` prints where a tag belongs.
+
+A mirror module consists of
+* the import block at the top, generated;
+* lines starting with `--|`: a review checklist of the declarations of `Mathlib.M` (signature
+  and docstring), generated;
+* everything else, edited by hand. A tag for a declaration goes below its checklist entry; tags
+  of operations declared elsewhere (e.g. `a / b` for a class declared in `Mathlib.M`) go below
+  the heading `TAIL_HEADING` at the end.
+
+Commands (run from anywhere; Lean runs one process at a time):
+  add MODULE…   create the mirrors of the given Mathlib modules, then `sync`
+  sync          rewire the imports, build, dump, refresh the checklists
+  build         build the mirror one module at a time
+  dump          write the JSON dump of `old/scripts/MirrorDump.lean`
+  check [-v]    report misplaced tags, stale imports and review coverage (from the last dump)
+  bump          after updating Mathlib: `sync` and `check`, reporting removed modules and
+                declarations and new declarations
+"""
+
+import json
+import os
+import re
+import subprocess
+import sys
+import textwrap
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+OLD = REPO / "old"
+MIRROR_DIR = OLD / "WellDefinedMathlib"
+ROOT_FILE = OLD / "WellDefinedMathlib.lean"
+MATHLIB_SRC = REPO / ".lake" / "packages" / "mathlib"
+DUMP_FILE = REPO / ".lake" / "wd_mirror.json"
+DUMP_SCRIPT = OLD / "scripts" / "MirrorDump.lean"
+
+PREFIX = "WellDefinedMathlib."
+CORE = "WellDefinedMathlib.Core"
+GEN = "--|"
+TAIL_HEADING = "/-! ## Tags of operations not declared in this module -/"
+DOC_LINES = 8
+WIDTH = 100
+
+
+# Module names and paths
+
+def mirror_of(mod):
+    return PREFIX + mod
+
+
+def mirrored(mirror_mod):
+    return mirror_mod[len(PREFIX):]
+
+
+def mirror_path(mod):
+    """The file of the mirror of the Mathlib module `mod`."""
+    return OLD / (mirror_of(mod).replace(".", "/") + ".lean")
+
+
+def source_path(mod):
+    return MATHLIB_SRC / (mod.replace(".", "/") + ".lean")
+
+
+def mirrored_modules():
+    """The Mathlib modules that have a mirror."""
+    mods = []
+    for p in sorted(MIRROR_DIR.rglob("*.lean")):
+        mod = ".".join(p.relative_to(OLD).with_suffix("").parts)
+        if mod != CORE:
+            mods.append(mirrored(mod))
+    return mods
+
+
+# The Mathlib import graph, parsed from the sources (the dump has the exact one, used by `check`)
+
+IMPORT_RE = re.compile(r"^(?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?(\S+)")
+
+
+def parse_imports(mod):
+    """The modules imported by the Mathlib module `mod`, read from its header."""
+    imports = []
+    in_comment = False
+    for line in source_path(mod).read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if in_comment:
+            in_comment = "-/" not in s
+            continue
+        if s.startswith("/-") and not s.startswith("/-!"):
+            in_comment = "-/" not in s[2:]
+            continue
+        if not s or s.startswith("--") or s == "module":
+            continue
+        m = IMPORT_RE.match(s)
+        if not m:
+            break
+        imports.append(m.group(1))
+    return imports
+
+
+class Graph:
+    """Import graph of Mathlib modules (other modules are leaves)."""
+
+    def __init__(self, imports=None):
+        self.imports = imports  # from a dump, or `None` to parse the sources
+        self.direct = {}
+        self.closure = {}
+
+    def direct_imports(self, mod):
+        if mod not in self.direct:
+            if self.imports is not None:
+                self.direct[mod] = self.imports.get(mod, [])
+            elif mod.startswith("Mathlib") and source_path(mod).exists():
+                self.direct[mod] = parse_imports(mod)
+            else:
+                self.direct[mod] = []
+        return self.direct[mod]
+
+    def ancestors(self, mod):
+        """The modules imported by `mod`, transitively, without `mod`."""
+        if mod not in self.closure:
+            result = set()
+            todo = list(self.direct_imports(mod))
+            while todo:
+                m = todo.pop()
+                if m in result:
+                    continue
+                result.add(m)
+                if m in self.closure:
+                    result |= self.closure[m]
+                else:
+                    todo.extend(self.direct_imports(m))
+            self.closure[mod] = result
+        return self.closure[mod]
+
+
+def nearest_mirrored_ancestors(graph, mod, mods):
+    """The mirrored strict ancestors of `mod` that are not ancestors of another such one."""
+    anc = [m for m in mods if m != mod and m in graph.ancestors(mod)]
+    return sorted(a for a in anc if not any(a in graph.ancestors(b) for b in anc if b != a))
+
+
+def expected_imports(graph, mod, mods):
+    return ([mod, CORE] + [mirror_of(a) for a in nearest_mirrored_ancestors(graph, mod, mods)])
+
+
+def topological(graph, mods):
+    """`mods`, each after its mirrored ancestors."""
+    return sorted(mods, key=lambda m: len([a for a in mods if a in graph.ancestors(m)]))
+
+
+# Files
+
+def split_imports(text):
+    """The import block of a file (as module names) and the rest of the file."""
+    lines = text.split("\n")
+    i = 0
+    imports = []
+    while i < len(lines) and lines[i].startswith("import "):
+        imports.append(lines[i].split()[1])
+        i += 1
+    return imports, "\n".join(lines[i:])
+
+
+def with_imports(imports, rest):
+    return "".join(f"import {m}\n" for m in imports) + rest
+
+
+def write_if_changed(path, text):
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return True
+
+
+def skeleton(mod):
+    about = textwrap.fill(
+        f"Mirror of `{mod}` (see `old/scripts/mirror.py`). The imports and the `--|` lines (a "
+        f"checklist of the declarations of `{mod}`) are generated; everything else is edited by "
+        "hand. A tag goes below the checklist entry of its head.", WIDTH)
+    return f"""
+/-!
+# Well-definedness tags for `{mod}`
+
+{about}
+-/
+
+open WellDefined
+
+{TAIL_HEADING}
+"""
+
+
+def write_root(mods):
+    imports = [CORE] + [mirror_of(m) for m in mods]
+    rest = """
+/-!
+# Well-definedness tags for Mathlib
+
+Generated by `old/scripts/mirror.py`: imports `WellDefinedMathlib.Core` and every module of the
+mirror of Mathlib.
+-/
+"""
+    write_if_changed(ROOT_FILE, with_imports(imports, rest))
+
+
+# The checklist
+
+def doc_lines(doc):
+    """The docstring `doc` wrapped to fit after `--|   `: the lines of a paragraph or list item
+    are joined, code blocks and blank lines are kept."""
+    width = WIDTH - len(GEN) - 3
+    out, par, code = [], [], False
+
+    def flush():
+        out.extend(textwrap.wrap(" ".join(par), width))
+        par.clear()
+
+    for line in doc.strip().split("\n"):
+        s = line.strip()
+        if s.startswith("```"):
+            flush()
+            out.append(line)
+            code = not code
+        elif code:
+            out.append(line)
+        elif not s:
+            flush()
+            out.append("")
+        else:
+            if s[0] in "*-#|" or re.match(r"\d+\.", s):
+                flush()
+            par.append(s)
+    flush()
+    return out
+
+
+def generated_lines(decl):
+    """The `--|` lines of the checklist entry of `decl`: `--| kind signature`, then indented
+    lines (the rest of the signature and the docstring)."""
+    sig = decl["signature"].split("\n")
+    lines = [f"{GEN} {decl['kind']} {sig[0]}"] + [f"{GEN}  {s}" for s in sig[1:]]
+    if decl["kind"] != "instance" and decl["doc"]:
+        doc = doc_lines(decl["doc"])
+        if len(doc) > DOC_LINES:
+            doc = doc[:DOC_LINES - 1] + ["…"]
+        lines += [f"{GEN}   {d}".rstrip() for d in doc]
+    return lines
+
+
+KINDS = ("def", "abbrev", "opaque", "instance")
+
+
+def entry_name(line):
+    """The declaration whose checklist entry starts with `line`, if it starts one (only these
+    lines are not indented after `--| `)."""
+    if not line.startswith(GEN + " ") or line[len(GEN) + 1:len(GEN) + 2] in ("", " "):
+        return None
+    words = line[len(GEN) + 1:].split()
+    if words[0] == "REMOVED" and ": " in line:
+        words = line.split(": ", 1)[1].split()
+    if len(words) < 2 or words[0] not in KINDS:
+        return None
+    return re.sub(r"\.\{.*$", "", words[1])  # without the universe parameters `.{u}`
+
+
+def parse_body(body):
+    """Split the part of a mirror module below its imports into the text before the checklist,
+    the checklist entries (name, generated lines, hand-written lines) and the rest."""
+    lines = body.split("\n")
+    tail_at = next((i for i, l in enumerate(lines) if l.strip() == TAIL_HEADING), len(lines))
+    tail = lines[tail_at:]
+    pre = []
+    entries = []
+    for line in lines[:tail_at]:
+        name = entry_name(line)
+        if name:
+            entries.append((name, [line], []))
+        elif not entries:
+            pre.append(line)
+        elif line.startswith(GEN) and not entries[-1][2]:
+            entries[-1][1].append(line)
+        else:
+            entries[-1][2].append(line)
+    return pre, entries, tail
+
+
+def trim(lines):
+    while lines and not lines[-1].strip():
+        lines = lines[:-1]
+    while lines and not lines[0].strip():
+        lines = lines[1:]
+    return lines
+
+
+def refresh_checklist(text, decls):
+    """`text` with its checklist entries replaced by those of `decls`, keeping the hand-written
+    lines of each entry. Returns the new text and the names of added and removed declarations."""
+    imports, body = split_imports(text)
+    pre, entries, tail = parse_body(body)
+    old = {name: (gen, own) for name, gen, own in entries}
+    names = {d["name"] for d in decls}
+    out = trim(pre) + [""]
+    added = []
+    for d in decls:
+        out += generated_lines(d)
+        if d["name"] in old:
+            own = trim(old[d["name"]][1])
+        else:
+            own = []
+            added.append(d["name"])
+        out += own + [""]
+    removed = []
+    for name, (gen, own) in old.items():
+        if name in names:
+            continue
+        own = trim(own)
+        if not gen[0].startswith(f"{GEN} REMOVED"):
+            removed.append(name)
+        if not own:
+            continue  # nothing hand-written to keep
+        if gen[0].startswith(f"{GEN} REMOVED"):
+            out += gen
+        else:
+            out += [f"{GEN} REMOVED in this version of Mathlib: {gen[0][len(GEN) + 1:]}"]
+        out += own + [""]
+    if not tail:
+        tail = [TAIL_HEADING, ""]
+    out += tail
+    return with_imports(imports, "\n" + "\n".join(out)), added, removed
+
+
+# Lean
+
+def run(cmd, env=None):
+    print("$", " ".join(cmd), flush=True)
+    return subprocess.run(cmd, cwd=REPO, env=env, capture_output=True, text=True)
+
+
+def build(graph, mods):
+    """Build the mirror one module at a time. Returns the modules that failed."""
+    failed = set()
+    for mod in [None] + topological(graph, mods):
+        target = CORE if mod is None else mirror_of(mod)
+        if mod is not None and any(a in failed for a in nearest_mirrored_ancestors(graph, mod,
+                                                                                   mods)):
+            print(f"  skipped (an import failed): {target}")
+            failed.add(mod)
+            continue
+        r = run(["lake", "build", target])
+        if r.returncode != 0:
+            print(r.stdout[-4000:] + r.stderr[-2000:])
+            if mod is None:
+                sys.exit("WellDefinedMathlib.Core does not build")
+            failed.add(mod)
+    if not failed:
+        r = run(["lake", "build", "WellDefinedMathlib"])
+        if r.returncode != 0:
+            print(r.stdout[-4000:] + r.stderr[-2000:])
+            sys.exit("WellDefinedMathlib does not build")
+    return failed
+
+
+def dump(mods):
+    env = dict(os.environ, WD_MIRROR_MODULES=" ".join(mods), WD_MIRROR_OUT=str(DUMP_FILE))
+    r = run(["lake", "env", "lean", str(DUMP_SCRIPT.relative_to(REPO))], env)
+    if r.returncode != 0:
+        print(r.stdout[-4000:] + r.stderr[-2000:])
+        sys.exit("the dump failed")
+    return load_dump()
+
+
+def load_dump():
+    if not DUMP_FILE.exists():
+        sys.exit(f"no dump at {DUMP_FILE}; run `sync` or `dump` first")
+    return json.loads(DUMP_FILE.read_text(encoding="utf-8"))
+
+
+# Commands
+
+def existing_and_orphans():
+    mods = mirrored_modules()
+    orphans = [m for m in mods if not source_path(m).exists()]
+    return [m for m in mods if m not in orphans], orphans
+
+
+def cmd_sync():
+    """Returns the added and removed declarations of each module, and the orphans."""
+    mods, orphans = existing_and_orphans()
+    for m in orphans:
+        print(f"ORPHAN: {m} no longer exists in Mathlib; move the tags of "
+              f"{mirror_path(m).relative_to(REPO)} and delete it")
+    graph = Graph()
+    for mod in mods:
+        path = mirror_path(mod)
+        _, rest = split_imports(path.read_text(encoding="utf-8"))
+        if write_if_changed(path, with_imports(expected_imports(graph, mod, mods), rest)):
+            print(f"rewired the imports of {path.relative_to(REPO)}")
+    write_root(mods)
+    failed = build(graph, mods)
+    if failed:
+        sys.exit("the mirror does not build: " + ", ".join(sorted(failed)))
+    data = dump(mods)
+    changes = {}
+    for mod in mods:
+        path = mirror_path(mod)
+        text, added, removed = refresh_checklist(path.read_text(encoding="utf-8"),
+                                                 data["decls"].get(mod, []))
+        write_if_changed(path, text)
+        changes[mod] = (added, removed)
+    return changes, orphans
+
+
+def cmd_add(new):
+    for mod in new:
+        if not mod.startswith("Mathlib") or not source_path(mod).exists():
+            sys.exit(f"{mod} is not a Mathlib module")
+        path = mirror_path(mod)
+        if path.exists():
+            print(f"{path.relative_to(REPO)} exists")
+            continue
+        write_if_changed(path, with_imports([mod, CORE], skeleton(mod)))
+        print(f"created {path.relative_to(REPO)}")
+    cmd_sync()
+
+
+def cmd_check(verbose):
+    data = load_dump()
+    mods, orphans = existing_and_orphans()
+    graph = Graph(data["modules"])
+    problems = 0
+    for m in orphans:
+        print(f"ORPHAN: {mirror_path(m).relative_to(REPO)} mirrors a module that no longer exists")
+        problems += 1
+    for mirror_mod, tags in sorted(data["mirror"].items()):
+        if mirror_mod == "WellDefinedMathlib":
+            continue
+        for t in tags:
+            if mirror_mod not in t["homes"]:
+                print(f"MISPLACED in {mirror_mod}: the tag of `{t['pattern']}` belongs in "
+                      + " or ".join(t["homes"]))
+                problems += 1
+    for mod in mods:
+        imports, _ = split_imports(mirror_path(mod).read_text(encoding="utf-8"))
+        if imports != expected_imports(graph, mod, mods):
+            print(f"STALE IMPORTS: {mirror_path(mod).relative_to(REPO)} (run `sync`)")
+            problems += 1
+    # Coverage: a declaration is reviewed if it occurs in the pattern of a tag of the mirror.
+    tagged = {}
+    for tags in data["mirror"].values():
+        for t in tags:
+            for c in t["mentions"]:
+                tagged.setdefault(c, []).append(t["total"])
+    print(f"\n{'module':60} {'defs':>5} {'conds':>6} {'total':>6} {'open':>5}")
+    for mod in mods:
+        decls = [d for d in data["decls"].get(mod, []) if d["kind"] != "instance"]
+        conds = [d for d in decls if d["name"] in tagged and not all(tagged[d["name"]])]
+        total = [d for d in decls if d["name"] in tagged and all(tagged[d["name"]])]
+        todo = [d for d in decls if d["name"] not in tagged]
+        print(f"{mod:60} {len(decls):5} {len(conds):6} {len(total):6} {len(todo):5}")
+        if verbose:
+            for d in todo:
+                print(f"    {d['name']}")
+    return problems
+
+
+def cmd_bump():
+    changes, orphans = cmd_sync()
+    print("\nChanges of the checklists:")
+    for mod, (added, removed) in changes.items():
+        if added or removed:
+            print(f"  {mod}: {len(added)} new, {len(removed)} removed")
+            for n in removed:
+                print(f"    removed: {n}")
+    return cmd_check(False)
+
+
+def main(argv):
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    cmd, args = argv[0], argv[1:]
+    if cmd == "add" and args:
+        cmd_add(args)
+    elif cmd == "sync":
+        cmd_sync()
+    elif cmd == "build":
+        mods, _ = existing_and_orphans()
+        if build(Graph(), mods):
+            return 1
+    elif cmd == "dump":
+        dump(existing_and_orphans()[0])
+    elif cmd == "check":
+        return 1 if cmd_check("-v" in args) else 0
+    elif cmd == "bump":
+        return 1 if cmd_bump() else 0
+    else:
+        print(__doc__)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

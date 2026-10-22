@@ -42,3 +42,9 @@ name = "WellDefinedOldTest"
 srcDir = "old"
 globs = ["WellDefinedOldTest.+"]
 leanOptions = { weak.linter.style.header = false }
+
+# Well-definedness tags for Mathlib, one module per Mathlib module (`old/scripts/mirror.py`).
+[[lean_lib]]
+name = "WellDefinedMathlib"
+srcDir = "old"
+leanOptions = { weak.linter.style.header = false, weak.linter.style.longLine = false }

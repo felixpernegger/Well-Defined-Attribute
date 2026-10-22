@@ -1,4 +1,5 @@
 import WellDefinedOld.Attribute
+import WellDefinedOld.Mirror
 import WellDefinedOld.Pattern
 import WellDefinedOld.Resolve
 import WellDefinedOld.Statement

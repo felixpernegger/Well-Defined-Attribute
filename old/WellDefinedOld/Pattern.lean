@@ -182,13 +182,12 @@ used in the pattern instead of binders. -/
 syntax (name := declareWellDefined) Lean.Parser.Term.attrKind
   "declare_well_defined" (ppSpace bracketedBinder)* " : " term " if " wellDefinedConds : command
 
-@[command_elab declareWellDefined, inherit_doc declareWellDefined]
-def elabDeclareWellDefined : CommandElab := fun stx => do
-  let `($k:attrKind declare_well_defined $bs* : $pat if $conds:wellDefinedConds) := stx
-    | throwUnsupportedSyntax
-  let kind ← liftMacroM <| toAttributeKind k
+/-- Elaborate the pattern `pat` with the conditions `conds` over the binders `bs` (and the section
+variables occurring in them), as `declare_well_defined` does. -/
+def elabPatternEntry (bs : Array Syntax) (pat : Term) (conds : TSyntax ``wellDefinedConds) :
+    CommandElabM PatternEntry :=
   -- Section variables occurring in the pattern (or the binders' types) are included.
-  let entry ← runTermElabM fun vars => withoutErrToSorry <| elabBinders bs fun xs => do
+  runTermElabM fun vars => withoutErrToSorry <| elabBinders bs fun xs => do
     let p ← elabTerm pat none
     let cs ← (wellDefinedCondsTerms conds).mapM fun c => elabTermEnsuringType c (mkSort .zero)
     synthesizeSyntheticMVarsNoPostponing
@@ -196,7 +195,13 @@ def elabDeclareWellDefined : CommandElab := fun stx => do
     let cs ← cs.mapM instantiateMVars
     let used ← usedSectionVars vars (#[p] ++ cs ++ (← xs.mapM (inferType ·)))
     mkPatternEntry (used ++ xs) p cs pat
-  addPattern entry kind
+
+@[command_elab declareWellDefined, inherit_doc declareWellDefined]
+def elabDeclareWellDefined : CommandElab := fun stx => do
+  let `($k:attrKind declare_well_defined $bs* : $pat if $conds:wellDefinedConds) := stx
+    | throwUnsupportedSyntax
+  let kind ← liftMacroM <| toAttributeKind k
+  addPattern (← elabPatternEntry bs pat conds) kind
 
 /-- Instantiate a closed term `fun xs => t` over the variables of the pattern of `entry` with the
 universe levels `us` and the values `ms` of the variables. -/
