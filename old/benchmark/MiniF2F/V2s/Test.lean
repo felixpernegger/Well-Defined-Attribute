@@ -1120,14 +1120,12 @@ for all non-negative integers $x,y $. Determine $f(4,1981) $. Show that it is 19
 theorem imo_1981_p6 (f : ℕ → ℕ → ℕ) (h₀ : ∀ y, f 0 y = y + 1) (h₁ : ∀ x, f (x + 1) 0 = f x 1)
   (h₂ : ∀ x y, f (x + 1) (y + 1) = f x (f (x + 1) y)) : f 4 1981 = ((2^.)^[1984] 1 - 3) := by sorry
 
--- tool: the auto-discharger hits `maximum recursion depth` here and the error escapes, so
--- auto-discharge is off.
-set_option well_defined.autoDischarge false in
+-- tool: the auto-discharger hits `maximum recursion depth` here; this used to abort both
+-- commands and is now a failed attempt (fixed in `discharge`).
 #well_defined_obligations imo_1981_p6
-set_option well_defined.autoDischarge false in
 prove_well_defined imo_1981_p6 by
   -- sorry: the tower `(2 ^ ·)^[1984] 1` is huge, in particular `≥ 3`
-  all_goals first | (intros; exact True.intro) | sorry
+  sorry
 
 /-! ## imo_1982_p1 -/
 

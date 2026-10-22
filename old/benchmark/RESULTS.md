@@ -82,8 +82,8 @@ division in exponents (`x ^ (1 / 3)`).
    `try … catch _`, which does not catch runtime exceptions. In `amc12a_2003_p1` and
    `imo_1981_p6`, `maximum recursion depth` from inside `wd_discharger` aborted
    `#well_defined_obligations` and `prove_well_defined`. It now counts as a failed attempt
-   (`tryCatchRuntimeEx`; regression test in `Statement/Regressions.lean`). The two problems still
-   run with `autoDischarge false`: hitting the limit is slow, and those proofs are manual anyway.
+   (`tryCatchRuntimeEx`; regression test in `Statement/Regressions.lean`). Both problems now run with
+   auto-discharge on and show the obligation as `✗`.
 4. **`grind` misses hypothesis-aware arithmetic.** Typical misses were casts with `∧`-hypotheses
    (`0 < m ∧ 0 < a ⊢ (a : ℝ) ≠ 0`), `Finset.Icc` membership, `x ^ 2 ≠ 0` from `0 < x`, and
    `Real.log x ≠ 0` from `1 < x`. The benchmark's discharger extension (`casesm`, `omega`,

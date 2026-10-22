@@ -508,14 +508,11 @@ $ \mathrm{(A) \ } 0\qquad \mathrm{(B) \ } 1\qquad \mathrm{(C) \ } 2\qquad \mathr
 theorem amc12a_2003_p1 (u v : ℕ → ℕ) (h₀ : ∀ n, u n = 2 * n + 2) (h₁ : ∀ n, v n = 2 * n + 1) :
     ((∑ k ∈ Finset.range 2003, u k) - ∑ k ∈ Finset.range 2003, v k) = 2003 := by sorry
 
--- tool: the auto-discharger hits `maximum recursion depth` here and the error escapes, so
--- auto-discharge is off.
-set_option well_defined.autoDischarge false in
+-- tool: the auto-discharger hits `maximum recursion depth` here; this used to abort both
+-- commands and is now a failed attempt (fixed in `discharge`).
 #well_defined_obligations amc12a_2003_p1
-set_option well_defined.autoDischarge false in
 prove_well_defined amc12a_2003_p1 by
-  · intros; trivial
-  · exact Finset.sum_le_sum fun k _ => by rw [h₀, h₁]; omega
+  exact Finset.sum_le_sum fun k _ => by rw [h₀, h₁]; omega
 
 /-! ## amc12a_2003_p24 -/
 
