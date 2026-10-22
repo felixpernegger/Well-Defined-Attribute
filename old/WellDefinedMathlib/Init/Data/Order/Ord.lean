@@ -1,7 +1,6 @@
 import Init.Data.Order.Ord
 import WellDefinedOld
-import WellDefinedMathlib.Init.Data.Nat.Lemmas
-import WellDefinedMathlib.Init.Data.Option.Lemmas
+import WellDefinedMathlib.Init.Data.Array.DecidableEq
 import WellDefinedMathlib.Init.Data.Ord.Basic
 
 /-!

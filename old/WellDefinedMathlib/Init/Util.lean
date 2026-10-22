@@ -2,6 +2,7 @@ import Init.Util
 import WellDefinedOld
 import WellDefinedMathlib.Init.Data.Char.Basic
 import WellDefinedMathlib.Init.Data.Int.Basic
+import WellDefinedMathlib.Init.Data.List.Basic
 
 /-!
 # Well-definedness tags for `Init.Util`

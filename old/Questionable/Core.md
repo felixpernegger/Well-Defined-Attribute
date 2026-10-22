@@ -39,6 +39,38 @@ restrictive review rule a statement that relies on them may not say what it seem
 - `Fin.div`, `Fin.mod`, `Fin.modn`, `Fin.log2` ([mirror](../WellDefinedMathlib/Init/Data/Fin/Basic.lean),
   [`Fin.log2`](../WellDefinedMathlib/Init/Data/Fin/Log2.lean)): tagged like `Nat.div`, `Nat.mod`
   and `Nat.log2`, whose values they compute.
+- `List.tail`, `List.dropLast`, `List.modifyHead` ([mirror](../WellDefinedMathlib/Init/Data/List/Basic.lean)):
+  tagged `l ≠ []`. On `[]` they documentedly return `[]`.
+- `List.modify`, `List.modifyTailIdx`, `List.insertIdx`, `List.eraseIdx`
+  ([mirror](../WellDefinedMathlib/Init/Data/List/Basic.lean)): tagged with the index in bounds.
+  Out of bounds they documentedly leave the list unchanged, as `List.set` does.
+- `List.extract` ([mirror](../WellDefinedMathlib/Init/Data/List/Basic.lean)): tagged
+  `[start ≤ stop, stop ≤ l.length]`, as for `Array.extract`.
+- `Array.pop`, `Vector.pop`, `Vector.tail`, `Subarray.popFront`
+  ([Array](../WellDefinedMathlib/Init/Data/Array/Basic.lean),
+  [Vector](../WellDefinedMathlib/Init/Data/Vector/Basic.lean),
+  [Subarray](../WellDefinedMathlib/Init/Data/Array/Subarray.lean)): tagged as non-empty. On an
+  empty input they return it unchanged, as `List.tail` does.
+- `Array.modify`, `Array.modifyOp`, `Array.swapIfInBounds`, `Array.eraseIdxIfInBounds`,
+  `Array.insertIdxIfInBounds`, `Array.setIfInBounds`, `Vector.setIfInBounds`
+  ([Array](../WellDefinedMathlib/Init/Data/Array/Basic.lean),
+  [`Array.setIfInBounds`](../WellDefinedMathlib/Init/Data/Array/Set.lean),
+  [Vector](../WellDefinedMathlib/Init/Data/Vector/Basic.lean)): tagged with the indices in
+  bounds. Out of bounds they documentedly leave the input unchanged; the `IfInBounds` names even
+  advertise this.
+- `Vector.extract`, `Array.toSubarray` ([Vector](../WellDefinedMathlib/Init/Data/Vector/Basic.lean),
+  [Subarray](../WellDefinedMathlib/Init/Data/Array/Subarray.lean)): tagged with valid bounds, as for
+  `Array.extract`.
+- `Array.binSearch`, `Array.binSearchContains`, `Array.binInsert`
+  ([mirror](../WellDefinedMathlib/Init/Data/Array/BinSearch.lean)): tagged "sorted by `lt`",
+  stated as `as.toList.Pairwise fun a b ↦ lt b a = false`. The docstrings require it but nothing
+  checks it, and the result on an unsorted array is unspecified. For `binSearch` with `lo`/`hi`,
+  only the searched range needs to be sorted; the tag asks for the whole array (restrictive).
+
+Not tagged, because the edge case is a legitimate value rather than junk: `List.take`,
+`List.drop` and `List.splitAt` beyond the length (they take or drop at most `n` elements),
+`List.zip` (truncates to the shorter list), `List.erase`/`List.replace` of an absent element (a
+no-op), and `List.rotateLeft`/`List.rotateRight` (cyclic by definition).
 
 ## Wrap-around of `Fin`
 

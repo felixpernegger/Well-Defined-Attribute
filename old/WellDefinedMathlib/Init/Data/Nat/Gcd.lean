@@ -1,6 +1,6 @@
 import Init.Data.Nat.Gcd
 import WellDefinedOld
-import WellDefinedMathlib.Init.GetElem
+import WellDefinedMathlib.Init.Data.Array.GetLit
 
 /-!
 # Well-definedness tags for `Init.Data.Nat.Gcd`

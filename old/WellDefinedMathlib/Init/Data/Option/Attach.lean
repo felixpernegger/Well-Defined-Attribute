@@ -1,8 +1,6 @@
 import Init.Data.Option.Attach
 import WellDefinedOld
-import WellDefinedMathlib.Init.Data.Fin.Lemmas
-import WellDefinedMathlib.Init.Data.Function
-import WellDefinedMathlib.Init.Data.Option.Lemmas
+import WellDefinedMathlib.Init.Data.Array.Attach
 
 /-!
 # Well-definedness tags for `Init.Data.Option.Attach`
