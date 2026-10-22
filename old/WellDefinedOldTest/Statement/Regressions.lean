@@ -581,3 +581,39 @@ and its parameters, type and body are: its conditions 'smallDivObl.WellDefinedAt
 -/
 #guard_msgs in
 #well_defined_obligations smallDivObl
+
+/-! ## A runtime exception of the discharger is a failed attempt, not an error
+
+`maxRecDepth` and `maxHeartbeats` are runtime exceptions, which `try … catch` does not catch; they
+used to abort `#well_defined_obligations` and `prove_well_defined` (found in miniF2F
+`amc12a_2003_p1`). -/
+
+section
+
+/-- A tactic that loops by macro expansion, hitting `maxRecDepth`. -/
+syntax "wd_loop" : tactic
+macro_rules | `(tactic| wd_loop) => `(tactic| wd_loop)
+local macro_rules | `(tactic| wd_discharger) => `(tactic| wd_loop)
+
+set_option linter.unusedVariables false in
+theorem loopDiv (a b : Nat) (hb : b ≠ 0) : a / b ≤ a := Nat.div_le_self a b
+
+/--
+info: well-definedness obligations of 'loopDiv':
+  ✗ ∀ (b : Nat), b ≠ 0 → b ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations loopDiv
+
+/--
+error: could not prove that 'loopDiv' is well defined, unsolved obligations:
+b : Nat
+hb : b ≠ 0
+⊢ b ≠ 0
+-/
+#guard_msgs in
+prove_well_defined loopDiv
+
+prove_well_defined loopDiv by exact hb
+
+end

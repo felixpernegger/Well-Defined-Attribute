@@ -519,17 +519,19 @@ def elabWellDefinedTerm : TermElab := fun stx _ => do
   return p
 
 /-- Try to close `goal` with `wd_discharger`, leaving it untouched on failure. A proof using `sorry`
-counts as a failure. -/
+counts as a failure, and so does a runtime exception (`maxRecDepth`, `maxHeartbeats`), which
+`try … catch` would not catch. -/
 def discharge (goal : MVarId) : TermElabM Bool := do
   let s ← saveState
-  try
-    let gs ← Tactic.run goal do Tactic.evalTactic (← `(tactic| wd_discharger))
-    if gs.isEmpty && !(← instantiateMVars (.mvar goal)).hasSorry then return true
-    s.restore
-    return false
-  catch _ =>
-    s.restore
-    return false
+  tryCatchRuntimeEx
+    (do
+      let gs ← Tactic.run goal do Tactic.evalTactic (← `(tactic| wd_discharger))
+      if gs.isEmpty && !(← instantiateMVars (.mvar goal)).hasSorry then return true
+      s.restore
+      return false)
+    fun _ => do
+      s.restore
+      return false
 
 /-- For `@[well_defined for body if [conds]]`: the well-definedness obligations of the non-recursive
 definition `info` at the arguments `xs` (of the types of its parameters, its result type and its
@@ -685,12 +687,14 @@ def elabWellDefinedIff : CommandElab := fun stx => do
           s.restore
           throwError "could not prove the equivalence automatically{indentExpr goal}\n\
             provide a proof with `well_defined_iff … if … := proof`"
-        try
-          let pf ← elabTermEnsuringType (← `(by intros; (try wd_unfold); grind)) goal
-          synthesizeSyntheticMVarsNoPostponing
-          let pf ← instantiateMVars pf
-          if pf.hasSyntheticSorry then fail else pure pf
-        catch _ => fail
+        -- Runtime exceptions (`maxRecDepth`, `maxHeartbeats`) of `grind` are failures too.
+        tryCatchRuntimeEx
+          (do
+            let pf ← elabTermEnsuringType (← `(by intros; (try wd_unfold); grind)) goal
+            synthesizeSyntheticMVarsNoPostponing
+            let pf ← instantiateMVars pf
+            if pf.hasSyntheticSorry then fail else pure pf)
+          fun _ => fail
     let pf ← instantiateMVars pf
     if goal.hasMVar || pf.hasMVar then
       throwError "could not fully elaborate the equivalence"
