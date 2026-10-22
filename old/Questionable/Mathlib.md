@@ -17,6 +17,15 @@ of the mirror when this folder was created.
 - `analyticOrderNatAt` ([mirror](../WellDefinedMathlib/Mathlib/Analysis/Analytic/Order.lean)):
   the locally zero case is also tagged. The docstring presents `0` for it as part of the
   definition, but the order of vanishing of the zero function is `∞`.
+- `Nat.digits` ([mirror](../WellDefinedMathlib/Mathlib/Data/Nat/Digits/Defs.lean)): tagged
+  `2 ≤ b`. The docstring documents `digits 1 n = List.replicate n 1` and `digits 0 n = [n]`,
+  which are not expansions in a base. Drop the tag to accept the documented conventions.
+- `Nat.floor` ([mirror](../WellDefinedMathlib/Mathlib/Algebra/Order/Floor/Defs.lean)): tagged
+  `0 ≤ a`. The docstring documents `⌊a⌋₊ = 0` for negative `a`, and statements use `⌊x⌋₊` as a
+  clamped floor on purpose. Drop the tag to accept the clamping.
+- `SimpleGraph.minDegree` ([mirror](../WellDefinedMathlib/Mathlib/Combinatorics/SimpleGraph/Finite.lean)):
+  tagged `Nonempty V`. The docstring documents `0` for the graph without vertices, where there is
+  no minimum. (`maxDegree` is `-- total`: `0` is the supremum of no degrees in `ℕ`.)
 
 ## Extra hypotheses (stronger than the documented junk)
 

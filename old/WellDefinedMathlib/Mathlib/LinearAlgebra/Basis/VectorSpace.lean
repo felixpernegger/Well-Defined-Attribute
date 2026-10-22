@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
+import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
 import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
 
 /-!

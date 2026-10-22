@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
+import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
 import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint

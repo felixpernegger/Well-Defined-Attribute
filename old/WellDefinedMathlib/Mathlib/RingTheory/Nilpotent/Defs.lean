@@ -1,7 +1,7 @@
 import Mathlib.RingTheory.Nilpotent.Defs
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Image
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.Nilpotent.Defs`

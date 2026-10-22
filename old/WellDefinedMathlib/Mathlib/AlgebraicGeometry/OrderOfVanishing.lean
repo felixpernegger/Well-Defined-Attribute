@@ -2,6 +2,7 @@ import Mathlib.AlgebraicGeometry.OrderOfVanishing
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
 import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Circuit
+import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
 import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace

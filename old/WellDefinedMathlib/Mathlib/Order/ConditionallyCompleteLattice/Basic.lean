@@ -1,6 +1,7 @@
 import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
+import WellDefinedMathlib.Mathlib.Order.SetNotation
 
 /-!
 # Well-definedness tags for `Mathlib.Order.ConditionallyCompleteLattice.Basic`

@@ -3,6 +3,7 @@ import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
 import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
 
 /-!

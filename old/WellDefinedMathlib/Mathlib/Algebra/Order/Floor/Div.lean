@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Order.Floor.Div
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Image
+import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+import WellDefinedMathlib.Mathlib.Order.SetNotation
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Order.Floor.Div`

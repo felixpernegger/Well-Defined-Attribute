@@ -1,6 +1,7 @@
 import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
 

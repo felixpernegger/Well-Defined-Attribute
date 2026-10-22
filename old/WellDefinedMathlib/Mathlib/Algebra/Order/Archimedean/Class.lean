@@ -2,7 +2,9 @@ import Mathlib.Algebra.Order.Archimedean.Class
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
+import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
+import WellDefinedMathlib.Mathlib.Data.Finset.Card
+import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Basic
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-!

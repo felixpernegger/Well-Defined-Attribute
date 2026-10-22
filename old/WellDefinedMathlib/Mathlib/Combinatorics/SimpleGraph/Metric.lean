@@ -1,6 +1,7 @@
 import Mathlib.Combinatorics.SimpleGraph.Metric
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Set.Card
+import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Finite
+import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Metric`

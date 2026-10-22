@@ -1,10 +1,14 @@
 import Mathlib.RingTheory.RamificationInertia.Inertia
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
+import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
 import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
+import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
 import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
+import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.RamificationInertia.Inertia`

@@ -1,7 +1,10 @@
 import Mathlib.Topology.Algebra.InfiniteSum.Defs
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
+import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
 import WellDefinedMathlib.Mathlib.Order.LiminfLimsup
+import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 
 /-!
 # Well-definedness tags for `Mathlib.Topology.Algebra.InfiniteSum.Defs`

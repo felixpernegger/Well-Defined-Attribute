@@ -1,7 +1,9 @@
 import Mathlib.NumberTheory.PrimeCounting
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
+import WellDefinedMathlib.Mathlib.Data.Nat.Nth
 import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.PrimeCounting`

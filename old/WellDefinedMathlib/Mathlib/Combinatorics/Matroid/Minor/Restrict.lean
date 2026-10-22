@@ -1,6 +1,7 @@
 import Mathlib.Combinatorics.Matroid.Minor.Restrict
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.Set.Card
+import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.Matroid.Minor.Restrict`

@@ -1,6 +1,7 @@
 import Mathlib.Data.Finset.Image
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Filter
+import WellDefinedMathlib.Mathlib.Data.Finset.Range
+import WellDefinedMathlib.Mathlib.Data.Fintype.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Image`

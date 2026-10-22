@@ -5,31 +5,31 @@ docstring of `old/scripts/mirror.py`: a *candidate* is a definition returning da
 the statements of formal-conjectures use, or that has a junk lemma or a triage signal and
 is used often in Mathlib. Statements: theorems of FormalConjectures: 7153.
 
-486 candidates in 355 modules; 51 reviewed.
+486 candidates in 355 modules; 82 reviewed.
 
 | rank | module | status | cumulative uses | candidates (✓ reviewed) |
 |---:|---|---|---:|---|
-| 1 | `Mathlib.Order.Filter.AtTopBot.Defs` | unmirrored | 9% | `Filter.atTop` (1515 statements), `Filter.atBot` (5 statements) |
+| 1 | `Mathlib.Order.Filter.AtTopBot.Defs` | done | 9% | `Filter.atTop` ✓ (1515 statements), `Filter.atBot` ✓ (5 statements) |
 | 2 | `Mathlib.Algebra.BigOperators.Group.Finset.Defs` | 1 open | 18% | `Finset.sum` ✓ (1187 statements; junk lemma `SimpleGraph.sum_incMatrix_apply_of_notMem_edgeSet`), `Finset.prod` ✓ (255 statements; junk lemma `Fintype.prod_empty`) |
-| 3 | `Mathlib.Data.Finset.Card` | unmirrored | 25% | `Finset.card` (1282 statements; junk lemma `Sym2.card_toFinset_of_not_isDiag`) |
-| 4 | `Mathlib.Order.Interval.Finset.Defs` | unmirrored | 31% | `Finset.Icc` (803 statements; junk lemma `Finset.Icc_eq_empty`), `Finset.Ico` (103 statements; junk lemma `Finset.Ico_eq_empty`), `Finset.Ioo` (47 statements; junk lemma `Finset.Ioo_eq_empty`), `Finset.Ioc` (14 statements; junk lemma `Finset.Ioc_eq_empty`), `Finset.Iic` (15 statements), `Finset.Iio` (14 statements) |
+| 3 | `Mathlib.Data.Finset.Card` | done | 25% | `Finset.card` ✓ (1282 statements; junk lemma `Sym2.card_toFinset_of_not_isDiag`) |
+| 4 | `Mathlib.Order.Interval.Finset.Defs` | done | 31% | `Finset.Icc` ✓ (803 statements; junk lemma `Finset.Icc_eq_empty`), `Finset.Ico` ✓ (103 statements; junk lemma `Finset.Ico_eq_empty`), `Finset.Ioo` ✓ (47 statements; junk lemma `Finset.Ioo_eq_empty`), `Finset.Ioc` ✓ (14 statements; junk lemma `Finset.Ioc_eq_empty`), `Finset.Iic` ✓ (15 statements), `Finset.Iio` ✓ (14 statements) |
 | 5 | `Mathlib.Analysis.SpecialFunctions.Log.Basic` | 1 open | 35% | `Real.log` ✓ (564 statements) |
 | 6 | `Mathlib.Data.Finset.Filter` | done | 38% | `Finset.filter` ✓ (550 statements; junk lemma `Fintype.filter_piFinset_of_notMem`) |
-| 7 | `Mathlib.Data.Finset.Range` | unmirrored | 41% | `Finset.range` (505 statements) |
+| 7 | `Mathlib.Data.Finset.Range` | done | 41% | `Finset.range` ✓ (505 statements) |
 | 8 | `Mathlib.Data.Set.Card` | 1 open | 43% | `Set.ncard` ✓ (404 statements; signal doc), `Set.encard` (14 statements) |
-| 9 | `Mathlib.Data.Fintype.Defs` | unmirrored | 45% | `Finset.univ` (330 statements; junk lemma `Fintype.univ_ofIsEmpty`) |
+| 9 | `Mathlib.Data.Fintype.Defs` | done | 45% | `Finset.univ` ✓ (330 statements; junk lemma `Fintype.univ_ofIsEmpty`) |
 | 10 | `Mathlib.Analysis.Real.Sqrt` | 2 open | 47% | `Real.sqrt` ✓ (326 statements; junk lemma `Real.sqrt_eq_zero_of_nonpos`; signal doc), `NNReal.sqrt` (4 statements) |
-| 11 | `Mathlib.Data.Nat.Choose.Basic` | unmirrored | 49% | `Nat.choose` (321 statements), `Nat.multichoose` (4 statements) |
-| 12 | `Mathlib.Data.Nat.Nth` | unmirrored | 51% | `Nat.nth` ✓ (306 statements; junk lemma `Nat.nth_eq_zero_mono`) |
-| 13 | `Mathlib.Topology.Defs.Filter` | unmirrored | 53% | `nhds` (229 statements), `nhdsWithin` (16 statements) |
-| 14 | `Mathlib.Data.Nat.Factorial.Basic` | unmirrored | 54% | `Nat.factorial` (253 statements) |
-| 15 | `Mathlib.Algebra.Order.Floor.Defs` | unmirrored | 56% | `Nat.floor` (109 statements; junk lemma `Nat.floor_of_nonpos`), `Int.floor` (62 statements), `Int.fract` (33 statements), `Nat.ceil` (27 statements), `Int.ceil` (13 statements) |
-| 16 | `Mathlib.Combinatorics.SimpleGraph.Finite` | unmirrored | 57% | `SimpleGraph.edgeFinset` (113 statements), `SimpleGraph.degree` (47 statements), `SimpleGraph.minDegree` (35 statements), `SimpleGraph.maxDegree` (29 statements), `SimpleGraph.neighborFinset` (5 statements) |
-| 17 | `Mathlib.Data.Fin.VecNotation` | unmirrored | 58% | `Matrix.vecCons` (113 statements), `Matrix.vecEmpty` (104 statements) |
-| 18 | `Mathlib.Data.Nat.Digits.Defs` | unmirrored | 59% | `Nat.digits` (164 statements), `Nat.ofDigits` (33 statements) |
-| 19 | `Mathlib.Data.Fintype.Card` | unmirrored | 60% | `Fintype.card` (185 statements; junk lemma `Fintype.card_eq_zero`) |
+| 11 | `Mathlib.Data.Nat.Choose.Basic` | done | 49% | `Nat.choose` ✓ (321 statements), `Nat.multichoose` ✓ (4 statements) |
+| 12 | `Mathlib.Data.Nat.Nth` | done | 51% | `Nat.nth` ✓ (306 statements; junk lemma `Nat.nth_eq_zero_mono`) |
+| 13 | `Mathlib.Topology.Defs.Filter` | done | 53% | `nhds` ✓ (229 statements), `nhdsWithin` ✓ (16 statements) |
+| 14 | `Mathlib.Data.Nat.Factorial.Basic` | done | 54% | `Nat.factorial` ✓ (253 statements) |
+| 15 | `Mathlib.Algebra.Order.Floor.Defs` | done | 56% | `Nat.floor` ✓ (109 statements; junk lemma `Nat.floor_of_nonpos`), `Int.floor` ✓ (62 statements), `Int.fract` ✓ (33 statements), `Nat.ceil` ✓ (27 statements), `Int.ceil` ✓ (13 statements) |
+| 16 | `Mathlib.Combinatorics.SimpleGraph.Finite` | done | 57% | `SimpleGraph.edgeFinset` ✓ (113 statements), `SimpleGraph.degree` ✓ (47 statements), `SimpleGraph.minDegree` ✓ (35 statements), `SimpleGraph.maxDegree` ✓ (29 statements), `SimpleGraph.neighborFinset` ✓ (5 statements) |
+| 17 | `Mathlib.Data.Fin.VecNotation` | done | 58% | `Matrix.vecCons` ✓ (113 statements), `Matrix.vecEmpty` ✓ (104 statements) |
+| 18 | `Mathlib.Data.Nat.Digits.Defs` | done | 59% | `Nat.digits` ✓ (164 statements), `Nat.ofDigits` ✓ (33 statements) |
+| 19 | `Mathlib.Data.Fintype.Card` | done | 60% | `Fintype.card` ✓ (185 statements; junk lemma `Fintype.card_eq_zero`) |
 | 20 | `Mathlib.Order.LiminfLimsup` | 8 open | 61% | `Filter.limsup` ✓ (103 statements; junk lemma `NNReal.limsup_of_not_isBoundedUnder`), `Filter.liminf` ✓ (68 statements; junk lemma `Real.liminf_of_not_isCoboundedUnder`), `Filter.limsInf` (junk lemma `NNReal.limsInf_of_not_isCobounded`), `Filter.limsSup` (junk lemma `NNReal.limsSup_of_not_isBounded`) |
-| 21 | `Mathlib.Order.SetNotation` | unmirrored | 62% | `iSup` ✓ (97 statements; junk lemma `iSup_neg`), `iInf` ✓ (66 statements; junk lemma `iInf_of_empty`) |
+| 21 | `Mathlib.Order.SetNotation` | done | 62% | `iSup` ✓ (97 statements; junk lemma `iSup_neg`), `iInf` ✓ (66 statements; junk lemma `iInf_of_empty`) |
 | 22 | `Mathlib.Combinatorics.SimpleGraph.Basic` | unmirrored | 63% | `SimpleGraph.fromEdgeSet` (52 statements), `SimpleGraph.completeGraph` (44 statements), `completeBipartiteGraph` (43 statements), `SimpleGraph.fromRel` (27 statements) |
 | 23 | `Mathlib.Basic.Complex.Basic` | unmirrored | 64% | `Complex.ofReal` (73 statements), `Complex.I` (57 statements), `Complex.normSq` (27 statements) |
 | 24 | `Mathlib.Topology.Algebra.InfiniteSum.SummationFilter` | unmirrored | 65% | `SummationFilter.unconditional` ✓ (154 statements) |

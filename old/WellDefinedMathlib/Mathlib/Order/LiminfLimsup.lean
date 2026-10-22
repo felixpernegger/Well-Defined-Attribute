@@ -1,7 +1,10 @@
 import Mathlib.Order.LiminfLimsup
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Basic
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Order.LiminfLimsup`

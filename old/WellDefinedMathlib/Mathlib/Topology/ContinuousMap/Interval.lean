@@ -1,7 +1,10 @@
 import Mathlib.Topology.ContinuousMap.Interval
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Image
+import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
+import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
+import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 
 /-!
 # Well-definedness tags for `Mathlib.Topology.ContinuousMap.Interval`

@@ -1,8 +1,8 @@
 import Mathlib.Data.Nat.MaxPrimeFac
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Image
 import WellDefinedMathlib.Mathlib.Data.Nat.Factors
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.MaxPrimeFac`
