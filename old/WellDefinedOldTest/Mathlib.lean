@@ -32,24 +32,46 @@ theorem a : Real.sqrt 1 = 1 := by sorry
 
 prove_well_defined a
 
+-- Junk: `√(-1)`.
 theorem a' : Real.sqrt (-1) = 1 := by sorry
 
+/--
+error: could not prove that 'a'' is well defined, unsolved obligations:
+⊢ 0 ≤ -1
+-/
+#guard_msgs in
 prove_well_defined a'
 
+-- Conservative: a point-free `Real.sqrt` has to be well defined everywhere, although `InjOn` only
+-- applies it on `Set.Ici 0`.
 theorem a'' : Set.InjOn Real.sqrt (Set.Ici 0) := by sorry
 
+/--
+error: could not prove that 'a''' is well defined, unsolved obligations:
+x : ℝ
+⊢ 0 ≤ x
+-/
+#guard_msgs in
 prove_well_defined a''
 
 @[well_defined for body]
 def InjOn' (f : α → β) (s : Set α) : Prop :=
   ∀ ⦃x₁ : α⦄, x₁ ∈ s → ∀ ⦃x₂ : α⦄, x₂ ∈ s → f x₁ = f x₂ → x₁ = x₂
 
+/-- info: 'InjOn'' has no well-definedness obligations -/
+#guard_msgs in
 #well_defined_obligations InjOn'
 
+-- The same through a definition: `InjOn'` has no conditions on `f`, so its argument is still
+-- checked point-free.
 theorem a''' : InjOn' Real.sqrt (Set.Ici 0) := by sorry
 
-
-
+/--
+error: could not prove that 'a'''' is well defined, unsolved obligations:
+x : ℝ
+⊢ 0 ≤ x
+-/
+#guard_msgs in
 prove_well_defined a'''
 
 
