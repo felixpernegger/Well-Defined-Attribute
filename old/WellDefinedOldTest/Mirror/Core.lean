@@ -225,3 +225,29 @@ info: well-definedness obligations of 'head_add_pred':
 -/
 #guard_msgs in
 #well_defined_obligations head_add_pred
+
+/-! ## Tags of Batteries in `WellDefinedMathlib.Core` -/
+
+section
+variable (l : List Nat) (i j : Nat)
+
+/--
+info: l.max! is well defined if
+  l ≠ []
+by the pattern
+  fun {α} [Inhabited α] [Max α] xs ↦ xs.max!
+-/
+#guard_msgs in
+#well_defined_at l.max!
+
+/--
+info: l.swap i j is well defined if
+  i < l.length
+  j < l.length
+by the pattern
+  fun {α} l i j ↦ l.swap i j
+-/
+#guard_msgs in
+#well_defined_at l.swap i j
+
+end

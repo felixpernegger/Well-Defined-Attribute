@@ -84,6 +84,8 @@ CORE_DUMP_SCRIPT = OLD / "scripts" / "MirrorDumpCore.lean"
 PREFIX = "WellDefinedMathlib."
 CORE = "WellDefinedMathlib.Core"
 LIBRARY = "WellDefinedOld"
+# Unmirrored modules whose declarations are tagged by hand in `WellDefinedMathlib.Core`
+CORE_EXTRA_IMPORTS = ["Batteries.Data.List.Basic"]
 GEN = "--|"
 TAIL_HEADING = "/-! ## Tags of operations not declared in this module -/"
 DOC_LINES = 8
@@ -234,7 +236,7 @@ def expected_imports(graph, mod, mods):
 
 def core_imports(mods):
     """The generated import block of `WellDefinedMathlib.Core`."""
-    return [LIBRARY] + [mirror_of(m) for m in mods if is_core(m)]
+    return [LIBRARY] + CORE_EXTRA_IMPORTS + [mirror_of(m) for m in mods if is_core(m)]
 
 
 def topological(graph, mods):

@@ -58,6 +58,9 @@ restrictive review rule a statement that relies on them may not say what it seem
   [Vector](../WellDefinedMathlib/Init/Data/Vector/Basic.lean)): tagged with the indices in
   bounds. Out of bounds they documentedly leave the input unchanged; the `IfInBounds` names even
   advertise this.
+- `List.swapAt`, `List.swap` (Batteries, [mirror](../WellDefinedMathlib/Core.lean)): tagged
+  with the indices in bounds. Out of bounds they documentedly leave the list unchanged (`swapAt`
+  returns `v` as the displaced element), as `List.set` does.
 - `Vector.extract`, `Array.toSubarray` ([Vector](../WellDefinedMathlib/Init/Data/Vector/Basic.lean),
   [Subarray](../WellDefinedMathlib/Init/Data/Array/Subarray.lean)): tagged with valid bounds, as for
   `Array.extract`.
