@@ -192,7 +192,9 @@ def parse_imports(mod):
         if s.startswith("/-") and not s.startswith("/-!"):
             in_comment = "-/" not in s[2:]
             continue
-        if not s or s.startswith("--") or s in ("module", "prelude"):
+        # A line may end in a comment (`module  -- shake: keep-all`).
+        s = s.split("--", 1)[0].strip()
+        if not s or s in ("module", "prelude"):
             continue
         m = IMPORT_RE.match(s)
         if not m:
