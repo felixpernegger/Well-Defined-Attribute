@@ -19,9 +19,8 @@ open WellDefined
 
 --| def Bundle.Pretrivialization.symmₗ.{u_1, u_2, u_3, u_4} (R : Type u_1) {B : Type u_2}
 --|    {F : Type u_3} {E : B → Type u_4} [Semiring R] [TopologicalSpace F]
---|    [TopologicalSpace B] [AddCommMonoid F] [_root_.Module R F]
---|    [(x : B) → AddCommMonoid (E x)] [(x : B) → _root_.Module R (E x)]
---|    (e : Bundle.Pretrivialization F Bundle.TotalSpace.proj)
+--|    [TopologicalSpace B] [AddCommMonoid F] [Module R F] [(x : B) → AddCommMonoid (E x)]
+--|    [(x : B) → Module R (E x)] (e : Bundle.Pretrivialization F Bundle.TotalSpace.proj)
 --|    [Bundle.Pretrivialization.IsLinear R e] (b : B) : F →ₗ[R] E b
 --|   A fiberwise linear inverse to `e`.
 declare_well_defined {R B F : Type*} {E : B → Type*} [Semiring R] [TopologicalSpace F]
@@ -33,18 +32,16 @@ declare_well_defined {R B F : Type*} {E : B → Type*} [Semiring R] [Topological
 
 --| def Bundle.Pretrivialization.linearEquivAt.{u_1, u_2, u_3, u_4} (R : Type u_1)
 --|    {B : Type u_2} {F : Type u_3} {E : B → Type u_4} [Semiring R] [TopologicalSpace F]
---|    [TopologicalSpace B] [AddCommMonoid F] [_root_.Module R F]
---|    [(x : B) → AddCommMonoid (E x)] [(x : B) → _root_.Module R (E x)]
---|    (e : Bundle.Pretrivialization F Bundle.TotalSpace.proj)
+--|    [TopologicalSpace B] [AddCommMonoid F] [Module R F] [(x : B) → AddCommMonoid (E x)]
+--|    [(x : B) → Module R (E x)] (e : Bundle.Pretrivialization F Bundle.TotalSpace.proj)
 --|    [Bundle.Pretrivialization.IsLinear R e] (b : B) (hb : b ∈ e.baseSet) : E b ≃ₗ[R] F
 --|   A pretrivialization for a vector bundle defines linear equivalences between the fibers and the
 --|   model space.
 
 --| def Bundle.Pretrivialization.linearMapAt.{u_1, u_2, u_3, u_4} (R : Type u_1)
 --|    {B : Type u_2} {F : Type u_3} {E : B → Type u_4} [Semiring R] [TopologicalSpace F]
---|    [TopologicalSpace B] [AddCommMonoid F] [_root_.Module R F]
---|    [(x : B) → AddCommMonoid (E x)] [(x : B) → _root_.Module R (E x)]
---|    (e : Bundle.Pretrivialization F Bundle.TotalSpace.proj)
+--|    [TopologicalSpace B] [AddCommMonoid F] [Module R F] [(x : B) → AddCommMonoid (E x)]
+--|    [(x : B) → Module R (E x)] (e : Bundle.Pretrivialization F Bundle.TotalSpace.proj)
 --|    [Bundle.Pretrivialization.IsLinear R e] (b : B) : E b →ₗ[R] F
 --|   A fiberwise linear map equal to `e` on `e.baseSet`.
 -- Not named by a junk hit; same "junk values outside the base set" pattern as `symmₗ`.
@@ -58,8 +55,7 @@ declare_well_defined {R B F : Type*} {E : B → Type*} [Semiring R] [Topological
 --| def Bundle.Trivialization.linearEquivAt.{u_1, u_2, u_3, u_4} (R : Type u_1) {B : Type u_2}
 --|    {F : Type u_3} {E : B → Type u_4} [Semiring R] [TopologicalSpace F]
 --|    [TopologicalSpace B] [TopologicalSpace (Bundle.TotalSpace F E)] [AddCommMonoid F]
---|    [_root_.Module R F] [(x : B) → AddCommMonoid (E x)]
---|    [(x : B) → _root_.Module R (E x)]
+--|    [Module R F] [(x : B) → AddCommMonoid (E x)] [(x : B) → Module R (E x)]
 --|    (e : Bundle.Trivialization F Bundle.TotalSpace.proj)
 --|    [Bundle.Trivialization.IsLinear R e] (b : B) (hb : b ∈ e.baseSet) : E b ≃ₗ[R] F
 --|   A trivialization for a vector bundle defines linear equivalences between the fibers and the
@@ -68,8 +64,7 @@ declare_well_defined {R B F : Type*} {E : B → Type*} [Semiring R] [Topological
 --| def Bundle.Trivialization.symmₗ.{u_1, u_2, u_3, u_4} (R : Type u_1) {B : Type u_2}
 --|    {F : Type u_3} {E : B → Type u_4} [Semiring R] [TopologicalSpace F]
 --|    [TopologicalSpace B] [TopologicalSpace (Bundle.TotalSpace F E)] [AddCommMonoid F]
---|    [_root_.Module R F] [(x : B) → AddCommMonoid (E x)]
---|    [(x : B) → _root_.Module R (E x)]
+--|    [Module R F] [(x : B) → AddCommMonoid (E x)] [(x : B) → Module R (E x)]
 --|    (e : Bundle.Trivialization F Bundle.TotalSpace.proj)
 --|    [Bundle.Trivialization.IsLinear R e] (b : B) : F →ₗ[R] E b
 --|   A fiberwise linear inverse to `e`.
@@ -83,8 +78,7 @@ declare_well_defined {R B F : Type*} {E : B → Type*} [Semiring R] [Topological
 --| def Bundle.Trivialization.linearMapAt.{u_1, u_2, u_3, u_4} (R : Type u_1) {B : Type u_2}
 --|    {F : Type u_3} {E : B → Type u_4} [Semiring R] [TopologicalSpace F]
 --|    [TopologicalSpace B] [TopologicalSpace (Bundle.TotalSpace F E)] [AddCommMonoid F]
---|    [_root_.Module R F] [(x : B) → AddCommMonoid (E x)]
---|    [(x : B) → _root_.Module R (E x)]
+--|    [Module R F] [(x : B) → AddCommMonoid (E x)] [(x : B) → Module R (E x)]
 --|    (e : Bundle.Trivialization F Bundle.TotalSpace.proj)
 --|    [Bundle.Trivialization.IsLinear R e] (b : B) : E b →ₗ[R] F
 --|   A fiberwise linear map equal to `e` on `e.baseSet`.
@@ -99,8 +93,7 @@ declare_well_defined {R B F : Type*} {E : B → Type*} [Semiring R] [Topological
 --| def Bundle.Trivialization.coordChangeL.{u_1, u_2, u_3, u_4} (R : Type u_1) {B : Type u_2}
 --|    {F : Type u_3} {E : B → Type u_4} [Semiring R] [TopologicalSpace F]
 --|    [TopologicalSpace B] [TopologicalSpace (Bundle.TotalSpace F E)] [AddCommMonoid F]
---|    [_root_.Module R F] [(x : B) → AddCommMonoid (E x)]
---|    [(x : B) → _root_.Module R (E x)]
+--|    [Module R F] [(x : B) → AddCommMonoid (E x)] [(x : B) → Module R (E x)]
 --|    (e e' : Bundle.Trivialization F Bundle.TotalSpace.proj)
 --|    [Bundle.Trivialization.IsLinear R e] [Bundle.Trivialization.IsLinear R e'] (b : B) :
 --|    F ≃L[R] F
@@ -120,10 +113,10 @@ declare_well_defined {R B F : Type*} {E : B → Type*} [Semiring R] [Topological
 
 --| def Bundle.Trivialization.continuousLinearMapAt.{u_1, u_2, u_3, u_4} (R : Type u_1)
 --|    {B : Type u_2} {F : Type u_3} {E : B → Type u_4} [NontriviallyNormedField R]
---|    [(x : B) → AddCommMonoid (E x)] [(x : B) → _root_.Module R (E x)]
---|    [NormedAddCommGroup F] [NormedSpace R F] [TopologicalSpace B]
---|    [TopologicalSpace (Bundle.TotalSpace F E)] [(x : B) → TopologicalSpace (E x)]
---|    [FiberBundle F E] (e : Bundle.Trivialization F Bundle.TotalSpace.proj)
+--|    [(x : B) → AddCommMonoid (E x)] [(x : B) → Module R (E x)] [NormedAddCommGroup F]
+--|    [NormedSpace R F] [TopologicalSpace B] [TopologicalSpace (Bundle.TotalSpace F E)]
+--|    [(x : B) → TopologicalSpace (E x)] [FiberBundle F E]
+--|    (e : Bundle.Trivialization F Bundle.TotalSpace.proj)
 --|    [Bundle.Trivialization.IsLinear R e] (b : B) : E b →L[R] F
 --|   Forward map of `Bundle.Trivialization.continuousLinearEquivAt` (only propositionally equal),
 --|   defined everywhere (`0` outside domain).
@@ -138,10 +131,10 @@ declare_well_defined {R B F : Type*} {E : B → Type*} [NontriviallyNormedField 
 
 --| def Bundle.Trivialization.symmL.{u_1, u_2, u_3, u_4} (R : Type u_1) {B : Type u_2}
 --|    {F : Type u_3} {E : B → Type u_4} [NontriviallyNormedField R]
---|    [(x : B) → AddCommMonoid (E x)] [(x : B) → _root_.Module R (E x)]
---|    [NormedAddCommGroup F] [NormedSpace R F] [TopologicalSpace B]
---|    [TopologicalSpace (Bundle.TotalSpace F E)] [(x : B) → TopologicalSpace (E x)]
---|    [FiberBundle F E] (e : Bundle.Trivialization F Bundle.TotalSpace.proj)
+--|    [(x : B) → AddCommMonoid (E x)] [(x : B) → Module R (E x)] [NormedAddCommGroup F]
+--|    [NormedSpace R F] [TopologicalSpace B] [TopologicalSpace (Bundle.TotalSpace F E)]
+--|    [(x : B) → TopologicalSpace (E x)] [FiberBundle F E]
+--|    (e : Bundle.Trivialization F Bundle.TotalSpace.proj)
 --|    [Bundle.Trivialization.IsLinear R e] (b : B) : F →L[R] E b
 --|   Backwards map of `Bundle.Trivialization.continuousLinearEquivAt`, defined everywhere.
 declare_well_defined {R B F : Type*} {E : B → Type*} [NontriviallyNormedField R]
@@ -154,20 +147,20 @@ declare_well_defined {R B F : Type*} {E : B → Type*} [NontriviallyNormedField 
 
 --| def Bundle.Trivialization.continuousLinearEquivAt.{u_1, u_2, u_3, u_4} (R : Type u_1)
 --|    {B : Type u_2} {F : Type u_3} {E : B → Type u_4} [NontriviallyNormedField R]
---|    [(x : B) → AddCommMonoid (E x)] [(x : B) → _root_.Module R (E x)]
---|    [NormedAddCommGroup F] [NormedSpace R F] [TopologicalSpace B]
---|    [TopologicalSpace (Bundle.TotalSpace F E)] [(x : B) → TopologicalSpace (E x)]
---|    [FiberBundle F E] (e : Bundle.Trivialization F Bundle.TotalSpace.proj)
+--|    [(x : B) → AddCommMonoid (E x)] [(x : B) → Module R (E x)] [NormedAddCommGroup F]
+--|    [NormedSpace R F] [TopologicalSpace B] [TopologicalSpace (Bundle.TotalSpace F E)]
+--|    [(x : B) → TopologicalSpace (E x)] [FiberBundle F E]
+--|    (e : Bundle.Trivialization F Bundle.TotalSpace.proj)
 --|    [Bundle.Trivialization.IsLinear R e] (b : B) (hb : b ∈ e.baseSet) : E b ≃L[R] F
 --|   In a vector bundle, a trivialization in the fiber (which is a priori only linear) is in fact a
 --|   continuous linear equiv between the fibers and the model fiber.
 
 --| def VectorBundle.continuousLinearEquivAt.{u_1, u_2, u_3, u_4} (R : Type u_1)
 --|    {B : Type u_2} (F : Type u_3) (E : B → Type u_4) [NontriviallyNormedField R]
---|    [(x : B) → AddCommMonoid (E x)] [(x : B) → _root_.Module R (E x)]
---|    [NormedAddCommGroup F] [NormedSpace R F] [TopologicalSpace B]
---|    [TopologicalSpace (Bundle.TotalSpace F E)] [(x : B) → TopologicalSpace (E x)]
---|    [FiberBundle F E] [VectorBundle R F E] (b : B) : E b ≃L[R] F
+--|    [(x : B) → AddCommMonoid (E x)] [(x : B) → Module R (E x)] [NormedAddCommGroup F]
+--|    [NormedSpace R F] [TopologicalSpace B] [TopologicalSpace (Bundle.TotalSpace F E)]
+--|    [(x : B) → TopologicalSpace (E x)] [FiberBundle F E] [VectorBundle R F E] (b : B) :
+--|    E b ≃L[R] F
 --|   A continuous linear equivalence between the fiber at `b` and the model fiber, induced by the
 --|   preferred trivialisation at each `b`.
 
@@ -207,7 +200,7 @@ declare_well_defined {R B F : Type*} {E : B → Type*} [NontriviallyNormedField 
 --| instance VectorBundleCore.moduleFiber.{u_1, u_2, u_3, u_5} {R : Type u_1} {B : Type u_2}
 --|    {F : Type u_3} [NontriviallyNormedField R] [NormedAddCommGroup F] [NormedSpace R F]
 --|    [TopologicalSpace B] {ι : Type u_5} (Z : VectorBundleCore R B F ι) (x : B) :
---|    _root_.Module R (Z.Fiber x)
+--|    Module R (Z.Fiber x)
 
 --| def VectorBundleCore.proj.{u_1, u_2, u_3, u_5} {R : Type u_1} {B : Type u_2}
 --|    {F : Type u_3} [NontriviallyNormedField R] [NormedAddCommGroup F] [NormedSpace R F]
@@ -254,9 +247,9 @@ declare_well_defined {R B F : Type*} {E : B → Type*} [NontriviallyNormedField 
 
 --| def VectorPrebundle.coordChange.{u_1, u_2, u_3, u_4} {R : Type u_1} {B : Type u_2}
 --|    {F : Type u_3} {E : B → Type u_4} [NontriviallyNormedField R]
---|    [(x : B) → AddCommMonoid (E x)] [(x : B) → _root_.Module R (E x)]
---|    [NormedAddCommGroup F] [NormedSpace R F] [TopologicalSpace B]
---|    [(x : B) → TopologicalSpace (E x)] (a : VectorPrebundle R F E)
+--|    [(x : B) → AddCommMonoid (E x)] [(x : B) → Module R (E x)] [NormedAddCommGroup F]
+--|    [NormedSpace R F] [TopologicalSpace B] [(x : B) → TopologicalSpace (E x)]
+--|    (a : VectorPrebundle R F E)
 --|    {e e' : Bundle.Pretrivialization F Bundle.TotalSpace.proj}
 --|    (he : e ∈ a.pretrivializationAtlas) (he' : e' ∈ a.pretrivializationAtlas) (b : B) :
 --|    F →L[R] F
@@ -265,23 +258,22 @@ declare_well_defined {R B F : Type*} {E : B → Type*} [NontriviallyNormedField 
 
 --| def VectorPrebundle.toFiberPrebundle.{u_1, u_2, u_3, u_4} {R : Type u_1} {B : Type u_2}
 --|    {F : Type u_3} {E : B → Type u_4} [NontriviallyNormedField R]
---|    [(x : B) → AddCommMonoid (E x)] [(x : B) → _root_.Module R (E x)]
---|    [NormedAddCommGroup F] [NormedSpace R F] [TopologicalSpace B]
---|    [(x : B) → TopologicalSpace (E x)] (a : VectorPrebundle R F E) : FiberPrebundle F E
+--|    [(x : B) → AddCommMonoid (E x)] [(x : B) → Module R (E x)] [NormedAddCommGroup F]
+--|    [NormedSpace R F] [TopologicalSpace B] [(x : B) → TopologicalSpace (E x)]
+--|    (a : VectorPrebundle R F E) : FiberPrebundle F E
 --|   Natural identification of `VectorPrebundle` as a `FiberPrebundle`.
 
 --| def VectorPrebundle.totalSpaceTopology.{u_1, u_2, u_3, u_4} {R : Type u_1} {B : Type u_2}
 --|    {F : Type u_3} {E : B → Type u_4} [NontriviallyNormedField R]
---|    [(x : B) → AddCommMonoid (E x)] [(x : B) → _root_.Module R (E x)]
---|    [NormedAddCommGroup F] [NormedSpace R F] [TopologicalSpace B]
---|    [(x : B) → TopologicalSpace (E x)] (a : VectorPrebundle R F E) :
---|    TopologicalSpace (Bundle.TotalSpace F E)
+--|    [(x : B) → AddCommMonoid (E x)] [(x : B) → Module R (E x)] [NormedAddCommGroup F]
+--|    [NormedSpace R F] [TopologicalSpace B] [(x : B) → TopologicalSpace (E x)]
+--|    (a : VectorPrebundle R F E) : TopologicalSpace (Bundle.TotalSpace F E)
 --|   Topology on the total space that will make the prebundle into a bundle.
 
 --| def VectorPrebundle.trivializationOfMemPretrivializationAtlas.{u_1, u_2, u_3, u_4}
 --|    {R : Type u_1} {B : Type u_2} {F : Type u_3} {E : B → Type u_4}
 --|    [NontriviallyNormedField R] [(x : B) → AddCommMonoid (E x)]
---|    [(x : B) → _root_.Module R (E x)] [NormedAddCommGroup F] [NormedSpace R F]
+--|    [(x : B) → Module R (E x)] [NormedAddCommGroup F] [NormedSpace R F]
 --|    [TopologicalSpace B] [(x : B) → TopologicalSpace (E x)] (a : VectorPrebundle R F E)
 --|    {e : Bundle.Pretrivialization F Bundle.TotalSpace.proj}
 --|    (he : e ∈ a.pretrivializationAtlas) : Bundle.Trivialization F Bundle.TotalSpace.proj
@@ -290,9 +282,9 @@ declare_well_defined {R B F : Type*} {E : B → Type*} [NontriviallyNormedField 
 
 --| def VectorPrebundle.toFiberBundle.{u_1, u_2, u_3, u_4} {R : Type u_1} {B : Type u_2}
 --|    {F : Type u_3} {E : B → Type u_4} [NontriviallyNormedField R]
---|    [(x : B) → AddCommMonoid (E x)] [(x : B) → _root_.Module R (E x)]
---|    [NormedAddCommGroup F] [NormedSpace R F] [TopologicalSpace B]
---|    [(x : B) → TopologicalSpace (E x)] (a : VectorPrebundle R F E) : FiberBundle F E
+--|    [(x : B) → AddCommMonoid (E x)] [(x : B) → Module R (E x)] [NormedAddCommGroup F]
+--|    [NormedSpace R F] [TopologicalSpace B] [(x : B) → TopologicalSpace (E x)]
+--|    (a : VectorPrebundle R F E) : FiberBundle F E
 --|   Make a `FiberBundle` from a `VectorPrebundle`; auxiliary construction for
 --|   `VectorPrebundle.toVectorBundle`.
 
@@ -301,10 +293,10 @@ declare_well_defined {R B F : Type*} {E : B → Type*} [NontriviallyNormedField 
 --|    [NormedAddCommGroup F] [TopologicalSpace B] [(x : B) → TopologicalSpace (E x)]
 --|    {𝕜₁ : Type u_5} {𝕜₂ : Type u_6} [NontriviallyNormedField 𝕜₁]
 --|    [NontriviallyNormedField 𝕜₂] {σ : 𝕜₁ →+* 𝕜₂} {B' : Type u_7} [TopologicalSpace B']
---|    [NormedSpace 𝕜₁ F] [(x : B) → _root_.Module 𝕜₁ (E x)]
+--|    [NormedSpace 𝕜₁ F] [(x : B) → Module 𝕜₁ (E x)]
 --|    [TopologicalSpace (Bundle.TotalSpace F E)] (F' : Type u_8) [NormedAddCommGroup F']
 --|    [NormedSpace 𝕜₂ F'] (E' : B' → Type u_9) [(x : B') → AddCommMonoid (E' x)]
---|    [(x : B') → _root_.Module 𝕜₂ (E' x)] [TopologicalSpace (Bundle.TotalSpace F' E')]
+--|    [(x : B') → Module 𝕜₂ (E' x)] [TopologicalSpace (Bundle.TotalSpace F' E')]
 --|    [FiberBundle F E] [VectorBundle 𝕜₁ F E] [(x : B') → TopologicalSpace (E' x)]
 --|    [FiberBundle F' E'] [VectorBundle 𝕜₂ F' E'] (x₀ x : B) (y₀ y : B')
 --|    (ϕ : E x →SL[σ] E' y) : F →SL[σ] F'

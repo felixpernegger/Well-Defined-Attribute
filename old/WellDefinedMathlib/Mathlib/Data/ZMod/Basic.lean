@@ -77,12 +77,12 @@ open WellDefined
 --|   The map from `ZMod n` induced by `f : ℤ →+ A` that maps `n` to `0`.
 
 --| instance AddSubgroupClass.instZModSMul.{u_1, u_2} {n : ℕ} {S : Type u_1} {G : Type u_2}
---|    [AddCommGroup G] [SetLike S G] [AddSubgroupClass S G] {K : S}
---|    [_root_.Module (ZMod n) G] : SMul (ZMod n) ↥K
+--|    [AddCommGroup G] [SetLike S G] [AddSubgroupClass S G] {K : S} [Module (ZMod n) G] :
+--|    SMul (ZMod n) ↥K
 
 --| instance AddSubgroupClass.instZModModule.{u_1, u_2} {n : ℕ} {S : Type u_1} {G : Type u_2}
---|    [AddCommGroup G] [SetLike S G] [AddSubgroupClass S G] {K : S}
---|    [_root_.Module (ZMod n) G] : _root_.Module (ZMod n) ↥K
+--|    [AddCommGroup G] [SetLike S G] [AddSubgroupClass S G] {K : S} [Module (ZMod n) G] :
+--|    Module (ZMod n) ↥K
 
 --| def Nat.residueClassesEquiv (N : ℕ) [NeZero N] : ℕ ≃ ZMod N × ℕ
 --|   Equivalence between `ℕ` and `ZMod N × ℕ`, sending `n` to `(n mod N, n / N)`.

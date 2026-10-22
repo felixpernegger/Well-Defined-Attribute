@@ -5,9 +5,12 @@ The tags that can first be stated in the Mathlib module `Mathlib.M` live in the 
 `WellDefinedMathlib.Mathlib.M` (file `old/WellDefinedMathlib/Mathlib/M.lean`), which imports
 `Mathlib.M`, `WellDefinedMathlib.Core` and the mirrors of the nearest mirrored ancestors of
 `Mathlib.M`. Only modules with tags are mirrored. The vendored `FormalConjecturesForMathlib`
-(`vendor/`) is mirrored the same way, under `WellDefinedMathlib.FormalConjecturesForMathlib`.
-Tags of declarations from outside these live in the hand-written `WellDefinedMathlib.Core`.
-`#well_defined_home` prints where a tag belongs.
+(`vendor/`) is mirrored the same way, under `WellDefinedMathlib.FormalConjecturesForMathlib`, and
+so are the core libraries `Init` and `Std` (`WellDefinedMathlib.Init.Data.List.Basic`, …); a mirror
+of a core module imports `WellDefinedOld` instead of `WellDefinedMathlib.Core`. Tags of
+declarations from outside these live in `WellDefinedMathlib.Core`, whose import block (the mirrors
+of the core modules) is generated and whose rest is hand-written. `#well_defined_home` prints where
+a tag belongs.
 
 A mirror module consists of
 * the import block at the top, generated;
@@ -17,14 +20,26 @@ A mirror module consists of
   of operations declared elsewhere (e.g. `a / b` for a class declared in `Mathlib.M`) go below
   the heading `TAIL_HEADING` at the end.
 
+A checklist entry counts as reviewed if a tag of the mirror mentions it (`if []` marks it as total),
+or if one of its hand-written lines is `-- total` (reviewed, no junk value) or starts with
+`-- skip:` (out of scope, with a reason). A comment starting with `-- Questionable` must have an
+entry in `old/Questionable/<library>.md` naming the declaration in backticks (or, outside a
+checklist entry, linking the mirror file).
+
 Commands (run from anywhere; Lean runs one process at a time):
-  add MODULE…   create the mirrors of the given Mathlib modules, then `sync`
-  sync          rewire the imports, build, dump, refresh the checklists
+  add MODULE…   create the mirrors of the given modules, then `sync` (`sync --core` if they are
+                all core modules)
+  sync [--core] rewire the imports, build, dump, refresh the checklists; with `--core`, only the
+                mirror of core (no Mathlib, seconds)
   build         build the vendored library and the mirror one module at a time
-  dump          write the JSON dump of `old/scripts/MirrorDump.lean`
-  check [-v]    report misplaced tags, stale imports and review coverage (from the last dump)
-  bump          after updating Mathlib: `sync` and `check`, reporting removed modules and
-                declarations and new declarations
+  dump [--core] write the JSON dump of `old/scripts/MirrorDump.lean` (`MirrorDumpCore.lean`)
+  check [-v]    report misplaced tags, stale imports, questionable comments without an entry and
+                review coverage (from the last dumps)
+  triage [PREFIX]
+                list the unreviewed declarations of the mirrored modules (under `PREFIX`),
+                most likely junk first, with their signals
+  bump          after updating Mathlib or the toolchain: `sync` and `check`, reporting removed
+                modules and declarations and new declarations
 """
 
 import json
@@ -39,17 +54,36 @@ REPO = Path(__file__).resolve().parents[2]
 OLD = REPO / "old"
 MIRROR_DIR = OLD / "WellDefinedMathlib"
 ROOT_FILE = OLD / "WellDefinedMathlib.lean"
+CORE_FILE = MIRROR_DIR / "Core.lean"
+QUESTIONABLE_DIR = OLD / "Questionable"
+
+
+def toolchain_sources():
+    """The sources of core (`Init`, `Std`, `Lean`) of the toolchain of the repository."""
+    r = subprocess.run(["lean", "--print-prefix"], cwd=REPO, capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit("`lean --print-prefix` failed: " + r.stderr)
+    return Path(r.stdout.strip()) / "src" / "lean"
+
+
 # The mirrored libraries, by root module name, with their source directories.
+CORE_SOURCES = toolchain_sources()
 SOURCES = {
     "Mathlib": REPO / ".lake" / "packages" / "mathlib",
     "FormalConjecturesForMathlib": REPO / "vendor",
+    "Init": CORE_SOURCES,
+    "Std": CORE_SOURCES,
 }
+CORE_ROOTS = ("Init", "Std")
 VENDORED = "FormalConjecturesForMathlib"
 DUMP_FILE = REPO / ".lake" / "wd_mirror.json"
+CORE_DUMP_FILE = REPO / ".lake" / "wd_mirror_core.json"
 DUMP_SCRIPT = OLD / "scripts" / "MirrorDump.lean"
+CORE_DUMP_SCRIPT = OLD / "scripts" / "MirrorDumpCore.lean"
 
 PREFIX = "WellDefinedMathlib."
 CORE = "WellDefinedMathlib.Core"
+LIBRARY = "WellDefinedOld"
 GEN = "--|"
 TAIL_HEADING = "/-! ## Tags of operations not declared in this module -/"
 DOC_LINES = 8
@@ -76,6 +110,16 @@ def mirror_of(mod):
 
 def mirrored(mirror_mod):
     return mirror_mod[len(PREFIX):]
+
+
+def is_core(mod):
+    """Whether `mod` is a module of core (`Init` or `Std`)."""
+    return mod.split(".")[0] in CORE_ROOTS
+
+
+def library_of(mod):
+    """The mirrored library of `mod`, as named in `old/Questionable/` (`Core` for core)."""
+    return "Core" if is_core(mod) else mod.split(".")[0]
 
 
 def mirror_path(mod):
@@ -127,7 +171,7 @@ def parse_imports(mod):
         if s.startswith("/-") and not s.startswith("/-!"):
             in_comment = "-/" not in s[2:]
             continue
-        if not s or s.startswith("--") or s == "module":
+        if not s or s.startswith("--") or s in ("module", "prelude"):
             continue
         m = IMPORT_RE.match(s)
         if not m:
@@ -179,7 +223,18 @@ def nearest_mirrored_ancestors(graph, mod, mods):
 
 
 def expected_imports(graph, mod, mods):
-    return ([mod, CORE] + [mirror_of(a) for a in nearest_mirrored_ancestors(graph, mod, mods)])
+    """A mirror of a core module imports `WellDefinedOld` and the nearest mirrors of core modules;
+    any other mirror imports `WellDefinedMathlib.Core` (and so every mirror of a core module)."""
+    if is_core(mod):
+        core = [m for m in mods if is_core(m)]
+        return [mod, LIBRARY] + [mirror_of(a) for a in nearest_mirrored_ancestors(graph, mod, core)]
+    rest = [m for m in mods if not is_core(m)]
+    return [mod, CORE] + [mirror_of(a) for a in nearest_mirrored_ancestors(graph, mod, rest)]
+
+
+def core_imports(mods):
+    """The generated import block of `WellDefinedMathlib.Core`."""
+    return [LIBRARY] + [mirror_of(m) for m in mods if is_core(m)]
 
 
 def topological(graph, mods):
@@ -231,13 +286,13 @@ open WellDefined
 
 
 def write_root(mods):
-    imports = [CORE] + [mirror_of(m) for m in mods]
+    imports = [CORE] + [mirror_of(m) for m in mods if not is_core(m)]
     rest = """
 /-!
 # Well-definedness tags for Mathlib
 
-Generated by `old/scripts/mirror.py`: imports `WellDefinedMathlib.Core` and every module of the
-mirror of Mathlib.
+Generated by `old/scripts/mirror.py`: imports `WellDefinedMathlib.Core` (with the mirror of core)
+and every module of the mirror of Mathlib.
 -/
 """
     write_if_changed(ROOT_FILE, with_imports(imports, rest))
@@ -300,7 +355,8 @@ def entry_name(line):
         words = line.split(": ", 1)[1].split()
     if len(words) < 2 or words[0] not in KINDS:
         return None
-    return re.sub(r"\.\{.*$", "", words[1])  # without the universe parameters `.{u}`
+    # without the universe parameters `.{u}` and the `«»` of escaped names (`«inferInstanceAs»`)
+    return unquote(re.sub(r"\.\{.*$", "", words[1]))
 
 
 def parse_body(body):
@@ -361,7 +417,7 @@ def refresh_checklist(text, decls):
         if gen[0].startswith(f"{GEN} REMOVED"):
             out += gen
         else:
-            out += [f"{GEN} REMOVED in this version of Mathlib: {gen[0][len(GEN) + 1:]}"]
+            out += [f"{GEN} REMOVED in this version: {gen[0][len(GEN) + 1:]}"]
         out += own + [""]
     if not tail:
         tail = [TAIL_HEADING, ""]
@@ -397,18 +453,26 @@ def build_vendored(graph):
     return failed
 
 
-def build(graph, mods):
-    """Build the vendored library and the mirror one module at a time. Returns the modules that
-    failed."""
-    failed = build_vendored(graph)
-    if failed:
-        sys.exit(f"{VENDORED} does not build: " + ", ".join(sorted(failed)))
-    if up_to_date("WellDefinedMathlib"):
-        return failed
-    for mod in [None] + topological(graph, mods):
+def build(graph, mods, core_only=False):
+    """Build the vendored library and the mirror one module at a time (with `core_only`, only the
+    mirror of core): the mirrors of core modules, `WellDefinedMathlib.Core`, the other mirrors.
+    Returns the modules that failed."""
+    core = [m for m in mods if is_core(m)]
+    failed = set()
+    if core_only:
+        if up_to_date(CORE):
+            return failed
+    else:
+        failed = build_vendored(graph)
+        if failed:
+            sys.exit(f"{VENDORED} does not build: " + ", ".join(sorted(failed)))
+        if up_to_date("WellDefinedMathlib"):
+            return failed
+    rest = [] if core_only else topological(graph, [m for m in mods if not is_core(m)])
+    for mod in topological(graph, core) + [None] + rest:
         target = CORE if mod is None else mirror_of(mod)
-        if mod is not None and any(a in failed for a in nearest_mirrored_ancestors(graph, mod,
-                                                                                   mods)):
+        if mod is not None and any(mirrored(m) in failed
+                                   for m in expected_imports(graph, mod, mods)[2:]):
             print(f"  skipped (an import failed): {target}")
             failed.add(mod)
             continue
@@ -418,7 +482,7 @@ def build(graph, mods):
             if mod is None:
                 sys.exit("WellDefinedMathlib.Core does not build")
             failed.add(mod)
-    if not failed:
+    if not failed and not core_only:
         r = run(["lake", "build", "WellDefinedMathlib"])
         if r.returncode != 0:
             print(r.stdout[-4000:] + r.stderr[-2000:])
@@ -426,24 +490,50 @@ def build(graph, mods):
     return failed
 
 
-def dump(mods):
-    env = dict(os.environ, WD_MIRROR_MODULES=" ".join(mods), WD_MIRROR_OUT=str(DUMP_FILE))
-    r = run(["lake", "env", "lean", str(DUMP_SCRIPT.relative_to(REPO))], env)
+def dump(mods, core_only=False):
+    """Dump `mods` (with `core_only`, only the mirror of core, without Mathlib)."""
+    if core_only:
+        mods = [m for m in mods if is_core(m)]
+    out, script = (CORE_DUMP_FILE, CORE_DUMP_SCRIPT) if core_only else (DUMP_FILE, DUMP_SCRIPT)
+    r = run(["lake", "build", LIBRARY])
+    if r.returncode != 0:
+        print(r.stdout[-4000:] + r.stderr[-2000:])
+        sys.exit(f"{LIBRARY} does not build")
+    env = dict(os.environ, WD_MIRROR_MODULES=" ".join(mods), WD_MIRROR_OUT=str(out))
+    r = run(["lake", "env", "lean", str(script.relative_to(REPO))], env)
     if r.returncode != 0:
         print(r.stdout[-4000:] + r.stderr[-2000:])
         sys.exit("the dump failed")
     return load_dump()
 
 
-def load_dump():
-    if not DUMP_FILE.exists():
-        sys.exit(f"no dump at {DUMP_FILE}; run `sync` or `dump` first")
-    data = json.loads(DUMP_FILE.read_text(encoding="utf-8"))
+def read_dump(path):
+    data = json.loads(path.read_text(encoding="utf-8"))
     data["modules"] = {unquote(m): [unquote(i) for i in imps]
                        for m, imps in data["modules"].items()}
+    data["decls"] = {unquote(m): d for m, d in data["decls"].items()}
     data["mirror"] = {unquote(m): [dict(t, homes=[unquote(h) for h in t["homes"]]) for t in tags]
                       for m, tags in data["mirror"].items()}
     return data
+
+
+def load_dump():
+    """The last dump; a newer dump of the mirror of core replaces its part of the full dump."""
+    full = read_dump(DUMP_FILE) if DUMP_FILE.exists() else None
+    core = read_dump(CORE_DUMP_FILE) if CORE_DUMP_FILE.exists() else None
+    if full is None and core is None:
+        sys.exit(f"no dump at {DUMP_FILE}; run `sync` or `dump` first")
+    if full is None:
+        return core
+    if core is None or CORE_DUMP_FILE.stat().st_mtime < DUMP_FILE.stat().st_mtime:
+        return full
+    full["modules"].update(core["modules"])
+    full["decls"].update(core["decls"])
+    full["mirror"] = {m: t for m, t in full["mirror"].items()
+                      if not (m == CORE or is_core(mirrored(m)))}
+    full["mirror"].update({m: t for m, t in core["mirror"].items()
+                           if m == CORE or is_core(mirrored(m))})
+    return full
 
 
 # Commands
@@ -454,25 +544,33 @@ def existing_and_orphans():
     return [m for m in mods if m not in orphans], orphans
 
 
-def cmd_sync():
-    """Returns the added and removed declarations of each module, and the orphans."""
+def cmd_sync(core_only=False):
+    """Returns the added and removed declarations of each module, and the orphans. With
+    `core_only`, only the mirror of core is synced."""
     mods, orphans = existing_and_orphans()
     for m in orphans:
-        print(f"ORPHAN: {m} no longer exists in Mathlib; move the tags of "
+        print(f"ORPHAN: {m} no longer exists in {m.split('.')[0]}; move the tags of "
               f"{mirror_path(m).relative_to(REPO)} and delete it")
     graph = Graph()
     for mod in mods:
+        if core_only and not is_core(mod):
+            continue
         path = mirror_path(mod)
         _, rest = split_imports(path.read_text(encoding="utf-8"))
         if write_if_changed(path, with_imports(expected_imports(graph, mod, mods), rest)):
             print(f"rewired the imports of {path.relative_to(REPO)}")
+    _, rest = split_imports(CORE_FILE.read_text(encoding="utf-8"))
+    if write_if_changed(CORE_FILE, with_imports(core_imports(mods), rest)):
+        print(f"rewired the imports of {CORE_FILE.relative_to(REPO)}")
     write_root(mods)
-    failed = build(graph, mods)
+    failed = build(graph, mods, core_only)
     if failed:
         sys.exit("the mirror does not build: " + ", ".join(sorted(failed)))
-    data = dump(mods)
+    data = dump(mods, core_only)
     changes = {}
     for mod in mods:
+        if core_only and not is_core(mod):
+            continue
         path = mirror_path(mod)
         text, added, removed = refresh_checklist(path.read_text(encoding="utf-8"),
                                                  data["decls"].get(mod, []))
@@ -489,9 +587,65 @@ def cmd_add(new):
         if path.exists():
             print(f"{path.relative_to(REPO)} exists")
             continue
-        write_if_changed(path, with_imports([mod, CORE], skeleton(mod)))
+        write_if_changed(path, with_imports([mod, LIBRARY if is_core(mod) else CORE],
+                                            skeleton(mod)))
         print(f"created {path.relative_to(REPO)}")
-    cmd_sync()
+    cmd_sync(core_only=all(is_core(m) for m in new))
+
+
+MARKER_TOTAL = "-- total"
+MARKER_SKIP = "-- skip:"
+
+
+def markers(mod):
+    """The declarations of the checklist of the mirror of `mod` marked `-- total` or
+    `-- skip: …`, as a map to `"total"` or `"skip"`."""
+    _, body = split_imports(mirror_path(mod).read_text(encoding="utf-8"))
+    _, entries, _ = parse_body(body)
+    out = {}
+    for name, _, own in entries:
+        for line in own:
+            s = line.strip()
+            if s == MARKER_TOTAL:
+                out[name] = "total"
+            elif s.startswith(MARKER_SKIP):
+                out[name] = "skip"
+    return out
+
+
+def questionable_problems(mods):
+    """The `-- Questionable` comments of the mirror without an entry in `old/Questionable/`."""
+    problems = []
+    for mod in mods:
+        path = mirror_path(mod)
+        md = QUESTIONABLE_DIR / f"{library_of(mod)}.md"
+        text = md.read_text(encoding="utf-8") if md.exists() else ""
+        rel = str(path.relative_to(REPO))
+        # Entries link the file relative to `old/Questionable/`, i.e. as `../WellDefinedMathlib/…`.
+        short = str(path.relative_to(OLD))
+        _, body = split_imports(path.read_text(encoding="utf-8"))
+        pre, entries, tail = parse_body(body)
+        located = [(None, l) for l in pre + tail] + [(n, l) for n, _, own in entries for l in own]
+        for name, line in located:
+            if not line.strip().startswith("-- Questionable"):
+                continue
+            if name is not None and f"`{name}`" not in text:
+                problems.append(f"QUESTIONABLE without an entry in {md.relative_to(REPO)}: "
+                                f"`{name}` ({rel})")
+            elif name is None and short not in text:
+                problems.append(f"QUESTIONABLE without an entry in {md.relative_to(REPO)}: "
+                                f"a comment of {rel} outside of the checklist")
+    return problems
+
+
+def tagged_decls(data):
+    """For each constant mentioned by a tag of the mirror, whether each such tag is total."""
+    tagged = {}
+    for tags in data["mirror"].values():
+        for t in tags:
+            for c in t["mentions"]:
+                tagged.setdefault(c, []).append(t["total"])
+    return tagged
 
 
 def cmd_check(verbose):
@@ -512,26 +666,78 @@ def cmd_check(verbose):
                 problems += 1
     for mod in mods:
         imports, _ = split_imports(mirror_path(mod).read_text(encoding="utf-8"))
-        if imports != expected_imports(graph, mod, mods):
+        if mod in data["modules"] and imports != expected_imports(graph, mod, mods):
             print(f"STALE IMPORTS: {mirror_path(mod).relative_to(REPO)} (run `sync`)")
             problems += 1
-    # Coverage: a declaration is reviewed if it occurs in the pattern of a tag of the mirror.
-    tagged = {}
-    for tags in data["mirror"].values():
-        for t in tags:
-            for c in t["mentions"]:
-                tagged.setdefault(c, []).append(t["total"])
-    print(f"\n{'module':60} {'defs':>5} {'conds':>6} {'total':>6} {'open':>5}")
+    imports, _ = split_imports(CORE_FILE.read_text(encoding="utf-8"))
+    if imports != core_imports(mods):
+        print(f"STALE IMPORTS: {CORE_FILE.relative_to(REPO)} (run `sync`)")
+        problems += 1
+    for p in questionable_problems(mods):
+        print(p)
+        problems += 1
+    # Coverage: a declaration is reviewed if it occurs in the pattern of a tag of the mirror or is
+    # marked `-- total` or `-- skip: …` in the checklist.
+    tagged = tagged_decls(data)
+    print(f"\n{'module':60} {'defs':>5} {'conds':>6} {'total':>6} {'skip':>5} {'open':>5}")
     for mod in mods:
-        decls = [d for d in data["decls"].get(mod, []) if d["kind"] != "instance"]
+        if mod not in data["decls"]:
+            print(f"{mod:60} (not dumped yet; run `sync`)")
+            continue
+        marked = markers(mod)
+        decls = [d for d in data["decls"][mod] if d["kind"] != "instance"]
         conds = [d for d in decls if d["name"] in tagged and not all(tagged[d["name"]])]
-        total = [d for d in decls if d["name"] in tagged and all(tagged[d["name"]])]
-        todo = [d for d in decls if d["name"] not in tagged]
-        print(f"{mod:60} {len(decls):5} {len(conds):6} {len(total):6} {len(todo):5}")
+        total = [d for d in decls if d not in conds and (
+            d["name"] in tagged or marked.get(d["name"]) == "total")]
+        skip = [d for d in decls if d not in conds and d not in total and d["name"] in marked]
+        todo = [d for d in decls if d["name"] not in tagged and d["name"] not in marked]
+        print(f"{mod:60} {len(decls):5} {len(conds):6} {len(total):6} {len(skip):5} "
+              f"{len(todo):5}")
         if verbose:
             for d in todo:
                 print(f"    {d['name']}")
     return problems
+
+
+# Triage: signals of junk values. The dump gives `bang`, `panic`, `default` and `guarded`
+# (see `WellDefinedOld.MirrorDump.signals`); `doc` is a match of `DOC_SIGNAL` in the docstring.
+
+DOC_SIGNAL = re.compile(
+    r"returns? (?:the )?`?default|default value|`default`|panic|out of bounds|out-of-bounds"
+    r"|not found|invalid|junk|truncat|saturat|wraps? around|wrapping|clamp|unspecified"
+    r"|returns? (?:`?0`?|zero|the length|`?\[\]`?|`?none`?)\b"
+    r"|if .{0,40}\b(?:is|are) (?:zero|`?0`?|empty)", re.IGNORECASE)
+SCORES = {"bang": 3, "panic": 3, "default": 2, "doc": 2, "guarded": -2}
+
+
+def decl_signals(d):
+    sigs = list(d.get("signals", []))
+    if d["doc"] and DOC_SIGNAL.search(d["doc"]):
+        sigs.append("doc")
+    return sigs
+
+
+def cmd_triage(prefix):
+    data = load_dump()
+    mods, _ = existing_and_orphans()
+    tagged = tagged_decls(data)
+    rows = []
+    for mod in mods:
+        if prefix and not (mod == prefix or mod.startswith(prefix + ".")):
+            continue
+        marked = markers(mod)
+        for d in data["decls"].get(mod, []):
+            if d["kind"] == "instance" or d["name"] in tagged or d["name"] in marked:
+                continue
+            sigs = decl_signals(d)
+            rows.append((sum(SCORES[s] for s in sigs), mod, d, sigs))
+    rows.sort(key=lambda r: (-r[0], r[1], r[2]["line"]))
+    for score, mod, d, sigs in rows:
+        doc = (d["doc"] or "").strip().split("\n")[0][:90]
+        print(f"{score:3} {d['name']}  [{', '.join(sigs)}]  ({mod}:{d['line']})")
+        if doc:
+            print(f"      {doc}")
+    print(f"\n{len(rows)} unreviewed declarations")
 
 
 def cmd_bump():
@@ -553,15 +759,17 @@ def main(argv):
     if cmd == "add" and args:
         cmd_add(args)
     elif cmd == "sync":
-        cmd_sync()
+        cmd_sync("--core" in args)
     elif cmd == "build":
         mods, _ = existing_and_orphans()
         if build(Graph(), mods):
             return 1
     elif cmd == "dump":
-        dump(existing_and_orphans()[0])
+        dump(existing_and_orphans()[0], "--core" in args)
     elif cmd == "check":
         return 1 if cmd_check("-v" in args) else 0
+    elif cmd == "triage":
+        cmd_triage(args[0] if args else None)
     elif cmd == "bump":
         return 1 if cmd_bump() else 0
     else:

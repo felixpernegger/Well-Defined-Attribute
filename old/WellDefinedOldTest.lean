@@ -1,5 +1,6 @@
 import WellDefinedOldTest.Basic
 import WellDefinedOldTest.Mathlib
+import WellDefinedOldTest.Mirror.Core
 import WellDefinedOldTest.Instances.Unfold
 import WellDefinedOldTest.Instances.Pattern
 import WellDefinedOldTest.Statement.Basic

@@ -14,7 +14,7 @@ everything else is edited by hand. A tag goes below the checklist entry of its h
 
 open WellDefined
 
---| def IsNilpotent.exp.{u_1} {A : Type u_1} [Ring A] [_root_.Module ℚ A] (a : A) : A
+--| def IsNilpotent.exp.{u_1} {A : Type u_1} [Ring A] [Module ℚ A] (a : A) : A
 --|   The exponential map on algebras, defined in analogy with the usual exponential series. It
 --|   provides meaningful (non-junk) values for nilpotent elements.
 declare_well_defined {A : Type*} [Ring A] [Module ℚ A] (a : A) :

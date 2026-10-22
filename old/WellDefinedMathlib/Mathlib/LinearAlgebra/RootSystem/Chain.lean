@@ -18,7 +18,7 @@ open WellDefined
 
 --| def RootPairing.chainTopCoeff.{u_1, u_2, u_3, u_4} {ι : Type u_1} {R : Type u_2}
 --|    {M : Type u_3} {N : Type u_4} [Finite ι] [CommRing R] [CharZero R] [IsDomain R]
---|    [AddCommGroup M] [_root_.Module R M] [AddCommGroup N] [_root_.Module R N]
+--|    [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 --|    {P : RootPairing ι R M N} [P.IsCrystallographic] (i j : ι) : ℕ
 --|   If `α = P.root i` and `β = P.root j` are linearly independent, this is the value `p ≥ 0` where
 --|   `β - q • α, ..., β - α, β, β + α, ..., β + p • α` is the `α`-chain through `β`.
@@ -31,7 +31,7 @@ declare_well_defined {ι R M N : Type*} [Finite ι] [CommRing R] [CharZero R] [I
 
 --| def RootPairing.chainBotCoeff.{u_1, u_2, u_3, u_4} {ι : Type u_1} {R : Type u_2}
 --|    {M : Type u_3} {N : Type u_4} [Finite ι] [CommRing R] [CharZero R] [IsDomain R]
---|    [AddCommGroup M] [_root_.Module R M] [AddCommGroup N] [_root_.Module R N]
+--|    [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 --|    {P : RootPairing ι R M N} [P.IsCrystallographic] (i j : ι) : ℕ
 --|   If `α = P.root i` and `β = P.root j` are linearly independent, this is the value `q ≥ 0` where
 --|   `β - q • α, ..., β - α, β, β + α, ..., β + p • α` is the `α`-chain through `β`.
@@ -44,7 +44,7 @@ declare_well_defined {ι R M N : Type*} [Finite ι] [CommRing R] [CharZero R] [I
 
 --| def RootPairing.chainTopIdx.{u_1, u_2, u_3, u_4} {ι : Type u_1} {R : Type u_2}
 --|    {M : Type u_3} {N : Type u_4} [Finite ι] [CommRing R] [CharZero R] [IsDomain R]
---|    [AddCommGroup M] [_root_.Module R M] [AddCommGroup N] [_root_.Module R N]
+--|    [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 --|    {P : RootPairing ι R M N} [P.IsCrystallographic] (i j : ι) : ι
 --|   If `α = P.root i` and `β = P.root j` are linearly independent, this is the index of the root
 --|   `β + p • α` where `β - q • α, ..., β - α, β, β + α, ..., β + p • α` is the `α`-chain through
@@ -58,7 +58,7 @@ declare_well_defined {ι R M N : Type*} [Finite ι] [CommRing R] [CharZero R] [I
 
 --| def RootPairing.chainBotIdx.{u_1, u_2, u_3, u_4} {ι : Type u_1} {R : Type u_2}
 --|    {M : Type u_3} {N : Type u_4} [Finite ι] [CommRing R] [CharZero R] [IsDomain R]
---|    [AddCommGroup M] [_root_.Module R M] [AddCommGroup N] [_root_.Module R N]
+--|    [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 --|    {P : RootPairing ι R M N} [P.IsCrystallographic] (i j : ι) : ι
 --|   If `α = P.root i` and `β = P.root j` are linearly independent, this is the index of the root
 --|   `β - q • α` where `β - q • α, ..., β - α, β, β + α, ..., β + p • α` is the `α`-chain through

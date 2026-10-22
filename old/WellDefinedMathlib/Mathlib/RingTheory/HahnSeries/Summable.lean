@@ -93,8 +93,8 @@ open WellDefined
 --| instance HahnSeries.SummableFamily.instModule.{u_1, u_2, u_3, u_4, u_5} {Γ : Type u_1}
 --|    {Γ' : Type u_2} {R : Type u_3} {V : Type u_4} {α : Type u_5} [AddCommMonoid Γ]
 --|    [PartialOrder Γ] [IsOrderedCancelAddMonoid Γ] [PartialOrder Γ'] [AddAction Γ Γ']
---|    [IsOrderedCancelVAdd Γ Γ'] [Semiring R] [AddCommMonoid V] [_root_.Module R V] :
---|    _root_.Module (HahnSeries Γ R) (HahnSeries.SummableFamily Γ' V α)
+--|    [IsOrderedCancelVAdd Γ Γ'] [Semiring R] [AddCommMonoid V] [Module R V] :
+--|    Module (HahnSeries Γ R) (HahnSeries.SummableFamily Γ' V α)
 
 --| def HahnSeries.SummableFamily.lsum.{u_1, u_3, u_5} {Γ : Type u_1} {R : Type u_3}
 --|    {α : Type u_5} [AddCommMonoid Γ] [PartialOrder Γ] [IsOrderedCancelAddMonoid Γ]

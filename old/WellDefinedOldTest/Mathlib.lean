@@ -124,13 +124,21 @@ example : well_defined% logb' 2 8 := by norm_num
 
 /-! ## Homes of tags in the mirror of Mathlib (`#well_defined_home`) -/
 
--- Only declarations of core are used.
+-- Only declarations of core are used: the home is in the mirror of core.
+/--
+info: belongs in 'WellDefinedMathlib.Init.Prelude'
+(old/WellDefinedMathlib/Init/Prelude.lean)
+-/
+#guard_msgs in
+#well_defined_home (a b : ℕ) : a - b if b ≤ a
+
+-- Declarations of `Lean`, which is not mirrored, go to `WellDefinedMathlib.Core`.
 /--
 info: belongs in 'WellDefinedMathlib.Core'
 (old/WellDefinedMathlib/Core.lean)
 -/
 #guard_msgs in
-#well_defined_home (a b : ℕ) : a - b if b ≤ a
+#well_defined_home (j : Lean.Json) : j.compress if []
 
 -- The home is where `DivisionRing` is declared, not where `/` is.
 /--

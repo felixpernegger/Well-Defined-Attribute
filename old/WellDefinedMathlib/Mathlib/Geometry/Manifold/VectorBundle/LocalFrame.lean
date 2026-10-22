@@ -18,7 +18,7 @@ open WellDefined
 --|    {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4}
 --|    [TopologicalSpace M] [ChartedSpace H M] {F : Type u_5} [NormedAddCommGroup F]
 --|    [NormedSpace 𝕜 F] {V : M → Type u_6} [TopologicalSpace (Bundle.TotalSpace F V)]
---|    [(x : M) → AddCommGroup (V x)] [(x : M) → _root_.Module 𝕜 (V x)]
+--|    [(x : M) → AddCommGroup (V x)] [(x : M) → Module 𝕜 (V x)]
 --|    [(x : M) → TopologicalSpace (V x)] [FiberBundle F V] {ι : Type u_7}
 --|    {s : ι → (x : M) → V x} {u : Set M} {x : M} {n : WithTop ℕ∞}
 --|    (hs : IsLocalFrameOn I F n s u) (hx : x ∈ u) : Module.Basis ι 𝕜 (V x)
@@ -30,10 +30,10 @@ open WellDefined
 --|    {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {F : Type u_5}
 --|    [NormedAddCommGroup F] [NormedSpace 𝕜 F] {V : M → Type u_6}
 --|    [TopologicalSpace (Bundle.TotalSpace F V)] [(x : M) → AddCommGroup (V x)]
---|    [(x : M) → _root_.Module 𝕜 (V x)] [(x : M) → TopologicalSpace (V x)]
---|    [FiberBundle F V] {ι : Type u_7} {s : ι → (x : M) → V x} {u : Set M} {x : M}
---|    {n : WithTop ℕ∞} [VectorBundle 𝕜 F V] [FiniteDimensional 𝕜 F]
---|    (hs : IsLocalFrameOn I F n s u) (hx : x ∈ u) : Fintype ι
+--|    [(x : M) → Module 𝕜 (V x)] [(x : M) → TopologicalSpace (V x)] [FiberBundle F V]
+--|    {ι : Type u_7} {s : ι → (x : M) → V x} {u : Set M} {x : M} {n : WithTop ℕ∞}
+--|    [VectorBundle 𝕜 F V] [FiniteDimensional 𝕜 F] (hs : IsLocalFrameOn I F n s u)
+--|    (hx : x ∈ u) : Fintype ι
 --|   If `{sᵢ}` is a local frame on a vector bundle, `F` being finite-dimensional implies the
 --|   indexing set being finite.
 
@@ -42,7 +42,7 @@ open WellDefined
 --|    {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4}
 --|    [TopologicalSpace M] [ChartedSpace H M] {F : Type u_5} [NormedAddCommGroup F]
 --|    [NormedSpace 𝕜 F] {V : M → Type u_6} [TopologicalSpace (Bundle.TotalSpace F V)]
---|    [(x : M) → AddCommGroup (V x)] [(x : M) → _root_.Module 𝕜 (V x)]
+--|    [(x : M) → AddCommGroup (V x)] [(x : M) → Module 𝕜 (V x)]
 --|    [(x : M) → TopologicalSpace (V x)] [FiberBundle F V] {ι : Type u_7}
 --|    {s : ι → (x : M) → V x} {u : Set M} {n : WithTop ℕ∞} (hs : IsLocalFrameOn I F n s u)
 --|    (i : ι) (x : M) : V x →ₗ[𝕜] 𝕜
@@ -61,8 +61,8 @@ declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [
 --|    [NontriviallyNormedField 𝕜] {M : Type u_4} [TopologicalSpace M] {F : Type u_5}
 --|    [NormedAddCommGroup F] [NormedSpace 𝕜 F] {V : M → Type u_6}
 --|    [TopologicalSpace (Bundle.TotalSpace F V)] [(x : M) → AddCommGroup (V x)]
---|    [(x : M) → _root_.Module 𝕜 (V x)] [(x : M) → TopologicalSpace (V x)]
---|    [FiberBundle F V] [VectorBundle 𝕜 F V] {ι : Type u_7} {x : M}
+--|    [(x : M) → Module 𝕜 (V x)] [(x : M) → TopologicalSpace (V x)] [FiberBundle F V]
+--|    [VectorBundle 𝕜 F V] {ι : Type u_7} {x : M}
 --|    (e : Bundle.Trivialization F Bundle.TotalSpace.proj) [MemTrivializationAtlas e]
 --|    (b : Module.Basis ι 𝕜 F) (hx : x ∈ e.baseSet) : Module.Basis ι 𝕜 (V x)
 --|   Given a compatible local trivialisation `e` of `V` and a basis `b` of the model fiber `F`,
@@ -72,8 +72,8 @@ declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [
 --|    [NontriviallyNormedField 𝕜] {M : Type u_4} [TopologicalSpace M] {F : Type u_5}
 --|    [NormedAddCommGroup F] [NormedSpace 𝕜 F] {V : M → Type u_6}
 --|    [TopologicalSpace (Bundle.TotalSpace F V)] [(x : M) → AddCommGroup (V x)]
---|    [(x : M) → _root_.Module 𝕜 (V x)] [(x : M) → TopologicalSpace (V x)]
---|    [FiberBundle F V] [VectorBundle 𝕜 F V] {ι : Type u_7}
+--|    [(x : M) → Module 𝕜 (V x)] [(x : M) → TopologicalSpace (V x)] [FiberBundle F V]
+--|    [VectorBundle 𝕜 F V] {ι : Type u_7}
 --|    (e : Bundle.Trivialization F Bundle.TotalSpace.proj) [MemTrivializationAtlas e]
 --|    (b : Module.Basis ι 𝕜 F) : ι → (x : M) → V x
 --|   The local frame on `V` induced by a compatible local trivialization `e` of `V` and a basis `b`
@@ -94,8 +94,8 @@ declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {M : Type*} [
 --|    {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {F : Type u_5}
 --|    [NormedAddCommGroup F] [NormedSpace 𝕜 F] {V : M → Type u_6}
 --|    [TopologicalSpace (Bundle.TotalSpace F V)] [(x : M) → AddCommGroup (V x)]
---|    [(x : M) → _root_.Module 𝕜 (V x)] [(x : M) → TopologicalSpace (V x)]
---|    [FiberBundle F V] [VectorBundle 𝕜 F V] {ι : Type u_7}
+--|    [(x : M) → Module 𝕜 (V x)] [(x : M) → TopologicalSpace (V x)] [FiberBundle F V]
+--|    [VectorBundle 𝕜 F V] {ι : Type u_7}
 --|    (e : Bundle.Trivialization F Bundle.TotalSpace.proj) [MemTrivializationAtlas e]
 --|    (b : Module.Basis ι 𝕜 F) [ContMDiffVectorBundle 1 F V I] (i : ι) (x : M) :
 --|    V x →ₗ[𝕜] 𝕜
@@ -118,8 +118,8 @@ declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [
 --|    {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {F : Type u_5}
 --|    [NormedAddCommGroup F] [NormedSpace 𝕜 F] {V : M → Type u_6}
 --|    [TopologicalSpace (Bundle.TotalSpace F V)] [(x : M) → AddCommGroup (V x)]
---|    [(x : M) → _root_.Module 𝕜 (V x)] [(x : M) → TopologicalSpace (V x)]
---|    [FiberBundle F V] [VectorBundle 𝕜 F V] {ι : Type u_7}
+--|    [(x : M) → Module 𝕜 (V x)] [(x : M) → TopologicalSpace (V x)] [FiberBundle F V]
+--|    [VectorBundle 𝕜 F V] {ι : Type u_7}
 --|    (e : Bundle.Trivialization F Bundle.TotalSpace.proj) [MemTrivializationAtlas e]
 --|    (b : Module.Basis ι 𝕜 F) [ContMDiffVectorBundle 1 F V I] (i : ι) (x : M) :
 --|    V x →ₗ[𝕜] 𝕜

@@ -15,8 +15,8 @@ open WellDefined
 
 --| def cfcₙHom.{u_1, u_2} {R : Type u_1} {A : Type u_2} {p : A → Prop} [CommSemiring R]
 --|    [Nontrivial R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
---|    [ContinuousStar R] [NonUnitalRing A] [StarRing A] [TopologicalSpace A]
---|    [_root_.Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
+--|    [ContinuousStar R] [NonUnitalRing A] [StarRing A] [TopologicalSpace A] [Module R A]
+--|    [IsScalarTower R A A] [SMulCommClass R A A]
 --|    [instCFCₙ : NonUnitalContinuousFunctionalCalculus R A p] {a : A} (ha : p a) :
 --|    ContinuousMapZero (↑(quasispectrum R a)) R →⋆ₙₐ[R] A
 --|   The non-unital star algebra homomorphism underlying an instance of the continuous functional
@@ -29,16 +29,16 @@ open WellDefined
 
 --| def cfcₙL.{u_1, u_2} {R : Type u_1} {A : Type u_2} {p : A → Prop} [CommSemiring R]
 --|    [Nontrivial R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
---|    [ContinuousStar R] [NonUnitalRing A] [StarRing A] [TopologicalSpace A]
---|    [_root_.Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
+--|    [ContinuousStar R] [NonUnitalRing A] [StarRing A] [TopologicalSpace A] [Module R A]
+--|    [IsScalarTower R A A] [SMulCommClass R A A]
 --|    [instCFCₙ : NonUnitalContinuousFunctionalCalculus R A p] {a : A} (ha : p a) :
 --|    ContinuousMapZero (↑(quasispectrum R a)) R →L[R] A
 --|   `cfcₙHom` bundled as a continuous linear map.
 
 --| def cfcₙ.{u_3, u_4} {R : Type u_3} {A : Type u_4} {p : A → Prop} [CommSemiring R]
 --|    [Nontrivial R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
---|    [ContinuousStar R] [NonUnitalRing A] [StarRing A] [TopologicalSpace A]
---|    [_root_.Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
+--|    [ContinuousStar R] [NonUnitalRing A] [StarRing A] [TopologicalSpace A] [Module R A]
+--|    [IsScalarTower R A A] [SMulCommClass R A A]
 --|    [instCFCₙ : NonUnitalContinuousFunctionalCalculus R A p] (f : R → R) (a : A) : A
 --|   This is the *continuous functional calculus* of an element `a : A` in a non-unital algebra
 --|   applied to bare functions.  When either `a` does not satisfy the predicate `p` (i.e., `a` is
@@ -57,7 +57,7 @@ declare_well_defined {R A : Type*} {p : A → Prop} [CommSemiring R] [Nontrivial
 --| def cfcₙHomSuperset.{u_1, u_2} {R : Type u_1} {A : Type u_2} {p : A → Prop}
 --|    [CommSemiring R] [Nontrivial R] [StarRing R] [MetricSpace R]
 --|    [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [StarRing A]
---|    [TopologicalSpace A] [_root_.Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
+--|    [TopologicalSpace A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
 --|    [instCFCₙ : NonUnitalContinuousFunctionalCalculus R A p] {a : A} (ha : p a)
 --|    {s : Set R} (hs : quasispectrum R a ⊆ s) : ContinuousMapZero (↑s) R →⋆ₙₐ[R] A
 --|   The composition of `cfcₙHom` with the natural embedding `C(s, R)₀ → C(quasispectrum R a, R)₀`

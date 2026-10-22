@@ -29,8 +29,9 @@ Work happens in `old/`; `new/` is listed for completeness.
 | `old/WellDefinedOld/` | `WellDefinedOld` | no | **the design we work on**: `Pattern`, `Attribute`, `Resolve`, `Statement` |
 | `old/WellDefinedOldTest/` | `WellDefinedOldTest` (test driver) | some files | its `#guard_msgs` tests |
 | `old/AUDIT.md` | – | – | audit of the old design, see below |
-| `old/WellDefinedMathlib/` | `WellDefinedMathlib` | **parts** | tags for Mathlib declarations, one module per Mathlib module; `Core.lean` for core/Batteries. See below |
-| `old/scripts/` | – | – | `mirror.py` (maintains the mirror) and `MirrorDump.lean` |
+| `old/WellDefinedMathlib/` | `WellDefinedMathlib` | **parts** | tags for Mathlib and core (`Init`, `Std`) declarations, one module per mirrored module; `Core.lean` aggregates core. See below |
+| `old/Questionable/` | – | – | questionable tags, one `.md` per mirrored library (`Core`, `Mathlib`, …) |
+| `old/scripts/` | – | – | `mirror.py` (maintains the mirror), `MirrorDump.lean`, `MirrorDumpCore.lean` (dump logic in `WellDefinedOld/MirrorDump.lean`) |
 | `vendor/` | `FormalConjecturesForMathlib` | yes | vendored from formal-conjectures (`vendor/README.md`), ported to v4.35.0-rc2 |
 | `new/WellDefined/` | `WellDefined` | no | the redesign (commit `9540d9a`), reference only: `Pattern`, `Resolve`, `Check`, `Attribute` |
 | `new/WellDefinedTest/` | `WellDefinedTest` | some files | its tests, derived file-by-file from the old ones |
@@ -47,22 +48,41 @@ Tags for Mathlib declarations live in a sparse mirror of Mathlib: `WellDefinedMa
 (`old/WellDefinedMathlib/Mathlib/M.lean`) holds the tags that can first be stated in `Mathlib.M`
 (their *home*: a minimal module importing every constant of the pattern, conditions and binder
 types; often an instance's module, e.g. `a / b` for `DivisionRing` lives in
-`Mathlib.Algebra.Field.Defs`). Tags only mentioning core/Batteries go into the hand-written
-`WellDefinedMathlib/Core.lean`. The vendored `FormalConjecturesForMathlib` can be mirrored the same
-way (`WellDefinedMathlib.FormalConjecturesForMathlib.M`); no such mirror modules exist yet (deferred:
+`Mathlib.Algebra.Field.Defs`). Core (`Init`, `Std`) is mirrored the same way
+(`WellDefinedMathlib.Init.Data.List.Basic`, no Mathlib, builds in seconds); a core mirror imports
+`WellDefinedOld` instead of `Core`. `WellDefinedMathlib/Core.lean` has a generated import block (all
+core mirrors) and holds by hand only tags whose home is outside the mirrored libraries (`Lean`,
+Batteries). The vendored `FormalConjecturesForMathlib` can be mirrored the same way
+(`WellDefinedMathlib.FormalConjecturesForMathlib.M`); no such mirror modules exist yet (deferred:
 `mirror.py add` them when needed).
-Each mirror module imports its mirrored module, `Core` and the
+Each Mathlib mirror module imports its mirrored module, `Core` (hence all core tags) and the
 mirrors of its nearest mirrored ancestors, so `declare_well_defined … for body` there sees every
 pattern its body can use. Files outside the mirror only tag their own declarations.
 
 - `#well_defined_home (xs) : p if [cs]` (in a scratch file importing Mathlib) prints the home.
 - `python3 old/scripts/mirror.py add Mathlib.M` creates a mirror module; `sync` rewires imports,
-  builds one module at a time, dumps, and refreshes the checklists; `check [-v]` reports
-  misplaced tags, stale imports and review coverage; `bump` after a Mathlib update.
+  builds one module at a time, dumps, and refreshes the checklists; `sync --core` does this for
+  the core mirror only (seconds, no Mathlib; `add` of core modules uses it); `check [-v]` reports
+  misplaced tags, stale imports, uncatalogued `-- Questionable` comments and review coverage;
+  `triage [PREFIX]` lists unreviewed declarations, likeliest junk first (signals `bang`, `panic`,
+  `default`, `doc`, negative `guarded`); `bump` after a Mathlib or toolchain update.
 - In a mirror module the import block and the `--|` lines (checklist: signature + docstring of
   each declaration of `Mathlib.M`) are generated; the rest is hand-written. A tag goes below the
-  checklist entry of its head; `if []` marks a declaration as reviewed and total. Tags whose head
-  is declared elsewhere go below `## Tags of operations not declared in this module`.
+  checklist entry of its head; an entry is reviewed if a tag mentions it (`if []`: total), or if
+  it has a hand-written line `-- total` or `-- skip: <reason>` (out of scope). Tags whose head
+  is declared elsewhere, or whose home is another module, go below `## Tags of operations not
+  declared in this module`.
+- Scope of the core mirror: math and collections (`Init.Prelude`, `Init.Core`, `Init.GetElem`,
+  `Init.Util`, Nat, Int, Fin, Rat, Option, Char, List, Array, Vector, String, …). Not mirrored:
+  tactic internals (`Int.Linear`, `Int.Cooper`, `Nat.Internal.*`), machine numbers (UInt*/Int*/
+  BitVec/Float, `-- skip:` where they appear in a mirrored module), IO, Std containers. Core
+  mirrors cannot use Mathlib syntax (`Type _`, not `Type*`).
+- Prefer tagging the function over the notation (`Nat.sub a b`, not `a - b`): `a - b` resolves by
+  unfolding the instance, and the tag then covers the checklist entry. `xs[i]!` has one generic
+  `GetElem?` tag.
+- Questionable tags get a comment starting `-- Questionable:` and an entry in
+  `old/Questionable/<Core|Mathlib|FormalConjecturesForMathlib>.md` (format in its `README.md`);
+  stated conventions of core (`a % 0 = a`, `Nat.pred 0 = 0`, `[].tail = []`) are tagged as such.
 - Review rule (from `MathlibTags.lean`): be restrictive about what counts as well defined; if the
   docstring does not say explicitly how edge cases are defined, tag it; do not tag hypotheses that
   are almost always present (e.g. T2 for manifolds); when in doubt tag, and comment questionable
@@ -82,7 +102,9 @@ pattern its body can use. Files outside the mirror only tag their own declaratio
   `lake env lean -Dpp.unicode.fun=true old/WellDefinedOldTest/Basic.lean`.
   The `-D` is required: `lake env lean` ignores the lakefile's `leanOptions`, and the expected
   messages use `↦`. `lake build WellDefinedOldTest.Basic` (module name) applies the options itself.
-- Core-only test files: `Basic`, `Instances/Unfold`, `Statement/{Basic,Compositional,Features,Regressions,Specs}`.
+- Core-only test files: `Basic`, `Instances/Unfold`, `Statement/{Basic,Compositional,Features,Regressions,Specs}`,
+  `Mirror/Core` (the core tags; needs `python3 old/scripts/mirror.py sync --core` or
+  `lake build WellDefinedMathlib.Core` first).
   Mathlib ones (`Mathlib`, `Instances/Pattern`, `Statement/Mathlib`): one at a time, ~15 s each.
 - `lake test` builds all of `WellDefinedOldTest` (`lake build WellDefinedTest` for `new/`); at
   most once per task, in the background.

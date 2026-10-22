@@ -17,14 +17,14 @@ tag goes below the checklist entry of its head.
 open WellDefined
 
 --| def AffineSubspace.dim.{u, v, a} {R : Type u} {V : Type v} {A : Type a} [AddCommGroup V]
---|    [AddTorsor V A] [Ring R] [_root_.Module R V] (s : AffineSubspace R A) :
+--|    [AddTorsor V A] [Ring R] [Module R V] (s : AffineSubspace R A) :
 --|    WithBot Cardinal.{v}
 --|   The dimension of `s` is equal to `⊥` if `s = ⊥`, and otherwise it is equal to the dimension of
 --|   `s` interpreted as a linear space.
 
 --| def AffineSubspace.finDim.{u, v, a} {R : Type u} {V : Type v} {A : Type a}
---|    [AddCommGroup V] [AddTorsor V A] [Ring R] [_root_.Module R V]
---|    (s : AffineSubspace R A) : WithBot ℕ
+--|    [AddCommGroup V] [AddTorsor V A] [Ring R] [Module R V] (s : AffineSubspace R A) :
+--|    WithBot ℕ
 --|   The dimension of `s` is equal to `⊥` if `s = ⊥`, and otherwise it is equal to the finite
 --|   dimension of `s` interpreted as a linear space. Note that this inherits `Module.finrank`s junk
 --|   value: `AffineSubspace.finDim s = 0` for infinite dimensional subspaces.
