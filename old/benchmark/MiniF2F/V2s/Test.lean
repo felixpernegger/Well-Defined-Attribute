@@ -1535,6 +1535,10 @@ theorem mathd_algebra_184
   (h₄ : ∃! r, r ≠ 0 ∧ r ≠ 1 ∧ ∀ n, S₂ n * r = S₂ (n + 1)) :
   a = 3 * NNReal.sqrt 2 := by sorry
 
+-- JUNK, statement vacuous: `n + 1` in `h₄` wraps around in `Fin 3` (`2 + 1 = 0`), so `h₄` makes
+-- the sequence cyclic, `S₂ 0 * r ^ 3 = S₂ 0` with `S₂ 0 = 1 / b > 0`, hence `r = 1`, which `h₄`
+-- excludes: the hypotheses are contradictory (checked in Lean). `h₃` guards with `n < 2`; `h₄`
+-- forgot to. (Also `h₂` says `S₁` where `S₂` is meant.)
 #well_defined_obligations mathd_algebra_184
 prove_well_defined mathd_algebra_184
 

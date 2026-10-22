@@ -2094,7 +2094,11 @@ theorem mathd_numbertheory_198 :
   (Nat.digits 10 (5^2005))[1]! = 2 := by sorry -- ported: the dataset lacks the `:`
 
 #well_defined_obligations mathd_numbertheory_198
-prove_well_defined mathd_numbertheory_198
+prove_well_defined mathd_numbertheory_198 by
+  rw [Nat.length_digits 10 _ (by norm_num) (by positivity)]
+  have : 0 < Nat.log 10 (5 ^ 2005) := Nat.log_pos (by norm_num)
+    (le_trans (by norm_num : 10 ≤ 5 ^ 2) (Nat.pow_le_pow_right (by norm_num) (by norm_num)))
+  omega
 
 /-! ## mathd_numbertheory_200 -/
 

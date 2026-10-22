@@ -2495,7 +2495,7 @@ theorem numbertheory_prmdvsneqnsqmodpeq0 (n : ℤ) (p : ℕ) (h₀ : Nat.Prime p
   ↑p ∣ n ↔ n ^ 2 % p = 0 := by sorry
 
 #well_defined_obligations numbertheory_prmdvsneqnsqmodpeq0
-prove_well_defined numbertheory_prmdvsneqnsqmodpeq0
+prove_well_defined numbertheory_prmdvsneqnsqmodpeq0 by exact_mod_cast h₀.ne_zero
 
 /-! ## numbertheory_sqmod3in01d -/
 

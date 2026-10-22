@@ -1,8 +1,8 @@
 # miniF2F: results
 
 All 488 problems, each in v1 and in v2s (see `README.md`). After triage, **35 statements fail in v1
-and 55 in v2s**. Every failure has a comment in its section saying why. Obligations that were true
-but missed by the discharger were proved by hand: 35 problems in v1 and 41 in v2s use
+and 56 in v2s**. Every failure has a comment in its section saying why. Obligations that were true
+but missed by the discharger were proved by hand: 36 problems in v1 and 42 in v2s use
 `prove_well_defined … by`. Hard but evidently true obligations were `sorry`'d (see below). No
 obligation is left **UNRESOLVED**: each one was proved, sorried, or shown to be false as stated.
 
@@ -10,14 +10,14 @@ obligation is left **UNRESOLVED**: each one was proved, sorried, or shown to be 
 
 | Bucket (comment prefix) | v1 | v2s |
 |---|---|---|
-| **`JUNK` / `MISFORMALIZATION`**: the junk changes what the statement says | 11 | 12 |
-| …of which the statement is false or vacuous | 7 | 7 |
+| **`JUNK` / `MISFORMALIZATION`**: the junk changes what the statement says | 11 | 13 |
+| …of which the statement is false or vacuous | 7 | 8 |
 | `junk, regression`: guards v1 had, dropped by v2s; self-refuting or benign | – | 16 |
 | `junk, benign`: junk only in unused values or degenerate cases | 10 | 8 |
 | `self-guarding`: the guard follows only from the hypothesis that uses it | 13 | 16 |
 | `order`: the guard is a later hypothesis | 1 | 1 |
 | `intended truncation`: `ℕ` `/`, `%` meant as quotient and remainder | 0 | 2 |
-| **failing in total** | **35** | **55** |
+| **failing in total** | **35** | **56** |
 
 Two v2s problems (`mathd_algebra_437`, `imo_1966_p4`) are both junk and regressions; the table
 counts them under `JUNK`.
@@ -41,14 +41,15 @@ counts them under `JUNK`.
 | `mathd_algebra_437` | ok | **false**† | `45 ^ (1/3) = 1` in `ℤ`, so `n = -1` |
 | `mathd_numbertheory_780` | ok | **false**† | `∃ x, x = 6⁻¹` is true by junk; the `x` in `h₃` is auto-bound (counterexample `x=36, m=50`) |
 | `imo_1966_p4` | ok | junk | `h₀` only excludes `k ≤ n`, allowing `cos (2^n x) = 0`; harmless only by coincidence |
+| `mathd_algebra_184` | ok | **vacuous**† | `n + 1` wraps around in `Fin 3`, so `h₄` forces the ratio `r = 1`, which it excludes |
 
 † checked in Lean. For a false statement, the sorried statement was instantiated at the
 counterexample and `False` derived. For a vacuous one, `False` was derived from the hypotheses.
 The other claims follow by hand from Mathlib's junk values. For `mathd_algebra_282`, "false" assumes
 the intended answer 79 is right.
 
-All 15 were flagged through their junk values. Of these, v2s fixes 4 (one only through junk),
-makes 4 worse (3 newly false, 1 new junk), and leaves 7 broken. The most common root cause is `ℕ`
+All 16 were flagged through their junk values. Of these, v2s fixes 4 (one only through junk),
+makes 5 worse (3 newly false, 1 newly vacuous, 1 new junk), and leaves 7 broken. The most common root cause is `ℕ`
 division in exponents (`x ^ (1 / 3)`).
 
 ## Other observations
@@ -90,7 +91,13 @@ division in exponents (`x ^ (1 / 3)`).
    `norm_cast`, `nlinarith`, `Real.log_pos`) closes most of them. The remaining misses
    (`Nat.le_self_pow`, `ZMod` units, factorial divisibility, `rpow` positivity, …) were proved by
    hand.
-5. **The checker sees through instances.** `‖z‖` on `ℂ` produced a `0 ≤ normSq z` obligation
+5. **Tags of core** (`old/WellDefinedMathlib/Init/`, added after the first full run). Re-running
+   with them changed three problems. v2s `mathd_algebra_184` became a finding: `Fin 3`
+   wrap-around (`Fin.add`, a questionable tag in `old/Questionable/Core.md`) makes it vacuous. v1
+   `numbertheory_prmdvsneqnsqmodpeq0` (`n ^ 2 % p` on `ℤ` needs `↑p ≠ 0`) and v2s
+   `mathd_numbertheory_198` (`(digits 10 (5 ^ 2005))[1]!` needs `1 < length`) got short proofs.
+   `%` on `ℕ` produced no new failure.
+6. **The checker sees through instances.** `‖z‖` on `ℂ` produced a `0 ≤ normSq z` obligation
    from the `√` inside the norm. It is correct but surprising.
 
 ## Sorries
@@ -150,6 +157,7 @@ sections were carried over unchanged into the full files.
 | mathd_algebra_17 | ✗ | ✗ | self-guarding |
 | mathd_algebra_170 | ✗ | ✗ | JUNK, not fixed in v2s |
 | mathd_algebra_181 | ✓ | ✗ | – / junk, regression (v1 had `n ≠ 3`); self-refuting (`8 / 0 = 0 ≠ 2`). |
+| mathd_algebra_184 | ✓ | ✗ | – / JUNK, statement vacuous (`Fin 3` wrap-around in `h₄`) |
 | mathd_algebra_245 | ✓ | ✗ | – / junk, regression (v1 had `x ≠ 0`) |
 | mathd_algebra_251 | ✓ | ✗ | – / junk, regression (v1 had `x ≠ 0`); self-refuting (`3 + 0 ≠ 0`). |
 | mathd_algebra_263 | ✓ | ✗ | – / junk, regression (v1 had `0 ≤ 19 + 3 * y`); self-refuting (`√ = 0 ≠ 7`). |
