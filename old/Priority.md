@@ -5,7 +5,7 @@ docstring of `old/scripts/mirror.py`: a *candidate* is a definition returning da
 the statements of formal-conjectures use, or that has a junk lemma or a triage signal and
 is used often in Mathlib. Statements: theorems of FormalConjectures: 7153.
 
-486 candidates in 355 modules; 82 reviewed.
+486 candidates in 355 modules; 110 reviewed.
 
 | rank | module | status | cumulative uses | candidates (✓ reviewed) |
 |---:|---|---|---:|---|
@@ -30,25 +30,25 @@ is used often in Mathlib. Statements: theorems of FormalConjectures: 7153.
 | 19 | `Mathlib.Data.Fintype.Card` | done | 60% | `Fintype.card` ✓ (185 statements; junk lemma `Fintype.card_eq_zero`) |
 | 20 | `Mathlib.Order.LiminfLimsup` | 8 open | 61% | `Filter.limsup` ✓ (103 statements; junk lemma `NNReal.limsup_of_not_isBoundedUnder`), `Filter.liminf` ✓ (68 statements; junk lemma `Real.liminf_of_not_isCoboundedUnder`), `Filter.limsInf` (junk lemma `NNReal.limsInf_of_not_isCobounded`), `Filter.limsSup` (junk lemma `NNReal.limsSup_of_not_isBounded`) |
 | 21 | `Mathlib.Order.SetNotation` | done | 62% | `iSup` ✓ (97 statements; junk lemma `iSup_neg`), `iInf` ✓ (66 statements; junk lemma `iInf_of_empty`) |
-| 22 | `Mathlib.Combinatorics.SimpleGraph.Basic` | unmirrored | 63% | `SimpleGraph.fromEdgeSet` (52 statements), `SimpleGraph.completeGraph` (44 statements), `completeBipartiteGraph` (43 statements), `SimpleGraph.fromRel` (27 statements) |
-| 23 | `Mathlib.Basic.Complex.Basic` | unmirrored | 64% | `Complex.ofReal` (73 statements), `Complex.I` (57 statements), `Complex.normSq` (27 statements) |
-| 24 | `Mathlib.Topology.Algebra.InfiniteSum.SummationFilter` | unmirrored | 65% | `SummationFilter.unconditional` ✓ (154 statements) |
-| 25 | `Mathlib.Algebra.Polynomial.Basic` | unmirrored | 66% | `Polynomial.X` (70 statements), `Polynomial.C` (44 statements), `Polynomial.coeff` (22 statements), `Polynomial.monomial` (5 statements), `Polynomial.support` (4 statements) |
-| 26 | `Mathlib.Algebra.Order.Group.Unbundled.Abs` | unmirrored | 67% | `abs` (152 statements) |
+| 22 | `Mathlib.Combinatorics.SimpleGraph.Basic` | done | 63% | `SimpleGraph.fromEdgeSet` ✓ (52 statements), `SimpleGraph.completeGraph` ✓ (44 statements), `completeBipartiteGraph` ✓ (43 statements), `SimpleGraph.fromRel` ✓ (27 statements) |
+| 23 | `Mathlib.Basic.Complex.Basic` | done | 64% | `Complex.ofReal` ✓ (73 statements), `Complex.I` ✓ (57 statements), `Complex.normSq` ✓ (27 statements) |
+| 24 | `Mathlib.Topology.Algebra.InfiniteSum.SummationFilter` | done | 65% | `SummationFilter.unconditional` ✓ (154 statements) |
+| 25 | `Mathlib.Algebra.Polynomial.Basic` | done | 66% | `Polynomial.X` ✓ (70 statements), `Polynomial.C` ✓ (44 statements), `Polynomial.coeff` ✓ (22 statements), `Polynomial.monomial` ✓ (5 statements), `Polynomial.support` ✓ (4 statements) |
+| 26 | `Mathlib.Algebra.Order.Group.Unbundled.Abs` | done | 67% | `abs` ✓ (152 statements) |
 | 27 | `Mathlib.NumberTheory.ArithmeticFunction.Misc` | 3 open | 68% | `ArithmeticFunction.sigma` ✓ (116 statements), `ArithmeticFunction.cardDistinctFactors` ✓ (24 statements), `ArithmeticFunction.cardFactors` ✓ (18 statements) |
-| 28 | `Mathlib.Data.Finset.Powerset` | unmirrored | 69% | `Finset.powerset` (110 statements), `Finset.powersetCard` (41 statements) |
-| 29 | `Mathlib.Analysis.Complex.Exponential` | unmirrored | 70% | `Real.exp` (123 statements), `Complex.exp` (15 statements) |
+| 28 | `Mathlib.Data.Finset.Powerset` | done | 69% | `Finset.powerset` ✓ (110 statements), `Finset.powersetCard` ✓ (41 statements) |
+| 29 | `Mathlib.Analysis.Complex.Exponential` | done | 70% | `Real.exp` ✓ (123 statements), `Complex.exp` ✓ (15 statements) |
 | 30 | `Mathlib.Data.Finset.Image` | 10 open | 71% | `Finset.image` ✓ (134 statements), `Finset.map` (3 statements) |
-| 31 | `Mathlib.Data.Finset.Lattice.Fold` | unmirrored | 71% | `Finset.sup` (125 statements; junk lemma `Finset.sup_eq_bot_of_isEmpty`), `Finset.inf` (junk lemma `Finset.inf_eq_top_of_isEmpty`), `Finset.inf'` (3 statements) |
+| 31 | `Mathlib.Data.Finset.Lattice.Fold` | done | 71% | `Finset.sup` ✓ (125 statements; junk lemma `Finset.sup_eq_bot_of_isEmpty`), `Finset.inf` ✓ (junk lemma `Finset.inf_eq_top_of_isEmpty`), `Finset.inf'` ✓ (3 statements) |
 | 32 | `Mathlib.NumberTheory.Divisors` | 5 open | 72% | `Nat.divisors` ✓ (134 statements), `Nat.properDivisors` ✓ (5 statements) |
 | 33 | `Mathlib.Topology.Algebra.InfiniteSum.Defs` | 5 open | 73% | `tsum` ✓ (105 statements; junk lemma `tsum_eq_zero_of_not_summable`), `tprod` (19 statements; junk lemma `tprod_empty`) |
-| 34 | `Mathlib.Algebra.Polynomial.Eval.Defs` | unmirrored | 74% | `Polynomial.eval` (111 statements), `Polynomial.map` (7 statements) |
-| 35 | `Mathlib.Data.Nat.Totient` | unmirrored | 74% | `Nat.totient` (115 statements) |
-| 36 | `Mathlib.Algebra.Polynomial.Degree.Defs` | unmirrored | 75% | `Polynomial.natDegree` (54 statements), `Polynomial.degree` (22 statements), `Polynomial.leadingCoeff` (18 statements) |
-| 37 | `Mathlib.Data.Nat.Find` | unmirrored | 75% | `Nat.find` (82 statements), `Nat.findGreatest` (19 statements) |
-| 38 | `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` | unmirrored | 76% | `Real.pi` (92 statements) |
-| 39 | `Mathlib.Combinatorics.SimpleGraph.Clique` | unmirrored | 77% | `SimpleGraph.indepNum` (57 statements), `SimpleGraph.cliqueNum` (31 statements), `SimpleGraph.cliqueFinset` (3 statements) |
-| 40 | `Mathlib.Algebra.Ring.Hom.Defs` | unmirrored | 77% | `RingHom.id` (85 statements) |
+| 34 | `Mathlib.Algebra.Polynomial.Eval.Defs` | done | 74% | `Polynomial.eval` ✓ (111 statements), `Polynomial.map` ✓ (7 statements) |
+| 35 | `Mathlib.Data.Nat.Totient` | done | 74% | `Nat.totient` ✓ (115 statements) |
+| 36 | `Mathlib.Algebra.Polynomial.Degree.Defs` | 2 open | 75% | `Polynomial.natDegree` (54 statements), `Polynomial.degree` ✓ (22 statements), `Polynomial.leadingCoeff` (18 statements) |
+| 37 | `Mathlib.Data.Nat.Find` | 1 open | 75% | `Nat.find` ✓ (82 statements), `Nat.findGreatest` (19 statements) |
+| 38 | `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` | done | 76% | `Real.pi` ✓ (92 statements) |
+| 39 | `Mathlib.Combinatorics.SimpleGraph.Clique` | 2 open | 77% | `SimpleGraph.indepNum` (57 statements), `SimpleGraph.cliqueNum` (31 statements), `SimpleGraph.cliqueFinset` ✓ (3 statements) |
+| 40 | `Mathlib.Algebra.Ring.Hom.Defs` | done | 77% | `RingHom.id` ✓ (85 statements) |
 | 41 | `Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex` | unmirrored | 78% | `SimpleGraph.chromaticNumber` (89 statements; junk lemma `SimpleGraph.chromaticNumber_eq_zero_of_isEmpty`) |
 | 42 | `Mathlib.Data.Nat.PrimeFin` | unmirrored | 78% | `Nat.primeFactors` (93 statements) |
 | 43 | `Mathlib.SetTheory.Cardinal.Defs` | unmirrored | 79% | `Cardinal.mk` (44 statements; junk lemma `Cardinal.mk_eq_aleph0`), `Cardinal.aleph0` (35 statements) |

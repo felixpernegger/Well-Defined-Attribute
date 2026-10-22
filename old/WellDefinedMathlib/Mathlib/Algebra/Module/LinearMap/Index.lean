@@ -1,5 +1,7 @@
 import Mathlib.Algebra.Module.LinearMap.Index
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 import WellDefinedMathlib.Mathlib.Data.Set.Card
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace

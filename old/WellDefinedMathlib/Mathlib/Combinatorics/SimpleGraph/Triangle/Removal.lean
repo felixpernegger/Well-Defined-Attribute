@@ -1,7 +1,7 @@
 import Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Finite
+import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Triangle.Removal`

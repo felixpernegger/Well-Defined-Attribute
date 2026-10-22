@@ -2,9 +2,11 @@ import Mathlib.SetTheory.Cardinal.Finite
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
+import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
+import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
 import WellDefinedMathlib.Mathlib.Data.ENat.Basic
+import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
 import WellDefinedMathlib.Mathlib.Data.Fintype.Card
-import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Basic
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-!

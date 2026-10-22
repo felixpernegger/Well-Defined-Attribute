@@ -1,6 +1,8 @@
 import Mathlib.Analysis.Normed.Algebra.Exponential
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
 import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
+import WellDefinedMathlib.Mathlib.Basic.Complex.Basic
 import WellDefinedMathlib.Mathlib.Data.Set.Card
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 import WellDefinedMathlib.Mathlib.NumberTheory.Divisors

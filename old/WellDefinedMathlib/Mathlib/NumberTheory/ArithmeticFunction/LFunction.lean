@@ -1,8 +1,9 @@
 import Mathlib.NumberTheory.ArithmeticFunction.LFunction
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
 import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
-import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
 import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
 import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs

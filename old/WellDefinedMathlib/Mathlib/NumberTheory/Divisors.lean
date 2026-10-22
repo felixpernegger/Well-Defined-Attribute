@@ -2,6 +2,8 @@ import Mathlib.NumberTheory.Divisors
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
+import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
+import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
 import WellDefinedMathlib.Mathlib.Data.Nat.Factors
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs

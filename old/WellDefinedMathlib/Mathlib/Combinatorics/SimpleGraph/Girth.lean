@@ -1,5 +1,6 @@
 import Mathlib.Combinatorics.SimpleGraph.Girth
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
 import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Metric
 import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 

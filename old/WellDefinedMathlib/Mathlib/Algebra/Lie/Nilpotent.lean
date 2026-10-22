@@ -1,6 +1,8 @@
 import Mathlib.Algebra.Lie.Nilpotent
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 import WellDefinedMathlib.Mathlib.Data.Set.Card
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace

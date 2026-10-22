@@ -1,5 +1,6 @@
 import Mathlib.Data.Fin.VecNotation
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Data.Nat.Find
 import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
 
 /-!

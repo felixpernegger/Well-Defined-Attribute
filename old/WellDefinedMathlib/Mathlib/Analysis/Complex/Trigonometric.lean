@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Complex.Trigonometric
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
-import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+import WellDefinedMathlib.Mathlib.Analysis.Complex.Exponential
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Complex.Trigonometric`

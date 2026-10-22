@@ -1,10 +1,11 @@
 import Mathlib.AlgebraicGeometry.OrderOfVanishing
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Circuit
 import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+import WellDefinedMathlib.Mathlib.Data.Nat.Totient
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
 import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint

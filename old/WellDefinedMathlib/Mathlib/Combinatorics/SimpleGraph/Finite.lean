@@ -1,5 +1,6 @@
 import Mathlib.Combinatorics.SimpleGraph.Finite
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Basic
 import WellDefinedMathlib.Mathlib.Data.Set.Card
 
 /-!

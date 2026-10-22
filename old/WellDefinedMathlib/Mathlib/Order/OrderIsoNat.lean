@@ -1,5 +1,6 @@
 import Mathlib.Order.OrderIsoNat
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
 

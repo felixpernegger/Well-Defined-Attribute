@@ -1,6 +1,9 @@
 import Mathlib.Algebra.Order.Floor.Defs
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
+import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
+import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
+import WellDefinedMathlib.Mathlib.Data.Nat.Find
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Order.Floor.Defs`

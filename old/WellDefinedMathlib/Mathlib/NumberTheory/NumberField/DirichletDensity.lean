@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.NumberField.DirichletDensity
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
 import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Circuit
 import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs

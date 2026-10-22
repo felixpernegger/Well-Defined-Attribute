@@ -3,8 +3,7 @@ import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
 import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
 import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+import WellDefinedMathlib.Mathlib.Data.Nat.Totient
 import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
 
 /-!

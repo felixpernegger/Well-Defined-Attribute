@@ -1,8 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Complex.Trigonometric
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
-import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
+import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse`

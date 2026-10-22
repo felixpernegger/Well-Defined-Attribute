@@ -11,7 +11,12 @@ import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Class
 import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
 import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Div
+import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
 import WellDefinedMathlib.Mathlib.Algebra.Order.Ring.StandardPart
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
+import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
 import WellDefinedMathlib.Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
 import WellDefinedMathlib.Mathlib.AlgebraicGeometry.OrderOfVanishing
 import WellDefinedMathlib.Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms
@@ -20,6 +25,7 @@ import WellDefinedMathlib.Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalc
 import WellDefinedMathlib.Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
 import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 import WellDefinedMathlib.Mathlib.Analysis.Calculus.VectorField
+import WellDefinedMathlib.Mathlib.Analysis.Complex.Exponential
 import WellDefinedMathlib.Mathlib.Analysis.Complex.Trigonometric
 import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.LinearPMap
 import WellDefinedMathlib.Mathlib.Analysis.Meromorphic.Order
@@ -32,10 +38,14 @@ import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Complex.Log
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.Basic
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+import WellDefinedMathlib.Mathlib.Basic.Complex.Basic
 import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Circuit
 import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Closure
 import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Minor.Restrict
+import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Basic
+import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
 import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Finite
 import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Girth
 import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Metric
@@ -45,6 +55,8 @@ import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
 import WellDefinedMathlib.Mathlib.Data.Finset.Card
 import WellDefinedMathlib.Mathlib.Data.Finset.Filter
 import WellDefinedMathlib.Mathlib.Data.Finset.Image
+import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
+import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
 import WellDefinedMathlib.Mathlib.Data.Finset.Range
 import WellDefinedMathlib.Mathlib.Data.Fintype.Card
 import WellDefinedMathlib.Mathlib.Data.Fintype.Defs
@@ -54,9 +66,11 @@ import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorial.Basic
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Factors
+import WellDefinedMathlib.Mathlib.Data.Nat.Find
 import WellDefinedMathlib.Mathlib.Data.Nat.MaxPrimeFac
 import WellDefinedMathlib.Mathlib.Data.Nat.Nth
 import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+import WellDefinedMathlib.Mathlib.Data.Nat.Totient
 import WellDefinedMathlib.Mathlib.Data.Set.Card
 import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 import WellDefinedMathlib.Mathlib.Dynamics.Newton
@@ -104,6 +118,7 @@ import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Ramification
 import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
 import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
 import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
+import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.SummationFilter
 import WellDefinedMathlib.Mathlib.Topology.ContinuousMap.Interval
 import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 import WellDefinedMathlib.Mathlib.Topology.FiberBundle.Trivialization

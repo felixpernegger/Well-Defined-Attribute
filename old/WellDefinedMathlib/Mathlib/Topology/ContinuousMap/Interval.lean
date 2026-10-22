@@ -1,6 +1,7 @@
 import Mathlib.Topology.ContinuousMap.Interval
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
 import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs

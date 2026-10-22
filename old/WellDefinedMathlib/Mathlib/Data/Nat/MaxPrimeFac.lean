@@ -1,5 +1,6 @@
 import Mathlib.Data.Nat.MaxPrimeFac
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
 import WellDefinedMathlib.Mathlib.Data.Nat.Factors
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs

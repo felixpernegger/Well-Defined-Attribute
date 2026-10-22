@@ -1,7 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
+import WellDefinedMathlib.Mathlib.Data.Nat.Totient
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Complex.Arg`

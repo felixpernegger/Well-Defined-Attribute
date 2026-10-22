@@ -1,6 +1,8 @@
 import Mathlib.Algebra.Order.Ring.StandardPart
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Class
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
 import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
