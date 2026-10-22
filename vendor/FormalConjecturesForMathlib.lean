@@ -115,7 +115,7 @@ public import FormalConjecturesForMathlib.Data.Int.IntermediateValue
 public import FormalConjecturesForMathlib.Data.Nat.Factorization.Basic
 public import FormalConjecturesForMathlib.Data.Nat.Full
 public import FormalConjecturesForMathlib.Data.Nat.Init
-public import FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac
+-- WellDefined: `Data.Nat.MaxPrimeFac` removed, it is upstream (`Mathlib.Data.Nat.MaxPrimeFac`).
 public import FormalConjecturesForMathlib.Data.Nat.PerfectPower
 public import FormalConjecturesForMathlib.Data.Nat.Prime.Composite
 public import FormalConjecturesForMathlib.Data.Nat.Prime.Defs

@@ -48,3 +48,9 @@ leanOptions = { weak.linter.style.header = false }
 name = "WellDefinedMathlib"
 srcDir = "old"
 leanOptions = { weak.linter.style.header = false, weak.linter.style.longLine = false }
+
+# Vendored from formal-conjectures (see `vendor/README.md`).
+[[lean_lib]]
+name = "FormalConjecturesForMathlib"
+srcDir = "vendor"
+leanOptions = { autoImplicit = false, weak.linter.mathlibStandardSet = false }

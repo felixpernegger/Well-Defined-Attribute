@@ -72,8 +72,8 @@ def residueAux : List ℕ → ℕ
 termination_by l => l.length
 decreasing_by
   simp_wf
+  -- WellDefined: `omega` removed, `rw` closes the goal (Mathlib v4.35.0-rc2).
   rw [havelHakimiStep_length_cons]
-  omega
 
 /--
 Computes the residue of a graph `G`, i.e. the number of zeros remaining after iteratively
