@@ -12,28 +12,42 @@ Sources (downloaded once into `data/`, pinned):
 | `data/minif2f_v2s.jsonl` | [roozbeh-yz/miniF2F_v2](https://github.com/roozbeh-yz/miniF2F_v2) `datasets/miniF2F_v2s.jsonl` | `0492ceae4275794c3661b466a7effe4abd6e1237` | 2025-11-18 |
 
 v1 is the Lean 4 miniF2F that the miniF2F-v2 paper ("miniF2F-Lean Revisited", NeurIPS 2025)
-compares against. v2s is its corrected, single-answer version.
+compares against. v2s is its corrected, single-answer version. v2s swaps every `split` label
+relative to v1 and openai/miniF2F, so the files use v1's labels.
 
-Selection (`old/scripts/minif2f.py`): 154 of the 488 problems have a formal statement that differs
-between v1 and v2s and uses a partial operation (`/ √ log ⁻¹ tan % ! …`). Of these, 50 were taken
-in proportion to source (`aime` 4, `amc` 10, `imo` 4, `mathd_algebra` 13, `mathd_numbertheory`
-14, other 5), randomly with seed 0. The list is in `MiniF2F/selection.txt`.
+Files: `MiniF2F/{V1,V2s}/{Valid,Test}.lean`, 244 problems each, sorted by name and namespaced
+`MiniF2F.V1` / `MiniF2F.V2s`. Each problem has its own section, containing the statement (proof
+`sorry`), `#well_defined_obligations` and `prove_well_defined`.
 
-- `MiniF2F/V1.lean` and `MiniF2F/V2s.lean`: the same 50 problems, one section each, with
-  `#well_defined_obligations` and `prove_well_defined`. Statements are unchanged; proofs are
-  `sorry`. Each file adds `positivity` / `norm_num` to `wd_discharger`. Obligations that are
-  true but undischarged are proved in `prove_well_defined … by`. A comment above each failing
-  problem gives its triage.
-- The generator ran once. The `.lean` files are now edited by hand, and the generator refuses to
-  overwrite them without `--force`.
-- `RESULTS.md`: the triage.
+`old/scripts/minif2f.py --migrate` generated them once and carried over the hand-edited sections of
+the 50-problem pilot (`MiniF2F/selection.txt`). Since then they have been edited by hand, and the
+script refuses to overwrite them without `--force`.
 
-Run, one file at a time (about 30 s and 5 GB each):
+Benchmark-local additions, at the top of each file:
+
+- `wd_discharger` is extended twice, with `positivity`/`norm_num` and with a hypothesis-aware
+  chain (`casesm`, `Finset` membership, `omega`, `norm_cast`, `nlinarith`, `Real.log_pos`).
+- `local declare_well_defined` tags for `a⁻¹` (`DivisionRing`, `ZMod n`), which
+  `WellDefinedMathlib` lacks.
+
+Markers in the files:
+
+| Marker | Meaning |
+|---|---|
+| `-- ported: …` | the statement was changed by hand, only to compile with Mathlib v4.35 (`Complex.abs`, `![…]`, a missing `:`). The generator rewrites `∑ x in s` to `∑ x ∈ s` without a marker. |
+| comment above `#well_defined_obligations` | triage of a failing problem; the prefix is the bucket (`JUNK`, `MISFORMALIZATION`, `junk, regression`, `junk, benign`, `self-guarding`, `order`, `intended truncation`, `tool`) |
+| `prove_well_defined … by` | obligations missed by the discharger, proved by hand |
+| `-- sorry: …` | an evidently true but hard obligation, closed with `sorry` |
+| `-- UNRESOLVED: …` | an obligation whose truth is unclear, left failing (none at the moment) |
+
+Run one file at a time (about 30 s and 5 GB each):
 
 ```
-lake env lean -Dpp.unicode.fun=true old/benchmark/MiniF2F/V1.lean
+lake env lean -Dpp.unicode.fun=true old/benchmark/MiniF2F/V1/Valid.lean
 ```
 
 `lake env lean` ignores the lakefile's options, so `autoImplicit` is on, as in the original
 benchmark environment. This matters: two statements are only broken because of auto-bound
 variables.
+
+`RESULTS.md` has the triage.

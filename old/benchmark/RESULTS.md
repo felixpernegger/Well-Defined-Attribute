@@ -1,119 +1,176 @@
 # miniF2F: results
 
-50 problems whose statement changed from v1 to v2s and that use partial operations (see
-`README.md`). The two runs leave 8 problems failing in v1 and 12 in v2s, out of 50 each. Every
-one of these failures was triaged by hand. Obligations that were true but missed by the
-discharger were proved in the files (6 problems), so every failure listed below is a statement
-that relies on a junk value, or one the checker cannot certify in principle.
+All 488 problems, each in v1 and in v2s (see `README.md`). After triage, **35 statements fail in v1
+and 55 in v2s**. Every failure has a comment in its section saying why. Obligations that were true
+but missed by the discharger were proved by hand: 35 problems in v1 and 41 in v2s use
+`prove_well_defined … by`. Hard but evidently true obligations were `sorry`'d (see below). No
+obligation is left **UNRESOLVED**: each one was proved, sorried, or shown to be false as stated.
 
 ## Summary
 
-| Bucket | v1 | v2s |
+| Bucket (comment prefix) | v1 | v2s |
 |---|---|---|
-| **Misformalization: junk makes the statement differ from the informal one** | 4 | 2 (+1 missed) |
-| …of which the formal statement is false | 2 | 0 (+1 missed) |
-| Benign junk (constrains only unused values, or a degenerate case) | 1 | 3 |
-| Junk from guards v2s removed; self-refuting (no spurious solution) | 0 | 4 (+1 missed) |
-| Self-guarding: the guard follows only from the hypothesis that uses it | 3 | 3 |
-| Order: the guard is a later hypothesis | 1 | 1 |
-| Discharger missed (proved by hand) | 4 | 6 |
+| **`JUNK` / `MISFORMALIZATION`**: the junk changes what the statement says | 11 | 12 |
+| …of which the statement is false or vacuous | 7 | 7 |
+| `junk, regression`: guards v1 had, dropped by v2s; self-refuting or benign | – | 16 |
+| `junk, benign`: junk only in unused values or degenerate cases | 10 | 8 |
+| `self-guarding`: the guard follows only from the hypothesis that uses it | 13 | 16 |
+| `order`: the guard is a later hypothesis | 1 | 1 |
+| `intended truncation`: `ℕ` `/`, `%` meant as quotient and remainder | 0 | 2 |
+| **failing in total** | **35** | **55** |
 
-"Missed" means a junk use that the checker does not see because `⁻¹` is untagged (see below).
+Two v2s problems (`mathd_algebra_437`, `imo_1966_p4`) are both junk and regressions; the table
+counts them under `JUNK`.
 
-Problems can fall into several buckets, so the columns do not add up to the failure count.
+## Misformalizations found via junk values
 
-## Findings
-
-**Misformalizations caught (true positives)**
-
-- `induction_prod1p1onk3le3m1onn`, **v1 is false**. In `∏ k ∈ Icc 1 n, 1 + 1 / k ^ 3`, the
-  binder's body is only `1`, and the `k` in `1 / k ^ 3` is an auto-bound `{k : ℝ}`. The
-  checker flags it via the obligation `k ^ 3 ≠ 0`, and `k = 1/2` is a counterexample. v2s adds
-  parentheses.
-- `algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778`, **v1 is false**. For `r < 0`,
-  `r ^ (1/3 : ℝ) = |r| ^ (1/3) / 2` in Mathlib, so it is not the cube root. Taking
-  `r = -8u³` with `u = (3 + √5) / 2` satisfies `h₀`, but `r³ + r⁻³ < 0`. v2s excludes `r < 0`
-  with `h₁ : r ^ (1/3) ≠ 1/2 * (-r) ^ (1/3)`. That hypothesis only works *because of* the junk
-  value, so the checker still flags v2s, and `0 < r` would be the honest fix.
-- `amc12a_2019_p12` v1 has no `0 < x, 0 < y`, so `Real.log` of negative numbers admits extra
-  solutions, though they give the same answer. Fixed in v2s, which passes.
-- `mathd_algebra_170` uses `5 + 6 / 10` in `ℤ`, which equals `5`, where `5.6` was meant. The
-  answer happens to be the same, and **v2s did not fix it**.
-
-**Junk that v2s introduced by removing guards (regressions)**
-
-These include `aime_1990_p4`, `mathd_algebra_181`, `mathd_algebra_251` and `mathd_algebra_263`.
-In each, v1 had explicit hypotheses such as `x ≠ 0` or `0 ≤ 19 + 3y`, and v2s dropped them,
-apparently to match the informal text. The junk is self-refuting: a zero denominator or a
-negative radicand cannot satisfy the hypothesis. In `mathd_algebra_270`, `∀ x, f x = 1 / (x + 2)`
-now forces `f (-2) = 0`. In `mathd_algebra_293`, `x : ℝ` replaces `x : NNReal`, so for `x < 0`
-both sides are `0`. None of these changes a truth value, but in every case v1 was the more careful
-formalization.
-
-**False positives the checker cannot avoid by design**
-
-- Self-guarding: in `imo_1968_p5_1`, the hypothesis `f (x + a) = 1/2 + √(f x - f x²)` itself
-  forces `1/2 ≤ f ≤ 1`, which is what the obligation needs. In `amc12a_2019_p9`, the
-  recurrence's denominators are nonzero only by induction over the recurrence itself. In the
-  `cubrt` problem, `h₀` refutes `r ^ (1/3) = 0`. Obligations of a hypothesis may only use
-  *earlier* hypotheses, so none of these can be certified. All are benign.
-- Order: in `aime_1999_p11`, the guard `m/n < 90` comes after the `tan` that uses it.
-
-**Discharger misses (proved by hand)**
-
-These are cast and `Finset.mem_Icc` facts, `Nat.gcd ∣ Nat.lcm`, and `ℕ`-subtraction bounds that
-follow from `ℚ` equations. Each took a 1–3 line proof, and `grind` plus `positivity`/`norm_num`
-closed none of them. The common patterns are conjunctive hypotheses with casts (`0 < m ∧ 0 < a ⊢
-(a : ℝ) ≠ 0`) and membership in `Finset.Icc`.
-
-## Coverage gap: `⁻¹` is untagged
-
-No `a⁻¹` pattern exists, neither for `DivisionRing` nor for `ZMod`. Only `a / b` is tagged. Two
-problems were missed because of this. With file-local tags `a⁻¹ if a ≠ 0` (`DivisionRing`) and
-`a⁻¹ if IsUnit a` (`ZMod n`), checked in a scratch file, both are flagged:
-
-- `mathd_algebra_129` v2s dropped v1's `a ≠ 0` before `a⁻¹`. This is self-refuting junk.
-- `mathd_numbertheory_780`, **v2s is false**. `∃ x : ZMod m, x = 6⁻¹` is meant to say "6 is
-  invertible mod m", but by junk it is always true. The `x` in `h₃` is also a fresh auto-bound
-  `{x : ℕ}`, so `x = 36, m = 50` is a counterexample, which was checked in Lean. The `IsUnit 6`
-  obligation catches the first problem. The second, auto-binding, is outside the scope of
-  well-definedness. v1 states it correctly, with `6 * x % m = 1`.
-
-Adding these two tags to the mirror is the obvious follow-up. The `ZMod` one belongs in
-`Mathlib.Data.ZMod.Basic`, and the `DivisionRing` one near `Mathlib.Algebra.Field.Defs` or
-wherever `#well_defined_home` puts it.
-
-## Not detectable by well-definedness
-
-Most v1→v2s changes in these 50 problems are about something else: answers made explicit,
-multiple-choice handling, wrong constants, and hypotheses such as `∀ n, n ∣ Nat.sqrt 196` in
-`mathd_numbertheory_35` v1. Those are outside the checker's scope, and none of them shows up as a
-false negative here. Two statements are broken by auto-bound implicits; a separate
-`autoImplicit false` check would catch both directly.
-
-## Per problem (failing in at least one version)
-
-| Problem | v1 | v2s | Bucket |
+| Problem | v1 | v2s | What |
 |---|---|---|---|
-| aime_1990_p4 | ✓ | ✗ | v2s regression, self-refuting |
-| aime_1999_p11 | ✗ | ✗ | order (guard after `tan`) |
-| algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778 | ✗ | ✗ | **misformalization** (v1 false); v2s junk-dependent fix; + self-guarding |
-| algebra_sum1onsqrt2to1onsqrt10000lt198 | ✓* | ✓* | discharger miss |
-| amc12a_2019_p12 | ✗ | ✓ | **misformalization**, fixed |
-| amc12a_2019_p9 | ✗ | ✗ | self-guarding (recurrence) |
-| amc12b_2020_p5 | ✓ | ✓* | discharger miss (ℕ subtraction) |
-| amc12b_2021_p4 | ✓* | ✓* | discharger miss |
-| imo_1968_p5_1 | ✗ | ✗ | self-guarding |
-| induction_prod1p1onk3le3m1onn | ✗ | ✓* | **misformalization** (v1 false), fixed |
-| mathd_algebra_129 | ✓ | ✓ (missed) | `⁻¹` untagged; v2s regression |
-| mathd_algebra_170 | ✗ | ✗ | **junk `6 / 10 : ℤ`**, not fixed |
-| mathd_algebra_181 | ✓ | ✗ | v2s regression, self-refuting |
-| mathd_algebra_251 | ✓ | ✗ | v2s regression, self-refuting |
-| mathd_algebra_263 | ✓ | ✗ | v2s regression, self-refuting |
-| mathd_algebra_270 | ✓ | ✗ | v2s regression, `f (-2) = 0` forced |
-| mathd_algebra_293 | ✓ | ✗ | v2s regression, junk for `x < 0` |
-| mathd_numbertheory_109 | ✗ | ✗ | junk `2 * 0 - 1`, benign |
-| mathd_numbertheory_530 | ✓* | ✓* | discharger miss |
-| mathd_numbertheory_780 | ✓ | ✓ (missed) | `ZMod` `⁻¹` untagged; **v2s false** |
+| `induction_prod1p1onk3le3m1onn` | **false** | fixed | `∏ k ∈ s, 1 + 1/k^3` parses as `(∏ 1) + 1/k^3`, with an auto-bound `{k : ℝ}` |
+| `imo_1967_p3` | **false**† | **false**† | same precedence bug: `(∏ c (m+i)) - c k`; counterexample `n=2, k=1, m=3` |
+| `amc12a_2020_p13` | **false**† | **false** | `n ^ (1 / c)`: the `ℕ` exponent `1 / c` is `0`, so `h₂` is `1 = 1` |
+| `mathd_algebra_282` | **false** | **false** | `8 ^ (1 / 3) = 8 ^ 0 = 1`, not `2`; the sum becomes 78 |
+| `algebra_cubrtrp1oncubrtreq3_…` | **false** | junk-dependent fix | `r ^ (1/3 : ℝ)` for `r < 0` is not the cube root |
+| `mathd_algebra_275` | **vacuous**† | **vacuous** | `11 ^ (1 / 4) = 1`, so the hypothesis reads `1 = 1/5` |
+| `amc12a_2003_p25` | **vacuous**† | broken | the domain is encoded as `{x \| 0 ≤ √…}`, which is everything |
+| `mathd_algebra_314` | **trivial** | fixed | in `ℕ`, `1 / 4 = 0` |
+| `amc12a_2019_p12` | junk | fixed | `log` of possibly negative `x, y`; same answer |
+| `mathd_algebra_170` | junk | junk | `6 / 10 : ℤ = 0`, so the bound is 5, not 5.6; same answer |
+| `imo_1982_p1` | junk | junk | truncated `f (m+n) - f m - f n` weakens `h₀`; whether it stays true is unclear |
+| `imo_1959_p1` | ok | **false**† | `Irreducible ((21n+4)/(14n+3))` in `ℕ`, where the quotient is `1` |
+| `mathd_algebra_437` | ok | **false**† | `45 ^ (1/3) = 1` in `ℤ`, so `n = -1` |
+| `mathd_numbertheory_780` | ok | **false**† | `∃ x, x = 6⁻¹` is true by junk; the `x` in `h₃` is auto-bound (counterexample `x=36, m=50`) |
+| `imo_1966_p4` | ok | junk | `h₀` only excludes `k ≤ n`, allowing `cos (2^n x) = 0`; harmless only by coincidence |
 
-✓* means it passes after a manual proof in `prove_well_defined … by`.
+† checked in Lean. For a false statement, the sorried statement was instantiated at the
+counterexample and `False` derived. For a vacuous one, `False` was derived from the hypotheses.
+The other claims follow by hand from Mathlib's junk values. For `mathd_algebra_282`, "false" assumes
+the intended answer 79 is right.
+
+All 15 were flagged through their junk values. Of these, v2s fixes 4 (one only through junk),
+makes 4 worse (3 newly false, 1 new junk), and leaves 7 broken. The most common root cause is `ℕ`
+division in exponents (`x ^ (1 / 3)`).
+
+## Other observations
+
+- **v2s regressions.** In 16 more problems, v2s drops guards that v1 had (`x ≠ 0`, `0 < x`,
+  `x : NNReal` changed to `x : ℝ`, `ℤ` changed to `ℕ`). None changes a truth value: the junk
+  instance is either self-refuting or only constrains unused values.
+- **Not junk, found while triaging.**
+  - v2s `amc12_2000_p6` constrains `p` twice and `q` never, and its `¬∃ … ∧ ¬∃ …` chain nests.
+  - v2s `mathd_algebra_142` defines a line `L` but never puts `B, C` on it.
+  - v2s `mathd_algebra_156` has contradictory hypotheses.
+  - v2s `mathd_numbertheory_254` is meaningless.
+  - v1 `mathd_numbertheory_35` assumes `∀ n, n ∣ 14`.
+- **Dataset problems.** v2s `mathd_numbertheory_198` does not parse, because the `:` is missing.
+  v2s also swaps every `split` label relative to v1 and openai/miniF2F.
+
+## Findings about the checker
+
+1. **Self-guarding is the main source of false alarms** (13 + 16 failures). Examples are
+   `√(f x - f x²)` inside `h₁`, recurrences `a (n+2) = … / (2 a n - a (n+1))`, and
+   `(n+5)/(n-3) = 2`. A hypothesis's obligations may only use *earlier* hypotheses, so these can
+   never pass. Allowing the obligations of a hypothesis `h : P` to assume `P` itself (`P → wd`)
+   would accept exactly the cases where the junk instance is self-refuting. Every self-guarding
+   and self-refuting case above would then pass, while the genuine junk would still be flagged:
+   `170`, `270`, `282` and the like still fail under `P`.
+2. **`⁻¹` has no tag.** The benchmark declares two file-local tags: `a⁻¹ if a ≠ 0` for
+   `DivisionRing`, and `a⁻¹ if IsUnit a` for `ZMod n`. They caught `mathd_numbertheory_780` and
+   `mathd_algebra_129`, and produced 7 true `ZMod` obligations. They belong in the mirror.
+3. **Runtime exceptions escape the discharger.** `discharge` (`Statement.lean`) uses
+   `try … catch _`, which does not catch runtime exceptions. In `amc12a_2003_p1` and
+   `imo_1981_p6`, `maximum recursion depth` from inside `wd_discharger` aborts
+   `#well_defined_obligations` and `prove_well_defined`, so those two run with
+   `autoDischarge false`. It should count as a failed attempt (`tryCatchRuntimeEx`).
+4. **`grind` misses hypothesis-aware arithmetic.** Typical misses were casts with `∧`-hypotheses
+   (`0 < m ∧ 0 < a ⊢ (a : ℝ) ≠ 0`), `Finset.Icc` membership, `x ^ 2 ≠ 0` from `0 < x`, and
+   `Real.log x ≠ 0` from `1 < x`. The benchmark's discharger extension (`casesm`, `omega`,
+   `norm_cast`, `nlinarith`, `Real.log_pos`) closes most of them. The remaining misses
+   (`Nat.le_self_pow`, `ZMod` units, factorial divisibility, `rpow` positivity, …) were proved by
+   hand.
+5. **The checker sees through instances.** `‖z‖` on `ℂ` produced a `0 ≤ normSq z` obligation
+   from the `√` inside the norm. It is correct but surprising.
+
+## Sorries
+
+| Problem | Version | Obligation (evidently true) |
+|---|---|---|
+| `imo_1966_p4` | v1, v2s | `sin`, `cos` of `2^k x` nonzero, given `h₀` (needs `cos y = 0 ↔ y = (2m+1)π/2`) |
+| `imo_1981_p6` | v2s | the tower `(2 ^ ·)^[1984] 1 ≥ 3` |
+| `mathd_numbertheory_543` | v1, v2s | `30 ^ 4` has at least 2 divisors (proofs make Lean evaluate `divisors 810000`) |
+
+## Pilot
+
+The first round looked at 50 problems, all of which v2s changes, all using partial operations
+(`MiniF2F/selection.txt`). It found the first four misformalizations above and the `⁻¹` gap. Its
+sections were carried over unchanged into the full files.
+
+## Per problem (failing or sorried in at least one version)
+
+`✗` failing, `s` passes with a `sorry`, `✓` passes.
+
+| Problem | v1 | v2s | Triage (v1 / v2s) |
+|---|---|---|---|
+| aimeII_2020_p6 | ✗ | ✗ | self-guarding |
+| aime_1983_p1 | ✗ | ✓ | junk, benign, fixed in v2s / – |
+| aime_1983_p3 | ✗ | ✗ | junk, benign |
+| aime_1983_p9 | ✓ | ✗ | – / junk, benign |
+| aime_1990_p4 | ✓ | ✗ | – / junk, regression (v1 had `h₁`–`h₃`) |
+| aime_1991_p9 | ✗ | ✗ | self-guarding |
+| aime_1999_p11 | ✗ | ✗ | order |
+| algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778 | ✗ | ✗ | JUNK, statement false / JUNK |
+| algebra_ineq_nto1onlt2m1on | ✗ | ✓ | junk, benign, fixed in v2s / – |
+| algebra_others_exirrpowirrrat | ✗ | ✗ | junk, benign |
+| amc12a_2003_p25 | ✗ | ✗ | JUNK, statement vacuous / JUNK |
+| amc12a_2009_p25 | ✗ | ✗ | self-guarding |
+| amc12a_2019_p12 | ✗ | ✓ | JUNK, fixed in v2s / – |
+| amc12a_2019_p9 | ✗ | ✗ | self-guarding |
+| amc12a_2020_p13 | ✗ | ✗ | JUNK, statement false |
+| amc12a_2020_p9 | ✗ | ✗ | junk, benign |
+| amc12b_2002_p11 | ✗ | ✗ | self-guarding (first obligation) |
+| amc12b_2003_p17 | ✓ | ✗ | – / junk, regression (v1 had `0 < x ∧ 0 < y`) |
+| amc12b_2021_p3 | ✗ | ✗ | self-guarding |
+| imo_1959_p1 | ✓ | ✗ | – / JUNK, statement false |
+| imo_1966_p4 | s | ✗ | – / JUNK, regression (v1 excluded all `k`) |
+| imo_1967_p3 | ✗ | ✗ | MISFORMALIZATION, statement false |
+| imo_1968_p5_1 | ✗ | ✗ | self-guarding |
+| imo_1977_p5 | ✓ | ✗ | – / intended truncation |
+| imo_1981_p6 | ✓ | s | sorry: the tower `(2 ^ ·)^[1984] 1` is huge, in particular `≥ 3` |
+| imo_1982_p1 | ✗ | ✗ | JUNK |
+| imo_1985_p6 | ✗ | ✓ | junk, benign, fixed in v2s / – |
+| imo_2001_p6 | ✗ | ✗ | self-guarding |
+| induction_prod1p1onk3le3m1onn | ✗ | ✓ | MISFORMALIZATION, fixed in v2s / – |
+| mathd_algebra_11 | ✓ | ✗ | – / junk, regression (v1 had `a ≠ 2 * b`); self-refuting (`0 ≠ 5`). |
+| mathd_algebra_125 | ✓ | ✗ | – / junk, regression (v1 used `ℤ`) |
+| mathd_algebra_129 | ✓ | ✗ | – / junk, regression (v1 had `a ≠ 0`); self-refuting (`1/2 - 0⁻¹ ≠ 1`). Missed in the pilot, when `⁻¹` was untagged. |
+| mathd_algebra_139 | ✗ | ✗ | junk, benign / junk, regression (v1 had `x ≠ 0`, `y ≠ 0`) |
+| mathd_algebra_156 | ✓ | ✗ | – / self-guarding |
+| mathd_algebra_17 | ✗ | ✗ | self-guarding |
+| mathd_algebra_170 | ✗ | ✗ | JUNK, not fixed in v2s |
+| mathd_algebra_181 | ✓ | ✗ | – / junk, regression (v1 had `n ≠ 3`); self-refuting (`8 / 0 = 0 ≠ 2`). |
+| mathd_algebra_245 | ✓ | ✗ | – / junk, regression (v1 had `x ≠ 0`) |
+| mathd_algebra_251 | ✓ | ✗ | – / junk, regression (v1 had `x ≠ 0`); self-refuting (`3 + 0 ≠ 0`). |
+| mathd_algebra_263 | ✓ | ✗ | – / junk, regression (v1 had `0 ≤ 19 + 3 * y`); self-refuting (`√ = 0 ≠ 7`). |
+| mathd_algebra_267 | ✓ | ✗ | – / junk, regression (v1 had `x ≠ 1`, `x ≠ -2`); self-refuting. |
+| mathd_algebra_270 | ✓ | ✗ | – / junk, regression (v1 excluded `x = -2`) |
+| mathd_algebra_275 | ✗ | ✗ | JUNK, statement vacuous |
+| mathd_algebra_282 | ✗ | ✗ | JUNK, statement false |
+| mathd_algebra_293 | ✓ | ✗ | – / junk, regression (v1 had `x  |
+| mathd_algebra_31 | ✓ | ✗ | – / self-guarding |
+| mathd_algebra_314 | ✗ | ✓ | JUNK, statement trivial, fixed in v2s / – |
+| mathd_algebra_332 | ✗ | ✗ | self-guarding |
+| mathd_algebra_35 | ✓ | ✗ | – / junk, regression (v1 had `x ≠ 0`) |
+| mathd_algebra_433 | ✗ | ✗ | junk, benign |
+| mathd_algebra_437 | ✓ | ✗ | – / JUNK, statement false, regression |
+| mathd_algebra_493 | ✗ | ✗ | junk, benign |
+| mathd_algebra_59 | ✓ | ✗ | – / junk, benign |
+| mathd_algebra_69 | ✗ | ✗ | self-guarding |
+| mathd_algebra_80 | ✓ | ✗ | – / junk, regression (v1 had `x ≠ -1`); self-refuting (`0 ≠ 2`). |
+| mathd_numbertheory_109 | ✗ | ✗ | junk, benign |
+| mathd_numbertheory_136 | ✓ | ✗ | – / intended truncation (`/`, `%` as quotient and remainder); `n = 0` is self-refuting. |
+| mathd_numbertheory_221 | ✓ | ✗ | – / junk, regression (v1 had `0 < x`); benign (`divisors 0 = ∅`). |
+| mathd_numbertheory_254 | ✓ | ✗ | – / self-guarding |
+| mathd_numbertheory_451 | ✗ | ✗ | self-guarding |
+| mathd_numbertheory_521 | ✗ | ✗ | self-guarding |
+| mathd_numbertheory_543 | s | s | sorry: `1` and `30 ^ 4` are distinct divisors of `30 ^ 4` (proofs here make Lean evaluate |
+| mathd_numbertheory_780 | ✓ | ✗ | – / JUNK, statement false |
