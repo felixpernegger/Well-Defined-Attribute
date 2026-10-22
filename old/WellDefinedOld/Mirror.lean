@@ -6,8 +6,9 @@ import WellDefinedOld.Resolve
 Tags for Mathlib declarations are kept in `WellDefinedMathlib`, a mirror of Mathlib: the tags that
 can first be stated in the module `Mathlib.M` live in the module `WellDefinedMathlib.Mathlib.M`,
 which imports `Mathlib.M` and the mirrors of `Mathlib.M`'s ancestors (see `old/scripts/mirror.py`).
-Tags that only need declarations from outside Mathlib (core, Batteries, …) live in the single
-module `WellDefinedMathlib.Core`.
+The vendored `FormalConjecturesForMathlib` is mirrored the same way. Tags that only need
+declarations from outside these libraries (core, Batteries, …) live in the single module
+`WellDefinedMathlib.Core`.
 
 The *home* of a tag is a minimal module importing every module that declares a constant of its
 pattern, its conditions or its binders' types; e.g. `a / b` for a `DivisionRing` belongs where
@@ -24,13 +25,16 @@ def mirrorRoot : Name := `WellDefinedMathlib
 /-- The module of the mirror holding the tags of declarations from outside of Mathlib. -/
 def mirrorCore : Name := mirrorRoot ++ `Core
 
-/-- The mirror of the Mathlib module `mod`, e.g. `WellDefinedMathlib.Mathlib.Data.Nat.Defs`. -/
+/-- The libraries that are mirrored. -/
+def mirroredRoots : List Name := [`Mathlib, `FormalConjecturesForMathlib]
+
+/-- The mirror of the module `mod`, e.g. `WellDefinedMathlib.Mathlib.Data.Nat.Defs`. -/
 def mirrorOf (mod : Name) : Name := mirrorRoot ++ mod
 
-/-- The Mathlib module mirrored by `mod`, if `mod` is a mirror. -/
+/-- The module mirrored by `mod`, if `mod` is a mirror. -/
 def mirroredModule? (mod : Name) : Option Name :=
   let m := mod.replacePrefix mirrorRoot .anonymous
-  if mirrorRoot.isPrefixOf mod && m.getRoot == `Mathlib then some m else none
+  if mirrorRoot.isPrefixOf mod && mirroredRoots.contains m.getRoot then some m else none
 
 /-- Whether `mod` belongs to this library or its mirror (and so is not a possible home). -/
 def isLibraryModule (mod : Name) : Bool :=
@@ -56,11 +60,12 @@ partial def constantModules (env : Environment) (cs : Array Name) : NameSet := I
       (info.value?.map (·.getUsedConstants.toList)).getD [] ++ todo
   return mods
 
-/-- The homes of a tag mentioning the constants `cs`: the mirrors of the minimal Mathlib modules
-importing all modules of `cs`, or `[WellDefinedMathlib.Core]` if these are all outside Mathlib. -/
+/-- The homes of a tag mentioning the constants `cs`: the mirrors of the minimal modules of the
+mirrored libraries importing all modules of `cs`, or `[WellDefinedMathlib.Core]` if these are all
+outside the mirrored libraries. -/
 def homeModules (env : Environment) (cs : Array Name) : Array Name := Id.run do
   let mods := constantModules env cs
-  unless mods.any (·.getRoot == `Mathlib) do return #[mirrorCore]
+  unless mods.any (mirroredRoots.contains ·.getRoot) do return #[mirrorCore]
   let names := env.header.moduleNames
   let data := env.header.moduleData
   let idx : Std.HashMap Name Nat := names.foldl (init := {}) fun m n => m.insert n m.size
@@ -84,7 +89,7 @@ def homeModules (env : Environment) (cs : Array Name) : Array Name := Id.run do
     common := common.mapIdx fun j b => b && reached[j]!
   let mut homes := #[]
   for h : i in [0:names.size] do
-    if common[i]! && !isLibraryModule names[i] &&
+    if common[i]! && mirroredRoots.contains names[i].getRoot &&
         !(data[i]!.imports.any fun imp => (idx[imp.module]?.map (common[·]!)).getD false) then
       homes := homes.push (mirrorOf names[i])
   return homes

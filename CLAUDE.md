@@ -31,6 +31,7 @@ Work happens in `old/`; `new/` is listed for completeness.
 | `old/AUDIT.md` | – | – | audit of the old design, see below |
 | `old/WellDefinedMathlib/` | `WellDefinedMathlib` | **parts** | tags for Mathlib declarations, one module per Mathlib module; `Core.lean` for core/Batteries. See below |
 | `old/scripts/` | – | – | `mirror.py` (maintains the mirror) and `MirrorDump.lean` |
+| `vendor/` | `FormalConjecturesForMathlib` | yes | vendored from formal-conjectures (`vendor/README.md`), ported to v4.35.0-rc2 |
 | `new/WellDefined/` | `WellDefined` | no | the redesign (commit `9540d9a`), reference only: `Pattern`, `Resolve`, `Check`, `Attribute` |
 | `new/WellDefinedTest/` | `WellDefinedTest` | some files | its tests, derived file-by-file from the old ones |
 | `new/WellDefinedConjectures/` | `WellDefinedConjectures` | **all of Mathlib** | conjectures tagged with the *new* attribute; `MathlibTags.lean` + `NumberTheory/{Erdos,OEIS,Wikipedia,Green}.lean`, each with a tagged `…Copy.lean` |
@@ -47,7 +48,9 @@ Tags for Mathlib declarations live in a sparse mirror of Mathlib: `WellDefinedMa
 (their *home*: a minimal module importing every constant of the pattern, conditions and binder
 types; often an instance's module, e.g. `a / b` for `DivisionRing` lives in
 `Mathlib.Algebra.Field.Defs`). Tags only mentioning core/Batteries go into the hand-written
-`WellDefinedMathlib/Core.lean`. Each mirror module imports its Mathlib module, `Core` and the
+`WellDefinedMathlib/Core.lean`. The vendored `FormalConjecturesForMathlib` is mirrored the same
+way (`WellDefinedMathlib.FormalConjecturesForMathlib.M`, fully: every module with definitions).
+Each mirror module imports its mirrored module, `Core` and the
 mirrors of its nearest mirrored ancestors, so `declare_well_defined … for body` there sees every
 pattern its body can use. Files outside the mirror only tag their own declarations.
 
@@ -64,8 +67,10 @@ pattern its body can use. Files outside the mirror only tag their own declaratio
   are almost always present (e.g. T2 for manifolds); when in doubt tag, and comment questionable
   tags.
 - `sync`, `bump` and `dump` each run one Mathlib-sized Lean process at a time; do not build
-  `WellDefinedMathlib` with plain `lake build` after changing `WellDefinedOld` (it rebuilds the
-  mirror in parallel), use `mirror.py build`.
+  `WellDefinedMathlib` or `FormalConjecturesForMathlib` with plain `lake build` when they are not
+  up to date (Lake builds in parallel), use `mirror.py build`.
+- Edits to `vendor/` are marked `-- WellDefined: …`; to update the vendored copy, replace it from
+  formal-conjectures, re-apply the marked edits, then `mirror.py bump`.
 
 ## Running Lean (hard rules)
 

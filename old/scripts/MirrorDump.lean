@@ -1,11 +1,12 @@
 import Mathlib
+import FormalConjecturesForMathlib
 import WellDefinedMathlib
 
 /-!
 # Dump for `mirror.py`
 
 Run by `old/scripts/mirror.py` as `lake env lean old/scripts/MirrorDump.lean`, with the
-environment variables `WD_MIRROR_MODULES` (the Mathlib modules whose declarations are listed,
+environment variables `WD_MIRROR_MODULES` (the mirrored modules whose declarations are listed,
 separated by spaces) and `WD_MIRROR_OUT` (the output file). Writes a JSON object with
 * `modules`: every imported module with its direct imports,
 * `decls`: for each requested module, the declarations of the review checklist of its mirror,
@@ -99,7 +100,10 @@ run_meta do
     (n.toString, toJson (d.imports.map (·.module)))
   let mut decls := #[]
   for m in requested do
-    decls := decls.push (m, Json.arr (← checklist m.toName))
+    -- `m` is written without `«»`, e.g. `FormalConjecturesForMathlib.Geometry.2d`.
+    let some mod := env.header.moduleNames.find? (·.toString (escape := false) == m)
+      | throwError "unknown module {m}"
+    decls := decls.push (m, Json.arr (← checklist mod))
   let json := Json.mkObj [("modules", Json.mkObj modules.toList),
     ("decls", Json.mkObj decls.toList), ("mirror", ← mirrorTags)]
   IO.FS.writeFile outFile json.compress

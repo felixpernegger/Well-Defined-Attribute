@@ -4,8 +4,10 @@
 The tags that can first be stated in the Mathlib module `Mathlib.M` live in the mirror module
 `WellDefinedMathlib.Mathlib.M` (file `old/WellDefinedMathlib/Mathlib/M.lean`), which imports
 `Mathlib.M`, `WellDefinedMathlib.Core` and the mirrors of the nearest mirrored ancestors of
-`Mathlib.M`. Only modules with tags are mirrored. Tags of declarations from outside Mathlib live
-in the hand-written `WellDefinedMathlib.Core`. `#well_defined_home` prints where a tag belongs.
+`Mathlib.M`. Only modules with tags are mirrored. The vendored `FormalConjecturesForMathlib`
+(`vendor/`) is mirrored the same way, under `WellDefinedMathlib.FormalConjecturesForMathlib`.
+Tags of declarations from outside these live in the hand-written `WellDefinedMathlib.Core`.
+`#well_defined_home` prints where a tag belongs.
 
 A mirror module consists of
 * the import block at the top, generated;
@@ -18,7 +20,7 @@ A mirror module consists of
 Commands (run from anywhere; Lean runs one process at a time):
   add MODULE…   create the mirrors of the given Mathlib modules, then `sync`
   sync          rewire the imports, build, dump, refresh the checklists
-  build         build the mirror one module at a time
+  build         build the vendored library and the mirror one module at a time
   dump          write the JSON dump of `old/scripts/MirrorDump.lean`
   check [-v]    report misplaced tags, stale imports and review coverage (from the last dump)
   bump          after updating Mathlib: `sync` and `check`, reporting removed modules and
@@ -37,7 +39,12 @@ REPO = Path(__file__).resolve().parents[2]
 OLD = REPO / "old"
 MIRROR_DIR = OLD / "WellDefinedMathlib"
 ROOT_FILE = OLD / "WellDefinedMathlib.lean"
-MATHLIB_SRC = REPO / ".lake" / "packages" / "mathlib"
+# The mirrored libraries, by root module name, with their source directories.
+SOURCES = {
+    "Mathlib": REPO / ".lake" / "packages" / "mathlib",
+    "FormalConjecturesForMathlib": REPO / "vendor",
+}
+VENDORED = "FormalConjecturesForMathlib"
 DUMP_FILE = REPO / ".lake" / "wd_mirror.json"
 DUMP_SCRIPT = OLD / "scripts" / "MirrorDump.lean"
 
@@ -49,7 +56,19 @@ DOC_LINES = 8
 WIDTH = 100
 
 
-# Module names and paths
+# Module names and paths. Internally, module names are written without `«»` (`Geometry.2d`);
+# `quote` adds them where Lean reads the name (`Geometry.«2d»`).
+
+IDENT_RE = re.compile(r"[^\W\d][\w'!?]*$")
+
+
+def quote(mod):
+    return ".".join(c if IDENT_RE.match(c) else f"«{c}»" for c in mod.split("."))
+
+
+def unquote(mod):
+    return mod.replace("«", "").replace("»", "")
+
 
 def mirror_of(mod):
     return PREFIX + mod
@@ -60,16 +79,29 @@ def mirrored(mirror_mod):
 
 
 def mirror_path(mod):
-    """The file of the mirror of the Mathlib module `mod`."""
+    """The file of the mirror of the module `mod`."""
     return OLD / (mirror_of(mod).replace(".", "/") + ".lean")
 
 
 def source_path(mod):
-    return MATHLIB_SRC / (mod.replace(".", "/") + ".lean")
+    """The source file of a module of a mirrored library, if it is one."""
+    src = SOURCES.get(mod.split(".")[0])
+    return src / (mod.replace(".", "/") + ".lean") if src else None
+
+
+def is_mirrorable(mod):
+    path = source_path(mod)
+    return path is not None and path.exists()
+
+
+def vendored_modules():
+    src = SOURCES[VENDORED]
+    return [".".join(p.relative_to(src).with_suffix("").parts)
+            for p in sorted((src / VENDORED).rglob("*.lean"))] + [VENDORED]
 
 
 def mirrored_modules():
-    """The Mathlib modules that have a mirror."""
+    """The modules that have a mirror."""
     mods = []
     for p in sorted(MIRROR_DIR.rglob("*.lean")):
         mod = ".".join(p.relative_to(OLD).with_suffix("").parts)
@@ -84,7 +116,7 @@ IMPORT_RE = re.compile(r"^(?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s
 
 
 def parse_imports(mod):
-    """The modules imported by the Mathlib module `mod`, read from its header."""
+    """The modules imported by the module `mod` of a mirrored library, read from its header."""
     imports = []
     in_comment = False
     for line in source_path(mod).read_text(encoding="utf-8").splitlines():
@@ -100,12 +132,12 @@ def parse_imports(mod):
         m = IMPORT_RE.match(s)
         if not m:
             break
-        imports.append(m.group(1))
+        imports.append(unquote(m.group(1)))
     return imports
 
 
 class Graph:
-    """Import graph of Mathlib modules (other modules are leaves)."""
+    """Import graph of the mirrored libraries (other modules are leaves)."""
 
     def __init__(self, imports=None):
         self.imports = imports  # from a dump, or `None` to parse the sources
@@ -116,7 +148,7 @@ class Graph:
         if mod not in self.direct:
             if self.imports is not None:
                 self.direct[mod] = self.imports.get(mod, [])
-            elif mod.startswith("Mathlib") and source_path(mod).exists():
+            elif is_mirrorable(mod):
                 self.direct[mod] = parse_imports(mod)
             else:
                 self.direct[mod] = []
@@ -163,13 +195,13 @@ def split_imports(text):
     i = 0
     imports = []
     while i < len(lines) and lines[i].startswith("import "):
-        imports.append(lines[i].split()[1])
+        imports.append(unquote(lines[i].split()[1]))
         i += 1
     return imports, "\n".join(lines[i:])
 
 
 def with_imports(imports, rest):
-    return "".join(f"import {m}\n" for m in imports) + rest
+    return "".join(f"import {quote(m)}\n" for m in imports) + rest
 
 
 def write_if_changed(path, text):
@@ -344,9 +376,35 @@ def run(cmd, env=None):
     return subprocess.run(cmd, cwd=REPO, env=env, capture_output=True, text=True)
 
 
-def build(graph, mods):
-    """Build the mirror one module at a time. Returns the modules that failed."""
+def up_to_date(target):
+    return run(["lake", "build", "--no-build", target]).returncode == 0
+
+
+def build_vendored(graph):
+    """Build the vendored library one module at a time. Returns the modules that failed."""
     failed = set()
+    if up_to_date(VENDORED):
+        return failed
+    mods = vendored_modules()
+    for mod in sorted(mods, key=lambda m: len([a for a in mods if a in graph.ancestors(m)])):
+        if any(a in failed for a in graph.direct_imports(mod)):
+            failed.add(mod)
+            continue
+        r = run(["lake", "build", quote(mod)])
+        if r.returncode != 0:
+            print(r.stdout[-6000:] + r.stderr[-2000:])
+            failed.add(mod)
+    return failed
+
+
+def build(graph, mods):
+    """Build the vendored library and the mirror one module at a time. Returns the modules that
+    failed."""
+    failed = build_vendored(graph)
+    if failed:
+        sys.exit(f"{VENDORED} does not build: " + ", ".join(sorted(failed)))
+    if up_to_date("WellDefinedMathlib"):
+        return failed
     for mod in [None] + topological(graph, mods):
         target = CORE if mod is None else mirror_of(mod)
         if mod is not None and any(a in failed for a in nearest_mirrored_ancestors(graph, mod,
@@ -354,7 +412,7 @@ def build(graph, mods):
             print(f"  skipped (an import failed): {target}")
             failed.add(mod)
             continue
-        r = run(["lake", "build", target])
+        r = run(["lake", "build", quote(target)])
         if r.returncode != 0:
             print(r.stdout[-4000:] + r.stderr[-2000:])
             if mod is None:
@@ -380,14 +438,19 @@ def dump(mods):
 def load_dump():
     if not DUMP_FILE.exists():
         sys.exit(f"no dump at {DUMP_FILE}; run `sync` or `dump` first")
-    return json.loads(DUMP_FILE.read_text(encoding="utf-8"))
+    data = json.loads(DUMP_FILE.read_text(encoding="utf-8"))
+    data["modules"] = {unquote(m): [unquote(i) for i in imps]
+                       for m, imps in data["modules"].items()}
+    data["mirror"] = {unquote(m): [dict(t, homes=[unquote(h) for h in t["homes"]]) for t in tags]
+                      for m, tags in data["mirror"].items()}
+    return data
 
 
 # Commands
 
 def existing_and_orphans():
     mods = mirrored_modules()
-    orphans = [m for m in mods if not source_path(m).exists()]
+    orphans = [m for m in mods if not is_mirrorable(m)]
     return [m for m in mods if m not in orphans], orphans
 
 
@@ -420,8 +483,8 @@ def cmd_sync():
 
 def cmd_add(new):
     for mod in new:
-        if not mod.startswith("Mathlib") or not source_path(mod).exists():
-            sys.exit(f"{mod} is not a Mathlib module")
+        if not is_mirrorable(mod):
+            sys.exit(f"{mod} is not a module of " + " or ".join(SOURCES))
         path = mirror_path(mod)
         if path.exists():
             print(f"{path.relative_to(REPO)} exists")
