@@ -567,13 +567,16 @@ def cmd_sync(core_only=False):
     if failed:
         sys.exit("the mirror does not build: " + ", ".join(sorted(failed)))
     data = dump(mods, core_only)
+    # The checklists of core come from the dump without Mathlib, whose notation (`ℕ` for `Nat`)
+    # would otherwise change them back and forth between `sync` and `sync --core`.
+    core_data = data if core_only else dump(mods, True)
     changes = {}
     for mod in mods:
         if core_only and not is_core(mod):
             continue
         path = mirror_path(mod)
-        text, added, removed = refresh_checklist(path.read_text(encoding="utf-8"),
-                                                 data["decls"].get(mod, []))
+        decls = (core_data if is_core(mod) else data)["decls"].get(mod, [])
+        text, added, removed = refresh_checklist(path.read_text(encoding="utf-8"), decls)
         write_if_changed(path, text)
         changes[mod] = (added, removed)
     return changes, orphans
