@@ -16,6 +16,8 @@ separated by spaces) and `WD_MIRROR_OUT` (the output file). Writes a JSON object
 open Lean Meta Elab Command WellDefined
 
 set_option pp.unicode.fun true
+-- The whole dump is one command, so its heartbeats grow with the mirror.
+set_option maxHeartbeats 0
 
 /-- Classes whose instances never carry junk values; they are left out of the checklist. -/
 def boringClasses : List Name :=
