@@ -1,12 +1,11 @@
 import Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
-import WellDefinedMathlib.Mathlib.Data.Set.Card
+import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
+import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
 import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
@@ -23,12 +22,20 @@ open WellDefined
 --| abbrev ordinaryHypergeometricCoefficient.{u_1} {𝕂 : Type u_1} [Field 𝕂] (a b c : 𝕂) (n : ℕ) :
 --|    𝕂
 --|   The coefficients in the ordinary hypergeometric sum.
+-- `(n !)⁻¹` and `((c)ₙ)⁻¹` are junk when they vanish (`c ∈ {0, -1, …, -(n - 1)}`).
+declare_well_defined {𝕂 : Type*} [Field 𝕂] (a b c : 𝕂) (n : ℕ) :
+    ordinaryHypergeometricCoefficient a b c n if [CharZero 𝕂, ∀ k < n, c ≠ -(k : 𝕂)]
 
 --| def ordinaryHypergeometricSeries.{u_1, u_2} {𝕂 : Type u_1} (𝔸 : Type u_2) [Field 𝕂]
 --|    [Ring 𝔸] [Algebra 𝕂 𝔸] [TopologicalSpace 𝔸] [IsTopologicalRing 𝔸] (a b c : 𝕂) :
 --|    FormalMultilinearSeries 𝕂 𝔸 𝔸
 --|   `ordinaryHypergeometricSeries 𝔸 (a b c : 𝕂)` is a `FormalMultilinearSeries`. Its sum is the
 --|   `ordinaryHypergeometric` map.
+-- As `ordinaryHypergeometricCoefficient`, for every `n` (the pole condition of
+-- `ordinaryHypergeometric`).
+declare_well_defined {𝕂 : Type*} (𝔸 : Type*) [Field 𝕂] [Ring 𝔸] [Algebra 𝕂 𝔸]
+    [TopologicalSpace 𝔸] [IsTopologicalRing 𝔸] (a b c : 𝕂) :
+    ordinaryHypergeometricSeries 𝔸 a b c if [CharZero 𝕂, ∀ n : ℕ, c ≠ -(n : 𝕂)]
 
 --| def ordinaryHypergeometric.{u_1, u_2} {𝕂 : Type u_1} {𝔸 : Type u_2} [Field 𝕂] [Ring 𝔸]
 --|    [Algebra 𝕂 𝔸] [TopologicalSpace 𝔸] [IsTopologicalRing 𝔸] (a b c : 𝕂) (x : 𝔸) : 𝔸

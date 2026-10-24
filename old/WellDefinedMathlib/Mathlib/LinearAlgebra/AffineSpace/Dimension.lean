@@ -1,13 +1,16 @@
 import Mathlib.LinearAlgebra.AffineSpace.Dimension
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
+import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Basic
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Defs
 import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
-import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
+import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.AffineSpace.Dimension`
@@ -25,6 +28,8 @@ open WellDefined
 --|    WithBot Cardinal.{v}
 --|   The dimension of `s` is equal to `⊥` if `s = ⊥`, and otherwise it is equal to the dimension of
 --|   `s` interpreted as a linear space.
+-- `⊥` for the empty subspace, as documented: an honest value.
+-- total
 
 --| def AffineSubspace.finDim.{u, v, a} {R : Type u} {V : Type v} {A : Type a}
 --|    [AddCommGroup V] [AddTorsor V A] [Ring R] [Module R V] (s : AffineSubspace R A) :

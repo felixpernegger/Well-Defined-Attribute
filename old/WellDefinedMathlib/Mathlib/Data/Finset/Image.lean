@@ -1,5 +1,6 @@
 import Mathlib.Data.Finset.Image
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Data.Finset.Erase
 import WellDefinedMathlib.Mathlib.Data.Finset.Range
 import WellDefinedMathlib.Mathlib.Data.Fintype.Defs
 

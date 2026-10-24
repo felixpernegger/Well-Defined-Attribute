@@ -2,6 +2,7 @@ import Mathlib.Data.ENat.Basic
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.Nat.Find
 import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
+import WellDefinedMathlib.Mathlib.Order.TypeTags
 
 /-!
 # Well-definedness tags for `Mathlib.Data.ENat.Basic`

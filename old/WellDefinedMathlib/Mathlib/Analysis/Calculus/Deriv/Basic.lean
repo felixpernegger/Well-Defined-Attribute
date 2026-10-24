@@ -1,11 +1,11 @@
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
+import WellDefinedMathlib.Mathlib.Analysis.Calculus.FDeriv.Defs
 import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
 import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 import WellDefinedMathlib.Mathlib.Data.Set.Card
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Calculus.Deriv.Basic`

@@ -1,12 +1,12 @@
 import Mathlib.Analysis.Normed.Algebra.Exponential
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
 import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
 import WellDefinedMathlib.Mathlib.Basic.Complex.Basic
-import WellDefinedMathlib.Mathlib.Data.Set.Card
+import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
+import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Defs
 import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
@@ -25,6 +25,10 @@ open WellDefined
 --|    FormalMultilinearSeries 𝕂 𝔸 𝔸
 --|   `expSeries 𝕂 𝔸` is the `FormalMultilinearSeries` whose `n`-th term is the map `(xᵢ) : 𝔸ⁿ ↦
 --|   (1/n! : 𝕂) • ∏ xᵢ`. Its sum is the exponential map `NormedSpace.exp : 𝔸 → 𝔸`.
+-- The coefficient `(n !)⁻¹` is the junk `0⁻¹ = 0` once `n !` vanishes in `𝕂`.
+declare_well_defined (𝕂 𝔸 : Type*) [Field 𝕂] [Ring 𝔸] [Algebra 𝕂 𝔸] [TopologicalSpace 𝔸]
+    [IsTopologicalRing 𝔸] :
+    NormedSpace.expSeries 𝕂 𝔸 if CharZero 𝕂
 
 --| def NormedSpace.exp.{u_3} {𝔸 : Type u_3} [Ring 𝔸] [TopologicalSpace 𝔸]
 --|    [IsTopologicalRing 𝔸] (x : 𝔸) : 𝔸
@@ -46,9 +50,11 @@ declare_well_defined {𝔸 : Type*} [Ring 𝔸] [TopologicalSpace 𝔸] [IsTopol
 --|    [CharZero 𝕂] {x : 𝔸} (hx : x ∈ Metric.eball 0 (NormedSpace.expSeries 𝕂 𝔸).radius) :
 --|    Invertible (NormedSpace.exp x)
 --|   `NormedSpace.exp x` has explicit two-sided inverse `NormedSpace.exp (-x)`.
+-- total
 
 --| def NormedSpace.invertibleExp.{u_1} {𝔸 : Type u_1} [NormedRing 𝔸] [NormedAlgebra ℚ 𝔸]
 --|    [CompleteSpace 𝔸] (x : 𝔸) : Invertible (NormedSpace.exp x)
 --|   `NormedSpace.exp x` has explicit two-sided inverse `NormedSpace.exp (-x)`.
+-- total
 
 /-! ## Tags of operations not declared in this module -/

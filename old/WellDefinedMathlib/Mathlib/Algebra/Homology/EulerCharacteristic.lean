@@ -16,6 +16,7 @@ open WellDefined
 
 --| abbrev ComplexShape.χ.{u_1} {ι : Type u_1} (c : ComplexShape ι) [c.EulerCharSigns] : ι → ℤˣ
 --|   The sign at index `i` for Euler characteristic computations.
+-- total
 
 --| instance ComplexShape.eulerCharSignsUpInt : (ComplexShape.up ℤ).EulerCharSigns
 
@@ -29,6 +30,11 @@ open WellDefined
 --|    (X : CategoryTheory.GradedObject ι (ModuleCat R)) : Set ι
 --|   The support of a graded object with respect to finite rank: the set of indices where the rank
 --|   is nonzero.
+-- Questionable: the docstring says "indices where the rank is nonzero", but
+-- infinite-rank indices are left out (junk `finrank = 0`).
+declare_well_defined {R : Type*} [Ring R] {ι : Type*}
+    (X : CategoryTheory.GradedObject ι (ModuleCat R)) :
+    GradedObject.finrankSupport X if ∀ i, Module.rank R (X i) < Cardinal.aleph0
 
 --| def GradedObject.eulerChar.{u_1, u_2, u_3} {R : Type u_1} [Ring R] {ι : Type u_2}
 --|    (c : ComplexShape ι) [c.EulerCharSigns]

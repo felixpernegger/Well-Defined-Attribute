@@ -55,6 +55,95 @@ of the mirror when this folder was created.
   The docstring documents `⊤ ↦ 0`.
 - `Nat.factorizationLCMLeft`, `Nat.factorizationLCMRight` ([mirror](../WellDefinedMathlib/Mathlib/Data/Nat/Factorization/Defs.lean)):
   tagged `a ≠ 0, b ≠ 0`. The docstrings document `1` if `a` or `b` is `0`.
+- `SimpleGraph.Subgraph.degree` ([mirror](../WellDefinedMathlib/Mathlib/Combinatorics/SimpleGraph/Subgraph.lean)):
+  tagged `v ∈ G'.verts`. The docstring documents `0` for vertices outside the subgraph, which
+  have no degree in it. Drop the tag to read `degree` as the number of neighbours in `G'`.
+- `SimpleGraph.Subgraph.induce` ([mirror](../WellDefinedMathlib/Mathlib/Combinatorics/SimpleGraph/Subgraph.lean)):
+  tagged `s ⊆ G'.verts`. The docstring documents the value for `s ⊄ G'.verts` (vertex set `s`,
+  edges of `G'`) instead of calling it junk; tagged as `Matroid.restrict`, because only then is
+  `G'.induce s ≤ G'` an induced subgraph of `G'`. Drop the tag to accept the documented value.
+- `Real.toNNReal` ([mirror](../WellDefinedMathlib/Mathlib/Basic/NNReal/Defs.lean)): tagged
+  `0 ≤ r`. The docstring documents the clamp to `0`, as for `ENNReal.ofReal`. Drop the tag,
+  together with those of `Nat.floor` and `ENNReal.ofReal`, if clamps should count as defined.
+- `orderOf`, `addOrderOf` ([mirror](../WellDefinedMathlib/Mathlib/GroupTheory/OrderOfElement.lean)):
+  tagged `IsOfFinOrder x` (`IsOfFinAddOrder x`). The docstrings document `0` for infinite order
+  "by convention". `0` is also the generator of `{n | x ^ n = 1}` (`orderOf_dvd_iff_pow_eq_one`
+  holds unconditionally), as `ringChar`; drop the tags to accept that reading.
+- `MeasureTheory.Measure.Subtype.measureSpace` ([mirror](../WellDefinedMathlib/Mathlib/MeasureTheory/Measure/Restrict.lean)):
+  tagged `NullMeasurableSet {x | p x} volume`. Undocumented: `volume.comap Subtype.val` is the
+  `comap` junk `0` otherwise. Questionable because the head is a (local) instance definition, so
+  obligations arise wherever it is inferred; drop the tag if instance-valued definitions should not
+  be tagged.
+- `SimpleGraph.extremalNumber` ([mirror](../WellDefinedMathlib/Mathlib/Combinatorics/SimpleGraph/Extremal/Basic.lean)):
+  tagged `H.Free (⊥ : SimpleGraph (Fin n))`. The docstring documents `0` if `H` is contained in
+  every graph on `n` vertices, where there is no `H`-free graph to maximize over. Drop the tag to
+  read it as the supremum `⊥` of no edge counts (as `SimpleGraph.maxDegree`).
+- `Matrix.specialUnitaryGroup` ([mirror](../WellDefinedMathlib/Mathlib/LinearAlgebra/UnitaryGroup.lean)):
+  tagged `IsUnit (2 : α)`, following the docstring ("only correct if 2 is invertible"). For the
+  orthogonal group this is right, but `det = 1` is the usual `SU` in every characteristic; drop
+  the tag if the caveat was only meant for `specialOrthogonalGroup`.
+- `fderivWithin` ([mirror](../WellDefinedMathlib/Mathlib/Analysis/Calculus/FDeriv/Defs.lean)):
+  no `UniqueDiffWithinAt 𝕜 s x`, as for `derivWithin`. The docstring also documents the choice of
+  `0` when it is one of several derivatives, so the derivative within `s` need not be unique.
+- `MeasureTheory.eLpNorm` ([mirror](../WellDefinedMathlib/Mathlib/MeasureTheory/Function/LpSeminorm/Defs.lean)):
+  tagged `AEStronglyMeasurable f μ`. The docstring documents `∞` for functions that are not a.e.
+  strongly measurable. The documented `eLpNorm f 0 μ = 0` is kept as the `L⁰` convention (it makes
+  `MemLp f 0 μ` mean a.e. strong measurability); add `p ≠ 0` to count it as junk.
+- `GradedObject.finrankSupport` ([mirror](../WellDefinedMathlib/Mathlib/Algebra/Homology/EulerCharacteristic.lean)):
+  tagged `∀ i, Module.rank R (X i) < ℵ₀`. The value is a set, but the docstring says "indices
+  where the rank is nonzero", and indices of infinite rank are left out (junk `finrank = 0`).
+  Drop the tag to treat it as the support of `finrank`; `eulerChar` already assumes finite ranks.
+- `LieModule.lowerCentralSeriesLast` ([mirror](../WellDefinedMathlib/Mathlib/Algebra/Lie/Nilpotent.lean)):
+  tagged `LieModule.IsNilpotent L M`. The docstring documents `⊥` for non-nilpotent modules, which
+  have no last non-trivial term (as for `nilpotencyLength`).
+- `CartanMatrix.dₙ` ([mirror](../WellDefinedMathlib/Mathlib/Algebra/Lie/SerreConstruction.lean)):
+  tagged `4 ≤ n`, as the docstring requires. `D 2` and `D 3` still give `so(4)` and `so(6)`, and
+  only `D 1 = A 1` gives `sl₂` instead of `so(2)`; the honest condition would be `n ≠ 1`.
+- `SimplexCategoryGenRel.standardσ` ([mirror](../WellDefinedMathlib/Mathlib/AlgebraicTopology/SimplexCategory/GeneratorsRelations/NormalForms.lean)):
+  tagged `IsAdmissible m₂ L`. The docstring says it is "intended to behave well only when the list
+  is admissible". Only out-of-range entries are junk (`Fin.ofNat` wraps them); unsorted in-range
+  lists still give an honest composite, so admissibility is stronger than needed.
+- `Real.rpow` ([mirror](../WellDefinedMathlib/Mathlib/Analysis/SpecialFunctions/Pow/Real.lean)):
+  tagged `0 ≤ x, x = 0 → 0 ≤ y`, as the existing tag of `x ^ y`. The docstring documents
+  `0 ^ y = 0` for `y < 0` and calls negative bases "somewhat arbitrary".
+- `Matroid.restrictIndepMatroid` ([mirror](../WellDefinedMathlib/Mathlib/Combinatorics/Matroid/Minor/Restrict.lean)):
+  tagged `R ⊆ M.E`, as `Matroid.restrict`, which is built from it. The docstring describes the value
+  for any `R`, but the honest restriction only makes sense for `R ⊆ M.E`.
+- `List.getI` ([mirror](../WellDefinedMathlib/Mathlib/Data/List/Defs.lean)): tagged
+  `n < l.length`. The docstring documents `default` out of bounds (as `headI`).
+- `List.getLastI` ([mirror](../WellDefinedMathlib/Mathlib/Data/List/Defs.lean)): tagged
+  `l ≠ []`. The docstring documents `default` for `[]` (as `headI`).
+- `List.takeI` ([mirror](../WellDefinedMathlib/Mathlib/Data/List/Defs.lean)): tagged
+  `n ≤ l.length`. The docstring documents padding with `default`. Padding may be the point of
+  `takeI`; drop the tag to accept it.
+- `ZMod.val` ([mirror](../WellDefinedMathlib/Mathlib/Data/ZMod/Basic.lean)): tagged `n ≠ 0`.
+  The docstring documents `Int.natAbs` on `ZMod 0 = ℤ`, which does not represent negative
+  classes. Most uses carry `[NeZero n]`; drop the tag if `natAbs` counts as an honest value.
+- `ArithmeticFunction.eulerProduct` ([mirror](../WellDefinedMathlib/Mathlib/NumberTheory/ArithmeticFunction/LFunction.lean)):
+  tagged with the hypothesis of `tendsTo_eulerProduct_of_tendsTo` (`f i n` is eventually
+  `(1 : ArithmeticFunction R) n` along `cofinite`, for every `n`). The value is a `tprod`, junk `1`
+  when not multipliable; the condition is sufficient but not necessary. Replace it by
+  multipliability if the (local) topology can be named.
+- `Nat.Deficient` ([mirror](../WellDefinedMathlib/Mathlib/NumberTheory/FactorisationProperties.lean)):
+  tagged `n ≠ 0` as `Nat.Abundant`. `Nat.Deficient 0` is false, not junk; same open design
+  question as for `Nat.Pseudoperfect`, `Nat.Abundant`, `Nat.Weird`.
+- `Ordinal.nfpFamily` ([mirror](../WellDefinedMathlib/Mathlib/SetTheory/Ordinal/FixedPoint.lean)):
+  tagged `∀ i, IsNormal (f i)` and boundedness of the reachable values. The docstring documents
+  the supremum for any family; normality is added for consistency with `nfp`. Drop it to keep
+  only the boundedness (the `iSup` junk).
+- `Ordinal.derivFamily` ([mirror](../WellDefinedMathlib/Mathlib/SetTheory/Ordinal/FixedPoint.lean)):
+  tagged as `nfpFamily` (normality and boundedness for every starting point). The docstring says
+  it is defined for all functions satisfying its recursion equations.
+- `UniformSpace.Completion.extension` ([mirror](../WellDefinedMathlib/Mathlib/Topology/UniformSpace/Completion.lean)):
+  the docstring documents an arbitrary constant for non-uniformly continuous `f`. Adds
+  `CompleteSpace β` as for `CauchyFilter.extend` (without it the extension is a junk
+  `limUnder`); `T0Space β` is left out. `extension₂` is tagged the same way (without a separate
+  entry).
+- `ContinuousLinearMap.inCoordinates` ([mirror](../WellDefinedMathlib/Mathlib/Topology/VectorBundle/Basic.lean)):
+  tagged `x ∈ (trivializationAt F E x₀).baseSet, y ∈ (trivializationAt F' E' y₀).baseSet`. The
+  docstring says it is defined everywhere on purpose (hom-bundles of pulled back bundles), but
+  outside the base sets it composes with the junk `0` of `continuousLinearMapAt`/`symmL`. Drop the
+  tag if the "defined everywhere" convention is accepted (then also for `inTangentCoordinates`).
 
 ## Extra hypotheses (stronger than the documented junk)
 

@@ -1,7 +1,9 @@
 import Mathlib.Topology.ContinuousMap.Interval
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+import WellDefinedMathlib.Mathlib.Data.Finset.Max
 import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
+import WellDefinedMathlib.Mathlib.Data.PNat.Notation
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
 import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
@@ -20,20 +22,24 @@ open WellDefined
 --| def ContinuousMap.IccInclusionLeft.{u_1} {α : Type u_1} [LinearOrder α]
 --|    [TopologicalSpace α] {a b c : α} [Fact (b ≤ c)] : C(↑(Set.Icc a b), ↑(Set.Icc a c))
 --|   The embedding into an interval from a sub-interval lying on the left, as a `ContinuousMap`.
+-- total
 
 --| def ContinuousMap.IccInclusionRight.{u_1} {α : Type u_1} [LinearOrder α]
 --|    [TopologicalSpace α] {a b c : α} [Fact (a ≤ b)] : C(↑(Set.Icc b c), ↑(Set.Icc a c))
 --|   The embedding into an interval from a sub-interval lying on the right, as a `ContinuousMap`.
+-- total
 
 --| def ContinuousMap.projIccCM.{u_1} {α : Type u_1} [LinearOrder α] [TopologicalSpace α]
 --|    [OrderTopology α] {a b : α} [Fact (a ≤ b)] : C(α, ↑(Set.Icc a b))
 --|   The map `projIcc` from `α` onto an interval in `α`, as a `ContinuousMap`.
+-- total
 
 --| def ContinuousMap.IccExtendCM.{u_1, u_2} {α : Type u_1} [LinearOrder α]
 --|    [TopologicalSpace α] [OrderTopology α] {a b : α} [Fact (a ≤ b)] {E : Type u_2}
 --|    [TopologicalSpace E] : C(C(↑(Set.Icc a b), E), C(α, E))
 --|   The extension operation from continuous maps on an interval to continuous maps on the whole
 --|   type, as a `ContinuousMap`.
+-- total
 
 --| def ContinuousMap.concat.{u_1, u_2} {α : Type u_1} [LinearOrder α] [TopologicalSpace α]
 --|    [OrderTopology α] {a b c : α} [Fact (a ≤ b)] [Fact (b ≤ c)] {E : Type u_2}
@@ -52,5 +58,6 @@ declare_well_defined {α : Type*} [LinearOrder α] [TopologicalSpace α] [OrderT
 --|    [TopologicalSpace E] : C({ fg // fg.1 ⊤ = fg.2 ⊥ }, C(↑(Set.Icc a c), E))
 --|   The concatenation of compatible pairs of continuous maps on adjacent intervals, defined as a
 --|   `ContinuousMap` on a subtype of the product.
+-- total
 
 /-! ## Tags of operations not declared in this module -/

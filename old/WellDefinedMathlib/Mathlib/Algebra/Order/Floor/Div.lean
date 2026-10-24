@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Order.Floor.Div
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
+import WellDefinedMathlib.Mathlib.Data.Finset.Max
 import WellDefinedMathlib.Mathlib.Data.Fintype.Card
 
 /-!

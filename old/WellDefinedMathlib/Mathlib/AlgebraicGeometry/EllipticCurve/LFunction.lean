@@ -2,7 +2,7 @@ import Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import WellDefinedMathlib.Mathlib.NumberTheory.ArithmeticFunction.LFunction
 import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Inertia
 import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Ramification
@@ -33,11 +33,19 @@ declare_well_defined (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationR
 --|    [IsDiscreteValuationRing R] {K : Type u_2} [Field K] [Algebra R K]
 --|    [IsFractionRing R K] (W : WeierstrassCurve K) : PowerSeries ℤ
 --|   The local power series associated to a Weierstrass curve over a nonarchimedean local field.
+-- Inherits the junk `q = Nat.card κ = 0` of `localPolynomial` for infinite residue fields.
+declare_well_defined (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K : Type*}
+    [Field K] [Algebra R K] [IsFractionRing R K] (W : WeierstrassCurve K) :
+    W.localPowerSeries R if Finite (IsLocalRing.ResidueField R)
 
 --| def WeierstrassCurve.localEulerFactor.{u_1, u_2} (R : Type u_1) [CommRing R] [IsDomain R]
 --|    [IsDiscreteValuationRing R] {K : Type u_2} [Field K] [Algebra R K]
 --|    [IsFractionRing R K] (W : WeierstrassCurve K) : ArithmeticFunction ℤ
 --|   The local Euler factor associated to a Weierstrass curve over a nonarchimedean local field.
+-- `ofPowerSeries q` needs `1 < q`, and `q = Nat.card κ` is junk for infinite residue fields.
+declare_well_defined (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K : Type*}
+    [Field K] [Algebra R K] [IsFractionRing R K] (W : WeierstrassCurve K) (n : ℕ) :
+    W.localEulerFactor R n if Finite (IsLocalRing.ResidueField R)
 
 --| def WeierstrassCurve.LFunction.{u_1} {K : Type u_1} [Field K] [NumberField K]
 --|    (W : WeierstrassCurve K) : ArithmeticFunction ℤ
@@ -49,9 +57,15 @@ declare_well_defined (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationR
 --|   * `fₚ = 1 - aₚ T + ‖p‖ T ^ 2` where `aₚ = ‖p‖ + 1 - |W(κ_p)|` if `W` has good reduction at
 --|   `p`,
 --|   …
+-- The residue fields of a number field are finite.
+-- total
 
 --| def WeierstrassCurve.LSeries.{u_1} {K : Type u_1} [Field K] [NumberField K]
 --|    (W : WeierstrassCurve K) (s : ℂ) : ℂ
 --|   The L-series of a Weierstrass curve over a number field.
+-- `LSeries` is a `tsum`: `0` where the Dirichlet series does not converge (no analytic
+-- continuation).
+declare_well_defined {K : Type*} [Field K] [NumberField K] (W : WeierstrassCurve K) (s : ℂ) :
+    W.LSeries s if LSeriesSummable (fun n ↦ (W.LFunction n : ℂ)) s
 
 /-! ## Tags of operations not declared in this module -/

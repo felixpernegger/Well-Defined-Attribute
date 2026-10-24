@@ -1,7 +1,7 @@
 import Mathlib.Data.Fin.VecNotation
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.Nat.Find
-import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
+import WellDefinedMathlib.Mathlib.Order.SymmDiff
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Fin.VecNotation`

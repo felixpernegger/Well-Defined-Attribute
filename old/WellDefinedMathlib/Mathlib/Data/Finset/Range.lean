@@ -1,6 +1,6 @@
 import Mathlib.Data.Finset.Range
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Multiset.Defs
+import WellDefinedMathlib.Mathlib.Data.Finset.Dedup
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Range`

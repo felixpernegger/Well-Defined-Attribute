@@ -5,6 +5,7 @@ import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
 import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
 import WellDefinedMathlib.Mathlib.Data.List.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorial.Basic
+import WellDefinedMathlib.Mathlib.Data.PNat.Notation
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-!

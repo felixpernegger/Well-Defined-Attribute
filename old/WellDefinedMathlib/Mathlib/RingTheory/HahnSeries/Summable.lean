@@ -2,6 +2,8 @@ import Mathlib.RingTheory.HahnSeries.Summable
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
 import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic
+import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
 
 /-!
@@ -38,32 +40,38 @@ open WellDefined
 --|    {α : Type u_5} [PartialOrder Γ] [AddCommMonoid R]
 --|    (s : HahnSeries.SummableFamily Γ R α) (g : Γ) : α →₀ R
 --|   The coefficient function of a summable family, as a finsupp on the parameter type.
+-- total
 
 --| def HahnSeries.SummableFamily.hsum.{u_1, u_3, u_5} {Γ : Type u_1} {R : Type u_3}
 --|    {α : Type u_5} [PartialOrder Γ] [AddCommMonoid R]
 --|    (s : HahnSeries.SummableFamily Γ R α) : HahnSeries Γ R
 --|   The infinite sum of a `SummableFamily` of Hahn series.
+-- total
 
 --| def HahnSeries.SummableFamily.single.{u_1, u_3, u_7} {Γ : Type u_1} {R : Type u_3}
 --|    [PartialOrder Γ] [AddCommMonoid R] {ι : Type u_7} [DecidableEq ι] (i : ι)
 --|    (x : HahnSeries Γ R) : HahnSeries.SummableFamily Γ R ι
 --|   The summable family made of a single Hahn series.
+-- total
 
 --| def HahnSeries.SummableFamily.const.{u_1, u_3, u_7} {Γ : Type u_1} {R : Type u_3}
 --|    [PartialOrder Γ] [AddCommMonoid R] (ι : Type u_7) [Finite ι] (x : HahnSeries Γ R) :
 --|    HahnSeries.SummableFamily Γ R ι
 --|   The summable family made of a constant Hahn series.
+-- total
 
 --| def HahnSeries.SummableFamily.Equiv.{u_1, u_3, u_5, u_6} {Γ : Type u_1} {R : Type u_3}
 --|    {α : Type u_5} {β : Type u_6} [PartialOrder Γ] [AddCommMonoid R] (e : α ≃ β)
 --|    (s : HahnSeries.SummableFamily Γ R α) : HahnSeries.SummableFamily Γ R β
 --|   A summable family induced by an equivalence of the parametrizing type.
+-- total
 
 --| def HahnSeries.SummableFamily.smulFamily.{u_1, u_3, u_4, u_5} {Γ : Type u_1}
 --|    {R : Type u_3} {V : Type u_4} {α : Type u_5} [PartialOrder Γ] [AddCommMonoid R]
 --|    [AddCommMonoid V] [SMulWithZero R V] (f : α → R)
 --|    (s : HahnSeries.SummableFamily Γ V α) : HahnSeries.SummableFamily Γ V α
 --|   The summable family given by multiplying every series in a summable family by a scalar.
+-- total
 
 --| instance HahnSeries.SummableFamily.instNeg.{u_1, u_3, u_5} {Γ : Type u_1} {R : Type u_3}
 --|    {α : Type u_5} [PartialOrder Γ] [AddCommGroup R] :
@@ -84,6 +92,7 @@ open WellDefined
 --|    (s : HahnSeries.SummableFamily Γ R α) (t : HahnSeries.SummableFamily Γ' V β) :
 --|    HahnSeries.SummableFamily Γ' V (α × β)
 --|   An elementwise scalar multiplication of one summable family on another.
+-- total
 
 --| instance HahnSeries.SummableFamily.instSMul_1.{u_1, u_2, u_3, u_4, u_6} {Γ : Type u_1}
 --|    {Γ' : Type u_2} {R : Type u_3} {V : Type u_4} {β : Type u_6} [PartialOrder Γ]
@@ -101,22 +110,26 @@ open WellDefined
 --|    {α : Type u_5} [AddCommMonoid Γ] [PartialOrder Γ] [IsOrderedCancelAddMonoid Γ]
 --|    [Semiring R] : HahnSeries.SummableFamily Γ R α →ₗ[HahnSeries Γ R] HahnSeries Γ R
 --|   The summation of a `summable_family` as a `LinearMap`.
+-- total
 
 --| def HahnSeries.SummableFamily.mul.{u_1, u_3, u_5, u_6} {Γ : Type u_1} {R : Type u_3}
 --|    {α : Type u_5} {β : Type u_6} [AddCommMonoid Γ] [PartialOrder Γ]
 --|    [IsOrderedCancelAddMonoid Γ] [Semiring R] (s : HahnSeries.SummableFamily Γ R α)
 --|    (t : HahnSeries.SummableFamily Γ R β) : HahnSeries.SummableFamily Γ R (α × β)
 --|   A summable family given by pointwise multiplication of a pair of summable families.
+-- total
 
 --| def HahnSeries.SummableFamily.ofFinsupp.{u_1, u_3, u_5} {Γ : Type u_1} {R : Type u_3}
 --|    {α : Type u_5} [PartialOrder Γ] [AddCommMonoid R] (f : α →₀ HahnSeries Γ R) :
 --|    HahnSeries.SummableFamily Γ R α
 --|   A family with only finitely many nonzero elements is summable.
+-- total
 
 --| def HahnSeries.SummableFamily.embDomain.{u_1, u_3, u_5, u_6} {Γ : Type u_1} {R : Type u_3}
 --|    {α : Type u_5} {β : Type u_6} [PartialOrder Γ] [AddCommMonoid R]
 --|    (s : HahnSeries.SummableFamily Γ R α) (f : α ↪ β) : HahnSeries.SummableFamily Γ R β
 --|   A summable family can be reindexed by an embedding without changing its sum.
+-- total
 
 --| def HahnSeries.SummableFamily.powers.{u_1, u_3} {Γ : Type u_1} {R : Type u_3}
 --|    [AddCommMonoid Γ] [LinearOrder Γ] [IsOrderedCancelAddMonoid Γ] [CommRing R]
@@ -132,6 +145,7 @@ declare_well_defined {Γ R : Type*} [AddCommMonoid Γ] [LinearOrder Γ] [IsOrder
 --|    {x : HahnSeries Γ R} (h : 0 < (x - 1).orderTop) :
 --|    ↥(HahnSeries.orderTopSubOnePos Γ R)
 --|   Make an element of `orderTopSubOnePos`
+-- total
 
 --| instance HahnSeries.instDivInvMonoid.{u_1, u_3} {Γ : Type u_1} {R : Type u_3} [AddCommGroup Γ]
 --|    [LinearOrder Γ] [IsOrderedAddMonoid Γ] [Field R] : DivInvMonoid (HahnSeries Γ R)

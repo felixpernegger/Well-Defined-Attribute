@@ -4,6 +4,7 @@ import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
 import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
 import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 import WellDefinedMathlib.Mathlib.Data.Set.Card
+import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
@@ -23,6 +24,11 @@ open WellDefined
 --|   `logSeries 𝕂 𝔸` is the `FormalMultilinearSeries` whose `n`-th term is the map `(xᵢ) : 𝔸ⁿ ↦
 --|   ((-1) ^ (n + 1) / n : 𝕂) • ∏ xᵢ`; its `0`-th term is `0` since `1 / 0 = 0`. The corresponding
 --|   sum evaluated at `x - 1` is the logarithm `NormedSpace.log x`.
+-- The `0`-th term `0` is honest (documented), but `(-1) ^ (n + 1) / n` is junk once `n`
+-- vanishes in `𝕂` for some `n ≠ 0`.
+declare_well_defined (𝕂 𝔸 : Type*) [Field 𝕂] [Ring 𝔸] [Algebra 𝕂 𝔸] [TopologicalSpace 𝔸]
+    [IsTopologicalRing 𝔸] :
+    NormedSpace.logSeries 𝕂 𝔸 if CharZero 𝕂
 
 --| def NormedSpace.log.{u_3} {𝔸 : Type u_3} [Ring 𝔸] [TopologicalSpace 𝔸]
 --|    [IsTopologicalRing 𝔸] (x : 𝔸) : 𝔸

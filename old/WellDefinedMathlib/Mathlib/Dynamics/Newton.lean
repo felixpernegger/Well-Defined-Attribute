@@ -5,6 +5,7 @@ import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
 import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 import WellDefinedMathlib.Mathlib.Data.Set.Card
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Defs
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
 
 /-!

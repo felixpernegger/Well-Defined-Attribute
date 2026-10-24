@@ -1,15 +1,17 @@
 import Mathlib.Algebra.Lie.Nilpotent
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
+import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Basic
 import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Defs
 import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
+import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Lie.Nilpotent`
@@ -32,11 +34,13 @@ open WellDefined
 --|   series of a Lie submodule, regarded as a Lie module in its own right, since it provides a
 --|   type-theoretic expression of the fact that the terms of the Lie submodule's lower central
 --|   …
+-- total
 
 --| def LieModule.lowerCentralSeries.{u, v, w} (R : Type u) (L : Type v) (M : Type w)
 --|    [CommRing R] [LieRing L] [LieAlgebra R L] [AddCommGroup M] [Module R M]
 --|    [LieRingModule L M] (k : ℕ) : LieSubmodule R L M
 --|   The lower central series of Lie submodules of a Lie module.
+-- total
 
 --| def LieModule.nilpotencyLength.{v, w} (L : Type v) (M : Type w) [LieRing L]
 --|    [AddCommGroup M] [LieRingModule L M] : ℕ
@@ -54,6 +58,11 @@ declare_well_defined (L M : Type*) [LieRing L] [AddCommGroup M] [LieRingModule L
 --|   ⊥`, this is the `k-1`th term in the lower central series (the last non-trivial term).
 --|
 --|   For a trivial or non-nilpotent module, this is the bottom submodule, `⊥`.
+-- Questionable: `⊥` for non-nilpotent modules is documented, but there
+-- is no last non-trivial term then (as for `nilpotencyLength`).
+declare_well_defined (R L M : Type*) [CommRing R] [LieRing L] [LieAlgebra R L] [AddCommGroup M]
+    [Module R M] [LieRingModule L M] :
+    LieModule.lowerCentralSeriesLast R L M if LieModule.IsNilpotent L M
 
 --| def LieSubmodule.ucs.{u, v, w} {R : Type u} {L : Type v} {M : Type w} [CommRing R]
 --|    [LieRing L] [LieAlgebra R L] [AddCommGroup M] [Module R M] [LieRingModule L M]
@@ -61,15 +70,19 @@ declare_well_defined (L M : Type*) [LieRing L] [AddCommGroup M] [LieRingModule L
 --|   The upper (aka ascending) central series.
 --|
 --|   See also `LieSubmodule.lcs`.
+-- total
 
 --| def LieModule.maxNilpotentSubmodule.{u, v, w} (R : Type u) (L : Type v) (M : Type w)
 --|    [CommRing R] [LieRing L] [AddCommGroup M] [Module R M] [LieRingModule L M] :
 --|    LieSubmodule R L M
 --|   The max nilpotent submodule is the `sSup` of all nilpotent submodules.
+-- Documented as the `sSup` of all nilpotent submodules.
+-- total
 
 --| abbrev LieRing.IsNilpotent.{v} (L : Type v) [LieRing L] : Prop
 --|   We say a Lie ring is nilpotent when it is nilpotent as a Lie module over itself via the
 --|   adjoint representation.
+-- total
 
 --| def LieIdeal.lcs.{u_1, u_2, u_3} {R : Type u_1} {L : Type u_2} [CommRing R] [LieRing L]
 --|    [LieAlgebra R L] (I : LieIdeal R L) (M : Type u_3) [AddCommGroup M] [Module R M]
@@ -80,10 +93,13 @@ declare_well_defined (L M : Type*) [LieRing L] [AddCommGroup M] [LieRingModule L
 --|   `L`-module, rather than just as an `I`-module.
 --|
 --|   See also `LieIdeal.coe_lcs_eq`.
+-- total
 
 --| def LieAlgebra.maxNilpotentIdeal.{u, v} (R : Type u) (L : Type v) [CommRing R] [LieRing L]
 --|    [LieAlgebra R L] : LieSubmodule R L L
 --|   The max nilpotent ideal of a Lie algebra. It is defined as the max nilpotent Lie submodule of
 --|   `L` under the adjoint action.
+-- Documented as `maxNilpotentSubmodule R L L`.
+-- total
 
 /-! ## Tags of operations not declared in this module -/

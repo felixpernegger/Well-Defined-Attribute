@@ -17,6 +17,10 @@ open WellDefined
 --| def Matroid.restrictIndepMatroid.{u_1} {α : Type u_1} (M : Matroid α) (R : Set α) :
 --|    IndepMatroid α
 --|   The `IndepMatroid` whose independent sets are the independent subsets of `R`.
+-- Questionable: as `Matroid.restrict` (built from it): the value for
+-- `R ⊄ M.E` (extra loops) is described, but the honest restriction needs `R ⊆ M.E`.
+declare_well_defined {α : Type*} (M : Matroid α) (R : Set α) :
+    M.restrictIndepMatroid R if R ⊆ M.E
 
 --| def Matroid.restrict.{u_1} {α : Type u_1} (M : Matroid α) (R : Set α) : Matroid α
 --|   Change the ground set of a matroid to some `R : Set α`. The independent sets of the
@@ -28,9 +32,11 @@ declare_well_defined {α : Type*} (M : Matroid α) (R : Set α) : M.restrict R i
 
 --| def Matroid.IsRestriction.{u_1} {α : Type u_1} (N M : Matroid α) : Prop
 --|   `Restriction N M` means that `N = M ↾ R` for some subset `R` of `M.E`
+-- total
 
 --| def Matroid.IsStrictRestriction.{u_1} {α : Type u_1} (N M : Matroid α) : Prop
 --|   `IsStrictRestriction N M` means that `N = M ↾ R` for some strict subset `R` of `M.E`
+-- total
 
 --| instance Matroid.instCoeOutMatroidᵣ.{u_2} {α : Type u_2} :
 --|    CoeOut (Matroid.Matroidᵣ α) (Matroid α)

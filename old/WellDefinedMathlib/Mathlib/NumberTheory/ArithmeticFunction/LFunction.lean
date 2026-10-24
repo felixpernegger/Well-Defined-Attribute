@@ -1,11 +1,9 @@
 import Mathlib.NumberTheory.ArithmeticFunction.LFunction
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
-import WellDefinedMathlib.Mathlib.Data.Sym.Sym2
 import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
+import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Basic
 import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
 import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
 import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
@@ -39,10 +37,16 @@ declare_well_defined {R : Type*} [CommSemiring R] (q : ℕ) :
 --|   `ArithmeticFunction R` is the topology of pointwise convergence (see `tendsto_iff`).
 --|
 --|   See `tendsTo_eulerProduct_of_tendsTo` for the outward facing `eulerProduct` API.
+-- skip: local auxiliary instance for `eulerProduct`
 
 --| def ArithmeticFunction.eulerProduct.{u_1, u_2} {ι : Type u_1} {R : Type u_2}
 --|    [CommSemiring R] (f : ι → ArithmeticFunction R) : ArithmeticFunction R
 --|   The Euler product of a family of arithmetic functions. Defined as a `tprod`, but see
 --|   `tendsTo_eulerProduct_of_tendsTo` for the outward facing `eulerProduct` API.
+-- Questionable: a `tprod` (junk `1` if not multipliable); the condition
+-- is the hypothesis of `tendsTo_eulerProduct_of_tendsTo`, sufficient but not necessary.
+declare_well_defined {ι R : Type*} [CommSemiring R] (f : ι → ArithmeticFunction R) (n : ℕ) :
+  ArithmeticFunction.eulerProduct f n if
+    ∀ m, ∀ᶠ i in Filter.cofinite, f i m = (1 : ArithmeticFunction R) m
 
 /-! ## Tags of operations not declared in this module -/

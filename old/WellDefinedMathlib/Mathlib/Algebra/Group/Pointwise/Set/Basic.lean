@@ -1,6 +1,6 @@
 import Mathlib.Algebra.Group.Pointwise.Set.Basic
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
+import WellDefinedMathlib.Mathlib.Order.SymmDiff
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Group.Pointwise.Set.Basic`

@@ -1,6 +1,8 @@
 import Mathlib.NumberTheory.FactorisationProperties
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+import WellDefinedMathlib.Mathlib.Data.Finset.Max
+import WellDefinedMathlib.Mathlib.Data.PNat.Notation
 import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
 
 /-!
@@ -20,6 +22,9 @@ declare_well_defined (n : ℕ) : Nat.Abundant n if n ≠ 0
 
 --| def Nat.Deficient (n : ℕ) : Prop
 --|   `n : ℕ` is _deficient_ if the sum of the proper divisors of `n` is less than `n`.
+-- Questionable: as `Nat.Abundant`: `properDivisors 0 = ∅`; `Nat.Deficient 0` is
+-- false, not junk (open design question for predicates).
+declare_well_defined (n : ℕ) : Nat.Deficient n if n ≠ 0
 
 --| def Nat.Pseudoperfect (n : ℕ) : Prop
 --|   A positive natural number `n` is _pseudoperfect_ if there exists a subset of the proper
@@ -35,5 +40,7 @@ declare_well_defined (n : ℕ) : Nat.Weird n if n ≠ 0
 
 --| def Nat.abundancyIndex (n : ℕ) : ℚ
 --|   `abundancyIndex n` is the sum of the divisors of `n` divided by `n`.
+-- `abundancyIndex 0 = 0 / 0 = 0`.
+declare_well_defined (n : ℕ) : Nat.abundancyIndex n if n ≠ 0
 
 /-! ## Tags of operations not declared in this module -/

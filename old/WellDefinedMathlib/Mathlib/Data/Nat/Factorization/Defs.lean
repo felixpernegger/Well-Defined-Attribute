@@ -5,7 +5,10 @@ import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
 import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
 import WellDefinedMathlib.Mathlib.Data.ENat.Basic
+import WellDefinedMathlib.Mathlib.Data.Finset.Max
+import WellDefinedMathlib.Mathlib.Data.Finset.Prod
 import WellDefinedMathlib.Mathlib.Data.Nat.PrimeFin
+import WellDefinedMathlib.Mathlib.Data.PNat.Notation
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-!

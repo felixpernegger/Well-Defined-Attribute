@@ -1,16 +1,17 @@
 import Mathlib.AlgebraicGeometry.OrderOfVanishing
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
+import WellDefinedMathlib.Mathlib.Basic.NNReal.Defs
 import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Circuit
+import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
 import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Totient
-import WellDefinedMathlib.Mathlib.Data.Sym.Sym2
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
+import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Basic
+import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
 import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
@@ -29,6 +30,8 @@ open WellDefined
 --|    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] (z : ↥X)
 --|    (hz : Order.coheight z = 1) : ↑X.functionField →*₀ WithZero (Multiplicative ℤ)
 --|   Order of vanishing on a locally Noetherian integral scheme as a monoid with zero hom to `ℤᵐ⁰`.
+-- The proof argument guards `coheight z = 1`; `0 ↦ 0` in `ℤᵐ⁰` is honest.
+-- total
 
 --| def AlgebraicGeometry.Scheme.ord.{u} {X : AlgebraicGeometry.Scheme}
 --|    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]

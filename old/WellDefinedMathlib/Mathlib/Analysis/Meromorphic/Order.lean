@@ -1,8 +1,8 @@
 import Mathlib.Analysis.Meromorphic.Order
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
 import WellDefinedMathlib.Mathlib.Analysis.Analytic.Order
-import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
+import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
+import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Restrict
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Meromorphic.Order`

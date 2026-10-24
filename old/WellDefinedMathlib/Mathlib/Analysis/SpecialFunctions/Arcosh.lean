@@ -21,8 +21,10 @@ declare_well_defined (x : ℝ) : Real.arcosh x if 1 ≤ x
 
 --| def Real.coshPartialEquiv : PartialEquiv ℝ ℝ
 --|   `Real.cosh` as a `PartialEquiv` from $[0, ∞)$ to $[1, ∞)$.
+-- total
 
 --| def Real.coshOpenPartialHomeomorph : OpenPartialHomeomorph ℝ ℝ
 --|   `Real.cosh` as an `OpenPartialHomeomorph` from $(0, ∞)$ to $(1, ∞)$.
+-- total
 
 /-! ## Tags of operations not declared in this module -/

@@ -14,6 +14,7 @@ open WellDefined
 
 --| def Matroid.IsCircuit.{u_1} {α : Type u_1} (M : Matroid α) (x : Set α) : Prop
 --|   `M.IsCircuit C` means that `C` is a minimal dependent set in `M`.
+-- total
 
 --| def Matroid.fundCircuit.{u_1} {α : Type u_1} (M : Matroid α) (e : α) (I : Set α) : Set α
 --|   For an independent set `I` and some `e ∈ M.closure I \ I`, `M.fundCircuit e I` is the unique
@@ -26,6 +27,7 @@ declare_well_defined {α : Type*} (M : Matroid α) (e : α) (I : Set α) :
 
 --| abbrev Matroid.IsCocircuit.{u_1} {α : Type u_1} (M : Matroid α) (K : Set α) : Prop
 --|   A cocircuit is a circuit of the dual matroid, or equivalently the complement of a hyperplane.
+-- total
 
 --| def Matroid.fundCocircuit.{u_1} {α : Type u_1} (M : Matroid α) (e : α) (B : Set α) : Set α
 --|   The fundamental cocircuit for `B` and `e`: that is, the unique cocircuit `K` of `M` for which

@@ -25,15 +25,19 @@ declare_well_defined (x : ℝ) : Real.arccos x if [-1 ≤ x, x ≤ 1]
 
 --| def Real.sinPartialHomeomorph : OpenPartialHomeomorph ℝ ℝ
 --|   `Real.sin` as an `OpenPartialHomeomorph` between `(-π / 2, π / 2)` and `(-1, 1)`.
+-- total
 
 --| def Real.sinPartialEquiv : PartialEquiv ℝ ℝ
 --|   `Real.sin` and `Real.arcsin` as a (partial) equivalence from `[-(π / 2), (π / 2)]` to `[-1,
 --|   1]`
+-- total
 
 --| def Real.cosPartialHomeomorph : OpenPartialHomeomorph ℝ ℝ
 --|   `Real.cos` as an `OpenPartialHomeomorph` between `(0, π)` and `(-1, 1)`.
+-- total
 
 --| def Real.cosPartialEquiv : PartialEquiv ℝ ℝ
 --|   `Real.cos` and `Real.arccos` as a (partial) equivalence from `[0, π]` to `[-1, 1]`
+-- total
 
 /-! ## Tags of operations not declared in this module -/

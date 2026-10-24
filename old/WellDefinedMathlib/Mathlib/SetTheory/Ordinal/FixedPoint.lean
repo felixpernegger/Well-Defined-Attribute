@@ -1,11 +1,7 @@
 import Mathlib.SetTheory.Ordinal.FixedPoint
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
-import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Defs
+import WellDefinedMathlib.Mathlib.Data.Nat.Log
+import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.SetTheory.Ordinal.FixedPoint`
@@ -26,6 +22,12 @@ open WellDefined
 --|
 --|   `Ordinal.nfpFamily_fp` shows this is a fixed point, `Ordinal.le_nfpFamily` shows it's at least
 --|   `a`, and `Ordinal.nfpFamily_le_fp` shows this is the least ordinal with these properties.
+-- Questionable: documented as the supremum for any family, but it is the
+-- next common fixed point only for normal functions (as `nfp`), and the `iSup` is junk `0` for
+-- unbounded (non-small) families.
+declare_well_defined {ι : Type*} (f : ι → Ordinal → Ordinal) (a : Ordinal) :
+  Ordinal.nfpFamily f a if
+    [∀ i, Order.IsNormal (f i), BddAbove (Set.range fun l : List ι => List.foldr f a l)]
 
 --| def Ordinal.derivFamily.{u, u_1} {ι : Type u_1} (f : ι → Ordinal.{u} → Ordinal.{u})
 --|    (o : Ordinal.{u}) : Ordinal.{u}
@@ -33,6 +35,12 @@ open WellDefined
 --|
 --|   This is defined for all functions such that `Ordinal.derivFamily_zero`,
 --|   `Ordinal.derivFamily_add_one`, and `Ordinal.derivFamily_limit` are satisfied.
+-- Questionable: documented for all functions via its recursion equations,
+-- but it enumerates common fixed points only for normal functions (as `deriv`), and it uses the
+-- `nfpFamily`, which is junk for unbounded families.
+declare_well_defined {ι : Type*} (f : ι → Ordinal → Ordinal) (o : Ordinal) :
+  Ordinal.derivFamily f o if
+    [∀ i, Order.IsNormal (f i), ∀ a, BddAbove (Set.range fun l : List ι => List.foldr f a l)]
 
 --| def Ordinal.nfp.{u_1} (f : Ordinal.{u_1} → Ordinal.{u_1}) : Ordinal.{u_1} → Ordinal.{u_1}
 --|   The next fixed point function, the least fixed point of the normal function `f`, at least `a`.

@@ -1,10 +1,12 @@
 import Mathlib.Analysis.Real.Sqrt
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic
+import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 import WellDefinedMathlib.Mathlib.Data.EReal.Basic
 import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
 import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
 import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
+import WellDefinedMathlib.Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Real.Sqrt`

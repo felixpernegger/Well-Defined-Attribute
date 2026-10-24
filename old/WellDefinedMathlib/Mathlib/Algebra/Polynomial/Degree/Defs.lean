@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Polynomial.Degree.Defs
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
+import WellDefinedMathlib.Mathlib.Order.Filter.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Polynomial.Degree.Defs`

@@ -3,6 +3,7 @@ import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.Finset.Card
 import WellDefinedMathlib.Mathlib.Data.Nat.Find
 import WellDefinedMathlib.Mathlib.Order.SetNotation
+import WellDefinedMathlib.Mathlib.Order.TypeTags
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Lattice.Fold`

@@ -4,8 +4,11 @@ import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
 import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
 import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
+import WellDefinedMathlib.Mathlib.Data.Finset.Max
 import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
+import WellDefinedMathlib.Mathlib.Data.Finset.Prod
 import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+import WellDefinedMathlib.Mathlib.Data.PNat.Notation
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-!
@@ -23,10 +26,12 @@ open WellDefined
 --|    (hl : SimplexCategoryGenRel.IsAdmissible m L) (k : ℕ) (hK : k < L.length) :
 --|    Fin (m + k + 1)
 --|   An element of an `m`-admissible list, as an element of the appropriate `Fin`
+-- total
 
 --| def SimplexCategoryGenRel.IsAdmissible.head {m a : ℕ} {L : List ℕ}
 --|    (hl : SimplexCategoryGenRel.IsAdmissible m (a :: L)) : Fin (m + 1)
 --|   The head of an `m`-admissible list.
+-- total
 
 --| def SimplexCategoryGenRel.simplicialInsert (a : ℕ) : List ℕ → List ℕ
 --|   The construction `simplicialInsert` describes inserting an element in a list of integer and
@@ -37,12 +42,18 @@ open WellDefined
 --|
 --|   This is similar in nature to `List.orderedInsert`, but note that we increment one of the
 --|   element every time we perform an exchange, making it a different construction.
+-- total
 
 --| def SimplexCategoryGenRel.standardσ (L : List ℕ) {m₁ m₂ : ℕ} (h : m₂ + L.length = m₁) :
 --|    SimplexCategoryGenRel.mk m₁ ⟶ SimplexCategoryGenRel.mk m₂
 --|   Given a sequence `L = [ i 0, ..., i b ]`, `standardσ m L` i is the morphism `σ (i b) ≫ … ≫ σ
 --|   (i 0)`. The construction is provided for any list of natural numbers, but it is intended to
 --|   behave well only when the list is admissible.
+-- Questionable: the docstring says it is "intended to behave well only when
+-- the list is admissible". Out-of-range entries wrap around (`Fin.ofNat`); unsorted in-range lists
+-- still give an honest composite.
+declare_well_defined (L : List ℕ) {m₁ m₂ : ℕ} (h : m₂ + L.length = m₁) :
+    SimplexCategoryGenRel.standardσ L h if SimplexCategoryGenRel.IsAdmissible m₂ L
 
 --| def SimplexCategoryGenRel.simplicialEvalσ (L : List ℕ) : ℕ → ℕ
 --|   `simplicialEvalσ` is a lift to ℕ of `(toSimplexCategory.map (standardσ m L _ _)).toOrderHom`.

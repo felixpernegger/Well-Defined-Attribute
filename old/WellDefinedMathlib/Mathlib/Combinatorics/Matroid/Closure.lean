@@ -17,6 +17,7 @@ open WellDefined
 --|   The property of being a flat gives rise to a `ClosureOperator` on the subsets of `M.E`, in
 --|   which the `IsClosed` sets correspond to flats. (We can't define such an operator on all of
 --|   `Set α`, since this would incorrectly force `univ` to always be a flat.)
+-- total
 
 --| def Matroid.closure.{u_2} {α : Type u_2} (M : Matroid α) (X : Set α) : Set α
 --|   The closure of `X ⊆ M.E` is the intersection of all the flats of `M` containing `X`. A set `X`

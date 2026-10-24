@@ -1,9 +1,6 @@
 import Mathlib.Data.Sym.Sym2
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Multiset.Defs
-import WellDefinedMathlib.Mathlib.Data.Finset.Card
-import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Basic
-import WellDefinedMathlib.Mathlib.Order.SetNotation
+import WellDefinedMathlib.Mathlib.Data.Finset.Prod
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Sym.Sym2`

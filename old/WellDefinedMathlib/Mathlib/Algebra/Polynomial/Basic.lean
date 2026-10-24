@@ -2,6 +2,8 @@ import Mathlib.Algebra.Polynomial.Basic
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
 import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic
+import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
 
 /-!

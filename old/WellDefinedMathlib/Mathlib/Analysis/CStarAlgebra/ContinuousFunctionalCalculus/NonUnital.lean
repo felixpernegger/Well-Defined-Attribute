@@ -26,6 +26,7 @@ open WellDefined
 --|
 --|   While `NonUnitalContinuousFunctionalCalculus` is stated in terms of these homomorphisms, in
 --|   practice the user should instead prefer `cfcₙ` over `cfcₙHom`.
+-- total
 
 --| def cfcₙL.{u_1, u_2} {R : Type u_1} {A : Type u_2} {p : A → Prop} [CommSemiring R]
 --|    [Nontrivial R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
@@ -34,6 +35,7 @@ open WellDefined
 --|    [instCFCₙ : NonUnitalContinuousFunctionalCalculus R A p] {a : A} (ha : p a) :
 --|    ContinuousMapZero (↑(quasispectrum R a)) R →L[R] A
 --|   `cfcₙHom` bundled as a continuous linear map.
+-- total
 
 --| def cfcₙ.{u_3, u_4} {R : Type u_3} {A : Type u_4} {p : A → Prop} [CommSemiring R]
 --|    [Nontrivial R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
@@ -67,6 +69,7 @@ declare_well_defined {R A : Type*} {p : A → Prop} [CommSemiring R] [Nontrivial
 --|   multiple distinct elements, with the added constraint that `cfcₙ` does not suffice. This can
 --|   occur, for example, if it is necessary to use uniqueness of this continuous functional
 --|   calculus. A practical example can be found in the proof of `CFC.posPart_negPart_unique`.
+-- total
 
 --| def cfcₙHom_of_cfcHom.{u_1, u_2} (R : Type u_1) {A : Type u_2} {p : A → Prop}
 --|    [Semifield R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
@@ -77,5 +80,6 @@ declare_well_defined {R A : Type*} {p : A → Prop} [CommSemiring R] [Nontrivial
 --|   functions that map zero to zero. This is an auxiliary definition and is not intended for use
 --|   outside this file. The equality between the non-unital and unital calculi in this case is
 --|   encoded in the lemma `cfcₙ_eq_cfc`.
+-- skip: auxiliary definition (docstring: not intended for use outside this file)
 
 /-! ## Tags of operations not declared in this module -/

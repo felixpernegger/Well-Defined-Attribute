@@ -1,5 +1,6 @@
 import Mathlib.RingTheory.Nilpotent.Defs
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Data.Finset.Max
 import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
@@ -23,5 +24,6 @@ declare_well_defined {R : Type*} [Zero R] [Pow R ℕ] (x : R) :
 --| def IsRadical.{u_1} {R : Type u_1} [Dvd R] [Pow R ℕ] (y : R) : Prop
 --|   An element `y` in a monoid is radical if for any element `x`, `y` divides `x` whenever it
 --|   divides a power of `x`.
+-- total
 
 /-! ## Tags of operations not declared in this module -/

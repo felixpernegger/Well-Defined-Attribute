@@ -1,17 +1,17 @@
 import Mathlib.Algebra.Order.Ring.StandardPart
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Basic
 import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Class
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
 import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
+import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
 import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
-import WellDefinedMathlib.Mathlib.Data.Sym.Sym2
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
+import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Order.Ring.StandardPart`
@@ -27,6 +27,7 @@ open WellDefined
 --|    [IsOrderedRing K] : Type u_1
 --|   The valuation subring of elements in non-negative Archimedean classes, i.e. elements bounded
 --|   by some natural number.
+-- total
 
 --| instance ArchimedeanClass.instCommRingFiniteElement.{u_1} (K : Type u_1) [LinearOrder K]
 --|    [Field K] [IsOrderedRing K] : CommRing (ArchimedeanClass.FiniteElement K)
@@ -38,6 +39,7 @@ open WellDefined
 --|    [IsOrderedRing K] (x : K) (h : 0 ≤ ArchimedeanClass.mk x) :
 --|    ArchimedeanClass.FiniteElement K
 --|   The constructor for `FiniteElement`.
+-- total
 
 --| instance ArchimedeanClass.FiniteElement.instRatCast.{u_1} {K : Type u_1} [LinearOrder K]
 --|    [Field K] [IsOrderedRing K] : RatCast (ArchimedeanClass.FiniteElement K)
@@ -49,6 +51,7 @@ open WellDefined
 --|    [IsOrderedRing K] : Type u_1
 --|   The residue field of `FiniteElement`. This quotient inherits an order from `K`, which makes it
 --|   into a linearly ordered Archimedean field.
+-- total
 
 --| instance ArchimedeanClass.instFieldFiniteResidueField.{u_1} (K : Type u_1) [LinearOrder K]
 --|    [Field K] [IsOrderedRing K] : Field (ArchimedeanClass.FiniteResidueField K)
@@ -61,6 +64,7 @@ open WellDefined
 --|    [IsOrderedRing K] :
 --|    ArchimedeanClass.FiniteElement K →+*o ArchimedeanClass.FiniteResidueField K
 --|   The quotient map from finite elements on the field to the associated residue field.
+-- total
 
 --| def ArchimedeanClass.FiniteResidueField.ofArchimedean.{u_1, u_2} {K : Type u_1}
 --|    [LinearOrder K] [Field K] [IsOrderedRing K] {R : Type u_2} [LinearOrder R]
@@ -68,6 +72,7 @@ open WellDefined
 --|    R →+*o ArchimedeanClass.FiniteResidueField K
 --|   An embedding from an Archimedean field into `K` induces an embedding into `FiniteResidueField
 --|   K`.
+-- total
 
 --| def ArchimedeanClass.stdPart.{u_1} {K : Type u_1} [LinearOrder K] [Field K]
 --|    [IsOrderedRing K] (x : K) : ℝ

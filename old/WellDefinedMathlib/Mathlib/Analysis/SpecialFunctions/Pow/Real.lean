@@ -19,6 +19,9 @@ open WellDefined
 --|   ≠ 0`. For `x < 0`, the definition is somewhat arbitrary as it depends on the choice of a
 --|   complex determination of the logarithm. With our conventions, it is equal to `exp (y log x)
 --|   cos (π y)`.
+-- Questionable: `0 ^ y = 0` for `y < 0` is documented, and for negative bases
+-- the docstring calls the definition "somewhat arbitrary" (as `x ^ y` below).
+declare_well_defined (x y : ℝ) : Real.rpow x y if [0 ≤ x, x = 0 → 0 ≤ y]
 
 --| instance Real.instPow : Pow ℝ ℝ
 

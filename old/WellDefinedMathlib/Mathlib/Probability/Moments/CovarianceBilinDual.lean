@@ -3,12 +3,10 @@ import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital
 import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
-import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
+import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.CompProd
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
+import WellDefinedMathlib.Mathlib.RingTheory.Polynomial.Bernstein
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.Moments.CovarianceBilinDual`
@@ -48,6 +46,10 @@ declare_well_defined {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] {�
 --|    StrongDual ℝ E →L[ℝ] StrongDual ℝ E →L[ℝ] ℝ
 --|   Continuous bilinear form with value `∫ x, L₁ x * L₂ x ∂μ` on `(L₁, L₂)`. This is equal to the
 --|   covariance only if `μ` is centered.
+-- `0` if not `MemLp id 2 μ` (`uncenteredCovarianceBilinDual_of_not_memLp`), via `toLp`.
+declare_well_defined {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [NormedSpace ℝ E]
+    [OpensMeasurableSpace E] (μ : MeasureTheory.Measure E) :
+  ProbabilityTheory.uncenteredCovarianceBilinDual μ if MeasureTheory.MemLp id 2 μ
 
 --| def ProbabilityTheory.covarianceBilinDual.{u_1} {E : Type u_1} [NormedAddCommGroup E]
 --|    {mE : MeasurableSpace E} [NormedSpace ℝ E] [BorelSpace E]

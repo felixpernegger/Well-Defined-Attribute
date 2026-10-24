@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Multiset.Defs
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Multiset.Defs
+import WellDefinedMathlib.Mathlib.Data.Multiset.MapFold
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.BigOperators.Group.Multiset.Defs`

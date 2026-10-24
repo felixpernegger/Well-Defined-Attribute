@@ -17,6 +17,8 @@ open WellDefined
 --| def SimpleGraph.egirth.{u_1} {α : Type u_1} (G : SimpleGraph α) : ℕ∞
 --|   The extended girth of a simple graph is the length of its smallest cycle, or `∞` if the graph
 --|   is acyclic.
+-- `⊤` for acyclic graphs, as documented: an honest value in `ℕ∞`.
+-- total
 
 --| def SimpleGraph.girth.{u_1} {α : Type u_1} (G : SimpleGraph α) : ℕ
 --|   The girth of a simple graph is the length of its smallest cycle, or junk value `0` if the

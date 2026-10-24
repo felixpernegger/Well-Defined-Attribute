@@ -1,14 +1,16 @@
 import Mathlib.NumberTheory.NumberField.DirichletDensity
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
+import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Basic
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
 import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Circuit
+import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
 import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
-import WellDefinedMathlib.Mathlib.Data.Sym.Sym2
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
+import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.NumberField.DirichletDensity`
@@ -25,6 +27,11 @@ open WellDefined
 --|    (S : Set (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)))
 --|    (s : ℝ) : ℝ
 --|   The partial Dirichlet series $\sum_{\mathfrak p \in S} \operatorname{N} \mathfrak p^{-s}$.
+-- A `tsum`: `0` if the series diverges.
+declare_well_defined {K : Type*} [Field K] [NumberField K]
+    (S : Set (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K))) (s : ℝ) :
+  NumberField.Set.primeIdealZetaSum S s if
+    Summable fun p : S => (Ideal.absNorm p.1.asIdeal : ℝ) ^ (-s)
 
 --| def NumberField.Set.HasDirichletDensity.{u_1} {K : Type u_1} [Field K] [NumberField K]
 --|    (S : Set (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)))
@@ -32,6 +39,7 @@ open WellDefined
 --|   `S` has Dirichlet density `δ` when the ratio of the partial sum over `S` to the sum over all
 --|   nonzero prime ideals, $$ \frac{\sum_{\mathfrak p \in S} \operatorname{N} \mathfrak p^{-s}}
 --|   {\sum_{\mathfrak p} \operatorname{N} \mathfrak p^{-s}}, $$ tends to `δ` as $s \to 1^+$.
+-- total
 
 --| def NumberField.Set.dirichletDensity.{u_1} {K : Type u_1} [Field K] [NumberField K]
 --|    (S : Set (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K))) : ℝ

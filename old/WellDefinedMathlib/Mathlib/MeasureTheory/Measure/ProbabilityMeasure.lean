@@ -1,12 +1,6 @@
 import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
-import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
-import WellDefinedMathlib.Mathlib.Data.Sym.Sym2
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
-import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
+import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.ProbabilityMeasure`
@@ -22,15 +16,18 @@ open WellDefined
 --| def MeasureTheory.ProbabilityMeasure.{u_1} (Ω : Type u_1) [MeasurableSpace Ω] : Type u_1
 --|   Probability measures are defined as the subtype of measures that have the property of being
 --|   probability measures (i.e., their total mass is one).
+-- total
 
 --| def MeasureTheory.Measure.toProbabilityMeasure.{u_1} {Ω : Type u_1} [MeasurableSpace Ω]
 --|    (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] :
 --|    MeasureTheory.ProbabilityMeasure Ω
 --|   Type conversion from `Measure` to `ProbabilityMeasure`.
+-- total
 
 --| def MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] :
 --|    MeasureTheory.ProbabilityMeasure Ω → MeasureTheory.Measure Ω
 --|   Coercion from `MeasureTheory.ProbabilityMeasure Ω` to `MeasureTheory.Measure Ω`.
+-- total
 
 --| instance MeasureTheory.ProbabilityMeasure.instCoeMeasure.{u_1} {Ω : Type u_1}
 --|    [MeasurableSpace Ω] :
@@ -43,6 +40,7 @@ open WellDefined
 --|    [MeasurableSpace Ω] (μ : MeasureTheory.ProbabilityMeasure Ω) :
 --|    MeasureTheory.FiniteMeasure Ω
 --|   A probability measure can be interpreted as a finite measure.
+-- total
 
 --| instance MeasureTheory.ProbabilityMeasure.instMeasurableSpace.{u_1} {Ω : Type u_1}
 --|    [MeasurableSpace Ω] : MeasurableSpace (MeasureTheory.ProbabilityMeasure Ω)
@@ -57,6 +55,7 @@ open WellDefined
 --|      WeakDual NNReal (BoundedContinuousFunction Ω NNReal)
 --|   Probability measures yield elements of the `WeakDual` of bounded continuous nonnegative
 --|   functions via `MeasureTheory.FiniteMeasure.testAgainstNN`, i.e., integration.
+-- total
 
 --| def MeasureTheory.FiniteMeasure.normalize.{u_1} {Ω : Type u_1} [Nonempty Ω]
 --|    {m0 : MeasurableSpace Ω} (μ : MeasureTheory.FiniteMeasure Ω) :
@@ -71,5 +70,10 @@ declare_well_defined {Ω : Type*} [Nonempty Ω] [MeasurableSpace Ω]
 --|    [MeasurableSpace Ω] [MeasurableSpace Ω'] (ν : MeasureTheory.ProbabilityMeasure Ω)
 --|    (f : Ω → Ω') : MeasureTheory.ProbabilityMeasure Ω'
 --|   The push-forward of a probability measure by a measurable function.
+-- `Measure.map` is a junk Dirac measure for non-a.e.-measurable `f`; the docstring says
+-- "by a measurable function".
+declare_well_defined {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
+    (ν : MeasureTheory.ProbabilityMeasure Ω) (f : Ω → Ω') :
+  ν.map f if AEMeasurable f (ν : MeasureTheory.Measure Ω)
 
 /-! ## Tags of operations not declared in this module -/

@@ -1,6 +1,7 @@
 import Mathlib.Combinatorics.SimpleGraph.Finite
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Maps
+import WellDefinedMathlib.Mathlib.Data.Finset.Max
 import WellDefinedMathlib.Mathlib.Data.Set.Card
 
 /-!

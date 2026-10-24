@@ -1,6 +1,7 @@
 import Mathlib.Combinatorics.SimpleGraph.Metric
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Finite
+import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
+import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
 import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
 
 /-!
@@ -16,6 +17,8 @@ open WellDefined
 --| def SimpleGraph.edist.{u_1} {V : Type u_1} (G : SimpleGraph V) (u v : V) : ℕ∞
 --|   The extended distance between two vertices is the length of the shortest walk between them. It
 --|   is `⊤` if no such walk exists.
+-- `⊤` for unreachable vertices, as documented: an honest value in `ℕ∞`.
+-- total
 
 --| def SimpleGraph.dist.{u_1} {V : Type u_1} (G : SimpleGraph V) (u v : V) : ℕ
 --|   The distance between two vertices is the length of the shortest walk between them. If no such
@@ -24,5 +27,6 @@ declare_well_defined {V : Type*} (G : SimpleGraph V) (u v : V) : G.dist u v if G
 
 --| def SimpleGraph.ball.{u_1} {V : Type u_1} (G : SimpleGraph V) (c : V) (r : ℕ∞) : Set V
 --|   The open ball of radius `r` centered at the vertex `c` in the graph extended metric.
+-- total
 
 /-! ## Tags of operations not declared in this module -/

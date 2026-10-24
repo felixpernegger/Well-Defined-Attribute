@@ -23,6 +23,7 @@ open WellDefined
 --|    {s : ι → (x : M) → V x} {u : Set M} {x : M} {n : WithTop ℕ∞}
 --|    (hs : IsLocalFrameOn I F n s u) (hx : x ∈ u) : Module.Basis ι 𝕜 (V x)
 --|   Given a local frame `{s i}` on `U ∋ x`, returns the basis `{s i}` of `V x`
+-- total
 
 --| def IsLocalFrameOn.fintypeOfFiniteDimensional.{u_1, u_2, u_3, u_4, u_5, u_6, u_7}
 --|    {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
@@ -36,6 +37,7 @@ open WellDefined
 --|    (hx : x ∈ u) : Fintype ι
 --|   If `{sᵢ}` is a local frame on a vector bundle, `F` being finite-dimensional implies the
 --|   indexing set being finite.
+-- total
 
 --| def IsLocalFrameOn.coeff.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1}
 --|    [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -67,6 +69,7 @@ declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [
 --|    (b : Module.Basis ι 𝕜 F) (hx : x ∈ e.baseSet) : Module.Basis ι 𝕜 (V x)
 --|   Given a compatible local trivialisation `e` of `V` and a basis `b` of the model fiber `F`,
 --|   return the corresponding basis of `V x`.
+-- total
 
 --| def Bundle.Trivialization.localFrame.{u_1, u_4, u_5, u_6, u_7} {𝕜 : Type u_1}
 --|    [NontriviallyNormedField 𝕜] {M : Type u_4} [TopologicalSpace M] {F : Type u_5}
@@ -130,5 +133,6 @@ declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [
 --|   Coefficients of a section `s` of `V` w.r.t. the local frame `b.localFrame e i`.
 --|
 --|   If x is outside of `e.baseSet`, this returns the junk value 0.
+-- skip: deprecated alias of `localFrameCoeff`
 
 /-! ## Tags of operations not declared in this module -/

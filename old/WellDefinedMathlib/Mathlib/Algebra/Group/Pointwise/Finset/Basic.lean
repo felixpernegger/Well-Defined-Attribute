@@ -1,10 +1,9 @@
 import Mathlib.Algebra.Group.Pointwise.Finset.Basic
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Multiset.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
-import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
+import WellDefinedMathlib.Mathlib.Data.Finset.Max
+import WellDefinedMathlib.Mathlib.Data.Finset.Prod
 import WellDefinedMathlib.Mathlib.Data.Fintype.Card
-import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Group.Pointwise.Finset.Basic`

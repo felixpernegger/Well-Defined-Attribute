@@ -1,7 +1,8 @@
 import Mathlib.Order.Filter.AtTopBot.Defs
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
-import WellDefinedMathlib.Mathlib.Order.SetNotation
+import WellDefinedMathlib.Mathlib.Order.Filter.Defs
+import WellDefinedMathlib.Mathlib.Order.SymmDiff
+import WellDefinedMathlib.Mathlib.Order.TypeTags
 
 /-!
 # Well-definedness tags for `Mathlib.Order.Filter.AtTopBot.Defs`

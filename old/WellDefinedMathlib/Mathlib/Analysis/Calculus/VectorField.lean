@@ -1,8 +1,7 @@
 import Mathlib.Analysis.Calculus.VectorField
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
 import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
-import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
+import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Calculus.VectorField`

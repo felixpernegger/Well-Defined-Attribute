@@ -1,6 +1,6 @@
 import Mathlib.Basic.ENNReal.Basic
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
+import WellDefinedMathlib.Mathlib.Basic.NNReal.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Basic.ENNReal.Basic`

@@ -3,6 +3,7 @@ import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+import WellDefinedMathlib.Mathlib.NumberTheory.Harmonic.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.Harmonic.EulerMascheroni`
@@ -17,6 +18,8 @@ open WellDefined
 
 --| def Real.eulerMascheroniSeq (n : ℕ) : ℝ
 --|   The sequence with `n`-th term `harmonic n - log (n + 1)`.
+-- `eulerMascheroniSeq 0 = 0 - log 1 = 0` is the honest value.
+-- total
 
 --| def Real.eulerMascheroniSeq' (n : ℕ) : ℝ
 --|   The sequence with `n`-th term `harmonic n - log n`. We use a junk value for `n = 0`, in order
@@ -25,5 +28,7 @@ declare_well_defined (n : ℕ) : Real.eulerMascheroniSeq' n if n ≠ 0
 
 --| def Real.eulerMascheroniConstant : ℝ
 --|   The Euler-Mascheroni constant `γ`.
+-- A `limUnder` of a convergent sequence (`tendsto_eulerMascheroniSeq`).
+-- total
 
 /-! ## Tags of operations not declared in this module -/

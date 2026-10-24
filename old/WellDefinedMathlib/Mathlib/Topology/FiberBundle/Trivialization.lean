@@ -36,6 +36,7 @@ declare_well_defined {B F Z : Type*} [TopologicalSpace B] [TopologicalSpace F] {
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] {proj : Z → B}
 --|    (e : Bundle.Pretrivialization F proj) : ↑e.target → Z
 --|   Composition of inverse and coercion from the subtype of the target.
+-- total
 
 --| def Bundle.Pretrivialization.symm.{u_1, u_2, u_3} {B : Type u_1} {F : Type u_2}
 --|    {E : B → Type u_3} [TopologicalSpace B] [TopologicalSpace F]
@@ -56,6 +57,7 @@ declare_well_defined {B F : Type*} {E : B → Type*} [TopologicalSpace B] [Topol
 --|    [Nonempty (↑s → F → ↑(proj ⁻¹' s))] :
 --|    Bundle.Pretrivialization F (s.restrictPreimage proj)
 --|   The restriction of a pretrivialization to a subset of the base.
+-- total
 
 --| def Bundle.Pretrivialization.restrictPreimage.{u_1, u_2, u_4} {B : Type u_1}
 --|    {F : Type u_2} {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F]
@@ -63,24 +65,28 @@ declare_well_defined {B F : Type*} {E : B → Type*} [TopologicalSpace B] [Topol
 --|    (hs : (s ∩ e.baseSet).Nonempty) :
 --|    Bundle.Pretrivialization F (s.restrictPreimage proj)
 --|   The restriction of a pretrivialization to a set with nonempty intersection with the base set.
+-- total
 
 --| def Bundle.Pretrivialization.domExtend.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] {proj : Z → B} {s : Set B}
 --|    (e : Bundle.Pretrivialization F fun z ↦ proj ↑z) [Nonempty (Z → F)] :
 --|    Bundle.Pretrivialization F proj
 --|   Extend the total space of a pretrivialization from the preimage of a set to the whole space.
+-- total
 
 --| def Bundle.Pretrivialization.codExtend'.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] {s : Set B} (hs : IsOpen s)
 --|    {proj : Z → ↑s} (e : Bundle.Pretrivialization F proj) [Nonempty (B → F → Z)] :
 --|    Bundle.Pretrivialization F (Subtype.val ∘ proj)
 --|   Extend the base of a pretrivialization from a set to the whole space.
+-- total
 
 --| def Bundle.Pretrivialization.codExtend.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] {s : Set B} (hs : IsOpen s)
 --|    (nonempty : s.Nonempty) {proj : Z → ↑s} (e : Bundle.Pretrivialization F proj) :
 --|    Bundle.Pretrivialization F (Subtype.val ∘ proj)
 --|   Extend the base of a pretrivialization from a nonempty set to the whole space.
+-- total
 
 --| def Bundle.Trivialization.toFun'.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] {proj : Z → B}
@@ -99,6 +105,7 @@ declare_well_defined {B F Z : Type*} [TopologicalSpace B] [TopologicalSpace F] {
 --|    {proj : Z → B} [TopologicalSpace Z] (e : Bundle.Trivialization F proj) :
 --|    Bundle.Pretrivialization F proj
 --|   Natural identification as a `Pretrivialization`.
+-- total
 
 --| instance Bundle.Trivialization.instCoeFunForallProd.{u_1, u_2, u_4} {B : Type u_1}
 --|    {F : Type u_2} {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F]
@@ -114,17 +121,20 @@ declare_well_defined {B F Z : Type*} [TopologicalSpace B] [TopologicalSpace F] {
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] [TopologicalSpace Z]
 --|    (proj : Z → B) (e : Bundle.Trivialization F proj) : Z → B × F
 --|   See Note [custom simps projection]
+-- skip: custom simps projection
 
 --| def Bundle.Trivialization.Simps.symm_apply.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] [TopologicalSpace Z]
 --|    (proj : Z → B) (e : Bundle.Trivialization F proj) : B × F → Z
 --|   See Note [custom simps projection]
+-- skip: custom simps projection
 
 --| def Bundle.Trivialization.preimageHomeomorph.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] {proj : Z → B}
 --|    [TopologicalSpace Z] (e : Bundle.Trivialization F proj) {s : Set B}
 --|    (hb : s ⊆ e.baseSet) : ↑(proj ⁻¹' s) ≃ₜ ↑s × F
 --|   The preimage of a subset of the base set is homeomorphic to the product with the fiber.
+-- total
 
 --| def Bundle.Trivialization.preimageHomeomorph_symm_apply.aux.{u_1, u_2, u_4} {B : Type u_1}
 --|    {F : Type u_2} {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F]
@@ -132,12 +142,14 @@ declare_well_defined {B F Z : Type*} [TopologicalSpace B] [TopologicalSpace F] {
 --|    (hb : s ⊆ e.baseSet) : ↑s × F ≃ₜ ↑(proj ⁻¹' s)
 --|   Auxiliary definition to avoid looping in `dsimp` with
 --|   `Bundle.Trivialization.preimageHomeomorph_symm_apply`.
+-- skip: auxiliary definition for `dsimp` (implementation detail)
 
 --| def Bundle.Trivialization.sourceHomeomorphBaseSetProd.{u_1, u_2, u_4} {B : Type u_1}
 --|    {F : Type u_2} {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F]
 --|    {proj : Z → B} [TopologicalSpace Z] (e : Bundle.Trivialization F proj) :
 --|    ↑e.source ≃ₜ ↑e.baseSet × F
 --|   The source is homeomorphic to the product of the base set with the fiber.
+-- total
 
 --| def Bundle.Trivialization.sourceHomeomorphBaseSetProd_symm_apply.aux.{u_1, u_2, u_4}
 --|    {B : Type u_1} {F : Type u_2} {Z : Type u_4} [TopologicalSpace B]
@@ -145,12 +157,14 @@ declare_well_defined {B F Z : Type*} [TopologicalSpace B] [TopologicalSpace F] {
 --|    (e : Bundle.Trivialization F proj) : ↑e.baseSet × F ≃ₜ ↑e.source
 --|   Auxiliary definition to avoid looping in `dsimp` with
 --|   `Bundle.Trivialization.sourceHomeomorphBaseSetProd_symm_apply`.
+-- skip: auxiliary definition for `dsimp` (implementation detail)
 
 --| def Bundle.Trivialization.preimageSingletonHomeomorph.{u_1, u_2, u_4} {B : Type u_1}
 --|    {F : Type u_2} {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F]
 --|    {proj : Z → B} [TopologicalSpace Z] (e : Bundle.Trivialization F proj) {b : B}
 --|    (hb : b ∈ e.baseSet) : ↑(proj ⁻¹' {b}) ≃ₜ F
 --|   Each fiber of a trivialization is homeomorphic to the specified fiber.
+-- total
 
 --| def Bundle.Trivialization.compHomeomorph.{u_1, u_2, u_4, u_5} {B : Type u_1}
 --|    {F : Type u_2} {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F]
@@ -158,6 +172,7 @@ declare_well_defined {B F Z : Type*} [TopologicalSpace B] [TopologicalSpace F] {
 --|    {Z' : Type u_5} [TopologicalSpace Z'] (h : Z' ≃ₜ Z) :
 --|    Bundle.Trivialization F (proj ∘ ⇑h)
 --|   Pre-composition of a `Bundle.Trivialization` and a `Homeomorph`.
+-- total
 
 --| def Bundle.Trivialization.homeomorphComp.{u_1, u_2, u_4, u_5} {B : Type u_1}
 --|    {F : Type u_2} {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F]
@@ -165,6 +180,7 @@ declare_well_defined {B F Z : Type*} [TopologicalSpace B] [TopologicalSpace F] {
 --|    {B' : Type u_5} [TopologicalSpace B'] (h : B ≃ₜ B') :
 --|    Bundle.Trivialization F (⇑h ∘ proj)
 --|   Post-composition of a `Bundle.Trivialization` and a `Homeomorph`.
+-- total
 
 --| def Bundle.Trivialization.symm.{u_1, u_2, u_3} {B : Type u_1} {F : Type u_2}
 --|    {E : B → Type u_3} [TopologicalSpace B] [TopologicalSpace F]
@@ -186,12 +202,18 @@ declare_well_defined {B F : Type*} {E : B → Type*} [TopologicalSpace B] [Topol
 --|   If `e` is a `Trivialization` of `proj : Z → B` with fiber `F` and `h` is a homeomorphism `F ≃ₜ
 --|   F'`, then `e.trans_fiber_homeomorph h` is the trivialization of `proj` with the fiber `F'`
 --|   that sends `p : Z` to `((e p).1, h (e p).2)`.
+-- total
 
 --| def Bundle.Trivialization.coordChange.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] {proj : Z → B}
 --|    [TopologicalSpace Z] (e₁ e₂ : Bundle.Trivialization F proj) (b : B) (x : F) : F
 --|   Coordinate transformation in the fiber induced by a pair of bundle trivializations. See also
 --|   `Bundle.Trivialization.coordChangeHomeomorph` for a version bundled as `F ≃ₜ F`.
+-- Uses `e₁.symm` and `e₂` outside their domains unless `b` is in both base sets (as
+-- `coordChangeL`; see `mk_coordChange`).
+declare_well_defined {B F Z : Type*} [TopologicalSpace B] [TopologicalSpace F] {proj : Z → B}
+    [TopologicalSpace Z] (e₁ e₂ : Bundle.Trivialization F proj) (b : B) (x : F) :
+  e₁.coordChange e₂ b x if [b ∈ e₁.baseSet, b ∈ e₂.baseSet]
 
 --| def Bundle.Trivialization.coordChangeHomeomorph.{u_1, u_2, u_4} {B : Type u_1}
 --|    {F : Type u_2} {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F]
@@ -199,12 +221,14 @@ declare_well_defined {B F : Type*} {E : B → Type*} [TopologicalSpace B] [Topol
 --|    (h₁ : b ∈ e₁.baseSet) (h₂ : b ∈ e₂.baseSet) : F ≃ₜ F
 --|   Coordinate transformation in the fiber induced by a pair of bundle trivializations, as a
 --|   homeomorphism.
+-- total
 
 --| def Bundle.Trivialization.restrOpen.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] {proj : Z → B}
 --|    [TopologicalSpace Z] (e : Bundle.Trivialization F proj) (s : Set B)
 --|    (hs : IsOpen s) : Bundle.Trivialization F proj
 --|   Restrict a `Trivialization` to an open set in the base.
+-- total
 
 --| def Bundle.Trivialization.restrictPreimage'.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] {proj : Z → B}
@@ -212,12 +236,14 @@ declare_well_defined {B F : Type*} {E : B → Type*} [TopologicalSpace B] [Topol
 --|    [Nonempty (↑s → F → ↑(proj ⁻¹' s))] :
 --|    Bundle.Trivialization F (s.restrictPreimage proj)
 --|   The restriction of a trivialization to a subset of the base.
+-- total
 
 --| def Bundle.Trivialization.restrictPreimage.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] {proj : Z → B}
 --|    [TopologicalSpace Z] (e : Bundle.Trivialization F proj) {s : Set B}
 --|    (hs : (s ∩ e.baseSet).Nonempty) : Bundle.Trivialization F (s.restrictPreimage proj)
 --|   The restriction of a trivialization to a set with nonempty intersection with the base set.
+-- total
 
 --| def Bundle.Trivialization.domExtend.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] {proj : Z → B}
@@ -225,18 +251,21 @@ declare_well_defined {B F : Type*} {E : B → Type*} [TopologicalSpace B] [Topol
 --|    (e : Bundle.Trivialization F fun z ↦ proj ↑z) [Nonempty (Z → F)] :
 --|    Bundle.Trivialization F proj
 --|   Extend the total space of a trivialization from the preimage of a set to the whole space.
+-- total
 
 --| def Bundle.Trivialization.codExtend'.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] [TopologicalSpace Z]
 --|    {s : Set B} (hs : IsOpen s) {proj : Z → ↑s} (e : Bundle.Trivialization F proj)
 --|    [Nonempty (B → F → Z)] : Bundle.Trivialization F (Subtype.val ∘ proj)
 --|   Extend the base of a trivialization from a set to the whole space.
+-- total
 
 --| def Bundle.Trivialization.codExtend.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] [TopologicalSpace Z]
 --|    {s : Set B} (hs : IsOpen s) (nonempty : s.Nonempty) {proj : Z → ↑s}
 --|    (e : Bundle.Trivialization F proj) : Bundle.Trivialization F (Subtype.val ∘ proj)
 --|   Extend the base of a pretrivialization from a nonempty set to the whole space.
+-- total
 
 --| def Bundle.Trivialization.piecewise.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] {proj : Z → B}
@@ -249,6 +278,7 @@ declare_well_defined {B F : Type*} {E : B → Type*} [TopologicalSpace B] [Topol
 --|   `proj p ∈ e.baseSet ∩ frontier s`, `e.piecewise e' s Hs Heq` is the bundle trivialization over
 --|   `Set.ite s e.baseSet e'.baseSet` that is equal to `e` on `proj ⁻¹ s` and is equal to `e'`
 --|   otherwise.
+-- total
 
 --| def Bundle.Trivialization.piecewiseLeOfEq.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] {proj : Z → B}
@@ -261,6 +291,7 @@ declare_well_defined {B F : Type*} {E : B → Type*} [TopologicalSpace B] [Topol
 --|   on `proj ⁻¹' {a}`, `e.piecewise_le_of_eq e' a He He' Heq` is the bundle trivialization over
 --|   `Set.ite (Iic a) e.baseSet e'.baseSet` that is equal to `e` on points `p` such that `proj p ≤
 --|   a` and is equal to `e'` otherwise.
+-- total
 
 --| def Bundle.Trivialization.piecewiseLe.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] {proj : Z → B}
@@ -273,6 +304,7 @@ declare_well_defined {B F : Type*} {E : B → Type*} [TopologicalSpace B] [Topol
 --|   `e` on points `p` such that `proj p ≤ a` and is equal to `((e' p).1, h (e' p).2)` otherwise,
 --|   where `h = e'.coord_change_homeomorph e _ _` is the homeomorphism of the fiber such that `h
 --|   (e' p).2 = (e p).2` whenever `e p = a`.
+-- total
 
 --| def Bundle.Trivialization.disjointUnion.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] {proj : Z → B}
@@ -281,17 +313,23 @@ declare_well_defined {B F : Type*} {E : B → Type*} [TopologicalSpace B] [Topol
 --|   Given two bundle trivializations `e`, `e'` over disjoint sets, `e.disjoint_union e' H` is the
 --|   bundle trivialization over the union of the base sets that agrees with `e` and `e'` over their
 --|   base sets.
+-- total
 
 --| def Bundle.Trivialization.lift.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] {proj : Z → B}
 --|    [TopologicalSpace Z] (T : Bundle.Trivialization F proj) (z : Z) (b : B) : Z
 --|   The local lifting through a Trivialization `T` from the base to the leaf containing `z`.
+-- `T.invFun (b, (T z).2)`: junk unless `z ∈ T.source` and `b ∈ T.baseSet` (`liftCM`).
+declare_well_defined {B F Z : Type*} [TopologicalSpace B] [TopologicalSpace F] {proj : Z → B}
+    [TopologicalSpace Z] (T : Bundle.Trivialization F proj) (z : Z) (b : B) :
+  T.lift z b if [proj z ∈ T.baseSet, b ∈ T.baseSet]
 
 --| def Bundle.Trivialization.liftCM.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] {proj : Z → B}
 --|    [TopologicalSpace Z] (T : Bundle.Trivialization F proj) :
 --|    C(↑T.source × ↑T.baseSet, ↑T.source)
 --|   The restriction of `lift` to the source and base set of `T`, as a bundled continuous map.
+-- total
 
 --| def Bundle.Trivialization.clift.{u_1, u_2, u_4, u_5} {B : Type u_1} {F : Type u_2}
 --|    {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F] {proj : Z → B}
@@ -300,5 +338,6 @@ declare_well_defined {B F : Type*} {E : B → Type*} [TopologicalSpace B] [Topol
 --|    C(↑T.source × C(ι, ↑T.baseSet), C(ι, ↑T.source))
 --|   Extension of `liftCM` to continuous maps taking values in `T.baseSet` (local version of
 --|   homotopy lifting)
+-- total
 
 /-! ## Tags of operations not declared in this module -/

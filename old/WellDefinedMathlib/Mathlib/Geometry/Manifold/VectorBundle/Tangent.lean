@@ -1,13 +1,14 @@
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
+import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Basic
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
 import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
+import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
 import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Totient
-import WellDefinedMathlib.Mathlib.Data.Sym.Sym2
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
-import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 import WellDefinedMathlib.Mathlib.Topology.VectorBundle.Basic
 
 /-!
@@ -34,6 +35,7 @@ open WellDefined
 --|     I.symm   i.symm    j     I
 --|   E -----> H -----> M --> H --> E
 --|   …
+-- total
 
 --| abbrev tangentCoordChange.{u_1, u_2, u_4, u_6} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
 --|    {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_4}
@@ -69,6 +71,7 @@ declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [
 --|    TangentBundle I H ≃ₜ ModelProd H E
 --|   The canonical identification between the tangent bundle to the model space and the product, as
 --|   a homeomorphism. For the diffeomorphism version, see `tangentBundleModelSpaceDiffeomorph`.
+-- total
 
 --| def inTangentCoordinates.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_9} {𝕜 : Type u_1}
 --|    [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -87,5 +90,16 @@ declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [
 --|
 --|   This is the underlying function of the trivializations of the hom of (pullbacks of) tangent
 --|   spaces.
+-- As `ContinuousLinearMap.inCoordinates`: the coordinate changes are junk (`0`) outside the
+-- chart sources (see `inTangentCoordinates_eq`).
+declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace 𝕜 E] {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H : Type*}
+    [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H) {H' : Type*} [TopologicalSpace H']
+    (I' : ModelWithCorners 𝕜 E' H') {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I 1 M]
+    [IsManifold I' 1 M'] {N : Type*} (f : N → M) (g : N → M')
+    (ϕ : (x : N) → TangentSpace I (f x) →L[𝕜] TangentSpace I' (g x)) (x₀ x : N) :
+  inTangentCoordinates I I' f g ϕ x₀ x if
+    [f x ∈ (chartAt H (f x₀)).source, g x ∈ (chartAt H' (g x₀)).source]
 
 /-! ## Tags of operations not declared in this module -/

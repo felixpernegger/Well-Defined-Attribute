@@ -18,6 +18,7 @@ open WellDefined
 --|
 --|   Do not use this directly (instances of `DivisionSemiring` are allowed to override that default
 --|   for better definitional properties). Instead, use the coercion.
+-- skip: default value of the `NNRatCast` field (docstring: do not use directly)
 
 --| def Rat.castRec.{u_1} {K : Type u_1} [NatCast K] [IntCast K] [Div K] (q : ℚ) : K
 --|   The default definition of the coercion `ℚ → K` for a division ring `K`.
@@ -26,6 +27,7 @@ open WellDefined
 --|
 --|   Do not use this directly (instances of `DivisionRing` are allowed to override that default for
 --|   better definitional properties). Instead, use the coercion.
+-- skip: default value of the `RatCast` field (docstring: do not use directly)
 
 --| instance DivisionRing.toDivisionSemiring.{u_1} {K : Type u_1} [DivisionRing K] :
 --|    DivisionSemiring K

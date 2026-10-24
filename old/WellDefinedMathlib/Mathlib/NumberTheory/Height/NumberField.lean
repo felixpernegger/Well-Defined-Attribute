@@ -2,6 +2,7 @@ import Mathlib.NumberTheory.Height.NumberField
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
+import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import WellDefinedMathlib.Mathlib.NumberTheory.Height.Basic
 import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Inertia
 import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Ramification
@@ -20,6 +21,7 @@ open WellDefined
 --|    Multiset (AbsoluteValue K ℝ)
 --|   The infinite places of a number field `K` as a `Multiset` of absolute values on `K`, with
 --|   multiplicity given by `InfinitePlace.mult`.
+-- total
 
 --| instance NumberField.instAdmissibleAbsValues.{u_1} {K : Type u_1} [Field K] [NumberField K] :
 --|    Height.AdmissibleAbsValues K

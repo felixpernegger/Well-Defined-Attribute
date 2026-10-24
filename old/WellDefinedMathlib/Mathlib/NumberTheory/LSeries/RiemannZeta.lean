@@ -1,10 +1,10 @@
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import WellDefinedMathlib.Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
+import WellDefinedMathlib.Mathlib.RingTheory.Polynomial.Bernstein
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.LSeries.RiemannZeta`

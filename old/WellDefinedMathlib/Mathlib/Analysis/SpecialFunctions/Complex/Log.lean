@@ -23,5 +23,6 @@ declare_well_defined (x : ℂ) : Complex.log x if x ≠ 0
 --|   `Complex.exp` as an `OpenPartialHomeomorph` with `source = {z | -π < im z < π}` and `target =
 --|   {z | 0 < re z} ∪ {z | im z ≠ 0}` (a.k.a. `slitPlane`). This definition is used to prove that
 --|   `Complex.log` is complex differentiable at all points but the negative real semi-axis.
+-- total
 
 /-! ## Tags of operations not declared in this module -/

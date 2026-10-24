@@ -1,9 +1,7 @@
 import Mathlib.Probability.Kernel.Composition.MapComap
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic
-import WellDefinedMathlib.Mathlib.Data.EReal.Basic
 import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
-import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
+import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Restrict
 import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
@@ -23,6 +21,7 @@ open WellDefined
 --|    (hf : Measurable f) : ProbabilityTheory.Kernel α γ
 --|   The pushforward of a kernel along a measurable function. This is an implementation detail, use
 --|   `map κ f` instead.
+-- skip: implementation detail of `Kernel.map` (as documented)
 
 --| def ProbabilityTheory.Kernel.map.{u_1, u_2, u_4} {α : Type u_1} {β : Type u_2}
 --|    {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {γ : Type u_4} [MeasurableSpace γ]
@@ -41,22 +40,26 @@ declare_well_defined {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β
 --|   Pullback of a kernel, such that for each set s `comap κ g hg c s = κ (g c) s`. We include
 --|   measurability in the assumptions instead of using junk values to make sure that typeclass
 --|   inference can infer that the `comap` of a Markov kernel is again a Markov kernel.
+-- total
 
 --| def ProbabilityTheory.Kernel.prodMkLeft.{u_1, u_2, u_5} {α : Type u_1} {β : Type u_2}
 --|    {mα : MeasurableSpace α} {mβ : MeasurableSpace β} (γ : Type u_5) [MeasurableSpace γ]
 --|    (κ : ProbabilityTheory.Kernel α β) : ProbabilityTheory.Kernel (γ × α) β
 --|   Define a `Kernel (γ × α) β` from a `Kernel α β` by taking the comap of the projection.
+-- total
 
 --| def ProbabilityTheory.Kernel.prodMkRight.{u_1, u_2, u_5} {α : Type u_1} {β : Type u_2}
 --|    {mα : MeasurableSpace α} {mβ : MeasurableSpace β} (γ : Type u_5) [MeasurableSpace γ]
 --|    (κ : ProbabilityTheory.Kernel α β) : ProbabilityTheory.Kernel (α × γ) β
 --|   Define a `Kernel (α × γ) β` from a `Kernel α β` by taking the comap of the projection.
+-- total
 
 --| def ProbabilityTheory.Kernel.swapLeft.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2}
 --|    {γ : Type u_3} {mα : MeasurableSpace α} {mβ : MeasurableSpace β}
 --|    {mγ : MeasurableSpace γ} (κ : ProbabilityTheory.Kernel (α × β) γ) :
 --|    ProbabilityTheory.Kernel (β × α) γ
 --|   Define a `Kernel (β × α) γ` from a `Kernel (α × β) γ` by taking the comap of `Prod.swap`.
+-- total
 
 --| def ProbabilityTheory.Kernel.swapRight.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2}
 --|    {γ : Type u_3} {mα : MeasurableSpace α} {mβ : MeasurableSpace β}
@@ -64,6 +67,7 @@ declare_well_defined {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β
 --|    ProbabilityTheory.Kernel α (γ × β)
 --|   Define a `Kernel α (γ × β)` from a `Kernel α (β × γ)` by taking the map of `Prod.swap`. We use
 --|   `mapOfMeasurable` in the definition for better defeqs.
+-- total
 
 --| def ProbabilityTheory.Kernel.fst.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2}
 --|    {γ : Type u_3} {mα : MeasurableSpace α} {mβ : MeasurableSpace β}
@@ -71,6 +75,7 @@ declare_well_defined {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β
 --|    ProbabilityTheory.Kernel α β
 --|   Define a `Kernel α β` from a `Kernel α (β × γ)` by taking the map of the first projection. We
 --|   use `mapOfMeasurable` for better defeqs.
+-- total
 
 --| def ProbabilityTheory.Kernel.snd.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2}
 --|    {γ : Type u_3} {mα : MeasurableSpace α} {mβ : MeasurableSpace β}
@@ -78,6 +83,7 @@ declare_well_defined {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β
 --|    ProbabilityTheory.Kernel α γ
 --|   Define a `Kernel α γ` from a `Kernel α (β × γ)` by taking the map of the second projection. We
 --|   use `mapOfMeasurable` for better defeqs.
+-- total
 
 --| def ProbabilityTheory.Kernel.sectL.{u_1, u_2, u_4} {α : Type u_1} {β : Type u_2}
 --|    {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {γ : Type u_4}
@@ -85,6 +91,7 @@ declare_well_defined {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β
 --|    ProbabilityTheory.Kernel α γ
 --|   Define a `Kernel α γ` from a `Kernel (α × β) γ` by taking the comap of `fun a ↦ (a, b)` for a
 --|   given `b : β`.
+-- total
 
 --| def ProbabilityTheory.Kernel.sectR.{u_1, u_2, u_4} {α : Type u_1} {β : Type u_2}
 --|    {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {γ : Type u_4}
@@ -92,5 +99,6 @@ declare_well_defined {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β
 --|    ProbabilityTheory.Kernel β γ
 --|   Define a `Kernel β γ` from a `Kernel (α × β) γ` by taking the comap of `fun b ↦ (a, b)` for a
 --|   given `a : α`.
+-- total
 
 /-! ## Tags of operations not declared in this module -/
