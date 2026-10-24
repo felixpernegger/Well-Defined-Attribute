@@ -1,6 +1,7 @@
 import Mathlib.Data.Fintype.Card
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.Finset.Card
+import WellDefinedMathlib.Mathlib.Data.Fintype.Sets
 import WellDefinedMathlib.Mathlib.Data.Nat.Find
 
 /-!

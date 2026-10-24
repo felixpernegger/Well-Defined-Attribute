@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+import WellDefinedMathlib.Mathlib.Data.Int.Log
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Log.Base`

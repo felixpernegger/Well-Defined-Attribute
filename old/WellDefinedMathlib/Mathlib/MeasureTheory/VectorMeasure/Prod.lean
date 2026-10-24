@@ -1,6 +1,7 @@
 import Mathlib.MeasureTheory.VectorMeasure.Prod
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import WellDefinedMathlib.Mathlib.MeasureTheory.VectorMeasure.Operations
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.VectorMeasure.Prod`

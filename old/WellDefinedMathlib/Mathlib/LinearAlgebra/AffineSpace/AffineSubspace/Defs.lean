@@ -1,12 +1,6 @@
 import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
-import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
-import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs`

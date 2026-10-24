@@ -1,12 +1,13 @@
 import Mathlib.Analysis.Normed.Algebra.Exponential
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
+import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
 import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
 import WellDefinedMathlib.Mathlib.Basic.Complex.Basic
+import WellDefinedMathlib.Mathlib.Data.Matrix.Mul
 import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
-import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Defs
+import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Span
 import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!

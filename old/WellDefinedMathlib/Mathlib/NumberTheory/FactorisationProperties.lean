@@ -1,6 +1,7 @@
 import Mathlib.NumberTheory.FactorisationProperties
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
 import WellDefinedMathlib.Mathlib.Data.Finset.Max
 import WellDefinedMathlib.Mathlib.Data.PNat.Notation
 import WellDefinedMathlib.Mathlib.NumberTheory.Divisors

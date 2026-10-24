@@ -1,6 +1,6 @@
 import Mathlib.SetTheory.Cardinal.Defs
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Logic.Function.Basic
+import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.SetTheory.Cardinal.Defs`

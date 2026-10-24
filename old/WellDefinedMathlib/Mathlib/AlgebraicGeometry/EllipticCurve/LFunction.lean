@@ -1,11 +1,12 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
+import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
 import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import WellDefinedMathlib.Mathlib.NumberTheory.ArithmeticFunction.LFunction
 import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Inertia
 import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Ramification
+import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Continuum
 
 /-!
 # Well-definedness tags for `Mathlib.AlgebraicGeometry.EllipticCurve.LFunction`

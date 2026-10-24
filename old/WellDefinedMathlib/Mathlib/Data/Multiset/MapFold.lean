@@ -1,6 +1,6 @@
 import Mathlib.Data.Multiset.MapFold
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Multiset.Defs
+import WellDefinedMathlib.Mathlib.Data.Multiset.Count
 import WellDefinedMathlib.Mathlib.Order.SymmDiff
 
 /-!

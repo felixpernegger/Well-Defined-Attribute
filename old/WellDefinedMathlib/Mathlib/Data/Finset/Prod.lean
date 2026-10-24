@@ -1,9 +1,8 @@
 import Mathlib.Data.Finset.Prod
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Multiset.Defs
 import WellDefinedMathlib.Mathlib.Data.Finset.Card
+import WellDefinedMathlib.Mathlib.Data.Finset.Union
 import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Basic
-import WellDefinedMathlib.Mathlib.Order.SetNotation
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Prod`

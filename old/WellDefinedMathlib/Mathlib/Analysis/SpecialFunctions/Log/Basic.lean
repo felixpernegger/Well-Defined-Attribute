@@ -1,10 +1,12 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.Algebra.Hom
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
 import WellDefinedMathlib.Mathlib.Analysis.Complex.Trigonometric
+import WellDefinedMathlib.Mathlib.Data.Matrix.Mul
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
 import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Defs
+import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Span
 import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!

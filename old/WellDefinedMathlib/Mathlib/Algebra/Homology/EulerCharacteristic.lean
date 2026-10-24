@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Homology.EulerCharacteristic
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.Homology.HomologicalComplex
 import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
 

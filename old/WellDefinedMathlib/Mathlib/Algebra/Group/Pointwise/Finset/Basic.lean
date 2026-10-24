@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Group.Pointwise.Finset.Basic
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
+import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Scalar
 import WellDefinedMathlib.Mathlib.Data.Finset.Max
 import WellDefinedMathlib.Mathlib.Data.Finset.Prod
 import WellDefinedMathlib.Mathlib.Data.Fintype.Card

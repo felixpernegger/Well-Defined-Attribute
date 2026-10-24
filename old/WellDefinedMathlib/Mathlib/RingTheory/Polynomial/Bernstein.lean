@@ -1,10 +1,8 @@
 import Mathlib.RingTheory.Polynomial.Bernstein
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
+import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
 import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.Polynomial.Bernstein`

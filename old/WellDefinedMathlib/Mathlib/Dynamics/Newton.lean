@@ -1,11 +1,12 @@
 import Mathlib.Dynamics.Newton
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+import WellDefinedMathlib.Mathlib.Algebra.Algebra.Hom
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Div
+import WellDefinedMathlib.Mathlib.Data.Matrix.Mul
 import WellDefinedMathlib.Mathlib.Data.Set.Card
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Defs
+import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
+import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Span
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
 
 /-!

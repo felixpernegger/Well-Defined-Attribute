@@ -1,5 +1,6 @@
 import Mathlib.Topology.MetricSpace.Bounded
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
 import WellDefinedMathlib.Mathlib.Topology.EMetricSpace.Diam
 
 /-!

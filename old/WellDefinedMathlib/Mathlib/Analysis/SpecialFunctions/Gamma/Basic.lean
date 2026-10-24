@@ -1,8 +1,9 @@
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
+import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
 import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Gamma.Basic`

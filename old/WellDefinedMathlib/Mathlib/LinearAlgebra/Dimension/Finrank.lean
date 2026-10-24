@@ -1,12 +1,6 @@
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Data.Set.Card
-import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Dimension.Finrank`

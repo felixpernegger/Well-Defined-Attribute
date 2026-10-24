@@ -1,5 +1,6 @@
 import Mathlib.Data.Nat.Totient
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Data.Nat.Count
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
 import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 

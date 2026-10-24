@@ -1,6 +1,7 @@
 import Mathlib.NumberTheory.ArithmeticFunction.LFunction
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
+import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
 import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
 import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Basic

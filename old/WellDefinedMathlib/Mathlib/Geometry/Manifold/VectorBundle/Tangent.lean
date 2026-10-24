@@ -1,14 +1,6 @@
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
-import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
-import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Totient
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
+import WellDefinedMathlib.Mathlib.Geometry.Manifold.MFDeriv.Defs
 import WellDefinedMathlib.Mathlib.Topology.VectorBundle.Basic
 
 /-!

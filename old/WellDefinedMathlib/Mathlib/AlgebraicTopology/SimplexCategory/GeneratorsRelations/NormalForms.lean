@@ -4,10 +4,10 @@ import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
 import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
 import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Data.Finset.Max
+import WellDefinedMathlib.Mathlib.CategoryTheory.Functor.Basic
 import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
 import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+import WellDefinedMathlib.Mathlib.Data.Finset.Sort
 import WellDefinedMathlib.Mathlib.Data.PNat.Notation
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 

@@ -7,6 +7,7 @@ import WellDefinedMathlib.Mathlib.Data.PNat.Notation
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
 import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
+import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
 import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 
 /-!

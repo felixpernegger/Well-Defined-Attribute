@@ -1,7 +1,8 @@
 import Mathlib.Algebra.Order.Ring.StandardPart
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Basic
+import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
 import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Class
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
 import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
 import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
@@ -10,8 +11,7 @@ import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
+import WellDefinedMathlib.Mathlib.RingTheory.KrullDimension.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Order.Ring.StandardPart`

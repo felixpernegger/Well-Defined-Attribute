@@ -1,5 +1,6 @@
 import Mathlib.Probability.Kernel.Composition.CompProd
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Prod
 import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.MapComap
 
 /-!

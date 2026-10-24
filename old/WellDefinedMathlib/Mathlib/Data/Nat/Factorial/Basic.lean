@@ -1,5 +1,6 @@
 import Mathlib.Data.Nat.Factorial.Basic
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Basic.IsEmpty.Defs
 import WellDefinedMathlib.Mathlib.Logic.Function.Basic
 
 /-!

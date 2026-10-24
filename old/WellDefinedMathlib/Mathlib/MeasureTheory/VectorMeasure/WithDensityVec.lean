@@ -1,6 +1,8 @@
 import Mathlib.MeasureTheory.VectorMeasure.WithDensityVec
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
 import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
+import WellDefinedMathlib.Mathlib.MeasureTheory.VectorMeasure.Operations
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.VectorMeasure.WithDensityVec`

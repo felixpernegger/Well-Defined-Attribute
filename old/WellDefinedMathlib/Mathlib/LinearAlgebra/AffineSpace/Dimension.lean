@@ -1,15 +1,16 @@
 import Mathlib.LinearAlgebra.AffineSpace.Dimension
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Basic
+import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
+import WellDefinedMathlib.Mathlib.Data.Matrix.Mul
 import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Defs
 import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
+import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Span
 import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 
 /-!

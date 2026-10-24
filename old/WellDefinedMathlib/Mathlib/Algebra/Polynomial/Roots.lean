@@ -1,9 +1,7 @@
 import Mathlib.Algebra.Polynomial.Roots
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+import WellDefinedMathlib.Mathlib.Algebra.Algebra.Hom
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Div
 import WellDefinedMathlib.Mathlib.Data.Set.Card
 import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
 

@@ -1,10 +1,13 @@
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
+import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
+import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
 import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
 import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
-import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+import WellDefinedMathlib.Mathlib.GroupTheory.Exponent
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Ideal
 import WellDefinedMathlib.Mathlib.LinearAlgebra.UnitaryGroup
 
 /-!

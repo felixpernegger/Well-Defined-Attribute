@@ -1,14 +1,15 @@
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Basic
+import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
+import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
 import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
 import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
-import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
+import WellDefinedMathlib.Mathlib.GroupTheory.Exponent
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Function.LpSeminorm.Defs
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Ideal
+import WellDefinedMathlib.Mathlib.MeasureTheory.Function.LpSpace.Basic
 import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 
 /-!

@@ -1,8 +1,7 @@
 import Mathlib.Topology.MetricSpace.HausdorffDimension
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
-import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Restrict
+import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Hausdorff
 
 /-!
 # Well-definedness tags for `Mathlib.Topology.MetricSpace.HausdorffDimension`

@@ -1,5 +1,7 @@
 import Mathlib.Data.Nat.Nth
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Data.Finset.Sort
+import WellDefinedMathlib.Mathlib.Data.Nat.Count
 import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
 
 /-!

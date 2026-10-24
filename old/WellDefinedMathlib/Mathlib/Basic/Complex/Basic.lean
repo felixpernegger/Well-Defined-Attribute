@@ -1,6 +1,7 @@
 import Mathlib.Basic.Complex.Basic
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+import WellDefinedMathlib.Mathlib.Algebra.Group.Prod
 import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
 import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
 import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs

@@ -1,8 +1,6 @@
 import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Order.SetNotation
-import WellDefinedMathlib.Mathlib.Order.SymmDiff
-import WellDefinedMathlib.Mathlib.Order.TypeTags
+import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Lattice
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Group.Subgroup.ZPowers.Basic`

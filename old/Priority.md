@@ -5,7 +5,7 @@ docstring of `old/scripts/mirror.py`: a *candidate* is a definition returning da
 the statements of formal-conjectures use, or that has a junk lemma or a triage signal and
 is used often in Mathlib. Statements: theorems of FormalConjectures: 7153.
 
-486 candidates in 355 modules; 222 reviewed.
+486 candidates in 355 modules; 299 reviewed.
 
 | rank | module | status | cumulative uses | candidates (✓ reviewed) |
 |---:|---|---|---:|---|
@@ -68,7 +68,7 @@ is used often in Mathlib. Statements: theorems of FormalConjectures: 7153.
 | 57 | `Mathlib.Data.EReal.Basic` | done | 84% | `Real.toEReal` ✓ (47 statements), `ENNReal.toEReal` ✓ (5 statements), `EReal.toENNReal` ✓ (junk lemma `EReal.toENNReal_of_nonpos`) |
 | 58 | `Mathlib.Data.Multiset.Defs` | done | 84% | `Multiset.card` ✓ (57 statements) |
 | 59 | `Mathlib.Algebra.GCDMonoid.Finset` | done | 85% | `Finset.lcm` ✓ (33 statements), `Finset.gcd` ✓ (19 statements; junk lemma `Choose.gcd_choose_eq_one_of_not_isPrimePow`) |
-| 60 | `Mathlib.MeasureTheory.Integral.Bochner.Basic` | 1 open | 85% | `MeasureTheory.integral` (45 statements; junk lemma `MeasureTheory.integral_non_aestronglyMeasurable`) |
+| 60 | `Mathlib.MeasureTheory.Integral.Bochner.Basic` | done | 85% | `MeasureTheory.integral` ✓ (45 statements; junk lemma `MeasureTheory.integral_non_aestronglyMeasurable`) |
 | 61 | `Mathlib.Combinatorics.SimpleGraph.Walk.Basic` | done | 85% | `SimpleGraph.Walk.length` ✓ (37 statements), `SimpleGraph.Walk.support` ✓ (13 statements), `SimpleGraph.Walk.edges` ✓ (3 statements) |
 | 62 | `Mathlib.Data.Multiset.MapFold` | done | 85% | `Multiset.map` ✓ (51 statements) |
 | 63 | `Mathlib.Analysis.Complex.Trigonometric` | done | 86% | `Real.cos` ✓ (18 statements), `Real.tan` ✓ (15 statements), `Real.sin` ✓ (13 statements) |
@@ -78,15 +78,15 @@ is used often in Mathlib. Statements: theorems of FormalConjectures: 7153.
 | 67 | `Mathlib.Order.Filter.Defs` | done | 87% | `Filter.principal` ✓ (27 statements), `Filter.comap` ✓ (3 statements; junk lemma `Filter.comap_const_of_notMem`), `Filter.map` ✓ (junk lemma `Filter.map_card_atTop`) |
 | 68 | `Mathlib.Data.ENat.Basic` | done | 87% | `ENat.toNat` ✓ (46 statements) |
 | 69 | `Mathlib.Data.Finset.Prod` | done | 87% | `Finset.product` ✓ (24 statements), `Finset.offDiag` ✓ (18 statements) |
-| 70 | `Mathlib.Combinatorics.SimpleGraph.Subgraph` | 2 open | 88% | `SimpleGraph.Subgraph.coe` ✓ (37 statements), `SimpleGraph.Subgraph.deleteEdges` ✓ (4 statements) |
+| 70 | `Mathlib.Combinatorics.SimpleGraph.Subgraph` | done | 88% | `SimpleGraph.Subgraph.coe` ✓ (37 statements), `SimpleGraph.Subgraph.deleteEdges` ✓ (4 statements) |
 | 71 | `Mathlib.RingTheory.PowerSeries.Basic` | done | 88% | `PowerSeries.coeff` ✓ (17 statements), `PowerSeries.X` ✓ (15 statements), `PowerSeries.mk` ✓ (7 statements) |
 | 72 | `Mathlib.Analysis.Calculus.Deriv.Basic` | done | 88% | `deriv` ✓ (25 statements; junk lemma `deriv_abs_neg`), `derivWithin` ✓ (junk lemma `derivWithin_zero_of_not_accPt`) |
 | 73 | `Mathlib.Data.Nat.Factorization.Defs` | done | 88% | `Nat.factorization` ✓ (40 statements) |
 | 74 | `Mathlib.Data.PNat.Notation` | done | 88% | `PNat.val` ✓ (40 statements) |
-| 75 | `Mathlib.Basic.NNReal.Defs` | 1 open | 89% | `NNReal.toReal` ✓ (25 statements), `Real.toNNReal` (3 statements; junk lemma `Real.toNNReal_of_nonpos`; signal doc) |
-| 76 | `Mathlib.GroupTheory.OrderOfElement` | 2 open | 89% | `orderOf` (24 statements; junk lemma `Infinite.orderOf_eq_zero_of_forall_mem_zpowers`), `addOrderOf` (junk lemma `addOrderOf_eq_zero`) |
+| 75 | `Mathlib.Basic.NNReal.Defs` | done | 89% | `NNReal.toReal` ✓ (25 statements), `Real.toNNReal` ✓ (3 statements; junk lemma `Real.toNNReal_of_nonpos`; signal doc) |
+| 76 | `Mathlib.GroupTheory.OrderOfElement` | done | 89% | `orderOf` ✓ (24 statements; junk lemma `Infinite.orderOf_eq_zero_of_forall_mem_zpowers`), `addOrderOf` ✓ (junk lemma `addOrderOf_eq_zero`) |
 | 77 | `Mathlib.MeasureTheory.OuterMeasure.AE` | done | 89% | `MeasureTheory.ae` ✓ (25 statements) |
-| 78 | `Mathlib.MeasureTheory.Measure.Restrict` | 1 open | 89% | `MeasureTheory.Measure.restrict` ✓ (28 statements) |
+| 78 | `Mathlib.MeasureTheory.Measure.Restrict` | done | 89% | `MeasureTheory.Measure.restrict` ✓ (28 statements) |
 | 79 | `Mathlib.Algebra.MvPolynomial.Basic` | done | 89% | `MvPolynomial.X` ✓ (25 statements), `MvPolynomial.C` ✓ (6 statements) |
 | 80 | `Mathlib.Data.Nat.Fib.Basic` | done | 89% | `Nat.fib` ✓ (33 statements) |
 | 81 | `Mathlib.Data.Nat.MaxPrimeFac` | done | 90% | `Nat.maxPrimeFac` ✓ (33 statements) |
@@ -94,101 +94,101 @@ is used often in Mathlib. Statements: theorems of FormalConjectures: 7153.
 | 83 | `Mathlib.NumberTheory.LSeries.RiemannZeta` | done | 90% | `riemannZeta` ✓ (31 statements) |
 | 84 | `Mathlib.SetTheory.Cardinal.Aleph` | done | 90% | `Cardinal.aleph` ✓ (31 statements) |
 | 85 | `Mathlib.Data.Nat.Factors` | done | 90% | `Nat.primeFactorsList` ✓ (30 statements) |
-| 86 | `Mathlib.Combinatorics.SimpleGraph.Extremal.Basic` | 1 open | 90% | `SimpleGraph.extremalNumber` (30 statements) |
-| 87 | `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic` | 1 open | 91% | `intervalIntegral` (22 statements; junk lemma `intervalIntegral.integral_undef`) |
-| 88 | `Mathlib.LinearAlgebra.UnitaryGroup` | 2 open | 91% | `Matrix.unitaryGroup` ✓ (29 statements) |
-| 89 | `Mathlib.Algebra.Polynomial.Roots` | 5 open | 91% | `Polynomial.roots` (28 statements) |
+| 86 | `Mathlib.Combinatorics.SimpleGraph.Extremal.Basic` | done | 90% | `SimpleGraph.extremalNumber` ✓ (30 statements) |
+| 87 | `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic` | done | 91% | `intervalIntegral` ✓ (22 statements; junk lemma `intervalIntegral.integral_undef`) |
+| 88 | `Mathlib.LinearAlgebra.UnitaryGroup` | done | 91% | `Matrix.unitaryGroup` ✓ (29 statements) |
+| 89 | `Mathlib.Algebra.Polynomial.Roots` | done | 91% | `Polynomial.roots` ✓ (28 statements) |
 | 90 | `Mathlib.Topology.EMetricSpace.Diam` | done | 91% | `Metric.ediam` ✓ (23 statements; junk lemma `Metric.ediam_of_unbounded`) |
-| 91 | `Mathlib.Data.Nat.Log` | 2 open | 91% | `Nat.log` (28 statements) |
-| 92 | `Mathlib.Analysis.Calculus.FDeriv.Defs` | 2 open | 91% | `fderiv` (15 statements; junk lemma `fderiv_zero_of_not_differentiableAt`), `fderivWithin` (junk lemma `fderivWithin_zero_of_notMem_closure`) |
+| 91 | `Mathlib.Data.Nat.Log` | done | 91% | `Nat.log` ✓ (28 statements) |
+| 92 | `Mathlib.Analysis.Calculus.FDeriv.Defs` | done | 91% | `fderiv` ✓ (15 statements; junk lemma `fderiv_zero_of_not_differentiableAt`), `fderivWithin` ✓ (junk lemma `fderivWithin_zero_of_notMem_closure`) |
 | 93 | `Mathlib.Data.Finset.Max` | done | 91% | `Finset.min'` ✓ (16 statements), `Finset.max'` ✓ (8 statements), `Finset.max` ✓ (3 statements) |
 | 94 | `Mathlib.Data.Finset.Erase` | done | 92% | `Finset.erase` ✓ (26 statements) |
-| 95 | `Mathlib.MeasureTheory.Function.LpSeminorm.Defs` | 3 open | 92% | `MeasureTheory.eLpNorm` (10 statements; junk lemma `MeasureTheory.eLpNorm_of_not_aestronglyMeasurable`), `MeasureTheory.eLpNorm'` (junk lemma `MeasureTheory.eLpNorm'_measure_zero_of_neg`), `MeasureTheory.lpNorm` (junk lemma `MeasureTheory.lpNorm_of_not_memLp`) |
+| 95 | `Mathlib.MeasureTheory.Function.LpSeminorm.Defs` | done | 92% | `MeasureTheory.eLpNorm` ✓ (10 statements; junk lemma `MeasureTheory.eLpNorm_of_not_aestronglyMeasurable`), `MeasureTheory.eLpNorm'` ✓ (junk lemma `MeasureTheory.eLpNorm'_measure_zero_of_neg`), `MeasureTheory.lpNorm` ✓ (junk lemma `MeasureTheory.lpNorm_of_not_memLp`) |
 | 96 | `Mathlib.NumberTheory.Harmonic.Defs` | done | 92% | `harmonic` ✓ (26 statements) |
 | 97 | `Mathlib.Data.Finset.Dedup` | done | 92% | `List.toFinset` ✓ (22 statements), `Multiset.toFinset` ✓ (3 statements) |
 | 98 | `Mathlib.SetTheory.Ordinal.Basic` | done | 92% | `Ordinal.omega0` ✓ (16 statements), `Ordinal.type` ✓ (3 statements; junk lemma `Ordinal.type_eq_zero_of_empty`) |
-| 99 | `Mathlib.Analysis.SpecialFunctions.Log.Base` | 1 open | 92% | `Real.logb` (25 statements) |
+| 99 | `Mathlib.Analysis.SpecialFunctions.Log.Base` | done | 92% | `Real.logb` ✓ (25 statements) |
 | 100 | `Mathlib.NumberTheory.Bernoulli` | done | 92% | `bernoulli` ✓ (18 statements), `bernoulli'` ✓ (7 statements) |
-| 101 | `Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle` | 1 open | 92% | `Real.Angle.sin` ✓ (8 statements), `Real.Angle.cos` ✓ (7 statements), `Real.Angle.coe` ✓ (5 statements), `Real.Angle.sign` ✓ (signal doc) |
+| 101 | `Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle` | done | 92% | `Real.Angle.sin` ✓ (8 statements), `Real.Angle.cos` ✓ (7 statements), `Real.Angle.coe` ✓ (5 statements), `Real.Angle.sign` ✓ (signal doc) |
 | 102 | `Mathlib.Order.TypeTags` | done | 93% | `WithTop.some` ✓ (18 statements) |
 | 103 | `Mathlib.Algebra.GroupWithZero.NonZeroDivisors` | done | 93% | `nonZeroDivisors` ✓ (18 statements) |
 | 104 | `Mathlib.Data.Nat.Choose.Central` | done | 93% | `Nat.centralBinom` ✓ (22 statements) |
-| 105 | `Mathlib.Data.Holor` | 1 open | 93% | `Holor.cprank` ✓ (22 statements) |
+| 105 | `Mathlib.Data.Holor` | done | 93% | `Holor.cprank` ✓ (22 statements) |
 | 106 | `Mathlib.Analysis.Analytic.Order` | done | 93% | `analyticOrderAt` ✓ (16 statements; junk lemma `analyticOrderAt_of_not_analyticAt`) |
 | 107 | `Mathlib.Combinatorics.SimpleGraph.Girth` | done | 93% | `SimpleGraph.girth` ✓ (11 statements), `SimpleGraph.egirth` ✓ (10 statements) |
 | 108 | `Mathlib.Order.SymmDiff` | done | 93% | `symmDiff` ✓ (19 statements) |
 | 109 | `Mathlib.Analysis.InnerProductSpace.PiL2` | done | 93% | `EuclideanSpace.single` ✓ (20 statements) |
 | 110 | `Mathlib.Algebra.Group.Subgroup.ZPowers.Basic` | done | 94% | `AddSubgroup.zmultiples` ✓ (16 statements) |
-| 111 | `Mathlib.Topology.MetricSpace.Bounded` | 1 open | 94% | `Metric.diam` (13 statements; junk lemma `Metric.diam_eq_zero_of_unbounded`) |
-| 112 | `Mathlib.Analysis.SpecialFunctions.Gamma.Basic` | 4 open | 94% | `Real.Gamma` (18 statements) |
+| 111 | `Mathlib.Topology.MetricSpace.Bounded` | done | 94% | `Metric.diam` ✓ (13 statements; junk lemma `Metric.diam_eq_zero_of_unbounded`) |
+| 112 | `Mathlib.Analysis.SpecialFunctions.Gamma.Basic` | done | 94% | `Real.Gamma` ✓ (18 statements) |
 | 113 | `Mathlib.RingTheory.Polynomial.Bernstein` | done | 94% | `bernsteinPolynomial` ✓ (18 statements) |
 | 114 | `Mathlib.Combinatorics.SimpleGraph.Metric` | done | 94% | `SimpleGraph.dist` ✓ (7 statements; junk lemma `SimpleGraph.dist_eq_zero_of_not_reachable`), `SimpleGraph.edist` ✓ (junk lemma `SimpleGraph.edist_eq_top_of_not_reachable`) |
 | 115 | `Mathlib.Topology.MetricSpace.HausdorffDimension` | done | 94% | `dimH` ✓ (17 statements) |
-| 116 | `Mathlib.SetTheory.Cardinal.Continuum` | unmirrored | 94% | `Cardinal.continuum` (17 statements) |
-| 117 | `Mathlib.Algebra.Notation.Indicator` | unmirrored | 94% | `Set.indicator` (4 statements; junk lemma `Set.indicator_of_notMem`), `Set.mulIndicator` (junk lemma `Set.mulIndicator_of_notMem`) |
-| 118 | `Mathlib.Analysis.Calculus.LineDeriv.Basic` | unmirrored | 94% | `lineDeriv` (11 statements; junk lemma `lineDeriv_zero_of_not_lineDifferentiableAt`) |
-| 119 | `Mathlib.Data.Finset.Sort` | unmirrored | 94% | `Finset.sort` (16 statements) |
-| 120 | `Mathlib.NumberTheory.Fermat` | unmirrored | 94% | `Nat.fermatNumber` (16 statements) |
-| 121 | `Mathlib.Analysis.Calculus.IteratedDeriv.Defs` | unmirrored | 94% | `iteratedDeriv` (8 statements), `iteratedDerivWithin` (6 statements) |
-| 122 | `Mathlib.Data.Nat.Count` | unmirrored | 95% | `Nat.count` (15 statements) |
-| 123 | `Mathlib.Analysis.Normed.Affine.Isometry` | unmirrored | 95% | `AffineIsometryEquiv.trans` (5 statements), `LinearIsometryEquiv.toAffineIsometryEquiv` (5 statements), `AffineIsometryEquiv.vaddConst` (5 statements) |
-| 124 | `Mathlib.Logic.Equiv.Defs` | unmirrored | 95% | `Equiv.symm` (5 statements) |
-| 125 | `Mathlib.Analysis.Convex.Hull` | unmirrored | 95% | `convexHull` (14 statements) |
-| 126 | `Mathlib.Data.Nat.PadicValNat` | unmirrored | 95% | `padicValNat` (9 statements; junk lemma `padicValNat.eq_zero_of_not_dvd`) |
-| 127 | `Mathlib.NumberTheory.Primorial` | unmirrored | 95% | `primorial` (14 statements) |
-| 128 | `Mathlib.Algebra.Group.Pointwise.Set.Scalar` | unmirrored | 95% | `Set.smulSet` (11 statements) |
-| 129 | `Mathlib.CategoryTheory.Functor.Basic` | unmirrored | 95% | `CategoryTheory.Functor.comp` (4 statements) |
-| 130 | `Mathlib.Data.Finset.Union` | unmirrored | 95% | `Finset.biUnion` (13 statements) |
-| 131 | `Mathlib.Geometry.Manifold.IsManifold.Basic` | unmirrored | 95% | `modelWithCornersSelf` (9 statements) |
-| 132 | `Mathlib.Data.List.Defs` | 3 open | 95% | `List.dedup` ✓ (9 statements), `List.headI` ✓ (4 statements) |
-| 133 | `Mathlib.Data.Finsupp.Basic` | unmirrored | 95% | `Finsupp.filter` (junk lemma `Finsupp.filter_single_of_neg`), `Finsupp.comapDomain` (junk lemma `Finsupp.comapDomain_single_of_not_mem_range`), `Finsupp.frange` (3 statements) |
-| 134 | `Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph` | unmirrored | 95% | `SimpleGraph.Walk.toSubgraph` (13 statements) |
-| 135 | `Mathlib.NumberTheory.ArithmeticFunction.Moebius` | unmirrored | 95% | `ArithmeticFunction.moebius` (13 statements) |
+| 116 | `Mathlib.SetTheory.Cardinal.Continuum` | done | 94% | `Cardinal.continuum` ✓ (17 statements) |
+| 117 | `Mathlib.Algebra.Notation.Indicator` | done | 94% | `Set.indicator` ✓ (4 statements; junk lemma `Set.indicator_of_notMem`), `Set.mulIndicator` ✓ (junk lemma `Set.mulIndicator_of_notMem`) |
+| 118 | `Mathlib.Analysis.Calculus.LineDeriv.Basic` | 2 open | 94% | `lineDeriv` (11 statements; junk lemma `lineDeriv_zero_of_not_lineDifferentiableAt`) |
+| 119 | `Mathlib.Data.Finset.Sort` | done | 94% | `Finset.sort` ✓ (16 statements) |
+| 120 | `Mathlib.NumberTheory.Fermat` | done | 94% | `Nat.fermatNumber` ✓ (16 statements) |
+| 121 | `Mathlib.Analysis.Calculus.IteratedDeriv.Defs` | 2 open | 94% | `iteratedDeriv` (8 statements), `iteratedDerivWithin` (6 statements) |
+| 122 | `Mathlib.Data.Nat.Count` | done | 95% | `Nat.count` ✓ (15 statements) |
+| 123 | `Mathlib.Analysis.Normed.Affine.Isometry` | done | 95% | `AffineIsometryEquiv.trans` ✓ (5 statements), `LinearIsometryEquiv.toAffineIsometryEquiv` ✓ (5 statements), `AffineIsometryEquiv.vaddConst` ✓ (5 statements) |
+| 124 | `Mathlib.Logic.Equiv.Defs` | done | 95% | `Equiv.symm` ✓ (5 statements) |
+| 125 | `Mathlib.Analysis.Convex.Hull` | done | 95% | `convexHull` ✓ (14 statements) |
+| 126 | `Mathlib.Data.Nat.PadicValNat` | 1 open | 95% | `padicValNat` (9 statements; junk lemma `padicValNat.eq_zero_of_not_dvd`) |
+| 127 | `Mathlib.NumberTheory.Primorial` | done | 95% | `primorial` ✓ (14 statements) |
+| 128 | `Mathlib.Algebra.Group.Pointwise.Set.Scalar` | done | 95% | `Set.smulSet` ✓ (11 statements) |
+| 129 | `Mathlib.CategoryTheory.Functor.Basic` | done | 95% | `CategoryTheory.Functor.comp` ✓ (4 statements) |
+| 130 | `Mathlib.Data.Finset.Union` | done | 95% | `Finset.biUnion` ✓ (13 statements) |
+| 131 | `Mathlib.Geometry.Manifold.IsManifold.Basic` | 1 open | 95% | `modelWithCornersSelf` ✓ (9 statements) |
+| 132 | `Mathlib.Data.List.Defs` | done | 95% | `List.dedup` ✓ (9 statements), `List.headI` ✓ (4 statements) |
+| 133 | `Mathlib.Data.Finsupp.Basic` | done | 95% | `Finsupp.filter` ✓ (junk lemma `Finsupp.filter_single_of_neg`), `Finsupp.comapDomain` ✓ (junk lemma `Finsupp.comapDomain_single_of_not_mem_range`), `Finsupp.frange` ✓ (3 statements) |
+| 134 | `Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph` | done | 95% | `SimpleGraph.Walk.toSubgraph` ✓ (13 statements) |
+| 135 | `Mathlib.NumberTheory.ArithmeticFunction.Moebius` | 1 open | 95% | `ArithmeticFunction.moebius` (13 statements) |
 | 136 | `Mathlib.NumberTheory.Harmonic.EulerMascheroni` | done | 95% | `Real.eulerMascheroniConstant` ✓ (13 statements) |
-| 137 | `Mathlib.LinearAlgebra.Matrix.Ideal` | unmirrored | 95% | `TwoSidedIdeal.matrix` (13 statements) |
-| 138 | `Mathlib.Basic.IsEmpty.Defs` | unmirrored | 96% | `IsEmpty.elim` (13 statements) |
-| 139 | `Mathlib.Algebra.Group.Subgroup.Lattice` | unmirrored | 96% | `Subgroup.closure` (12 statements) |
-| 140 | `Mathlib.Algebra.Algebra.Hom` | unmirrored | 96% | `AlgHom.id` (12 statements) |
-| 141 | `Mathlib.RingTheory.KrullDimension.Basic` | unmirrored | 96% | `ringKrullDim` (7 statements; junk lemma `ringKrullDim_mvPolynomial_of_infinite`) |
-| 142 | `Mathlib.Probability.Distributions.Gaussian.Real` | unmirrored | 96% | `ProbabilityTheory.gaussianReal` (12 statements) |
-| 143 | `Mathlib.Data.Finset.Attach` | unmirrored | 96% | `Finset.attach` (12 statements) |
-| 144 | `Mathlib.Data.Multiset.Count` | unmirrored | 96% | `Multiset.countP` (6 statements), `Multiset.count` (junk lemma `Multiset.count_filter_of_neg`) |
-| 145 | `Mathlib.Data.Matrix.Mul` | unmirrored | 96% | `Matrix.mulVec` (5 statements), `dotProduct` (junk lemma `Matrix.dotProduct_of_isEmpty`) |
-| 146 | `Mathlib.MeasureTheory.Function.LpSpace.Basic` | unmirrored | 96% | `MeasureTheory.Lp` (8 statements) |
-| 147 | `Mathlib.Algebra.Polynomial.Div` | unmirrored | 96% | `Polynomial.rootMultiplicity` (junk lemma `Polynomial.rootMultiplicity_eq_zero`), `Polynomial.divByMonic` (junk lemma `Polynomial.divByMonic_eq_of_not_monic`) |
-| 148 | `Mathlib.GroupTheory.Coset.Defs` | unmirrored | 96% | `QuotientAddGroup.mk` (10 statements) |
-| 149 | `Mathlib.LinearAlgebra.Span.Defs` | unmirrored | 96% | `Submodule.span` (6 statements) |
-| 150 | `Mathlib.MeasureTheory.Measure.Count` | unmirrored | 96% | `MeasureTheory.Measure.count` (11 statements) |
-| 151 | `Mathlib.RingTheory.Multiplicity` | unmirrored | 96% | `emultiplicity` (junk lemma `emultiplicity_of_one_right`), `multiplicity` (junk lemma `multiplicity_eq_one_of_not_finiteMultiplicity`) |
-| 152 | `Mathlib.Geometry.Manifold.MFDeriv.Defs` | unmirrored | 96% | `mfderiv` (junk lemma `mfderiv_zero_of_not_mdifferentiableAt`), `mfderivWithin` (junk lemma `mfderivWithin_zero_of_not_mdifferentiableWithinAt`) |
-| 153 | `Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue` | unmirrored | 96% | `MeasureTheory.Measure.rnDeriv` (junk lemma `MeasureTheory.Measure.rnDeriv_of_not_haveLebesgueDecomposition`), `MeasureTheory.Measure.singularPart` (junk lemma `MeasureTheory.Measure.singularPart_of_not_haveLebesgueDecomposition`) |
-| 154 | `Mathlib.GroupTheory.Exponent` | unmirrored | 96% | `Monoid.exponent` (junk lemma `IsCyclic.exponent_eq_zero_of_infinite`; signal doc), `AddMonoid.exponent` (junk lemma `IsAddCyclic.exponent_eq_zero_of_infinite`) |
-| 155 | `Mathlib.MeasureTheory.VectorMeasure.Operations` | unmirrored | 96% | `MeasureTheory.VectorMeasure.restrict` (junk lemma `MeasureTheory.VectorMeasure.restrict_not_measurable`), `MeasureTheory.VectorMeasure.map` (junk lemma `MeasureTheory.VectorMeasure.map_not_measurable`) |
-| 156 | `Mathlib.Order.UpperLower.Closure` | unmirrored | 96% | `lowerClosure` (junk lemma `lowerClosure_eq_top`), `upperClosure` (junk lemma `upperClosure_eq_bot`) |
-| 157 | `Mathlib.Algebra.MvPolynomial.Eval` | unmirrored | 96% | `MvPolynomial.eval` (10 statements) |
-| 158 | `Mathlib.RingTheory.Polynomial.Cyclotomic.Basic` | unmirrored | 96% | `Polynomial.cyclotomic` (10 statements) |
-| 159 | `Mathlib.Probability.Moments.Basic` | unmirrored | 96% | `ProbabilityTheory.mgf` (junk lemma `ProbabilityTheory.mgf_undef`), `ProbabilityTheory.cgf` (junk lemma `ProbabilityTheory.cgf_undef`) |
+| 137 | `Mathlib.LinearAlgebra.Matrix.Ideal` | done | 95% | `TwoSidedIdeal.matrix` ✓ (13 statements) |
+| 138 | `Mathlib.Basic.IsEmpty.Defs` | done | 96% | `IsEmpty.elim` ✓ (13 statements) |
+| 139 | `Mathlib.Algebra.Group.Subgroup.Lattice` | done | 96% | `Subgroup.closure` ✓ (12 statements) |
+| 140 | `Mathlib.Algebra.Algebra.Hom` | done | 96% | `AlgHom.id` ✓ (12 statements) |
+| 141 | `Mathlib.RingTheory.KrullDimension.Basic` | done | 96% | `ringKrullDim` ✓ (7 statements; junk lemma `ringKrullDim_mvPolynomial_of_infinite`) |
+| 142 | `Mathlib.Probability.Distributions.Gaussian.Real` | 2 open | 96% | `ProbabilityTheory.gaussianReal` ✓ (12 statements) |
+| 143 | `Mathlib.Data.Finset.Attach` | done | 96% | `Finset.attach` ✓ (12 statements) |
+| 144 | `Mathlib.Data.Multiset.Count` | done | 96% | `Multiset.countP` ✓ (6 statements), `Multiset.count` ✓ (junk lemma `Multiset.count_filter_of_neg`) |
+| 145 | `Mathlib.Data.Matrix.Mul` | done | 96% | `Matrix.mulVec` ✓ (5 statements), `dotProduct` ✓ (junk lemma `Matrix.dotProduct_of_isEmpty`) |
+| 146 | `Mathlib.MeasureTheory.Function.LpSpace.Basic` | done | 96% | `MeasureTheory.Lp` ✓ (8 statements) |
+| 147 | `Mathlib.Algebra.Polynomial.Div` | 3 open | 96% | `Polynomial.rootMultiplicity` (junk lemma `Polynomial.rootMultiplicity_eq_zero`), `Polynomial.divByMonic` (junk lemma `Polynomial.divByMonic_eq_of_not_monic`) |
+| 148 | `Mathlib.GroupTheory.Coset.Defs` | done | 96% | `QuotientAddGroup.mk` ✓ (10 statements) |
+| 149 | `Mathlib.LinearAlgebra.Span.Defs` | done | 96% | `Submodule.span` ✓ (6 statements) |
+| 150 | `Mathlib.MeasureTheory.Measure.Count` | done | 96% | `MeasureTheory.Measure.count` ✓ (11 statements) |
+| 151 | `Mathlib.RingTheory.Multiplicity` | 1 open | 96% | `emultiplicity` ✓ (junk lemma `emultiplicity_of_one_right`), `multiplicity` (junk lemma `multiplicity_eq_one_of_not_finiteMultiplicity`) |
+| 152 | `Mathlib.Geometry.Manifold.MFDeriv.Defs` | 4 open | 96% | `mfderiv` (junk lemma `mfderiv_zero_of_not_mdifferentiableAt`), `mfderivWithin` (junk lemma `mfderivWithin_zero_of_not_mdifferentiableWithinAt`) |
+| 153 | `Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue` | 2 open | 96% | `MeasureTheory.Measure.rnDeriv` (junk lemma `MeasureTheory.Measure.rnDeriv_of_not_haveLebesgueDecomposition`), `MeasureTheory.Measure.singularPart` (junk lemma `MeasureTheory.Measure.singularPart_of_not_haveLebesgueDecomposition`) |
+| 154 | `Mathlib.GroupTheory.Exponent` | 2 open | 96% | `Monoid.exponent` (junk lemma `IsCyclic.exponent_eq_zero_of_infinite`; signal doc), `AddMonoid.exponent` (junk lemma `IsAddCyclic.exponent_eq_zero_of_infinite`) |
+| 155 | `Mathlib.MeasureTheory.VectorMeasure.Operations` | 6 open | 96% | `MeasureTheory.VectorMeasure.restrict` (junk lemma `MeasureTheory.VectorMeasure.restrict_not_measurable`), `MeasureTheory.VectorMeasure.map` (junk lemma `MeasureTheory.VectorMeasure.map_not_measurable`) |
+| 156 | `Mathlib.Order.UpperLower.Closure` | done | 96% | `lowerClosure` ✓ (junk lemma `lowerClosure_eq_top`), `upperClosure` ✓ (junk lemma `upperClosure_eq_bot`) |
+| 157 | `Mathlib.Algebra.MvPolynomial.Eval` | done | 96% | `MvPolynomial.eval` ✓ (10 statements) |
+| 158 | `Mathlib.RingTheory.Polynomial.Cyclotomic.Basic` | 1 open | 96% | `Polynomial.cyclotomic` (10 statements) |
+| 159 | `Mathlib.Probability.Moments.Basic` | 4 open | 96% | `ProbabilityTheory.mgf` (junk lemma `ProbabilityTheory.mgf_undef`), `ProbabilityTheory.cgf` (junk lemma `ProbabilityTheory.cgf_undef`) |
 | 160 | `Mathlib.GroupTheory.Nilpotent` | done | 96% | `Group.nilpotencyClass` ✓ (junk lemma `Group.nilpotencyClass_of_not_nilpotent`), `AddGroup.nilpotencyClass` ✓ (junk lemma `AddGroup.nilpotencyClass_of_not_nilpotent`) |
-| 161 | `Mathlib.Analysis.Convolution` | unmirrored | 96% | `MeasureTheory.convolution` (10 statements) |
+| 161 | `Mathlib.Analysis.Convolution` | 2 open | 96% | `MeasureTheory.convolution` (10 statements) |
 | 162 | `Mathlib.LinearAlgebra.RootSystem.Chain` | done | 96% | `RootPairing.chainTopCoeff` ✓ (junk lemma `RootPairing.chainTopCoeff_of_not_linearIndependent`), `RootPairing.chainBotCoeff` ✓ (junk lemma `RootPairing.chainBotCoeff_of_not_linearIndependent`) |
-| 163 | `Mathlib.Probability.Decision.Risk.Defs` | unmirrored | 96% | `ProbabilityTheory.bayesRisk` (junk lemma `ProbabilityTheory.bayesRisk_of_isEmpty'`), `ProbabilityTheory.avgRisk` (junk lemma `ProbabilityTheory.avgRisk_of_isEmpty`) |
-| 164 | `Mathlib.Algebra.Homology.TotalComplex` | unmirrored | 96% | `HomologicalComplex₂.D₁` (junk lemma `HomologicalComplex₂.D₁_shape`), `HomologicalComplex₂.D₂` (junk lemma `HomologicalComplex₂.D₂_shape`) |
-| 165 | `Mathlib.Algebra.Homology.HomologicalComplex` | unmirrored | 96% | `HomologicalComplex.dFrom` (junk lemma `HomologicalComplex.dFrom_eq_zero`), `HomologicalComplex.dTo` (junk lemma `HomologicalComplex.dTo_eq_zero`) |
-| 166 | `Mathlib.Analysis.Normed.Operator.Mul` | unmirrored | 96% | `ContinuousLinearMap.lsmul` (10 statements) |
-| 167 | `Mathlib.Data.Int.Log` | unmirrored | 96% | `Int.clog` (junk lemma `Int.clog_of_right_le_zero`), `Int.log` (junk lemma `Int.log_of_right_le_zero`) |
-| 168 | `Mathlib.Algebra.Group.Prod` | unmirrored | 96% | `MonoidHom.fst` (5 statements), `MonoidHom.snd` (5 statements) |
-| 169 | `Mathlib.Probability.CDF` | unmirrored | 97% | `ProbabilityTheory.cdf` (10 statements) |
-| 170 | `Mathlib.NumberTheory.LSeries.DirichletContinuation` | 4 open | 97% | `DirichletCharacter.LFunction` (10 statements) |
-| 171 | `Mathlib.InformationTheory.Hamming` | unmirrored | 97% | `hammingNorm` (10 statements) |
-| 172 | `Mathlib.LinearAlgebra.Dimension.Basic` | unmirrored | 97% | `Module.rank` (3 statements; junk lemma `Module.rank_eq_zero_of_not_faithfulSMul`) |
-| 173 | `Mathlib.CategoryTheory.Sites.Grothendieck` | unmirrored | 97% | `CategoryTheory.GrothendieckTopology.Cover.shape` (4 statements), `CategoryTheory.GrothendieckTopology.Cover.index` (4 statements) |
-| 174 | `Mathlib.Data.Fintype.Sets` | unmirrored | 97% | `Set.toFinset` (9 statements) |
-| 175 | `Mathlib.MeasureTheory.Measure.Prod` | unmirrored | 97% | `MeasureTheory.Measure.prod` (8 statements) |
-| 176 | `Mathlib.RingTheory.Ideal.Span` | unmirrored | 97% | `Ideal.span` (6 statements) |
-| 177 | `Mathlib.GroupTheory.SpecificGroups.Alternating` | unmirrored | 97% | `alternatingGroup` (9 statements) |
-| 178 | `Mathlib.Algebra.Polynomial.Derivative` | unmirrored | 97% | `Polynomial.derivative` (8 statements) |
-| 179 | `Mathlib.MeasureTheory.Measure.Hausdorff` | unmirrored | 97% | `MeasureTheory.Measure.hausdorffMeasure` (9 statements) |
-| 180 | `Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol` | unmirrored | 97% | `jacobiSym` (9 statements) |
+| 163 | `Mathlib.Probability.Decision.Risk.Defs` | done | 96% | `ProbabilityTheory.bayesRisk` ✓ (junk lemma `ProbabilityTheory.bayesRisk_of_isEmpty'`), `ProbabilityTheory.avgRisk` ✓ (junk lemma `ProbabilityTheory.avgRisk_of_isEmpty`) |
+| 164 | `Mathlib.Algebra.Homology.TotalComplex` | done | 96% | `HomologicalComplex₂.D₁` ✓ (junk lemma `HomologicalComplex₂.D₁_shape`), `HomologicalComplex₂.D₂` ✓ (junk lemma `HomologicalComplex₂.D₂_shape`) |
+| 165 | `Mathlib.Algebra.Homology.HomologicalComplex` | done | 96% | `HomologicalComplex.dFrom` ✓ (junk lemma `HomologicalComplex.dFrom_eq_zero`), `HomologicalComplex.dTo` ✓ (junk lemma `HomologicalComplex.dTo_eq_zero`) |
+| 166 | `Mathlib.Analysis.Normed.Operator.Mul` | done | 96% | `ContinuousLinearMap.lsmul` ✓ (10 statements) |
+| 167 | `Mathlib.Data.Int.Log` | 2 open | 96% | `Int.clog` (junk lemma `Int.clog_of_right_le_zero`), `Int.log` (junk lemma `Int.log_of_right_le_zero`) |
+| 168 | `Mathlib.Algebra.Group.Prod` | done | 96% | `MonoidHom.fst` ✓ (5 statements), `MonoidHom.snd` ✓ (5 statements) |
+| 169 | `Mathlib.Probability.CDF` | 1 open | 97% | `ProbabilityTheory.cdf` (10 statements) |
+| 170 | `Mathlib.NumberTheory.LSeries.DirichletContinuation` | done | 97% | `DirichletCharacter.LFunction` ✓ (10 statements) |
+| 171 | `Mathlib.InformationTheory.Hamming` | done | 97% | `hammingNorm` ✓ (10 statements) |
+| 172 | `Mathlib.LinearAlgebra.Dimension.Basic` | done | 97% | `Module.rank` ✓ (3 statements; junk lemma `Module.rank_eq_zero_of_not_faithfulSMul`) |
+| 173 | `Mathlib.CategoryTheory.Sites.Grothendieck` | done | 97% | `CategoryTheory.GrothendieckTopology.Cover.shape` ✓ (4 statements), `CategoryTheory.GrothendieckTopology.Cover.index` ✓ (4 statements) |
+| 174 | `Mathlib.Data.Fintype.Sets` | done | 97% | `Set.toFinset` ✓ (9 statements) |
+| 175 | `Mathlib.MeasureTheory.Measure.Prod` | 1 open | 97% | `MeasureTheory.Measure.prod` (8 statements) |
+| 176 | `Mathlib.RingTheory.Ideal.Span` | done | 97% | `Ideal.span` ✓ (6 statements) |
+| 177 | `Mathlib.GroupTheory.SpecificGroups.Alternating` | done | 97% | `alternatingGroup` ✓ (9 statements) |
+| 178 | `Mathlib.Algebra.Polynomial.Derivative` | done | 97% | `Polynomial.derivative` ✓ (8 statements) |
+| 179 | `Mathlib.MeasureTheory.Measure.Hausdorff` | done | 97% | `MeasureTheory.Measure.hausdorffMeasure` ✓ (9 statements) |
+| 180 | `Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol` | 2 open | 97% | `jacobiSym` (9 statements) |
 | 181 | `Mathlib.RingTheory.AlgebraicIndependent.Basic` | unmirrored | 97% | `Algebra.trdeg` (4 statements; junk lemma `trdeg_eq_zero_of_not_injective`) |
 | 182 | `Mathlib.Combinatorics.Schnirelmann` | unmirrored | 97% | `schnirelmannDensity` (4 statements; junk lemma `schnirelmannDensity_eq_zero_of_one_notMem`) |
 | 183 | `Mathlib.Analysis.Calculus.Gradient.Basic` | unmirrored | 97% | `gradient` (4 statements) |
@@ -198,7 +198,7 @@ is used often in Mathlib. Statements: theorems of FormalConjectures: 7153.
 | 187 | `Mathlib.NumberTheory.NumberField.ClassNumber` | unmirrored | 97% | `NumberField.classNumber` (9 statements) |
 | 188 | `Mathlib.Algebra.Category.ModuleCat.Basic` | unmirrored | 97% | `ModuleCat.of` (6 statements) |
 | 189 | `Mathlib.Analysis.SpecialFunctions.Complex.Arg` | done | 97% | `Complex.arg` ✓ (3 statements; junk lemma `Complex.arg_ofReal_of_neg`) |
-| 190 | `Mathlib.Logic.Function.Basic` | 2 open | 97% | `Function.update` ✓ (7 statements) |
+| 190 | `Mathlib.Logic.Function.Basic` | done | 97% | `Function.update` ✓ (7 statements) |
 | 191 | `Mathlib.Logic.Embedding.Basic` | unmirrored | 97% | `Function.Embedding.subtype` (8 statements) |
 | 192 | `Mathlib.AlgebraicGeometry.Scheme` | unmirrored | 97% | `AlgebraicGeometry.Spec` (5 statements) |
 | 193 | `Mathlib.Combinatorics.SimpleGraph.Prod` | unmirrored | 97% | `SimpleGraph.boxProd` (8 statements) |
@@ -230,7 +230,7 @@ is used often in Mathlib. Statements: theorems of FormalConjectures: 7153.
 | 219 | `Mathlib.Algebra.LinearRecurrence` | unmirrored | 98% | `LinearRecurrence.mkSol` (7 statements) |
 | 220 | `Mathlib.Probability.Distributions.Uniform` | unmirrored | 98% | `PMF.uniformOfFintype` (7 statements) |
 | 221 | `Mathlib.Algebra.Group.Hom.Defs` | unmirrored | 98% | `MonoidHom.comp` (5 statements) |
-| 222 | `Mathlib.AlgebraicGeometry.EllipticCurve.LFunction` | 3 open | 98% | `WeierstrassCurve.LSeries` (7 statements) |
+| 222 | `Mathlib.AlgebraicGeometry.EllipticCurve.LFunction` | done | 98% | `WeierstrassCurve.LSeries` ✓ (7 statements) |
 | 223 | `Mathlib.Algebra.MonoidAlgebra.Defs` | unmirrored | 98% | `MonoidAlgebra.single` (6 statements) |
 | 224 | `Mathlib.Algebra.Group.Equiv.Defs` | unmirrored | 98% | `MulEquiv.symm` (5 statements) |
 | 225 | `Mathlib.CategoryTheory.ConcreteCategory.Forget` | unmirrored | 98% | `CategoryTheory.forget` (4 statements) |
@@ -250,7 +250,7 @@ is used often in Mathlib. Statements: theorems of FormalConjectures: 7153.
 | 239 | `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital` | done | 99% | `cfcₙ` ✓ (junk lemma `cfcₙ_apply_of_not_continuousOn`; signal doc) |
 | 240 | `Mathlib.MeasureTheory.VectorMeasure.Integral` | unmirrored | 99% | `MeasureTheory.VectorMeasure.integral` (junk lemma `MeasureTheory.VectorMeasure.integral_of_not_completeSpace`) |
 | 241 | `Mathlib.MeasureTheory.Measure.Dirac.Def` | unmirrored | 99% | `MeasureTheory.Measure.dirac` (5 statements) |
-| 242 | `Mathlib.Analysis.Normed.Algebra.Exponential` | 1 open | 99% | `NormedSpace.exp` ✓ (junk lemma `NormedSpace.exp_of_isEmpty_algebra_rat`; signal doc) |
+| 242 | `Mathlib.Analysis.Normed.Algebra.Exponential` | done | 99% | `NormedSpace.exp` ✓ (junk lemma `NormedSpace.exp_of_isEmpty_algebra_rat`; signal doc) |
 | 243 | `Mathlib.Order.SuccPred.Basic` | unmirrored | 99% | `Order.succ` (3 statements) |
 | 244 | `Mathlib.Algebra.GroupWithZero.Units.Basic` | unmirrored | 99% | `Ring.inverse` (junk lemma `Ring.inverse_non_unit`) |
 | 245 | `Mathlib.Probability.Kernel.Composition.MeasureCompProd` | unmirrored | 99% | `MeasureTheory.Measure.compProd` (junk lemma `MeasureTheory.Measure.compProd_of_not_isSFiniteKernel`) |
@@ -332,7 +332,7 @@ is used often in Mathlib. Statements: theorems of FormalConjectures: 7153.
 | 321 | `Mathlib.CategoryTheory.Sites.Over` | unmirrored | 99% | `CategoryTheory.GrothendieckTopology.over` (4 statements) |
 | 322 | `Mathlib.CategoryTheory.Limits.Shapes.Products` | unmirrored | 99% | `CategoryTheory.Limits.sigmaObj` (3 statements) |
 | 323 | `Mathlib.FieldTheory.IntermediateField.Adjoin.Defs` | unmirrored | 99% | `IntermediateField.adjoin` (3 statements) |
-| 324 | `Mathlib.Data.ZMod.Basic` | 2 open | 99% | `ZMod.val` (4 statements) |
+| 324 | `Mathlib.Data.ZMod.Basic` | done | 99% | `ZMod.val` ✓ (4 statements) |
 | 325 | `Mathlib.Data.Finset.Preimage` | unmirrored | 99% | `Finset.preimage` (4 statements) |
 | 326 | `Mathlib.NumberTheory.Padics.PadicNorm` | unmirrored | 99% | `padicNorm` (4 statements) |
 | 327 | `Mathlib.Basic.Real.ENatENNReal` | unmirrored | 99% | `ENat.toENNReal` (4 statements) |
@@ -360,7 +360,7 @@ is used often in Mathlib. Statements: theorems of FormalConjectures: 7153.
 | 349 | `Mathlib.Analysis.Convex.DoublyStochasticMatrix` | unmirrored | 100% | `doublyStochastic` (3 statements) |
 | 350 | `Mathlib.Algebra.Ring.CharZero` | unmirrored | 100% | `Nat.castEmbedding` (3 statements) |
 | 351 | `Mathlib.Analysis.Real.OfDigits` | unmirrored | 100% | `Real.digits` (3 statements) |
-| 352 | `Mathlib.Analysis.SpecialFunctions.Pow.Real` | 1 open | 100% | `Real.rpow` (3 statements) |
+| 352 | `Mathlib.Analysis.SpecialFunctions.Pow.Real` | done | 100% | `Real.rpow` ✓ (3 statements) |
 | 353 | `Mathlib.Geometry.Euclidean.Angle.Oriented.Basic` | unmirrored | 100% | `Orientation.oangle` (signal doc) |
 | 354 | `Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic` | unmirrored | 100% | `InnerProductGeometry.angle` (signal doc) |
 | 355 | `Mathlib.Algebra.BigOperators.Expect` | unmirrored | 100% | `Finset.expect` (signal doc) |

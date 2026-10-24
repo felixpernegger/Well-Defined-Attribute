@@ -144,6 +144,51 @@ of the mirror when this folder was created.
   docstring says it is defined everywhere on purpose (hom-bundles of pulled back bundles), but
   outside the base sets it composes with the junk `0` of `continuousLinearMapAt`/`symmL`. Drop the
   tag if the "defined everywhere" convention is accepted (then also for `inTangentCoordinates`).
+- `lineDerivWithin` ([mirror](../WellDefinedMathlib/Mathlib/Analysis/Calculus/LineDeriv/Basic.lean)):
+  tagged `LineDifferentiableWithinAt 𝕜 f s x v`, as `derivWithin`. No uniqueness hypothesis (the
+  module deliberately has no line analogue of `UniqueDiffWithinAt`), so the derivative within `s`
+  need not be unique.
+- `iteratedDeriv` ([mirror](../WellDefinedMathlib/Mathlib/Analysis/Calculus/IteratedDeriv/Defs.lean)):
+  tagged `ContDiffAt 𝕜 n f x`. Undocumented junk: `iteratedDeriv n f = deriv^[n] f` inherits the
+  `deriv` junk `0`. `ContDiffAt` is sufficient but stronger than needed (exact: the lower
+  derivatives are differentiable near `x` and the `(n-1)`-st at `x`); relax it if too strict.
+- `iteratedDerivWithin` ([mirror](../WellDefinedMathlib/Mathlib/Analysis/Calculus/IteratedDeriv/Defs.lean)):
+  tagged `ContDiffWithinAt 𝕜 n f s x, UniqueDiffOn 𝕜 s, x ∈ s` (the hypotheses of
+  `iteratedDerivWithin_eq_iteratedDeriv`). Unlike `derivWithin`, uniqueness is required because the
+  module docstring says it "only behaves well" with it. Stronger than needed, as `iteratedDeriv`.
+- `padicValNat` ([mirror](../WellDefinedMathlib/Mathlib/Data/Nat/PadicValNat.lean)): tagged
+  `p ≠ 1, n ≠ 0`. The docstring documents `0` for `n = 0` or `p = 1`, where every power divides
+  (the honest value is `⊤`, as `emultiplicity`). Drop the tag to accept the default.
+- `multiplicity` ([mirror](../WellDefinedMathlib/Mathlib/RingTheory/Multiplicity.lean)): tagged
+  `FiniteMultiplicity a b`. The docstring documents `0` instead of `⊤` for infinite multiplicity
+  (as `ENat.toNat`), e.g. `multiplicity a 0 = 0` and `0` for units `a`. Drop the tag to accept the
+  documented truncation.
+- `mfderivWithin`, `tangentMapWithin` ([mirror](../WellDefinedMathlib/Mathlib/Geometry/Manifold/MFDeriv/Defs.lean)):
+  tagged `MDifferentiableWithinAt I I' f s x` (at `p.proj` for `tangentMapWithin`), the
+  undocumented non-differentiable junk `0`. No `UniqueMDiffWithinAt I s x`, as for
+  `fderivWithin` and `mlieBracketWithin`; without it the derivative within `s` is not unique.
+- `Monoid.exponent`, `AddMonoid.exponent` ([mirror](../WellDefinedMathlib/Mathlib/GroupTheory/Exponent.lean)):
+  tagged `Monoid.ExponentExists G` (`AddMonoid.ExponentExists G`). The docstrings document `0`
+  "by convention" if no exponent exists. As for `orderOf`, `0` is also the generator of
+  `{n | ∀ g, g ^ n = 1}` (`exponent_dvd_iff_forall_pow_eq_one` holds unconditionally); drop the
+  tags to accept that reading.
+- `Polynomial.cyclotomic` ([mirror](../WellDefinedMathlib/Mathlib/RingTheory/Polynomial/Cyclotomic/Basic.lean)):
+  tagged `n ≠ 0`. `cyclotomic 0 R = 1` is a separate, undocumented case of the definition; there
+  are no primitive `0`-th roots of unity, and `∏ d ∈ n.divisors, cyclotomic d R = X ^ n - 1` fails
+  for `n = 0`. Drop the tag to read `1` as the empty product (as `cyclotomic' 0 R = 1`).
+- `MeasureTheory.Measure.prod` ([mirror](../WellDefinedMathlib/Mathlib/MeasureTheory/Measure/Prod.lean)):
+  tagged `SFinite ν`. The docstring says it is "defined for arbitrary measures" (as
+  `bind μ fun x => map (Prod.mk x) ν`), but without `SFinite ν` the kernel need not be measurable
+  and `prod_prod` fails, and all of its API assumes it. Drop the tag to accept the documented
+  definition; strengthen it to `SFinite μ` too for the symmetric (Fubini) product.
+- `jacobiSym` ([mirror](../WellDefinedMathlib/Mathlib/NumberTheory/LegendreSymbol/JacobiSymbol.lean)):
+  tagged `Odd b`. The module docstring documents the product of Legendre symbols over all prime
+  factors, which "gives less meaningful values" for even `b` (`J(a | 0) = 1`). Drop the tag to
+  accept this extension.
+- `qrSign` ([mirror](../WellDefinedMathlib/Mathlib/NumberTheory/LegendreSymbol/JacobiSymbol.lean)):
+  tagged `Odd m, Odd n`. It is the sign `(-1) ^ (m / 2 * (n / 2))` of quadratic reciprocity only
+  for odd arguments; otherwise it is `J(χ₄ m | n)` (possibly `0`), though `mul_left` holds for all
+  `m`. Drop the tag to read it as the bimultiplicative map `J(χ₄ m | n)`.
 
 ## Extra hypotheses (stronger than the documented junk)
 

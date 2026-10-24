@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Analytic.Order
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
+import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Analytic.Order`

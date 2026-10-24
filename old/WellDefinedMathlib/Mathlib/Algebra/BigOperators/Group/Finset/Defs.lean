@@ -1,7 +1,8 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Multiset.Defs
-import WellDefinedMathlib.Mathlib.Data.Finset.Image
+import WellDefinedMathlib.Mathlib.Algebra.Group.Prod
+import WellDefinedMathlib.Mathlib.Data.Fintype.Sets
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.BigOperators.Group.Finset.Defs`

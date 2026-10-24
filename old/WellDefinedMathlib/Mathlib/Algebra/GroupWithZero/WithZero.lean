@@ -1,5 +1,6 @@
 import Mathlib.Algebra.GroupWithZero.WithZero
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
 import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
 
 /-!

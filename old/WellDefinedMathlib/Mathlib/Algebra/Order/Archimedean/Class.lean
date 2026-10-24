@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Archimedean.Class
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Lattice
 import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
 import WellDefinedMathlib.Mathlib.Data.Finset.Max
 import WellDefinedMathlib.Mathlib.Data.Finset.Prod

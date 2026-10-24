@@ -1,11 +1,9 @@
 import Mathlib.Analysis.Calculus.FDeriv.Defs
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
 import WellDefinedMathlib.Mathlib.Data.EReal.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
-import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
+import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
 import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
 import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
 import WellDefinedMathlib.Mathlib.Topology.MetricSpace.Bounded

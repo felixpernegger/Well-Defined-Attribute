@@ -1,6 +1,6 @@
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
+import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
 import WellDefinedMathlib.Mathlib.NumberTheory.Harmonic.Defs

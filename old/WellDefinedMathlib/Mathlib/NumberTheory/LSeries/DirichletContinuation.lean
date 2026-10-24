@@ -1,9 +1,8 @@
 import Mathlib.NumberTheory.LSeries.DirichletContinuation
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Circuit
-import WellDefinedMathlib.Mathlib.NumberTheory.ArithmeticFunction.Misc
 import WellDefinedMathlib.Mathlib.NumberTheory.LSeries.RiemannZeta
 import WellDefinedMathlib.Mathlib.NumberTheory.PrimeCounting
+import WellDefinedMathlib.Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.LSeries.DirichletContinuation`

@@ -1,16 +1,19 @@
 import Mathlib.RingTheory.RamificationInertia.Inertia
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Basic
+import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
 import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
 import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
 import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Totient
+import WellDefinedMathlib.Mathlib.GroupTheory.Exponent
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Ideal
+import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
+import WellDefinedMathlib.Mathlib.RingTheory.KrullDimension.Basic
 import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 
 /-!

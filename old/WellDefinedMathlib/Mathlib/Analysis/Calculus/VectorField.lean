@@ -1,7 +1,9 @@
 import Mathlib.Analysis.Calculus.VectorField
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
+import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
 import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
+import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Span
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Calculus.VectorField`

@@ -1,5 +1,6 @@
 import Mathlib.Data.Nat.Log
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
 import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
 
 /-!

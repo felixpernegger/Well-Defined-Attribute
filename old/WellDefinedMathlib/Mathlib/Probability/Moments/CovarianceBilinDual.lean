@@ -4,6 +4,7 @@ import WellDefinedMathlib.Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalc
 import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
 import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.CompProd
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
 import WellDefinedMathlib.Mathlib.RingTheory.Polynomial.Bernstein

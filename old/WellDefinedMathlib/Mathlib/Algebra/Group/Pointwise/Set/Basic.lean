@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Group.Pointwise.Set.Basic
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.Group.Prod
 import WellDefinedMathlib.Mathlib.Order.SymmDiff
 
 /-!

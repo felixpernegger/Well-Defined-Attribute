@@ -1,9 +1,10 @@
 import Mathlib.GroupTheory.OrderOfElement
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
 import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
 import WellDefinedMathlib.Mathlib.Data.Set.Card
+import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
 import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
 import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
 

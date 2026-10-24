@@ -1,7 +1,7 @@
 import Mathlib.Probability.Kernel.Composition.MapComap
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Restrict
+import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Count
 import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!

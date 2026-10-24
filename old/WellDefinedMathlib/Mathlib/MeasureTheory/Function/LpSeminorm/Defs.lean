@@ -1,7 +1,7 @@
 import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Restrict
+import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Prod
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Function.LpSeminorm.Defs`

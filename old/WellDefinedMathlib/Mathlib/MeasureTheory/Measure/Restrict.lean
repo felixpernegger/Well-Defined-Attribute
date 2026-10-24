@@ -1,7 +1,11 @@
 import Mathlib.MeasureTheory.Measure.Restrict
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.Algebra.Hom
 import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
 import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs
 import WellDefinedMathlib.Mathlib.MeasureTheory.OuterMeasure.AE
 
 /-!
