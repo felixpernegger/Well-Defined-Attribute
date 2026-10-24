@@ -10,3 +10,23 @@ Module names are unchanged. Changes made to compile against Mathlib v4.35.0-rc2 
 `FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac` (`Mathlib.Data.Nat.MaxPrimeFac`).
 Well-definedness tags for these declarations live in the mirror
 `old/WellDefinedMathlib/FormalConjecturesForMathlib/` (see `old/scripts/mirror.py`).
+
+# Vendored: `LiveLeanTriathlonSorry` (support layer only)
+
+`LiveLeanTriathlonSorry/Mathlib/`, `LiveLeanTriathlonSorry/Util/` and a root
+`LiveLeanTriathlonSorry.lean` (importing exactly these) are copied from
+[LeanTriathlon](https://github.com/project-numina/LeanTriathlon), branch `main`, commit `2aede42`
+(2026-06-27, Lean v4.30.0-rc2), Copyright 2025-2026 Project Numina and contributors, licensed under
+the Apache License, Version 2.0 (`LICENSE`). They are the declarations missing from Mathlib that the
+problem statements use; the problems themselves (`LiveLeanTriathlonSorry/<Name>/All.lean`) are not
+vendored but mirrored into `old/benchmark/LeanTriathlon/` (see `old/benchmark/README.md`).
+
+Module names are unchanged. Changes made to compile against Mathlib v4.35.0-rc2 are marked with
+`-- WellDefined: …` comments; proofs broken by the Mathlib bump are replaced by `sorry` (marked
+the same way), since only the statements matter here. Removed modules, used by no problem:
+`Mathlib.{Algebra.Lie.Killing, Algebra.Lie.Solvable, Algebra.Module.Matrix.Basic,
+Algebra.Module.Matrix.Defs, Analysis.Complex.Norm, Data.Fintype.Card,
+MeasureTheory.Measure.MeasureSpaceDef, Order.Antichain, Order.Interval.Set.Defs,
+Probability.Process.Adapted, Topology.Connected.LocallyConnected}` (under
+`LiveLeanTriathlonSorry.`). Well-definedness tags for these declarations live in the mirror
+`old/WellDefinedMathlib/LiveLeanTriathlonSorry/`.

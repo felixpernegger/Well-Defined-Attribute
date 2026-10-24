@@ -54,3 +54,15 @@ leanOptions = { weak.linter.style.header = false, weak.linter.style.longLine = f
 name = "FormalConjecturesForMathlib"
 srcDir = "vendor"
 leanOptions = { autoImplicit = false, weak.linter.mathlibStandardSet = false }
+
+# Vendored from LeanTriathlon, the support layer of its problems (see `vendor/README.md`).
+[[lean_lib]]
+name = "LiveLeanTriathlonSorry"
+srcDir = "vendor"
+leanOptions = { autoImplicit = false, weak.linter.mathlibStandardSet = false }
+
+# Shared setup of the benchmarks in `old/benchmark/` (tags and discharger extensions).
+[[lean_lib]]
+name = "WellDefinedBenchmark"
+srcDir = "old"
+roots = ["WellDefinedBenchmark"]
