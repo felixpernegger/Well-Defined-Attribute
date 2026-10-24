@@ -102,6 +102,7 @@ import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.Base
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.Basic
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
+import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
@@ -145,6 +146,8 @@ import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
 import WellDefinedMathlib.Mathlib.Data.DFinsupp.Defs
 import WellDefinedMathlib.Mathlib.Data.ENat.Basic
 import WellDefinedMathlib.Mathlib.Data.EReal.Basic
+import WellDefinedMathlib.Mathlib.Data.EReal.Inv
+import WellDefinedMathlib.Mathlib.Data.EReal.Operations
 import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
 import WellDefinedMathlib.Mathlib.Data.Finset.Attach
 import WellDefinedMathlib.Mathlib.Data.Finset.Card
@@ -387,6 +390,7 @@ import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Cofinality.Basic
 import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Continuum
 import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Defs
 import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
+import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Arithmetic
 import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Basic
 import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Family
 import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint

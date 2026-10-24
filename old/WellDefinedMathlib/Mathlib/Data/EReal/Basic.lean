@@ -91,3 +91,6 @@ declare_well_defined (x : EReal) : x.toENNReal if 0 ≤ x
 -- total
 
 /-! ## Tags of operations not declared in this module -/
+
+-- Questionable: `⊤ + ⊥ = ⊥` is documented (as `⊥` absorbing), but it is an indeterminate form.
+declare_well_defined (a b : EReal) : a + b if [a = ⊤ → b ≠ ⊥, a = ⊥ → b ≠ ⊤]

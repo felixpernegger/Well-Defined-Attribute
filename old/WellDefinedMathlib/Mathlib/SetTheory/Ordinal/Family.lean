@@ -1,6 +1,6 @@
 import Mathlib.SetTheory.Ordinal.Family
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Basic
+import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Arithmetic
 
 /-!
 # Well-definedness tags for `Mathlib.SetTheory.Ordinal.Family`

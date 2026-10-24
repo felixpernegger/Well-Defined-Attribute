@@ -373,6 +373,22 @@ of the mirror when this folder was created.
   `Nonempty α`. Undocumented: in an empty type the only finset is `∅` and its density is
   `0 / 0 = 0`, not a proportion (`dens_univ = 1` needs `Nonempty α`). Questionable because the
   edge case is degenerate and `0` is harmless; drop the tag to accept it.
+- `Ordinal.pred` ([mirror](../WellDefinedMathlib/Mathlib/SetTheory/Ordinal/Arithmetic.lean)):
+  tagged `∃ b, a = Order.succ b`. The docstring documents `pred a = a` for limit ordinals.
+- `EReal.inv` ([mirror](../WellDefinedMathlib/Mathlib/Data/EReal/Inv.lean)): tagged `a ≠ 0`. The
+  docstring documents `0⁻¹ = 0`, chosen for `(a * b)⁻¹ = a⁻¹ * b⁻¹`.
+- `Complex.cpow` ([mirror](../WellDefinedMathlib/Mathlib/Analysis/SpecialFunctions/Pow/Complex.lean)):
+  tagged `x = 0 → y = 0 ∨ 0 < y.re`. The docstring documents `0 ^ y = 0` for `y ≠ 0`, which is
+  the limit only for `0 < re y`.
+- Notation on concrete carriers, in the tail sections of
+  [NNReal](../WellDefinedMathlib/Mathlib/Basic/NNReal/Defs.lean),
+  [ENNReal](../WellDefinedMathlib/Mathlib/Basic/ENNReal/Basic.lean),
+  [EReal](../WellDefinedMathlib/Mathlib/Data/EReal/Basic.lean),
+  [EReal.Operations](../WellDefinedMathlib/Mathlib/Data/EReal/Operations.lean),
+  [PNat](../WellDefinedMathlib/Mathlib/Data/PNat/Basic.lean) and
+  [Ordinal](../WellDefinedMathlib/Mathlib/SetTheory/Ordinal/Arithmetic.lean): truncated
+  subtraction in `ℝ≥0`, `ℝ≥0∞`, `ℕ+` and `Ordinal`, and `0 / 0`, `∞ / ∞`, `⊤ + ⊥`, `⊤ - ⊤` in
+  `ℝ≥0∞` and `EReal`, are documented conventions tagged as junk (as `Nat.sub` in core).
 
 ## Extra hypotheses (stronger than the documented junk)
 

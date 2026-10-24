@@ -2,7 +2,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Defs
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Expect
 import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
-import WellDefinedMathlib.Mathlib.Data.EReal.Basic
+import WellDefinedMathlib.Mathlib.Data.EReal.Operations
 import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
 import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
 import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite

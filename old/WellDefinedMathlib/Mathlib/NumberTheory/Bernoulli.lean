@@ -3,7 +3,7 @@ import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Expect
 import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
-import WellDefinedMathlib.Mathlib.Data.EReal.Basic
+import WellDefinedMathlib.Mathlib.Data.EReal.Operations
 import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic

@@ -5,7 +5,7 @@ import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Expect
 import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 import WellDefinedMathlib.Mathlib.Data.DFinsupp.Defs
-import WellDefinedMathlib.Mathlib.Data.EReal.Basic
+import WellDefinedMathlib.Mathlib.Data.EReal.Operations
 import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
 import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs

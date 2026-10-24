@@ -44,3 +44,6 @@ open WellDefined
 declare_well_defined {α : Type*} [DivisionRing α] (a b : α) : a / b if [b ≠ 0]
 
 declare_well_defined {α : Type*} [DivisionRing α] (a : α) : a⁻¹ if [a ≠ 0]
+
+-- `0 ^ k = 0⁻¹ ^ (-k) = 0` for negative `k`.
+declare_well_defined {α : Type*} [DivisionRing α] (a : α) (k : ℤ) : a ^ k if a = 0 → 0 ≤ k

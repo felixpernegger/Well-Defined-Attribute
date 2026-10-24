@@ -5,7 +5,7 @@ import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finsupp.Basic
 import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership
 import WellDefinedMathlib.Mathlib.Algebra.Ring.CharZero
-import WellDefinedMathlib.Mathlib.Data.EReal.Basic
+import WellDefinedMathlib.Mathlib.Data.EReal.Operations
 import WellDefinedMathlib.Mathlib.GroupTheory.Subgroup.Center
 import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
 import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite

@@ -103,3 +103,10 @@ declare_well_defined (x : ℝ) : ENNReal.ofReal x if 0 ≤ x
 -- total
 
 /-! ## Tags of operations not declared in this module -/
+
+-- Questionable: truncated subtraction is documented, and `∞ - ∞ = 0` (as `ℕ∞`).
+declare_well_defined (a b : ENNReal) : a - b if [b ≤ a, b ≠ ⊤]
+
+-- Questionable: `0 / 0 = 0` and `∞ / ∞ = 0` (via `∞⁻¹ = 0`, `0 * ∞ = 0`) are indeterminate
+-- forms; `a / 0 = ∞` for `a ≠ 0` is the honest extended value.
+declare_well_defined (a b : ENNReal) : a / b if [a = 0 → b ≠ 0, a = ⊤ → b ≠ ⊤]
