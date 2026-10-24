@@ -4,6 +4,7 @@ import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
 import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
 import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Find
+import WellDefinedMathlib.Mathlib.Order.Lex
 import WellDefinedMathlib.Mathlib.Order.SymmDiff
 import WellDefinedMathlib.Mathlib.Order.TypeTags
 

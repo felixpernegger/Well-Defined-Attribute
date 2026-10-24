@@ -1,7 +1,6 @@
 import Mathlib.Algebra.Group.Prod
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
-import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
+import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Group.Prod`

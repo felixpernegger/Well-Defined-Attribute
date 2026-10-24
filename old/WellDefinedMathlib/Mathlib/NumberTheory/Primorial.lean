@@ -4,6 +4,7 @@ import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
 import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 import WellDefinedMathlib.Mathlib.NumberTheory.PrimeCounting
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
+import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.Primorial`

@@ -1,9 +1,10 @@
 import Mathlib.Algebra.Polynomial.Roots
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Hom
+import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Div
 import WellDefinedMathlib.Mathlib.Data.Set.Card
-import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
+import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
+import WellDefinedMathlib.Mathlib.RingTheory.Localization.FractionRing
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Polynomial.Roots`

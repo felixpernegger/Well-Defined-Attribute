@@ -1,6 +1,6 @@
 import Mathlib.CategoryTheory.Sites.Grothendieck
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.CategoryTheory.Functor.Basic
+import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
 import WellDefinedMathlib.Mathlib.Data.Finset.Union
 import WellDefinedMathlib.Mathlib.Data.Fintype.Card
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic

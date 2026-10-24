@@ -1,8 +1,8 @@
 import Mathlib.NumberTheory.LSeries.DirichletContinuation
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.NumberTheory.GaussSum
 import WellDefinedMathlib.Mathlib.NumberTheory.LSeries.RiemannZeta
 import WellDefinedMathlib.Mathlib.NumberTheory.PrimeCounting
-import WellDefinedMathlib.Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.LSeries.DirichletContinuation`

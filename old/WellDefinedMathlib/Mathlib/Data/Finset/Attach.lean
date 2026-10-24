@@ -1,6 +1,7 @@
 import Mathlib.Data.Finset.Attach
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.Multiset.MapFold
+import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Attach`

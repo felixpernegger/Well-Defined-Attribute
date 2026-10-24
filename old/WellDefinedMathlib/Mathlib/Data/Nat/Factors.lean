@@ -1,9 +1,11 @@
 import Mathlib.Data.Nat.Factors
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
 import WellDefinedMathlib.Mathlib.Data.List.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Find
 import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Factors`

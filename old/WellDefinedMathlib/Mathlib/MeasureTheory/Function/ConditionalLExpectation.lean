@@ -1,13 +1,7 @@
 import Mathlib.MeasureTheory.Function.ConditionalLExpectation
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
-import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
+import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
-import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.Polynomial.Bernstein
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Function.ConditionalLExpectation`

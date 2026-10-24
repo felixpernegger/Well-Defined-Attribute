@@ -1,13 +1,8 @@
 import Mathlib.LinearAlgebra.Matrix.Ideal
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Hom
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
-import WellDefinedMathlib.Mathlib.Data.Matrix.Mul
+import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
 import WellDefinedMathlib.Mathlib.Data.Set.Card
-import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Span
+import WellDefinedMathlib.Mathlib.RingTheory.Jacobson.Radical
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Matrix.Ideal`

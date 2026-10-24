@@ -1,7 +1,8 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
+import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
 import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
+import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic`

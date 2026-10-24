@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Defs
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
 import WellDefinedMathlib.Mathlib.Order.SymmDiff
 

@@ -2,6 +2,7 @@ import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
+import WellDefinedMathlib.Mathlib.MeasureTheory.Function.AEEqFun
 import WellDefinedMathlib.Mathlib.MeasureTheory.Function.LpSeminorm.Defs
 
 /-!

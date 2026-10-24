@@ -189,6 +189,190 @@ of the mirror when this folder was created.
   tagged `Odd m, Odd n`. It is the sign `(-1) ^ (m / 2 * (n / 2))` of quadratic reciprocity only
   for odd arguments; otherwise it is `J(χ₄ m | n)` (possibly `0`), though `mul_left` holds for all
   `m`. Drop the tag to read it as the bimultiplicative map `J(χ₄ m | n)`.
+- `Module.rankAtStalk` ([mirror](../WellDefinedMathlib/Mathlib/RingTheory/Spectrum/Prime/FreeLocus.lean)):
+  tagged `Module.rank Rₚ Mₚ < ℵ₀`. Undocumented: it is `Module.finrank` of the stalk and inherits
+  its convention `0` for infinite rank. Its API assumes `Module.Finite R M`; drop the tag together
+  with that of `Module.finrank`.
+- `InnerProductGeometry.angle` ([mirror](../WellDefinedMathlib/Mathlib/Geometry/Euclidean/Angle/Unoriented/Basic.lean)):
+  tagged `x ≠ 0, y ≠ 0`. The docstring documents `π / 2` if either vector is `0`, where there is no
+  angle. `EuclideanGeometry.angle` with coincident points inherits it, and some statements use the
+  value on purpose (e.g. `angle_zero_left`); drop the tag to accept the convention.
+- `Rat.toNNRat` ([mirror](../WellDefinedMathlib/Mathlib/Data/NNRat/Defs.lean)): tagged
+  `0 ≤ q`. The docstring documents the clamp to `0`, as for `Real.toNNReal`. Drop the tag, together
+  with those of `Real.toNNReal`, `Nat.floor` and `ENNReal.ofReal`, if clamps should count as defined.
+- `MeasureTheory.pdf.uniformPDF` ([mirror](../WellDefinedMathlib/Mathlib/Probability/Distributions/Uniform.lean)):
+  tagged `μ s ≠ 0, μ s ≠ ⊤`. Undocumented: in these cases there is no uniform distribution on `s`
+  (`μ[|s]` is the measure `0`), and the formula `(μ s)⁻¹` on `s` (`∞` resp. `0`) is only an a.e.
+  density of that junk measure. Drop the tag to read it as the density of `μ[|s]` in all cases.
+- `Real.qaryEntropy` ([mirror](../WellDefinedMathlib/Mathlib/Analysis/SpecialFunctions/BinaryEntropy.lean)):
+  tagged `0 ≤ p, p ≤ 1, 2 ≤ q`. The docstring only names `p ∈ [0,1]` as the usual domain; `2 ≤ q`
+  is added because for `q ≤ 1` there are no outcomes besides `1` (`log (q - 1 : ℤ)` is `log 0` or
+  `log (-1)`). It also excludes the honest `q = 1, p = 0`; drop `2 ≤ q` to keep only the documented
+  domain.
+- `ProbabilityTheory.covarianceBilin` ([mirror](../WellDefinedMathlib/Mathlib/Probability/Moments/CovarianceBilin.lean)):
+  tagged as `covarianceBilinDual`: `MemLp id 2 μ` (junk `0`, `covarianceBilin_of_not_memLp`) plus
+  `IsFiniteMeasure μ` and `CompleteSpace E`, the hypotheses of `covarianceBilin_apply`. Drop the
+  latter two together with those of `covarianceBilinDual` if too restrictive.
+- `Finset.expect` ([mirror](../WellDefinedMathlib/Mathlib/Algebra/BigOperators/Expect.lean)):
+  tagged `s.Nonempty`. The docstring documents `0` for the empty finset, which has no average.
+  Statements like `𝔼 i, f i` over a `Fintype` usually come with `Nonempty`; drop the tag to accept
+  the convention.
+- `Order.succ` ([mirror](../WellDefinedMathlib/Mathlib/Order/SuccPred/Basic.lean)): tagged
+  `¬IsMax a`. The docstring documents `succ a = a` for maximal `a`, a clamp where no successor
+  exists (`Fin.last`). In `ℕ∞` the value `succ ⊤ = ⊤` is honest. Drop the tag to accept the clamp.
+- `Order.pred` ([mirror](../WellDefinedMathlib/Mathlib/Order/SuccPred/Basic.lean)): tagged
+  `¬IsMin a`. The docstring documents `pred a = a` for minimal `a` (`pred 0 = 0` in `ℕ`), a clamp
+  where no predecessor exists. Drop the tag to accept the clamp.
+- `Ring.inverse` ([mirror](../WellDefinedMathlib/Mathlib/Algebra/GroupWithZero/Units/Basic.lean)):
+  tagged `IsUnit x`. The docstring documents `0` for non-units, like `x / 0 = 0`. Drop the tag to
+  accept the convention.
+- `Submodule.spanFinrank` ([mirror](../WellDefinedMathlib/Mathlib/Algebra/Module/SpanRank.lean)):
+  tagged `p.FG`. The docstring documents `0` if no finite generating set exists, as
+  `Module.finrank`.
+- `ProbabilityTheory.Kernel.withDensity` ([mirror](../WellDefinedMathlib/Mathlib/Probability/Kernel/WithDensity.lean)):
+  tagged `Measurable (Function.uncurry f)`. The docstring documents the kernel `0` otherwise, as
+  for `Kernel.map` (tagged `Measurable f`).
+- `LinearEquiv.det` ([mirror](../WellDefinedMathlib/Mathlib/LinearAlgebra/Determinant.lean)):
+  tagged `Module.Free R M, Module.Finite R M`, as `LinearMap.det`, whose documented `1` without a
+  finite basis it inherits. Drop it together with the tag of `LinearMap.det`.
+- `LinearMap.det` ([mirror](../WellDefinedMathlib/Mathlib/LinearAlgebra/Determinant.lean)):
+  tagged `Module.Free A M, Module.Finite A M` (equivalent to the existence of a finite basis). The
+  docstring documents `1` if there is no finite basis, where there is no determinant. Drop the
+  tag to accept the convention (`1` keeps `det` a monoid hom).
+- `gradientWithin` ([mirror](../WellDefinedMathlib/Mathlib/Analysis/Calculus/Gradient/Basic.lean)):
+  tagged `DifferentiableWithinAt 𝕜 f s x`, as `fderivWithin`, from which it is built. No
+  `UniqueDiffWithinAt 𝕜 s x`, so the gradient within `s` need not be unique.
+- `MeasureTheory.Measure.comap` ([mirror](../WellDefinedMathlib/Mathlib/MeasureTheory/Measure/Comap.lean)):
+  tagged `Function.Injective f` and null measurability of the images of measurable sets (the
+  condition of `comap_undef`). The docstring documents the zero measure for non-injective `f`;
+  drop the injectivity part to accept it.
+- `MeasureTheory.Measure.comapₗ` ([mirror](../WellDefinedMathlib/Mathlib/MeasureTheory/Measure/Comap.lean)):
+  tagged as `comap`, with measurable instead of null measurable images (its own `dite`
+  condition). The docstring documents `0` for non-injective `f` and calls it auxiliary.
+- `EuclideanGeometry.oangle` ([mirror](../WellDefinedMathlib/Mathlib/Geometry/Euclidean/Angle/Oriented/Affine.lean)):
+  tagged `p₁ ≠ p₂, p₃ ≠ p₂`. The docstring documents `0` if either point equals `p₂`, where there
+  is no angle. `Orientation.oangle` is tagged `x ≠ 0, y ≠ 0` for the same documented `0`. Drop
+  both tags to accept the convention.
+- `minpoly` ([mirror](../WellDefinedMathlib/Mathlib/FieldTheory/Minpoly/Basic.lean)): tagged
+  `IsIntegral A x`. The docstring documents `0` for non-integral `x`. Over a field `0` also
+  generates the (zero) annihilating ideal, as `orderOf`; drop the tag to accept that reading.
+- `Ideal.ramificationIdx'` ([mirror](../WellDefinedMathlib/Mathlib/NumberTheory/RamificationInertia/Ramification.lean)):
+  tagged `BddAbove {n : ℕ | Ideal.map (algebraMap R S) p ≤ P ^ n}`. The docstring documents `0`
+  if there is no largest such `n` (e.g. `p = ⊥`), where the honest value is `⊤`. No primality
+  of `P` is required: the largest exponent is meaningful for any `P`.
+- `Real.negMulLog` ([mirror](../WellDefinedMathlib/Mathlib/Analysis/SpecialFunctions/Log/NegMulLog.lean)):
+  tagged `0 ≤ x`. Undocumented: for `x < 0` the value `-x * log |x|` inherits the `Real.log`
+  junk, though `negMulLog_mul` holds for all reals. `0` at `0` is the continuous extension. Drop
+  the tag to accept the `log |x|` extension.
+- `MeasureTheory.SimpleFunc.restrict` ([mirror](../WellDefinedMathlib/Mathlib/MeasureTheory/Function/SimpleFunc.lean)):
+  tagged `MeasurableSet s`. The docstring documents `f.restrict s = const α 0` for non-measurable
+  `s`, which is not the restriction `s.indicator f` (no simple function is). Drop the tag to accept
+  the documented value.
+- `RootPairing.pairingIn` ([mirror](../WellDefinedMathlib/Mathlib/LinearAlgebra/RootSystem/IsValuedIn.lean)):
+  tagged `Function.Injective (algebraMap S R)`. The value is a chosen preimage of `P.pairing i j`,
+  and the docstring says it is "uniquely-defined only when the map `S → R` is injective". Any choice
+  is still a preimage (as `ZMod.cast` picks a representative); drop the tag to accept that.
+- `RootPairing.coxeterWeightIn` ([mirror](../WellDefinedMathlib/Mathlib/LinearAlgebra/RootSystem/IsValuedIn.lean)):
+  tagged `Function.Injective (algebraMap S R)`, as `pairingIn` (its docstring has the same caveat).
+  Drop it together with the tag of `pairingIn`.
+- `LSeries` ([mirror](../WellDefinedMathlib/Mathlib/NumberTheory/LSeries/Basic.lean)): tagged
+  `LSeriesSummable f s`. The docstring documents `0` where the series does not converge
+  (absolutely), the `tsum` junk; it is not the analytic continuation.
+- `ProbabilityTheory.evariance` ([mirror](../WellDefinedMathlib/Mathlib/Probability/Moments/Variance.lean)):
+  tagged `AEStronglyMeasurable X μ, IsFiniteMeasure μ`. Undocumented: the centering `μ[X]` is the
+  Bochner junk `0` for non-integrable `X`, which is harmless (honest `∞`) for finite `μ` and a.e.
+  strongly measurable `X`. The condition is sufficient, not exact (exact: `Integrable X μ ∨ ¬MemLp X
+  2 μ` and measurability); drop the tag to read the value as the documented formula.
+- `logDeriv` ([mirror](../WellDefinedMathlib/Mathlib/Analysis/Calculus/LogDeriv.lean)): tagged
+  `DifferentiableAt 𝕜 f x, f x ≠ 0`. The docstring documents `0` where `f` is not differentiable;
+  the division by `f x = 0` is undocumented junk.
+- `LucasLehmer.lucasLehmerResidue` ([mirror](../WellDefinedMathlib/Mathlib/NumberTheory/LucasLehmer.lean)):
+  tagged `1 < p`, the hypothesis of `residue_eq_zero_iff_sMod_eq_zero`. The docstring says
+  `s p (p-2)`, which uses the truncated `p - 2 = 0` for `p < 2` (`p = 1` passes the test though
+  `mersenne 1 = 1` is not prime). Drop the tag to accept the literal formula.
+- `AddAction.period` ([mirror](../WellDefinedMathlib/Mathlib/Dynamics/PeriodicPts/Defs.lean)):
+  tagged `∃ n > 0, n • m +ᵥ a = a`. The docstring documents `0` if no such `n` exists, as
+  `addOrderOf`; drop the tag together with the one of `addOrderOf`.
+- `Function.minimalPeriod` ([mirror](../WellDefinedMathlib/Mathlib/Dynamics/PeriodicPts/Defs.lean)):
+  tagged `x ∈ Function.periodicPts f`. The docstring documents `0` for non-periodic points, as
+  `orderOf` (`0` also generates `{n | IsPeriodicPt f n x}`); drop the tag with that of `orderOf`.
+- `Function.periodicOrbit` ([mirror](../WellDefinedMathlib/Mathlib/Dynamics/PeriodicPts/Defs.lean)):
+  tagged `x ∈ Function.periodicPts f`. The docstring documents the empty cycle for non-periodic
+  points, whose orbit is infinite. Drop the tag to accept the documented value.
+- `MulAction.period` ([mirror](../WellDefinedMathlib/Mathlib/Dynamics/PeriodicPts/Defs.lean)):
+  tagged `∃ n > 0, m ^ n • a = a`. The docstring documents `0` if no such `n` exists, as
+  `orderOf`; drop the tag together with the one of `orderOf`.
+- `MeasureTheory.Measure.real` ([mirror](../WellDefinedMathlib/Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean)):
+  tagged `μ s ≠ ⊤`. The docstring documents that infinite measure sets are mapped to `0`, the
+  `ENNReal.toReal` junk. Most uses carry `IsFiniteMeasure μ`; drop the tag with that of
+  `ENNReal.toReal`.
+- `CFC.rpow` ([mirror](../WellDefinedMathlib/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/Basic.lean)):
+  tagged `0 ≤ a, y < 0 → IsUnit a`. Undocumented `cfc` junk; for `y < 0` invertibility is
+  stronger than the continuity condition of `cfc` (an isolated `0` in the spectrum gives a
+  continuous function and a pseudo-inverse power with `0 ^ y = 0`). Weaken to `0 ≤ a` plus
+  `ContinuousOn` of the power on the spectrum if that value should count.
+- `CFC.nnrpow` ([mirror](../WellDefinedMathlib/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/Basic.lean)):
+  tagged `0 ≤ a, y ≠ 0`. The module documents `nnrpow a 0 = 0` (the `cfcₙ` junk for a function
+  with `f 0 ≠ 0`), whereas `a ^ 0` should be `1`. In non-unital algebras there is no `1`; drop
+  `y ≠ 0` to accept the documented value.
+- `Algebra.trdeg` ([mirror](../WellDefinedMathlib/Mathlib/RingTheory/AlgebraicIndependent/Basic.lean)):
+  tagged `Function.Injective (algebraMap R A)`. Undocumented: without injectivity there is no
+  algebraically independent set and the supremum is `0` (`trdeg_eq_zero_of_not_injective`). Drop
+  the tag to read it as the supremum `⊥` of no cardinals (as `SimpleGraph.extremalNumber`).
+- `InformationTheory.klDiv` ([mirror](../WellDefinedMathlib/Mathlib/InformationTheory/KullbackLeibler/Basic.lean)):
+  tagged `IsFiniteMeasure μ, IsFiniteMeasure ν`. The documented `∞` cases are honest, but the
+  correction `ν.real univ - μ.real univ` is junk for infinite measures, and the module only
+  extends the divergence to finite measures. `IsFiniteMeasure ν` alone would suffice (for finite
+  `ν`, `μ ≪ ν` and integrable `llr` force `μ` to be finite); `klDiv μ μ = 0` holds for σ-finite
+  `μ`, so drop the tag if that extension counts.
+- `Submodule.toLinearPMap` ([mirror](../WellDefinedMathlib/Mathlib/LinearAlgebra/LinearPMap.lean)):
+  tagged `∀ x : E × F, x ∈ g → x.fst = 0 → x.snd = 0` (`g` is a graph). The docstring documents
+  the zero map on `g.map (fst)` when `g` is not a graph. Drop the tag to accept the documented
+  value.
+- `Subgroup.relIndex`, `AddSubgroup.relIndex` ([mirror](../WellDefinedMathlib/Mathlib/GroupTheory/Index.lean)):
+  tagged `H.IsFiniteRelIndex K`. The docstrings document `0` for infinite relative index, the
+  `Nat.card` convention. Many lemmas (`relIndex_mul_index`, `relIndex_mul_relIndex`) hold
+  unconditionally with it; drop the tags, together with those of `index`, to accept it.
+- `Subgroup.index`, `AddSubgroup.index` ([mirror](../WellDefinedMathlib/Mathlib/GroupTheory/Index.lean)):
+  tagged `H.FiniteIndex`. The docstrings document `0` for infinite index, as `Nat.card` (tagged
+  `Finite α`). Statements like `relIndex_mul_index` and `index_dvd_of_le` hold unconditionally
+  with this convention; drop the tags to accept it.
+- `Metric.hausdorffDist` ([mirror](../WellDefinedMathlib/Mathlib/Topology/MetricSpace/HausdorffDistance.lean)):
+  tagged `hausdorffEDist s t ≠ ⊤`. The docstring documents `0` "arbitrarily" when no `r` works
+  (unbounded distance, or exactly one set empty), as `ENNReal.toReal ∞ = 0`. Drop the tag to
+  accept the documented default.
+- `MeasureTheory.Measure.tilted` ([mirror](../WellDefinedMathlib/Mathlib/MeasureTheory/Measure/Tilted.lean)):
+  tagged `Integrable (fun x => exp (f x)) μ`. The docstring documents `0` otherwise, where
+  `exp ∘ f` cannot be normalised (the Bochner junk `∫ = 0`). Drop the tag to accept it.
+- `MeasureTheory.pdf` ([mirror](../WellDefinedMathlib/Mathlib/Probability/Density.lean)):
+  tagged `HasPDF X ℙ μ`. The docstring defines it as the Radon–Nikodym derivative of `map X ℙ`,
+  which is junk `0` without a Lebesgue decomposition or for non-measurable `X`; `HasPDF` also asks
+  `map X ℙ ≪ μ`, without which it is not a density of `X`. Weaken it to
+  `AEMeasurable X ℙ, (map X ℙ).HaveLebesgueDecomposition μ` to follow `rnDeriv` only.
+- `Associates.count` ([mirror](../WellDefinedMathlib/Mathlib/RingTheory/UniqueFactorizationDomain/FactorSet.lean)):
+  tagged `Irreducible p, s ≠ ⊤`. The docstring documents `0` for reducible `p`, which is the number
+  of occurrences in a multiset of irreducibles but not a multiplicity; `count p ⊤ = 0` (the factor
+  set of `0`) is undocumented junk as for `bcount`. Drop `Irreducible p` to read `count` as counting
+  occurrences.
+- `MeasureTheory.Measure.pi` ([mirror](../WellDefinedMathlib/Mathlib/MeasureTheory/Constructions/Pi.lean)):
+  tagged `∀ i, SigmaFinite (μ i)`. The module docstring calls it the product of σ-finite measures;
+  the definition (the measure of the maximal outer measure bounded on boxes) applies to any
+  measures, but `pi_pi` and the whole API assume σ-finiteness. Same question as `Measure.prod`;
+  drop the tag to accept the maximal product.
+- `MeasureTheory.Measure.tprod` ([mirror](../WellDefinedMathlib/Mathlib/MeasureTheory/Constructions/Pi.lean)):
+  tagged `∀ i ∈ l, SFinite (μ i)`, because it iterates `Measure.prod`, which is tagged
+  `SFinite ν`. Drop it together with the tag of `Measure.prod`.
+- `ContinuousLinearMap.inverse` ([mirror](../WellDefinedMathlib/Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Invertible.lean)):
+  tagged `f.IsInvertible`. The docstring documents `0` for non-invertible `f` ("somewhat ad hoc"),
+  as `Ring.inverse`. Drop the tag to accept the convention.
+- `meromorphicTrailingCoeffAt` ([mirror](../WellDefinedMathlib/Mathlib/Analysis/Meromorphic/TrailingCoefficient.lean)):
+  tagged `MeromorphicAt f x`. The docstring documents `0` for non-meromorphic `f`. The documented
+  `0` at infinite order (locally zero `f`) is kept as the trailing coefficient of `0`; add
+  `meromorphicOrderAt f x ≠ ⊤` to count it as junk.
+- `Finset.dens` ([mirror](../WellDefinedMathlib/Mathlib/Data/Finset/Density.lean)): tagged
+  `Nonempty α`. Undocumented: in an empty type the only finset is `∅` and its density is
+  `0 / 0 = 0`, not a proportion (`dens_univ = 1` needs `Nonempty α`). Questionable because the
+  edge case is degenerate and `0` is harmless; drop the tag to accept it.
 
 ## Extra hypotheses (stronger than the documented junk)
 

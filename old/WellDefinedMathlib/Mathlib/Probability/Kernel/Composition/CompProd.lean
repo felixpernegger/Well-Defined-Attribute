@@ -1,7 +1,6 @@
 import Mathlib.Probability.Kernel.Composition.CompProd
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Prod
-import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.MapComap
+import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.ParallelComp
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.Kernel.Composition.CompProd`

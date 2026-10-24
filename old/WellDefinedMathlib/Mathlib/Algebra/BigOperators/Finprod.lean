@@ -2,15 +2,14 @@ import Mathlib.Algebra.BigOperators.Finprod
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
 import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
-import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
 import WellDefinedMathlib.Mathlib.Data.Finset.Max
 import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
 import WellDefinedMathlib.Mathlib.Data.Finset.Prod
 import WellDefinedMathlib.Mathlib.Data.Fintype.Card
-import WellDefinedMathlib.Mathlib.Data.PNat.Notation
+import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+import WellDefinedMathlib.Mathlib.Data.PNat.Basic
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-!

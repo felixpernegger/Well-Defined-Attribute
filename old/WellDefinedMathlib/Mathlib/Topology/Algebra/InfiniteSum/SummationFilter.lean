@@ -1,6 +1,6 @@
 import Mathlib.Topology.Algebra.InfiniteSum.SummationFilter
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
+import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
 import WellDefinedMathlib.Mathlib.Order.LiminfLimsup
 
 /-!

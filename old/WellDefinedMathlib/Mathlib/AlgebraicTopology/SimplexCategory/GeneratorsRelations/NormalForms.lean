@@ -2,14 +2,15 @@ import Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.CategoryTheory.Functor.Basic
+import WellDefinedMathlib.Mathlib.CategoryTheory.ConcreteCategory.Forget
+import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Products
 import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
 import WellDefinedMathlib.Mathlib.Data.Finset.Prod
 import WellDefinedMathlib.Mathlib.Data.Finset.Sort
+import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
 import WellDefinedMathlib.Mathlib.Data.PNat.Notation
-import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms`

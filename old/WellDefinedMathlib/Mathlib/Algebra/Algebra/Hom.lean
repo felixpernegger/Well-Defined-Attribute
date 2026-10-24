@@ -1,16 +1,8 @@
 import Mathlib.Algebra.Algebra.Hom
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Scalar
-import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Lattice
 import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
-import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
-import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+import WellDefinedMathlib.Mathlib.Algebra.Module.Submodule.Map
+import WellDefinedMathlib.Mathlib.Algebra.Ring.CharZero
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Algebra.Hom`

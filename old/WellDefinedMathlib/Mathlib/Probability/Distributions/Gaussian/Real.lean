@@ -1,8 +1,7 @@
 import Mathlib.Probability.Distributions.Gaussian.Real
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import WellDefinedMathlib.Mathlib.Probability.Moments.Basic
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Continuum
+import WellDefinedMathlib.Mathlib.Probability.Moments.ComplexMGF
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.Distributions.Gaussian.Real`

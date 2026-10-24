@@ -3,9 +3,11 @@ import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Trace
 import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 
 /-!

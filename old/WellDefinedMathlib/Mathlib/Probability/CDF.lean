@@ -1,5 +1,6 @@
 import Mathlib.Probability.CDF
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
 import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
 import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
 import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue

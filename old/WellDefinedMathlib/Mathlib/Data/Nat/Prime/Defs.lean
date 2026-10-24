@@ -1,7 +1,7 @@
 import Mathlib.Data.Nat.Prime.Defs
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
 import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
-import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Prime.Defs`

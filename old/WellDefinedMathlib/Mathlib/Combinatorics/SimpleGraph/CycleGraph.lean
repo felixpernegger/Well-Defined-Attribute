@@ -1,8 +1,6 @@
 import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Metric
+import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Hasse
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.CycleGraph`

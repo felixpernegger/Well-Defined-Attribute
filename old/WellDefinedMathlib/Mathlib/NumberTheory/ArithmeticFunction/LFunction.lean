@@ -1,12 +1,10 @@
 import Mathlib.NumberTheory.ArithmeticFunction.LFunction
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
-import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
 import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Basic
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
-import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
+import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.PiTopology
+import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!

@@ -1,7 +1,7 @@
 import Mathlib.MeasureTheory.Measure.Hausdorff
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Prod
+import WellDefinedMathlib.Mathlib.MeasureTheory.Constructions.Pi
+import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.Hausdorff`

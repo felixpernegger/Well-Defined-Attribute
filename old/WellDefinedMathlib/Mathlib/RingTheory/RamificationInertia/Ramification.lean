@@ -1,21 +1,9 @@
 import Mathlib.RingTheory.RamificationInertia.Ramification
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
-import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
-import WellDefinedMathlib.Mathlib.CategoryTheory.Functor.Basic
-import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Circuit
-import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
-import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Totient
-import WellDefinedMathlib.Mathlib.GroupTheory.Exponent
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Ideal
-import WellDefinedMathlib.Mathlib.RingTheory.KrullDimension.Basic
-import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
+import WellDefinedMathlib.Mathlib.Algebra.Category.ModuleCat.Basic
+import WellDefinedMathlib.Mathlib.FieldTheory.Galois.Basic
+import WellDefinedMathlib.Mathlib.NumberTheory.RamificationInertia.Ramification
+import WellDefinedMathlib.Mathlib.Topology.OpenPartialHomeomorph.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.RamificationInertia.Ramification`

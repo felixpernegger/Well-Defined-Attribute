@@ -1,6 +1,7 @@
 import Mathlib.Data.Fintype.Defs
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.Finset.Filter
+import WellDefinedMathlib.Mathlib.Order.Lex
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Fintype.Defs`

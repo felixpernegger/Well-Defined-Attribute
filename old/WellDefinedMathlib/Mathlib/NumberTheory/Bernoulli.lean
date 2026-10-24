@@ -1,22 +1,16 @@
 import Mathlib.NumberTheory.Bernoulli
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
+import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Expect
+import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
 import WellDefinedMathlib.Mathlib.Data.EReal.Basic
-import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
-import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Totient
-import WellDefinedMathlib.Mathlib.GroupTheory.Exponent
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Ideal
-import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Basic
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
-import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
+import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+import WellDefinedMathlib.Mathlib.NumberTheory.Padics.PadicNorm
+import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Derivative
+import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Inverse
 import WellDefinedMathlib.Mathlib.Topology.MetricSpace.Bounded
-import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.Bernoulli`

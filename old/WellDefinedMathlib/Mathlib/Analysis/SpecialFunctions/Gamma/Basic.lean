@@ -1,7 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
+import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 

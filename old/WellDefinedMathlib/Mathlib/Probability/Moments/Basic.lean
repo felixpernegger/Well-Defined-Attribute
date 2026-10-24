@@ -1,13 +1,7 @@
 import Mathlib.Probability.Moments.Basic
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
-import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.CompProd
-import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.Polynomial.Bernstein
+import WellDefinedMathlib.Mathlib.Probability.Density
+import WellDefinedMathlib.Mathlib.Probability.Moments.Variance
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.Moments.Basic`

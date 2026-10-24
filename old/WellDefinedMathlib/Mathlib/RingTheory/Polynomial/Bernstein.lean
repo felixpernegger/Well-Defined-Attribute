@@ -1,6 +1,6 @@
 import Mathlib.RingTheory.Polynomial.Bernstein
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
+import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
 import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
 

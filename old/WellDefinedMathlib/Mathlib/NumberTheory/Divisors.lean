@@ -3,10 +3,11 @@ import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
 import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
+import WellDefinedMathlib.Mathlib.Algebra.Ring.CharZero
 import WellDefinedMathlib.Mathlib.Data.Nat.Log
 import WellDefinedMathlib.Mathlib.Data.Nat.PrimeFin
-import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
-import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
+import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
+import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.Divisors`

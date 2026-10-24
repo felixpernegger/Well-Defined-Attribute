@@ -1,8 +1,6 @@
 import Mathlib.MeasureTheory.Integral.CircleAverage
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Integral.CircleAverage`

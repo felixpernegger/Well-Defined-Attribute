@@ -1,5 +1,6 @@
 import Mathlib.Data.Finset.Lattice.Fold
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.Group.Hom.Defs
 import WellDefinedMathlib.Mathlib.Data.Finset.Card
 import WellDefinedMathlib.Mathlib.Data.Nat.Find
 import WellDefinedMathlib.Mathlib.Order.SetNotation

@@ -1,15 +1,15 @@
 import Mathlib.RingTheory.KrullDimension.Basic
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Hom
+import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Data.Matrix.Mul
+import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
 import WellDefinedMathlib.Mathlib.Data.Set.Card
-import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
 import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Span
+import WellDefinedMathlib.Mathlib.RingTheory.Jacobson.Radical
 import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
+import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 
 /-!

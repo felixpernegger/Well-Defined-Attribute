@@ -3,6 +3,7 @@ import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.Finset.Sort
 import WellDefinedMathlib.Mathlib.Data.Nat.Count
 import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
+import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Nth`

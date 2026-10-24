@@ -1,12 +1,8 @@
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
-import WellDefinedMathlib.Mathlib.Data.List.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Factorial.Basic
-import WellDefinedMathlib.Mathlib.Data.PNat.Notation
-import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+import WellDefinedMathlib.Mathlib.Algebra.Order.Round
+import WellDefinedMathlib.Mathlib.Data.PNat.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Order.Archimedean.Real.Basic`

@@ -2,7 +2,7 @@ import Mathlib.Combinatorics.SimpleGraph.Clique
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
 import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
-import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
+import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Clique`

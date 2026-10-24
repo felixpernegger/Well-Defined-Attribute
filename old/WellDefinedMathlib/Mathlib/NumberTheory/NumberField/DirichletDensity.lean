@@ -1,18 +1,10 @@
 import Mathlib.NumberTheory.NumberField.DirichletDensity
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
-import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Circuit
-import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
-import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
-import WellDefinedMathlib.Mathlib.GroupTheory.Exponent
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Ideal
+import WellDefinedMathlib.Mathlib.FieldTheory.Galois.Basic
 import WellDefinedMathlib.Mathlib.RingTheory.KrullDimension.Basic
+import WellDefinedMathlib.Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
+import WellDefinedMathlib.Mathlib.RingTheory.Trace.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.NumberField.DirichletDensity`

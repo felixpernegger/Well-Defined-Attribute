@@ -1,9 +1,9 @@
 import Mathlib.NumberTheory.Height.NumberField
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
 import WellDefinedMathlib.Mathlib.NumberTheory.Height.Basic
+import WellDefinedMathlib.Mathlib.RingTheory.Discriminant
+import WellDefinedMathlib.Mathlib.RingTheory.MvPolynomial.Homogeneous
 import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Inertia
 import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Ramification
 import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Continuum

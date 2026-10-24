@@ -2,10 +2,9 @@ import Mathlib.Data.Nat.Fib.Basic
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Data.PNat.Notation
+import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+import WellDefinedMathlib.Mathlib.Data.PNat.Basic
 import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
 
 /-!

@@ -1,9 +1,10 @@
 import Mathlib.RingTheory.Nilpotent.Defs
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
 import WellDefinedMathlib.Mathlib.Data.Finset.Max
 import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
-import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
+import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.Nilpotent.Defs`

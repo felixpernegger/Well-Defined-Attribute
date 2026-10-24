@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Field.Defs
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Data.Rat.Init
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Field.Defs`

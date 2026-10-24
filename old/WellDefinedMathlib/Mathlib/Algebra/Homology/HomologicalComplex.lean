@@ -1,12 +1,12 @@
 import Mathlib.Algebra.Homology.HomologicalComplex
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.CategoryTheory.Functor.Basic
+import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Products
 import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
 import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
 import WellDefinedMathlib.Mathlib.Data.Finset.Union
 import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Homology.HomologicalComplex`

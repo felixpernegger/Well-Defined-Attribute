@@ -2,6 +2,7 @@ import Mathlib.GroupTheory.Coset.Defs
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
 import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Scalar
+import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 import WellDefinedMathlib.Mathlib.Order.SetNotation
 import WellDefinedMathlib.Mathlib.Order.TypeTags
 

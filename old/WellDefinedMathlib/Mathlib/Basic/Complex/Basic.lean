@@ -2,14 +2,12 @@ import Mathlib.Basic.Complex.Basic
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Group.Prod
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
+import WellDefinedMathlib.Mathlib.Algebra.Ring.CharZero
+import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Find
-import WellDefinedMathlib.Mathlib.Data.PNat.Notation
+import WellDefinedMathlib.Mathlib.Data.PNat.Basic
 import WellDefinedMathlib.Mathlib.Order.SetNotation
-import WellDefinedMathlib.Mathlib.Order.SymmDiff
-import WellDefinedMathlib.Mathlib.Order.TypeTags
 
 /-!
 # Well-definedness tags for `Mathlib.Basic.Complex.Basic`

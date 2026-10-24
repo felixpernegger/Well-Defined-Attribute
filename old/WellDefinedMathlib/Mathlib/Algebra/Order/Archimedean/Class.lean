@@ -1,13 +1,11 @@
 import Mathlib.Algebra.Order.Archimedean.Class
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Lattice
-import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
+import WellDefinedMathlib.Mathlib.Algebra.Order.Round
 import WellDefinedMathlib.Mathlib.Data.Finset.Max
 import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-import WellDefinedMathlib.Mathlib.Data.PNat.Notation
-import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+import WellDefinedMathlib.Mathlib.Data.PNat.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Order.Archimedean.Class`

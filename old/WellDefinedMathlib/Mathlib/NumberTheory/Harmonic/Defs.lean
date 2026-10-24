@@ -2,6 +2,7 @@ import Mathlib.NumberTheory.Harmonic.Defs
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import WellDefinedMathlib.Mathlib.Data.Finset.Prod
+import WellDefinedMathlib.Mathlib.Data.Rat.Init
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.Harmonic.Defs`

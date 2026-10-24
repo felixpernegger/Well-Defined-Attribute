@@ -1,6 +1,6 @@
 import Mathlib.Data.Finset.Dedup
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Multiset.MapFold
+import WellDefinedMathlib.Mathlib.Data.Multiset.Filter
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Dedup`

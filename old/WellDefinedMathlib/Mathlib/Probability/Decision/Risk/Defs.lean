@@ -1,7 +1,9 @@
 import Mathlib.Probability.Decision.Risk.Defs
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Count
+import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
 import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!

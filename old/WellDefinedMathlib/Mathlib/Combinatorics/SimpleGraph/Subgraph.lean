@@ -1,6 +1,6 @@
 import Mathlib.Combinatorics.SimpleGraph.Subgraph
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Finite
+import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.DeleteEdges
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Subgraph`

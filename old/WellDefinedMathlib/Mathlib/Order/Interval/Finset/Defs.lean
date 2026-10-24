@@ -1,8 +1,7 @@
 import Mathlib.Order.Interval.Finset.Defs
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
+import WellDefinedMathlib.Mathlib.Data.Finset.Preimage
 import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
 
 /-!
 # Well-definedness tags for `Mathlib.Order.Interval.Finset.Defs`

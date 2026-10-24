@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs
+import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs`

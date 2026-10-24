@@ -1,5 +1,6 @@
 import Mathlib.Order.Filter.AtTopBot.Defs
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 import WellDefinedMathlib.Mathlib.Order.Filter.Defs
 import WellDefinedMathlib.Mathlib.Order.SymmDiff
 import WellDefinedMathlib.Mathlib.Order.TypeTags

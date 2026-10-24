@@ -1,17 +1,8 @@
 import Mathlib.Geometry.Manifold.MFDeriv.Defs
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
 import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
-import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
-import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Totient
 import WellDefinedMathlib.Mathlib.Geometry.Manifold.IsManifold.Basic
-import WellDefinedMathlib.Mathlib.GroupTheory.Exponent
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Ideal
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
 
 /-!
 # Well-definedness tags for `Mathlib.Geometry.Manifold.MFDeriv.Defs`

@@ -3,6 +3,9 @@ import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
 import WellDefinedMathlib.Mathlib.Data.Finset.Max
+import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+import WellDefinedMathlib.Mathlib.Data.Nat.Bits
 import WellDefinedMathlib.Mathlib.Data.PNat.Notation
 import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
 

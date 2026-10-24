@@ -1,7 +1,7 @@
 import Mathlib.SetTheory.Ordinal.FixedPoint
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.Nat.Log
-import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Basic
+import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Family
 
 /-!
 # Well-definedness tags for `Mathlib.SetTheory.Ordinal.FixedPoint`

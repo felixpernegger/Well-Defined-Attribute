@@ -1,12 +1,9 @@
 import Mathlib.Topology.UniformSpace.Completion
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Data.Finset.Max
-import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
-import WellDefinedMathlib.Mathlib.Data.PNat.Notation
-import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
-import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
-import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
+import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
+import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
+import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
 import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 

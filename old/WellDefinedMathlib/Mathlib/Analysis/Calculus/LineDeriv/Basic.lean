@@ -2,7 +2,8 @@ import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Span
+import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Sign
+import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Calculus.LineDeriv.Basic`

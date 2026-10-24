@@ -1,9 +1,9 @@
 import Mathlib.Algebra.Order.Floor.Div
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
 import WellDefinedMathlib.Mathlib.Data.Finset.Max
 import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Order.Floor.Div`

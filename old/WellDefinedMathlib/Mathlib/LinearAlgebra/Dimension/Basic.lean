@@ -1,6 +1,6 @@
 import Mathlib.LinearAlgebra.Dimension.Basic
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Hom
+import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
 import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors

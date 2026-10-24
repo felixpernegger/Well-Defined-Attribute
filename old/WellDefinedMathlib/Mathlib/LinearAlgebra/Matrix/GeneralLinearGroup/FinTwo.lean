@@ -1,18 +1,13 @@
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
-import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
-import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Totient
-import WellDefinedMathlib.Mathlib.GroupTheory.Exponent
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Ideal
+import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
+import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
+import WellDefinedMathlib.Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
+import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo`

@@ -1,5 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.LinearPMap
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
 import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!

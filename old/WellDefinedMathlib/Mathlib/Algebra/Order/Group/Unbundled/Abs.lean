@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Order.Group.Unbundled.Abs
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
-import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
+import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
+import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Order.Group.Unbundled.Abs`

@@ -1,8 +1,7 @@
 import Mathlib.Data.ENat.Basic
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Find
-import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
-import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
 import WellDefinedMathlib.Mathlib.Order.TypeTags
 
 /-!

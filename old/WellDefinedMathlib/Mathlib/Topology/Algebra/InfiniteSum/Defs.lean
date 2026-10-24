@@ -2,6 +2,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Defs
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
 import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
 import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.SummationFilter
 import WellDefinedMathlib.Mathlib.Topology.Defs.Filter

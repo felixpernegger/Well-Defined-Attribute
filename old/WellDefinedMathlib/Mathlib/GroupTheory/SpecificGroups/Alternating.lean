@@ -1,14 +1,7 @@
 import Mathlib.GroupTheory.SpecificGroups.Alternating
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Hom
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Data.Finset.Sort
 import WellDefinedMathlib.Mathlib.Data.Nat.Totient
-import WellDefinedMathlib.Mathlib.Data.Sym.Sym2
-import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Span
+import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Fin
 
 /-!
 # Well-definedness tags for `Mathlib.GroupTheory.SpecificGroups.Alternating`

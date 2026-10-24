@@ -1,7 +1,7 @@
 import Mathlib.Analysis.Meromorphic.Order
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.Analytic.Order
-import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
+import WellDefinedMathlib.Mathlib.Analysis.Calculus.LogDeriv
 import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Restrict
 
 /-!

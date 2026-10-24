@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
-import WellDefinedMathlib.Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
+import WellDefinedMathlib.Mathlib.NumberTheory.GaussSum
+import WellDefinedMathlib.Mathlib.NumberTheory.LegendreSymbol.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol`

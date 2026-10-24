@@ -2,6 +2,7 @@ import Mathlib.SetTheory.Cardinal.Aleph
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
 import WellDefinedMathlib.Mathlib.Data.ENat.Basic
+import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Cofinality.Basic
 import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
 
 /-!

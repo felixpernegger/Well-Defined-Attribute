@@ -1,11 +1,12 @@
 import Mathlib.RingTheory.PowerSeries.Basic
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
+import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Scalar
+import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+import WellDefinedMathlib.Mathlib.Data.Finset.Sym
 import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
-import WellDefinedMathlib.Mathlib.Data.Sym.Sym2
 import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Span
 
 /-!

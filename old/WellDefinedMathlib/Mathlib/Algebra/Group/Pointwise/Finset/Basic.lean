@@ -3,8 +3,8 @@ import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
 import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Scalar
 import WellDefinedMathlib.Mathlib.Data.Finset.Max
+import WellDefinedMathlib.Mathlib.Data.Finset.Preimage
 import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Group.Pointwise.Finset.Basic`

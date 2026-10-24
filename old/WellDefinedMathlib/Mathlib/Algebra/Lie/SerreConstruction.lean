@@ -1,15 +1,19 @@
 import Mathlib.Algebra.Lie.SerreConstruction
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
+import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
 import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
 import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Totient
 import WellDefinedMathlib.Mathlib.GroupTheory.Exponent
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
+import WellDefinedMathlib.Mathlib.RingTheory.Jacobson.Radical
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
+import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 
 /-!

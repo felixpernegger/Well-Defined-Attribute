@@ -1,5 +1,6 @@
 import Mathlib.Topology.Defs.Filter
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 import WellDefinedMathlib.Mathlib.Order.Filter.Defs
 import WellDefinedMathlib.Mathlib.Order.SymmDiff
 

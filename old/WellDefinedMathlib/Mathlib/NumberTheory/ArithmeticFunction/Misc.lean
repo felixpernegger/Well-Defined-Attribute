@@ -2,9 +2,11 @@ import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
 import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+import WellDefinedMathlib.Mathlib.Data.Nat.Bits
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
 import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
+import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.ArithmeticFunction.Misc`

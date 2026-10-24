@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Ring.Hom.Defs
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.Group.Hom.Defs
 import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
-import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Ring.Hom.Defs`

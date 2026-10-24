@@ -1,9 +1,8 @@
 import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
-import WellDefinedMathlib.Mathlib.Order.SetNotation
-import WellDefinedMathlib.Mathlib.Order.TypeTags
+import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership
+import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.GroupWithZero.NonZeroDivisors`

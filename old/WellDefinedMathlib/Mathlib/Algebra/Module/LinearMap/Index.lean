@@ -1,15 +1,17 @@
 import Mathlib.Algebra.Module.LinearMap.Index
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
+import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
-import WellDefinedMathlib.Mathlib.Data.Matrix.Mul
+import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
 import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
 import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Span
+import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
 import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 
 /-!

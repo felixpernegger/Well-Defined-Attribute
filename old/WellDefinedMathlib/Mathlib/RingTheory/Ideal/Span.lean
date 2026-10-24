@@ -1,12 +1,13 @@
 import Mathlib.RingTheory.Ideal.Span
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
+import WellDefinedMathlib.Mathlib.Algebra.Module.Submodule.Map
+import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+import WellDefinedMathlib.Mathlib.Data.PNat.Basic
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs
 import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
+import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.Ideal.Span`

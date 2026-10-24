@@ -1,5 +1,6 @@
 import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 import WellDefinedMathlib.Mathlib.Order.SetNotation
 import WellDefinedMathlib.Mathlib.Order.SymmDiff
 import WellDefinedMathlib.Mathlib.Order.TypeTags
