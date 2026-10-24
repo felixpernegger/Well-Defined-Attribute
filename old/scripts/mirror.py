@@ -460,6 +460,18 @@ def up_to_date(target):
     return run(["lake", "build", "--no-build", target]).returncode == 0
 
 
+STALE_RE = re.compile(r"^✖ \[\d+/\d+\] Building (\S+)$", re.MULTILINE)
+
+
+def stale_targets(target):
+    """The modules that `lake build target` would rebuild first (one `--no-build` run, a few
+    seconds), or `None` if it is up to date. Modules importing them are out of date as well."""
+    r = run(["lake", "build", "--no-build", target])
+    if r.returncode == 0:
+        return None
+    return {unquote(m) for m in STALE_RE.findall(r.stdout + r.stderr)}
+
+
 def build_vendored(graph):
     """Build the vendored library one module at a time. Returns the modules that failed."""
     failed = set()
@@ -478,23 +490,41 @@ def build_vendored(graph):
 
 
 def build(graph, mods, core_only=False):
-    """Build the vendored library and the mirror one module at a time (with `core_only`, only the
-    mirror of core): the mirrors of core modules, `WellDefinedMathlib.Core`, the other mirrors.
-    Returns the modules that failed."""
+    """Build the vendored library and the out-of-date modules of the mirror one at a time (with
+    `core_only`, only the mirror of core): the mirrors of core modules, `WellDefinedMathlib.Core`,
+    the other mirrors. A plain `lake build` would compile mirrors in parallel, each loading a part
+    of Mathlib. Returns the modules that failed."""
     core = [m for m in mods if is_core(m)]
     failed = set()
-    if core_only:
-        if up_to_date(CORE):
-            return failed
-    else:
+    root = CORE if core_only else "WellDefinedMathlib"
+    if not core_only:
         failed = build_vendored(graph)
         if failed:
             sys.exit(f"{VENDORED} does not build: " + ", ".join(sorted(failed)))
-        if up_to_date("WellDefinedMathlib"):
-            return failed
+    r = run(["lake", "build", LIBRARY])
+    if r.returncode != 0:
+        print(r.stdout[-4000:] + r.stderr[-2000:])
+        sys.exit(f"{LIBRARY} does not build")
+    stale = stale_targets(root)
+    if stale is None:
+        return failed
     rest = [] if core_only else topological(graph, [m for m in mods if not is_core(m)])
-    for mod in topological(graph, core) + [None] + rest:
+    order = topological(graph, core) + [None] + rest
+    targets = {CORE if m is None else mirror_of(m) for m in order}
+    if not stale <= targets | {root}:
+        stale = targets  # something else is out of date: check every mirror
+    # A mirror is out of date if it is stale or imports an out-of-date mirror.
+    todo = set()
+    for mod in order:
         target = CORE if mod is None else mirror_of(mod)
+        imports = ([mirror_of(m) for m in core] if mod is None
+                   else expected_imports(graph, mod, mods)[1:])
+        if target in stale or any(i in todo for i in imports):
+            todo.add(target)
+    for mod in order:
+        target = CORE if mod is None else mirror_of(mod)
+        if target not in todo:
+            continue
         if mod is not None and any(mirrored(m) in failed
                                    for m in expected_imports(graph, mod, mods)[2:]):
             print(f"  skipped (an import failed): {target}")
