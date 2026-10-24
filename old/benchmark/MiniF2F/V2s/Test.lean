@@ -53,7 +53,12 @@ theorem aime_1983_p1
   Real.logb z w = 60 := by sorry
 
 #well_defined_obligations aime_1983_p1
-prove_well_defined aime_1983_p1
+prove_well_defined aime_1983_p1 by
+  all_goals first
+    | (have : 0 < x * y * z := Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (by omega)
+       exact_mod_cast this)
+    | (have := Nat.mul_le_mul (Nat.mul_le_mul ht.1 ht.2.1) ht.2.2
+       exact_mod_cast (by omega : 1 < x * y * z).ne')
 
 /-! ## aime_1983_p2 -/
 
@@ -622,7 +627,8 @@ theorem amc12a_2020_p10
   List.sum (Nat.digits 10 n) = 13 := by sorry
 
 #well_defined_obligations amc12a_2020_p10
-prove_well_defined amc12a_2020_p10
+prove_well_defined amc12a_2020_p10 by
+  all_goals exact Real.logb_pos (by norm_num) (by exact_mod_cast h₀)
 
 /-! ## amc12a_2020_p15 -/
 
@@ -708,7 +714,11 @@ theorem amc12a_2021_p14 :
   ∑ k ∈ Finset.Icc 1 100, Real.logb (9 ^ k) (25 ^ k)) = 21000 := by sorry
 
 #well_defined_obligations amc12a_2021_p14
-prove_well_defined amc12a_2021_p14
+prove_well_defined amc12a_2021_p14 by
+  all_goals
+    intro k hk
+    simp only [Finset.mem_Icc] at hk
+    exact ⟨by positivity, (one_lt_pow₀ (by norm_num) (by omega)).ne', by positivity⟩
 
 /-! ## amc12a_2021_p18 -/
 
@@ -1556,7 +1566,8 @@ theorem mathd_algebra_188
   f (f 2) = 2 := by sorry
 
 #well_defined_obligations mathd_algebra_188
-prove_well_defined mathd_algebra_188
+prove_well_defined mathd_algebra_188 by
+  exact h₀.2 2
 
 /-! ## mathd_algebra_196 -/
 

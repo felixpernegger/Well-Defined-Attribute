@@ -640,6 +640,8 @@ theorem amc12a_2020_p10 (n : ℕ) (h₀ : 0 < n)
     (h₁ : Real.logb 2 (Real.logb 16 n) = Real.logb 4 (Real.logb 4 n)) :
     (List.sum (Nat.digits 10 n)) = 13 := by sorry
 
+-- JUNK, statement false, fixed in v2s (`1 < n`): at `n = 1` both sides of `h₁` are `logb _ 0 = 0`,
+-- but the digit sum of `1` is `1 ≠ 13`.
 #well_defined_obligations amc12a_2020_p10
 prove_well_defined amc12a_2020_p10
 
@@ -728,7 +730,11 @@ theorem amc12a_2021_p14 :
         ∑ k ∈ Finset.Icc 1 100, Real.logb (9 ^ k) (25 ^ k)) = 21000 := by sorry
 
 #well_defined_obligations amc12a_2021_p14
-prove_well_defined amc12a_2021_p14
+prove_well_defined amc12a_2021_p14 by
+  all_goals
+    intro k hk
+    simp only [Finset.mem_Icc] at hk
+    exact ⟨by positivity, (one_lt_pow₀ (by norm_num) (by omega)).ne', by positivity⟩
 
 /-! ## amc12a_2021_p18 -/
 

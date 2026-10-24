@@ -1,8 +1,8 @@
 # miniF2F: results
 
-All 488 problems, each in v1 and in v2s (see `README.md`). After triage, **35 statements fail in v1
-and 56 in v2s**. Every failure has a comment in its section saying why. Obligations that were true
-but missed by the discharger were proved by hand: 36 problems in v1 and 42 in v2s use
+All 488 problems, each in v1 and in v2s (see `README.md`). After triage, **39 statements fail in v1
+and 59 in v2s**. Every failure has a comment in its section saying why. Obligations that were true
+but missed by the discharger were proved by hand: 38 problems in v1 and 50 in v2s use
 `prove_well_defined … by`. Hard but evidently true obligations were `sorry`'d (see below). No
 obligation is left **UNRESOLVED**: each one was proved, sorried, or shown to be false as stated.
 
@@ -10,14 +10,14 @@ obligation is left **UNRESOLVED**: each one was proved, sorried, or shown to be 
 
 | Bucket (comment prefix) | v1 | v2s |
 |---|---|---|
-| **`JUNK` / `MISFORMALIZATION`**: the junk changes what the statement says | 11 | 13 |
-| …of which the statement is false or vacuous | 7 | 8 |
+| **`JUNK` / `MISFORMALIZATION`**: the junk changes what the statement says | 14 | 13 |
+| …of which the statement is false or vacuous | 10 | 8 |
 | `junk, regression`: guards v1 had, dropped by v2s; self-refuting or benign | – | 16 |
-| `junk, benign`: junk only in unused values or degenerate cases | 10 | 8 |
-| `self-guarding`: the guard follows only from the hypothesis that uses it | 13 | 16 |
+| `junk, benign`: junk only in unused values or degenerate cases | 10 | 9 |
+| `self-guarding`: the guard follows only from the hypothesis that uses it | 14 | 18 |
 | `order`: the guard is a later hypothesis | 1 | 1 |
 | `intended truncation`: `ℕ` `/`, `%` meant as quotient and remainder | 0 | 2 |
-| **failing in total** | **35** | **56** |
+| **failing in total** | **39** | **59** |
 
 Two v2s problems (`mathd_algebra_437`, `imo_1966_p4`) are both junk and regressions; the table
 counts them under `JUNK`.
@@ -26,6 +26,9 @@ counts them under `JUNK`.
 
 | Problem | v1 | v2s | What |
 |---|---|---|---|
+| `aime_1984_p5` | **false**† | junk-dependent fix | `logb b x = log \|x\| / log b`: `a = -64`, `b = 8` give `a * b = -512` |
+| `aime_1988_p3` | **false**† | fixed | at `x = 1` both sides of `h₁` are `logb _ 0 = 0`, and `0 ≠ 27` |
+| `amc12a_2020_p10` | **false**† | fixed | at `n = 1` both sides of `h₁` are `logb _ 0 = 0`; digit sum `1 ≠ 13` |
 | `induction_prod1p1onk3le3m1onn` | **false** | fixed | `∏ k ∈ s, 1 + 1/k^3` parses as `(∏ 1) + 1/k^3`, with an auto-bound `{k : ℝ}` |
 | `imo_1967_p3` | **false**† | **false**† | same precedence bug: `(∏ c (m+i)) - c k`; counterexample `n=2, k=1, m=3` |
 | `amc12a_2020_p13` | **false**† | **false** | `n ^ (1 / c)`: the `ℕ` exponent `1 / c` is `0`, so `h₂` is `1 = 1` |
@@ -48,7 +51,7 @@ counterexample and `False` derived. For a vacuous one, `False` was derived from 
 The other claims follow by hand from Mathlib's junk values. For `mathd_algebra_282`, "false" assumes
 the intended answer 79 is right.
 
-All 16 were flagged through their junk values. Of these, v2s fixes 4 (one only through junk),
+All 19 were flagged through their junk values. Of these, v2s fixes 7 (two only through junk),
 makes 5 worse (3 newly false, 1 newly vacuous, 1 new junk), and leaves 7 broken. The most common root cause is `ℕ`
 division in exponents (`x ^ (1 / 3)`).
 
@@ -68,7 +71,7 @@ division in exponents (`x ^ (1 / 3)`).
 
 ## Findings about the checker
 
-1. **Self-guarding is the main source of false alarms** (13 + 16 failures). Examples are
+1. **Self-guarding is the main source of false alarms** (14 + 18 failures). Examples are
    `√(f x - f x²)` inside `h₁`, recurrences `a (n+2) = … / (2 a n - a (n+1))`, and
    `(n+5)/(n-3) = 2`. A hypothesis's obligations may only use *earlier* hypotheses, so these can
    never pass. Allowing the obligations of a hypothesis `h : P` to assume `P` itself (`P → wd`)
@@ -99,6 +102,19 @@ division in exponents (`x ^ (1 / 3)`).
    `%` on `ℕ` produced no new failure.
 6. **The checker sees through instances.** `‖z‖` on `ℂ` produced a `0 ≤ normSq z` obligation
    from the `√` inside the norm. It is correct but surprising.
+7. **Tags of Mathlib** (the ~460 reviewed mirror modules of `old/Priority.md`, added after
+   finding 5). Re-running with them changed 19 statements (7 in v1, 12 in v2s):
+   - Three v1 statements turned out **false**, all through the new `Real.logb` tag
+     (`0 < b, b ≠ 1, 0 < x`): `aime_1984_p5`, `aime_1988_p3` and `amc12a_2020_p10`. v2s fixes all
+     three (`aime_1984_p5` only up to a benign `log 0`), which independently confirms the tag.
+   - Four are new benign or self-guarding failures: `amc12a_2010_p11` in v1 and v2s (`logb 1`),
+     and in v2s `aime_1984_p5` (`log 0`) and `mathd_numbertheory_48` (`digits 1`).
+   - Ten are true obligations that the discharger missed, now proved by hand: `logb`
+     positivity (`Real.logb_pos`), `ℕ+` subtraction under `Even`/`Odd`, `Function.invFun` (a
+     preimage exists), and `∀ k ∈ Finset.Icc …, _ ∧ _ ∧ _` from `logb` inside sums. The old hand
+     proof of `amc12a_2019_p21` (v1 and v2s) needed the new `zpow` condition `z = 0 → 0 ≤ k ^ 2`.
+
+   No other problem changed.
 
 ## Sorries
 
@@ -124,6 +140,8 @@ sections were carried over unchanged into the full files.
 | aime_1983_p1 | ✗ | ✓ | junk, benign, fixed in v2s / – |
 | aime_1983_p3 | ✗ | ✗ | junk, benign |
 | aime_1983_p9 | ✓ | ✗ | – / junk, benign |
+| aime_1984_p5 | ✗ | ✗ | JUNK, statement false, fixed in v2s / junk, benign (`log 0`) |
+| aime_1988_p3 | ✗ | ✓ | JUNK, statement false, fixed in v2s / – |
 | aime_1990_p4 | ✓ | ✗ | – / junk, regression (v1 had `h₁`–`h₃`) |
 | aime_1991_p9 | ✗ | ✗ | self-guarding |
 | aime_1999_p11 | ✗ | ✗ | order |
@@ -132,8 +150,10 @@ sections were carried over unchanged into the full files.
 | algebra_others_exirrpowirrrat | ✗ | ✗ | junk, benign |
 | amc12a_2003_p25 | ✗ | ✗ | JUNK, statement vacuous / JUNK |
 | amc12a_2009_p25 | ✗ | ✗ | self-guarding |
+| amc12a_2010_p11 | ✗ | ✗ | self-guarding (`logb 1 _ = 0`) |
 | amc12a_2019_p12 | ✗ | ✓ | JUNK, fixed in v2s / – |
 | amc12a_2019_p9 | ✗ | ✗ | self-guarding |
+| amc12a_2020_p10 | ✗ | ✓ | JUNK, statement false, fixed in v2s / – |
 | amc12a_2020_p13 | ✗ | ✗ | JUNK, statement false |
 | amc12a_2020_p9 | ✗ | ✗ | junk, benign |
 | amc12b_2002_p11 | ✗ | ✗ | self-guarding (first obligation) |
@@ -181,6 +201,7 @@ sections were carried over unchanged into the full files.
 | mathd_numbertheory_221 | ✓ | ✗ | – / junk, regression (v1 had `0 < x`); benign (`divisors 0 = ∅`). |
 | mathd_numbertheory_254 | ✓ | ✗ | – / self-guarding |
 | mathd_numbertheory_451 | ✗ | ✗ | self-guarding |
+| mathd_numbertheory_48 | ✓ | ✗ | – / self-guarding (`digits 1`) |
 | mathd_numbertheory_521 | ✗ | ✗ | self-guarding |
 | mathd_numbertheory_543 | s | s | sorry: `1` and `30 ^ 4` are distinct divisors of `30 ^ 4` (proofs here make Lean evaluate |
 | mathd_numbertheory_780 | ✓ | ✗ | – / JUNK, statement false |

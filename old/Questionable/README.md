@@ -13,6 +13,9 @@ One file per mirrored library:
 | `Mathlib.md` | `old/WellDefinedMathlib/Mathlib/` |
 | `FormalConjecturesForMathlib.md` | `old/WellDefinedMathlib/FormalConjecturesForMathlib/` |
 
+`Overtagging.md` is separate: false alarms seen in probes and benchmarks (wrong conditions, noisy
+conventions, discharger gaps), to revisit across all libraries.
+
 ## Rule
 
 A questionable tag gets a comment in its mirror module that starts with `-- Questionable:`, and

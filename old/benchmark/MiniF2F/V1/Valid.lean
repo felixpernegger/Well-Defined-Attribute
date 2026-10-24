@@ -128,6 +128,8 @@ prove_well_defined aime_1984_p15
 theorem aime_1984_p5 (a b : ℝ) (h₀ : Real.logb 8 a + Real.logb 4 (b ^ 2) = 5)
   (h₁ : Real.logb 8 b + Real.logb 4 (a ^ 2) = 7) : a * b = 512 := by sorry
 
+-- JUNK, statement false, fixed in v2s: `logb b x` is `log |x| / log b`, so `a = -64`, `b = 8`
+-- satisfy `h₀` (`2 + 3 = 5`) and `h₁` (`1 + 6 = 7`), but `a * b = -512`.
 #well_defined_obligations aime_1984_p5
 prove_well_defined aime_1984_p5
 
@@ -146,6 +148,8 @@ prove_well_defined aime_1987_p8
 theorem aime_1988_p3 (x : ℝ) (h₀ : 0 < x)
   (h₁ : Real.logb 2 (Real.logb 8 x) = Real.logb 8 (Real.logb 2 x)) : Real.logb 2 x ^ 2 = 27 := by sorry
 
+-- JUNK, statement false, fixed in v2s (`1 < x`): at `x = 1` both sides of `h₁` are `logb _ 0 = 0`,
+-- but `logb 2 1 ^ 2 = 0 ≠ 27`.
 #well_defined_obligations aime_1988_p3
 prove_well_defined aime_1988_p3
 
@@ -530,7 +534,8 @@ theorem amc12a_2003_p24 :
     0 := by sorry
 
 #well_defined_obligations amc12a_2003_p24
-prove_well_defined amc12a_2003_p24
+prove_well_defined amc12a_2003_p24 by
+  all_goals exact div_pos (by linarith) (by linarith)
 
 /-! ## amc12a_2003_p25 -/
 
@@ -668,6 +673,8 @@ $\textbf{(A)}\ \frac{7}{15} \qquad \textbf{(B)}\ \frac{7}{8} \qquad \textbf{(C)}
 theorem amc12a_2010_p11 (x b : ℝ) (h₀ : 0 < b) (h₁ : (7 : ℝ) ^ (x + 7) = 8 ^ x)
   (h₂ : x = Real.logb b (7 ^ 7)) : b = 8 / 7 := by sorry
 
+-- self-guarding: `b ≠ 1` follows only from `h₂` itself with `h₁` (`logb 1 _ = 0` makes
+-- `x = 0`, and then `h₁` says `7 ^ 7 = 1`); benign.
 #well_defined_obligations amc12a_2010_p11
 prove_well_defined amc12a_2010_p11
 
@@ -782,7 +789,7 @@ theorem amc12a_2019_p21 (z : ℂ) (h₀ : z = (1 + Complex.I) / Real.sqrt 2) :
 #well_defined_obligations amc12a_2019_p21
 prove_well_defined amc12a_2019_p21 by
   intro k _
-  apply zpow_ne_zero
+  refine ⟨fun _ => by positivity, zpow_ne_zero _ ?_⟩
   rw [h₀]
   refine div_ne_zero (fun h => ?_) ?_
   · have := congrArg Complex.re h; simp at this

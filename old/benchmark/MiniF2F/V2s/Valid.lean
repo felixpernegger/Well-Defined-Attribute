@@ -137,6 +137,8 @@ prove_well_defined aime_1984_p15
 theorem aime_1984_p5 (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (h₀ : Real.logb 8 a + Real.logb 4 (b ^ 2) = 5)
   (h₁ : Real.logb 8 b + Real.logb 4 (a ^ 2) = 7) : a * b = 512 := by sorry
 
+-- junk, benign: `ha`, `hb` should be `0 < a`, `0 < b`. `a = 0` (`log 0 = 0`) forces `b = 32` in
+-- `h₀`, refuted by `h₁`; `b = 0` likewise. The sign problem of v1 is fixed.
 #well_defined_obligations aime_1984_p5
 prove_well_defined aime_1984_p5
 
@@ -156,7 +158,8 @@ theorem aime_1988_p3 (x : ℝ)  (h₀ : 1 < x)
   (h₁ : Real.logb 2 (Real.logb 8 x) = Real.logb 8 (Real.logb 2 x)) : Real.logb 2 x ^ 2 = 27 := by sorry
 
 #well_defined_obligations aime_1988_p3
-prove_well_defined aime_1988_p3
+prove_well_defined aime_1988_p3 by
+  all_goals exact Real.logb_pos (by norm_num) h₀
 
 /-! ## aime_1988_p4 -/
 
@@ -521,7 +524,8 @@ theorem amc12a_2003_p24 :
   IsGreatest { y : ℝ | ∃ a b : ℝ, 1 < b ∧ b ≤ a ∧ y = Real.logb a (a / b) + Real.logb b (b / a) } 0 := by sorry
 
 #well_defined_obligations amc12a_2003_p24
-prove_well_defined amc12a_2003_p24
+prove_well_defined amc12a_2003_p24 by
+  all_goals exact div_pos (by linarith) (by linarith)
 
 /-! ## amc12a_2003_p25 -/
 
@@ -638,6 +642,8 @@ prove_well_defined amc12a_2010_p10
 theorem amc12a_2010_p11 (x b : ℝ) (h₀ : 0 < b) (h₁ : (7 : ℝ) ^ (x + 7) = 8 ^ x)
   (h₂ : x = Real.logb b (7 ^ 7)) : b = 8 / 7 := by sorry
 
+-- self-guarding: `b ≠ 1` follows only from `h₂` itself with `h₁` (`logb 1 _ = 0` makes
+-- `x = 0`, and then `h₁` says `7 ^ 7 = 1`); benign.
 #well_defined_obligations amc12a_2010_p11
 prove_well_defined amc12a_2010_p11
 
@@ -720,7 +726,12 @@ theorem amc12a_2017_p7 (f : ℕ+ → ℝ) (h₀ : f 1 = 2) (h₁ : ∀ (n:ℕ+),
   (h₂ : ∀ (n:ℕ+), 1 < n ∧ Odd (↑n:ℕ) → f n = f (n - 2) + 2) : f 2017 = 2018 := by sorry
 
 #well_defined_obligations amc12a_2017_p7
-prove_well_defined amc12a_2017_p7
+prove_well_defined amc12a_2017_p7 by
+  all_goals first
+    | (obtain ⟨r, rfl⟩ := ‹Even _›
+       rw [← PNat.coe_lt_coe]; simp only [PNat.add_coe, PNat.val_ofNat]; have := r.pos; omega)
+    | (obtain ⟨h1, k, hk⟩ := ‹_ ∧ Odd _›
+       rw [← PNat.coe_lt_coe] at h1 ⊢; simp only [PNat.val_ofNat] at h1 ⊢; omega)
 
 /-! ## amc12a_2019_p21 -/
 
@@ -733,7 +744,7 @@ theorem amc12a_2019_p21
 #well_defined_obligations amc12a_2019_p21
 prove_well_defined amc12a_2019_p21 by
   intro k _
-  apply zpow_ne_zero
+  refine ⟨fun _ => by positivity, zpow_ne_zero _ ?_⟩
   rw [h₀]
   refine div_ne_zero (fun h => ?_) ?_
   · have := congrArg Complex.re h; simp at this
@@ -1618,7 +1629,8 @@ theorem mathd_algebra_323
   Function.invFun f (f (Function.invFun f 19)) = 3 := by sorry
 
 #well_defined_obligations mathd_algebra_323
-prove_well_defined mathd_algebra_323
+prove_well_defined mathd_algebra_323 by
+  exact ⟨3, by subst h₀; norm_num⟩
 
 /-! ## mathd_algebra_327 -/
 
@@ -2425,6 +2437,7 @@ theorem mathd_numbertheory_48
   (h₁ : Nat.digits b 57 = [1, 2, 3]) :
   b = 4 := by sorry
 
+-- self-guarding: `2 ≤ b` follows only from `h₁` itself (`digits 1 57` is 57 ones); benign.
 #well_defined_obligations mathd_numbertheory_48
 prove_well_defined mathd_numbertheory_48
 
