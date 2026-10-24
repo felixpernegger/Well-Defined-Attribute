@@ -52,9 +52,10 @@ types; often an instance's module, e.g. `a / b` for `DivisionRing` lives in
 (`WellDefinedMathlib.Init.Data.List.Basic`, no Mathlib, builds in seconds); a core mirror imports
 `WellDefinedOld` instead of `Core`. `WellDefinedMathlib/Core.lean` has a generated import block (all
 core mirrors) and holds by hand only tags whose home is outside the mirrored libraries (`Lean`,
-Batteries). The vendored `FormalConjecturesForMathlib` can be mirrored the same way
-(`WellDefinedMathlib.FormalConjecturesForMathlib.M`); no such mirror modules exist yet (deferred:
-`mirror.py add` them when needed).
+Batteries). The vendored `FormalConjecturesForMathlib` is mirrored the same way
+(`WellDefinedMathlib.FormalConjecturesForMathlib.M`): the 112 modules declaring definitions that
+formal-conjectures' statements use. The vendored copy predates 26 further such modules of the
+current formal-conjectures (hypergraphs, `OrdinaryLines`, …); they need a vendor update first.
 Each Mathlib mirror module imports its mirrored module, `Core` (hence all core tags) and the
 mirrors of its nearest mirrored ancestors, so `declare_well_defined … for body` there sees every
 pattern its body can use. Files outside the mirror only tag their own declarations.

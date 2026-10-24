@@ -919,8 +919,9 @@ def candidates(scan, usage):
 
 
 def statement_coverage(data, mods):
-    """How many statements of formal-conjectures have all their definitions of Mathlib that
-    return data reviewed (definitions of `FormalConjecturesForMathlib` are counted apart)."""
+    """How many statements of formal-conjectures have all their definitions of Mathlib that return
+    data reviewed, and how many have all their definitions of `FormalConjecturesForMathlib`
+    reviewed as well (those of unmirrored or not vendored modules count as not reviewed)."""
     scan = {d["name"]: d for d in load_scan()}
     tagged = tagged_decls(data)
     marked = {}
@@ -936,11 +937,11 @@ def statement_coverage(data, mods):
                 and n not in tagged and n not in marked]
         if not todo:
             mathlib += 1
-            if not any(n in vendored_names() for n in names):
+            if all(n in tagged or n in marked for n in names if n in vendored_names()):
                 full += 1
     return (f"Statements of formal-conjectures whose definitions of Mathlib are all reviewed: "
             f"{mathlib} of {total} ({mathlib / max(total, 1):.0%}); "
-            f"without definitions of {VENDORED}: {full}")
+            f"with those of {VENDORED} as well: {full} ({full / max(total, 1):.0%})")
 
 
 def vendored_names():
