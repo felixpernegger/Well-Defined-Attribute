@@ -8,6 +8,7 @@ import WellDefinedMathlib.Mathlib.Data.ENat.Basic
 import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
 import WellDefinedMathlib.Mathlib.Data.Fintype.Card
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.SetTheory.Cardinal.Finite`
@@ -28,10 +29,11 @@ declare_well_defined (α : Type*) : Nat.card α if Finite α
 --| def Nat.equivFinOfCardPos.{u_3} {α : Type u_3} (h : Nat.card α ≠ 0) : α ≃ Fin (Nat.card α)
 --|   If the cardinality is positive, that means it is a finite type, so there is an equivalence
 --|   between `α` and `Fin (Nat.card α)`. See also `Finite.equivFin`.
+-- total
 
 --| def ENat.card.{u_3} (α : Type u_3) : ℕ∞
 --|   `ENat.card α` is the cardinality of `α` as an extended natural number. If `α` is infinite,
 --|   `ENat.card α = ⊤`.
+-- total
 
 /-! ## Tags of operations not declared in this module -/
-

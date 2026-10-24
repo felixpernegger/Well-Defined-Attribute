@@ -5,6 +5,8 @@ import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Totient
+import WellDefinedMathlib.Mathlib.Data.Sym.Sym2
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
 import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
 import WellDefinedMathlib.Mathlib.Topology.VectorBundle.Basic
 

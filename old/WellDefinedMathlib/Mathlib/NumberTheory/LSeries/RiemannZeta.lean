@@ -18,10 +18,13 @@ open WellDefined
 
 --| def completedRiemannZeta₀ (s : ℂ) : ℂ
 --|   The completed Riemann zeta function with its poles removed, `Λ(s) + 1 / s - 1 / (s - 1)`.
+-- total
 
 --| def completedRiemannZeta (s : ℂ) : ℂ
 --|   The completed Riemann zeta function, `Λ(s)`, which satisfies `Λ(s) = π ^ (-s / 2) Γ(s / 2)
 --|   ζ(s)` (up to a minor correction at `s = 0`).
+-- `Λ` has poles at `0` and `1`.
+declare_well_defined (s : ℂ) : completedRiemannZeta s if [s ≠ 0, s ≠ 1]
 
 --| def riemannZeta (a : ℂ) : ℂ
 --|   The Riemann zeta function `ζ(s)`.
@@ -30,5 +33,6 @@ declare_well_defined (s : ℂ) : riemannZeta s if s ≠ 1
 --| def RiemannHypothesis : Prop
 --|   A formal statement of the **Riemann hypothesis** – constructing a term of this type is worth a
 --|   million dollars.
+-- total
 
 /-! ## Tags of operations not declared in this module -/

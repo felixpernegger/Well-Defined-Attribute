@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Normed.Algebra.Exponential
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
 import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
 import WellDefinedMathlib.Mathlib.Basic.Complex.Basic

@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
 import WellDefinedMathlib.Mathlib.Analysis.Complex.Trigonometric
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
@@ -27,5 +28,6 @@ declare_well_defined (x : ℝ) : Real.log x if 0 < x
 
 --| def Real.expPartialHomeomorph : OpenPartialHomeomorph ℝ ℝ
 --|   `Real.exp` as an `OpenPartialHomeomorph` with `source = univ` and `target = {z | 0 < z}`.
+-- total
 
 /-! ## Tags of operations not declared in this module -/

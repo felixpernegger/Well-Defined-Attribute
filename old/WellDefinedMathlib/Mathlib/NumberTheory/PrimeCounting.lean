@@ -19,17 +19,21 @@ open WellDefined
 --|   *strictly* less than the input. More convenient for avoiding off-by-one errors.
 --|
 --|   With `open scoped Nat.Prime`, this has notation `π'`.
+-- total
 
 --| def Nat.primeCounting (n : ℕ) : ℕ
 --|   The prime counting function: Returns the number of primes less than or equal to the input.
 --|
 --|   With `open scoped Nat.Prime`, this has notation `π`.
+-- total
 
 --| def Nat.primesBelow (n : ℕ) : Finset ℕ
 --|   `primesBelow n` is the set of primes less than `n` as a `Finset`.
+-- total
 
 --| def Nat.primesLE (n : ℕ) : Finset ℕ
 --|   `primesLE n` is the set of primes less than or equal to `n` as a `Finset`.
+-- total
 
 /-! ## Tags of operations not declared in this module -/
 

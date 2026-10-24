@@ -5,20 +5,20 @@ docstring of `old/scripts/mirror.py`: a *candidate* is a definition returning da
 the statements of formal-conjectures use, or that has a junk lemma or a triage signal and
 is used often in Mathlib. Statements: theorems of FormalConjectures: 7153.
 
-486 candidates in 355 modules; 110 reviewed.
+486 candidates in 355 modules; 152 reviewed.
 
 | rank | module | status | cumulative uses | candidates (✓ reviewed) |
 |---:|---|---|---:|---|
 | 1 | `Mathlib.Order.Filter.AtTopBot.Defs` | done | 9% | `Filter.atTop` ✓ (1515 statements), `Filter.atBot` ✓ (5 statements) |
-| 2 | `Mathlib.Algebra.BigOperators.Group.Finset.Defs` | 1 open | 18% | `Finset.sum` ✓ (1187 statements; junk lemma `SimpleGraph.sum_incMatrix_apply_of_notMem_edgeSet`), `Finset.prod` ✓ (255 statements; junk lemma `Fintype.prod_empty`) |
+| 2 | `Mathlib.Algebra.BigOperators.Group.Finset.Defs` | done | 18% | `Finset.sum` ✓ (1187 statements; junk lemma `SimpleGraph.sum_incMatrix_apply_of_notMem_edgeSet`), `Finset.prod` ✓ (255 statements; junk lemma `Fintype.prod_empty`) |
 | 3 | `Mathlib.Data.Finset.Card` | done | 25% | `Finset.card` ✓ (1282 statements; junk lemma `Sym2.card_toFinset_of_not_isDiag`) |
 | 4 | `Mathlib.Order.Interval.Finset.Defs` | done | 31% | `Finset.Icc` ✓ (803 statements; junk lemma `Finset.Icc_eq_empty`), `Finset.Ico` ✓ (103 statements; junk lemma `Finset.Ico_eq_empty`), `Finset.Ioo` ✓ (47 statements; junk lemma `Finset.Ioo_eq_empty`), `Finset.Ioc` ✓ (14 statements; junk lemma `Finset.Ioc_eq_empty`), `Finset.Iic` ✓ (15 statements), `Finset.Iio` ✓ (14 statements) |
-| 5 | `Mathlib.Analysis.SpecialFunctions.Log.Basic` | 1 open | 35% | `Real.log` ✓ (564 statements) |
+| 5 | `Mathlib.Analysis.SpecialFunctions.Log.Basic` | done | 35% | `Real.log` ✓ (564 statements) |
 | 6 | `Mathlib.Data.Finset.Filter` | done | 38% | `Finset.filter` ✓ (550 statements; junk lemma `Fintype.filter_piFinset_of_notMem`) |
 | 7 | `Mathlib.Data.Finset.Range` | done | 41% | `Finset.range` ✓ (505 statements) |
-| 8 | `Mathlib.Data.Set.Card` | 1 open | 43% | `Set.ncard` ✓ (404 statements; signal doc), `Set.encard` (14 statements) |
+| 8 | `Mathlib.Data.Set.Card` | done | 43% | `Set.ncard` ✓ (404 statements; signal doc), `Set.encard` ✓ (14 statements) |
 | 9 | `Mathlib.Data.Fintype.Defs` | done | 45% | `Finset.univ` ✓ (330 statements; junk lemma `Fintype.univ_ofIsEmpty`) |
-| 10 | `Mathlib.Analysis.Real.Sqrt` | 2 open | 47% | `Real.sqrt` ✓ (326 statements; junk lemma `Real.sqrt_eq_zero_of_nonpos`; signal doc), `NNReal.sqrt` (4 statements) |
+| 10 | `Mathlib.Analysis.Real.Sqrt` | done | 47% | `Real.sqrt` ✓ (326 statements; junk lemma `Real.sqrt_eq_zero_of_nonpos`; signal doc), `NNReal.sqrt` ✓ (4 statements) |
 | 11 | `Mathlib.Data.Nat.Choose.Basic` | done | 49% | `Nat.choose` ✓ (321 statements), `Nat.multichoose` ✓ (4 statements) |
 | 12 | `Mathlib.Data.Nat.Nth` | done | 51% | `Nat.nth` ✓ (306 statements; junk lemma `Nat.nth_eq_zero_mono`) |
 | 13 | `Mathlib.Topology.Defs.Filter` | done | 53% | `nhds` ✓ (229 statements), `nhdsWithin` ✓ (16 statements) |
@@ -28,60 +28,60 @@ is used often in Mathlib. Statements: theorems of FormalConjectures: 7153.
 | 17 | `Mathlib.Data.Fin.VecNotation` | done | 58% | `Matrix.vecCons` ✓ (113 statements), `Matrix.vecEmpty` ✓ (104 statements) |
 | 18 | `Mathlib.Data.Nat.Digits.Defs` | done | 59% | `Nat.digits` ✓ (164 statements), `Nat.ofDigits` ✓ (33 statements) |
 | 19 | `Mathlib.Data.Fintype.Card` | done | 60% | `Fintype.card` ✓ (185 statements; junk lemma `Fintype.card_eq_zero`) |
-| 20 | `Mathlib.Order.LiminfLimsup` | 8 open | 61% | `Filter.limsup` ✓ (103 statements; junk lemma `NNReal.limsup_of_not_isBoundedUnder`), `Filter.liminf` ✓ (68 statements; junk lemma `Real.liminf_of_not_isCoboundedUnder`), `Filter.limsInf` (junk lemma `NNReal.limsInf_of_not_isCobounded`), `Filter.limsSup` (junk lemma `NNReal.limsSup_of_not_isBounded`) |
+| 20 | `Mathlib.Order.LiminfLimsup` | 4 open | 61% | `Filter.limsup` ✓ (103 statements; junk lemma `NNReal.limsup_of_not_isBoundedUnder`), `Filter.liminf` ✓ (68 statements; junk lemma `Real.liminf_of_not_isCoboundedUnder`), `Filter.limsInf` (junk lemma `NNReal.limsInf_of_not_isCobounded`), `Filter.limsSup` (junk lemma `NNReal.limsSup_of_not_isBounded`) |
 | 21 | `Mathlib.Order.SetNotation` | done | 62% | `iSup` ✓ (97 statements; junk lemma `iSup_neg`), `iInf` ✓ (66 statements; junk lemma `iInf_of_empty`) |
 | 22 | `Mathlib.Combinatorics.SimpleGraph.Basic` | done | 63% | `SimpleGraph.fromEdgeSet` ✓ (52 statements), `SimpleGraph.completeGraph` ✓ (44 statements), `completeBipartiteGraph` ✓ (43 statements), `SimpleGraph.fromRel` ✓ (27 statements) |
 | 23 | `Mathlib.Basic.Complex.Basic` | done | 64% | `Complex.ofReal` ✓ (73 statements), `Complex.I` ✓ (57 statements), `Complex.normSq` ✓ (27 statements) |
 | 24 | `Mathlib.Topology.Algebra.InfiniteSum.SummationFilter` | done | 65% | `SummationFilter.unconditional` ✓ (154 statements) |
 | 25 | `Mathlib.Algebra.Polynomial.Basic` | done | 66% | `Polynomial.X` ✓ (70 statements), `Polynomial.C` ✓ (44 statements), `Polynomial.coeff` ✓ (22 statements), `Polynomial.monomial` ✓ (5 statements), `Polynomial.support` ✓ (4 statements) |
 | 26 | `Mathlib.Algebra.Order.Group.Unbundled.Abs` | done | 67% | `abs` ✓ (152 statements) |
-| 27 | `Mathlib.NumberTheory.ArithmeticFunction.Misc` | 3 open | 68% | `ArithmeticFunction.sigma` ✓ (116 statements), `ArithmeticFunction.cardDistinctFactors` ✓ (24 statements), `ArithmeticFunction.cardFactors` ✓ (18 statements) |
+| 27 | `Mathlib.NumberTheory.ArithmeticFunction.Misc` | 2 open | 68% | `ArithmeticFunction.sigma` ✓ (116 statements), `ArithmeticFunction.cardDistinctFactors` ✓ (24 statements), `ArithmeticFunction.cardFactors` ✓ (18 statements) |
 | 28 | `Mathlib.Data.Finset.Powerset` | done | 69% | `Finset.powerset` ✓ (110 statements), `Finset.powersetCard` ✓ (41 statements) |
 | 29 | `Mathlib.Analysis.Complex.Exponential` | done | 70% | `Real.exp` ✓ (123 statements), `Complex.exp` ✓ (15 statements) |
-| 30 | `Mathlib.Data.Finset.Image` | 10 open | 71% | `Finset.image` ✓ (134 statements), `Finset.map` (3 statements) |
+| 30 | `Mathlib.Data.Finset.Image` | done | 71% | `Finset.image` ✓ (134 statements), `Finset.map` ✓ (3 statements) |
 | 31 | `Mathlib.Data.Finset.Lattice.Fold` | done | 71% | `Finset.sup` ✓ (125 statements; junk lemma `Finset.sup_eq_bot_of_isEmpty`), `Finset.inf` ✓ (junk lemma `Finset.inf_eq_top_of_isEmpty`), `Finset.inf'` ✓ (3 statements) |
-| 32 | `Mathlib.NumberTheory.Divisors` | 5 open | 72% | `Nat.divisors` ✓ (134 statements), `Nat.properDivisors` ✓ (5 statements) |
-| 33 | `Mathlib.Topology.Algebra.InfiniteSum.Defs` | 5 open | 73% | `tsum` ✓ (105 statements; junk lemma `tsum_eq_zero_of_not_summable`), `tprod` (19 statements; junk lemma `tprod_empty`) |
+| 32 | `Mathlib.NumberTheory.Divisors` | 4 open | 72% | `Nat.divisors` ✓ (134 statements), `Nat.properDivisors` ✓ (5 statements) |
+| 33 | `Mathlib.Topology.Algebra.InfiniteSum.Defs` | 1 open | 73% | `tsum` ✓ (105 statements; junk lemma `tsum_eq_zero_of_not_summable`), `tprod` (19 statements; junk lemma `tprod_empty`) |
 | 34 | `Mathlib.Algebra.Polynomial.Eval.Defs` | done | 74% | `Polynomial.eval` ✓ (111 statements), `Polynomial.map` ✓ (7 statements) |
 | 35 | `Mathlib.Data.Nat.Totient` | done | 74% | `Nat.totient` ✓ (115 statements) |
-| 36 | `Mathlib.Algebra.Polynomial.Degree.Defs` | 2 open | 75% | `Polynomial.natDegree` (54 statements), `Polynomial.degree` ✓ (22 statements), `Polynomial.leadingCoeff` (18 statements) |
-| 37 | `Mathlib.Data.Nat.Find` | 1 open | 75% | `Nat.find` ✓ (82 statements), `Nat.findGreatest` (19 statements) |
+| 36 | `Mathlib.Algebra.Polynomial.Degree.Defs` | done | 75% | `Polynomial.natDegree` ✓ (54 statements), `Polynomial.degree` ✓ (22 statements), `Polynomial.leadingCoeff` ✓ (18 statements) |
+| 37 | `Mathlib.Data.Nat.Find` | done | 75% | `Nat.find` ✓ (82 statements), `Nat.findGreatest` ✓ (19 statements) |
 | 38 | `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` | done | 76% | `Real.pi` ✓ (92 statements) |
-| 39 | `Mathlib.Combinatorics.SimpleGraph.Clique` | 2 open | 77% | `SimpleGraph.indepNum` (57 statements), `SimpleGraph.cliqueNum` (31 statements), `SimpleGraph.cliqueFinset` ✓ (3 statements) |
+| 39 | `Mathlib.Combinatorics.SimpleGraph.Clique` | done | 77% | `SimpleGraph.indepNum` ✓ (57 statements), `SimpleGraph.cliqueNum` ✓ (31 statements), `SimpleGraph.cliqueFinset` ✓ (3 statements) |
 | 40 | `Mathlib.Algebra.Ring.Hom.Defs` | done | 77% | `RingHom.id` ✓ (85 statements) |
-| 41 | `Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex` | unmirrored | 78% | `SimpleGraph.chromaticNumber` (89 statements; junk lemma `SimpleGraph.chromaticNumber_eq_zero_of_isEmpty`) |
-| 42 | `Mathlib.Data.Nat.PrimeFin` | unmirrored | 78% | `Nat.primeFactors` (93 statements) |
-| 43 | `Mathlib.SetTheory.Cardinal.Defs` | unmirrored | 79% | `Cardinal.mk` (44 statements; junk lemma `Cardinal.mk_eq_aleph0`), `Cardinal.aleph0` (35 statements) |
-| 44 | `Mathlib.Combinatorics.SimpleGraph.Maps` | unmirrored | 79% | `SimpleGraph.induce` (56 statements), `SimpleGraph.map` (14 statements), `SimpleGraph.completeMultipartiteGraph` (6 statements), `SimpleGraph.comap` (5 statements) |
-| 45 | `Mathlib.Algebra.Group.Pointwise.Set.Basic` | unmirrored | 80% | `Set.add` (52 statements), `Set.sub` (11 statements), `Set.addCommMonoid` (7 statements), `Set.mul` (4 statements), `Set.NSMul` (3 statements) |
-| 46 | `Mathlib.Data.Sym.Sym2` | unmirrored | 80% | `Sym2.mk` (73 statements), `Sym2.lift` (6 statements) |
-| 47 | `Mathlib.Logic.Function.Iterate` | 1 open | 80% | `Nat.iterate` ✓ (76 statements) |
-| 48 | `Mathlib.SetTheory.Cardinal.Finite` | 2 open | 81% | `Nat.card` ✓ (47 statements; junk lemma `Nat.card_eq_zero_of_infinite`), `ENat.card` (10 statements; junk lemma `ENat.card_eq_top_of_infinite`) |
-| 49 | `Mathlib.Combinatorics.SimpleGraph.Diam` | unmirrored | 81% | `SimpleGraph.diam` (20 statements), `SimpleGraph.radius` (13 statements), `SimpleGraph.ediam` (12 statements; junk lemma `SimpleGraph.ediam_eq_top_of_not_preconnected`), `SimpleGraph.eccent` (4 statements; junk lemma `SimpleGraph.eccent_eq_top_of_not_connected`) |
-| 50 | `Mathlib.Data.Nat.Prime.Defs` | 4 open | 81% | `Nat.minFac` ✓ (69 statements) |
-| 51 | `Mathlib.Basic.ENNReal.Basic` | unmirrored | 82% | `ENNReal.ofReal` (28 statements; junk lemma `ENNReal.ofReal_of_nonpos`), `ENNReal.ofNNReal` (18 statements), `ENNReal.toReal` (10 statements) |
-| 52 | `Mathlib.NumberTheory.PrimeCounting` | 4 open | 82% | `Nat.primeCounting` (46 statements), `Nat.primesBelow` (16 statements), `Nat.primesLE` (3 statements), `Nat.primeCounting'` (3 statements) |
-| 53 | `Mathlib.Algebra.Group.Pointwise.Finset.Basic` | unmirrored | 83% | `Finset.add` (53 statements), `Finset.sub` (10 statements), `Finset.mul` (3 statements) |
-| 54 | `Mathlib.Algebra.BigOperators.Group.Multiset.Defs` | unmirrored | 83% | `Multiset.sum` (57 statements), `Multiset.prod` (4 statements) |
-| 55 | `Mathlib.Combinatorics.SimpleGraph.CycleGraph` | unmirrored | 83% | `SimpleGraph.cycleGraph` (61 statements) |
-| 56 | `Mathlib.LinearAlgebra.Dimension.Finrank` | unmirrored | 84% | `Module.finrank` (46 statements; junk lemma `CategoryTheory.finrank_hom_simple_simple_eq_zero_of_not_iso`) |
-| 57 | `Mathlib.Data.EReal.Basic` | unmirrored | 84% | `Real.toEReal` (47 statements), `ENNReal.toEReal` (5 statements), `EReal.toENNReal` (junk lemma `EReal.toENNReal_of_nonpos`) |
-| 58 | `Mathlib.Data.Multiset.Defs` | unmirrored | 84% | `Multiset.card` (57 statements) |
-| 59 | `Mathlib.Algebra.GCDMonoid.Finset` | unmirrored | 85% | `Finset.lcm` (33 statements), `Finset.gcd` (19 statements; junk lemma `Choose.gcd_choose_eq_one_of_not_isPrimePow`) |
+| 41 | `Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex` | done | 78% | `SimpleGraph.chromaticNumber` ✓ (89 statements; junk lemma `SimpleGraph.chromaticNumber_eq_zero_of_isEmpty`) |
+| 42 | `Mathlib.Data.Nat.PrimeFin` | 1 open | 78% | `Nat.primeFactors` (93 statements) |
+| 43 | `Mathlib.SetTheory.Cardinal.Defs` | done | 79% | `Cardinal.mk` ✓ (44 statements; junk lemma `Cardinal.mk_eq_aleph0`), `Cardinal.aleph0` ✓ (35 statements) |
+| 44 | `Mathlib.Combinatorics.SimpleGraph.Maps` | done | 79% | `SimpleGraph.induce` ✓ (56 statements), `SimpleGraph.map` ✓ (14 statements), `SimpleGraph.completeMultipartiteGraph` ✓ (6 statements), `SimpleGraph.comap` ✓ (5 statements) |
+| 45 | `Mathlib.Algebra.Group.Pointwise.Set.Basic` | done | 80% | `Set.add` ✓ (52 statements), `Set.sub` ✓ (11 statements), `Set.addCommMonoid` ✓ (7 statements), `Set.mul` ✓ (4 statements), `Set.NSMul` ✓ (3 statements) |
+| 46 | `Mathlib.Data.Sym.Sym2` | done | 80% | `Sym2.mk` ✓ (73 statements), `Sym2.lift` ✓ (6 statements) |
+| 47 | `Mathlib.Logic.Function.Iterate` | done | 80% | `Nat.iterate` ✓ (76 statements) |
+| 48 | `Mathlib.SetTheory.Cardinal.Finite` | done | 81% | `Nat.card` ✓ (47 statements; junk lemma `Nat.card_eq_zero_of_infinite`), `ENat.card` ✓ (10 statements; junk lemma `ENat.card_eq_top_of_infinite`) |
+| 49 | `Mathlib.Combinatorics.SimpleGraph.Diam` | 2 open | 81% | `SimpleGraph.diam` (20 statements), `SimpleGraph.radius` (13 statements), `SimpleGraph.ediam` ✓ (12 statements; junk lemma `SimpleGraph.ediam_eq_top_of_not_preconnected`), `SimpleGraph.eccent` ✓ (4 statements; junk lemma `SimpleGraph.eccent_eq_top_of_not_connected`) |
+| 50 | `Mathlib.Data.Nat.Prime.Defs` | done | 81% | `Nat.minFac` ✓ (69 statements) |
+| 51 | `Mathlib.Basic.ENNReal.Basic` | 3 open | 82% | `ENNReal.ofReal` (28 statements; junk lemma `ENNReal.ofReal_of_nonpos`), `ENNReal.ofNNReal` ✓ (18 statements), `ENNReal.toReal` (10 statements) |
+| 52 | `Mathlib.NumberTheory.PrimeCounting` | done | 82% | `Nat.primeCounting` ✓ (46 statements), `Nat.primesBelow` ✓ (16 statements), `Nat.primesLE` ✓ (3 statements), `Nat.primeCounting'` ✓ (3 statements) |
+| 53 | `Mathlib.Algebra.Group.Pointwise.Finset.Basic` | done | 83% | `Finset.add` ✓ (53 statements), `Finset.sub` ✓ (10 statements), `Finset.mul` ✓ (3 statements) |
+| 54 | `Mathlib.Algebra.BigOperators.Group.Multiset.Defs` | done | 83% | `Multiset.sum` ✓ (57 statements), `Multiset.prod` ✓ (4 statements) |
+| 55 | `Mathlib.Combinatorics.SimpleGraph.CycleGraph` | 1 open | 83% | `SimpleGraph.cycleGraph` (61 statements) |
+| 56 | `Mathlib.LinearAlgebra.Dimension.Finrank` | 1 open | 84% | `Module.finrank` (46 statements; junk lemma `CategoryTheory.finrank_hom_simple_simple_eq_zero_of_not_iso`) |
+| 57 | `Mathlib.Data.EReal.Basic` | 3 open | 84% | `Real.toEReal` ✓ (47 statements), `ENNReal.toEReal` ✓ (5 statements), `EReal.toENNReal` (junk lemma `EReal.toENNReal_of_nonpos`) |
+| 58 | `Mathlib.Data.Multiset.Defs` | done | 84% | `Multiset.card` ✓ (57 statements) |
+| 59 | `Mathlib.Algebra.GCDMonoid.Finset` | done | 85% | `Finset.lcm` ✓ (33 statements), `Finset.gcd` ✓ (19 statements; junk lemma `Choose.gcd_choose_eq_one_of_not_isPrimePow`) |
 | 60 | `Mathlib.MeasureTheory.Integral.Bochner.Basic` | unmirrored | 85% | `MeasureTheory.integral` (45 statements; junk lemma `MeasureTheory.integral_non_aestronglyMeasurable`) |
 | 61 | `Mathlib.Combinatorics.SimpleGraph.Walk.Basic` | unmirrored | 85% | `SimpleGraph.Walk.length` (37 statements), `SimpleGraph.Walk.support` (13 statements), `SimpleGraph.Walk.edges` (3 statements) |
 | 62 | `Mathlib.Data.Multiset.MapFold` | unmirrored | 85% | `Multiset.map` (51 statements) |
-| 63 | `Mathlib.Analysis.Complex.Trigonometric` | 12 open | 86% | `Real.cos` (18 statements), `Real.tan` ✓ (15 statements), `Real.sin` (13 statements) |
+| 63 | `Mathlib.Analysis.Complex.Trigonometric` | 3 open | 86% | `Real.cos` ✓ (18 statements), `Real.tan` ✓ (15 statements), `Real.sin` ✓ (13 statements) |
 | 64 | `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` | unmirrored | 86% | `Matrix.det` (42 statements; junk lemma `Matrix.det_eq_zero_of_not_linearIndependent_cols`) |
 | 65 | `Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs` | unmirrored | 86% | `affineSpan` (30 statements), `AffineSubspace.direction` (16 statements) |
 | 66 | `Mathlib.LinearAlgebra.Matrix.Defs` | unmirrored | 87% | `Matrix.of` (37 statements), `Matrix.transpose` (9 statements) |
 | 67 | `Mathlib.Order.Filter.Defs` | unmirrored | 87% | `Filter.principal` (27 statements), `Filter.comap` (3 statements; junk lemma `Filter.comap_const_of_notMem`), `Filter.map` (junk lemma `Filter.map_card_atTop`) |
-| 68 | `Mathlib.Data.ENat.Basic` | 6 open | 87% | `ENat.toNat` (46 statements) |
+| 68 | `Mathlib.Data.ENat.Basic` | 1 open | 87% | `ENat.toNat` (46 statements) |
 | 69 | `Mathlib.Data.Finset.Prod` | unmirrored | 87% | `Finset.product` (24 statements), `Finset.offDiag` (18 statements) |
 | 70 | `Mathlib.Combinatorics.SimpleGraph.Subgraph` | unmirrored | 88% | `SimpleGraph.Subgraph.coe` (37 statements), `SimpleGraph.Subgraph.deleteEdges` (4 statements) |
 | 71 | `Mathlib.RingTheory.PowerSeries.Basic` | unmirrored | 88% | `PowerSeries.coeff` (17 statements), `PowerSeries.X` (15 statements), `PowerSeries.mk` (7 statements) |
-| 72 | `Mathlib.Analysis.Calculus.Deriv.Basic` | 4 open | 88% | `deriv` ✓ (25 statements; junk lemma `deriv_abs_neg`), `derivWithin` ✓ (junk lemma `derivWithin_zero_of_not_accPt`) |
-| 73 | `Mathlib.Data.Nat.Factorization.Defs` | 3 open | 88% | `Nat.factorization` ✓ (40 statements) |
+| 72 | `Mathlib.Analysis.Calculus.Deriv.Basic` | done | 88% | `deriv` ✓ (25 statements; junk lemma `deriv_abs_neg`), `derivWithin` ✓ (junk lemma `derivWithin_zero_of_not_accPt`) |
+| 73 | `Mathlib.Data.Nat.Factorization.Defs` | 2 open | 88% | `Nat.factorization` ✓ (40 statements) |
 | 74 | `Mathlib.Data.PNat.Notation` | unmirrored | 88% | `PNat.val` (40 statements) |
 | 75 | `Mathlib.Basic.NNReal.Defs` | unmirrored | 89% | `NNReal.toReal` (25 statements), `Real.toNNReal` (3 statements; junk lemma `Real.toNNReal_of_nonpos`; signal doc) |
 | 76 | `Mathlib.GroupTheory.OrderOfElement` | unmirrored | 89% | `orderOf` (24 statements; junk lemma `Infinite.orderOf_eq_zero_of_forall_mem_zpowers`), `addOrderOf` (junk lemma `addOrderOf_eq_zero`) |
@@ -91,7 +91,7 @@ is used often in Mathlib. Statements: theorems of FormalConjectures: 7153.
 | 80 | `Mathlib.Data.Nat.Fib.Basic` | unmirrored | 89% | `Nat.fib` (33 statements) |
 | 81 | `Mathlib.Data.Nat.MaxPrimeFac` | done | 90% | `Nat.maxPrimeFac` ✓ (33 statements) |
 | 82 | `Mathlib.Algebra.BigOperators.Finprod` | done | 90% | `finsum` ✓ (20 statements; junk lemma `finsum_of_not_hasFiniteSupport`), `finprod` ✓ (junk lemma `finprod_of_isEmpty`) |
-| 83 | `Mathlib.NumberTheory.LSeries.RiemannZeta` | 3 open | 90% | `riemannZeta` ✓ (31 statements) |
+| 83 | `Mathlib.NumberTheory.LSeries.RiemannZeta` | 1 open | 90% | `riemannZeta` ✓ (31 statements) |
 | 84 | `Mathlib.SetTheory.Cardinal.Aleph` | unmirrored | 90% | `Cardinal.aleph` (31 statements) |
 | 85 | `Mathlib.Data.Nat.Factors` | done | 90% | `Nat.primeFactorsList` ✓ (30 statements) |
 | 86 | `Mathlib.Combinatorics.SimpleGraph.Extremal.Basic` | unmirrored | 90% | `SimpleGraph.extremalNumber` (30 statements) |

@@ -1,5 +1,7 @@
 import Mathlib.Data.ZMod.Basic
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
+import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
 import WellDefinedMathlib.Mathlib.Data.Set.Card
 import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
 import WellDefinedMathlib.Mathlib.Order.OrderIsoNat

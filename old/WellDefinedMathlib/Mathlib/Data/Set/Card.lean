@@ -14,6 +14,7 @@ open WellDefined
 
 --| def Set.encard.{u_1} {α : Type u_1} (s : Set α) : ℕ∞
 --|   The cardinality of a set as a term in `ℕ∞`
+-- total
 
 --| def Set.ncard.{u_1} {α : Type u_1} (s : Set α) : ℕ
 --|   The cardinality of `s : Set α` . Has the junk value `0` if `s` is infinite
@@ -21,4 +22,3 @@ open WellDefined
 declare_well_defined {α : Type*} (s : Set α) : s.ncard if s.Finite
 
 /-! ## Tags of operations not declared in this module -/
-

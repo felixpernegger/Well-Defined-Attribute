@@ -24,6 +24,7 @@ open WellDefined
 --|
 --|   That is, `f x' = f x + (x' - x) • f' + o(x' - x)` where `(x', x)` converges along the filter
 --|   `L`.
+-- total
 
 --| def HasDerivWithinAt.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v}
 --|    [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] [ContinuousSMul 𝕜 F] (f : 𝕜 → F)
@@ -31,6 +32,7 @@ open WellDefined
 --|   `f` has the derivative `f'` at the point `x` within the subset `s`.
 --|
 --|   That is, `f x' = f x + (x' - x) • f' + o(x' - x)` where `x'` converges to `x` inside `s`.
+-- total
 
 --| def HasDerivAt.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v}
 --|    [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] [ContinuousSMul 𝕜 F] (f : 𝕜 → F)
@@ -38,6 +40,7 @@ open WellDefined
 --|   `f` has the derivative `f'` at the point `x`.
 --|
 --|   That is, `f x' = f x + (x' - x) • f' + o(x' - x)` where `x'` converges to `x`.
+-- total
 
 --| def HasStrictDerivAt.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v}
 --|    [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] [ContinuousSMul 𝕜 F] (f : 𝕜 → F)
@@ -45,6 +48,7 @@ open WellDefined
 --|   `f` has the derivative `f'` at the point `x` in the sense of strict differentiability.
 --|
 --|   That is, `f y - f z = (y - z) • f' + o(y - z)` as `y, z → x`.
+-- total
 
 --| def derivWithin.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v}
 --|    [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] (f : 𝕜 → F) (s : Set 𝕜) (x : 𝕜) :

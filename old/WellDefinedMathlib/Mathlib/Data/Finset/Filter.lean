@@ -1,7 +1,6 @@
 import Mathlib.Data.Finset.Filter
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.List.Defs
-import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
+import WellDefinedMathlib.Mathlib.Data.Multiset.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Filter`

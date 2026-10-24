@@ -32,6 +32,29 @@ of the mirror when this folder was created.
   obligations are too noisy.
 - `Nat.findGreatest` ([mirror](../WellDefinedMathlib/Mathlib/Data/Nat/Find.lean)): tagged
   `∃ i ≤ n, P i`. The docstring documents `0` if there is no such `i`, though `P 0` need not hold.
+- `SimpleGraph.diam` ([mirror](../WellDefinedMathlib/Mathlib/Combinatorics/SimpleGraph/Diam.lean)):
+  tagged `G.ediam ≠ ⊤`. The docstring documents `0` for unbounded or disconnected graphs.
+- `Module.finrank` ([mirror](../WellDefinedMathlib/Mathlib/LinearAlgebra/Dimension/Finrank.lean)):
+  tagged `Module.rank R M < ℵ₀`. The docstring documents `0` for infinite rank as a convention.
+- `ENNReal.toReal`, `ENNReal.toNNReal` ([mirror](../WellDefinedMathlib/Mathlib/Basic/ENNReal/Basic.lean)):
+  tagged `x ≠ ⊤`. The docstrings document `∞ ↦ 0`.
+- `ENNReal.ofReal` ([mirror](../WellDefinedMathlib/Mathlib/Basic/ENNReal/Basic.lean)): tagged
+  `0 ≤ x`. The docstring documents the clamp to `0`, which measure theory uses on purpose
+  (`ofReal (b - a)` is the length of an empty interval). Drop the tag, together with the one of
+  `Nat.floor`, if clamps should count as defined.
+- `EReal.toReal` ([mirror](../WellDefinedMathlib/Mathlib/Data/EReal/Basic.lean)): tagged
+  `x ≠ ⊤, x ≠ ⊥`. The docstring documents `±∞ ↦ 0`.
+- `EReal.toENNReal` ([mirror](../WellDefinedMathlib/Mathlib/Data/EReal/Basic.lean)): tagged
+  `0 ≤ x`. The docstring documents the clamp to `0`.
+- `EReal.mul` ([mirror](../WellDefinedMathlib/Mathlib/Data/EReal/Basic.lean)): tagged against
+  `0 * ±∞`. The docstring documents `0 * x = 0` (the convention of measure theory), but it is an
+  indeterminate form.
+- `ArithmeticFunction.pow` ([mirror](../WellDefinedMathlib/Mathlib/NumberTheory/ArithmeticFunction/Misc.lean)):
+  tagged `k ≠ 0 ∨ n ≠ 0`. The docstring documents `pow 0 0 = 0`, though `0 ^ 0 = 1`.
+- `ENat.toNat` ([mirror](../WellDefinedMathlib/Mathlib/Data/ENat/Basic.lean)): tagged `x ≠ ⊤`.
+  The docstring documents `⊤ ↦ 0`.
+- `Nat.factorizationLCMLeft`, `Nat.factorizationLCMRight` ([mirror](../WellDefinedMathlib/Mathlib/Data/Nat/Factorization/Defs.lean)):
+  tagged `a ≠ 0, b ≠ 0`. The docstrings document `1` if `a` or `b` is `0`.
 
 ## Extra hypotheses (stronger than the documented junk)
 

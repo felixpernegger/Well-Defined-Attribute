@@ -6,8 +6,10 @@ import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
 import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
+import WellDefinedMathlib.Mathlib.Data.Sym.Sym2
 import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
 import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
 

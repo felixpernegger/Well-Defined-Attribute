@@ -1,6 +1,7 @@
 import Mathlib.Probability.Kernel.Composition.MapComap
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
+import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic
+import WellDefinedMathlib.Mathlib.Data.EReal.Basic
 import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
 import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion

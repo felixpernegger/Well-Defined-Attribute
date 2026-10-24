@@ -4,7 +4,9 @@ import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Totient
+import WellDefinedMathlib.Mathlib.Data.Sym.Sym2
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
 import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
 import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint

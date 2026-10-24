@@ -32,6 +32,6 @@ declare_well_defined {α : Type*} (f : α → α) (k : ℕ) (x : α) :
 --|    (arg : motive a) {f : α → α} (app : (a : α) → motive a → motive (f a)) (n : ℕ) :
 --|    motive (f^[n] a)
 --|   A recursor for the iterate of a function.
+-- total
 
 /-! ## Tags of operations not declared in this module -/
-

@@ -1,5 +1,6 @@
 import Mathlib.Data.Finset.Powerset
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Multiset.Defs
 import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
 import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Basic
 

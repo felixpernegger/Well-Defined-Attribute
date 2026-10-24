@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.Nilpotent.Exp
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
+import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic
 import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
 import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs

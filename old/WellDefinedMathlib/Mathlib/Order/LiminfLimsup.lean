@@ -21,11 +21,16 @@ open WellDefined
 --|    α
 --|   The `limsSup` of a filter `f` is the infimum of the `a` such that the inequality `x ≤ a`
 --|   eventually holds for `f`.
+-- As `limsup`: junk for unbounded filters (always fine in complete lattices).
+declare_well_defined {α : Type*} [ConditionallyCompleteLattice α] (f : Filter α) :
+  f.limsSup if [f.IsBounded (· ≤ ·), f.IsCobounded (· ≤ ·)]
 
 --| def Filter.limsInf.{u_1} {α : Type u_1} [ConditionallyCompleteLattice α] (f : Filter α) :
 --|    α
 --|   The `limsInf` of a filter `f` is the supremum of the `a` such that the inequality `x ≥ a`
 --|   eventually holds for `f`.
+declare_well_defined {α : Type*} [ConditionallyCompleteLattice α] (f : Filter α) :
+  f.limsInf if [f.IsBounded (· ≥ ·), f.IsCobounded (· ≥ ·)]
 
 --| def Filter.limsup.{u_1, u_2} {α : Type u_1} {β : Type u_2}
 --|    [ConditionallyCompleteLattice α] (u : β → α) (f : Filter β) : α
@@ -46,12 +51,21 @@ declare_well_defined {α β : Type*} [ConditionallyCompleteLattice α] (u : β �
 --|    [ConditionallyCompleteLattice α] (u : β → α) (f : Filter β) (p : β → Prop) : α
 --|   The `blimsup` of a function `u` along a filter `f`, bounded by a predicate `p`, is the infimum
 --|   of the `a` such that the inequality `u x ≤ a` eventually holds for `f`, whenever `p x` holds.
+-- `blimsup u f p = limsup u (f ⊓ 𝓟 {x | p x})`.
+declare_well_defined {α β : Type*} [ConditionallyCompleteLattice α] (u : β → α) (f : Filter β)
+    (p : β → Prop) :
+  Filter.blimsup u f p if [(f ⊓ Filter.principal {x | p x}).IsBoundedUnder (· ≤ ·) u,
+    (f ⊓ Filter.principal {x | p x}).IsCoboundedUnder (· ≤ ·) u]
 
 --| def Filter.bliminf.{u_1, u_2} {α : Type u_1} {β : Type u_2}
 --|    [ConditionallyCompleteLattice α] (u : β → α) (f : Filter β) (p : β → Prop) : α
 --|   The `bliminf` of a function `u` along a filter `f`, bounded by a predicate `p`, is the
 --|   supremum of the `a` such that the inequality `a ≤ u x` eventually holds for `f` whenever `p x`
 --|   holds.
+declare_well_defined {α β : Type*} [ConditionallyCompleteLattice α] (u : β → α) (f : Filter β)
+    (p : β → Prop) :
+  Filter.bliminf u f p if [(f ⊓ Filter.principal {x | p x}).IsBoundedUnder (· ≥ ·) u,
+    (f ⊓ Filter.principal {x | p x}).IsCoboundedUnder (· ≥ ·) u]
 
 --| def Filter.liminfReparam.{u_1, u_4, u_5} {α : Type u_1} {ι : Type u_4} {ι' : Type u_5}
 --|    [ConditionallyCompleteLinearOrder α] (f : ι → α) (s : ι' → Set ι) (p : ι' → Prop)
@@ -62,6 +76,7 @@ declare_well_defined {α β : Type*} [ConditionallyCompleteLattice α] (u : β �
 --|   measurability behavior, this index `k` is chosen as the minimal suitable index. This function
 --|   is used to write down a liminf in a measurable way, in `Filter.HasBasis.liminf_eq_ciSup_ciInf`
 --|   and `Filter.HasBasis.liminf_eq_ite`.
+-- skip: auxiliary reindexing for `liminf_eq_iSup_iInf`-style lemmas
 
 --| def Filter.limsupReparam.{u_1, u_4, u_5} {α : Type u_1} {ι : Type u_4} {ι' : Type u_5}
 --|    [ConditionallyCompleteLinearOrder α] (f : ι → α) (s : ι' → Set ι) (p : ι' → Prop)
@@ -72,6 +87,7 @@ declare_well_defined {α β : Type*} [ConditionallyCompleteLattice α] (u : β �
 --|   chosen as the minimal suitable index. This function is used to write down a limsup in a
 --|   measurable way, in `Filter.HasBasis.limsup_eq_ciInf_ciSup` and
 --|   `Filter.HasBasis.limsup_eq_ite`.
+-- skip: auxiliary reindexing for `limsup_eq_iInf_iSup`-style lemmas
 
 --| def Filter.liminf_reparam.{u_1, u_4, u_5} {α : Type u_1} {ι : Type u_4} {ι' : Type u_5}
 --|    [ConditionallyCompleteLinearOrder α] (f : ι → α) (s : ι' → Set ι) (p : ι' → Prop)
@@ -84,6 +100,7 @@ declare_well_defined {α β : Type*} [ConditionallyCompleteLattice α] (u : β �
 --|   `liminfReparam j` is equal to `j` if `f` is bounded below on `s j`, and otherwise to some
 --|   index `k` such that `f` is bounded below on `s k` (if there exists one). To ensure good
 --|   …
+-- skip: deprecated alias of `liminfReparam`
 
 --| def Filter.limsup_reparam.{u_1, u_4, u_5} {α : Type u_1} {ι : Type u_4} {ι' : Type u_5}
 --|    [ConditionallyCompleteLinearOrder α] (f : ι → α) (s : ι' → Set ι) (p : ι' → Prop)
@@ -96,7 +113,6 @@ declare_well_defined {α β : Type*} [ConditionallyCompleteLattice α] (u : β �
 --|   `j` if `f` is bounded above on `s j`, and otherwise to some index `k` such that `f` is bounded
 --|   above on `s k` (if there exists one). To ensure good measurability behavior, this index `k` is
 --|   …
+-- skip: deprecated alias of `limsupReparam`
 
 /-! ## Tags of operations not declared in this module -/
-
-

@@ -1,5 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Multiset.Defs
 import WellDefinedMathlib.Mathlib.Data.Finset.Image
 
 /-!
@@ -41,7 +42,6 @@ declare_well_defined {ι M : Type*} [AddCommMonoid M] (s : Finset ι) (f : ι �
 --|   `+`. The latter have precedence levels `70` and `65` respectively, and we therefore choose the
 --|   level `67`.
 --|   …
+-- skip: a library note
 
 /-! ## Tags of operations not declared in this module -/
-
-

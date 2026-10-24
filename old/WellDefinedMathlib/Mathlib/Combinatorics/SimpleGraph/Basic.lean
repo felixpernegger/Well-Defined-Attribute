@@ -1,8 +1,7 @@
 import Mathlib.Combinatorics.SimpleGraph.Basic
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.Fintype.Card
-import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Basic
-import WellDefinedMathlib.Mathlib.Order.SetNotation
+import WellDefinedMathlib.Mathlib.Data.Sym.Sym2
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Basic`

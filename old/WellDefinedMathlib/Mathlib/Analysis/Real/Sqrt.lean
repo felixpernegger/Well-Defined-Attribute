@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Real.Sqrt
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
+import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic
+import WellDefinedMathlib.Mathlib.Data.EReal.Basic
 import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
 import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
 import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
@@ -17,9 +18,11 @@ open WellDefined
 
 --| def NNReal.sqrt : NNReal ≃o NNReal
 --|   Square root of a nonnegative real number.
+-- total
 
 --| def NNReal.sqrtHom : NNReal →*₀ NNReal
 --|   `NNReal.sqrt` as a `MonoidWithZeroHom`.
+-- total
 
 --| def Real.sqrt (x : ℝ) : ℝ
 --|   The square root of a real number. This returns 0 for negative inputs.

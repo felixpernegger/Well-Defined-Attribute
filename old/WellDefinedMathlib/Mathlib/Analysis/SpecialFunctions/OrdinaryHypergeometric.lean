@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt

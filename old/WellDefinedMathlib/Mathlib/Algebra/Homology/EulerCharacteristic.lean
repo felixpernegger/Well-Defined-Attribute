@@ -1,8 +1,7 @@
 import Mathlib.Algebra.Homology.EulerCharacteristic
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
 import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Homology.EulerCharacteristic`

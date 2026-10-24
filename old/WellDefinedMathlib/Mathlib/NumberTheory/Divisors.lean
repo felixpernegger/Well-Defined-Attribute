@@ -3,8 +3,7 @@ import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
 import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
-import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
-import WellDefinedMathlib.Mathlib.Data.Nat.Factors
+import WellDefinedMathlib.Mathlib.Data.Nat.PrimeFin
 import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
 
@@ -35,19 +34,25 @@ declare_well_defined (n : ℕ) : Nat.properDivisors n if n ≠ 0
 --|   convention, we set `Nat.divisorsAntidiagonal 0 = ∅`.
 --|
 --|   O(n).
+-- As `divisors`: `divisorsAntidiagonal 0 = ∅` is a convention.
+declare_well_defined (n : ℕ) : n.divisorsAntidiagonal if n ≠ 0
 
 --| def Nat.divisorsAntidiagonalList (n : ℕ) : List (ℕ × ℕ)
 --|   Pairs of divisors of a natural number, as a list.
 --|
 --|   `n.divisorsAntidiagonalList` is the list of pairs `(a, b) : ℕ × ℕ` such that `a * b = n`,
 --|   ordered by increasing `a`. By convention, we set `Nat.divisorsAntidiagonalList 0 = []`.
+declare_well_defined (n : ℕ) : n.divisorsAntidiagonalList if n ≠ 0
 
 --| def Nat.Perfect (n : ℕ) : Prop
 --|   `n : ℕ` is perfect if and only the sum of the proper divisors of `n` is `n` and `n` is
 --|   positive.
+-- total
 
 --| def Int.divisors (z : ℤ) : Finset ℤ
 --|   `divisors z` is the `Finset` of divisors of `z`. By convention, we set `divisors 0 = ∅`.
+-- As `Nat.divisors`: `divisors 0 = ∅` is a convention.
+declare_well_defined (z : ℤ) : z.divisors if z ≠ 0
 
 --| def Int.divisorsAntidiag (z : ℤ) : Finset (ℤ × ℤ)
 --|   Pairs of divisors of an integer as a finset.
@@ -56,5 +61,6 @@ declare_well_defined (n : ℕ) : Nat.properDivisors n if n ≠ 0
 --|   convention, we set `Int.divisorsAntidiag 0 = ∅`.
 --|
 --|   O(|z|). Computed from `Nat.divisorsAntidiagonal`.
+declare_well_defined (z : ℤ) : z.divisorsAntidiag if z ≠ 0
 
 /-! ## Tags of operations not declared in this module -/

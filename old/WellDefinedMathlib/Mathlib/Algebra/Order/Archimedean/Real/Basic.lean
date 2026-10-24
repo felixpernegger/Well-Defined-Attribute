@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
 import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
 import WellDefinedMathlib.Mathlib.Data.List.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorial.Basic
