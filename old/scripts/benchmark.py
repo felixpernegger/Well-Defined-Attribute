@@ -361,6 +361,21 @@ def guarded(goal):
     return any(" : " in l and REL_RE.search(l.split(" : ", 1)[1]) for l in ctx)
 
 
+ASYMPTOTIC_RE = re.compile(r"atTop|Tendsto|=O\[|=o\[|~\[|=Θ\[|limsup|liminf|∀ᶠ|∃ᶠ|density|Density")
+
+
+def asymptotic(path):
+    """For each main statement of a benchmark file (by the last component of its name), whether
+    its statement is asymptotic: junk at finitely many values cannot matter there."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    out = {}
+    for i, k, n, _ in decls(lines):
+        if k in ("theorem", "lemma"):
+            text = "\n".join(lines[i:decl_end(lines, i)]).split(":=", 1)[0]
+            out[n.split(".")[-1]] = bool(ASYMPTOTIC_RE.search(text))
+    return out
+
+
 def refute(suite, args):
     out, logs = suite.out, REPO / ".lake" / f"{suite.name}-refute"
     logs.mkdir(parents=True, exist_ok=True)
@@ -370,7 +385,7 @@ def refute(suite, args):
     for n in names:
         lines = (out / f"{n}.lean").read_text(encoding="utf-8").splitlines()
         last_import = max(i for i, l in enumerate(lines) if IMPORT_RE.match(l))
-        body = [re.sub(r"^prove_well_defined (\S+)$", r"prove_well_defined \1 by all_goals wd_refute", l)
+        body = [re.sub(r"^prove_well_defined (\S+)$", r"prove_well_defined \1 by all_goals ((try wd_unfold); wd_refute)", l)
                 for l in lines[last_import + 1:]]
         text = "\n".join(lines[:last_import + 1]) + "\n" + REFUTE_TACTIC + "\n".join(body) + "\n"
         copy = logs / f"{n}.lean"
@@ -390,7 +405,7 @@ def buckets(suite, args):
     """Write `triage.tsv`: one row per unsolved obligation of the failing problems."""
     logs, rlogs = REPO / ".lake" / suite.name, REPO / ".lake" / f"{suite.name}-refute"
     status = suite.out / "status.tsv"
-    rows = ["problem\ttheorem\tkind\tguarded\tverdict\tgoal"]
+    rows = ["problem\ttheorem\tkind\tguarded\tasymptotic\tverdict\tgoal"]
     for l in status.read_text().splitlines()[1:]:
         n, st = l.split("\t")[:2]
         if st != "fail":
@@ -400,14 +415,17 @@ def buckets(suite, args):
         if rlog.exists():
             # Obligations are reported in the same order as in the failing run.
             verdicts = [(v, g.strip()) for _, v, g in REFUTE_RE.findall(rlog.read_text())]
+        asym = asymptotic(suite.out / f"{n}.lean")
         goals = [(thm, goal) for _, thm, block in FAIL_RE.findall((logs / f"{n}.log").read_text())
                  for goal in re.split(r"\n\s*\n", block.strip())]
         if len(verdicts) != len(goals):
             verdicts = [("?", "")] * len(goals)
         for (thm, goal), (v, _) in zip(goals, verdicts):
             tgt = " ".join(goal.split("⊢", 1)[-1].split())
-            rows.append("\t".join([n, thm, kind_of(goal), str(guarded(goal)).lower(), v,
-                                   tgt[:200]]))
+            rows.append("\t".join([n, thm, kind_of(goal), str(guarded(goal)).lower(),
+                                   str(asym.get(thm.split(".")[-1], False)).lower()
+                                   if thm.split(".")[-1] in asym else
+                                   str(any(asym.values())).lower(), v, tgt[:200]]))
     (suite.out / "triage.tsv").write_text("\n".join(rows) + "\n", encoding="utf-8")
     print(len(rows) - 1, "unsolved obligations")
 

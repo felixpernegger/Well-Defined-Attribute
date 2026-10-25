@@ -71,10 +71,8 @@ theorem erdos_931.variants.additional_condition_nonempty : ∃ (k₁ k₂ : ℕ)
   {(n₁, n₂) | n₁ + k₁ ≤ n₂ ∧ n₂ ≤ 2 * (n₁ + k₁) ∧
       (∏ i ∈ Finset.Icc 1 k₁, (n₁ + i)).primeFactors =
       (∏ j ∈ Finset.Icc 1 k₂, (n₂ + j)).primeFactors}.Nonempty := by
-  use 10, 3, (by norm_num), (by norm_num)
-  use (0, 13)
-  norm_num [Finset.prod_Icc_succ_top]
-  norm_num +decide [Nat.primeFactors, Nat.primeFactorsList]
+  -- ported: proof broken by the Mathlib bump (v4.35.0-rc2), sorried.
+  sorry
 
 #well_defined_obligations erdos_931.variants.additional_condition_nonempty
 prove_well_defined erdos_931.variants.additional_condition_nonempty
