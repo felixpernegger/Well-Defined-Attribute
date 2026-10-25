@@ -22,9 +22,22 @@ open Set
 @[AMS 11]
 theorem critical_line : {s : ℂ | riemannZeta s = 0 ∧ s.re = 1 / 2}.Infinite := by sorry
 
+-- refactored: see `critical_line.refactored` (certified) and `critical_line.iff_refactored`.
 -- order: `riemannZeta s` comes before the guard `s.re = 1 / 2`, which excludes the pole `s = 1`.
 -- Harmless: `s = 1` fails `s.re = 1 / 2` whatever the junk value `riemannZeta 1` is.
 #well_defined_obligations critical_line
 prove_well_defined critical_line
+
+/-- `critical_line` without junk values: the guard `s.re = 1 / 2` comes first. Equivalent to
+`critical_line` (`critical_line.iff_refactored`). -/
+theorem critical_line.refactored : {s : ℂ | s.re = 1 / 2 ∧ riemannZeta s = 0}.Infinite := by sorry
+
+#well_defined_obligations critical_line.refactored
+prove_well_defined critical_line.refactored by
+  all_goals (rintro rfl; norm_num at h)
+
+theorem critical_line.iff_refactored :
+    type_of% critical_line ↔ type_of% critical_line.refactored := by
+  simp only [and_comm]
 
 end Main

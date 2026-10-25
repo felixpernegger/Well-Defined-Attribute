@@ -39,6 +39,8 @@ Markers in the files:
 | `prove_well_defined … by` | obligations missed by the discharger, proved by hand |
 | `-- sorry: …` | an evidently true but hard obligation, closed with `sorry` |
 | `-- UNRESOLVED: …` | an obligation whose truth is unclear, left failing (none at the moment) |
+| `-- refactored: …` | a failing statement `X` that has a junk-free reformulation `X.refactored` (certified by `prove_well_defined`) and a proof `X.iff_refactored : type_of% X ↔ type_of% X.refactored`; `X` itself is kept unchanged (LeanTriathlon) |
+| `-- not refactored: …` | a failing statement for which no junk-free reformulation is done yet, with the reason |
 
 Run one file at a time (about 30 s and 5 GB each):
 

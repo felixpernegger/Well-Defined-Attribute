@@ -37,6 +37,8 @@ theorem erdos_kac (a b : ℝ) (hab : a < b) :
       Filter.atTop
       (nhds (stdNormalCDF b - stdNormalCDF a)) := by sorry
 
+-- not refactored: needs explicit default values (`normalizedOmega n` for `n ≤ 2`, the ratio at
+-- `N = 0`); postponed.
 -- junk, benign: `normalizedOmega n` divides by `√(log (log n))`, which is junk (`√` of a negative
 -- number, or `0`) for `n ≤ 15`, and `card / N` is junk at `N = 0`. Finitely many terms do not
 -- change the limit; the intended statement only concerns large `n` and `N`.

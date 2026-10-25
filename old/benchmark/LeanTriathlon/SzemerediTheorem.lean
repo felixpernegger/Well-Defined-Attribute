@@ -29,6 +29,8 @@ noncomputable def upperDensity (A : Set ℕ) : ℝ :=
 theorem szemeredi {A : Set ℕ} (h : 0 < _root_.upperDensity A) (n : ℕ) :
   ∃ a b : ℕ, b > 0 ∧ {a + k * b | k < n} ⊆ A := sorry
 
+-- not refactored: needs an explicit default value (the density `|A ∩ [0, n]| / n` at `n = 0`);
+-- postponed.
 -- junk, benign: the density `|A ∩ [0, n]| / n` is junk (`0`) at `n = 0`, one term of a `limsup`.
 -- The other conditions (finiteness, boundedness by `2`) hold.
 #well_defined_obligations szemeredi

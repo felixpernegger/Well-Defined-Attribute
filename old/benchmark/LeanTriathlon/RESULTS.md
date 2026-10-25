@@ -44,6 +44,48 @@ or in places where junk cannot matter (limits, asymptotics, a.e. statements).
 | `StarOfDavid` | junk, benign | `n - 1`, `k - 1` truncate at `0`; the identity still holds there (`decide` for `n, k < 12`) |
 | `SzemerediTheorem` | junk, benign | `|A ∩ [0, n]| / n` at `n = 0`, one term of a `limsup` |
 
+## Refactoring the failing statements
+
+A test of an alternative to triage. A failing statement `X` is rewritten so that nothing in it can
+take a junk value, the rewrite `X.refactored` is certified by `prove_well_defined`, and Lean proves
+`X.iff_refactored : type_of% X ↔ type_of% X.refactored`. The original statement, its triage
+comment and its failing check stay as they were; a `-- refactored:` line points to the rewrite.
+
+**9 of the 13 failing statements are refactored, all 9 rewrites are certified, and all 9
+equivalences are proved without `sorry`.** The other 4 would need an explicit default value
+(`if … then 0 else …`), which is postponed.
+
+| Statement | Junk in the original | Rewrite | Equivalence |
+|---|---|---|---|
+| `critical_line` | `riemannZeta s` before its guard `s.re = 1 / 2` | conjuncts swapped | `and_comm` |
+| `Complex.mem_convexHull_roots_of_mem_derivative_roots` (GaussLucas) | `roots` of `derivative p = 0` | hypothesis `derivative p ≠ 0` | `roots 0 = ∅` |
+| `NagellLutz1` | `0 < addOrderOf P` (self-guarding) | `IsOfFinAddOrder P` | `addOrderOf_pos_iff` |
+| `NagellLutz2` | as `NagellLutz1` | as `NagellLutz1`, using `NagellLutz1.refactored` | `addOrderOf_pos_iff`; the `choose` terms agree by proof irrelevance† |
+| `koukoulopoulos_maynard` | `p / q` at `q = 0`, the `n = 0` summand | guard `0 < q` first; series from `n = 1` | set equality, `summable_nat_add_iff` |
+| `Freiman` | `QuotSum ∅ = 0 / 0` | hypothesis `A.Nonempty` | for `A = ∅` an empty progression of dimension `1` |
+| `bauer_fike` | `⨆ i : Fin n` at `n = 0` | `[NeZero n]` | at `n = 0` the norm axioms are contradictory |
+| `starofdavid` | `n - 1`, `k - 1` truncate | `n + 1`, `k + 1` substituted | the cases `n = 0`, `k = 0` by `choose` lemmas |
+| `tauberian` | `∑'` and `1 / y` at every real `y` | function on `Set.Ioi 0` along `comap val (𝓝[>] 0)`, summability for `y > 0` a hypothesis | `~[·]` transferred with `isLittleO_map`; summability from `h` by comparison (divergence at `y₀` makes the `tsum` `0` on `(0, y₀]`, contradicting `~ 1 / y`) |
+
+† `NagellLutz2.iff_refactored` depends on `sorryAx` only through its statement, which mentions the
+(sorried) proofs of `NagellLutz1` and `NagellLutz1.refactored`; its proof uses no `sorry`. All other
+equivalences depend on the standard axioms only (`#print axioms`).
+
+Not refactored (postponed: the junk would have to become an explicit default value):
+`lukacs_proportion_sum_independence_iff` (`X / (X + Y)` on the null set `X + Y = 0`), `erdos_kac`
+(`normalizedOmega n` for `n ≤ 2`, the ratio at `N = 0`), `farey_riemann_abs` (`n / 0` in
+`FareySet`, `i / (m - 1)` at `m = 1`), `szemeredi` (the density at `n = 0`).
+
+**Practicality.** Each rewrite and its equivalence took between a few minutes and about half an
+hour; the equivalences are 1–20 lines. Patterns that rewrite cleanly: a guard that comes too late
+(swap it), a hypothesis that implicitly excludes a degenerate case (state the exclusion), a
+self-guarding idiom (use the intended predicate), truncated subtraction (shift the variables), and
+a function that only matters on part of its domain (restrict the domain and pull back the filter).
+Junk that sits inside a definition used for every argument (a density, a normalisation, a ratio
+of random variables) has no such rewrite without changing the definition or introducing a default
+value. The equivalence proofs are where the triage judgement is checked: the `tauberian` triage
+("self-guarding") became a proof that `h` forces summability.
+
 ## Sorries
 
 | Problem | Obligation (evidently true) |

@@ -36,6 +36,8 @@ theorem lukacs_proportion_sum_independence_iff
       HasLaw X (gammaMeasure alpha r) P ∧
       HasLaw Y (gammaMeasure gamma r) P := by sorry
 
+-- not refactored: needs an explicit default value (`X ω / (X ω + Y ω)` where `X ω + Y ω = 0`, a
+-- null set); postponed.
 -- junk, benign: `X ω / (X ω + Y ω)` is junk only where `X ω + Y ω = 0`, a null set by `hXpos`,
 -- `hYpos`; independence does not see null sets.
 #well_defined_obligations lukacs_proportion_sum_independence_iff

@@ -44,6 +44,8 @@ theorem farey_riemann_abs :
       1 / 2 < r → (fun n ↦ ∑' i : Fin (FareyCard n), |FareyDifference n i|)
         =O[atTop] (fun n ↦ (↑n : ℝ) ^ r) := by sorry
 
+-- not refactored: needs explicit default values (`n / d` at `d = 0` in `FareySet`, `i / (m - 1)`
+-- at `m = 1` in `FareyDifference`); postponed.
 -- junk, benign: `FareySet` divides by `d = 0` (but `n / 0 = 0` is in the set anyway), and
 -- `FareyDifference` divides by `FareyCard k - 1`, which is `0` for `k = 0` (`FareySet 0 = {0}`).
 -- Neither matters for `=O[atTop]`.
