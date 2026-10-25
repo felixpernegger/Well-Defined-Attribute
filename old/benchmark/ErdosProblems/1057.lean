@@ -50,7 +50,9 @@ Let $C(x)$ count the number of Carmichael numbers in the interval $[1,x]$.
 -/
 @[well_defined for body]
 noncomputable def carmichaelCounting (x : ℝ) : ℝ :=
-  ({n : ℕ | IsCarmichael n ∧ (n : ℝ) ≤ x}.ncard : ℝ)
+  -- ported: `_root_.`, the definition of `FormalConjecturesForMathlib` that upstream uses;
+  -- `open Nat` also finds Mathlib's new `Nat.IsCarmichael`.
+  ({n : ℕ | _root_.IsCarmichael n ∧ (n : ℝ) ≤ x}.ncard : ℝ)
 
 /--
 Is it true that $C(x)=x^{1-o(1)}$?

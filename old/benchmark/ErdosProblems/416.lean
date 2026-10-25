@@ -89,7 +89,7 @@ theorem erdos_416.variants.Erdos : ∃ f : ℝ → ℝ, f =o[atTop] (1 : ℝ →
 prove_well_defined erdos_416.variants.Erdos
 
 -- TODO: define the constant from the paper, 0.8178146... here and add it in the statement
-set_option linter.style.category_answer false in
+-- ported: (linter not vendored) set_option linter.style.category_answer false in
 /--
 Let `V(x)` count the number of `n≤x` such that `ϕ(m)=n` is solvable.
 `V(x)=x/logx * e^((C+o(1))(log log log x)^2)`, for some explicit constant `C>0`.
@@ -106,7 +106,7 @@ theorem erdos_416.variants.Maier_Pomerance :
 prove_well_defined erdos_416.variants.Maier_Pomerance
 
 -- TODO: add the constants `C₁, C₂, C₃` from the paper here
-set_option linter.style.category_answer false in
+-- ported: (linter not vendored) set_option linter.style.category_answer false in
 /--
 Let `V(x)` count the number of `n≤x` such that `ϕ(m)=n` is solvable.
 `V(x) ≍ x/log x*e^(C_1*(log log log x − log log log log x)^2+C_2 log log log x − C_3 log log log log x)`

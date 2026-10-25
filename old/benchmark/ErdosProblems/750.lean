@@ -104,13 +104,17 @@ theorem genMyc_adj_level_zero {V : Type u} (G : SimpleGraph V) {s : ℕ} (hs : 0
 Mycielskians. Stiebitz's theorem is about this class and not about arbitrary graphs: it is false
 that $\chi(M_s(H)) = \chi(H) + 1$ for every $H$ and every $s$.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def IsRecursivelyBuiltMr : ∀ (_r : ℕ) {_V : Type u} (_G : SimpleGraph _V), Prop
   | 0, _, _ => False
   | 1, _, _ => False
   | 2, _, G => Nonempty (G ≃g completeGraph (Fin 2))
   | r + 3, _, G => ∃ (W : Type u) (H : SimpleGraph W) (s : ℕ),
       1 ≤ s ∧ IsRecursivelyBuiltMr (r + 2) H ∧ Nonempty (G ≃g genMyc s H)
+
+#well_defined_obligations IsRecursivelyBuiltMr
+prove_well_defined IsRecursivelyBuiltMr
 
 /--
 **Stiebitz's theorem** [St85]: every graph in $M_r$ has chromatic number at least $r$. The

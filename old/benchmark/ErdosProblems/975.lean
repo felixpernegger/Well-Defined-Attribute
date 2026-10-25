@@ -90,7 +90,7 @@ prove_well_defined erdos_975.variants.lower_bound
 
 -- The constant is only known in terms of Hurwitz class numbers, which are not yet formalized
 -- (see the `TODO` below), so the answer stays a placeholder.
-set_option linter.style.category_answer false in
+-- ported: (linter not vendored) set_option linter.style.category_answer false in
 /--
 When $f$ is an irreducible quadratic polynomial, the question is answered first by Hooley [Ho63].
 More compact expression of the constant in terms of Hurwitz class numbers (when $a = 1$)

@@ -7,6 +7,13 @@
                             `--force`.
   run SUITE [NAME…]         run the files (all, or the given problems) one at a time with
                             `lake env lean` and update `status.tsv` (logs in `.lake/<suite>/`).
+  refute SUITE [NAME…]      for the failing problems (or the given ones), run a copy in which
+                            every `prove_well_defined X` without a proof tests each unsolved
+                            obligation with `plausible` (logs in `.lake/<suite>-refute/`).
+  buckets SUITE             one row per unsolved obligation (from both kinds of logs) in
+                            `triage.tsv`: theorem, kind of side condition, whether hypotheses are
+                            in context, and the `plausible` verdict (`refuted` means that the junk
+                            value is reachable under the hypotheses).
 
 Suites: `leantriathlon` (`LiveLeanTriathlonSorry/<Name>/All.lean` → `LeanTriathlon/<Name>.lean`)
 and `erdos` (`FormalConjectures/ErdosProblems/<N>.lean` → `ErdosProblems/<N>.lean`).
@@ -75,7 +82,8 @@ def decls(lines):
 def decl_end(lines, i):
     """The index of the next top-level command after the declaration starting at line `i`."""
     j = i + 1
-    while j < len(lines) and not (lines[j][:1].strip() and not lines[j].startswith("|")):
+    while j < len(lines) and not (lines[j][:1].strip() and not lines[j].startswith("|")
+                                  or re.match(r"\s+end\b", lines[j])):  # an indented `end Ns`
         j += 1
     while j > i + 1 and not lines[j - 1].strip():
         j -= 1
@@ -188,6 +196,11 @@ class LeanTriathlon:
         return "\n".join(out).rstrip("\n") + "\n", [n for _, n in mains]
 
 
+LINTER_OPTION_RE = re.compile(r"^set_option linter\.style\.(category_answer|category|ams_linter|"
+                              r"answer|formal_proof|exists_implication|latex_docstring|"
+                              r"namespace|stub)\b.* in$")
+
+
 class Erdos:
     """The Erdős problems of formal-conjectures: `FormalConjectures/ErdosProblems/<N>.lean`. Main
     statements are the declarations tagged `category research …`, `textbook`, `undergraduate`,
@@ -245,6 +258,9 @@ class Erdos:
             "",
         ]
         out += tag_defs(inlined + add_checks(body, mains))
+        # The linters of `FormalConjecturesUtil` are not vendored, so their options do not exist.
+        out = [f"-- ported: (linter not vendored) {l}" if LINTER_OPTION_RE.match(l) else l
+               for l in out]
         return "\n".join(out).rstrip("\n") + "\n", [n for _, n in mains]
 
 
@@ -301,9 +317,104 @@ def run(suite, args):
                                encoding="utf-8")
 
 
+# `wd_refute`: test the goal with `plausible`, report the verdict and close the goal.
+REFUTE_TACTIC = """
+open Lean Elab Tactic in
+/-- Test the main goal with `plausible`, log the verdict as `WD_REFUTE <verdict>`, close it. -/
+elab "wd_refute" : tactic => do
+  let g ← getMainGoal
+  let ty ← instantiateMVars (← g.getType)
+  let s ← saveState
+  try
+    evalTactic (← `(tactic| plausible (config := { numInst := 200 })))
+    logInfo m!"WD_REFUTE untested-ok: {ty}"
+  catch e =>
+    let msg ← e.toMessageData.toString
+    s.restore
+    let verdict := if (msg.splitOn "counter-example").length > 1 then "refuted"
+      else if (msg.splitOn "testable").length > 1 then "untestable" else "error"
+    logInfo m!"WD_REFUTE {verdict}: {ty}\n{msg}"
+    admitGoal g
+"""
+
+FAIL_RE = re.compile(r"^\S+:(\d+):\d+: error(?:\([^)]*\))?: could not prove that '([^']+)' is well "
+                     r"defined, unsolved obligations:\n(.*?)(?=^\S+:\d+:\d+: |\Z)", re.M | re.S)
+REFUTE_RE = re.compile(r"^\S+:(\d+):\d+: info: WD_REFUTE (\S+): (.*?)(?=^\S+:\d+:\d+: |\Z)",
+                       re.M | re.S)
+KINDS = [("def", r"\.WellDefinedAt"), ("tsum", r"Summable"),
+         ("limsup", r"IsBoundedUnder|IsCoboundedUnder"), ("bdd", r"BddAbove|BddBelow"),
+         ("nonempty", r"Nonempty"), ("finite", r"\bFinite\b|\.Finite\b"),
+         ("integral", r"Integrable|AEStronglyMeasurable"), ("deriv", r"Differentiable"),
+         ("order", r"IsOfFin"), ("ne_zero", r"≠ 0\b"), ("pos", r"\b0 [<≤]|[<≤] 0\b"),
+         ("le", r"≤|<")]
+REL_RE = re.compile(r"[=≤<≥>∈∉≠∣∧∨¬→]|\b[A-Z]\w*\b.*\b\w")
+
+
+def kind_of(goal):
+    tgt = goal.split("⊢", 1)[-1]
+    return next((k for k, r in KINDS if re.search(r, tgt)), "other")
+
+
+def guarded(goal):
+    """Whether the context of a goal has a hypothesis (a line whose type looks like a `Prop`)."""
+    ctx = goal.split("⊢", 1)[0].splitlines()
+    return any(" : " in l and REL_RE.search(l.split(" : ", 1)[1]) for l in ctx)
+
+
+def refute(suite, args):
+    out, logs = suite.out, REPO / ".lake" / f"{suite.name}-refute"
+    logs.mkdir(parents=True, exist_ok=True)
+    status = suite.out / "status.tsv"
+    names = args or [l.split("\t")[0] for l in status.read_text().splitlines()[1:]
+                     if l.split("\t")[1] == "fail"]
+    for n in names:
+        lines = (out / f"{n}.lean").read_text(encoding="utf-8").splitlines()
+        last_import = max(i for i, l in enumerate(lines) if IMPORT_RE.match(l))
+        body = [re.sub(r"^prove_well_defined (\S+)$", r"prove_well_defined \1 by all_goals wd_refute", l)
+                for l in lines[last_import + 1:]]
+        text = "\n".join(lines[:last_import + 1]) + "\n" + REFUTE_TACTIC + "\n".join(body) + "\n"
+        copy = logs / f"{n}.lean"
+        copy.write_text(text, encoding="utf-8")
+        try:
+            r = subprocess.run(["lake", "env", "lean", *LEAN_OPTS, str(copy)], cwd=REPO,
+                               capture_output=True, text=True, timeout=TIMEOUT)
+            log = r.stdout + r.stderr
+        except subprocess.TimeoutExpired:
+            log = "timeout"
+        (logs / f"{n}.log").write_text(log, encoding="utf-8")
+        verdicts = re.findall(r"WD_REFUTE (\S+):", log)
+        print(n, " ".join(f"{v}={verdicts.count(v)}" for v in sorted(set(verdicts))), flush=True)
+
+
+def buckets(suite, args):
+    """Write `triage.tsv`: one row per unsolved obligation of the failing problems."""
+    logs, rlogs = REPO / ".lake" / suite.name, REPO / ".lake" / f"{suite.name}-refute"
+    status = suite.out / "status.tsv"
+    rows = ["problem\ttheorem\tkind\tguarded\tverdict\tgoal"]
+    for l in status.read_text().splitlines()[1:]:
+        n, st = l.split("\t")[:2]
+        if st != "fail":
+            continue
+        rlog = rlogs / f"{n}.log"
+        verdicts = []
+        if rlog.exists():
+            # Obligations are reported in the same order as in the failing run.
+            verdicts = [(v, g.strip()) for _, v, g in REFUTE_RE.findall(rlog.read_text())]
+        goals = [(thm, goal) for _, thm, block in FAIL_RE.findall((logs / f"{n}.log").read_text())
+                 for goal in re.split(r"\n\s*\n", block.strip())]
+        if len(verdicts) != len(goals):
+            verdicts = [("?", "")] * len(goals)
+        for (thm, goal), (v, _) in zip(goals, verdicts):
+            tgt = " ".join(goal.split("⊢", 1)[-1].split())
+            rows.append("\t".join([n, thm, kind_of(goal), str(guarded(goal)).lower(), v,
+                                   tgt[:200]]))
+    (suite.out / "triage.tsv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    print(len(rows) - 1, "unsolved obligations")
+
+
 def main():
     cmd, suite, args = sys.argv[1], SUITES[sys.argv[2]], sys.argv[3:]
-    {"gen": gen, "run": run}[cmd](suite, args)
+    {"gen": gen, "run": run, "refute": refute, "buckets": buckets}[cmd](suite, args)
 
 
 if __name__ == "__main__":

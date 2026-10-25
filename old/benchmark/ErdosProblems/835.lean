@@ -108,11 +108,15 @@ prove_well_defined johnsonGraph_18_9_chromaticNumber
 distance `d` and weight `w` is as follows:
 * If `d > 2 * w`, then `A(n, d, w) = 1`.
 * If `d ≤ 2 * w`, then `A(n, d, w) ≤ ⌊n / w * A(n - 1, d, w - 1)⌋`. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def johnsonBound : ℕ → ℕ → ℕ → ℕ
   | 0, _d, _w => 1
   | _n, _d, 0 => 1
   | n + 1, d, w + 1 => if 2 * (w + 1) < d then 1 else (n + 1) * johnsonBound n d w / (w + 1)
+
+#well_defined_obligations johnsonBound
+prove_well_defined johnsonBound
 
 /-- Johnson's bound for the independence number of the Johnson graph. -/
 @[category research solved, AMS 5]

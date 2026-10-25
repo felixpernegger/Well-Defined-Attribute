@@ -103,7 +103,8 @@ At a Prolonger turn (`turn = true`) the recursion takes the maximum over legal m
 Shortener turn (`turn = false`) it takes the minimum. If there are no legal moves, or the fuel is
 exhausted, it returns the current final size `p.claimed.card`. Starting with fuel `p.pool.card` is
 sufficient because every played move erases the chosen pool element. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def gameValueAux {n : ℕ} : ℕ → Bool → GamePos n → ℕ
   | 0, _turn, p => p.claimed.card
   | fuel + 1, turn, p =>
@@ -115,6 +116,9 @@ def gameValueAux {n : ℕ} : ℕ → Bool → GamePos n → ℕ
         if turn then vals.max' hvals else vals.min' hvals
       else
         p.claimed.card
+
+#well_defined_obligations gameValueAux
+prove_well_defined gameValueAux
 
 /-- Each move claims exactly one pool element, so the minimax value never exceeds the number of
 already claimed elements plus the number of still unclaimed elements. -/

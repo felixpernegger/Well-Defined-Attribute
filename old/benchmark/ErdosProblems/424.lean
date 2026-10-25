@@ -49,10 +49,14 @@ def nextGeneration (A : Set ℕ) : Set ℕ :=
 The sequence of sets $A_n$ where $A_0 = \{2, 3\}$ and $A_{n+1}$ is $A_n$ union all newly
 generated elements.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def sequenceSet : ℕ → Set ℕ
   | 0 => {2, 3}
   | n + 1 => (sequenceSet n) ∪ (nextGeneration (sequenceSet n))
+
+#well_defined_obligations sequenceSet
+prove_well_defined sequenceSet
 
 /-- The set of integers which eventually appear in the sequence, which is the union of all $A_n$. -/
 @[well_defined for body]

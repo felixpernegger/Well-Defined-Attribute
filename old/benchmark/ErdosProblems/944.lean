@@ -135,7 +135,7 @@ theorem erdos_944.variants.large_k_for_any_r (r : ℕ) (hr : 1 ≤ r) : ∀ᶠ k
     ∃ (V : Type u) (G : SimpleGraph V), G.IsErdos944 k r := by
   sorry
 
-  end Erdos944
-
 #well_defined_obligations erdos_944.variants.large_k_for_any_r
 prove_well_defined erdos_944.variants.large_k_for_any_r
+
+  end Erdos944

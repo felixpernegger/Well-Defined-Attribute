@@ -42,10 +42,14 @@ import WellDefinedBenchmark
 namespace Erdos220
 
 /-- The sum of the squared differences of adjacent entries of a list of natural numbers. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined l if l.Pairwise (· ≤ ·)]
 def sumSquaredGaps : List ℕ → ℕ
   | a :: b :: rest => (b - a) ^ 2 + sumSquaredGaps (b :: rest)
   | _ => 0
+
+#well_defined_obligations sumSquaredGaps
+prove_well_defined sumSquaredGaps
 
 /-- The reduced residues `1 ≤ m < n` with `(m, n) = 1`, in increasing order. -/
 @[well_defined for body]

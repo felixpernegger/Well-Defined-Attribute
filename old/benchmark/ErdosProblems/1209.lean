@@ -58,11 +58,15 @@ theorem exists_prime_gt_not_prime_add (k m : ℕ) (hk : 1 ≤ k) :
 
 /-- The counterexample sequence: `a 0` is a prime at least `f 0`, and `a (k + 1)` is a prime
 larger than `a k` and `f (k + 1)` with `(k + 1) + a (k + 1)` composite. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 noncomputable def seq (f : ℕ → ℕ) : ℕ → ℕ
   | 0 => Classical.choose (Nat.exists_infinite_primes (f 0))
   | k + 1 => Classical.choose (exists_prime_gt_not_prime_add (k + 1) (max (seq f k) (f (k + 1)))
       (by omega))
+
+#well_defined_obligations seq
+prove_well_defined seq
 
 /-- The defining properties of `seq f 0`. -/
 @[category API, AMS 11]

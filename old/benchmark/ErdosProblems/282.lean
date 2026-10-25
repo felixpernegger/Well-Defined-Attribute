@@ -42,7 +42,8 @@ of `x` with respect to the first `t + 1` unit fractions, with distinct denominat
 from `A`. Once the remainder reaches `0` it stays `0`, and the process terminates. This
 corresponds to producing a representation of `x` as the sum of distinct unit fractions with
 denominators from `A`, however this function does not return this representation. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined if A.Infinite]
 noncomputable def greedyUnitFractionRem (A : Set ℕ) (x : ℚ) (t : ℕ) : ℚ :=
   if x ≤ 0 then 0 else
     let n := sInf { n | n ∈ A ∧ 1 / x ≤ n }
@@ -50,6 +51,9 @@ noncomputable def greedyUnitFractionRem (A : Set ℕ) (x : ℚ) (t : ℕ) : ℚ 
     match t with
     | 0 => rem
     | t + 1 => greedyUnitFractionRem (A \ {n}) rem t
+
+#well_defined_obligations greedyUnitFractionRem
+prove_well_defined greedyUnitFractionRem
 
 @[category test, AMS 5]
 theorem greedyUnitFractionRem_zero (n : ℕ) : greedyUnitFractionRem .univ (1 / n) 0 = 0 := by

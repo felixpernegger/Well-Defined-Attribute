@@ -83,7 +83,7 @@ lemma isCuttable_iff_isSquare_of_linearIndependent
 prove_well_defined isCuttable_iff_isSquare_of_linearIndependent
 
 -- The complete classification is too involved to encode as the answer set here.
-set_option linter.style.category_answer false in
+-- ported: (linter not vendored) set_option linter.style.category_answer false in
 /--
 Which triangles can only be decomposed into a square number of congruent triangles?
 
