@@ -94,6 +94,10 @@ theorem erdos_974.variants.two_tuples {n : ℕ} [NeZero n] (z : Fin n → ℂ) (
   sorry
 
 #well_defined_obligations erdos_974.variants.two_tuples
-prove_well_defined erdos_974.variants.two_tuples
+prove_well_defined erdos_974.variants.two_tuples by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  exact even_iff_two_dvd.mp ‹Even n›
 
 end Erdos974

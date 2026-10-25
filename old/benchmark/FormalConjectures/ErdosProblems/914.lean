@@ -57,7 +57,8 @@ theorem erdos_914 {r m : ℕ} (hr : 2 ≤ r) (hm : 1 ≤ m) {V : Type*} [Fintype
   sorry
 
 #well_defined_obligations erdos_914
-prove_well_defined erdos_914
+prove_well_defined erdos_914 by
+  exact Fintype.card_pos_iff.mp (hV ▸ Nat.mul_pos (by omega) (by omega))
 
 /--
 Equivalently, every graph with $rm$ vertices and maximum degree at most $m-1$ has a proper vertex

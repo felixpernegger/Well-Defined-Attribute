@@ -74,7 +74,10 @@ theorem erdos_291.parts.i :
   sorry
 
 #well_defined_obligations erdos_291.parts.i
-prove_well_defined erdos_291.parts.i
+prove_well_defined erdos_291.parts.i by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  exact Finset.dvd_lcm ‹_›
 
 /--
 Is it true that $(a_n,L_n)>1$ occurs for infinitely many $n$?
@@ -89,7 +92,10 @@ theorem erdos_291.parts.ii :
   sorry
 
 #well_defined_obligations erdos_291.parts.ii
-prove_well_defined erdos_291.parts.ii
+prove_well_defined erdos_291.parts.ii by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  exact Finset.dvd_lcm ‹_›
 
 /--
 More generally, if the leading digit of $n$ in base $p$ is $p-1$ then $p\mid (a_n,L_n)$. There is
@@ -105,8 +111,18 @@ theorem erdos_291.variants.steinerberger_generalization (n p : ℕ) (hp : p.Prim
     p ∣ Nat.gcd (a n) (L n) ↔ (p : ℤ) ∣ (∑ i ∈ Finset.Icc 1 k, (1 : ℚ) / i).num := by
   sorry
 
+-- intended truncation: `k = n / p ^ log p n` is the leading base-`p` digit of `n`, i.e. the floor
+-- of the quotient (`p ^ log p n ∣ n` fails in general). The other conditions hold (`p ≥ 2`,
+-- `n ≥ p`).
 #well_defined_obligations erdos_291.variants.steinerberger_generalization
-prove_well_defined erdos_291.variants.steinerberger_generalization
+prove_well_defined erdos_291.variants.steinerberger_generalization by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try first
+    | exact hp.one_lt
+    | (have := hp.two_le; omega)
+    | exact pow_ne_zero _ hp.ne_zero
+    | exact Finset.dvd_lcm ‹_›
 
 /--
 This leads to a heuristic prediction (see for example a preprint of Shiu [Sh16]) of

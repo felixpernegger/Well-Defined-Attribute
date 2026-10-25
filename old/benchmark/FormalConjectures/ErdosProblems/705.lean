@@ -52,6 +52,8 @@ theorem erdos_705:
     (UnitDistancePlaneGraph V).girth ≥ k → (UnitDistancePlaneGraph V).chromaticNumber ≤ 3 := by
   sorry
 
+-- junk, benign (overtagging): `girth` is tagged `¬IsAcyclic`, but `girth = ⊤` for forests is the
+-- convention, and then `girth ≥ k` holds, as intended.
 #well_defined_obligations erdos_705
 prove_well_defined erdos_705
 

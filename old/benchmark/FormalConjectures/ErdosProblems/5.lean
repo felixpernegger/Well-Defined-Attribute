@@ -107,6 +107,8 @@ equality of the finite part of $S$ with $[0,\infty)$.
 theorem erdos_5.variants.limit_point_set : answer(sorry) ↔ limitPointSet = Ici 0 := by
   sorry
 
+-- junk, benign: `normalizedGap n = primeGap n / log n` is junk only at `n = 0, 1`, and
+-- `limitPointSet` only uses cluster points along `atTop`, which do not see finitely many values.
 #well_defined_obligations erdos_5.variants.limit_point_set
 prove_well_defined erdos_5.variants.limit_point_set
 
@@ -128,6 +130,8 @@ $0\in S$ by the work of Goldston, Pintz, and Yildirim [GPY09] on small prime gap
 theorem erdos_5.variants.goldston_pintz_yildirim : (0 : ℝ) ∈ limitPointSet := by
   sorry
 
+-- junk, benign: as `erdos_5.variants.limit_point_set` (`log n = 0` at `n = 0, 1` only, inside a
+-- cluster point along `atTop`).
 #well_defined_obligations erdos_5.variants.goldston_pintz_yildirim
 prove_well_defined erdos_5.variants.goldston_pintz_yildirim
 
@@ -138,6 +142,8 @@ Erdős [Er55] and Ricci [Ri56] independently showed that $S$ has positive Lebesg
 theorem erdos_5.variants.erdos_ricci : 0 < volume limitPointSet := by
   sorry
 
+-- junk, benign: as `erdos_5.variants.limit_point_set` (`log n = 0` at `n = 0, 1` only, inside a
+-- cluster point along `atTop`).
 #well_defined_obligations erdos_5.variants.erdos_ricci
 prove_well_defined erdos_5.variants.erdos_ricci
 
@@ -148,6 +154,8 @@ Hildebrand and Maier [HiMa88] showed that $S$ contains arbitrarily large (finite
 theorem erdos_5.variants.hildebrand_maier : ∀ C : ℝ, ∃ x ∈ limitPointSet, C < x := by
   sorry
 
+-- junk, benign: as `erdos_5.variants.limit_point_set` (`log n = 0` at `n = 0, 1` only, inside a
+-- cluster point along `atTop`).
 #well_defined_obligations erdos_5.variants.hildebrand_maier
 prove_well_defined erdos_5.variants.hildebrand_maier
 
@@ -170,6 +178,8 @@ Pintz [Pi16] showed that there exists some small constant $c>0$ such that $[0,c]
 theorem erdos_5.variants.pintz : ∃ c > (0 : ℝ), Icc 0 c ⊆ limitPointSet := by
   sorry
 
+-- junk, benign: as `erdos_5.variants.limit_point_set` (`log n = 0` at `n = 0, 1` only, inside a
+-- cluster point along `atTop`).
 #well_defined_obligations erdos_5.variants.pintz
 prove_well_defined erdos_5.variants.pintz
 
@@ -186,6 +196,8 @@ theorem erdos_5.variants.banks_freiberg_maynard (β : Fin 9 → ℝ) (hβ : ∀ 
     (hβmono : Monotone β) : ∃ i j, i < j ∧ β j - β i ∈ limitPointSet := by
   sorry
 
+-- junk, benign: as `erdos_5.variants.limit_point_set` (`log n = 0` at `n = 0, 1` only, inside a
+-- cluster point along `atTop`).
 #well_defined_obligations erdos_5.variants.banks_freiberg_maynard
 prove_well_defined erdos_5.variants.banks_freiberg_maynard
 
@@ -216,6 +228,8 @@ theorem erdos_5.variants.merikoski (β : Fin 4 → ℝ) (hβmono : Monotone β) 
     ∃ i j, i < j ∧ β j - β i ∈ limitPointSet := by
   sorry
 
+-- junk, benign: as `erdos_5.variants.limit_point_set` (`log n = 0` at `n = 0, 1` only, inside a
+-- cluster point along `atTop`).
 #well_defined_obligations erdos_5.variants.merikoski
 prove_well_defined erdos_5.variants.merikoski
 
@@ -246,6 +260,8 @@ theorem erdos_5.variants.merikoski_bounded_gaps :
     ∃ C ≥ (0 : ℝ), ∀ T ≥ (0 : ℝ), (limitPointSet ∩ Icc T (T + C)).Nonempty := by
   sorry
 
+-- junk, benign: as `erdos_5.variants.limit_point_set` (`log n = 0` at `n = 0, 1` only, inside a
+-- cluster point along `atTop`).
 #well_defined_obligations erdos_5.variants.merikoski_bounded_gaps
 prove_well_defined erdos_5.variants.merikoski_bounded_gaps
 
@@ -257,6 +273,8 @@ notes that clearly $S$ is closed so this is equivalent to asking whether $S=[0,\
 theorem erdos_5.variants.dense : answer(sorry) ↔ Ici (0 : ℝ) ⊆ closure limitPointSet := by
   sorry
 
+-- junk, benign: as `erdos_5.variants.limit_point_set` (`log n = 0` at `n = 0, 1` only, inside a
+-- cluster point along `atTop`).
 #well_defined_obligations erdos_5.variants.dense
 prove_well_defined erdos_5.variants.dense
 

@@ -129,7 +129,9 @@ theorem erdos_1044 :
   sorry
 
 #well_defined_obligations erdos_1044
-prove_well_defined erdos_1044
+prove_well_defined erdos_1044 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
 
 /--
 This has been resolved by Tang, who proved that the infimum of $\Lambda(f)$ over all such $f$
@@ -141,7 +143,9 @@ theorem erdos_1044.variants.infimum_eq_two :
   sorry
 
 #well_defined_obligations erdos_1044.variants.infimum_eq_two
-prove_well_defined erdos_1044.variants.infimum_eq_two
+prove_well_defined erdos_1044.variants.infimum_eq_two by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
 
 /--
 Tang also suggests that, if the degree $n$ is fixed, then the infimum over all such $f$ of
@@ -154,7 +158,11 @@ theorem erdos_1044.variants.fixed_degree (n : ℕ) (hn : 0 < n) :
   sorry
 
 #well_defined_obligations erdos_1044.variants.fixed_degree
-prove_well_defined erdos_1044.variants.fixed_degree
+prove_well_defined erdos_1044.variants.fixed_degree by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  obtain ⟨m, -, z, -, rfl⟩ := h
+  exact (Polynomial.monic_prod_of_monic _ _ fun i _ => Polynomial.monic_X_sub_C (z i)).ne_zero
 
 /--
 Tang also suggests that, if the degree $n$ is fixed, then the infimum over all such $f$ of
@@ -167,6 +175,10 @@ theorem erdos_1044.variants.fixed_degree_of_le_two (n : ℕ) (hn : n = 1 ∨ n =
   sorry
 
 #well_defined_obligations erdos_1044.variants.fixed_degree_of_le_two
-prove_well_defined erdos_1044.variants.fixed_degree_of_le_two
+prove_well_defined erdos_1044.variants.fixed_degree_of_le_two by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  obtain ⟨m, -, z, -, rfl⟩ := h
+  exact (Polynomial.monic_prod_of_monic _ _ fun i _ => Polynomial.monic_X_sub_C (z i)).ne_zero
 
 end Erdos1044

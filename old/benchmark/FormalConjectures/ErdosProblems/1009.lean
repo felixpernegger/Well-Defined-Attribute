@@ -63,8 +63,10 @@ theorem erdos_1009 : answer(True) ↔ ∀ c : ℝ, 0 < c → ∃ f : ℕ, ∀ (n
         (T : Set (Finset (Fin n))).Pairwise (fun s t => (s ∩ t).card ≤ 1) ∧ k ≤ T.card + f := by
   sorry
 
+-- intended truncation: `n ^ 2 / 4` is `⌊n² / 4⌋`, as in the docstring.
 #well_defined_obligations erdos_1009
-prove_well_defined erdos_1009
+prove_well_defined erdos_1009 by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 /--
 Sauer gave an example of a graph on $n$ vertices with $\lfloor n^2/4\rfloor+2n-6$ many edges

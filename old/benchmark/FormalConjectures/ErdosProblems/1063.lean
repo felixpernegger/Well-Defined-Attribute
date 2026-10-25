@@ -66,6 +66,9 @@ theorem erdos_1063.better_upper :
       (k : ℝ) * (((Finset.Icc 1 (k - 1)).lcm id : ℕ) : ℝ) := by
   sorry
 
+-- junk, benign: `n 0 = n 1 = sInf ∅ = 0` (no `i0 < k` with the property) and `k - 1` truncates at
+-- `k = 0`; both only at small `k`, inside `=O[atTop]` / `=o[atTop]`. For `k ≥ 2` the set is
+-- nonempty (`k!` for `k ≥ 3` by Monier, `4` for `k = 2`).
 #well_defined_obligations erdos_1063.better_upper
 prove_well_defined erdos_1063.better_upper
 
@@ -121,7 +124,14 @@ theorem erdos_1063.variants.small_values :
       · exact absurd hb (by decide)
 
 #well_defined_obligations erdos_1063.variants.small_values
-prove_well_defined erdos_1063.variants.small_values
+prove_well_defined erdos_1063.variants.small_values by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  all_goals try omega
+  · exact ⟨4, by decide⟩
+  · exact ⟨6, by decide⟩
+  · exact ⟨9, by decide⟩
+  · exact ⟨12, by decide⟩
 
 /-- Monier observed that $n_k \le k!$ for $k \ge 3$ ([Mo85]), since $\binom{k!}{k}$ is divisible
 by $k! - i$ for $1 \le i < k$.
@@ -133,7 +143,13 @@ theorem erdos_1063.variants.monier_upper_bound {k : ℕ} (hk : 3 ≤ k) :
   sorry
 
 #well_defined_obligations erdos_1063.variants.monier_upper_bound
-prove_well_defined erdos_1063.variants.monier_upper_bound
+prove_well_defined erdos_1063.variants.monier_upper_bound by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  all_goals try omega
+  -- sorry: `k!` lies in the set for `k ≥ 3` (Monier): `C(k!, k) = ∏_{1 ≤ i < k} (k! - i)` is
+  -- divisible by each `k! - i`, but `≡ ±(k - 1)! ≢ 0 (mod k!)`, so `i0 = 0` works.
+  sorry
 
 /-- [Cambie observed](https://www.erdosproblems.com/1063) the improved bound
 $n_k \le k \cdot \operatorname{lcm}(1, \dotsc, k - 1)$.
@@ -149,7 +165,13 @@ theorem erdos_1063.variants.cambie_upper_bound {k : ℕ} (hk : 3 ≤ k) :
   sorry
 
 #well_defined_obligations erdos_1063.variants.cambie_upper_bound
-prove_well_defined erdos_1063.variants.cambie_upper_bound
+prove_well_defined erdos_1063.variants.cambie_upper_bound by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  all_goals try omega
+  -- sorry: `k!` lies in the set for `k ≥ 3` (Monier): `C(k!, k) = ∏_{1 ≤ i < k} (k! - i)` is
+  -- divisible by each `k! - i`, but `≡ ±(k - 1)! ≢ 0 (mod k!)`, so `i0 = 0` works.
+  sorry
 
 /-- The least common multiple bound implies $n_k \le \exp((1 + o(1))k)$. -/
 @[category research solved, AMS 11]

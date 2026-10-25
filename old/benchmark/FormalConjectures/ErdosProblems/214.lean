@@ -98,6 +98,9 @@ $3\leq k\leq 10^{12}$.
 theorem erdos_214.variants.egmrss : 3 ≤ k ∧ k ≤ 10 ^ 12 := by
   sorry
 
+-- junk, self-refuting: `k = sSup {n | HasRedCopies n}` is junk `0` if the set is empty or
+-- unbounded, and then `3 ≤ k` fails; so junk cannot make the statement true. (It is bounded by
+-- [EGMRSS75], and `HasRedCopies 0` holds.)
 #well_defined_obligations erdos_214.variants.egmrss
 prove_well_defined erdos_214.variants.egmrss
 
@@ -129,6 +132,7 @@ $$4\leq k\leq 7.$$
 theorem erdos_214.variants.bounds : 4 ≤ k ∧ k ≤ 7 := by
   sorry
 
+-- junk, self-refuting: as `erdos_214.variants.egmrss`, junk `k = 0` would falsify `4 ≤ k`.
 #well_defined_obligations erdos_214.variants.bounds
 prove_well_defined erdos_214.variants.bounds
 

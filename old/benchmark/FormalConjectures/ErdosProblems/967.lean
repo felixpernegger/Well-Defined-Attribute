@@ -64,7 +64,15 @@ theorem erdos_967 : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_967
-prove_well_defined erdos_967
+prove_well_defined erdos_967 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  · exact Nat.cast_ne_zero.mpr (by have := ‹StrictMono a›.monotone (Nat.zero_le k); omega)
+  · exact Complex.cpow_ne_zero_iff.mpr (Or.inl (Nat.cast_ne_zero.mpr
+      (by have := ‹StrictMono a›.monotone (Nat.zero_le k); omega)))
+  · refine Summable.of_norm ((‹Summable fun k ↦ 1 / (a k : ℝ)›).congr fun k => ?_)
+    have hk : 0 < a k := by have := ‹StrictMono a›.monotone (Nat.zero_le k); omega
+    simp [summand, Complex.norm_natCast_cpow_of_pos hk]
 
 /--
 Yip [Yi25] has proved that this is not always true - in fact, for any real $t\neq 0$, there
@@ -78,7 +86,15 @@ theorem erdos_967.variants.yip (t : ℝ) (ht : t ≠ 0) :
   sorry
 
 #well_defined_obligations erdos_967.variants.yip
-prove_well_defined erdos_967.variants.yip
+prove_well_defined erdos_967.variants.yip by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  · exact Nat.cast_ne_zero.mpr (by have := ‹StrictMono a›.monotone (Nat.zero_le k); omega)
+  · exact Complex.cpow_ne_zero_iff.mpr (Or.inl (Nat.cast_ne_zero.mpr
+      (by have := ‹StrictMono a›.monotone (Nat.zero_le k); omega)))
+  · refine Summable.of_norm ((‹Summable fun k ↦ 1 / (a k : ℝ)›).congr fun k => ?_)
+    have hk : 0 < a k := by have := ‹StrictMono a›.monotone (Nat.zero_le k); omega
+    simp [summand, Complex.norm_natCast_cpow_of_pos hk]
 
 /--
 It remains open whether this is true for every finite sequence of integers.
@@ -89,7 +105,11 @@ theorem erdos_967.variants.finite : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_967.variants.finite
-prove_well_defined erdos_967.variants.finite
+prove_well_defined erdos_967.variants.finite by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  exact Complex.cpow_ne_zero_iff.mpr (Or.inl (Nat.cast_ne_zero.mpr
+    (by have := ‹∀ n ∈ A, 1 < n› _ ‹_›; omega)))
 
 /--
 A question of Erdős and Ingham [ErIn64]. The simplest case they could not decide this question
@@ -101,7 +121,11 @@ theorem erdos_967.variants.two_three_five : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_967.variants.two_three_five
-prove_well_defined erdos_967.variants.two_three_five
+prove_well_defined erdos_967.variants.two_three_five by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  rename_i hx
+  exact Complex.cpow_ne_zero_iff.mpr (Or.inl (Nat.cast_ne_zero.mpr (by simp at hx; omega)))
 
 /--
 Their interest in this problem arose from their proof that the statement that there are no such

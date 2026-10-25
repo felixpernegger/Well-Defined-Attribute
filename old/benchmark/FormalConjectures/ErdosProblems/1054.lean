@@ -92,6 +92,9 @@ theorem f_undefined_at_2 : f 2 = 0 := by
     have := h2.trans (Finset.single_le_sum (fun j _ => Nat.zero_le _) hi_mem)
     omega
 
+-- junk, benign: the statement deliberately pins down the junk value `f 2 = 0` (the `else` branch:
+-- no `m` works), as the docstring says. `Nat.nth (· ∈ m.divisors) i` is junk `0` for `m = 0` or
+-- `i ≥ τ(m)`, so such sums are `0` or `σ m`, never `2` (`σ m ≥ m + 1 ≥ 3` for `m ≥ 2`).
 #well_defined_obligations f_undefined_at_2
 prove_well_defined f_undefined_at_2
 
@@ -171,6 +174,9 @@ theorem f_undefined_at_3 : f 5 = 0 := by
           Finset.sum_range_one, hg0] at hsub
         lia
 
+-- junk, benign: the statement deliberately pins down the junk value `f 5 = 0` (the `else` branch:
+-- no `m` works), as the docstring says. `Nat.nth (· ∈ m.divisors) i` is junk `0` for `m = 0` or
+-- `i ≥ τ(m)`, so such sums are `0` or `σ m`, and `σ m ≠ 5` for all `m`.
 #well_defined_obligations f_undefined_at_3
 prove_well_defined f_undefined_at_3
 

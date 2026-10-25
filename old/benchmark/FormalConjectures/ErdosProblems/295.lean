@@ -44,6 +44,8 @@ lemma exists_k (N : ℕ) : ∃ (k : ℕ) (n : Fin k → ℕ),
     (∀ i, N ≤ n i) ∧ StrictMono n ∧ ∑ i, (1 / n i : ℝ) = 1 := by
   sorry
 
+-- junk, benign: for `N = 0` some `n i` may be `0`, whose term is the junk `1 / 0 = 0`; dropping
+-- such a term gives a representation with `n i ≥ 1`, so neither the claim nor `k 0 = 1` changes.
 #well_defined_obligations exists_k
 prove_well_defined exists_k
 

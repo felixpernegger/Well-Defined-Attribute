@@ -103,7 +103,8 @@ theorem erdos_968.variants.infinite_increasingTriples :
   sorry
 
 #well_defined_obligations erdos_968.variants.infinite_increasingTriples
-prove_well_defined erdos_968.variants.infinite_increasingTriples
+prove_well_defined erdos_968.variants.infinite_increasingTriples by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 /--
 Erdős asked whether there are infinitely many solutions to `uₙ > uₙ₊₁ > uₙ₊₂`.
@@ -114,6 +115,7 @@ theorem erdos_968.variants.infinite_decreasingTriples :
   sorry
 
 #well_defined_obligations erdos_968.variants.infinite_decreasingTriples
-prove_well_defined erdos_968.variants.infinite_decreasingTriples
+prove_well_defined erdos_968.variants.infinite_decreasingTriples by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 end Erdos968

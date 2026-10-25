@@ -58,6 +58,8 @@ theorem erdos_45 : answer(True) ↔
         (∀ d ∈ D', colouring d = colour) ∧ D'.reciprocalSum = 1 := by
   sorry
 
+-- junk, self-refuting: `n.divisors` is junk `∅` at `n = 0`, so then `D' = ∅` and
+-- `D'.reciprocalSum = 0 ≠ 1`: `n = 0` never witnesses the existential.
 #well_defined_obligations erdos_45
 prove_well_defined erdos_45
 

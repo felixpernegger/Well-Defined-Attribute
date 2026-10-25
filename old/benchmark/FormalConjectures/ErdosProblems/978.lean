@@ -49,7 +49,8 @@ theorem erdos_978.variants.sub_one {f : ℤ[X]} (hi : Irreducible f) (hd : 2 < f
   sorry
 
 #well_defined_obligations erdos_978.variants.sub_one
-prove_well_defined erdos_978.variants.sub_one
+prove_well_defined erdos_978.variants.sub_one by
+  exact Irreducible.ne_zero ‹_›
 
 /-- Let `f ∈ ℤ[X]` be an irreducible polynomial with positive leading coefficient. Suppose that the
 degree `k` of `f` is larger than `2`, is not equal to a power of `2`, and `f n` has no fixed
@@ -75,7 +76,8 @@ theorem erdos_978.variants.sub_two {f : ℤ[X]} (hi : Irreducible f) (hd : 9 ≤
   sorry
 
 #well_defined_obligations erdos_978.variants.sub_two
-prove_well_defined erdos_978.variants.sub_two
+prove_well_defined erdos_978.variants.sub_two by
+  exact Irreducible.ne_zero ‹_›
 
 /--
 If $k > 3$ (and $k \neq 2^l$), then are there infinitely many $n$ for which $f(n)$ is
@@ -93,7 +95,8 @@ theorem erdos_978.variants.allow_fixed_divisors : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_978.variants.allow_fixed_divisors
-prove_well_defined erdos_978.variants.allow_fixed_divisors
+prove_well_defined erdos_978.variants.allow_fixed_divisors by
+  exact Irreducible.ne_zero ‹_›
 
 /--
 If $k>3$ (and $k \neq 2^l$), and for all primes $p$ there exists $n$ such that $p^{k-2}\nmid f(n)$,
@@ -108,7 +111,8 @@ theorem erdos_978.parts.ii : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_978.parts.ii
-prove_well_defined erdos_978.parts.ii
+prove_well_defined erdos_978.parts.ii by
+  exact Irreducible.ne_zero ‹_›
 
 /-- Does `n ^ 4 + 2` represent infinitely many squarefree numbers? -/
 @[category research open, AMS 11]

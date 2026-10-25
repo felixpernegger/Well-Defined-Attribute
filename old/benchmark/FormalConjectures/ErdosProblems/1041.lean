@@ -64,8 +64,12 @@ theorem exists_connected_component_contains_two_roots :
       2 ≤ (f.roots.filter (· ∈ C)).card := by
   sorry
 
+-- junk, self-refuting: the hypothesis `hnum : f.natDegree = n` is checked before `h_monic`, and
+-- `natDegree 0 = 0` makes it false for `n ≥ 2`, so `f = 0` is excluded. The rest is proved.
 #well_defined_obligations exists_connected_component_contains_two_roots
-prove_well_defined exists_connected_component_contains_two_roots
+prove_well_defined exists_connected_component_contains_two_roots by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try exact Polynomial.map_monic_ne_zero ‹f.Monic›
 
 /--
 Let
@@ -82,7 +86,11 @@ theorem erdos_1041 :
       Set.range γ ⊆ { z : ℂ | ‖f.eval z‖ < 1 } ∧ length (Set.range γ) < 2 := by
   sorry
 
+-- junk, self-refuting: the hypothesis `hnum : f.natDegree = n` is checked before `h_monic`, and
+-- `natDegree 0 = 0` makes it false for `n ≥ 2`, so `f = 0` is excluded. The rest is proved.
 #well_defined_obligations erdos_1041
-prove_well_defined erdos_1041
+prove_well_defined erdos_1041 by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try exact Polynomial.map_monic_ne_zero ‹f.Monic›
 
 end Erdos1041

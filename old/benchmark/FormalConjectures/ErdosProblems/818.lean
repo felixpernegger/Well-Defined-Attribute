@@ -55,7 +55,9 @@ theorem erdos_818 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_818
-prove_well_defined erdos_818
+prove_well_defined erdos_818 by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  exact (Real.rpow_pos_of_pos (Real.log_pos (by exact_mod_cast (show 1 < A.card by omega))) _).ne'
 
 /--
 This was proved by Solymosi [So09d], in the strong form
@@ -69,6 +71,8 @@ theorem erdos_818.variants.solymosi :
   sorry
 
 #well_defined_obligations erdos_818.variants.solymosi
-prove_well_defined erdos_818.variants.solymosi
+prove_well_defined erdos_818.variants.solymosi by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  exact (Real.log_pos (by exact_mod_cast (show 1 < A.card by omega))).ne'
 
 end Erdos818

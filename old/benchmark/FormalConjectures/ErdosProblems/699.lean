@@ -56,6 +56,7 @@ theorem erdos_699 : answer(sorry) ↔
       ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) := by
   sorry
 
+-- intended truncation: `j ≤ n / 2` is `j ≤ ⌊n / 2⌋`, i.e. `2 * j ≤ n`.
 #well_defined_obligations erdos_699
 prove_well_defined erdos_699
 
@@ -71,6 +72,7 @@ theorem erdos_szekeres_strengthening : answer(sorry) ↔
       ∃ p : ℕ, p.Prime ∧ i < p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) := by
   sorry
 
+-- intended truncation: as `erdos_699` (`j ≤ n / 2`).
 #well_defined_obligations erdos_szekeres_strengthening
 prove_well_defined erdos_szekeres_strengthening
 

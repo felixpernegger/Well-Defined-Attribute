@@ -74,7 +74,13 @@ theorem erdos_261.variants.borwein_loring (m : ℕ) (hm : 0 < m) :
   sorry
 
 #well_defined_obligations erdos_261.variants.borwein_loring
-prove_well_defined erdos_261.variants.borwein_loring
+prove_well_defined erdos_261.variants.borwein_loring by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals
+    intros
+    have := Nat.lt_two_pow_self (n := m)
+    rw [pow_succ]
+    omega
 
 /-- The Borwein--Loring construction gives the required property when $m \ge 2$. This lower
 bound ensures that the representation contains at least two terms. -/
@@ -84,7 +90,13 @@ theorem erdos_261.variants.borwein_loring_property (m : ℕ) (hm : 2 ≤ m) :
   sorry
 
 #well_defined_obligations erdos_261.variants.borwein_loring_property
-prove_well_defined erdos_261.variants.borwein_loring_property
+prove_well_defined erdos_261.variants.borwein_loring_property by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals
+    have := Nat.lt_two_pow_self (n := m)
+    rw [pow_succ]
+    omega
 
 /-- Are there infinitely many positive integers $n$ such that there exist some $t \ge 2$ and
 distinct integers $a_1, \ldots, a_t \ge 1$ satisfying
@@ -96,7 +108,9 @@ theorem erdos_261.parts.i : answer(True) ↔ {n : ℕ | 0 < n ∧ Erdos261Prop n
   sorry
 
 #well_defined_obligations erdos_261.parts.i
-prove_well_defined erdos_261.parts.i
+prove_well_defined erdos_261.parts.i by
+  all_goals wd_split
+  all_goals wd_arith
 
 /-- Tengely, Ulas, and Zygadlo [TUZ20] verified that every positive integer $n \le 10000$ has
 the required property. -/
@@ -106,7 +120,9 @@ theorem erdos_261.variants.le_10000 {n : ℕ} (hn_pos : 0 < n) (hn : n ≤ 10000
   sorry
 
 #well_defined_obligations erdos_261.variants.le_10000
-prove_well_defined erdos_261.variants.le_10000
+prove_well_defined erdos_261.variants.le_10000 by
+  all_goals wd_split
+  all_goals wd_arith
 
 /-- Do all positive integers $n$ have the required property? -/
 @[category research open, AMS 11]
@@ -114,7 +130,9 @@ theorem erdos_261.parts.ii : answer(sorry) ↔ ∀ n > 0, Erdos261Prop n := by
   sorry
 
 #well_defined_obligations erdos_261.parts.ii
-prove_well_defined erdos_261.parts.ii
+prove_well_defined erdos_261.parts.ii by
+  all_goals wd_split
+  all_goals wd_arith
 
 /-- Is there a rational number $x$ such that
 $$x = \sum_{k=1}^{\infty} \frac{a_k}{2^{a_k}}$$

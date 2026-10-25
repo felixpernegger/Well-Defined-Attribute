@@ -61,6 +61,9 @@ theorem erdos_821 :
     answer(sorry) ↔ ∀ ε > (0 : ℝ), { n : ℕ | (g n : ℝ) > (n : ℝ) ^ (1 - ε) }.Infinite := by
   sorry
 
+-- junk, benign: `n ^ (1 - ε)` is junk at `n = 0` for `ε > 1` (`0 ^ (1 - ε) = 0`), one value, which
+-- does not affect whether the set is infinite. `g n` is well defined: `φ m → ∞`, so the fibre
+-- `{m | φ m = n}` is finite.
 #well_defined_obligations erdos_821
 prove_well_defined erdos_821
 
@@ -85,7 +88,10 @@ theorem erdos_821.variants.erdos :
   sorry
 
 #well_defined_obligations erdos_821.variants.erdos
-prove_well_defined erdos_821.variants.erdos
+prove_well_defined erdos_821.variants.erdos by
+  all_goals try wd_split
+  -- sorry: `φ m ≥ √(m / 2)`, so `φ m → ∞` and each fibre `{m | φ m = n}` is finite.
+  all_goals sorry
 
 /--
 The best known bound is that there are infinitely many $n$ such that $g(n) > n^{0.71568\cdots}$,
@@ -100,6 +106,9 @@ theorem erdos_821.variants.lichtman :
   sorry
 
 #well_defined_obligations erdos_821.variants.lichtman
-prove_well_defined erdos_821.variants.lichtman
+prove_well_defined erdos_821.variants.lichtman by
+  all_goals try wd_split
+  -- sorry: `φ m ≥ √(m / 2)`, so `φ m → ∞` and each fibre `{m | φ m = n}` is finite.
+  all_goals sorry
 
 end Erdos821

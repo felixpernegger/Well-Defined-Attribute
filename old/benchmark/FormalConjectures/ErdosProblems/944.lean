@@ -55,6 +55,8 @@ theorem erdos_944 :
     answer(sorry) ↔ ∀ k ≥ 4, ∀ r ≥ 1, ∃ (V : Type u) (G : SimpleGraph V), G.IsErdos944 k r := by
   sorry
 
+-- junk, benign: critical edge sets of a `k`-critical graph are finite (critical graphs are finite
+-- by de Bruijn–Erdős), so their `ncard` is meaningful.
 #well_defined_obligations erdos_944
 prove_well_defined erdos_944
 
@@ -69,6 +71,8 @@ theorem erdos_944.variants.dirac_conjecture :
     answer(sorry) ↔ ∀ k ≥ 4, ∃ (V : Type u) (G : SimpleGraph V), G.IsErdos944 k 1 := by
   sorry
 
+-- junk, benign: critical edge sets of a `k`-critical graph are finite (critical graphs are finite
+-- by de Bruijn–Erdős), so their `ncard` is meaningful.
 #well_defined_obligations erdos_944.variants.dirac_conjecture
 prove_well_defined erdos_944.variants.dirac_conjecture
 
@@ -85,6 +89,8 @@ theorem erdos_944.variants.dirac_conjecture.k_eq_5 :
     ∃ (V : Type u) (G : SimpleGraph V), G.IsErdos944 5 1 := by
   sorry
 
+-- junk, benign: critical edge sets of a `k`-critical graph are finite (critical graphs are finite
+-- by de Bruijn–Erdős), so their `ncard` is meaningful.
 #well_defined_obligations erdos_944.variants.dirac_conjecture.k_eq_5
 prove_well_defined erdos_944.variants.dirac_conjecture.k_eq_5
 
@@ -114,6 +120,8 @@ theorem erdos_944.variants.dirac_conjecture.k_ge_five (k : ℕ) (hk : 5 ≤ k) :
     ∃ (V : Type u) (G : SimpleGraph V), G.IsErdos944 k 1 := by
   sorry
 
+-- junk, benign: critical edge sets of a `k`-critical graph are finite (critical graphs are finite
+-- by de Bruijn–Erdős), so their `ncard` is meaningful.
 #well_defined_obligations erdos_944.variants.dirac_conjecture.k_ge_five
 prove_well_defined erdos_944.variants.dirac_conjecture.k_ge_five
 
@@ -125,6 +133,8 @@ theorem erdos_944.variants.dirac_conjecture.k_eq_four :
     answer(sorry) ↔ ∃ (V : Type u) (G : SimpleGraph V), G.IsErdos944 4 1 := by
   sorry
 
+-- junk, benign: critical edge sets of a `k`-critical graph are finite (critical graphs are finite
+-- by de Bruijn–Erdős), so their `ncard` is meaningful.
 #well_defined_obligations erdos_944.variants.dirac_conjecture.k_eq_four
 prove_well_defined erdos_944.variants.dirac_conjecture.k_eq_four
 

@@ -57,7 +57,18 @@ theorem erdos_65.parts.i : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_65.parts.i
-prove_well_defined erdos_65.parts.i
+prove_well_defined erdos_65.parts.i by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try simp only [ne_eq, Nat.cast_eq_zero]
+  all_goals first
+    | (obtain ⟨_, w, hw, hl⟩ := ‹_ ∈ SimpleGraph.cycleLengths _›
+       have := hw.three_le_length
+       omega)
+    | (obtain ⟨⟨_, w, hw, hl⟩⟩ := ‹PLift (_ ∈ SimpleGraph.cycleLengths _)›
+       have := hw.three_le_length
+       omega)
+    -- sorry: cycle lengths of a finite graph are `≤ card V`, so the `finsum` has finite support.
+    | sorry
 
 /--
 Is the sum $\sum\frac{1}{a_i}$ minimised when $G$ is a complete bipartite graph?
@@ -79,7 +90,18 @@ theorem erdos_65.parts.ii : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_65.parts.ii
-prove_well_defined erdos_65.parts.ii
+prove_well_defined erdos_65.parts.ii by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try simp only [ne_eq, Nat.cast_eq_zero]
+  all_goals first
+    | (obtain ⟨_, w, hw, hl⟩ := ‹_ ∈ SimpleGraph.cycleLengths _›
+       have := hw.three_le_length
+       omega)
+    | (obtain ⟨⟨_, w, hw, hl⟩⟩ := ‹PLift (_ ∈ SimpleGraph.cycleLengths _)›
+       have := hw.three_le_length
+       omega)
+    -- sorry: cycle lengths of a finite graph are `≤ card V`, so the `finsum`s have finite support.
+    | sorry
 
 -- TODO: Add variants of the problem.
 

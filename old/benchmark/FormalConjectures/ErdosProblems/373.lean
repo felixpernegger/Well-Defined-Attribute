@@ -52,6 +52,9 @@ only finitely many solutions.
 theorem erdos_373 : S.Finite := by
   sorry
 
+-- junk, self-refuting: `l.headI` (`0` for `l = []`) and `n - 1` (`0` for `n = 0`) occur only in
+-- `l.headI < n - 1`, which is false then: `n = 0` gives `_ < 0`, and `l = []` forces `n ! = 1`,
+-- so `n ≤ 1` and again `n - 1 = 0`.
 #well_defined_obligations erdos_373
 prove_well_defined erdos_373
 
@@ -98,6 +101,7 @@ theorem erdos_373.variants.maximal_solution :
     (16, [14, 5, 2]) ∈ S ∧ ∀ s ∈ S, s.fst ≤ 16 := by
   sorry
 
+-- junk, self-refuting: as `erdos_373`.
 #well_defined_obligations erdos_373.variants.maximal_solution
 prove_well_defined erdos_373.variants.maximal_solution
 

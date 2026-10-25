@@ -44,6 +44,7 @@ theorem erdos_1082.parts.i : answer(sorry) ↔ ∀ (A : Finset ℝ²) (hA_n3c : 
     A.card / 2 ≤ distinctDistances A:= by
   sorry
 
+-- intended truncation: `A.card / 2` is `⌊n / 2⌋`, as in the docstring.
 #well_defined_obligations erdos_1082.parts.i
 prove_well_defined erdos_1082.parts.i
 
@@ -67,6 +68,7 @@ theorem erdos_1082.parts.ii : answer(False) ↔
     ∃ (a : ℝ²) (ha : a ∈ A), A.card / 2 ≤ distinctDistancesFrom A a := by
   sorry
 
+-- intended truncation: `A.card / 2` is `⌊n / 2⌋`, as in the docstring.
 #well_defined_obligations erdos_1082.parts.ii
 prove_well_defined erdos_1082.parts.ii
 end Erdos1082

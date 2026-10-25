@@ -96,8 +96,14 @@ theorem erdos_507.lower:
     (lowerBest =o[atTop] ans) ∧ (ans ≪ α) := by
   sorry
 
+-- junk, benign: `lowerBest 0 = log 0 / 0`, `α n = sSup ∅ = 0` for `n < 3` (no non-collinear `S`),
+-- `minTriangleArea S` junk for `#S < 3`: single values, invisible to `=o[atTop]` and `≪`. (`BddAbove`
+-- of `α`'s set is true, areas in the unit disc being `≤ π`, but not proved.)
 #well_defined_obligations erdos_507.lower
-prove_well_defined erdos_507.lower
+prove_well_defined erdos_507.lower by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try exact ⟨0, by rintro _ ⟨p, -, -, rfl⟩; exact abs_nonneg _⟩
 
 /--
 Estimate an upper bound for$\alpha(n)$.
@@ -108,8 +114,12 @@ theorem erdos_507.upper:
     (α ≪ ans) ∧ (ans =o[atTop] upperBarrier) := by
   sorry
 
+-- junk, benign: as `erdos_507.lower`; also `upperBarrier 0 = 1 / 0 ^ (7 / 6) = 0`.
 #well_defined_obligations erdos_507.upper
-prove_well_defined erdos_507.upper
+prove_well_defined erdos_507.upper by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try exact ⟨0, by rintro _ ⟨p, -, -, rfl⟩; exact abs_nonneg _⟩
 
 /--
 It is trivial that $\alpha(n) \ll 1/n$.

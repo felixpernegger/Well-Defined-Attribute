@@ -85,6 +85,8 @@ theorem erdos_392.variants.implication (h : type_of% erdos_392.variants.lower) :
     type_of% erdos_392 := by
   sorry
 
+-- junk, benign: `n / log n` (and `n / (2 log n)`) are junk only at `n = 0, 1`, inside `=o[atTop]`
+-- (the statement is asymptotic, through `type_of%`).
 #well_defined_obligations erdos_392.variants.implication
 prove_well_defined erdos_392.variants.implication
 

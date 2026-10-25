@@ -55,8 +55,14 @@ theorem erdos_321 (N : ℕ) :
     R N = answer(sorry) := by
   sorry
 
+-- junk, benign: `R`'s lambda `S ↦ ∑ n ∈ S, 1 / n` is checked for every `S`, but `Set.InjOn` only
+-- applies it to `S ⊆ A ⊆ Icc 1 N`, where `n ≠ 0`.
 #well_defined_obligations erdos_321
-prove_well_defined erdos_321
+prove_well_defined erdos_321 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try exact ⟨0, ∅, Finset.empty_subset _, by simp, rfl⟩
+  all_goals try exact ⟨N, by rintro _ ⟨A, hA, _, rfl⟩; simpa using Finset.card_le_card hA⟩
 
 /-
 Formalisation note: it's possible that solution to `erdos_321` needs to be
@@ -116,8 +122,27 @@ theorem erdos_321.variants.lower (N k : ℕ) (hk : 4 ≤ k) (hkN : k ≤ log^[k]
     N / log N * ∏ i ∈ Finset.Icc 3 k, (log^[i] N) ≤ R N := by
   sorry
 
+-- JUNK, missing hypothesis: `k ≤ log^[k] N` does not force `1 < log^[i] N` for `i < k` (as `upper`
+-- does): `log x = log |x|` for `x ≤ 0`, so it can hold by junk, via an iterate near `0` (then a factor
+-- of the product is near `0` too, so the bound likely survives). `R`'s lambda: as `erdos_321`.
 #well_defined_obligations erdos_321.variants.lower
-prove_well_defined erdos_321.variants.lower
+prove_well_defined erdos_321.variants.lower by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try exact ⟨0, ∅, Finset.empty_subset _, by simp, rfl⟩
+  all_goals try exact ⟨N, by rintro _ ⟨A, hA, _, rfl⟩; simpa using Finset.card_le_card hA⟩
+  all_goals try
+    rcases Nat.eq_zero_or_pos N with h0 | h0
+    · subst h0
+      have : (k : ℝ) ≤ 0 := by simpa [Function.iterate_fixed Real.log_zero] using hkN
+      norm_cast at this
+      omega
+    · exact_mod_cast h0
+  all_goals try
+    intro h
+    obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+    rw [Function.iterate_succ_apply, h, Function.iterate_fixed Real.log_zero] at hkN
+    exact absurd hkN (not_le.2 (by positivity))
 
 /--
 Let $R(N)$ be the maximal such size. Results of Bleicher and Erdős from [BlEr75] and [BlEr76b] imply that
@@ -138,7 +163,21 @@ theorem erdos_321.variants.upper (N r : ℕ) (hr : 1 ≤ r) (hrN : ∀ i ≤ 2 *
     R N ≤ 1 / log 2 * log^[r] N * N / log N * ∏ i ∈ Finset.Icc 3 r, (log^[i] N) := by
   sorry
 
+-- self-guarding: the positivity of the iterates inside `1 ≤ log^[i] N` is checked per `i`, but
+-- `hrN` also asserts `1 ≤ log^[j] N` for every `j < i`. `R`'s lambda: as `erdos_321`.
 #well_defined_obligations erdos_321.variants.upper
-prove_well_defined erdos_321.variants.upper
+prove_well_defined erdos_321.variants.upper by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try exact ⟨0, ∅, Finset.empty_subset _, by simp, rfl⟩
+  all_goals try exact ⟨N, by rintro _ ⟨A, hA, _, rfl⟩; simpa using Finset.card_le_card hA⟩
+  all_goals try
+    have h1 := hrN 1 (by omega)
+    simp only [Function.iterate_one] at h1
+    first
+      | (intro h; rw [h] at h1; norm_num at h1)
+      | (rcases Nat.eq_zero_or_pos N with h0 | h0
+         · subst h0; norm_num at h1
+         · exact_mod_cast h0)
 
 end Erdos321

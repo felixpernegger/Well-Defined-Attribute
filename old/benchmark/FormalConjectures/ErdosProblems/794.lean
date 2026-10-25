@@ -124,6 +124,8 @@ theorem erdos_794.variants.harris :
   unfold Finset.IsThreeUniform Finset.ContainsSubgraph
   decide +kernel
 
+-- intended truncation: `(v : ℕ) / 3` is the index of the part (`{0, 1, 2}`, `{3, 4, 5}`,
+-- `{6, 7, 8}`) containing `v`, floor division by design (see the docstring).
 #well_defined_obligations erdos_794.variants.harris
 prove_well_defined erdos_794.variants.harris
 

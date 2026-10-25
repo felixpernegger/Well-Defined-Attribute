@@ -76,8 +76,10 @@ theorem erdos_698.variants.erdos_szekeres (n i j : ℕ) (hi : 1 ≤ i) (hij : i 
       (2 : ℝ) ^ i ≤ (n.choose i : ℝ) / (j.choose i : ℝ) := by
   sorry
 
+-- intended truncation: `j ≤ n / 2` is `j ≤ ⌊n / 2⌋`, i.e. `2 * j ≤ n`.
 #well_defined_obligations erdos_698.variants.erdos_szekeres
-prove_well_defined erdos_698.variants.erdos_szekeres
+prove_well_defined erdos_698.variants.erdos_szekeres by
+  all_goals try exact_mod_cast (Nat.choose_pos hij.le).ne'
 
 /--
 This inequality is sharp for $i=1$, $j=p$, and $n=2p$.
@@ -90,7 +92,8 @@ theorem erdos_698.variants.erdos_szekeres_sharp (p : ℕ) (hp : p.Prime) (hp2 : 
   sorry
 
 #well_defined_obligations erdos_698.variants.erdos_szekeres_sharp
-prove_well_defined erdos_698.variants.erdos_szekeres_sharp
+prove_well_defined erdos_698.variants.erdos_szekeres_sharp by
+  all_goals simpa using hp.ne_zero
 
 /--
 This was resolved by Bergman [Be11], who proved that for any $2\leq i<j\leq n/2$
@@ -104,7 +107,9 @@ theorem erdos_698.variants.bergman :
         (Nat.gcd (n.choose i) (n.choose j) : ℝ) := by
   sorry
 
+-- intended truncation: as `erdos_698.variants.erdos_szekeres` (`j ≤ n / 2`).
 #well_defined_obligations erdos_698.variants.bergman
-prove_well_defined erdos_698.variants.bergman
+prove_well_defined erdos_698.variants.bergman by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 end Erdos698

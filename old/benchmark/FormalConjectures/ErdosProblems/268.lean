@@ -46,6 +46,9 @@ theorem erdos_268 (d : ℕ) : (interior {x : Fin d → ℝ | ∃ A : Set ℕ, A.
     x = fun i : Fin d => ∑' n : A, (1 : ℝ) / (n + i)}).Nonempty := by
   sorry
 
+-- junk, benign: `0 ∈ A` gives the terms `1 / 0 = 0` (in the hypothesis and at `i = 0`); such `A`
+-- only add to `X` the points `x(A \ {0}) + (0, 1, 1/2, …)`, a translate of part of the intended
+-- set, which cannot hurt the claim that `X` has nonempty interior. The `tsum`s converge.
 #well_defined_obligations erdos_268
 prove_well_defined erdos_268
 

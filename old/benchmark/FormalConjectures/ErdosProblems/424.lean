@@ -59,7 +59,24 @@ def sequenceSet : ℕ → Set ℕ
   | n + 1 => (sequenceSet n) ∪ (nextGeneration (sequenceSet n))
 
 #well_defined_obligations sequenceSet
-prove_well_defined sequenceSet
+prove_well_defined sequenceSet by
+  all_goals try wd_split
+  rename_i _ x y hx hy _
+  have key : ∀ k, ∀ z ∈ sequenceSet k, z ≠ 0 := by
+    intro k
+    induction k with
+    | zero => simp [sequenceSet]
+    | succ k ih =>
+      intro z hz
+      simp only [sequenceSet, Set.mem_union, nextGeneration, Set.mem_ofPred_eq] at hz
+      rcases hz with hz | ⟨x, y, hx, hy, hxy, rfl⟩
+      · exact ih z hz
+      · have hx0 := ih x hx
+        have hy0 := ih y hy
+        have := Nat.le_mul_of_pos_right x (show 0 < y by omega)
+        have := Nat.le_mul_of_pos_left y (show 0 < x by omega)
+        omega
+  exact Nat.pos_of_ne_zero (Nat.mul_ne_zero (key n x hx) (key n y hy))
 
 /-- The set of integers which eventually appear in the sequence, which is the union of all $A_n$. -/
 @[well_defined for body]

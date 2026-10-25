@@ -56,7 +56,15 @@ theorem erdos_319 (N : ℕ) : IsGreatest
   sorry
 
 #well_defined_obligations erdos_319
-prove_well_defined erdos_319
+prove_well_defined erdos_319 by
+  all_goals
+    intro x hx h0
+    have h0' : x = 0 := by exact_mod_cast h0
+    subst h0'
+    first
+      | exact absurd (Finset.mem_Icc.1 (‹_ ⊆ Finset.Icc (1 : ℕ) N› hx)).1 (by omega)
+      | exact absurd (Finset.mem_Icc.1
+          (‹_ ⊆ Finset.Icc (1 : ℕ) N› ((Finset.ssubset_iff_subset_ne.1 ‹A' ⊂ A›).1 hx))).1 (by omega)
 
 -- Formalisation note: it's possible that solution to `erdos_319` needs to be
 -- expressed asymptotically. To handle this we include an `IsTheta` variant below.

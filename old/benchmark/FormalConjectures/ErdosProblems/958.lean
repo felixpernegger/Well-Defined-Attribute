@@ -78,6 +78,8 @@ theorem erdos_958 : answer(False) ↔
         (IsEquidistantOnLine A ∨ IsEquidistantOnCircle A)) := by
   sorry
 
+-- junk, benign: `n - 1` truncates only at `n = 0`; the claim is `∃ N, ∀ n ≥ N`, and any `N` can be
+-- raised to `max N 1`, so the value at `n = 0` does not change the statement.
 #well_defined_obligations erdos_958
 prove_well_defined erdos_958
 

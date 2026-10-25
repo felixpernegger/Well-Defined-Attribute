@@ -81,8 +81,12 @@ theorem erdos_775.variants.spencer :
       (n : ℝ) - Real.logb 2 (n : ℝ) - C ≤ ((SimpleGraph.cliqueSizes G).ncard : ℝ) := by
   sorry
 
+-- junk, benign: `logb 2 n` is junk only at `n = 0` (`logb 2 0 = 0`), one value absorbed by the
+-- constant `C`. `G.cliqueSizes` is finite (proved: clique sizes are at most `n`).
 #well_defined_obligations erdos_775.variants.spencer
-prove_well_defined erdos_775.variants.spencer
+prove_well_defined erdos_775.variants.spencer by
+  all_goals try exact (Set.finite_Iic n).subset (by
+    rintro _ ⟨S, -, rfl⟩; simpa using S.card_le_univ)
 
 /--
 For graphs, Spencer [Sp71] constructed a graph which contains cliques of at least
@@ -94,7 +98,11 @@ theorem erdos_775.variants.moon_moser :
       ((SimpleGraph.cliqueSizes G).ncard : ℝ) ≤ (n : ℝ) - Real.logb 2 (n : ℝ) + C := by
   sorry
 
+-- junk, benign: `logb 2 n` is junk only at `n = 0` (`logb 2 0 = 0`), one value absorbed by the
+-- constant `C`. `G.cliqueSizes` is finite (proved: clique sizes are at most `n`).
 #well_defined_obligations erdos_775.variants.moon_moser
-prove_well_defined erdos_775.variants.moon_moser
+prove_well_defined erdos_775.variants.moon_moser by
+  all_goals try exact (Set.finite_Iic n).subset (by
+    rintro _ ⟨S, -, rfl⟩; simpa using S.card_le_univ)
 
 end Erdos775

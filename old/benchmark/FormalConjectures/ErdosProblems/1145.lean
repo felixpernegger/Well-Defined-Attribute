@@ -92,6 +92,8 @@ A conjecture of Erdős and Sárközy.
 theorem erdos_1145 : answer(sorry) ↔ Erdos1145Prop := by
   sorry
 
+-- junk, benign: `a n / b n` is junk only where `Nat.nth (· ∈ B) n = 0`, i.e. at `n = 0` when
+-- `0 ∈ B`, a single value inside `Tendsto … atTop`.
 #well_defined_obligations erdos_1145
 prove_well_defined erdos_1145
 

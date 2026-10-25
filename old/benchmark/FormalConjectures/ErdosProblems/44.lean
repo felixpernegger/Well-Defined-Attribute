@@ -140,6 +140,8 @@ theorem sidon_set_lower_bound (N : ℕ) (hN : 1 ≤ N) :
     ∃ᵉ (A ⊆ Finset.Icc 1 N), IsSidon (A : Set ℕ) ∧ N.sqrt / 2 ≤ A.card := by
   sorry
 
+-- intended truncation: `N.sqrt / 2` is `⌊⌊√N⌋ / 2⌋`; as `A.card` is an integer this differs from
+-- the informal `√N / 2 ≤ |A|` (i.e. `⌈√N / 2⌉ ≤ |A|`) by at most `1`.
 #well_defined_obligations sidon_set_lower_bound
 prove_well_defined sidon_set_lower_bound
 

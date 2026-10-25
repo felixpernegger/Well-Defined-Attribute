@@ -109,6 +109,8 @@ theorem erdos_26 : answer(False) ↔ ∀ A : ℕ → ℕ, StrictMono A → IsThi
     ∃ k, IsBehrend (A · + k) := by
   sorry
 
+-- junk, benign: `StrictMono A` allows `A 0 = 0`, whose term is `1 / 0 = 0`; a single term does not
+-- affect (non-)summability.
 #well_defined_obligations erdos_26
 prove_well_defined erdos_26
 
@@ -121,6 +123,7 @@ theorem erdos_26.variants.rusza : ∃ A : ℕ → ℕ,
     StrictMono A ∧ ¬IsThick A ∧ ∀ k, ¬IsBehrend (A · + k) := by
   sorry
 
+-- junk, benign: as `erdos_26` (`1 / A 0 = 0` if `A 0 = 0`, a single term).
 #well_defined_obligations erdos_26.variants.rusza
 prove_well_defined erdos_26.variants.rusza
 
@@ -137,7 +140,10 @@ theorem erdos_26.variants.tenenbaum : answer(False) ↔ ∀ᵉ (A : ℕ → ℕ)
     (∀ ε > (0 : ℝ), ∃ k, IsWeaklyBehrend (A · + k) ε) := by
   sorry
 
+-- junk, benign: as `erdos_26` (`1 / A 0 = 0` if `A 0 = 0`, a single term).
 #well_defined_obligations erdos_26.variants.tenenbaum
-prove_well_defined erdos_26.variants.tenenbaum
+prove_well_defined erdos_26.variants.tenenbaum by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 end Erdos26

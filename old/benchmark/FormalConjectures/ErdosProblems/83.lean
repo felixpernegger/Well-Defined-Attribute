@@ -73,7 +73,18 @@ theorem erdos_83 (n : ℕ) (F : Finset (Finset (Fin (4 * n)))) (hF : ∀ A ∈ F
   sorry
 
 #well_defined_obligations erdos_83
-prove_well_defined erdos_83
+prove_well_defined erdos_83 by
+  · rw [show 4 * n = 2 * (2 * n) by ring, ← Nat.sum_range_choose_sq (2 * n)]
+    exact Finset.single_le_sum (f := fun i => (2 * n).choose i ^ 2) (fun _ _ => Nat.zero_le _)
+      (Finset.mem_range.2 (by omega : n < 2 * n + 1))
+  · rcases Nat.eq_zero_or_pos n with rfl | hn
+    · simp
+    · apply Nat.dvd_sub
+      · have := Nat.two_dvd_centralBinom_of_one_le (n := 2 * n) (by omega)
+        rwa [Nat.centralBinom_eq_two_mul_choose, show 2 * (2 * n) = 4 * n by ring] at this
+      · have := Nat.two_dvd_centralBinom_of_one_le hn
+        rw [Nat.centralBinom_eq_two_mul_choose] at this
+        exact this.trans (Dvd.intro_left _ (sq _).symm)
 
 /--
 The bound in [erdős_83](https://www.erdosproblems.com/83) is attained by the family of all
@@ -87,7 +98,18 @@ theorem erdos_83.variants.extremal (n : ℕ) :
   sorry
 
 #well_defined_obligations erdos_83.variants.extremal
-prove_well_defined erdos_83.variants.extremal
+prove_well_defined erdos_83.variants.extremal by
+  · rw [show 4 * n = 2 * (2 * n) by ring, ← Nat.sum_range_choose_sq (2 * n)]
+    exact Finset.single_le_sum (f := fun i => (2 * n).choose i ^ 2) (fun _ _ => Nat.zero_le _)
+      (Finset.mem_range.2 (by omega : n < 2 * n + 1))
+  · rcases Nat.eq_zero_or_pos n with rfl | hn
+    · simp
+    · apply Nat.dvd_sub
+      · have := Nat.two_dvd_centralBinom_of_one_le (n := 2 * n) (by omega)
+        rwa [Nat.centralBinom_eq_two_mul_choose, show 2 * (2 * n) = 4 * n by ring] at this
+      · have := Nat.two_dvd_centralBinom_of_one_le hn
+        rw [Nat.centralBinom_eq_two_mul_choose] at this
+        exact this.trans (Dvd.intro_left _ (sq _).symm)
 
 /--
 The complete intersection theorem of Ahlswede and Khachatrian [AhKh97]: for $2\leq t\leq k\leq m$,

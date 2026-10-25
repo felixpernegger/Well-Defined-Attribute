@@ -102,7 +102,17 @@ theorem erdos_119.parts.ii :
   sorry
 
 #well_defined_obligations erdos_119.parts.ii
-prove_well_defined erdos_119.parts.ii
+prove_well_defined erdos_119.parts.ii by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  · exact ⟨_, 1, by simp, rfl⟩
+  · refine ⟨2 ^ n, ?_⟩
+    rintro _ ⟨w, hw, rfl⟩
+    calc ‖p z n w‖ ≤ ∏ i ∈ Finset.range n, ‖w - z i‖ := Finset.norm_prod_le _ _
+      _ ≤ ∏ i ∈ Finset.range n, (2 : ℝ) :=
+          Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)
+            (fun i _ => (norm_sub_le _ _).trans (by rw [hw, hz]; norm_num))
+      _ = 2 ^ n := by simp
 
 /--
 Is it true that there exists $c > 0$ such that, for all large $n$, $\sum_{k \leq n} M_k > n^{1 + c}$?

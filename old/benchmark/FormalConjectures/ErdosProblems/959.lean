@@ -113,6 +113,9 @@ theorem erdos_959.lower_bound :
       (n : ℝ) ^ (1 + c / Real.log (Real.log n)) ≤ extremalGap n := by
   sorry
 
+-- junk, benign: `log n`, `log (log n)` are junk only for `n ≤ 1`, and `extremalGap n` is junk `0`
+-- only for `n ≤ 2` (no injective configuration with two distances); the claim is `∃ N, ∀ n ≥ N`.
+-- The truncation in `frequency P d - runnerUpFrequency P d` is intended (see `multiplicityGap`).
 #well_defined_obligations erdos_959.lower_bound
 prove_well_defined erdos_959.lower_bound
 

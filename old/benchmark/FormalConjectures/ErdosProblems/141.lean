@@ -88,7 +88,9 @@ theorem erdos_141 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_141
-prove_well_defined erdos_141
+prove_well_defined erdos_141 by
+  all_goals wd_split
+  all_goals first | wd_arith | wd_erdos
 
 /--
 The existence of such progressions has been verified for $k≤10$.
@@ -99,7 +101,9 @@ theorem erdos_141.variants.first_cases :
   sorry
 
 #well_defined_obligations erdos_141.variants.first_cases
-prove_well_defined erdos_141.variants.first_cases
+prove_well_defined erdos_141.variants.first_cases by
+  all_goals wd_split
+  all_goals first | wd_arith | wd_erdos
 
 /--
 Are there $11$ consecutive primes in arithmetic progression?
@@ -110,7 +114,9 @@ theorem erdos_141.variants.eleven : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_141.variants.eleven
-prove_well_defined erdos_141.variants.eleven
+prove_well_defined erdos_141.variants.eleven by
+  all_goals wd_split
+  all_goals first | wd_arith | wd_erdos
 
 /--
 The set of arithmetic progressions of consecutive primes of length $k$.
@@ -128,7 +134,9 @@ theorem erdos_141.variants.infinite_three : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_141.variants.infinite_three
-prove_well_defined erdos_141.variants.infinite_three
+prove_well_defined erdos_141.variants.infinite_three by
+  all_goals wd_split
+  all_goals first | wd_arith | wd_erdos
 
 /--
 Fix a $k \geq 3$. Is it true that there are infinitely many arithmetic prime progressions of length $k$?
@@ -139,6 +147,8 @@ theorem erdos_141.variants.infinite_general_case : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_141.variants.infinite_general_case
-prove_well_defined erdos_141.variants.infinite_general_case
+prove_well_defined erdos_141.variants.infinite_general_case by
+  all_goals wd_split
+  all_goals first | wd_arith | wd_erdos
 
 end Erdos141

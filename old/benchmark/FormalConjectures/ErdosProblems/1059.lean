@@ -52,7 +52,10 @@ theorem erdos_1059 :
   sorry
 
 #well_defined_obligations erdos_1059
-prove_well_defined erdos_1059
+prove_well_defined erdos_1059 by
+  all_goals try wd_split
+  rename_i hd
+  exact hd.1.le
 
 @[well_defined for body]
 abbrev DecidableIsFactorial (d : ℕ) : Prop :=

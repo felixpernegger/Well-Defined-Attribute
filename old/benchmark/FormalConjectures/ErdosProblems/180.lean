@@ -108,6 +108,11 @@ theorem erdos_180.variants.counterexample :
   sorry
 
 #well_defined_obligations erdos_180.variants.counterexample
-prove_well_defined erdos_180.variants.counterexample
+prove_well_defined erdos_180.variants.counterexample by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  apply SimpleGraph.free_bot
+  intro hbot
+  exact (h _ ‹_›).2.2 (hbot ▸ SimpleGraph.isAcyclic_bot)
 
 end Erdos180

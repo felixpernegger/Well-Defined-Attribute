@@ -118,6 +118,8 @@ def johnsonBound : ℕ → ℕ → ℕ → ℕ
   | _n, _d, 0 => 1
   | n + 1, d, w + 1 => if 2 * (w + 1) < d then 1 else (n + 1) * johnsonBound n d w / (w + 1)
 
+-- intended truncation: `(n + 1) * johnsonBound n d w / (w + 1)` is the floor
+-- `⌊n / w * A(n - 1, d, w - 1)⌋` of the docstring.
 #well_defined_obligations johnsonBound
 prove_well_defined johnsonBound
 

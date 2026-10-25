@@ -48,6 +48,11 @@ theorem erdos_613 :
   sorry
 
 #well_defined_obligations erdos_613
-prove_well_defined erdos_613
+prove_well_defined erdos_613 by
+  all_goals
+    have h1 : n.choose 2 ≤ (2 * n).choose 2 := Nat.choose_le_choose 2 (by omega)
+    have h2 : (2 * n + 1).choose 2 = (2 * n).choose 1 + (2 * n).choose 2 := Nat.choose_succ_succ _ _
+    rw [Nat.choose_one_right] at h2
+    omega
 
 end Erdos613

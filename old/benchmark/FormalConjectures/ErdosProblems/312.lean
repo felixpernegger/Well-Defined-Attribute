@@ -51,6 +51,9 @@ theorem erdos_312 :
                 ∑ i ∈ S, (a i : ℝ)⁻¹ ≤ 1 := by
   sorry
 
+-- JUNK, missing hypothesis: `a i = 0` is allowed, with the junk term `(0 : ℝ)⁻¹ = 0`. Padding any
+-- multiset with zeros makes `n ≥ N₀` hold without changing any sum, so `N₀` is vacuous: the
+-- statement claims the bound for all multisets, not only "sufficiently large" ones (`0 < a i`).
 #well_defined_obligations erdos_312
 prove_well_defined erdos_312
 

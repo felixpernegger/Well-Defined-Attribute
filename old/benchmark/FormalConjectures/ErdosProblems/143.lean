@@ -71,7 +71,10 @@ theorem erdos_143.parts.ii (A : Set ℝ) (h : WellSeparatedSet A) :
   sorry
 
 #well_defined_obligations erdos_143.parts.ii
-prove_well_defined erdos_143.parts.ii
+prove_well_defined erdos_143.parts.ii by
+  all_goals have hx : (1 : ℝ) < x := h.1 x.2
+  · linarith
+  · exact (mul_pos (by linarith) (Real.log_pos hx)).ne'
 
 -- TODO(firsching): add the two other conjectures.
 /-

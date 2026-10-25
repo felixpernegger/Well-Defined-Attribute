@@ -45,7 +45,10 @@ theorem erdos_982 (n : ℕ) (hn : 3 ≤ n) (p : Fin n → ℝ²) (hp : Function.
     ∃ (i : Fin n), { d : ℝ | ∃ j : Fin n, j ≠ i ∧ d = dist (p i) (p j) }.ncard ≥ n / 2 := by
   sorry
 
+-- intended truncation: `n / 2` is `⌊n / 2⌋`, as in the docstring. The set of distances is finite
+-- (proved).
 #well_defined_obligations erdos_982
-prove_well_defined erdos_982
+prove_well_defined erdos_982 by
+  all_goals try exact (Set.finite_range _).subset (by rintro _ ⟨j, -, rfl⟩; exact ⟨j, rfl⟩)
 
 end Erdos982

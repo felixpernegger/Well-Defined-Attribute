@@ -50,6 +50,7 @@ theorem erdos_972 : answer(sorry) ↔ ∀ α > 1, Irrational α → (primeSet α
   sorry
 
 #well_defined_obligations erdos_972
-prove_well_defined erdos_972
+prove_well_defined erdos_972 by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 end Erdos972

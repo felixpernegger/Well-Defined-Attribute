@@ -88,6 +88,8 @@ theorem erdos_1.variants.weaker : ∃ C > (0 : ℝ), ∀ (N : ℕ) (A : Finset �
       show (1 : ℝ) ≤ ↑A.card from by exact_mod_cast Nat.pos_of_ne_zero hc,
       show (1 : ℝ) ≤ (N : ℝ) from by exact_mod_cast Nat.pos_of_ne_zero hN]
 
+-- junk, benign: `A = ∅` gives `C * 2 ^ 0 / 0 = 0 < N`, true for `N ≠ 0`; the informal bound
+-- `N ≫ 2 ^ n / n` is about `n ≥ 1` anyway.
 #well_defined_obligations erdos_1.variants.weaker
 prove_well_defined erdos_1.variants.weaker
 

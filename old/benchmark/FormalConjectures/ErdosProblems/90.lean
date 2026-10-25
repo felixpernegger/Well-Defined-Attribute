@@ -115,7 +115,11 @@ theorem erdos_90.variants.polynomial_lower_bound :
   sorry
 
 #well_defined_obligations erdos_90.variants.polynomial_lower_bound
-prove_well_defined erdos_90.variants.polynomial_lower_bound
+prove_well_defined erdos_90.variants.polynomial_lower_bound by
+  all_goals wd_split
+  · obtain ⟨s, hs⟩ := Infinite.exists_subset_card_eq ℝ² n
+    exact ⟨_, s, hs, rfl⟩
+  · exact unitDistanceCounts_BddAbove n
 
 /--
 **Sawin's explicit exponent.** The constructive disproof can be realised with $c \ge 0.014114$
@@ -129,7 +133,11 @@ theorem erdos_90.variants.sawin_explicit :
   sorry
 
 #well_defined_obligations erdos_90.variants.sawin_explicit
-prove_well_defined erdos_90.variants.sawin_explicit
+prove_well_defined erdos_90.variants.sawin_explicit by
+  all_goals wd_split
+  · obtain ⟨s, hs⟩ := Infinite.exists_subset_card_eq ℝ² n
+    exact ⟨_, s, hs, rfl⟩
+  · exact unitDistanceCounts_BddAbove n
 
 /-- Sawin's explicit bound implies the qualitative polynomial lower bound, by taking
 $c = 0.014114$. -/
@@ -231,6 +239,10 @@ theorem sawin_totally_real_tower :
   sorry
 
 #well_defined_obligations sawin_totally_real_tower
-prove_well_defined sawin_totally_real_tower
+prove_well_defined sawin_totally_real_tower by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals first
+    | exact Module.rank_lt_aleph0 ℚ F
+    | exact Nat.cast_ne_zero.2 Module.finrank_pos.ne'
 
 end Erdos90

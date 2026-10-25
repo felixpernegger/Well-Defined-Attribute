@@ -77,8 +77,12 @@ theorem erdos_61.variants.erha89 :
       ∃ c > (0 : ℝ), IsErdosHajnalLowerBound H (fun n : ℕ => exp (c * sqrt (log n))) := by
   sorry
 
+-- junk, benign: `log 0` (needs `0 < n`) only at `n = 0`, while `IsErdosHajnalLowerBound` only
+-- uses `f n` for `n` large (`∀ᶠ n in atTop`).
 #well_defined_obligations erdos_61.variants.erha89
-prove_well_defined erdos_61.variants.erha89
+prove_well_defined erdos_61.variants.erha89 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 /--
 Bucić, Nguyen, Scott, and Seymour [BNSS23] improved this to
@@ -92,8 +96,12 @@ theorem erdos_61.variants.bnss23 :
       ∃ c > (0 : ℝ), IsErdosHajnalLowerBound H (fun n : ℕ => exp (c * sqrt (log n * log (log n)))) := by
   sorry
 
+-- junk, benign: `log 0`, `log (log 1)` and `√` of `log 2 * log (log 2) < 0` only at
+-- `n = 0, 1, 2`, while `IsErdosHajnalLowerBound` only uses `f n` for `n` large (`∀ᶠ n in atTop`).
 #well_defined_obligations erdos_61.variants.bnss23
-prove_well_defined erdos_61.variants.bnss23
+prove_well_defined erdos_61.variants.bnss23 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 /--
 Nguyen, Scott, and Seymour [NSS23] proved the conjecture for $H = P_5$, the path on five
@@ -109,7 +117,9 @@ theorem erdos_61.variants.p5 :
   sorry
 
 #well_defined_obligations erdos_61.variants.p5
-prove_well_defined erdos_61.variants.p5
+prove_well_defined erdos_61.variants.p5 by
+  all_goals wd_split
+  all_goals first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 /--
 Chudnovsky, Scott, Seymour, and Spirkl [CSSS23] proved the conjecture for $H = C_5$, the
@@ -125,6 +135,8 @@ theorem erdos_61.variants.c5 :
   sorry
 
 #well_defined_obligations erdos_61.variants.c5
-prove_well_defined erdos_61.variants.c5
+prove_well_defined erdos_61.variants.c5 by
+  all_goals wd_split
+  all_goals first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 end Erdos61

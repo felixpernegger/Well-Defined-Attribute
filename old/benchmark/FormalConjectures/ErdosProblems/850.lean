@@ -43,6 +43,8 @@ theorem erdos_850 :
       ∧ (x + 2).primeFactors = (y + 2).primeFactors := by
     sorry
 
+-- junk, benign: `primeFactors 0 = ∅ = primeFactors 1`, so `x = 0` (or `y = 0`) can only pair with
+-- `1`, and then `(0 + 1).primeFactors = ∅ ≠ {2} = (1 + 1).primeFactors`: no junk witness.
 #well_defined_obligations erdos_850
 prove_well_defined erdos_850
 

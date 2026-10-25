@@ -61,6 +61,11 @@ theorem erdos_469 :
   sorry
 
 #well_defined_obligations erdos_469
-prove_well_defined erdos_469
+prove_well_defined erdos_469 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals first
+    | exact (Nat.pos_of_dvd_of_pos ‹_ ∣ _› ‹0 < _›).ne'
+    | exact_mod_cast n.2.1.ne'
 
 end Erdos469

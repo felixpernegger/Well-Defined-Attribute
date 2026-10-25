@@ -50,6 +50,17 @@ theorem erdos_488 : answer(sorry) ↔ ∀ (A : Finset ℕ), A.Nonempty →
   sorry
 
 #well_defined_obligations erdos_488
-prove_well_defined erdos_488
+prove_well_defined erdos_488 by
+  all_goals
+    first
+      | (have : m ≠ 0 := by omega
+         exact_mod_cast this)
+      | (intro h0
+         have hn : n = 0 := by exact_mod_cast h0
+         subst hn
+         obtain ⟨a, ha⟩ := ‹A.Nonempty›
+         have h := WithBot.coe_le_coe.1 ((Finset.le_max ha).trans ‹A.max ≤ _›)
+         have : a = 0 := by omega
+         exact ‹0 ∉ A› (this ▸ ha))
 
 end Erdos488

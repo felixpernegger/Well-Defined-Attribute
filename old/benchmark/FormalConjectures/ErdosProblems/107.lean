@@ -59,7 +59,11 @@ theorem erdos_107 : answer(sorry) ↔ ∀ n ≥ 3, f n = 2^(n - 2) + 1 := by
   sorry
 
 #well_defined_obligations erdos_107
-prove_well_defined erdos_107
+prove_well_defined erdos_107 by
+  all_goals wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics
+  -- sorry: nonempty by the Erdős–Szekeres theorem (`nonempty_cardSet`, stated below).
+  all_goals sorry
 
 /-- For every $n ≥ 3$, there exists $N$ such that any $N$ points, no three on a line,
 contain a convex $n$-gon. -/
@@ -155,7 +159,9 @@ theorem ersz_bounds :
   sorry
 
 #well_defined_obligations ersz_bounds
-prove_well_defined ersz_bounds
+prove_well_defined ersz_bounds by
+  all_goals wd_split
+  all_goals first | exact nonempty_cardSet n ‹_› | wd_arith | wd_erdos | wd_lt_tactics
 
 /--
 Suk [Su17] proved

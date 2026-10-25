@@ -81,7 +81,12 @@ theorem erdos_619 : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_619
-prove_well_defined erdos_619
+prove_well_defined erdos_619 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  -- sorry: a maximal triangle-free supergraph `H` of `G` (finite `V`) has `ediam ≤ 2`: two
+  -- non-adjacent vertices have a common neighbour, otherwise their edge could be added.
+  all_goals sorry
 
 /-
 ## Partial results
@@ -113,7 +118,12 @@ theorem erdos_619.variants.h_three_le {V : Type*} [Fintype V]
   sorry
 
 #well_defined_obligations erdos_619.variants.h_three_le
-prove_well_defined erdos_619.variants.h_three_le
+prove_well_defined erdos_619.variants.h_three_le by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  -- sorry: a maximal triangle-free supergraph `H` of `G` (finite `V`) has `ediam ≤ 2`: two
+  -- non-adjacent vertices have a common neighbour, otherwise their edge could be added.
+  all_goals sorry
 
 /--
 Erdős, Gyárfás and Ruszinkó [EGR98]: $h_5(G) \leq \frac{n-1}{2}$ for every connected
@@ -126,7 +136,12 @@ theorem erdos_619.variants.h_five_le {V : Type*} [Fintype V]
   sorry
 
 #well_defined_obligations erdos_619.variants.h_five_le
-prove_well_defined erdos_619.variants.h_five_le
+prove_well_defined erdos_619.variants.h_five_le by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  -- sorry: a maximal triangle-free supergraph `H` of `G` (finite `V`) has `ediam ≤ 2`: two
+  -- non-adjacent vertices have a common neighbour, otherwise their edge could be added.
+  all_goals sorry
 
 /--
 Erdős, Gyárfás and Ruszinkó [EGR98]: there is a constant $c > 0$ such that for every
@@ -142,7 +157,12 @@ theorem erdos_619.variants.h_three_lower :
   sorry
 
 #well_defined_obligations erdos_619.variants.h_three_lower
-prove_well_defined erdos_619.variants.h_three_lower
+prove_well_defined erdos_619.variants.h_three_lower by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  -- sorry: a maximal triangle-free supergraph `H` of `G` (finite `V`) has `ediam ≤ 2`: two
+  -- non-adjacent vertices have a common neighbour, otherwise their edge could be added.
+  all_goals sorry
 
 /-
 ## Sanity checks

@@ -56,7 +56,17 @@ noncomputable def greedyUnitFractionRem (A : Set ℕ) (x : ℚ) (t : ℕ) : ℚ 
     | t + 1 => greedyUnitFractionRem (A \ {n}) rem t
 
 #well_defined_obligations greedyUnitFractionRem
-prove_well_defined greedyUnitFractionRem
+prove_well_defined greedyUnitFractionRem by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals
+    have hx : 0 < 1 / x := one_div_pos.2 (lt_of_not_ge ‹¬x ≤ 0›)
+    have hne : {n | n ∈ A ∧ 1 / x ≤ (n : ℚ)}.Nonempty := by
+      obtain ⟨n, hn, hlt⟩ := h_wd.exists_gt ⌈1 / x⌉₊
+      exact ⟨n, hn, (Nat.le_ceil _).trans (by exact_mod_cast hlt.le)⟩
+    first
+      | exact hne
+      | exact (lt_of_lt_of_le hx (Nat.sInf_mem hne).2).ne'
+      | exact h_wd.diff (Set.finite_singleton _)
 
 @[category test, AMS 5]
 theorem greedyUnitFractionRem_zero (n : ℕ) : greedyUnitFractionRem .univ (1 / n) 0 = 0 := by

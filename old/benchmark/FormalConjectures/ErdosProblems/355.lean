@@ -56,6 +56,8 @@ theorem erdos_355 :
       q ∈ {∑ a ∈ A', (1 / a : ℚ) | (A' : Finset ℕ) (_ : ↑A' ⊆ Set.range A)} := by
   sorry
 
+-- junk, benign: `IsLacunary` allows `A n = 0` for small `n`, whose term is the junk `1 / 0 = 0`;
+-- that is the same sum as leaving `0` out of `A'`.
 #well_defined_obligations erdos_355
 prove_well_defined erdos_355
 

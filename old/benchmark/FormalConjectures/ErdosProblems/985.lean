@@ -42,7 +42,12 @@ theorem erdos_985 : answer(sorry) ↔ ∀ᵉ (p : ℕ) (hp_prime : p.Prime) (hp_
   sorry
 
 #well_defined_obligations erdos_985
-prove_well_defined erdos_985
+prove_well_defined erdos_985 by
+  haveI := Fact.mk hp_prime
+  refine isOfFinOrder_iff_pow_eq_one.mpr ⟨p - 1, by have := hp_prime.two_le; omega,
+    ZMod.pow_card_sub_one_eq_one ?_⟩
+  rw [Ne, ZMod.natCast_eq_zero_iff]
+  exact fun h => absurd (Nat.le_of_dvd (Nat.Prime.pos ‹_›) h) (by omega)
 
 -- TODO: Artin conjectured that 2 is a primitive root for infinitely many primes $p$, which
 -- Hooley proved assuming the Generalised Riemann Hypothesis.
@@ -59,6 +64,9 @@ theorem erdos_985.variants.two_three_five_primitive_root :
        orderOf (5 : ZMod p) = p - 1)} := by
   sorry
 
+-- junk, benign: `orderOf (a : ZMod p)` is junk `0` only when `p ∣ a`, i.e. for `p ∈ {2, 3, 5}`
+-- (`2 = 0` in `ZMod 2`, …); then `0 ≠ p - 1`, so the junk makes no disjunct true, and finitely many
+-- primes do not affect whether the set is infinite.
 #well_defined_obligations erdos_985.variants.two_three_five_primitive_root
 prove_well_defined erdos_985.variants.two_three_five_primitive_root
 

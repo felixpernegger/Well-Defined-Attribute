@@ -85,7 +85,9 @@ theorem erdos_1190.variants.lt_one (m : ℕ) (hm : 1 ≤ m) (S : Finset ℕ) (a 
   sorry
 
 #well_defined_obligations erdos_1190.variants.lt_one
-prove_well_defined erdos_1190.variants.lt_one
+prove_well_defined erdos_1190.variants.lt_one by
+  intro x hx
+  exact Nat.cast_ne_zero.mpr (by have := hS x hx; omega)
 
 /--
 He could not even decide whether $\epsilon_m\to 0$ as $m\to \infty$.

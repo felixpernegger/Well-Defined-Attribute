@@ -90,8 +90,15 @@ theorem erdos_990 : answer(False) ↔
         C * Real.sqrt ((f.support.card : ℝ) * Real.log (M f)) := by
   sorry
 
+-- junk, benign: the root-argument predicate is checked for all `z`, and `Complex.arg` is junk at
+-- `z = 0` only, which is never a root since `f.coeff 0 ≠ 0`. The rest holds: `f ≠ 0`, and `M f ≥ 1`
+-- (`|a₀| + |a_d| ≥ 2 √(|a₀| |a_d|)`, or `M f = 1` for constant `f`), so `log (M f) ≥ 0`.
 #well_defined_obligations erdos_990
-prove_well_defined erdos_990
+prove_well_defined erdos_990 by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  all_goals try exact fun h => ‹f.coeff 0 ≠ 0› (by simp [h])
 
 /--
 Erdős and Turán [ErTu50] proved such an upper bound with $n$ replaced by $d$.
@@ -103,8 +110,14 @@ theorem erdos_990.variants.erdos_turan :
         C * Real.sqrt ((f.natDegree : ℝ) * Real.log (M f)) := by
   sorry
 
+-- junk, benign: as `erdos_990`, `Complex.arg` is junk only at `z = 0`, never a root of `f` since
+-- `f.coeff 0 ≠ 0`; `f ≠ 0` and `M f ≥ 1` hold.
 #well_defined_obligations erdos_990.variants.erdos_turan
-prove_well_defined erdos_990.variants.erdos_turan
+prove_well_defined erdos_990.variants.erdos_turan by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  all_goals try exact fun h => ‹f.coeff 0 ≠ 0› (by simp [h])
 
 /--
 Hayman [Ha72b] proved
@@ -122,8 +135,14 @@ theorem erdos_990.variants.hayman :
         (f.support.card : ℝ) - 1 := by
   sorry
 
+-- junk, benign: as `erdos_990`, `Complex.arg` is junk only at `z = 0`, never a root of `f` since
+-- `f.coeff 0 ≠ 0`; `f ≠ 0` holds (proved).
 #well_defined_obligations erdos_990.variants.hayman
-prove_well_defined erdos_990.variants.hayman
+prove_well_defined erdos_990.variants.hayman by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  all_goals try exact fun h => ‹f.coeff 0 ≠ 0› (by simp [h])
 
 /--
 An internal OpenAI model (see [APSSV26b]) has disproved the conjecture, constructing, for every

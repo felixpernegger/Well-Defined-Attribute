@@ -49,7 +49,9 @@ theorem erdos_242 (n : ℕ) (hn : 2 < n) :
   sorry
 
 #well_defined_obligations erdos_242
-prove_well_defined erdos_242
+prove_well_defined erdos_242 by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals (simp only [ne_eq, Nat.cast_eq_zero]; omega)
 
 /--
 Schinzel conjectured (see [Si56]) the generalisation that, for any fixed $a$, if $n$ is sufficiently

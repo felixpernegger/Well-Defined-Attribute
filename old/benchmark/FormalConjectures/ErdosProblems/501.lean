@@ -178,6 +178,8 @@ theorem erdos_501.variants.gladysz_size2 : answer(True) ↔
       ∃ X : Set ℝ, 2 ≤ X.ncard ∧ X.Pairwise (fun x y => x ∉ A y) := by
   sorry
 
+-- junk, benign: an infinite `X` has `ncard` junk `0`, but any infinite witness contains a
+-- 2-element witness with the same pairwise property (as `closed_size3`).
 #well_defined_obligations erdos_501.variants.gladysz_size2
 prove_well_defined erdos_501.variants.gladysz_size2
 

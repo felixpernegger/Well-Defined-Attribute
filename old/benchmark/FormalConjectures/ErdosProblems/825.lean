@@ -51,6 +51,8 @@ theorem erdos_825 :
         ∃ s ⊆ n.properDivisors, n = s.sum id := by
   sorry
 
+-- junk, self-refuting: `σ 1 n` and `n.properDivisors` are junk at `n = 0`, where the hypothesis
+-- `σ 1 n > C * n` reads `0 > 0`; so `n = 0` is excluded (and the first conjunct is vacuous there).
 #well_defined_obligations erdos_825
 prove_well_defined erdos_825
 
@@ -66,6 +68,8 @@ theorem erdos_825.variants.necessary_cond (C : ℝ) (hC : 0 < C)
     2 < C := by
   sorry
 
+-- junk, self-refuting: `σ 1 n` and `n.properDivisors` are junk at `n = 0`, where the hypothesis
+-- `σ 1 n > C * n` reads `0 > 0`; so `n = 0` is excluded.
 #well_defined_obligations erdos_825.variants.necessary_cond
 prove_well_defined erdos_825.variants.necessary_cond
 

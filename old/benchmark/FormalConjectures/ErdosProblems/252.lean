@@ -75,6 +75,8 @@ theorem erdos_252 :
     answer(sorry) ↔ ∀ k ≥ 1, Irrational (erdos_252_sum k) := by
   sorry
 
+-- junk, benign: `σ k 0 = 0` is junk, so the `n = 0` term is `0 / 0! = 0`, while the informal sum
+-- starts at `n = 1`. The series converges (`σ k n ≤ n ^ (k + 1)` against `n!`).
 #well_defined_obligations erdos_252
 prove_well_defined erdos_252
 
@@ -83,6 +85,7 @@ prove_well_defined erdos_252
 theorem erdos_252.variants.k_eq_zero : Irrational (erdos_252_sum 0) := by
   sorry
 
+-- junk, benign: as `erdos_252` (the junk `n = 0` term is `0`, the informal sum starts at `n = 1`).
 #well_defined_obligations erdos_252.variants.k_eq_zero
 prove_well_defined erdos_252.variants.k_eq_zero
 
@@ -91,6 +94,7 @@ prove_well_defined erdos_252.variants.k_eq_zero
 theorem erdos_252.variants.k_eq_one : Irrational (erdos_252_sum 1) := by
   sorry
 
+-- junk, benign: as `erdos_252` (the junk `n = 0` term is `0`, the informal sum starts at `n = 1`).
 #well_defined_obligations erdos_252.variants.k_eq_one
 prove_well_defined erdos_252.variants.k_eq_one
 
@@ -100,6 +104,7 @@ prove_well_defined erdos_252.variants.k_eq_one
 theorem erdos_252.variants.k_eq_two : Irrational (erdos_252_sum 2) := by
   sorry
 
+-- junk, benign: as `erdos_252` (the junk `n = 0` term is `0`, the informal sum starts at `n = 1`).
 #well_defined_obligations erdos_252.variants.k_eq_two
 prove_well_defined erdos_252.variants.k_eq_two
 
@@ -108,6 +113,7 @@ prove_well_defined erdos_252.variants.k_eq_two
 theorem erdos_252.variants.k_eq_three : Irrational (erdos_252_sum 3) := by
   sorry
 
+-- junk, benign: as `erdos_252` (the junk `n = 0` term is `0`, the informal sum starts at `n = 1`).
 #well_defined_obligations erdos_252.variants.k_eq_three
 prove_well_defined erdos_252.variants.k_eq_three
 
@@ -116,6 +122,7 @@ prove_well_defined erdos_252.variants.k_eq_three
 theorem erdos_252.variants.k_eq_four : Irrational (erdos_252_sum 4) := by
   sorry
 
+-- junk, benign: as `erdos_252` (the junk `n = 0` term is `0`, the informal sum starts at `n = 1`).
 #well_defined_obligations erdos_252.variants.k_eq_four
 prove_well_defined erdos_252.variants.k_eq_four
 
@@ -125,6 +132,7 @@ theorem erdos_252.variants.k_ge_five :
     answer(sorry) ↔ ∀ k ≥ 5, Irrational (erdos_252_sum k) := by
   sorry
 
+-- junk, benign: as `erdos_252` (the junk `n = 0` term is `0`, the informal sum starts at `n = 1`).
 #well_defined_obligations erdos_252.variants.k_ge_five
 prove_well_defined erdos_252.variants.k_ge_five
 
@@ -151,6 +159,7 @@ theorem erdos_252.variants.prime_tuples {k : ℕ} (hk : 4 ≤ k) (hp : ∀ (a : 
     Irrational (erdos_252_sum k) := by
   sorry
 
+-- junk, benign: as `erdos_252` (the junk `n = 0` term is `0`, the informal sum starts at `n = 1`).
 #well_defined_obligations erdos_252.variants.prime_tuples
 prove_well_defined erdos_252.variants.prime_tuples
 

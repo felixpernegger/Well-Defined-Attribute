@@ -62,6 +62,8 @@ theorem erdos_760 : answer(True) ↔
           (c * (m : ℝ) / Real.log (m : ℝ) ≤ (k : ℝ)) := by
   sorry
 
+-- junk, benign: `m / log m` is junk only for `χ(G) = m ≤ 1`, where the bound holds with `k = 0`
+-- (`c * m / log m = 0`), and the informal `≫` bound is about large `m` anyway.
 #well_defined_obligations erdos_760
 prove_well_defined erdos_760
 

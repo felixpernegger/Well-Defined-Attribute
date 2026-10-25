@@ -109,6 +109,15 @@ theorem erdos_206 : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_206
-prove_well_defined erdos_206
+prove_well_defined erdos_206 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals
+    simp only [ne_eq, Nat.cast_eq_zero]
+    first
+      | exact (‹∀ m ∈ _, 0 < m› _ ‹_›).ne'
+      | exact (‹IsUnderapprox _ _›.1 _ ‹_›).ne'
+      | (obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 ‹_ ∈ Finset.image _ _›
+         exact (‹∀ k, 0 < _› i).ne')
 
 end Erdos206

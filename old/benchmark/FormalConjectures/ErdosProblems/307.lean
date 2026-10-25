@@ -53,7 +53,10 @@ theorem erdos_307 : answer(sorry) ↔ ∃ P Q : Finset ℕ, (∀ p ∈ P, p.Prim
   sorry
 
 #well_defined_obligations erdos_307
-prove_well_defined erdos_307
+prove_well_defined erdos_307 by
+  all_goals
+    intro x hx
+    exact_mod_cast (‹∀ p ∈ _, Nat.Prime p› x hx).ne_zero
 
 /--
 Instead of asking for sets of primes, ask only that all elements in the sets be relatively coprime.
@@ -76,6 +79,9 @@ theorem erdos_307.variants.coprime : answer(True) ↔ ∃ P Q : Finset ℕ, 0 �
   use {1, 5}, {2, 3}
   norm_num +decide
 
+-- junk, benign: `0 ∉ P ∩ Q` allows `0` in one of the sets, with the junk term `0⁻¹ = 0`;
+-- pairwise coprimality then forces that set to be `{0, 1}`, which acts as `{1}`. The statement is
+-- an existence claim with the genuine witness `{1, 5}, {2, 3}`, so the junk does not matter.
 #well_defined_obligations erdos_307.variants.coprime
 prove_well_defined erdos_307.variants.coprime
 
@@ -89,7 +95,19 @@ theorem erdos_307.variants.coprime_one_notMem : answer(sorry) ↔ ∃ P Q : Fins
   sorry
 
 #well_defined_obligations erdos_307.variants.coprime_one_notMem
-prove_well_defined erdos_307.variants.coprime_one_notMem
+prove_well_defined erdos_307.variants.coprime_one_notMem by
+  all_goals
+    rename_i _ h1 hP hQ hPc
+    intro x hx hx0
+    have hx0' : x = 0 := by exact_mod_cast hx0
+    subst hx0'
+    first
+      | (obtain ⟨y, hy, hy0⟩ := Finset.exists_mem_ne hP 0
+         have := Nat.coprime_zero_left y |>.1 (hPc hx hy hy0.symm)
+         exact h1 (Finset.mem_union_left _ (this ▸ hy)))
+      | (obtain ⟨y, hy, hy0⟩ := Finset.exists_mem_ne hQ 0
+         have := Nat.coprime_zero_left y |>.1 (h hx hy hy0.symm)
+         exact h1 (Finset.mem_union_right _ (this ▸ hy)))
 
 /--
 A machine-checked **barrier** for Erdős 307 (Bonfioli, 2026): any solution with `Q` nonempty uses at
@@ -109,7 +127,10 @@ theorem erdos_307.barrier {P Q : Finset ℕ}
   sorry
 
 #well_defined_obligations erdos_307.barrier
-prove_well_defined erdos_307.barrier
+prove_well_defined erdos_307.barrier by
+  all_goals
+    intro x hx
+    exact_mod_cast (‹∀ p ∈ _, Nat.Prime p› x hx).ne_zero
 
 /--
 A stronger machine-checked **barrier** (Bonfioli, 2026), closing the 59-prime level: any solution of
@@ -128,6 +149,9 @@ theorem erdos_307.barrier_sixty {P Q : Finset ℕ}
   sorry
 
 #well_defined_obligations erdos_307.barrier_sixty
-prove_well_defined erdos_307.barrier_sixty
+prove_well_defined erdos_307.barrier_sixty by
+  all_goals
+    intro x hx
+    exact_mod_cast (‹∀ p ∈ _, Nat.Prime p› x hx).ne_zero
 
 end Erdos307

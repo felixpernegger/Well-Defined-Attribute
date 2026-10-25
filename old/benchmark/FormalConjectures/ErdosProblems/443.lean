@@ -60,8 +60,11 @@ theorem erdos_443.parts.i : answer(True) ↔
     ∀ s : ℕ, ∃ m n : ℕ, n < m ∧ s ≤ (A n ∩ A m).card := by
   sorry
 
+-- intended truncation: `A m` ranges over `k ∈ Icc 1 (m / 2)`, i.e. `1 ≤ k ≤ ⌊m / 2⌋`.
 #well_defined_obligations erdos_443.parts.i
-prove_well_defined erdos_443.parts.i
+prove_well_defined erdos_443.parts.i by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 /--
 Let $m,n\geq 1$. What is
@@ -80,7 +83,10 @@ theorem erdos_443.parts.ii : answer(True) ↔
       ((A n ∩ A m).card : ℝ) < ((m : ℝ) * n) ^ ε := by
   sorry
 
+-- intended truncation: as `erdos_443.parts.i` (`m / 2` is `⌊m / 2⌋`).
 #well_defined_obligations erdos_443.parts.ii
-prove_well_defined erdos_443.parts.ii
+prove_well_defined erdos_443.parts.ii by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 end Erdos443

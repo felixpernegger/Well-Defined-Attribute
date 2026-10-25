@@ -54,7 +54,11 @@ theorem erdos_1210 :
   sorry
 
 #well_defined_obligations erdos_1210
-prove_well_defined erdos_1210
+prove_well_defined erdos_1210 by
+  all_goals intro x hx
+  · exact sub_ne_zero.mpr (by
+      have := (‹∀ a ∈ A, 1 ≤ a ∧ a < n› x hx).2; exact_mod_cast this.ne')
+  · exact Nat.cast_ne_zero.mpr (Finset.mem_filter.mp hx).2.ne_zero
 
 /--
 In [Er80] he claims he "did not state this quite correctly" in [Er77c]. The problem in [Er77c] which
@@ -70,6 +74,10 @@ theorem erdos_1210.variants.er80_correction :
   sorry
 
 #well_defined_obligations erdos_1210.variants.er80_correction
-prove_well_defined erdos_1210.variants.er80_correction
+prove_well_defined erdos_1210.variants.er80_correction by
+  all_goals intro x hx
+  · exact sub_ne_zero.mpr (by
+      have := (Finset.mem_Ioc.mp (Finset.mem_filter.mp hx).1).1; exact_mod_cast this.ne')
+  · exact Nat.cast_ne_zero.mpr (Finset.mem_filter.mp hx).2.ne_zero
 
 end Erdos1210

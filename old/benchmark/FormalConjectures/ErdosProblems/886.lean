@@ -69,6 +69,8 @@ theorem erdos_886.variants.rosenfeld_infinite :
     Set.Infinite {n | 4 ≤ (Erdos886Divisors n (1/4) 16).card} := by
   sorry
 
+-- junk, benign: `Nat.divisors n` is junk only at `n = 0`, where `divisors 0 = ∅` keeps `0` out of
+-- the set; a single value does not affect whether the set is infinite.
 #well_defined_obligations erdos_886.variants.rosenfeld_infinite
 prove_well_defined erdos_886.variants.rosenfeld_infinite
 

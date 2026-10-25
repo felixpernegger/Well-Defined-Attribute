@@ -68,7 +68,12 @@ theorem erdos_395 : answer(True) ↔ ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 0 < n �
   sorry
 
 #well_defined_obligations erdos_395
-prove_well_defined erdos_395
+prove_well_defined erdos_395 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals
+    exact (Set.Finite.pi (t := fun _ => ({-1, 1} : Set ℤ)) fun _ => Set.toFinite _).subset
+      fun ε hε i _ => by simpa using hε.1 i
 
 /--
 Erdős originally asked [erdős_395](https://www.erdosproblems.com/395) with $\sqrt{2}$ replaced by
@@ -81,7 +86,12 @@ theorem erdos_395.variants.one : answer(False) ↔ ∃ c : ℝ, 0 < c ∧ ∀ n 
   sorry
 
 #well_defined_obligations erdos_395.variants.one
-prove_well_defined erdos_395.variants.one
+prove_well_defined erdos_395.variants.one by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals
+    exact (Set.Finite.pi (t := fun _ => ({-1, 1} : Set ℤ)) fun _ => Set.toFinite _).subset
+      fun ε hε i _ => by simpa using hε.1 i
 
 /--
 The bound of $1/n$ in [erdős_395](https://www.erdosproblems.com/395) is the best possible, as
@@ -93,6 +103,11 @@ theorem erdos_395.variants.sharp : ∃ C : ℝ, ∀ n : ℕ, 0 < n → ∃ z : F
   sorry
 
 #well_defined_obligations erdos_395.variants.sharp
-prove_well_defined erdos_395.variants.sharp
+prove_well_defined erdos_395.variants.sharp by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals
+    exact (Set.Finite.pi (t := fun _ => ({-1, 1} : Set ℤ)) fun _ => Set.toFinite _).subset
+      fun ε hε i _ => by simpa using hε.1 i
 
 end Erdos395

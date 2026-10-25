@@ -165,7 +165,14 @@ theorem erdos_357.variants.infinite_set_sum (A : ℕ → ℕ) (hA : StrictMono A
   sorry
 
 #well_defined_obligations erdos_357.variants.infinite_set_sum
-prove_well_defined erdos_357.variants.infinite_set_sum
+prove_well_defined erdos_357.variants.infinite_set_sum by
+  intro h0
+  have h0' : A i = 0 := by exact_mod_cast h0
+  have := hA (show ({i} : Finset ℕ) ∈ {J : Finset ℕ | (J : Set ℕ).OrdConnected} by
+      simp [Set.ordConnected_singleton])
+    (show (∅ : Finset ℕ) ∈ {J : Finset ℕ | (J : Set ℕ).OrdConnected} by
+      simp [Set.ordConnected_empty]) (by simp [h0'])
+  simp at this
 
 /-- Let $g(n)$ be the maximal $k$ such that there exist integers $1 \le a_1, \dotsc, a_k \le n$
 such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct. -/

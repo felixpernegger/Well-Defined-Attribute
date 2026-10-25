@@ -89,6 +89,9 @@ theorem erdos_1085.variants.lower_d4_lenz (hd : 4 ≤ d) :
     ∃ C : ℝ, ∀ n : ℕ, ↑(d / 2 - 1) / (2 * ↑(d / 2)) * n ^ 2 - C ≤ f d n := by
   sorry
 
+-- intended truncation: `d / 2` is `p = ⌊d / 2⌋` of the docstring (and `2 * (d / 2) ≠ 0` for
+-- `d ≥ 4`). In `f d n`, `⨆ (_ : s.card = n)` is `0 = ⊥` on `ℕ` when `s.card ≠ n` (overtagged
+-- `Nonempty`), and the outer `⨆` is bounded (`unitDistNum s ≤ n ^ 2`).
 #well_defined_obligations erdos_1085.variants.lower_d4_lenz
 prove_well_defined erdos_1085.variants.lower_d4_lenz
 

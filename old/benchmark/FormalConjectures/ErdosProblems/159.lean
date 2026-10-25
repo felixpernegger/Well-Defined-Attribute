@@ -54,7 +54,10 @@ theorem erdos_159 :
   sorry
 
 #well_defined_obligations erdos_159
-prove_well_defined erdos_159
+prove_well_defined erdos_159 by
+  intro h
+  have : n = 0 := by exact_mod_cast h
+  omega
 
 -- TODO: Add variants of the problem.
 

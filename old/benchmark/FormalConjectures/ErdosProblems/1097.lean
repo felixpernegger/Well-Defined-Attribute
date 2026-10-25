@@ -74,7 +74,12 @@ theorem erdos_1097 : answer(False) ↔ ∃ C > (0 : ℝ), ∀ (A : Finset ℤ),
   sorry
 
 #well_defined_obligations erdos_1097
-prove_well_defined erdos_1097
+prove_well_defined erdos_1097 by
+  apply Set.Finite.subset
+    (Finset.image (fun p : ℤ × ℤ => p.2 - p.1) (A ×ˢ A)).finite_toSet
+  rintro d ⟨-, a, ha, b, hb, -, -, hab, -⟩
+  exact Finset.mem_coe.mpr (Finset.mem_image.mpr
+    ⟨(a, b), Finset.mem_product.mpr ⟨ha, hb⟩, hab⟩)
 
 /--
 A weaker bound has been proven: there are always at most $n^2$ such values of $d$.
@@ -96,7 +101,12 @@ theorem erdos_1097.variants.weaker :
     _ = A.card ^ 2 := (sq _).symm
 
 #well_defined_obligations erdos_1097.variants.weaker
-prove_well_defined erdos_1097.variants.weaker
+prove_well_defined erdos_1097.variants.weaker by
+  apply Set.Finite.subset
+    (Finset.image (fun p : ℤ × ℤ => p.2 - p.1) (A ×ˢ A)).finite_toSet
+  rintro d ⟨-, a, ha, b, hb, -, -, hab, -⟩
+  exact Finset.mem_coe.mpr (Finset.mem_image.mpr
+    ⟨(a, b), Finset.mem_product.mpr ⟨ha, hb⟩, hab⟩)
 
 /--
 A trivial lower bound: for sufficiently large `n` there exist sets $A$ with $|A| = n$ that contain at least $\Omega(n)$

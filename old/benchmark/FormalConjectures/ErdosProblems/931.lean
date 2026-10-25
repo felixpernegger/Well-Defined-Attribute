@@ -49,7 +49,8 @@ theorem erdos_931 : answer(sorry) ↔ ∀ᵉ (k₁ : ℕ) (k₂ ≥ 3), k₂ ≤
   sorry
 
 #well_defined_obligations erdos_931
-prove_well_defined erdos_931
+prove_well_defined erdos_931 by
+  all_goals exact Finset.prod_ne_zero_iff.mpr fun i hi => by simp at hi; omega
 
 /--
 Erdős thought perhaps if the two products have the same factors then
@@ -64,7 +65,8 @@ theorem erdos_931.variants.additional_condition : answer(sorry) ↔ ∀ᵉ (k₁
   sorry
 
 #well_defined_obligations erdos_931.variants.additional_condition
-prove_well_defined erdos_931.variants.additional_condition
+prove_well_defined erdos_931.variants.additional_condition by
+  all_goals exact Finset.prod_ne_zero_iff.mpr fun i hi => by simp at hi; omega
 
 /--
 In fact there exist counterexamples, like this one found by AlphaProof.
@@ -78,7 +80,8 @@ theorem erdos_931.variants.additional_condition_nonempty : ∃ (k₁ k₂ : ℕ)
   sorry
 
 #well_defined_obligations erdos_931.variants.additional_condition_nonempty
-prove_well_defined erdos_931.variants.additional_condition_nonempty
+prove_well_defined erdos_931.variants.additional_condition_nonempty by
+  all_goals exact Finset.prod_ne_zero_iff.mpr fun i hi => by simp at hi; omega
 
 /--
 Erdős was unable to prove that if the two products have the same factors
@@ -92,6 +95,7 @@ theorem erdos_931.variants.exists_prime (k₁ k₂ n₁ n₂ : ℕ) (h₁ : k₂
   sorry
 
 #well_defined_obligations erdos_931.variants.exists_prime
-prove_well_defined erdos_931.variants.exists_prime
+prove_well_defined erdos_931.variants.exists_prime by
+  all_goals exact Finset.prod_ne_zero_iff.mpr fun i hi => by simp at hi; omega
 
 end Erdos931

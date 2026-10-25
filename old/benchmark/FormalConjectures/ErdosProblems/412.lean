@@ -46,6 +46,25 @@ theorem erdos_412 : answer(sorry) ↔ ∀ᵉ (m ≥ 2) (n ≥ 2), ∃ i j, (σ 1
   sorry
 
 #well_defined_obligations erdos_412
-prove_well_defined erdos_412
+prove_well_defined erdos_412 by
+  all_goals
+    have hσ : ∀ x, 1 < x → x + 1 ≤ σ 1 x := fun x hx => by
+      rw [ArithmeticFunction.sigma_one_apply, Nat.sum_divisors_eq_sum_properDivisors_add_self]
+      have := Finset.single_le_sum (f := fun d => d) (fun _ _ => Nat.zero_le _)
+        (Nat.one_mem_properDivisors_iff_one_lt.2 hx)
+      omega
+    have key : ∀ x, 2 ≤ x → ∀ j, 2 ≤ (⇑(σ 1))^[j] x := fun x hx j => by
+      induction j with
+      | zero => simpa using hx
+      | succ j ih =>
+        rw [Function.iterate_succ_apply']
+        have := hσ _ ih
+        omega
+    intro k _
+    refine ⟨by simp, ?_⟩
+    simp only [WellDefined.rawIterate]
+    first
+      | (have := key m ‹m ≥ 2› k; omega)
+      | (have := key n ‹n ≥ 2› k; omega)
 
 end Erdos412

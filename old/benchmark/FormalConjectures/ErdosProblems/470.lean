@@ -63,8 +63,18 @@ Are there infinitely many primitive weird numbers?
 theorem erdos_470.parts.ii : answer(sorry) ↔ Set.Infinite PrimitiveWeird := by
   sorry
 
+-- junk, benign (overtagging): `Nat.Weird` is tagged `n ≠ 0`, but `Weird 0` is false (`0` is not
+-- abundant), not junk; so `0` is not primitive weird, as intended.
 #well_defined_obligations erdos_470.parts.ii
-prove_well_defined erdos_470.parts.ii
+prove_well_defined erdos_470.parts.ii by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try exact (Nat.pos_of_mem_properDivisors ‹_›).ne'
+  all_goals try
+    intro h0
+    subst h0
+    have := ‹Nat.Weird 0›.1
+    simp [Nat.Abundant] at this
 
 /--
 Benkoski and Erdős [BeEr74](https://mathscinet.ams.org/mathscinet/relay-station?mr=347726) proved

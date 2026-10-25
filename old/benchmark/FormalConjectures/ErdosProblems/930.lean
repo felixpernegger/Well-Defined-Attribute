@@ -88,7 +88,8 @@ theorem erdos_930.variants.consecutive_strong :
   sorry
 
 #well_defined_obligations erdos_930.variants.consecutive_strong
-prove_well_defined erdos_930.variants.consecutive_strong
+prove_well_defined erdos_930.variants.consecutive_strong by
+  exact Finset.prod_ne_zero_iff.mpr fun i hi => by simp at hi; omega
 
 /--
 Erdos and Selfridge [ErSe75] proved that the product of

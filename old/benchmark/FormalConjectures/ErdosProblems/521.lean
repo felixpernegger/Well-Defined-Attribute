@@ -96,7 +96,19 @@ Star Fleet Math.
 theorem erdos_521 : answer(False) ↔ Claim := by
   sorry
 
+-- junk, benign: `realRootCount ω n / log n` is junk only at `n = 0, 1`, inside `Tendsto … atTop`.
 #well_defined_obligations erdos_521
-prove_well_defined erdos_521
+prove_well_defined erdos_521 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try
+    rw [Algebra.algebraMap_self, Polynomial.map_id]
+    intro h
+    have := congrArg (Polynomial.coeff · 0) h
+    simp [littlewoodPolynomial, Polynomial.coeff_monomial, sign] at this
+    split_ifs at this <;> norm_num at this
+  all_goals try
+    constructor
+    simp [fairCoin, ENNReal.inv_two_add_inv_two]
 
 end Erdos521

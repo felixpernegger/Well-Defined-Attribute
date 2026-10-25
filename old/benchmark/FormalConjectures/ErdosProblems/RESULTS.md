@@ -7,50 +7,56 @@ declarations tagged `category research …` or `textbook`, 1889 of them, plus 9 
 definitions certified on their own: 1898 checks. See `old/benchmark/README.md` for the setup;
 `status.tsv` is the last run (per file), `triage.tsv` lists every unsolved obligation.
 
-**820 of the 1898 checks succeed** (39 of them with a `sorry` for an evidently true side
-condition), **1078 fail**. As agreed, the triage is prioritized: every failure that is not
-asymptotic and has an obligation without hypotheses in context (priority 1, 46 files) is triaged
-completely, plus a random 10% sample of the other non-asymptotic failures (40 theorems). 80 failing
-statements carry a triage comment; **998 are untriaged** (647 asymptotic, 351 not).
+**1008 of the 1898 checks succeed** (72 of them with a `sorry` for an evidently true side
+condition), **890 fail**. Every non-asymptotic failure is triaged: first those with an obligation
+without hypotheses in context (priority 1, 46 files) and a random 10% sample of the rest (40
+theorems), then the remaining 351 (by three subagents, 2026-10-25, each verdict with a comment or a
+proof; the JUNK verdicts rechecked by hand). 243 failing statements carry a triage comment; **the
+647 untriaged ones are all asymptotic**.
 
-**No triaged statement is false or vacuous because of junk.** Three statement groups are weaker
-than intended or true only by junk:
+**No triaged statement is shown false by junk.** Six statement groups are weaker or stronger than
+intended, or true only by junk:
 
 | Problem | What | |
 |---|---|---|
 | `lambert_series_eq_num_divisor_sum` (1049) | `∑' 1/(t^n - 1) = ∑' d(n)/t^n` for every `t : ℚ`; the Lambert series identity needs `|t| > 1` (the problem has `t > 1`). For `|t| ≤ 1` it still holds, only by junk: both series diverge (`tsum = 0`), or the terms are `1/0 = 0`. A hypothesis is missing. | missing hypothesis |
+| `erdos_312` (open) | `a : Fin n → ℕ` allows `a i = 0` with `(0 : ℝ)⁻¹ = 0`. Padding a multiset with zeros changes no (sub)sum, so `n ≥ N₀` ("sufficiently large") is vacuous: the statement claims the bound for *every* finite multiset with `∑ 1/a > K`, a stronger claim, which may change the answer. Needs `∀ i, 0 < a i`. | missing hypothesis† |
+| `erdos_321.variants.lower` | `k ≤ log^[k] N` does not force the intermediate iterates to be `> 1` (`upper` asks for that): `log x = log |x|`, so e.g. `k = 7`, `log^[3] N ∈ (e, e^(1+e^-1097))` gives `log^[6] N < -1097`, `log^[7] N ≈ 7.0003`. Then a factor of the product is negative and the bound holds trivially. | missing hypothesis† |
+| `erdos_1051` | `GrowthCondition a := liminf (a n ^ (1/2^n)) > 1` in `ℝ`: for `a n ^ (1/2^n) → ∞` the `liminf` is junk `0`, so the fastest sequences (informally `liminf = ∞ > 1`, e.g. `a n = 2^(n 2^n)`) are excluded; only `rapid_growth` covers them. | weaker than intended† |
 | `erdos_195.variants.leq_5_bound`, `leq_4_bound` | `5 ≥ sSup S`: `sSup S = 0` for an unbounded `S ⊆ ℕ`, so the statement does not imply that `S` is bounded, which the informal bound says. (`S` is bounded, so it is true either way.) | weaker than intended† |
 | `erdos_503` and 4 variants | maxima of `A.ncard` over isosceles sets: an infinite isosceles set would count as `0`, so the statements do not rule them out. (They do not exist.) | weaker than intended† |
 
-† the junk fact used (`sSup` of an unbounded `S ⊆ ℕ` is `0`; `ncard` of an infinite set is `0`)
-checked in Lean.
+† the junk fact used (`sSup` of an unbounded `S ⊆ ℕ` is `0`; `ncard` of an infinite set is `0`;
+`(0 : ℝ)⁻¹ = 0`; `log (-x) = log x`; `¬ GrowthCondition (2 ^ (n * 2 ^ n))`) checked in Lean.
 
 ## Summary
 
 | Outcome | Statements |
 |---|---|
 | certified by `wd_discharger` alone (`wd_unfold`, `grind`) | 612 |
-| certified with the named tactics of `old/WellDefinedBenchmark.lean` (`wd_lt_tactics`, `wd_erdos`, `wd_arith`, `wd_free_bot`) | 158 |
-| certified with a hand proof | 11 |
-| certified with a `sorry` (evidently true side condition, reason in the file) | 39 |
-| **certified in total** | **820** |
-| `junk, benign`: junk only at degenerate values or coinciding with the intended value | 59 |
-| `JUNK, weaker than intended` / `missing hypothesis` (table above) | 8 |
-| `self-guarding` (incl. one in the conclusion) | 5 |
-| `junk, self-refuting`: the junk value falsifies the hypothesis containing it | 3 |
-| `intended truncation`: `ℕ` division meant as floor | 3 |
-| `junk, benign (overtagging)`, `junk, degenerate` | 2 |
+| certified with the named tactics of `old/WellDefinedBenchmark.lean` (`wd_lt_tactics`, `wd_erdos`, `wd_arith`, `wd_free_bot`, `wd_leaves`, `wd_split`) | 180 |
+| certified with a hand proof (often after the named tactics) | 144 |
+| certified with a `sorry` (evidently true side condition, reason in the file) | 72 |
+| **certified in total** | **1008** |
+| `junk, benign`: junk only at degenerate values or coinciding with the intended value | 162 |
+| `intended truncation`: `ℕ` division meant as floor | 37 |
+| `junk, self-refuting`: the junk value falsifies the hypothesis containing it | 22 |
+| `JUNK, weaker than intended` / `missing hypothesis` (table above) | 11 |
+| `self-guarding` (incl. one in the conclusion) | 7 |
+| `junk, benign (overtagging)` | 3 |
+| `junk, degenerate` | 1 |
 | untriaged, asymptotic statement (`atTop`, `Tendsto`, `=O`, `≪`, `limsup`, `∀ᶠ`, density) | 647 |
-| untriaged, other | 351 |
-| **failing in total** | **1078** |
+| **failing in total** | **890** |
 
-The sample of the other non-asymptotic failures (40 theorems) found 19 statements whose
-obligations are true but missed by the discharger (13 now proved, 6 with a `sorry`), 11 benign
-junk instances, 4 intended truncations, 2 self-guarding and 2 self-refuting ones, one overtagging
-and one degenerate case, and no misformalization. Asymptotic statements were neither triaged nor
-sampled. "Asymptotic" is a syntactic label (`benchmark.py buckets`): the statement's text contains
-`atTop`, `Tendsto`, `=O`, `≪`, `limsup`, `∀ᶠ` or "density"; it is not checked that the failing
-obligations lie inside the limit. Of the 647, only 135 fail solely on obligations of the shape
+The last 351 non-asymptotic failures: 155 had true obligations missed by the discharger, now proved
+(22 with the named tactics alone), 33 more with a `sorry`; 103 benign junk instances, 34 intended
+truncations, 19 self-refuting, 2 self-guarding, 2 overtagging, and the three new JUNK findings
+(312, 321, 1051). No misformalization, nothing unresolved. Asymptotic statements were neither
+triaged nor sampled. "Asymptotic" is a syntactic label (`benchmark.py buckets`): the statement's
+text before `:=` contains `atTop`, `Tendsto`, `=O`, `≪`, `limsup`, `∀ᶠ` or "density"; it is not
+checked that the failing obligations lie inside the limit. It misses limits inside definitions or
+`let`s (392, 416, 507, 785, 945, 1026, 1145; also 5, 61, 160 have junk only under `atTop`), which
+were triaged as non-asymptotic. Of the 647, only 135 fail solely on obligations of the shape
 `≠ 0`, `0 < …`, `≤` (typically junk at small `n`, which a limit cannot see); 405 have an obligation
 behind a local definition, not inspected.
 
@@ -80,7 +86,10 @@ behind a local definition, not inspected.
    (Erdős 28: `limsup` in `ℕ∞`). They are total on these types now
    (`old/Questionable/Overtagging.md`).
 4. **Overtagging left:** `⨆`/`sSup` on `ℕ` still require `Nonempty` (`⨆ ∅ = 0 = ⊥` is
-   meaningful, 647, 1084); `girth` requires `¬IsAcyclic` (`⊤` for forests is the convention, 108).
+   meaningful, 647, 1084, 1085); `girth` requires `¬IsAcyclic` (`⊤` for forests is the convention,
+   108, 705); `Nat.Weird` (and `Abundant`, `Deficient`) require `n ≠ 0`, but `Weird 0` is simply
+   false (470). `ℕ` division is tagged `d ∣ n`; all 37 `intended truncation` verdicts (`n / 2`,
+   `n^2 / 4`, `m / 2`) come from it.
 5. **Named tactics** (`old/WellDefinedBenchmark.lean`, called explicitly in
    `prove_well_defined … by`; `wd_discharger` itself stays `wd_unfold` and `grind`): `wd_erdos` for
    clique and independence numbers of finite graphs, `Nat.nth Nat.Prime`, densities relative to
@@ -97,11 +106,38 @@ behind a local definition, not inspected.
 8. **`Fin` numerals wrap**: `1 : Fin (k + 1)` is `0` for `k = 0` (306), harmless there.
 9. **Names with `'`**: the failure regexes of the scripts truncated `erdos_158.variants.isSidon'`,
    which was counted as certified (821 instead of 820); fixed.
+10. **Functions under binders are checked everywhere.** A lambda passed to `f '' s`, `Set.InjOn f s`,
+    `Finset.image f s`, `countP` or a `do` coercion must be well defined at every argument, not
+    only at members of `s` (321 `R`, 538 `maxMass`, 443, 945 `τ` at `0`, 990 `arg` at `0`, 316).
+    Likewise `ncard` in a set-builder is checked before a `Finite` conjunct that follows it (74).
+11. **`answer(sorry)` placeholders** produce obligations about `sorry` (857, `sorry k n ≠ 0`).
+12. **Certificate timeout (1048 `diam_gt_two_sub_sq`).** Once a `by` block closes the remaining
+    goals, building the certificate from the discharger's proofs exceeds the heartbeat limit, even
+    with `by all_goals sorry` and at 400000 heartbeats; without `by` it fails normally. Workaround
+    (`-- tool:`): `set_option well_defined.autoDischarge false in`, all 6 obligations by hand.
+13. **Tactic pitfalls.** `wd_split` turns `Module.rank … < ℵ₀` into `≤ ∧ ¬≥`, which
+    `wd_lt_tactics` then misses (209), and acts only on the main goal (use
+    `all_goals try wd_split`). Elaboration errors of `have h := term` or postponed `‹_›`
+    alternatives are logged, not thrown, so `first | …` does not fall through. A continuation line
+    starting with `(` at column 4 inside `prove_well_defined … by` ends the command.
+14. **Candidates for named tactics** (side conditions proved by hand several times): `↑x ≠ 0` /
+    `0 < ↑x` from `2 ≤ n`, `x ∈ s ⊆ Icc 1 N`, primality, `StrictMono` with positive start or
+    `IsCycle` (46, 57, 65, 206, 242, 283, 287, 307, 313, 319, 377); `Nonempty`/`BddAbove` of
+    `sSup {#A | A ⊆ Icc 1 N, …}` via `∅`/`⊥` witnesses and `card_le_card` (56, 90, 150, 272, 321,
+    650); finiteness of subsets of finite sets and of sign-vector sets (395, 498, 757, 847);
+    `∏ i ∈ Icc a b, (n + i) ≠ 0` without a cast (930, 931); `Irreducible.ne_zero`,
+    `Polynomial.map_monic_ne_zero` (978, 1041); `(completeGraph (Fin r)).Free ⊥` for variable
+    `r ≥ 2` (1079); `¬IsAcyclic` from `chromaticNumber ≥ 3` (751).
 
 ## Sorries
 
-39 certified statements use `-- sorry:` for side conditions that are evidently true but not
-short: summability of series (`φ n / 2^n`, `1 / fib (2^k)`, Lambert-type series), finiteness
-(interval representations, components of polynomial sublevel sets, critical edge sets), existence
-(maximal Sidon sets, Dirichlet primes, `Nat.nth` of infinite sets) and Neumann's lemma for coset
-covers (274). Each has its reason next to it.
+72 certified statements use `-- sorry:` for side conditions that are evidently true but not
+short: summability of series (`φ n / 2^n`, `1 / fib (2^k)`, Lambert-type series, `1 / (p log p)`
+over primitive sets (164), irrationality-sequence series (258, 263, 264, 269, 270)), finiteness
+(interval representations, components of polynomial sublevel sets, critical edge sets, supports of
+cycle-length sums (65), Frobenius/Schur unrepresentable sets (434), circles through 3 points (506),
+totient fibres (821)), existence (maximal Sidon sets, Dirichlet primes, `Nat.nth` of infinite sets,
+Erdős–Szekeres (107), injective colourings (160), multicolour Ramsey (183), maximal triangle-free
+supergraphs (619), greedy list colourings (753), Jacobsthal's bound (970), hypergraphs without
+`k`-matchings (1020), `k!` in the set of 1063) and Neumann's lemma for coset covers (274). Each has
+its reason next to it.

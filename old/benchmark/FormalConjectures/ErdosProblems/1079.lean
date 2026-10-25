@@ -66,7 +66,12 @@ theorem erdos_1079 : answer(True) ↔ ∀ r : ℕ, 4 ≤ r → ∃ c : ℝ, 0 < 
   sorry
 
 #well_defined_obligations erdos_1079
-prove_well_defined erdos_1079
+prove_well_defined erdos_1079 by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals
+    apply SimpleGraph.free_bot
+    rw [ne_eq, ← SimpleGraph.edgeSet_eq_empty, ← ne_eq, ← Set.nonempty_iff_ne_empty]
+    exact ⟨s(⟨0, by omega⟩, ⟨1, by omega⟩), by simp⟩
 
 /--
 Bondy's strengthening [Bo83b]: if $G$ has more than $\mathrm{ex}(n;K_r)$ edges then some vertex
@@ -84,6 +89,11 @@ theorem erdos_1079.variants.bondy (r n : ℕ) (hr : 4 ≤ r) (G : SimpleGraph (F
   sorry
 
 #well_defined_obligations erdos_1079.variants.bondy
-prove_well_defined erdos_1079.variants.bondy
+prove_well_defined erdos_1079.variants.bondy by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals
+    apply SimpleGraph.free_bot
+    rw [ne_eq, ← SimpleGraph.edgeSet_eq_empty, ← ne_eq, ← Set.nonempty_iff_ne_empty]
+    exact ⟨s(⟨0, by omega⟩, ⟨1, by omega⟩), by simp⟩
 
 end Erdos1079

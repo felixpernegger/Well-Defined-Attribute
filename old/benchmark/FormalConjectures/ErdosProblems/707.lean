@@ -179,6 +179,8 @@ theorem erdos_707.variants.perfect_difference_set_size_bound (B : Set ℕ) (n : 
   linarith [h_sq_le, h_mul_eq, h_off_le]
   have := Set.Infinite.ncard hfin; omega
 
+-- junk, benign: `B` is finite for `n ≥ 1` (`ZMod n` is finite); only for the degenerate `n = 0`
+-- (`ZMod 0 = ℤ`) can `B` be infinite, with `ncard` junk `0`. The statement is proved.
 #well_defined_obligations erdos_707.variants.perfect_difference_set_size_bound
 prove_well_defined erdos_707.variants.perfect_difference_set_size_bound
 
@@ -192,7 +194,16 @@ theorem erdos_707.variants.singer_construction (p : ℕ) (hp : IsPrimePow p) :
   sorry
 
 #well_defined_obligations erdos_707.variants.singer_construction
-prove_well_defined erdos_707.variants.singer_construction
+prove_well_defined erdos_707.variants.singer_construction by
+  have : NeZero (p ^ 2 + p + 1) := ⟨by positivity⟩
+  have hoff : B.offDiag.Finite :=
+    (h.image_eq ▸ Set.toFinite _ : ((fun x : ℕ × ℕ => (x.1 - x.2 : ZMod (p ^ 2 + p + 1))) ''
+      B.offDiag).Finite).of_finite_image h.injOn
+  by_contra hinf
+  apply hinf
+  refine (hoff.image Prod.fst).subset fun b hb => ?_
+  obtain ⟨b', hb', hne⟩ := ((show B.Infinite from hinf).sdiff (Set.finite_singleton b)).nonempty
+  exact ⟨(b, b'), ⟨hb, hb', fun h => hne (Set.mem_singleton_iff.2 h.symm)⟩, rfl⟩
 
 /-  ## Examples and special cases -/
 

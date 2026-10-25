@@ -44,6 +44,8 @@ theorem erdos_64 :
             k ≥ 2 ∧ c.IsCycle ∧ c.length = 2^k := by
   sorry
 
+-- junk, self-refuting: `minDegree` of a graph on an empty `V` is junk `0`, so `G.minDegree ≥ 3`
+-- excludes `V = ∅`.
 #well_defined_obligations erdos_64
 prove_well_defined erdos_64
 

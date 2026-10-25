@@ -78,6 +78,8 @@ A case where we can easily calculate the density of `DivisorSumSet t` is that of
 lemma erdos_859.variants.trivial_case : DivisorSumSet 0 = Set.univ := by
   simp [DivisorSumSet, Exists.intro ∅]
 
+-- junk, benign: `Nat.divisors 0 = ∅`, so `0 ∈ DivisorSumSet 0` (via `s = ∅`) by junk; for `t = 0`
+-- every `n` is in the set anyway, so the statement is as intended.
 #well_defined_obligations erdos_859.variants.trivial_case
 prove_well_defined erdos_859.variants.trivial_case
 

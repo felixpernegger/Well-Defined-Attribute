@@ -54,7 +54,13 @@ theorem erdos_1056 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_1056
-prove_well_defined erdos_1056
+prove_well_defined erdos_1056 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  all_goals have := (‹Fin k›).isLt
+  all_goals try simp only [Fin.val_castSucc, Fin.val_one',
+    Nat.one_mod_eq_one.mpr (show k + 1 ≠ 1 by omega)]
+  all_goals omega
 
 /--
 This is problem A15 in Guy's collection [Gu04], where he reports that in a letter in 1979

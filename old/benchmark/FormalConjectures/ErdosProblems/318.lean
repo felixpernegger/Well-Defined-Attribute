@@ -132,6 +132,8 @@ theorem erdos_318.variants.contain_single_even {A : Set ℕ} (hA : A.Infinite)
     (hA' : {n | n ∈ A \ {0} ∧ Even n}.ncard = 1) : ¬ P₁ A := by
   sorry
 
+-- junk, self-refuting: `ncard` of an infinite set is `0 ≠ 1`, so `hA'` is false whenever the set of
+-- even elements is infinite.
 #well_defined_obligations erdos_318.variants.contain_single_even
 prove_well_defined erdos_318.variants.contain_single_even
 

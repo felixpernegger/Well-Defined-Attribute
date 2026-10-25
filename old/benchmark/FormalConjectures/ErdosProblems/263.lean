@@ -76,7 +76,14 @@ theorem erdos_263.parts.i : answer(sorry) ↔ IsIrrationalitySequence (fun n : �
   sorry
 
 #well_defined_obligations erdos_263.parts.i
-prove_well_defined erdos_263.parts.i
+prove_well_defined erdos_263.parts.i by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals first
+    | exact Nat.cast_ne_zero.2 (‹∀ n, _ > 0› _).ne'
+    | exact Nat.cast_ne_zero.2 (‹(∀ n, _ > 0) ∧ _›.1 _).ne'
+    -- sorry: `b n ~ 2 ^ 2 ^ n` (the ratio tends to `1`), so eventually `1 / b n ≤ 2 / 2 ^ 2 ^ n`.
+    | sorry
 
 /--
 Must every irrationality sequence $a_n$ in the above sense

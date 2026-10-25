@@ -62,7 +62,12 @@ theorem erdos_498 : answer(True) ↔
         (∑ i, (ε i : ℂ) * z i) ∈ Metric.ball c 1}.ncard ≤ n.choose (n / 2) := by
   sorry
 
+-- intended truncation: `n.choose (n / 2)` is the central binomial coefficient `C(n, ⌊n / 2⌋)`.
 #well_defined_obligations erdos_498
-prove_well_defined erdos_498
+prove_well_defined erdos_498 by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try
+    exact (Set.Finite.pi (t := fun _ => ({-1, 1} : Set ℤ)) fun _ => Set.toFinite _).subset
+      fun ε hε i _ => by simpa using hε.1 i
 
 end Erdos498

@@ -78,6 +78,8 @@ theorem erdos_220 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_220
-prove_well_defined erdos_220
+prove_well_defined erdos_220 by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  exact Finset.pairwise_sort _ _
 
 end Erdos220

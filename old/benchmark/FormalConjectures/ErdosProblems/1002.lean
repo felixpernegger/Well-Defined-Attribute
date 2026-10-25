@@ -75,6 +75,8 @@ theorem erdos_1002.variants.kesten :
         atTop (𝓝 (g c)) := by
   sorry
 
+-- junk, benign: `1 / log n` is junk only for `n ≤ 1`, inside `Tendsto … atTop`. The rest holds:
+-- `1 / (1 + t ^ 2)` is integrable on `ℝ`, and the set lies in `[0, 1]²`, of finite measure.
 #well_defined_obligations erdos_1002.variants.kesten
 prove_well_defined erdos_1002.variants.kesten
 

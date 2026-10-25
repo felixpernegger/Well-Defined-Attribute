@@ -57,7 +57,17 @@ theorem erdos_364.variants.strong :
   sorry
 
 #well_defined_obligations erdos_364.variants.strong
-prove_well_defined erdos_364.variants.strong
+prove_well_defined erdos_364.variants.strong by
+  all_goals
+    have hinf : (Set.ofPred Powerful).Infinite :=
+      Set.infinite_of_injective_forall_mem (f := fun n : ℕ => n ^ 2)
+        (Nat.pow_left_injective (by decide)) fun n => by
+          simp only [Set.mem_ofPred_eq]
+          intro p hp
+          exact pow_dvd_pow_of_dvd ((Nat.prime_of_mem_primeFactors hp).dvd_of_dvd_pow
+            (Nat.dvd_of_mem_primeFactors hp)) 2
+    rw [hinf.encard_eq]
+    exact ENat.natCast_lt_top _
 
 /--
 There is no quadruple of powerful numbers, since at least one of the four numbers must be

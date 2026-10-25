@@ -117,6 +117,8 @@ theorem plesnik_bound (G : SimpleGraph V) [DecidableRel G.Adj] (hG : IsDiameter2
     (G.edgeFinset.card : ℝ) < 3 * (Fintype.card V : ℝ) * ((Fintype.card V : ℝ) - 1) / 8 := by
   sorry
 
+-- junk, benign: as `erdos_742`: `diam` is junk `0` for disconnected graphs, which `G.diam = 2`
+-- excludes, and `(G.deleteEdges {e}).diam ≠ 2` holds for a disconnecting deletion, as intended.
 #well_defined_obligations plesnik_bound
 prove_well_defined plesnik_bound
 
@@ -129,6 +131,7 @@ theorem fan_bound (G : SimpleGraph V) [DecidableRel G.Adj]
     G.edgeFinset.card ≤ (Fintype.card V) ^ 2 / 4 := by
   sorry
 
+-- intended truncation: `card V ^ 2 / 4` is `⌊n² / 4⌋`. `diam` junk: as `erdos_742` (harmless).
 #well_defined_obligations fan_bound
 prove_well_defined fan_bound
 
@@ -145,6 +148,7 @@ theorem furedi_bound : ∃ n₀ : ℕ, ∀ (V : Type*) [Fintype V] [DecidableEq 
       G.edgeFinset.card ≤ (Fintype.card V) ^ 2 / 4 := by
   sorry
 
+-- intended truncation: `card V ^ 2 / 4` is `⌊n² / 4⌋`. `diam` junk: as `erdos_742` (harmless).
 #well_defined_obligations furedi_bound
 prove_well_defined furedi_bound
 

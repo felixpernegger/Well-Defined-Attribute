@@ -42,6 +42,7 @@ theorem erdos_906 : answer(sorry) ↔ ∃ f : ℂ → ℂ, Transcendental (Polyn
   sorry
 
 #well_defined_obligations erdos_906
-prove_well_defined erdos_906
+prove_well_defined erdos_906 by
+  exact ‹Differentiable ℂ f›.contDiff.contDiffAt
 
 end Erdos906

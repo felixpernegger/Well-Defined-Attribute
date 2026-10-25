@@ -86,6 +86,14 @@ theorem erdos_164 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_164
-prove_well_defined erdos_164
+prove_well_defined erdos_164 by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals first
+    | (have h2 : (2 : ℝ) ≤ ((a : ℕ) : ℝ) := by exact_mod_cast ‹∀ a ∈ A, 2 ≤ a› a a.2
+       first | linarith | exact (mul_pos (by linarith) (Real.log_pos (by linarith))).ne')
+    | (have h2 : (2 : ℝ) ≤ ((p : ℕ) : ℝ) := by exact_mod_cast (show Nat.Prime p from p.2).two_le
+       first | linarith | exact (mul_pos (by linarith) (Real.log_pos (by linarith))).ne')
+    -- sorry: Erdős [Er35]: `∑ 1 / (a log a)` converges over every primitive set (the primes too).
+    | sorry
 
 end Erdos164

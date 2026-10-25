@@ -58,7 +58,12 @@ theorem erdos_459 {u : ℕ} (hu : 2 ≤ u) : u + 2 ≤ f u ∧ f u ≤ u ^ 2 := 
   sorry
 
 #well_defined_obligations erdos_459
-prove_well_defined erdos_459
+prove_well_defined erdos_459 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals first
+    | omega
+    | exact ⟨u ^ 2, by nlinarith, by rw [Nat.primeFactors_pow _ two_ne_zero]⟩
 
 /--
 The upper bound $f u ≤ u ^ 2$ is attained exactly when `u` is prime: $f p = p ^ 2$.

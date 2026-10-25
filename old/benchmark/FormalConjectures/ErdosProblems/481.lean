@@ -67,6 +67,8 @@ theorem erdos_481 {r : ℕ} (a b : Fin r → ℕ) (ha : ∀ i, 0 < a i)
   sorry
 
 #well_defined_obligations erdos_481
-prove_well_defined erdos_481
+prove_well_defined erdos_481 by
+  intro x _
+  exact_mod_cast (ha x).ne'
 
 end Erdos481

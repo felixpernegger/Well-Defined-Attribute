@@ -78,7 +78,12 @@ theorem erdos_753 : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_753
-prove_well_defined erdos_753
+prove_well_defined erdos_753 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  -- sorry: a graph on `Fin n` is `n`-choosable: colour the vertices in order, each from its list
+  -- of `n` colours, avoiding the at most `n - 1` colours already used.
+  all_goals sorry
 
 /--
 Alon [Al92] proved that, for every $n$, there exists a graph $G$ on $n$ vertices such that
@@ -93,6 +98,11 @@ theorem erdos_753.variants.alon :
   sorry
 
 #well_defined_obligations erdos_753.variants.alon
-prove_well_defined erdos_753.variants.alon
+prove_well_defined erdos_753.variants.alon by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  -- sorry: a graph on `Fin n` is `n`-choosable: colour the vertices in order, each from its list
+  -- of `n` colours, avoiding the at most `n - 1` colours already used.
+  all_goals sorry
 
 end Erdos753

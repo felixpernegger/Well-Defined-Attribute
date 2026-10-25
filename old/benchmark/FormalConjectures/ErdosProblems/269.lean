@@ -76,7 +76,12 @@ theorem erdos_269.variants.rational : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_269.variants.rational
-prove_well_defined erdos_269.variants.rational
+prove_well_defined erdos_269.variants.rational by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  -- sorry: `P ≠ ∅`, so the `P`-smooth numbers (powers of `p ∈ P`) are infinite, `a P n > 0`, the
+  -- `lcm`s are positive and grow fast enough (`≥ ∏_{p ∈ P} p ^ ⌊log_p a⌋`) for convergence.
+  all_goals sorry
 
 /--
 Let $P$ be a finite set of primes with $|P| \ge 2$ and let
@@ -92,7 +97,12 @@ theorem erdos_269.variants.irrational : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_269.variants.irrational
-prove_well_defined erdos_269.variants.irrational
+prove_well_defined erdos_269.variants.irrational by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  -- sorry: `P ≠ ∅`, so the `P`-smooth numbers (powers of `p ∈ P`) are infinite, `a P n > 0`, the
+  -- `lcm`s are positive and grow fast enough (`≥ ∏_{p ∈ P} p ^ ⌊log_p a⌋`) for convergence.
+  all_goals sorry
 
 /--
 This theorem addresses the case where the set of primes $P$ is infinite. In this case the sum is
@@ -104,6 +114,11 @@ theorem erdos_269.variants.infinite (P : Set ℕ) (h : ∀ p ∈ P, p.Prime) (h_
   sorry
 
 #well_defined_obligations erdos_269.variants.infinite
-prove_well_defined erdos_269.variants.infinite
+prove_well_defined erdos_269.variants.infinite by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  -- sorry: `P ≠ ∅`, so the `P`-smooth numbers (powers of `p ∈ P`) are infinite, `a P n > 0`, the
+  -- `lcm`s are positive and grow fast enough (`≥ ∏_{p ∈ P} p ^ ⌊log_p a⌋`) for convergence.
+  all_goals sorry
 
 end Erdos269

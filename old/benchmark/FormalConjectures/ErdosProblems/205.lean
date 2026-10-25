@@ -114,6 +114,9 @@ theorem erdos_205.variants.many_prime_factors : ∃ c > (0 : ℝ),
       c * Real.sqrt (Real.log n / Real.log (Real.log n)) ≤ (Ω (n - 2 ^ k) : ℝ)}.Infinite := by
   sorry
 
+-- junk, benign: as `2 ^ k < n` gives `n ≥ 2`, the logs are defined, but at `n = 2` the radicand
+-- `log 2 / log (log 2)` is negative (`√` junk `0`), so `n = 2` lies in the set; a single `n`
+-- cannot change whether the set is infinite.
 #well_defined_obligations erdos_205.variants.many_prime_factors
 prove_well_defined erdos_205.variants.many_prime_factors
 
@@ -126,6 +129,9 @@ theorem erdos_205.variants.odd_counterexamples : answer(sorry) ↔
     {n : ℕ | Odd n ∧ ¬ IsRepresentable (fun m => Real.log (Real.log m)) n}.Infinite := by
   sorry
 
+-- junk, self-refuting: at `m = 0, 1`, `log (log m)` is junk `log 0 = 0` and `Ω 0 = Ω 1 = 0`, so
+-- `Ω m < log (log m)` fails and `m = 0, 1` never witness `IsRepresentable`, as informally
+-- (`log log 1 = -∞`, `m ≥ 1`).
 #well_defined_obligations erdos_205.variants.odd_counterexamples
 prove_well_defined erdos_205.variants.odd_counterexamples
 

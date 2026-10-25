@@ -79,7 +79,9 @@ theorem erdos_1141.variants.pollack_1_3 (ε A : ℝ) (hε : 0 < ε) (hA : 0 < A)
   sorry
 
 #well_defined_obligations erdos_1141.variants.pollack_1_3
-prove_well_defined erdos_1141.variants.pollack_1_3
+prove_well_defined erdos_1141.variants.pollack_1_3 by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  exact Nat.cast_pos.mpr (by omega)
 
 /--
 **Mertens' third theorem** [Me1874], in the weakened form the linked proof assumes: the product
@@ -94,7 +96,12 @@ theorem erdos_1141.variants.mertens_third (n : ℕ) (hn : 3 ≤ n) :
   sorry
 
 #well_defined_obligations erdos_1141.variants.mertens_third
-prove_well_defined erdos_1141.variants.mertens_third
+prove_well_defined erdos_1141.variants.mertens_third by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try wd_split
+  · exact mul_ne_zero three_ne_zero (Real.log_pos (by exact_mod_cast (show 1 < n by omega))).ne'
+  · rename_i x hx
+    exact Nat.cast_ne_zero.mpr (Finset.mem_filter.mp hx).2.ne_zero
 
 /--
 The property that $n-k^2$ is prime for all $k$ with $(n,k)=1$ and $k^2 < n$.

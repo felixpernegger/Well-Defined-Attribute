@@ -74,7 +74,16 @@ theorem erdos_650.parts.i (m : ℕ) : f m = min m ⌈2 * Real.sqrt m⌉₊ := by
   sorry
 
 #well_defined_obligations erdos_650.parts.i
-prove_well_defined erdos_650.parts.i
+prove_well_defined erdos_650.parts.i by
+  all_goals try wd_split
+  all_goals try exact ⟨0, fun _ _ _ _ _ _ => ⟨Fin.elim0, Fin.elim0, fun i => i.elim0,
+    fun i => i.elim0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0⟩⟩
+  all_goals try exact ⟨m, fun r hr => by
+    obtain ⟨a, -, ha, -, haA, -, -⟩ :=
+      hr (m) (Finset.Icc 1 (m)) (Finset.Subset.refl _) (by simp) 1 le_rfl
+    simpa using Fintype.card_le_of_injective
+      (fun i : Fin r => (⟨a i, haA i⟩ : {x // x ∈ Finset.Icc 1 (m)}))
+      fun i j hij => ha (congrArg Subtype.val hij)⟩
 
 /--
 Let $f(m)$ be such that if $A\subseteq \{1,\ldots,N\}$ has $\lvert A\rvert=m$ then every interval
@@ -97,7 +106,16 @@ theorem erdos_650.parts.ii : answer(False) ↔ ∀ m : ℕ, (f m : ℝ) ≤ Real
   sorry
 
 #well_defined_obligations erdos_650.parts.ii
-prove_well_defined erdos_650.parts.ii
+prove_well_defined erdos_650.parts.ii by
+  all_goals try wd_split
+  all_goals try exact ⟨0, fun _ _ _ _ _ _ => ⟨Fin.elim0, Fin.elim0, fun i => i.elim0,
+    fun i => i.elim0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0⟩⟩
+  all_goals try exact ⟨m, fun r hr => by
+    obtain ⟨a, -, ha, -, haA, -, -⟩ :=
+      hr (m) (Finset.Icc 1 (m)) (Finset.Subset.refl _) (by simp) 1 le_rfl
+    simpa using Fintype.card_le_of_injective
+      (fun i : Fin r => (⟨a i, haA i⟩ : {x // x ∈ Finset.Icc 1 (m)}))
+      fun i j hij => ha (congrArg Subtype.val hij)⟩
 
 /--
 Erdős and Surányi [ErSu59] proved that $f(m)\geq\sqrt{m}$.
@@ -107,7 +125,16 @@ theorem erdos_650.variants.erdos_suranyi (m : ℕ) : Real.sqrt m ≤ (f m : ℝ)
   sorry
 
 #well_defined_obligations erdos_650.variants.erdos_suranyi
-prove_well_defined erdos_650.variants.erdos_suranyi
+prove_well_defined erdos_650.variants.erdos_suranyi by
+  all_goals try wd_split
+  all_goals try exact ⟨0, fun _ _ _ _ _ _ => ⟨Fin.elim0, Fin.elim0, fun i => i.elim0,
+    fun i => i.elim0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0⟩⟩
+  all_goals try exact ⟨m, fun r hr => by
+    obtain ⟨a, -, ha, -, haA, -, -⟩ :=
+      hr (m) (Finset.Icc 1 (m)) (Finset.Subset.refl _) (by simp) 1 le_rfl
+    simpa using Fintype.card_le_of_injective
+      (fun i : Fin r => (⟨a i, haA i⟩ : {x // x ∈ Finset.Icc 1 (m)}))
+      fun i j hij => ha (congrArg Subtype.val hij)⟩
 
 /--
 Erdős and Selfridge proved (see [Er78] and [Er86c]) that $f(m^2)\leq 2m$, which implies
@@ -118,6 +145,15 @@ theorem erdos_650.variants.erdos_selfridge (m : ℕ) : f (m ^ 2) ≤ 2 * m := by
   sorry
 
 #well_defined_obligations erdos_650.variants.erdos_selfridge
-prove_well_defined erdos_650.variants.erdos_selfridge
+prove_well_defined erdos_650.variants.erdos_selfridge by
+  all_goals try wd_split
+  all_goals try exact ⟨0, fun _ _ _ _ _ _ => ⟨Fin.elim0, Fin.elim0, fun i => i.elim0,
+    fun i => i.elim0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0⟩⟩
+  all_goals try exact ⟨m ^ 2, fun r hr => by
+    obtain ⟨a, -, ha, -, haA, -, -⟩ :=
+      hr (m ^ 2) (Finset.Icc 1 (m ^ 2)) (Finset.Subset.refl _) (by simp) 1 le_rfl
+    simpa using Fintype.card_le_of_injective
+      (fun i : Fin r => (⟨a i, haA i⟩ : {x // x ∈ Finset.Icc 1 (m ^ 2)}))
+      fun i j hij => ha (congrArg Subtype.val hij)⟩
 
 end Erdos650

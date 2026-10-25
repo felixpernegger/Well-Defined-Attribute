@@ -56,7 +56,12 @@ theorem erdos_57 :
   sorry
 
 #well_defined_obligations erdos_57
-prove_well_defined erdos_57
+prove_well_defined erdos_57 by
+  obtain ⟨a, -, ha⟩ := a
+  simp only [ne_eq, Nat.cast_eq_zero]
+  rintro rfl
+  have := Nat.odd_iff.mp ha
+  omega
 
 -- TODO: Add variants of the problem.
 

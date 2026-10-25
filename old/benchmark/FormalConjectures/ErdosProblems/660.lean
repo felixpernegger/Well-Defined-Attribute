@@ -81,6 +81,7 @@ theorem erdos_660.variants.altman_planar (n : ℕ) (P : Finset ℝ²)
     n / 2 ≤ distinctDistances P := by
   sorry
 
+-- intended truncation: `n / 2` is `⌊n / 2⌋` (Altman's bound for convex polygons).
 #well_defined_obligations erdos_660.variants.altman_planar
 prove_well_defined erdos_660.variants.altman_planar
 

@@ -45,6 +45,14 @@ theorem erdos_938 : answer(sorry) ↔ {P : Finset ℕ | (P : Set ℕ).IsAPOfLeng
   sorry
 
 #well_defined_obligations erdos_938
-prove_well_defined erdos_938
+prove_well_defined erdos_938 by
+  all_goals
+    rw [Set.Infinite.encard_eq ?_]
+    · exact ENat.coe_lt_top _
+    refine Set.infinite_of_injective_forall_mem (f := fun m : ℕ => (m + 1) ^ 2)
+      (fun a b h => by simpa using h) fun m p hp => ?_
+    have hpm : p ∣ m + 1 := (Nat.prime_of_mem_primeFactors hp).dvd_of_dvd_pow
+      (Nat.dvd_of_mem_primeFactors hp)
+    exact pow_dvd_pow_of_dvd hpm 2
 
 end Erdos938

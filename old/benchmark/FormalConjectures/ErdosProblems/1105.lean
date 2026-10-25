@@ -82,6 +82,8 @@ theorem erdos_1105.parts.ii : answer(True) ↔
       (ℓ - 1) * (n - ℓ + 1) + ε) := by
   sorry
 
+-- intended truncation: `ℓ := (k - 1) / 2` is `⌊(k - 1) / 2⌋`, as in the docstring. The other
+-- conditions hold: `pathGraph k` has `k - 1 ≥ 4 > 1` edges.
 #well_defined_obligations erdos_1105.parts.ii
 prove_well_defined erdos_1105.parts.ii
 

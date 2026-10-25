@@ -127,7 +127,10 @@ theorem erdos_1048.variants.pommerenke_ncard_components (r : ℝ) (hr : 1 < r) (
   sorry
 
 #well_defined_obligations erdos_1048.variants.pommerenke_ncard_components
-prove_well_defined erdos_1048.variants.pommerenke_ncard_components
+prove_well_defined erdos_1048.variants.pommerenke_ncard_components by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  -- sorry: the sublevel set of a nonzero polynomial has at most `deg f` components.
+  sorry
 
 /--
 Pommerenke [Po61] proved the answer is no for $r>1$, showing that if $f(z)=z^n-r^n$ then
@@ -214,6 +217,17 @@ theorem erdos_1048.variants.diam_gt_two_sub_sq (r : ℝ) (hr₀ : (Real.sqrt 5 -
   sorry
 
 #well_defined_obligations erdos_1048.variants.diam_gt_two_sub_sq
-prove_well_defined erdos_1048.variants.diam_gt_two_sub_sq
+-- tool: with the discharger's proofs the certificate times out, so all obligations are proved
+-- by hand.
+set_option well_defined.autoDischarge false in
+prove_well_defined erdos_1048.variants.diam_gt_two_sub_sq by
+  · norm_num
+  · norm_num
+  · exact hmonic.ne_zero
+  · exact Complex.normSq_nonneg _
+  · have := Real.le_sqrt_of_sq_le (show (1 : ℝ) ^ 2 ≤ 5 by norm_num)
+    nlinarith
+  · wd_unfold
+    exact fun z => Complex.normSq_nonneg _
 
 end Erdos1048

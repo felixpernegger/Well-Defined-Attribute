@@ -73,8 +73,14 @@ This was formalized in Lean by Ammanamanchi using Opus 4.6 and GPT 5.5 Pro.
 theorem erdos_283 : answer(True) ↔ ∀ p : ℚ[X], Condition p := by
   sorry
 
+-- junk, self-refuting: `p = 0` passes the integrality hypothesis but has `leadingCoeff = 0`, so
+-- `p.leadingCoeff > 0` fails. The other conditions hold (`k ≥ 1` makes `1 : Fin (k + 1)` a
+-- literal `1`; `n 0 = 0` and `StrictMono n` give `n i > 0` for `i ≥ 1`).
 #well_defined_obligations erdos_283
-prove_well_defined erdos_283
+prove_well_defined erdos_283 by
+  all_goals try wd_split
+  all_goals try first
+    | (norm_num; omega) | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 /--
 Graham [Gr63] has proved this when $p(x)=x$.
@@ -154,7 +160,10 @@ theorem erdos_283.variants.alekseyev :
   sorry
 
 #well_defined_obligations erdos_283.variants.alekseyev
-prove_well_defined erdos_283.variants.alekseyev
+prove_well_defined erdos_283.variants.alekseyev by
+  intro x hx
+  have := h x hx
+  exact_mod_cast (show x ≠ 0 by omega)
 
 /--
 van Doorn [vD25] has investigated the question of what 'sufficiently large' means for $p(x)=x$.
@@ -167,7 +176,27 @@ theorem erdos_283.variants.van_doorn_linear :
   sorry
 
 #well_defined_obligations erdos_283.variants.van_doorn_linear
-prove_well_defined erdos_283.variants.van_doorn_linear
+prove_well_defined erdos_283.variants.van_doorn_linear by
+  all_goals try wd_split
+  all_goals try first
+    | (norm_num; omega) | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals first
+    | exact Polynomial.X_add_C_ne_zero _
+    | (have key : ∀ {k : ℕ} (n : Fin (k + 1) → ℤ), k ≥ 1 → 0 = n 0 → StrictMono n →
+           ∀ x ∈ Finset.Icc 1 (Fin.last k), ((n x : ℤ) : ℚ) ≠ 0 := by
+         intro k n hk h0 hmono x hx
+         have h1 := (Finset.mem_Icc.1 hx).1
+         have hx0 : (0 : Fin (k + 1)) < x := by
+           rw [Fin.le_def, Fin.val_one', Nat.mod_eq_of_lt (by omega)] at h1
+           rw [Fin.lt_def]
+           simp only [Fin.val_zero]
+           omega
+         have := hmono hx0
+         simp only [ne_eq, Int.cast_eq_zero]
+         omega
+       first
+         | exact key _ (by assumption) (by assumption) (by assumption)
+         | exact key _ (by assumption) (by assumption) (by assumption) _ (by assumption))
 
 /--
 van Doorn [vD25] has proved the original conjecture for many linear and quadratic polynomials.
@@ -179,6 +208,26 @@ theorem erdos_283.variants.van_doorn_quadratic :
   sorry
 
 #well_defined_obligations erdos_283.variants.van_doorn_quadratic
-prove_well_defined erdos_283.variants.van_doorn_quadratic
+prove_well_defined erdos_283.variants.van_doorn_quadratic by
+  all_goals try wd_split
+  all_goals try first
+    | (norm_num; omega) | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals first
+    | exact Polynomial.X_pow_add_C_ne_zero (by norm_num) _
+    | (have key : ∀ {k : ℕ} (n : Fin (k + 1) → ℤ), k ≥ 1 → 0 = n 0 → StrictMono n →
+           ∀ x ∈ Finset.Icc 1 (Fin.last k), ((n x : ℤ) : ℚ) ≠ 0 := by
+         intro k n hk h0 hmono x hx
+         have h1 := (Finset.mem_Icc.1 hx).1
+         have hx0 : (0 : Fin (k + 1)) < x := by
+           rw [Fin.le_def, Fin.val_one', Nat.mod_eq_of_lt (by omega)] at h1
+           rw [Fin.lt_def]
+           simp only [Fin.val_zero]
+           omega
+         have := hmono hx0
+         simp only [ne_eq, Int.cast_eq_zero]
+         omega
+       first
+         | exact key _ (by assumption) (by assumption) (by assumption)
+         | exact key _ (by assumption) (by assumption) (by assumption) _ (by assumption))
 
 end Erdos283

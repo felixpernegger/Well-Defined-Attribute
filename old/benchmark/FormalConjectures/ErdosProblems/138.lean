@@ -111,7 +111,9 @@ theorem erdos_138.variants.prime (p : ℕ) (hp : p.Prime) : p * (2 ^ p) ≤ W (p
   sorry
 
 #well_defined_obligations erdos_138.variants.prime
-prove_well_defined erdos_138.variants.prime
+prove_well_defined erdos_138.variants.prime by
+  all_goals wd_split
+  all_goals first | exact monoAP_guarantee_set_nonempty 2 _ | wd_arith | wd_erdos | wd_lt_tactics
 
 /--
 Gowers [Go01] has proved $$W(k) \leq 2^{2^{2^{2^{2^{k+9}}}}.$$
@@ -121,7 +123,9 @@ theorem erdos_138.variants.upper (k : ℕ) : W k ≤ 2 ^ (2 ^ (2 ^ 2 ^ 2 ^ (k + 
   sorry
 
 #well_defined_obligations erdos_138.variants.upper
-prove_well_defined erdos_138.variants.upper
+prove_well_defined erdos_138.variants.upper by
+  all_goals wd_split
+  all_goals first | exact monoAP_guarantee_set_nonempty 2 _ | wd_arith | wd_erdos | wd_lt_tactics
 
 /--
 In [Er81] Erdős asks whether $\frac{W(k+1)}{W(k)} \to \infty$.

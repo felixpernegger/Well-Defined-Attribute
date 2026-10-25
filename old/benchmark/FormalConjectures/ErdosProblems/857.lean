@@ -56,6 +56,9 @@ theorem erdos_857 :
     ∀ k : ℕ, 3 ≤ k → Tendsto (fun n : ℕ => (m n k : ℝ) / f k n) atTop (nhds 1) := by
   sorry
 
+-- junk, benign: `f k n ≠ 0` is about the placeholder answer `f` (`answer(sorry)`), which only
+-- enters through `Tendsto … atTop`, so finitely many values do not matter. `m n k` is well defined:
+-- `2 ^ 2 ^ n + 1` exceeds every `F.ncard`, so the `sInf` is over a nonempty set.
 #well_defined_obligations erdos_857
 prove_well_defined erdos_857
 

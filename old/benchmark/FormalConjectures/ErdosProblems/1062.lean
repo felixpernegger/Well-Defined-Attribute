@@ -88,7 +88,11 @@ theorem erdos_1062.variants.lower_bound (n : ℕ) : ⌈(2 * n / 3 : ℝ)⌉₊ �
   | k + 3 => grw [← le_add_self] at hk; omega
 
 #well_defined_obligations erdos_1062.variants.lower_bound
-prove_well_defined erdos_1062.variants.lower_bound
+prove_well_defined erdos_1062.variants.lower_bound by
+  all_goals try wd_split
+  · exact (Set.finite_Icc 1 n).subset ‹_›
+  · exact (Set.finite_Icc 1 n).subset ‹_›
+  · exact ⟨0, Nat.zero_le _, ∅, Set.empty_subset _, by simp [ForkFree], by simp⟩
 
 /-- Lebensold proved that for large `n`, the function `f n` lies between `0.6725 n` and
 `0.6736 n`. -/

@@ -71,8 +71,26 @@ theorem erdos_538 :
     ∀ r : ℕ, 2 ≤ r → maxMass r ~[atTop] f r := by
   sorry
 
+-- junk, benign: `maxMass`'s lambda `A ↦ reciprocalMass A` is checked for every `A`, but only
+-- applied to admissible `A ⊆ [1, N]`, where `a ≠ 0`.
 #well_defined_obligations erdos_538
-prove_well_defined erdos_538
+prove_well_defined erdos_538 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try exact ⟨_, ∅, ⟨by simp, fun m => by simp [representations]⟩, rfl⟩
+  all_goals try
+    refine ⟨N, ?_⟩
+    rintro _ ⟨A, ⟨hA, -⟩, rfl⟩
+    have hsub : A ⊆ Finset.Icc 1 N := fun a ha => Finset.mem_Icc.2 (hA a ha)
+    calc ((reciprocalMass A : ℚ) : ℝ) ≤ ∑ a ∈ A, (1 : ℝ) := by
+          unfold reciprocalMass
+          push_cast
+          exact Finset.sum_le_sum fun a ha => by
+            have h1 : (1 : ℝ) ≤ a := by exact_mod_cast (hA a ha).1
+            rw [div_le_one (by linarith)]
+            exact h1
+      _ = A.card := by simp
+      _ ≤ N := by exact_mod_cast (Finset.card_le_card hsub).trans (by simp)
 
 /--
 The reciprocal sum has matching order `Θ_r(log N / loglog N)`: an explicit
@@ -91,6 +109,12 @@ theorem erdos_538.matching_order (r N : ℕ) (hr : 2 ≤ r) (hN : 2 ≤ N) :
   sorry
 
 #well_defined_obligations erdos_538.matching_order
-prove_well_defined erdos_538.matching_order
+prove_well_defined erdos_538.matching_order by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals first
+    | exact (Nat.log_pos (by norm_num) hN).ne'
+    | (rename_i x hx
+       exact_mod_cast Nat.one_le_iff_ne_zero.1 (‹Admissible r N A›.1 x hx).1)
 
 end Erdos538

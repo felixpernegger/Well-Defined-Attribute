@@ -59,6 +59,8 @@ theorem erdos_476 : answer(True) ↔
       A.restrictedSumset.card ≥ min (2 * A.card - 3) p := by
   sorry
 
+-- junk, benign: for `A.card ≤ 1`, `2 * A.card - 3` truncates to `0`, so the bound is `≥ 0`; the
+-- intended negative bound is just as trivially true.
 #well_defined_obligations erdos_476
 prove_well_defined erdos_476
 

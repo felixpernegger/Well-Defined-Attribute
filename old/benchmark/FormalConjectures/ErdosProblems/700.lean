@@ -84,8 +84,25 @@ theorem erdos_700.parts.i :
     {n : ℕ | ¬ n.Prime ∧ 1 < n ∧ f n = n / P n} = answer(sorry) := by
   sorry
 
+-- intended truncation: `f` ranges over `1 < k ≤ n / 2`, i.e. `k ≤ ⌊n / 2⌋`; for composite `n > 1`
+-- (`n ≥ 4`) the set is nonempty and `P n` is a prime factor of `n` (proved).
 #well_defined_obligations erdos_700.parts.i
-prove_well_defined erdos_700.parts.i
+prove_well_defined erdos_700.parts.i by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try
+    have h4 : 4 ≤ n := by
+      by_contra hc
+      have : n = 2 ∨ n = 3 := by omega
+      rcases this with rfl | rfl <;> norm_num at *
+    exact ⟨_, 2, by omega, by omega, rfl⟩
+  all_goals try
+    obtain ⟨p, hp, hpe⟩ := Finset.exists_mem_eq_sup _ (Nat.nonempty_primeFactors.2 ‹1 < n›) id
+    unfold P
+    rw [hpe]
+    first
+      | exact Nat.dvd_of_mem_primeFactors hp
+      | exact (Nat.prime_of_mem_primeFactors hp).ne_zero
 
 /-- Let $f(n) = \min_{1 < k \le n/2} \gcd(n, \binom{n}{k})$.
 
@@ -99,8 +116,17 @@ theorem erdos_700.parts.ii :
     answer(sorry) ↔ {n : ℕ | ¬ n.Prime ∧ 1 < n ∧ (f n) ^ 2 > n}.Infinite := by
   sorry
 
+-- intended truncation: as `erdos_700.parts.i` (`k ≤ n / 2`).
 #well_defined_obligations erdos_700.parts.ii
-prove_well_defined erdos_700.parts.ii
+prove_well_defined erdos_700.parts.ii by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try
+    have h4 : 4 ≤ n := by
+      by_contra hc
+      have : n = 2 ∨ n = 3 := by omega
+      rcases this with rfl | rfl <;> norm_num at *
+    exact ⟨_, 2, by omega, by omega, rfl⟩
 
 /-- Let $f(n) = \min_{1 < k \le n/2} \gcd(n, \binom{n}{k})$.
 
@@ -115,8 +141,18 @@ theorem erdos_700.parts.iii :
       (f n : ℝ) ≤ C * (n : ℝ) / (Real.log n) ^ A) := by
   sorry
 
+-- intended truncation: as `erdos_700.parts.i` (`k ≤ n / 2`).
 #well_defined_obligations erdos_700.parts.iii
-prove_well_defined erdos_700.parts.iii
+prove_well_defined erdos_700.parts.iii by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try
+    have h4 : 4 ≤ n := by
+      by_contra hc
+      have : n = 2 ∨ n = 3 := by omega
+      rcases this with rfl | rfl <;> norm_num at *
+    exact ⟨_, 2, by omega, by omega, rfl⟩
+  all_goals try exact (Real.rpow_pos_of_pos (Real.log_pos (by exact_mod_cast ‹1 < n›)) A).ne'
 
 /- ## Proven partial results toward (a) -/
 
@@ -189,8 +225,15 @@ theorem erdos_700.variants.prime_pow (p a : ℕ) (hp : p.Prime) (ha : 2 ≤ a) :
       _ = f (p ^ a) := (f_eq _).symm
   omega
 
+-- intended truncation: as `erdos_700.parts.i` (`k ≤ p ^ a / 2`).
 #well_defined_obligations erdos_700.variants.prime_pow
-prove_well_defined erdos_700.variants.prime_pow
+prove_well_defined erdos_700.variants.prime_pow by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try
+    have h4 : 4 ≤ p ^ a := le_trans (by norm_num) (le_trans (Nat.pow_le_pow_left hp.two_le 2)
+      (Nat.pow_le_pow_right hp.pos ha))
+    exact ⟨_, 2, by omega, by omega, rfl⟩
 
 /-- `f(pq) = p` for distinct primes `p < q` (recorded by Erdős–Szekeres [ErSz78]); in particular
 `pq` is always a "hit" (`f(pq) = pq / P(pq) = p`). Proof via Lucas' theorem:
@@ -271,7 +314,16 @@ theorem erdos_700.variants.prime_mul (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (
     omega
   omega
 
+-- intended truncation: as `erdos_700.parts.i` (`k ≤ p * q / 2`).
 #well_defined_obligations erdos_700.variants.prime_mul
-prove_well_defined erdos_700.variants.prime_mul
+prove_well_defined erdos_700.variants.prime_mul by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try
+    have h4 : 4 ≤ p * q := by
+      have := hp.two_le
+      have := hq.two_le
+      nlinarith
+    exact ⟨_, 2, by omega, by omega, rfl⟩
 
 end Erdos700

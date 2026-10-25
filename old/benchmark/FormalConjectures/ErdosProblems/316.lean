@@ -87,6 +87,8 @@ lemma erdos_316.variants.multiset : ∃ A : Multiset ℕ, 0 ∉ A ∧ 1 ∉ A �
     exact this ▸ h B (by simp [hBC])
   decide +kernel
 
+-- junk, benign: `A.map ((1 : ℚ) / ·)` maps over the coercion of `A` to `Multiset ℚ`, so the
+-- checker sees `1 / x` for every `x : ℚ`; `x` only ranges over casts of elements of `A`, and `0 ∉ A`.
 #well_defined_obligations erdos_316.variants.multiset
 prove_well_defined erdos_316.variants.multiset
 
@@ -106,6 +108,11 @@ theorem erdos_316.variants.generalized (n : ℕ) (hn : 2 ≤ n) : ∃ A : Finset
   sorry
 
 #well_defined_obligations erdos_316.variants.generalized
-prove_well_defined erdos_316.variants.generalized
+prove_well_defined erdos_316.variants.generalized by
+  all_goals
+    intro x hx h0
+    have h0' : x = 0 := by exact_mod_cast h0
+    subst h0'
+    first | exact ‹0 ∉ A› hx | exact ‹0 ∉ A› (P.le ‹_› hx)
 
 end Erdos316

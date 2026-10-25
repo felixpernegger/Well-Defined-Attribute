@@ -45,6 +45,8 @@ theorem erdos_1094 :
     {(n, k) : ℕ × ℕ | 0 < k ∧ 2 * k ≤ n ∧ (n.choose k).minFac > max (n / k) k}.Finite := by
   sorry
 
+-- intended truncation: `n / k` is `⌊n / k⌋`; for the integer `minFac`, `minFac > ⌊n / k⌋` iff
+-- `minFac > n / k`, so the floor is exact here. `n.choose k ≠ 1` holds (`C(n, k) ≥ n ≥ 2`).
 #well_defined_obligations erdos_1094
 prove_well_defined erdos_1094
 

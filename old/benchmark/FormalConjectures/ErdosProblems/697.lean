@@ -63,7 +63,13 @@ theorem erdos_697.variants.delta_lt (m : ℕ) (α : ℝ) (hm : 0 < m) : δ m α 
   sorry
 
 #well_defined_obligations erdos_697.variants.delta_lt
-prove_well_defined erdos_697.variants.delta_lt
+prove_well_defined erdos_697.variants.delta_lt by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals
+    exfalso
+    have : m = 0 := by exact_mod_cast ‹(m : ℝ) = 0›
+    omega
 
 /-- Let $\beta = \frac{1}{\log 2}$. Then $lim_{m\rightarrow\infty} \delta (m, \alpha) = 0$ if
 $\alpha < \beta$. This is proved in [Ha92]. -/

@@ -102,6 +102,7 @@ $c=1$.
 theorem erdos_1026 : IsGreatest admissibleConstants 1 := by
   sorry
 
+-- junk, benign: `(c - ε) / √n` is junk only at `n = 0`, inside `∀ᶠ n in atTop`.
 #well_defined_obligations erdos_1026
 prove_well_defined erdos_1026
 
@@ -112,6 +113,7 @@ A construction of Cambie in the comments shows that $c\leq 1$.
 theorem erdos_1026.variants.upper_bound : 1 ∈ upperBounds admissibleConstants := by
   sorry
 
+-- junk, benign: `(c - ε) / √n` is junk only at `n = 0`, inside `∀ᶠ n in atTop`.
 #well_defined_obligations erdos_1026.variants.upper_bound
 prove_well_defined erdos_1026.variants.upper_bound
 
@@ -123,6 +125,7 @@ $(\sqrt{2}+o(1))\sqrt{n}$ many monotonic subsequences, whence $c\geq 1/\sqrt{2}$
 theorem erdos_1026.variants.lower_bound : 1 / Real.sqrt 2 ∈ admissibleConstants := by
   sorry
 
+-- junk, benign: `(c - ε) / √n` is junk only at `n = 0`, inside `∀ᶠ n in atTop`.
 #well_defined_obligations erdos_1026.variants.lower_bound
 prove_well_defined erdos_1026.variants.lower_bound
 

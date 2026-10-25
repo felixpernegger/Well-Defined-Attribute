@@ -59,6 +59,9 @@ theorem erdos_996 : answer(sorry) ↔
     (𝓝 (∫ t, f t ∂haarAddCircle)) := by
   sorry
 
+-- junk, benign: `log (log (log k))` is junk for small `k` inside `=O[atTop]`, and `/ N` at `N = 0`
+-- inside `Tendsto … atTop`. Measurability, `eLpNorm … ≠ ⊤` and integrability hold (`f ∈ L²` on a
+-- probability space, `fourierPartial f k` is a trigonometric polynomial).
 #well_defined_obligations erdos_996
 prove_well_defined erdos_996
 
@@ -74,6 +77,9 @@ theorem erdos_996.variants.log2 : ∀ (C : ℝ), 0.5 < C →
     (𝓝 (∫ t, f t ∂haarAddCircle)) := by
   sorry
 
+-- junk, benign: `log (log k)` is junk for small `k` inside `=O[atTop]`, and `/ N` at `N = 0` inside
+-- `Tendsto … atTop`. Measurability, `eLpNorm … ≠ ⊤` and integrability hold (`f ∈ L²` on a
+-- probability space, `fourierPartial f k` is a trigonometric polynomial).
 #well_defined_obligations erdos_996.variants.log2
 prove_well_defined erdos_996.variants.log2
 

@@ -52,6 +52,8 @@ noncomputable def h (n : ℕ) : ℕ∞ := sInf {m | 2 < m ∧
 theorem Nat.Prime.h_eq_add_one {n : ℕ} (hn : 2 < n) : h n = n + 1 ↔ (n + 1).Prime := by
   sorry
 
+-- junk, benign: as `erdos_770.variants.odd_h_unbounded`, `m.toNat` is junk at `m = ⊤`, but `⊤` is
+-- never in the set defining `h n` (the `gcd` over `Icc 2 0 = ∅` is `0 ≠ 1`).
 #well_defined_obligations Nat.Prime.h_eq_add_one
 prove_well_defined Nat.Prime.h_eq_add_one
 

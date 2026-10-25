@@ -155,7 +155,24 @@ theorem erdos_409.variants.sigma (n : ℕ) (hn : n > 1)
   sorry
 
 #well_defined_obligations erdos_409.variants.sigma
-prove_well_defined erdos_409.variants.sigma
+prove_well_defined erdos_409.variants.sigma by
+  all_goals
+    have hσ : ∀ x, 1 < x → x + 1 ≤ σ 1 x := fun x hx => by
+      rw [ArithmeticFunction.sigma_one_apply, Nat.sum_divisors_eq_sum_properDivisors_add_self]
+      have := Finset.single_le_sum (f := fun d => d) (fun _ _ => Nat.zero_le _)
+        (Nat.one_mem_properDivisors_iff_one_lt.2 hx)
+      omega
+    have key : ∀ j, 1 < (fun x => σ 1 x - 1)^[j] n := fun j => by
+      induction j with
+      | zero => simpa using ‹n > 1›
+      | succ j ih =>
+        rw [Function.iterate_succ_apply']
+        have := hσ _ ih
+        omega
+    intro j _
+    have h1 := key j
+    have h2 := hσ _ h1
+    refine ⟨by simp, by simp, ?_, ?_⟩ <;> simp only [WellDefined.rawIterate] <;> omega
 
 /-- If $n > 1$ then the iteration $n\mapsto\sigma(n) - 1$ necessarily reaches a prime.
 Note: this is open — it is not clear that the σ iteration always terminates,
@@ -166,7 +183,24 @@ theorem erdos_409.variants.sigma_termination (n : ℕ) (hn : n > 1) :
   sorry
 
 #well_defined_obligations erdos_409.variants.sigma_termination
-prove_well_defined erdos_409.variants.sigma_termination
+prove_well_defined erdos_409.variants.sigma_termination by
+  all_goals
+    have hσ : ∀ x, 1 < x → x + 1 ≤ σ 1 x := fun x hx => by
+      rw [ArithmeticFunction.sigma_one_apply, Nat.sum_divisors_eq_sum_properDivisors_add_self]
+      have := Finset.single_le_sum (f := fun d => d) (fun _ _ => Nat.zero_le _)
+        (Nat.one_mem_properDivisors_iff_one_lt.2 hx)
+      omega
+    have key : ∀ j, 1 < (fun x => σ 1 x - 1)^[j] n := fun j => by
+      induction j with
+      | zero => simpa using ‹n > 1›
+      | succ j ih =>
+        rw [Function.iterate_succ_apply']
+        have := hσ _ ih
+        omega
+    intro j _
+    have h1 := key j
+    have h2 := hσ _ h1
+    refine ⟨by simp, by simp, ?_, ?_⟩ <;> simp only [WellDefined.rawIterate] <;> omega
 
 -- Formalisation note: See the above formalisation note for the rationale
 -- for including asymptotic variants
@@ -218,6 +252,23 @@ theorem erdos_409.variants.sigma_prime_termination :
   sorry
 
 #well_defined_obligations erdos_409.variants.sigma_prime_termination
-prove_well_defined erdos_409.variants.sigma_prime_termination
+prove_well_defined erdos_409.variants.sigma_prime_termination by
+  all_goals
+    have hσ : ∀ x, 1 < x → x + 1 ≤ σ 1 x := fun x hx => by
+      rw [ArithmeticFunction.sigma_one_apply, Nat.sum_divisors_eq_sum_properDivisors_add_self]
+      have := Finset.single_le_sum (f := fun d => d) (fun _ _ => Nat.zero_le _)
+        (Nat.one_mem_properDivisors_iff_one_lt.2 hx)
+      omega
+    have key : ∀ j, 1 < (fun x => σ 1 x - 1)^[j] n := fun j => by
+      induction j with
+      | zero => simpa using ‹n > 1›
+      | succ j ih =>
+        rw [Function.iterate_succ_apply']
+        have := hσ _ ih
+        omega
+    intro j _
+    have h1 := key j
+    have h2 := hσ _ h1
+    refine ⟨by simp, by simp, ?_, ?_⟩ <;> simp only [WellDefined.rawIterate] <;> omega
 
 end Erdos409

@@ -81,6 +81,9 @@ theorem erdos_50_singular (f : ℝ → ℝ) (hf : IsDistributionOfPhiRatio f) :
     IsPurelySingularOn f (Icc 0 1) := by
   sorry
 
+-- junk, benign: `derivWithin f s x` is junk `0` where `f` is not differentiable; `f` is monotone on
+-- `[0, 1]` (a distribution function), hence differentiable a.e. (Lebesgue), so inside `∀ᵐ` the
+-- junk points form a null set.
 #well_defined_obligations erdos_50_singular
 prove_well_defined erdos_50_singular
 

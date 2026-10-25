@@ -90,8 +90,11 @@ theorem erdos_12.parts.ii : answer(False) ↔ ∃ c > (0 : ℝ), ∀ (A : Set �
     {N : ℕ| (A ∩ Icc 1 N).ncard < (N : ℝ) ^ (1 - c)}.Infinite := by
   sorry
 
+-- junk, benign: `(N : ℝ) ^ (1 - c)` at `N = 0` with `c > 1` (`0 ^ x = 0` for `x < 0`), a single
+-- `N`, which cannot change whether the set of `N` is infinite.
 #well_defined_obligations erdos_12.parts.ii
-prove_well_defined erdos_12.parts.ii
+prove_well_defined erdos_12.parts.ii by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 /--
 Let $A$ be an infinite set such that there are no distinct $a,b,c \in A$
@@ -102,6 +105,8 @@ theorem erdos_12.parts.iii :
     answer(sorry) ↔ ∀ (A : Set ℕ), IsGood A → Summable (fun (n : A) ↦ (1 / n : ℝ)) := by
   sorry
 
+-- junk, benign: `IsGood` allows `0 ∈ A`, whose term is `1 / 0 = 0`; a single term does not
+-- affect summability (informally `A` consists of positive integers).
 #well_defined_obligations erdos_12.parts.iii
 prove_well_defined erdos_12.parts.iii
 
@@ -173,7 +178,10 @@ theorem erdos_12.variants.baier (A : Set ℕ) (hA : IsGood A) (hA' : A.Pairwise 
       {N : ℕ | (A ∩ Icc 1 N).ncard ≤ C * (N : ℝ) ^ (2 / 3 : ℝ) / (N : ℝ).log}.Infinite := by
   sorry
 
+-- junk, benign: `log N = 0` (and `0 ^ (2/3)`) at `N = 0, 1` make the bound `0` there; two values
+-- of `N` cannot change whether the set of `N` is infinite.
 #well_defined_obligations erdos_12.variants.baier
-prove_well_defined erdos_12.variants.baier
+prove_well_defined erdos_12.variants.baier by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 end Erdos12

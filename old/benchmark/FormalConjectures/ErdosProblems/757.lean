@@ -54,7 +54,20 @@ theorem erdos_757 {A : Set ℝ} :
   sorry
 
 #well_defined_obligations erdos_757
-prove_well_defined erdos_757
+prove_well_defined erdos_757 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  all_goals try exact Set.Finite.subset (by assumption) (by assumption)
+  all_goals try (have hB := Set.Finite.subset (by assumption) (by assumption); exact hB.sub hB)
+  · exact ⟨0, fun _ _ => ⟨∅, Set.empty_subset _, fun _ h => h.elim, by simp⟩⟩
+  · refine ⟨1, fun c hc => ?_⟩
+    have hc' : IsAdmissible c := hc
+    obtain ⟨S, hS, -, h⟩ := @hc' {0} (Set.finite_singleton 0) fun B hB h4 => by
+      have := Set.ncard_le_ncard hB (Set.finite_singleton 0)
+      simp at this; omega
+    have : S.ncard ≤ 1 := (Set.ncard_le_ncard hS (Set.finite_singleton 0)).trans (by simp)
+    simp at h
+    exact h.trans (by exact_mod_cast this)
 
 /-- The supremum is strictly larger than `1 / 2`, which is proved in [GyLe95]. -/
 @[category research solved, AMS 5]
@@ -62,7 +75,20 @@ theorem erdos_757.variants.lowerBound {A : Set ℝ} : 1 / (2 : ℝ) < sSup {c | 
   sorry
 
 #well_defined_obligations erdos_757.variants.lowerBound
-prove_well_defined erdos_757.variants.lowerBound
+prove_well_defined erdos_757.variants.lowerBound by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  all_goals try exact Set.Finite.subset (by assumption) (by assumption)
+  all_goals try (have hB := Set.Finite.subset (by assumption) (by assumption); exact hB.sub hB)
+  · exact ⟨0, fun _ _ => ⟨∅, Set.empty_subset _, fun _ h => h.elim, by simp⟩⟩
+  · refine ⟨1, fun c hc => ?_⟩
+    have hc' : IsAdmissible c := hc
+    obtain ⟨S, hS, -, h⟩ := @hc' {0} (Set.finite_singleton 0) fun B hB h4 => by
+      have := Set.ncard_le_ncard hB (Set.finite_singleton 0)
+      simp at this; omega
+    have : S.ncard ≤ 1 := (Set.ncard_le_ncard hS (Set.finite_singleton 0)).trans (by simp)
+    simp at h
+    exact h.trans (by exact_mod_cast this)
 
 /-- In [GyLe95], the authors also prove that the supremum is smaller than `3 / 5`. -/
 @[category research solved, AMS 5]
@@ -70,6 +96,19 @@ theorem erdos_757.variants.upperBound {A : Set ℝ} : sSup {c | IsAdmissible c} 
   sorry
 
 #well_defined_obligations erdos_757.variants.upperBound
-prove_well_defined erdos_757.variants.upperBound
+prove_well_defined erdos_757.variants.upperBound by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  all_goals try exact Set.Finite.subset (by assumption) (by assumption)
+  all_goals try (have hB := Set.Finite.subset (by assumption) (by assumption); exact hB.sub hB)
+  · exact ⟨0, fun _ _ => ⟨∅, Set.empty_subset _, fun _ h => h.elim, by simp⟩⟩
+  · refine ⟨1, fun c hc => ?_⟩
+    have hc' : IsAdmissible c := hc
+    obtain ⟨S, hS, -, h⟩ := @hc' {0} (Set.finite_singleton 0) fun B hB h4 => by
+      have := Set.ncard_le_ncard hB (Set.finite_singleton 0)
+      simp at this; omega
+    have : S.ncard ≤ 1 := (Set.ncard_le_ncard hS (Set.finite_singleton 0)).trans (by simp)
+    simp at h
+    exact h.trans (by exact_mod_cast this)
 
 end Erdos757

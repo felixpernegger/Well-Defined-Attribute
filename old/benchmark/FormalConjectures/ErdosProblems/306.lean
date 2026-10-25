@@ -65,7 +65,15 @@ theorem erdos_306.variants.integer_three_primes (m : ℕ) (h : 0 < m) :
     m = ∑ i ∈ Finset.Icc 1 (Fin.last k), (1 : ℚ) / (n i) := by
   sorry
 
+-- junk, self-refuting: `ω (n i)` is junk for `n i = 0`, but `ω 0 = 0 ≠ 3` falsifies the
+-- conjunct containing it. The other `n i ≠ 0` follow from `ω (n i) = 3`.
 #well_defined_obligations erdos_306.variants.integer_three_primes
-prove_well_defined erdos_306.variants.integer_three_primes
+prove_well_defined erdos_306.variants.integer_three_primes by
+  all_goals try (rename_i h; intro h0; simp [h0] at h; done)
+  all_goals try
+    intro x hx h0
+    have h' := (h x hx).1
+    norm_cast at h0
+    simp [h0] at h'
 
 end Erdos306

@@ -101,6 +101,17 @@ theorem erdos_350.variants.strengthening (A : Finset ℕ) (hA : DecidableDistinc
   sorry
 
 #well_defined_obligations erdos_350.variants.strengthening
-prove_well_defined erdos_350.variants.strengthening
+prove_well_defined erdos_350.variants.strengthening by
+  all_goals try
+    have : (2 : ℝ) ^ (-s) < 1 := Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by linarith)
+    intro h
+    linarith
+  all_goals try
+    intro x hx
+    refine ⟨?_, by positivity, fun _ => hs.le⟩
+    intro h0
+    have h0' : x = 0 := by exact_mod_cast h0
+    subst h0'
+    exact hA ∅ (Finset.empty_subset _) {0} (by simpa using hx) (by simp) (by simp)
 
 end Erdos350

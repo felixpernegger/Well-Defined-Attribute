@@ -84,6 +84,11 @@ theorem erdos_183.variants.explicit_lower_bound :
   sorry
 
 #well_defined_obligations erdos_183.variants.explicit_lower_bound
-prove_well_defined erdos_183.variants.explicit_lower_bound
+prove_well_defined erdos_183.variants.explicit_lower_bound by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  · exact (Real.log_pos (by exact_mod_cast (by omega : 1 < k))).ne'
+  -- sorry: Ramsey's theorem for `k` colours: some `n` forces a monochromatic triangle.
+  · sorry
 
 end Erdos183

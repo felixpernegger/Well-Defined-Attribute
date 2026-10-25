@@ -48,8 +48,12 @@ theorem erdos_457 : answer(True) ↔ ∃ ε > (0 : ℝ),
       p ∣ ∏ i ∈ Finset.Icc 1 ⌊Real.log n⌋₊, (n + i) }.Infinite := by
   sorry
 
+-- junk, benign: `log n` is junk only at `n = 0` (`log 0 = 0`, as `log 1`), which adds at most one
+-- element to a set that has to be infinite.
 #well_defined_obligations erdos_457
-prove_well_defined erdos_457
+prove_well_defined erdos_457 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 /-- Let $q(n, k)$ denote the least prime which does not divide
 $\prod_{1 \le i \le k}(n + i)$. -/
@@ -69,8 +73,11 @@ theorem erdos_457.variants.qnk : answer(sorry) ↔ ∃ ε > (0 : ℝ),
     { (n : ℕ) | (2 + ε) * Real.log n ≤ q n (Real.log n) }.Infinite := by
   sorry
 
+-- junk, benign: as `erdos_457`, `log n` at `n = 0` only (one element of a set that is to be infinite).
 #well_defined_obligations erdos_457.variants.qnk
-prove_well_defined erdos_457.variants.qnk
+prove_well_defined erdos_457.variants.qnk by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 /--
 Taking $n$ to be the product of primes

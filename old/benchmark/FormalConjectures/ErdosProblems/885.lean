@@ -60,7 +60,17 @@ theorem erdos_885 : answer(sorry) ↔ ∀ k ≥ 1,
   sorry
 
 #well_defined_obligations erdos_885
-prove_well_defined erdos_885
+prove_well_defined erdos_885 by
+  all_goals
+    obtain ⟨n0, hn0⟩ : Ns.Nonempty := Finset.card_pos.mp (by omega)
+    have h1 : 1 ≤ n0 := ‹∀ n ∈ Ns, 1 ≤ n› n0 hn0
+    refine (Set.finite_Iic n0).subset fun d hd => ?_
+    obtain ⟨a, b, hab, hd⟩ := Set.mem_iInter₂.mp hd n0 hn0
+    have ha : 1 ≤ a := Nat.pos_of_ne_zero (by rintro rfl; simp at hab; omega)
+    have hb : 1 ≤ b := Nat.pos_of_ne_zero (by rintro rfl; simp at hab; omega)
+    have : (d : ℤ) ≤ a * b := by
+      rw [hd]; rcases abs_cases ((a : ℤ) - b) with ⟨h, -⟩ | ⟨h, -⟩ <;> rw [h] <;> nlinarith
+    rw [Set.mem_Iic, hab]; exact_mod_cast this
 
 /--
 Erdős and Rosenfeld [ErRo97] proved this is true for $k=2$.
@@ -74,7 +84,17 @@ theorem erdos_885.variants.k_eq_2 :
   sorry
 
 #well_defined_obligations erdos_885.variants.k_eq_2
-prove_well_defined erdos_885.variants.k_eq_2
+prove_well_defined erdos_885.variants.k_eq_2 by
+  all_goals
+    obtain ⟨n0, hn0⟩ : Ns.Nonempty := Finset.card_pos.mp (by omega)
+    have h1 : 1 ≤ n0 := ‹∀ n ∈ Ns, 1 ≤ n› n0 hn0
+    refine (Set.finite_Iic n0).subset fun d hd => ?_
+    obtain ⟨a, b, hab, hd⟩ := Set.mem_iInter₂.mp hd n0 hn0
+    have ha : 1 ≤ a := Nat.pos_of_ne_zero (by rintro rfl; simp at hab; omega)
+    have hb : 1 ≤ b := Nat.pos_of_ne_zero (by rintro rfl; simp at hab; omega)
+    have : (d : ℤ) ≤ a * b := by
+      rw [hd]; rcases abs_cases ((a : ℤ) - b) with ⟨h, -⟩ | ⟨h, -⟩ <;> rw [h] <;> nlinarith
+    rw [Set.mem_Iic, hab]; exact_mod_cast this
 
 /--
 Jiménez-Urroz [Ji99] proved this for $k=3$.
@@ -88,7 +108,17 @@ theorem erdos_885.variants.k_eq_3 :
   sorry
 
 #well_defined_obligations erdos_885.variants.k_eq_3
-prove_well_defined erdos_885.variants.k_eq_3
+prove_well_defined erdos_885.variants.k_eq_3 by
+  all_goals
+    obtain ⟨n0, hn0⟩ : Ns.Nonempty := Finset.card_pos.mp (by omega)
+    have h1 : 1 ≤ n0 := ‹∀ n ∈ Ns, 1 ≤ n› n0 hn0
+    refine (Set.finite_Iic n0).subset fun d hd => ?_
+    obtain ⟨a, b, hab, hd⟩ := Set.mem_iInter₂.mp hd n0 hn0
+    have ha : 1 ≤ a := Nat.pos_of_ne_zero (by rintro rfl; simp at hab; omega)
+    have hb : 1 ≤ b := Nat.pos_of_ne_zero (by rintro rfl; simp at hab; omega)
+    have : (d : ℤ) ≤ a * b := by
+      rw [hd]; rcases abs_cases ((a : ℤ) - b) with ⟨h, -⟩ | ⟨h, -⟩ <;> rw [h] <;> nlinarith
+    rw [Set.mem_Iic, hab]; exact_mod_cast this
 
 /--
 Bremner [Br19] proved this for $k=4$.
@@ -102,6 +132,16 @@ theorem erdos_885.variants.k_eq_4 :
   sorry
 
 #well_defined_obligations erdos_885.variants.k_eq_4
-prove_well_defined erdos_885.variants.k_eq_4
+prove_well_defined erdos_885.variants.k_eq_4 by
+  all_goals
+    obtain ⟨n0, hn0⟩ : Ns.Nonempty := Finset.card_pos.mp (by omega)
+    have h1 : 1 ≤ n0 := ‹∀ n ∈ Ns, 1 ≤ n› n0 hn0
+    refine (Set.finite_Iic n0).subset fun d hd => ?_
+    obtain ⟨a, b, hab, hd⟩ := Set.mem_iInter₂.mp hd n0 hn0
+    have ha : 1 ≤ a := Nat.pos_of_ne_zero (by rintro rfl; simp at hab; omega)
+    have hb : 1 ≤ b := Nat.pos_of_ne_zero (by rintro rfl; simp at hab; omega)
+    have : (d : ℤ) ≤ a * b := by
+      rw [hd]; rcases abs_cases ((a : ℤ) - b) with ⟨h, -⟩ | ⟨h, -⟩ <;> rw [h] <;> nlinarith
+    rw [Set.mem_Iic, hab]; exact_mod_cast this
 
 end Erdos885

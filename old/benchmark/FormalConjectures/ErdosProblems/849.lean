@@ -46,6 +46,17 @@ theorem erdos_849 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_849
-prove_well_defined erdos_849
+prove_well_defined erdos_849 by
+  refine (Set.finite_Iic a).subset ?_
+  rintro n ⟨k, hk, h2k, rfl⟩
+  have key : ∀ j, 1 ≤ j → j ≤ n / 2 → n ≤ n.choose j := by
+    intro j hj1 hj2
+    induction j with
+    | zero => omega
+    | succ j ih =>
+      rcases Nat.eq_zero_or_pos j with rfl | hj
+      · simp
+      · exact (ih hj (by omega)).trans (Nat.choose_le_succ_of_lt_half_left (by omega))
+  exact key k hk (by omega)
 
 end Erdos849

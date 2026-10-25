@@ -60,6 +60,8 @@ Is it true that $F(x) \leq (\log x)^{O(1)}$?
 theorem erdos_945 : answer(sorry) ↔ Erdos945Prop := by
   sorry
 
+-- junk, benign: all junk is under `∀ᶠ x in atTop`: `log x ^ O x` is junk only for `x ≤ 1` and
+-- `F x = sSup ∅ = 0` only for `x < 0`; `τ` is only applied to `Ioc n (n + k)`, never at `0`.
 #well_defined_obligations erdos_945
 prove_well_defined erdos_945
 
@@ -79,6 +81,8 @@ contains two integers with the same number of divisors?
 theorem erdos_945.variants.constant : answer(sorry) ↔ Erdos945Constant := by
   sorry
 
+-- junk, benign: all junk is under `∀ᶠ x in atTop`: `log x ^ C` is junk only for `x ≤ 1`, and
+-- `τ a`, `τ b` are junk only at `0`, while `a, b ≥ x` are positive for large `x`.
 #well_defined_obligations erdos_945.variants.constant
 prove_well_defined erdos_945.variants.constant
 
@@ -90,6 +94,8 @@ The two ways of phrasing the conjecture are equivalent.
 theorem erdos_945.variants.equivalence : Erdos945Prop ↔ Erdos945Constant := by
   sorry
 
+-- junk, benign: as `erdos_945` and `erdos_945.variants.constant`, all junk is under
+-- `∀ᶠ x in atTop` (`log x ^ _` for `x ≤ 1`, `F x` for `x < 0`, `τ 0`, which is never reached).
 #well_defined_obligations erdos_945.variants.equivalence
 prove_well_defined erdos_945.variants.equivalence
 

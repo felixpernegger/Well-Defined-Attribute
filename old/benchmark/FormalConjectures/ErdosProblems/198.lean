@@ -53,7 +53,9 @@ lemma baumgartner_strong (V : Type*) [AddCommGroup V] [Module ℚ V] (k : ℕ) :
   sorry
 
 #well_defined_obligations baumgartner_strong
-prove_well_defined baumgartner_strong
+prove_well_defined baumgartner_strong by
+  obtain ⟨_, _, hc, -⟩ := ‹Set.IsAPOfLength _ _›
+  exact (Set.encard_ne_top_iff.mp (by simp [Set.encard, hc])).inter_of_right X
 
 /-- The statement for which Baumgartner actually writes a proof. -/
 @[category research solved, AMS 5]
@@ -64,7 +66,9 @@ lemma baumgartner_headline (V : Type*) [AddCommGroup V] [Module ℚ V] :
   baumgartner_strong V 3
 
 #well_defined_obligations baumgartner_headline
-prove_well_defined baumgartner_headline
+prove_well_defined baumgartner_headline by
+  obtain ⟨_, _, hc, -⟩ := ‹Set.IsAPOfLength _ _›
+  exact (Set.encard_ne_top_iff.mp (by simp [Set.encard, hc])).inter_of_right X
 
 /--
 The answer is no; Erdős and Graham report this was proved by Baumgartner, presumably referring to

@@ -156,6 +156,9 @@ theorem erdos_74.variants.sqrt : answer(sorry) ↔
     ∀ n, G.maxSubgraphEdgeDistToBipartite n ≤ (n : ℝ).sqrt := by
   sorry
 
+-- junk, benign: `A.verts.ncard` is checked before the guard `A.verts.Finite` that follows it. The
+-- other conditions hold: `E ⊆ A.edgeSet` is finite, deleting all edges is bipartite, `χ(G) = ⊤`
+-- makes `V` infinite (so `n`-vertex subgraphs exist), and these have `≤ n²` edges (bounded).
 #well_defined_obligations erdos_74.variants.sqrt
 prove_well_defined erdos_74.variants.sqrt
 

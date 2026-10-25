@@ -88,7 +88,8 @@ theorem erdos_405.variants.nonodd_p :
     omega
 
 #well_defined_obligations erdos_405.variants.nonodd_p
-prove_well_defined erdos_405.variants.nonodd_p
+prove_well_defined erdos_405.variants.nonodd_p by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 /--
 Yu and Liu [YuLi96] showed that the only solutions to $(p-1)! + a^(p-1) = p^k$

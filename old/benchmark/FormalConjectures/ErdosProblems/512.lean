@@ -56,7 +56,16 @@ theorem erdos_512 : answer(True) ↔
       c * Real.log N ≤ ∫ θ in (0 : ℝ)..1, ‖∑ n ∈ A, e (n * θ)‖ := by
   sorry
 
+-- junk, benign: `log N` at `N = 0` (`A = ∅`) is `0`, so the bound is `0 ≤ ∫ …`, true; the intended
+-- `log 0 = -∞` would make it just as trivial.
 #well_defined_obligations erdos_512
-prove_well_defined erdos_512
+prove_well_defined erdos_512 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try
+    have hc : Continuous fun θ : ℝ => ‖∑ n ∈ A, e (n * θ)‖ := by unfold additiveChar; fun_prop
+    first
+      | exact hc.aestronglyMeasurable
+      | exact (hc.integrableOn_Icc.mono_set Set.Ioc_subset_Icc_self).2
 
 end Erdos512

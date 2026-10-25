@@ -136,7 +136,9 @@ theorem erdos_987.variants.linear_upper_bound_weak :
   sorry
 
 #well_defined_obligations erdos_987.variants.linear_upper_bound_weak
-prove_well_defined erdos_987.variants.linear_upper_bound_weak
+prove_well_defined erdos_987.variants.linear_upper_bound_weak by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
 
 /-- **Linear upper bound (tight via Clunie phase tracking).** Tighter than
 `linear_upper_bound_weak`: there exists a sequence $x \in (0,1)$ with $A_k \le k + 1$ for all
@@ -151,7 +153,10 @@ theorem erdos_987.variants.linear_upper_bound_clunie :
   sorry
 
 #well_defined_obligations erdos_987.variants.linear_upper_bound_clunie
-prove_well_defined erdos_987.variants.linear_upper_bound_clunie
+prove_well_defined erdos_987.variants.linear_upper_bound_clunie by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  all_goals first | exact EReal.coe_ne_bot 1 | exact EReal.coe_ne_top 1
 
 /-- Clunie [Cl67] proved that there exists an infinite sequence $\{z_\nu\}$ on the unit circle
 with $A_\nu \le \nu$ for all $\nu \ge 1$. Translating $z_\nu = e(x_\nu)$, the natural domain of
@@ -170,7 +175,9 @@ theorem erdos_987.variants.linear_upper_bound :
   sorry
 
 #well_defined_obligations erdos_987.variants.linear_upper_bound
-prove_well_defined erdos_987.variants.linear_upper_bound
+prove_well_defined erdos_987.variants.linear_upper_bound by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
 
 /-- An internal OpenAI model (see [APSSV26b, §3]) proved that there exists an infinite sequence
 $x_1, x_2, \ldots \in (0, 1)$ such that

@@ -97,7 +97,11 @@ theorem erdos_150.variants.erdos_nesetril :
   sorry
 
 #well_defined_obligations erdos_150.variants.erdos_nesetril
-prove_well_defined erdos_150.variants.erdos_nesetril
+prove_well_defined erdos_150.variants.erdos_nesetril by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  · exact ⟨_, ⊥, rfl⟩
+  · exact ⟨Nat.card (Set (Fin (3 * m + 2))), by rintro _ ⟨G, rfl⟩; exact Set.ncard_le_card _⟩
 
 /--
 Seymour observed that $c(3m+2)\geq 3^m$, as seen by the graph of $m$ independent paths of length
@@ -108,7 +112,11 @@ theorem erdos_150.variants.seymour (m : ℕ) : 3 ^ m ≤ maxMinimalCuts (3 * m +
   sorry
 
 #well_defined_obligations erdos_150.variants.seymour
-prove_well_defined erdos_150.variants.seymour
+prove_well_defined erdos_150.variants.seymour by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  · exact ⟨_, ⊥, rfl⟩
+  · exact ⟨Nat.card (Set (Fin (3 * m + 2))), by rintro _ ⟨G, rfl⟩; exact Set.ncard_le_card _⟩
 
 /--
 The current best-known bounds on $\alpha$ are

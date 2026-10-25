@@ -88,8 +88,12 @@ theorem erdos_456.parts.iii :
       { q | q.Prime ∧ ∀ n, m n = q ↔ n = q - 1 }.Infinite := by
   sorry
 
+-- junk, benign: `m 0 = sInf ∅ = 0` (no `k > 0` has `φ k = 0`); `0` is never prime and `0 ≠ q - 1`,
+-- so the `n = 0` instance is `False ↔ False`. For `n ≥ 1` the set is nonempty.
 #well_defined_obligations erdos_456.parts.iii
-prove_well_defined erdos_456.parts.iii
+prove_well_defined erdos_456.parts.iii by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 /--
 Linnik's theorem implies that $p_n\leq n^{O(1)}$.
@@ -130,8 +134,11 @@ theorem erdos_456.variants.mn_leq_pn (n : ℕ) :
     rw [Nat.totient_prime hp]
     exact (Nat.modEq_iff_dvd' hp.pos).mp hmod.symm
 
+-- junk, benign: only at `n = 0`, where both sets are empty and `m 0 = p 0 = 0` (the proof covers it).
 #well_defined_obligations erdos_456.variants.mn_leq_pn
-prove_well_defined erdos_456.variants.mn_leq_pn
+prove_well_defined erdos_456.variants.mn_leq_pn by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 /--
 Erdős [Er79e] writes it is 'easy to show' that for infinitely many $n$ we have $m_n < p_n$.
@@ -179,8 +186,11 @@ theorem erdos_456.variants.infinitely_many_n :
       omega
     omega
 
+-- junk, benign: only at `n = 0`, where `m 0 = p 0 = 0`, so `0` is not in the set.
 #well_defined_obligations erdos_456.variants.infinitely_many_n
-prove_well_defined erdos_456.variants.infinitely_many_n
+prove_well_defined erdos_456.variants.infinitely_many_n by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 open scoped Classical in
 /--

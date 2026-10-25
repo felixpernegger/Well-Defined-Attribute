@@ -105,6 +105,8 @@ theorem erdos_785.variants.danzer :
     ∃ A B : Set ℕ, A.Infinite ∧ B.Infinite ∧ 0 ∉ A ∧ 0 ∉ B ∧ IsExactAdditiveComplement A B := by
   sorry
 
+-- junk, benign: in `IsExactAdditiveComplement`, `A(x) B(x) / x` is junk only at `x = 0`, inside
+-- `Tendsto … atTop`. `counting` is the `ncard` of a finite set.
 #well_defined_obligations erdos_785.variants.danzer
 prove_well_defined erdos_785.variants.danzer
 

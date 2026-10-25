@@ -76,7 +76,12 @@ theorem erdos_506 (n : ℕ) (hn : 4 ≤ n) :
   sorry
 
 #well_defined_obligations erdos_506
-prove_well_defined erdos_506
+prove_well_defined erdos_506 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  -- sorry: finitely many spheres pass through 3 points of a finite point set (one circle through
+  -- any 3 distinct points), so only finitely many contain at least 3 points of `P`.
+  all_goals sorry
 
 /--
 For $n > 393$ the answer is $\binom{n-1}{2} + 1 - \left\lfloor \frac{n-1}{2} \right\rfloor$
@@ -113,7 +118,12 @@ theorem erdos_506.variants.small_n (n : ℕ) (hn : 4 ≤ n) (hn' : n ≤ 393) :
   sorry
 
 #well_defined_obligations erdos_506.variants.small_n
-prove_well_defined erdos_506.variants.small_n
+prove_well_defined erdos_506.variants.small_n by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  -- sorry: finitely many spheres pass through 3 points of a finite point set (one circle through
+  -- any 3 distinct points), so only finitely many contain at least 3 points of `P`.
+  all_goals sorry
 
 /--
 Segre's observation: the lower bound $\binom{n-1}{2}$ (without the correction of [PuSm]) is
@@ -128,6 +138,11 @@ theorem erdos_506.variants.segre_n_eq_eight :
   sorry
 
 #well_defined_obligations erdos_506.variants.segre_n_eq_eight
-prove_well_defined erdos_506.variants.segre_n_eq_eight
+prove_well_defined erdos_506.variants.segre_n_eq_eight by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  -- sorry: finitely many spheres pass through 3 points of a finite point set (one circle through
+  -- any 3 distinct points), so only finitely many contain at least 3 points of `P`.
+  all_goals sorry
 
 end Erdos506

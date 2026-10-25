@@ -66,6 +66,8 @@ theorem erdos_883.parts.i : answer(sorry) ↔
         l ∈ (coprimeGraph.induce (A : Set ℕ)).oddCycleLengths := by
   sorry
 
+-- intended truncation: `n / 2`, `n / 3`, `n / 6` are the floors of the docstring, and `n / 3 + 1`
+-- bounds the integer `l`, so `l ≤ ⌊n / 3⌋ + 1 ↔ l ≤ n / 3 + 1`.
 #well_defined_obligations erdos_883.parts.i
 prove_well_defined erdos_883.parts.i
 

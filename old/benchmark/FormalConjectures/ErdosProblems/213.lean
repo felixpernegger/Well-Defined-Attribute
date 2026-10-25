@@ -54,7 +54,10 @@ such that all pairwise distances are integers?
 theorem erdos_213 : answer(sorry) ↔ ∀ n : ℕ, n ≥ 4 → Erdos213For n := by sorry
 
 #well_defined_obligations erdos_213
-prove_well_defined erdos_213
+prove_well_defined erdos_213 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  exact ‹Set.Finite _›.subset ‹_›
 
 /--
 The best construction to date, due to Kreisel and Kurz, has $n = 7$.
@@ -63,6 +66,9 @@ The best construction to date, due to Kreisel and Kurz, has $n = 7$.
 theorem erdos_213.variants.KK08 : Erdos213For 7 := by sorry
 
 #well_defined_obligations erdos_213.variants.KK08
-prove_well_defined erdos_213.variants.KK08
+prove_well_defined erdos_213.variants.KK08 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  exact ‹Set.Finite _›.subset ‹_›
 
 end Erdos213

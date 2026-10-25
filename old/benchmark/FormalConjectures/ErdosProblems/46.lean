@@ -59,7 +59,10 @@ theorem erdos_46 :
   sorry
 
 #well_defined_obligations erdos_46
-prove_well_defined erdos_46
+prove_well_defined erdos_46 by
+  intro x hx
+  have := h x hx
+  exact_mod_cast (show x ≠ 0 by omega)
 
 /--
 Croot [Cr03] proved more: there are infinitely many disjoint such monochromatic solutions.
@@ -74,7 +77,10 @@ theorem erdos_46.variants.infinitely_many_disjoint :
   sorry
 
 #well_defined_obligations erdos_46.variants.infinitely_many_disjoint
-prove_well_defined erdos_46.variants.infinitely_many_disjoint
+prove_well_defined erdos_46.variants.infinitely_many_disjoint by
+  intro x hx
+  have := h x hx
+  exact_mod_cast (show x ≠ 0 by omega)
 
 /--
 In [ErGr80] they also ask for a monochromatic representation of any $\frac{a}{b}>0$.
@@ -88,6 +94,9 @@ theorem erdos_46.variants.positive_rat :
   sorry
 
 #well_defined_obligations erdos_46.variants.positive_rat
-prove_well_defined erdos_46.variants.positive_rat
+prove_well_defined erdos_46.variants.positive_rat by
+  intro x hx
+  have := h x hx
+  exact_mod_cast (show x ≠ 0 by omega)
 
 end Erdos46

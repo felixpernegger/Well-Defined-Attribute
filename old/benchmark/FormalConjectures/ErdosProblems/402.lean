@@ -69,7 +69,10 @@ theorem erdos_402.variants.equality (A : Finset ℕ) (h₁ : 0 ∉ A) (h₂ : A.
   sorry
 
 #well_defined_obligations erdos_402.variants.equality
-prove_well_defined erdos_402.variants.equality
+prove_well_defined erdos_402.variants.equality by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals exact Finset.dvd_lcm ‹_›
 
 /-- Proved for all sufficiently large sets (including the sharper version which
 characterises the case of equality) independently by Szegedy [Sz86] and

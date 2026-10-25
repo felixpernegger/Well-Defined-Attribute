@@ -52,7 +52,18 @@ theorem erdos_266 :
   sorry
 
 #well_defined_obligations erdos_266
-prove_well_defined erdos_266
+prove_well_defined erdos_266 by
+  · rename_i x
+    exact Nat.cast_ne_zero.2 (by have := h x; omega)
+  · obtain ⟨h1, -⟩ := ‹(∀ n, a n ≥ 1) ∧ _›
+    have := h1 n
+    exact_mod_cast (show a n + t ≠ 0 by omega)
+  · obtain ⟨h1, hs⟩ := ‹_ ∧ _›
+    refine Summable.of_nonneg_of_le (fun n => ?_) (fun n => ?_) hs
+    · positivity
+    have := h1 n
+    exact one_div_le_one_div_of_le (by exact_mod_cast (by omega : 0 < a n))
+      (le_add_of_nonneg_right (Nat.cast_nonneg _))
 
 /--
 In fact, Kovač and Tao proved in [KoTa24] that there exists a strictly increasing
@@ -70,6 +81,11 @@ theorem erdos_266.variants.all_rationals:
   sorry
 
 #well_defined_obligations erdos_266.variants.all_rationals
-prove_well_defined erdos_266.variants.all_rationals
+prove_well_defined erdos_266.variants.all_rationals by
+  intro h0
+  apply ‹¬∃ n, _ = _›
+  refine ⟨n, ?_⟩
+  have : ((t : ℚ) : ℝ) = ((-(a n : ℚ) : ℚ) : ℝ) := by push_cast; linarith
+  exact_mod_cast this
 
 end Erdos266

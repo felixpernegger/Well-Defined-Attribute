@@ -163,6 +163,13 @@ theorem erdos_56 : answer(False) ↔ ∀ᵉ (k > 0) (N ≥ (k-1).nth Nat.Prime),
   sorry
 
 #well_defined_obligations erdos_56
-prove_well_defined erdos_56
+prove_well_defined erdos_56 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  · refine ⟨0, ∅, Finset.empty_subset _, fun s hs => ?_, rfl⟩
+    simp at hs
+    obtain ⟨rfl, h⟩ := hs
+    simp at h
+  · exact ⟨N, by rintro _ ⟨A, hA, -, rfl⟩; simpa using Finset.card_le_card hA⟩
 
 end Erdos56

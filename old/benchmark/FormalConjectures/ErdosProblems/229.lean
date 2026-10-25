@@ -57,7 +57,8 @@ theorem erdos_229 :
   sorry
 
 #well_defined_obligations erdos_229
-prove_well_defined erdos_229
+prove_well_defined erdos_229 by
+  exact h.contDiff.contDiffAt
 
 /--
 Let $\{S_k\}$ be any sequence of sets in the complex plane, each of which has no finite
@@ -75,6 +76,7 @@ theorem theorem_1
   sorry
 
 #well_defined_obligations theorem_1
-prove_well_defined theorem_1
+prove_well_defined theorem_1 by
+  exact ‹Differentiable ℂ f›.contDiff.contDiffAt
 
 end Erdos229

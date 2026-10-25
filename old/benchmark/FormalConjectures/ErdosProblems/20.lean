@@ -62,6 +62,10 @@ Is it true that $f(n,k) < c_k^n$ for some constant $c_k>0$ and for all $n > 0$?
 theorem erdos_20 : answer(sorry) ↔ ∃ (c : ℕ → ℕ), ∀ n k, n > 0 → f n k < (c k) ^ n := by
   sorry
 
+-- junk, benign: the `ncard`s of infinite sets are `0`: an infinite `f ∈ F` fails `f.ncard = n`
+-- (`n > 0`), an infinite `S` fails `S.ncard = k` (`k ≥ 1`; `k = 0` is witnessed by `∅` anyway),
+-- an infinite `F` fails `m ≤ F.ncard` for `m ≥ 1`, harmless since it contains finite subfamilies
+-- of every size. The `sInf` set is nonempty by the Erdős–Rado bound.
 #well_defined_obligations erdos_20
 prove_well_defined erdos_20
 
@@ -78,6 +82,8 @@ theorem erdos_20.variants.erdos_rado_bound :
     ∀ n k, n > 0 → 2 ≤ k → f n k ≤ (k - 1) ^ n * n.factorial + 1 := by
   sorry
 
+-- junk, benign: as `erdos_20` (`ncard` of infinite sets is `0`, excluded or harmless there); the
+-- `sInf` set is nonempty by the Erdős–Rado bound itself.
 #well_defined_obligations erdos_20.variants.erdos_rado_bound
 prove_well_defined erdos_20.variants.erdos_rado_bound
 

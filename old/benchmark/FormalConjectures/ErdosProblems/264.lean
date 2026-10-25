@@ -63,7 +63,15 @@ Is $2^n$ an example of an irrationality sequence? Kovač and Tao proved that it 
 theorem erdos_264.parts.i : ¬IsIrrationalitySequence (2 ^ ·) := by sorry
 
 #well_defined_obligations erdos_264.parts.i
-prove_well_defined erdos_264.parts.i
+prove_well_defined erdos_264.parts.i by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals first
+    | (rename_i n
+       intro h0
+       exact ‹0 ∉ Set.range fun n ↦ _ + _› ⟨n, by exact_mod_cast h0⟩)
+    -- sorry: `b` is bounded and `2 ^ n` grows geometrically, so the series converges.
+    | sorry
 
 /--
 Is $n!$ an example of an irrationality sequence?
@@ -72,7 +80,15 @@ Is $n!$ an example of an irrationality sequence?
 theorem erdos_264.parts.ii : answer(sorry) ↔ IsIrrationalitySequence Nat.factorial := by sorry
 
 #well_defined_obligations erdos_264.parts.ii
-prove_well_defined erdos_264.parts.ii
+prove_well_defined erdos_264.parts.ii by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals first
+    | (rename_i n
+       intro h0
+       exact ‹0 ∉ Set.range fun n ↦ _ + _› ⟨n, by exact_mod_cast h0⟩)
+    -- sorry: `b` is bounded and `n!` grows faster than `2 ^ n`, so the series converges.
+    | sorry
 
 /--
 One example is $2^{2^n}$.
@@ -81,7 +97,15 @@ One example is $2^{2^n}$.
 theorem erdos_264.variants.example : IsIrrationalitySequence (fun n ↦ 2 ^ (2 ^ n)) := by sorry
 
 #well_defined_obligations erdos_264.variants.example
-prove_well_defined erdos_264.variants.example
+prove_well_defined erdos_264.variants.example by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals first
+    | (rename_i n
+       intro h0
+       exact ‹0 ∉ Set.range fun n ↦ _ + _› ⟨n, by exact_mod_cast h0⟩)
+    -- sorry: `b` is bounded and `2 ^ 2 ^ n` grows doubly exponentially, so the series converges.
+    | sorry
 
 /--
 Kovač and Tao [KoTa24] generally proved that any strictly increasing sequence of positive integers

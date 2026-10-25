@@ -88,6 +88,13 @@ theorem erdos_1020 (r : ℕ) (hr : 3 ≤ r) (n k : ℕ) (hk : 0 < k)
   sorry
 
 #well_defined_obligations erdos_1020
-prove_well_defined erdos_1020
+prove_well_defined erdos_1020 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  all_goals try exact Nat.mul_pos (by omega) hk
+  all_goals try (have : 3 * k ≤ r * k := Nat.mul_le_mul_right k hr; omega)
+  -- sorry: the edgeless hypergraph on `Fin n` has no `k`-matching (`k ≥ 1`), so `0` is in the set,
+  -- and `H.edgeSet.ncard ≤ 2 ^ 2 ^ n` since `Set (Set (Fin n))` is finite.
+  all_goals sorry
 
 end Erdos1020

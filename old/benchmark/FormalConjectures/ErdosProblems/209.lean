@@ -84,6 +84,9 @@ theorem erdos_209 : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_209
-prove_well_defined erdos_209
+prove_well_defined erdos_209 by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 end Erdos209

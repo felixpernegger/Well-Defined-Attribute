@@ -53,7 +53,15 @@ theorem erdos_287 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_287
-prove_well_defined erdos_287
+prove_well_defined erdos_287 by
+  all_goals try wd_split
+  all_goals try first | omega | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals first
+    | exact ‹StrictMono s›.monotone (Fin.mk_le_mk.2 (by omega))
+    | (rename_i x _
+       have := ‹StrictMono s›.monotone (show (⟨0, by omega⟩ : Fin k) ≤ x from Nat.zero_le _)
+       simp only [ne_eq, Nat.cast_eq_zero]
+       omega)
 
 /--
 The lower bound of $\geq 2$ is equivalent to saying that $1$ is not the sum of reciprocals of
@@ -70,7 +78,15 @@ theorem erdos_287.variants.gap_at_least_two :
   sorry
 
 #well_defined_obligations erdos_287.variants.gap_at_least_two
-prove_well_defined erdos_287.variants.gap_at_least_two
+prove_well_defined erdos_287.variants.gap_at_least_two by
+  all_goals try wd_split
+  all_goals try first | omega | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals first
+    | exact ‹StrictMono s›.monotone (Fin.mk_le_mk.2 (by omega))
+    | (rename_i x _
+       have := ‹StrictMono s›.monotone (show (⟨0, by omega⟩ : Fin k) ≤ x from Nat.zero_le _)
+       simp only [ne_eq, Nat.cast_eq_zero]
+       omega)
 
 /--
 The example $1 = \frac{1}{2}+\frac{1}{3}+\frac{1}{6}$ shows that $3$ would be best possible here:
@@ -104,6 +120,8 @@ theorem erdos_287.variants.prime_conjecture : answer(sorry) ↔
       ∃ p : ℕ, Nat.Prime p ∧ N ≤ p ∧ p ≤ 2 * N ∧ Nat.Prime ((p + 1) / 2) := by
   sorry
 
+-- junk, self-refuting: `(p + 1) / 2` truncates only for the even prime `p = 2`, where it is `1`,
+-- which is not prime; so `p = 2` never witnesses the existential.
 #well_defined_obligations erdos_287.variants.prime_conjecture
 prove_well_defined erdos_287.variants.prime_conjecture
 
@@ -124,7 +142,17 @@ theorem erdos_287.variants.prime_conjecture_implies : type_of% erdos_287.variant
       3 ≤ max_gap k s := by
   sorry
 
+-- junk, self-refuting: as `erdos_287.variants.prime_conjecture` (in the hypothesis), `(p + 1) / 2`
+-- truncates only at `p = 2`, where `Nat.Prime 1` fails.
 #well_defined_obligations erdos_287.variants.prime_conjecture_implies
-prove_well_defined erdos_287.variants.prime_conjecture_implies
+prove_well_defined erdos_287.variants.prime_conjecture_implies by
+  all_goals try wd_split
+  all_goals try first | omega | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try first
+    | exact ‹StrictMono s›.monotone (Fin.mk_le_mk.2 (by omega))
+    | (rename_i x _
+       have := ‹StrictMono s›.monotone (show (⟨0, by omega⟩ : Fin k) ≤ x from Nat.zero_le _)
+       simp only [ne_eq, Nat.cast_eq_zero]
+       omega)
 
 end Erdos287

@@ -110,6 +110,8 @@ theorem erdos_933.variants.lower_bound :
   rw [Real.log_pow]
   exact mul_lt_mul_of_pos_left hlog (by positivity)
 
+-- junk, benign: `padicValNat _ (n * (n + 1))` and `log n` are junk only at `n = 0`, one value,
+-- which does not affect whether the set is infinite.
 #well_defined_obligations erdos_933.variants.lower_bound
 prove_well_defined erdos_933.variants.lower_bound
 

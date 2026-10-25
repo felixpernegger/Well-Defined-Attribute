@@ -75,7 +75,10 @@ theorem erdos_434.parts.i (n k : ℕ) (hn : 1 ≤ n) (hk : 2 ≤ k) (h : k ≤ n
   sorry
 
 #well_defined_obligations erdos_434.parts.i
-prove_well_defined erdos_434.parts.i
+prove_well_defined erdos_434.parts.i by
+  -- sorry: a set of positive integers with gcd `1` represents every large integer (Schur), so only
+  -- finitely many are unrepresentable; `Icc (n - k + 1) n` contains the coprime `n - 1` and `n`.
+  all_goals sorry
 
 /--
 For $2 \le k \le n$, the interval $A = \{n, n - 1, \dots, n - k + 1\}$ maximises the number
@@ -91,6 +94,9 @@ theorem erdos_434.parts.ii : answer(True) ↔ ∀ᵉ (n ≥ 1) (k ≥ 2), k ≤ 
   sorry
 
 #well_defined_obligations erdos_434.parts.ii
-prove_well_defined erdos_434.parts.ii
+prove_well_defined erdos_434.parts.ii by
+  -- sorry: a set of positive integers with gcd `1` represents every large integer (Schur), so only
+  -- finitely many are unrepresentable; `Icc (n - k + 1) n` contains the coprime `n - 1` and `n`.
+  all_goals sorry
 
 end Erdos434

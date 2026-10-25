@@ -97,6 +97,8 @@ theorem erdos_346.variants.f_isLacunary : IsLacunary f := by
 theorem erdos_346.variants.f_isAddStronglyCompleteNatSeq : IsAddStronglyCompleteNatSeq f := by
   sorry
 
+-- junk, benign: `f 0 = fib 0 - 1` truncates to `0` (the intended `fib 0 - (-1) ^ 0 = -1` is not a
+-- natural number); `0 = f 2` is in the range anyway and adds nothing to subset sums.
 #well_defined_obligations erdos_346.variants.f_isAddStronglyCompleteNatSeq
 prove_well_defined erdos_346.variants.f_isAddStronglyCompleteNatSeq
 
@@ -166,6 +168,7 @@ theorem erdos_346.variants.f_not_isAddComplete {B : Set ℕ} (h : B ⊆ range f)
   not_isAddComplete_range_diff_of_sum_range_le (n₀ := 4) erdos_346.variants.f_strictMono
     (fun m hm => by have := erdos_346.variants.sum_range_f m (by omega); omega) h hB
 
+-- junk, benign: as `erdos_346.variants.f_isAddStronglyCompleteNatSeq` (`f 0 = 0 = f 2`).
 #well_defined_obligations erdos_346.variants.f_not_isAddComplete
 prove_well_defined erdos_346.variants.f_not_isAddComplete
 

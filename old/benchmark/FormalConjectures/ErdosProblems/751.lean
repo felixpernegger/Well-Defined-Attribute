@@ -79,7 +79,11 @@ theorem erdos_751.parts.ii :
   sorry
 
 #well_defined_obligations erdos_751.parts.ii
-prove_well_defined erdos_751.parts.ii
+prove_well_defined erdos_751.parts.ii by
+  intro hac
+  have := hac.chromaticNumber_le_two
+  rw [‹G.chromaticNumber = 4›] at this
+  norm_num at this
 
 /--
 Bondy and Vince [BoVi98] proved that every graph with minimum degree at least $3$ has two cycles
@@ -91,6 +95,7 @@ theorem erdos_751.variants.bondy_vince {V : Type*} [Fintype V] (G : SimpleGraph 
     ∃ m ∈ G.cycleLengths, ∃ m' ∈ G.cycleLengths, m < m' ∧ m' ≤ m + 2 := by
   sorry
 
+-- junk, self-refuting: `minDegree` of a graph on an empty `V` is `0`, so `3 ≤ G.minDegree` fails.
 #well_defined_obligations erdos_751.variants.bondy_vince
 prove_well_defined erdos_751.variants.bondy_vince
 

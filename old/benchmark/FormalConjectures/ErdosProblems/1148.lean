@@ -110,6 +110,8 @@ def erdos_1148_weaker_prop (n : ℕ) : Prop :=
 theorem erdos_1148.variants.weaker : ∀ n, erdos_1148_weaker_prop n := by
   sorry
 
+-- junk, benign: `x ^ 2 + y ^ 2 - z ^ 2` truncates in `ℕ` to `0`, which only adds witnesses for
+-- `n = 0`, already written as `0 ^ 2 + 0 ^ 2 - 0 ^ 2`.
 #well_defined_obligations erdos_1148.variants.weaker
 prove_well_defined erdos_1148.variants.weaker
 

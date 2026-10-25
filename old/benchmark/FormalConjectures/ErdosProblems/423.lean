@@ -133,7 +133,22 @@ theorem erdos_423.variants.nondecreasing :
   sorry
 
 #well_defined_obligations erdos_423.variants.nondecreasing
-prove_well_defined erdos_423.variants.nondecreasing
+prove_well_defined erdos_423.variants.nondecreasing by
+  all_goals
+    have key : ∀ k, 1 ≤ k → k ≤ a k := by
+      obtain ⟨h1, h2, h3⟩ := ‹IsHofstadterSeq a›
+      intro k hk
+      induction k, hk using Nat.le_induction with
+      | base => omega
+      | succ k hk ih =>
+        rcases Nat.lt_or_ge k 2 with hk2 | hk2
+        · have : k = 1 := by omega
+          subst this
+          norm_num [h2]
+        · have := (h3 (k + 1) (by omega)).2.1
+          simp only [Nat.add_sub_cancel] at this
+          omega
+    first | exact key n ‹_› | exact key m (by omega)
 
 /--
 Bolan and Tang [Ta26] independently proved that $a_n-n\to\infty$.

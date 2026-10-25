@@ -87,7 +87,10 @@ theorem erdos_422 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_422
-prove_well_defined erdos_422
+prove_well_defined erdos_422 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals exact lt_trans (show (1 : ℕ+) < 2 by decide) ‹2 < _›
 
 /--
 Is $f$ surjective?
@@ -98,7 +101,10 @@ theorem erdos_422.variants.surjective : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_422.variants.surjective
-prove_well_defined erdos_422.variants.surjective
+prove_well_defined erdos_422.variants.surjective by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals exact lt_trans (show (1 : ℕ+) < 2 by decide) ‹2 < _›
 
 /--
 How does $f$ grow?

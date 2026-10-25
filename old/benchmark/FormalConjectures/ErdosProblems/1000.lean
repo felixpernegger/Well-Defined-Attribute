@@ -131,7 +131,10 @@ theorem erdos_1000.variants.totient_le (n : ℕ → ℕ) (hn : StrictMono n) (hn
     · simpa [h1, h2] using hab
 
 #well_defined_obligations erdos_1000.variants.totient_le
-prove_well_defined erdos_1000.variants.totient_le
+prove_well_defined erdos_1000.variants.totient_le by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  exact Nat.gcd_dvd_right _ _
 
 /--
 The study of $\phi_A$ was introduced by Cassels [Ca50b], who proved that there exist sequences

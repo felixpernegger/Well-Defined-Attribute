@@ -55,6 +55,8 @@ theorem erdos_134 : answer(True) ↔
         ((H.edgeFinset \ G.edgeFinset).card : ℝ) ≤ δ * (n : ℝ) ^ 2 := by
   sorry
 
+-- junk, benign: `(n : ℝ) ^ (1/2 - ε)` with `ε > 1/2` at `n = 0` (`0 ^ x = 0` for `x < 0`), where
+-- `Fin 0` has no vertices, so the degree condition is vacuous anyway.
 #well_defined_obligations erdos_134
 prove_well_defined erdos_134
 

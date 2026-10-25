@@ -130,6 +130,7 @@ theorem erdos_353.variants.cyclic_quadrilateral :
         volume (convexHull ℝ Q) = 1 := by
   sorry
 
+-- junk, self-refuting: `ncard` of an infinite `Q` is `0 ≠ 4`.
 #well_defined_obligations erdos_353.variants.cyclic_quadrilateral
 prove_well_defined erdos_353.variants.cyclic_quadrilateral
 
@@ -147,6 +148,8 @@ theorem erdos_353.variants.congruent_sides :
         volume (convexHull ℝ (Set.range v)) < 1 := by
   sorry
 
+-- junk, benign: `i + 1` in `Fin (n + 3)` wraps around at the last vertex, which is exactly the
+-- intended cyclic index (the closing side from the last vertex to `v 0`).
 #well_defined_obligations erdos_353.variants.congruent_sides
 prove_well_defined erdos_353.variants.congruent_sides
 

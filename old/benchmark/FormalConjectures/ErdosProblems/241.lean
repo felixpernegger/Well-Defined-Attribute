@@ -135,7 +135,9 @@ theorem erdos_241.variants.generalization (r : ℕ) (hr : r ≥ 2) :  BoseChowla
   sorry
 
 #well_defined_obligations erdos_241.variants.generalization
-prove_well_defined erdos_241.variants.generalization
+prove_well_defined erdos_241.variants.generalization by
+  all_goals wd_split
+  all_goals wd_arith
 
 /--
 This is known only for $r=2$ (see [erdosproblems.com/30]).

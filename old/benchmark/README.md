@@ -110,5 +110,4 @@ Apache 2.0. One subfolder per collection, named as upstream: `FormalConjectures/
 - `wd_discharger` is plain (`wd_unfold`, `grind`); side conditions it misses are proved per
   statement, often with the named tactics of `old/WellDefinedBenchmark.lean`.
 - Markers as above. Each collection's `RESULTS.md` has its results: the Erdős problems are
-  triaged by priority (non-asymptotic, unguarded failures first, plus a 10% sample), the Wikipedia
-  problems completely.
+  triaged except for the asymptotic statements, the Wikipedia problems completely.

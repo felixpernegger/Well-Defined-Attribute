@@ -61,7 +61,13 @@ theorem erdos_272 :
   sorry
 
 #well_defined_obligations erdos_272
-prove_well_defined erdos_272
+prove_well_defined erdos_272 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  · exact ⟨0, ∅, ⟨by simp, by simp⟩, rfl⟩
+  · refine ⟨2 ^ N, ?_⟩
+    rintro _ ⟨A, hA, rfl⟩
+    exact (Finset.card_le_card hA.1).trans (by simp)
 
 /--
 Simonovits and Sós have shown that $t\ll N^2$.

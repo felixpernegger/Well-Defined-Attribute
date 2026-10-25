@@ -80,6 +80,7 @@ theorem erdos_756.variants.bhowmick (n : ℕ) :
     ∃ A : Finset ℝ², A.card = n ∧ n / 4 ≤ (richDistances A (n + 1)).card := by
   sorry
 
+-- intended truncation: `n / 4` is `⌊n / 4⌋`, as in the docstring.
 #well_defined_obligations erdos_756.variants.bhowmick
 prove_well_defined erdos_756.variants.bhowmick
 

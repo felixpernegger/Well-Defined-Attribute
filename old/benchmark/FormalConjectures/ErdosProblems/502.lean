@@ -61,6 +61,8 @@ theorem erdos_502 (n : ℕ) (A : Set (ℝ^n)) (hA : A.Finite)
   sorry
 
 #well_defined_obligations erdos_502
-prove_well_defined erdos_502
+prove_well_defined erdos_502 by
+  exact ((hA.prod hA).image fun p => dist p.1 p.2).subset
+    (by rintro d ⟨x, hx, y, hy, -, rfl⟩; exact ⟨(x, y), ⟨hx, hy⟩, rfl⟩)
 
 end Erdos502

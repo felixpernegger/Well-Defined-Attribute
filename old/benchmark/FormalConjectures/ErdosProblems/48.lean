@@ -44,6 +44,8 @@ theorem erdos_48 :
     answer(True) ↔ {(n, m) : ℕ × ℕ | n.totient = σ 1 m}.Infinite := by
   sorry
 
+-- junk, benign: `σ 1 0 = 0 = φ 0` adds the single pair `(0, 0)`, which cannot change whether the
+-- set is infinite.
 #well_defined_obligations erdos_48
 prove_well_defined erdos_48
 

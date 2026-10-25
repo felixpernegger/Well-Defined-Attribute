@@ -63,6 +63,9 @@ theorem erdos_71 : answer(True) ↔
           ∃ (v : V) (w : G.Walk v v), w.IsCycle ∧ w.length ∈ P := by
   sorry
 
+-- junk, benign: `averageDegree` of the graph on an empty `V` is junk `0 / 0 = 0`; a witness
+-- `c ≤ 0` already fails there (no cycle) and any witness can be raised to `c > 0`, which excludes
+-- `V = ∅`, as informally (the empty graph has no average degree).
 #well_defined_obligations erdos_71
 prove_well_defined erdos_71
 

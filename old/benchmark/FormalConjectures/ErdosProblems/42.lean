@@ -73,7 +73,8 @@ theorem erdos_42.variants.constructive : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_42.variants.constructive
-prove_well_defined erdos_42.variants.constructive
+prove_well_defined erdos_42.variants.constructive by
+  exact (Set.finite_Icc _ _).subset ‹_›
 
 
 /-  ## Related results and examples -/

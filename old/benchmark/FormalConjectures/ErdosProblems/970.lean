@@ -62,6 +62,11 @@ theorem erdos_970 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_970
-prove_well_defined erdos_970
+prove_well_defined erdos_970 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  -- sorry: Jacobsthal's bound `j(n) ≤ 2 ^ ω(n)`: every `2 ^ k` consecutive integers contain one
+  -- coprime to `n` when `n` has at most `k` prime factors, so `2 ^ k` lies in the set.
+  sorry
 
 end Erdos970

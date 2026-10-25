@@ -54,7 +54,9 @@ theorem erdos_313 : answer(sorry) ↔ erdos313Solutions.Infinite := by
   sorry
 
 #well_defined_obligations erdos_313
-prove_well_defined erdos_313
+prove_well_defined erdos_313 by
+  all_goals try wd_split
+  all_goals first | (rename_i hP x hx; exact_mod_cast (hP x hx).ne_zero) | wd_arith
 
 @[category test, AMS 11]
 theorem erdos_313.variants.solution_6_2_3 : (6, {2, 3}) ∈ erdos313Solutions := by
@@ -80,7 +82,9 @@ theorem erdos_313.variants.primary_pseudoperfect_are_infinite :
   sorry
 
 #well_defined_obligations erdos_313.variants.primary_pseudoperfect_are_infinite
-prove_well_defined erdos_313.variants.primary_pseudoperfect_are_infinite
+prove_well_defined erdos_313.variants.primary_pseudoperfect_are_infinite by
+  all_goals try wd_split
+  all_goals first | (rename_i hP x hx; exact_mod_cast (hP x hx).ne_zero) | wd_arith
 
 /--
 There are at least 8 primary pseudoperfect numbers. The first eight terms of
@@ -116,6 +120,8 @@ theorem erdos_313.variants.exists_at_least_eight_primary_pseudoperfect :
     _ ≤ Set.encard {n | IsPrimaryPseudoperfect n} := Set.encard_le_encard hS
 
 #well_defined_obligations erdos_313.variants.exists_at_least_eight_primary_pseudoperfect
-prove_well_defined erdos_313.variants.exists_at_least_eight_primary_pseudoperfect
+prove_well_defined erdos_313.variants.exists_at_least_eight_primary_pseudoperfect by
+  all_goals try wd_split
+  all_goals first | (rename_i hP x hx; exact_mod_cast (hP x hx).ne_zero) | wd_arith
 
 end Erdos313

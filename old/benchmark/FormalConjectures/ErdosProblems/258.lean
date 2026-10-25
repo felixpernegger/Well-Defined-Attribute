@@ -83,6 +83,9 @@ theorem erdos_258.variants.constant : answer(True) ↔ ∀ t ≥ (2 : ℕ),
   sorry
 
 #well_defined_obligations erdos_258.variants.constant
-prove_well_defined erdos_258.variants.constant
+prove_well_defined erdos_258.variants.constant by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  -- sorry: `d(n + 1) ≤ n + 1` and `t ≥ 2`, so the terms are at most `(n + 1) / 2 ^ (n + 1)`.
+  all_goals sorry
 
 end Erdos258

@@ -60,6 +60,9 @@ theorem erdos_303 :
   sorry
 
 #well_defined_obligations erdos_303
-prove_well_defined erdos_303
+prove_well_defined erdos_303 by
+  all_goals
+    simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil] at *
+    exact_mod_cast (by tauto)
 
 end Erdos303

@@ -50,6 +50,9 @@ $$
 theorem erdos_4 : answer(True) ↔ (∀ C > 0, Erdos4For C) := by
   sorry
 
+-- junk, benign: `log`s of numbers `≤ 0` and the division by `(log log log n) ^ 2 = 0` only occur
+-- for the finitely many `n ≤ 15` (`log log log n > 0` iff `n > e ^ e`), which cannot change
+-- whether the set of `n` is infinite.
 #well_defined_obligations erdos_4
 prove_well_defined erdos_4
 
@@ -59,6 +62,7 @@ theorem erdos_4.variants.rankin :
     ∃ C > 0, Erdos4For C := by
   sorry
 
+-- junk, benign: as `erdos_4`, junk only for the finitely many `n ≤ 15`, invisible to `Infinite`.
 #well_defined_obligations erdos_4.variants.rankin
 prove_well_defined erdos_4.variants.rankin
 

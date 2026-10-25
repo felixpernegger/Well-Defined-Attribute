@@ -81,7 +81,8 @@ theorem erdos_361 (c : ℝ) (hc : 0 < c) :
   sorry
 
 #well_defined_obligations erdos_361
-prove_well_defined erdos_361
+prove_well_defined erdos_361 by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
 
 /--
 Asymptotic version of Erdős Problem 361: determine the order of growth of the largest cardinality

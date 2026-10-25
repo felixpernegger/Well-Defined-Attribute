@@ -171,8 +171,12 @@ theorem erdos_750.variants.epsilon :
           ∃ I ⊆ S, G.IsIndepSet I ∧ m / 2 - ε * m ≤ I.ncard := by
   sorry
 
+-- junk, self-refuting: `S.ncard = m > 0` fails for an infinite `S` (`ncard = 0`). The `ℝ≥0`
+-- subtraction `m / 2 - ε * m` truncates to `0` for `ε > 1 / 2`, where the intended negative bound is
+-- just as trivial (benign).
 #well_defined_obligations erdos_750.variants.epsilon
-prove_well_defined erdos_750.variants.epsilon
+prove_well_defined erdos_750.variants.epsilon by
+  all_goals try exact (Set.finite_of_ncard_pos (by omega)).subset ‹_ ⊆ S›
 
 /--
 In [ErHa67b] Erdős and Hajnal prove this for $f(m)\geq cm$ for all $c>1/4$.

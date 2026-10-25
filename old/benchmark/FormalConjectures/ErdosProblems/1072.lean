@@ -46,7 +46,16 @@ theorem erdos_1072.parts.i : answer(sorry) ↔ Set.Infinite {p | p.Prime ∧ f p
   sorry
 
 #well_defined_obligations erdos_1072.parts.i
-prove_well_defined erdos_1072.parts.i
+prove_well_defined erdos_1072.parts.i by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  haveI := Fact.mk ‹Nat.Prime p›
+  refine ⟨p - 1, ?_⟩
+  rw [Set.mem_setOf_eq, ← ZMod.natCast_eq_natCast_iff]
+  push_cast
+  rw [ZMod.wilsons_lemma]
+  simp
 
 /-- Is it true that $f(p)/p \to 0$ for $p \to \infty$ in a density 1 subset of the primes? -/
 @[category research open, AMS 11]

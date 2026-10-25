@@ -79,6 +79,9 @@ theorem erdos_1051 :
       Irrational (ErdosSeries a) := by
   sorry
 
+-- JUNK, weaker than intended: `liminf` in `ℝ` is junk `0` if `a n ^ (1 / 2 ^ n) → ∞`, so the
+-- fastest sequences fail `GrowthCondition` (checked in Lean: `a n = 2 ^ (n * 2 ^ n)`, informally
+-- `liminf = ∞ > 1`). Finitely many junk terms (`a n ≤ 0`, `1 / 0`) shift the series by a rational.
 #well_defined_obligations erdos_1051
 prove_well_defined erdos_1051
 
@@ -92,6 +95,9 @@ theorem erdos_1051.variants.rapid_growth (a : ℕ → ℤ) (h_mono : StrictMono 
     Irrational (ErdosSeries a) := by
   sorry
 
+-- junk, benign: `1 / (a n * a (n + 1))` is junk only where `a n = 0` (at most one `n`, as `a` is
+-- strictly increasing); this changes the series by a rational number, which does not affect
+-- irrationality. The series is summable (`|a n| ≥ n - |a 0|`).
 #well_defined_obligations erdos_1051.variants.rapid_growth
 prove_well_defined erdos_1051.variants.rapid_growth
 

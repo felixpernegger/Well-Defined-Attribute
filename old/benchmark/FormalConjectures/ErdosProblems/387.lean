@@ -89,6 +89,8 @@ theorem erdos_387.variants.easy {n : ℕ} {k : ℕ} (hn : 1 ≤ n) (hk : k ≤ n
     · cases n <;> cases k <;> simp_all [Nat.add_one_mul_choose_eq]
   · exact Nat.le_of_dvd (by linarith) (gcd_dvd_right _ _)
 
+-- junk, benign: `n / k` at `k = 0` is `0`, so the interval is `[0, n]` (and `d = 1` works); the
+-- informal claim is only meant for `k ≥ 1`. The statement is proved.
 #well_defined_obligations erdos_387.variants.easy
 prove_well_defined erdos_387.variants.easy
 

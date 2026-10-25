@@ -85,7 +85,13 @@ theorem erdos_230 : answer(False) ↔ ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 2 ≤ 
   sorry
 
 #well_defined_obligations erdos_230
-prove_well_defined erdos_230
+prove_well_defined erdos_230 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  refine ⟨∑ k : Fin n, ‖a k‖, ?_⟩
+  rintro _ ⟨z, rfl⟩
+  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ => ?_)
+  rw [norm_mul, norm_pow, mem_sphere_zero_iff_norm.mp z.2, one_pow, mul_one]
 
 /--
 Kahane [Ka80] constructed 'ultraflat' polynomials $P_n(z)=\sum_{k \leq n} a_kz^k$ with

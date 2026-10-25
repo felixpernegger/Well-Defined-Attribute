@@ -104,6 +104,7 @@ theorem erdos_100_piepmeyer :
   sorry
 
 #well_defined_obligations erdos_100_piepmeyer
-prove_well_defined erdos_100_piepmeyer
+prove_well_defined erdos_100_piepmeyer by
+  exact A.finite_toSet.isBounded
 
 end Erdos100

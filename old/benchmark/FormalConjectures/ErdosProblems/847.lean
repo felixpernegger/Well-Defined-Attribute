@@ -65,6 +65,10 @@ theorem erdos_847 : answer(False) ↔ ∀ (A : Set ℕ), Infinite A → HasFew3A
   sorry
 
 #well_defined_obligations erdos_847
-prove_well_defined erdos_847
+prove_well_defined erdos_847 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
+  rename_i B hB hfin C hC
+  exact (Set.toFinite B).subset hC
 
 end Erdos847

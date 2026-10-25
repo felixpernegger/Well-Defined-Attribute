@@ -107,6 +107,8 @@ theorem erdos_416.variants.Maier_Pomerance :
       ∀ᶠ x in Filter.atTop, (V x : ℝ) = x / x.log * (rexp <| (C + f x) * x.log.log.log ^ 2) := by
   sorry
 
+-- junk, benign: `V x` (`⌊x⌋₊`), `x / log x` and `log (log (log x))` are junk only for small `x`
+-- (`x < e ^ e`), inside `∀ᶠ x in atTop`.
 #well_defined_obligations erdos_416.variants.Maier_Pomerance
 prove_well_defined erdos_416.variants.Maier_Pomerance
 
@@ -126,6 +128,8 @@ theorem erdos_416.variants.Ford :
     V =Θ[atTop] G := by
   sorry
 
+-- junk, benign: `V` and `G` are checked everywhere, but they are junk only for small `x`
+-- (`x < e ^ (e ^ e)`), and they are only compared by `=Θ[atTop]`.
 #well_defined_obligations erdos_416.variants.Ford
 prove_well_defined erdos_416.variants.Ford
 

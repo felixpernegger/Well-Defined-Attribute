@@ -137,7 +137,12 @@ theorem erdos_1150.variants.parseval_lower_bound (P : ℂ[X]) (n : ℕ)
       = Real.sqrt ((N : ℝ)) := by push_cast [hN]; ring_nf
     _ ≤ S := h_sqrt
 
+-- self-guarding: `P.natDegree` in `hcoeff` needs `P ≠ 0`, and for `P = 0` the hypothesis `hcoeff`
+-- itself fails at `i = 0` (`0 ≠ ±1`). Under `hcoeff`, `P ≠ 0` is proved; `BddAbove` of `‖P z‖` on
+-- the circle holds (compact; the proof bounds it by `n + 1`).
 #well_defined_obligations erdos_1150.variants.parseval_lower_bound
-prove_well_defined erdos_1150.variants.parseval_lower_bound
+prove_well_defined erdos_1150.variants.parseval_lower_bound by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try exact fun h => by simpa [h] using hcoeff 0 (Nat.zero_le _)
 
 end Erdos1150

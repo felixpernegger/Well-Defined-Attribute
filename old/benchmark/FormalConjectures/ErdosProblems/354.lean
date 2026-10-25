@@ -53,8 +53,13 @@ theorem erdos_354.parts.i : answer(sorry) ↔ ∀ᵉ (α > 0) (β > 0), Irration
     IsAddCompleteNatSeq' (FloorMultiples.interleave α β 2) := by
   sorry
 
+-- intended truncation: `FloorMultiples.interleave` uses `n / 2` for odd `n` too, meant as the floor
+-- (term `(n - 1) / 2` of the second sequence); for even `n` the division is exact (proved).
 #well_defined_obligations erdos_354.parts.i
-prove_well_defined erdos_354.parts.i
+prove_well_defined erdos_354.parts.i by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_leaves
+  all_goals try exact Nat.dvd_of_mod_eq_zero ‹_›
 
 /-- Let $\alpha,\beta\in \mathbb{R}_{>0}$ such that $\alpha/\beta$ is irrational. Is
 $$\{ \lfloor \alpha\rfloor,\lfloor \gamma\alpha\rfloor,\lfloor \gamma^2\alpha\rfloor,\ldots\}\cup
@@ -64,7 +69,12 @@ theorem erdos_354.parts.ii : answer(sorry) ↔ ∃ γ ∈ Set.Ioo (1 : ℝ) 2, �
     IsAddCompleteNatSeq' (FloorMultiples.interleave α β γ) := by
   sorry
 
+-- intended truncation: `FloorMultiples.interleave` uses `n / 2` for odd `n` too, meant as the floor
+-- (term `(n - 1) / 2` of the second sequence); for even `n` the division is exact (proved).
 #well_defined_obligations erdos_354.parts.ii
-prove_well_defined erdos_354.parts.ii
+prove_well_defined erdos_354.parts.ii by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_leaves
+  all_goals try exact Nat.dvd_of_mod_eq_zero ‹_›
 
 end Erdos354

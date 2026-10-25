@@ -133,8 +133,13 @@ theorem erdos_683 : answer(sorry) ↔
       (P n k : ℝ) ≥ min (↑(n - k + 1) : ℝ) ((k : ℝ) ^ (1 + c)) := by
   sorry
 
+-- intended truncation: `k ≤ n / 2` is `k ≤ ⌊n / 2⌋`, i.e. `2 * k ≤ n`.
 #well_defined_obligations erdos_683
-prove_well_defined erdos_683
+prove_well_defined erdos_683 by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_leaves
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try exact (Nat.choose_pos (by omega)).ne'
 
 /--
 Sylvester and Schur [Er34] proved that $P(n, k) > k$ for $k \le n/2$.
@@ -144,8 +149,13 @@ theorem erdos_683.variant.sylvester_schur :
     ∀ n k : ℕ, 0 < k ∧ k ≤ n / 2 → P n k > k := by
   sorry
 
+-- intended truncation: as `erdos_683` (`k ≤ n / 2`).
 #well_defined_obligations erdos_683.variant.sylvester_schur
-prove_well_defined erdos_683.variant.sylvester_schur
+prove_well_defined erdos_683.variant.sylvester_schur by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_leaves
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try exact (Nat.choose_pos (by omega)).ne'
 
 /--
 Erdős [Er55d] improved this to $P(n, k) \gg \min(n - k + 1, k \log k)$ for $k \le n/2$. The
@@ -157,8 +167,13 @@ theorem erdos_683.variant.erdos_log :
       (P n k : ℝ) ≥ min (↑(n - k + 1) : ℝ) (c * k * Real.log k) := by
   sorry
 
+-- intended truncation: as `erdos_683` (`k ≤ n / 2`).
 #well_defined_obligations erdos_683.variant.erdos_log
-prove_well_defined erdos_683.variant.erdos_log
+prove_well_defined erdos_683.variant.erdos_log by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_leaves
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try exact (Nat.choose_pos (by omega)).ne'
 
 /--
 Standard heuristics suggest that $P(n, k) > \min(n - k + 1, e^{c\sqrt{k}})$ for some constant
@@ -170,8 +185,13 @@ theorem erdos_683.variant.exp_sqrt :
       (P n k : ℝ) > min (↑(n - k + 1) : ℝ) (Real.exp (c * Real.sqrt k)) := by
   sorry
 
+-- intended truncation: as `erdos_683` (`k ≤ n / 2`).
 #well_defined_obligations erdos_683.variant.exp_sqrt
-prove_well_defined erdos_683.variant.exp_sqrt
+prove_well_defined erdos_683.variant.exp_sqrt by
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_leaves
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try exact (Nat.choose_pos (by omega)).ne'
 
 -- TODO: Erdos 683 and 961 are equivalent.
 

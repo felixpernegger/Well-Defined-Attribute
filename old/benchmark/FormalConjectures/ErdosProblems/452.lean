@@ -52,7 +52,12 @@ $\omega(n) > \log\log n$ everywhere. -/
 theorem erdos_452 : largeOmegaIntervalLength = answer(sorry) := by
   sorry
 
+-- junk, benign: only for `x ≤ 1` can the interval contain `n = 0, 1`, where `log (log n)` and
+-- `ω 0` are junk (both make the condition false); the informal question is about large `x`.
 #well_defined_obligations erdos_452
-prove_well_defined erdos_452
+prove_well_defined erdos_452 by
+  all_goals try wd_split
+  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
+  all_goals try exact ⟨0, by omega, x, le_rfl, by omega, by simp⟩
 
 end Erdos452
