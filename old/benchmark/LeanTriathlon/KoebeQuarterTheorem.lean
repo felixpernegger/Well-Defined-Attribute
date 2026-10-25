@@ -10,7 +10,7 @@ import WellDefinedBenchmark
 
 /-! # LeanTriathlon: `KoebeQuarterTheorem`
 
-Mirrored from `LiveLeanTriathlonSorry/KoebeQuarterTheorem/All.lean` by `old/scripts/leantriathlon.py`, then
+Mirrored from `LiveLeanTriathlonSorry/KoebeQuarterTheorem/All.lean` by `old/scripts/benchmark.py`, then
 maintained by hand (edits marked `-- ported:`). See `old/benchmark/README.md` for the source
 and the markers, and `old/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/

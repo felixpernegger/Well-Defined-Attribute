@@ -1,0 +1,310 @@
+#!/usr/bin/env python3
+"""Generate and run the benchmark files of `old/benchmark/` (see `old/benchmark/README.md`).
+
+  gen SUITE SRC [--force]   write one file per problem from the upstream tree `SRC` (a checkout at
+                            the commit pinned in `old/benchmark/README.md`). The files are then
+                            maintained by hand, so existing ones are only overwritten with
+                            `--force`.
+  run SUITE [NAME…]         run the files (all, or the given problems) one at a time with
+                            `lake env lean` and update `status.tsv` (logs in `.lake/<suite>/`).
+
+Suites: `leantriathlon` (`LiveLeanTriathlonSorry/<Name>/All.lean` → `LeanTriathlon/<Name>.lean`)
+and `erdos` (`FormalConjectures/ErdosProblems/<N>.lean` → `ErdosProblems/<N>.lean`).
+
+Each file keeps the upstream text up to these mechanical changes: no `module` system (`public
+import` becomes `import`, `@[expose] public section` is dropped), `import WellDefinedBenchmark`
+(the tags and the discharger), imports of other problems inlined (`erdos`: their bodies;
+`leantriathlon`: their imports), `@[well_defined for body]` on every `def` and `abbrev`, and
+`#well_defined_obligations` plus `prove_well_defined` after each main statement.
+"""
+
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent.parent
+BENCH = REPO / "old" / "benchmark"
+TIMEOUT = 1200
+LEAN_OPTS = ["-Dpp.unicode.fun=true", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
+
+IMPORT_RE = re.compile(r"^(?:public )?(?:meta )?import (\S+)\s*$")
+ATTR_LINE_RE = re.compile(r"^@\[([^\]]*)\]\s*$")
+DECL_RE = re.compile(
+    r"^(?P<attr>@\[(?P<attrs>[^\]]*)\]\s*)?(?P<mods>(?:private |protected )?(?:noncomputable )?)"
+    r"(?P<kind>theorem|lemma|instance|def|abbrev)\s+(?P<name>[^\s:({\[]+)")
+
+
+def in_comment(lines):
+    """For each line, whether it starts inside a block comment or docstring."""
+    out, depth = [], 0
+    for line in lines:
+        out.append(depth > 0)
+        depth = max(0, depth + line.count("/-") - line.count("-/"))
+    return out
+
+
+def attr_block(lines, i):
+    """The first line of the attribute block `@[…]` (possibly over several lines) right before
+    line `i`, if there is one."""
+    if i == 0 or not lines[i - 1].split(" --")[0].rstrip().endswith("]"):
+        return None
+    for j in range(i - 1, max(-1, i - 8), -1):
+        if not lines[j].strip() or lines[j].rstrip().endswith("-/"):
+            return None
+        block = "\n".join(lines[j:i])
+        if lines[j].startswith("@[") and block.count("[") == block.count("]"):
+            return j
+    return None
+
+
+def decls(lines):
+    """The declarations starting at column 0 (outside comments): (index, kind, name, attributes)."""
+    out = []
+    for i, (line, c) in enumerate(zip(lines, in_comment(lines))):
+        m = None if c else DECL_RE.match(line)
+        if not m:
+            continue
+        attrs = m.group("attrs") or ""
+        if (j := attr_block(lines, i)) is not None:
+            attrs += "," + " ".join(lines[j:i])
+        out.append((i, m.group("kind"), m.group("name"), attrs))
+    return out
+
+
+def decl_end(lines, i):
+    """The index of the next top-level command after the declaration starting at line `i`."""
+    j = i + 1
+    while j < len(lines) and not (lines[j][:1].strip() and not lines[j].startswith("|")):
+        j += 1
+    while j > i + 1 and not lines[j - 1].strip():
+        j -= 1
+    return j
+
+
+def tag_defs(lines):
+    """Add `well_defined for body` to every `def` and `abbrev` (outside comments)."""
+    out = []
+    for i, (line, c) in enumerate(zip(lines, in_comment(lines))):
+        m = None if c else DECL_RE.match(line)
+        if m and m.group("kind") in ("def", "abbrev"):
+            j = attr_block(lines, i)
+            if m.group("attr"):
+                line = line.replace("@[", "@[well_defined for body, ", 1)
+            elif j is not None:
+                k = len(out) - (i - j)
+                out[k] = out[k].replace("@[", "@[well_defined for body, ", 1)
+            elif out and out[-1].strip() == "noncomputable":
+                out.insert(len(out) - 1, "@[well_defined for body]")
+            else:
+                out.append("@[well_defined for body]")
+        out.append(line)
+    return out
+
+
+def add_checks(body, mains):
+    """Insert `#well_defined_obligations` and `prove_well_defined` after each main statement."""
+    for i, n in reversed(mains):
+        j = decl_end(body, i)
+        body[j:j] = ["", f"#well_defined_obligations {n}", f"prove_well_defined {n}"]
+    return body
+
+
+def split_file(lines):
+    """The copyright header, the import lines, the lines between them and the body, and the body
+    (after `@[expose] public section`)."""
+    # Files outside the module system start with their imports.
+    head_end = next((i for i, l in enumerate(lines) if l.strip() == "module"),
+                    next(i for i, l in enumerate(lines) if IMPORT_RE.match(l)) - 1)
+    body_start = next((i for i, l in enumerate(lines) if "public section" in l), None)
+    if body_start is None:  # no `public section`: the body starts after the imports
+        body_start = max(i for i, l in enumerate(lines) if IMPORT_RE.match(l))
+    body_start += 1
+    imports = [m.group(1) for l in lines[head_end:body_start] if (m := IMPORT_RE.match(l))]
+    middle = [l for l in lines[head_end + 1:body_start - 1] if not IMPORT_RE.match(l)]
+    body = lines[body_start:]
+    while body and not body[0].strip():
+        body.pop(0)
+    return lines[:head_end], imports, middle, body
+
+
+class LeanTriathlon:
+    """LeanTriathlon: `LiveLeanTriathlonSorry/<Name>/All.lean`. Main statements are the
+    declarations of `section Main` tagged `AMS` or `stacks`, otherwise its theorems."""
+    name = "leantriathlon"
+    out = BENCH / "LeanTriathlon"
+    upstream = "LiveLeanTriathlonSorry"
+    problem_import_re = re.compile(r"^LiveLeanTriathlonSorry\.(\w+)\.All$")
+    main_attr_re = re.compile(r"\b(AMS|stacks)\b")
+
+    def names(self, src):
+        return sorted(p.parent.name for p in (src / self.upstream).glob("*/All.lean"))
+
+    def lines(self, src, name):
+        return (src / self.upstream / name / "All.lean").read_text(encoding="utf-8").splitlines()
+
+    def problem_imports(self, src, name, seen=None):
+        """The imports of problem `name`, with imports of other problems replaced by theirs."""
+        seen = seen if seen is not None else set()
+        seen.add(name)
+        out = []
+        for line in self.lines(src, name):
+            m = IMPORT_RE.match(line)
+            if not m:
+                continue
+            p = self.problem_import_re.match(m.group(1))
+            if p:
+                if p.group(1) not in seen:
+                    out += self.problem_imports(src, p.group(1), seen)
+            elif m.group(1) not in out:
+                out.append(m.group(1))
+        return out
+
+    def main_statements(self, lines):
+        start = next((i for i, l in enumerate(lines) if l.strip() == "section Main"), 0)
+        ds = [d for d in decls(lines) if d[0] >= start]
+        marked = [(i, n) for i, _, n, a in ds if self.main_attr_re.search(a)]
+        return marked or [(i, n) for i, k, n, _ in ds if k in ("theorem", "lemma")]
+
+    def render(self, src, name):
+        header, own_imports, _, body = split_file(self.lines(src, name))
+        imports = list(dict.fromkeys(self.problem_imports(src, name)))
+        dropped = [i for i in own_imports if self.problem_import_re.match(i)]
+        out = header + [f"import {i}" for i in imports] + ["import WellDefinedBenchmark", ""]
+        out += [
+            f"/-! # LeanTriathlon: `{name}`",
+            "",
+            f"Mirrored from `{self.upstream}/{name}/All.lean` by `old/scripts/benchmark.py`, then",
+            "maintained by hand (edits marked `-- ported:`). See `old/benchmark/README.md` for the source",
+            "and the markers, and `old/benchmark/LeanTriathlon/RESULTS.md` for the triage.",
+            "-/",
+            "",
+        ]
+        if dropped:
+            out += [f"-- ported: the upstream file imports `{d}`; its imports are inlined above."
+                    for d in dropped] + [""]
+        mains = self.main_statements(body)
+        out += tag_defs(add_checks(body, mains))
+        return "\n".join(out).rstrip("\n") + "\n", [n for _, n in mains]
+
+
+class Erdos:
+    """The Erdős problems of formal-conjectures: `FormalConjectures/ErdosProblems/<N>.lean`. Main
+    statements are the declarations tagged `category research …`, `textbook`, `undergraduate`,
+    `graduate` or `high_school` (not `test` or `API`). An imported problem (`FormalConjectures.…`)
+    is inlined: its body comes first, without checks of its own statements."""
+    name = "erdos"
+    out = BENCH / "ErdosProblems"
+    collection = "FormalConjectures/ErdosProblems"
+    main_attr_re = re.compile(
+        r"\bcategory\s+(research|textbook|undergraduate|graduate|high_school)\b")
+
+    def names(self, src):
+        return sorted((p.stem.strip("«»") for p in (src / self.collection).glob("*.lean")),
+                      key=lambda n: (len(n), n))
+
+    def path(self, src, module):
+        """The source file of a module `FormalConjectures.…` (names may be written `«28»`)."""
+        return src / (module.replace("«", "").replace("»", "").replace(".", "/") + ".lean")
+
+    def lines_of(self, path):
+        return path.read_text(encoding="utf-8").splitlines()
+
+    def inline(self, src, imports, seen):
+        """The imports of non-problems, and the inlined bodies of problems, of `imports`."""
+        plain, bodies = [], []
+        for i in imports:
+            if not i.startswith("FormalConjectures."):
+                plain.append(i)
+                continue
+            if i in seen:
+                continue
+            seen.add(i)
+            _, sub, _, body = split_file(self.lines_of(self.path(src, i)))
+            p, b = self.inline(src, sub, seen)
+            plain += p
+            rel = self.path(src, i).relative_to(src)
+            bodies += b + [f"-- ported: inlined from `{rel}`, which the upstream file imports.", ""]
+            bodies += body + [""]
+        return plain, bodies
+
+    def render(self, src, name):
+        path = src / self.collection / f"{name}.lean"
+        if not path.exists():
+            path = src / self.collection / f"«{name}».lean"
+        header, imports, middle, body = split_file(self.lines_of(path))
+        plain, inlined = self.inline(src, imports, set())
+        mains = [(i, n) for i, _, n, a in decls(body) if self.main_attr_re.search(a)]
+        out = header + [f"import {i}" for i in dict.fromkeys(plain)] + ["import WellDefinedBenchmark"]
+        out += middle
+        out += [
+            f"/-! Mirrored from `{self.collection}/{path.name}` (formal-conjectures) by",
+            "`old/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See",
+            "`old/benchmark/README.md` for the source and the markers, and",
+            "`old/benchmark/ErdosProblems/RESULTS.md` for the triage. -/",
+            "",
+        ]
+        out += tag_defs(inlined + add_checks(body, mains))
+        return "\n".join(out).rstrip("\n") + "\n", [n for _, n in mains]
+
+
+SUITES = {s.name: s for s in (LeanTriathlon(), Erdos())}
+
+
+def gen(suite, args):
+    src, force = Path(args[0]), "--force" in args
+    out = Path(args[args.index("--out") + 1]) if "--out" in args else suite.out
+    out.mkdir(parents=True, exist_ok=True)
+    for n in suite.names(src):
+        path = out / f"{n}.lean"
+        if path.exists() and not force:
+            print(f"{path.name} exists (hand-maintained), skipped; pass --force to overwrite")
+            continue
+        text, mains = suite.render(src, n)
+        path.write_text(text, encoding="utf-8")
+        print(path.name, ", ".join(mains))
+
+
+def run(suite, args):
+    out, logs, status_file = suite.out, REPO / ".lake" / suite.name, suite.out / "status.tsv"
+    names = args or sorted(p.stem for p in out.glob("*.lean"))
+    logs.mkdir(parents=True, exist_ok=True)
+    status = {}
+    if status_file.exists():
+        for line in status_file.read_text(encoding="utf-8").splitlines()[1:]:
+            status[line.split("\t")[0]] = line
+    for n in names:
+        try:
+            r = subprocess.run(["lake", "env", "lean", *LEAN_OPTS, str(out / f"{n}.lean")],
+                               cwd=REPO, capture_output=True, text=True, timeout=TIMEOUT)
+            log = r.stdout + r.stderr
+        except subprocess.TimeoutExpired:
+            log = "timeout"
+        (logs / f"{n}.log").write_text(log, encoding="utf-8")
+        errors = re.findall(r"^\S+:\d+:\d+: error(?:\([^)]*\))?: (.*)$", log, re.M)
+        wd = [e for e in errors if e.startswith("could not prove that")]
+        sorries = len(re.findall(r"^\s*-- sorry:", (out / f"{n}.lean").read_text(), re.M))
+        if log == "timeout":
+            st = "timeout"
+        elif len(errors) > len(wd):
+            st = "error"
+        elif wd:
+            st = "fail"
+        else:
+            st = "sorry" if sorries else "pass"
+        other = next((e for e in errors if e not in wd), "")
+        status[n] = f"{n}\t{st}\t{len(wd)}\t{sorries}\t{other[:120]}"
+        print(status[n], flush=True)
+        # Written after every problem, so that an interrupted run keeps its results.
+        status_file.write_text("problem\tstatus\twd_failures\tsorries\tfirst_other_error\n"
+                               + "\n".join(status[k] for k in sorted(status)) + "\n",
+                               encoding="utf-8")
+
+
+def main():
+    cmd, suite, args = sys.argv[1], SUITES[sys.argv[2]], sys.argv[3:]
+    {"gen": gen, "run": run}[cmd](suite, args)
+
+
+if __name__ == "__main__":
+    main()

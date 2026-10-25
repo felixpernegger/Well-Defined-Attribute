@@ -17,7 +17,7 @@ import WellDefinedBenchmark
 
 /-! # LeanTriathlon: `AndersonTheorem`
 
-Mirrored from `LiveLeanTriathlonSorry/AndersonTheorem/All.lean` by `old/scripts/leantriathlon.py`, then
+Mirrored from `LiveLeanTriathlonSorry/AndersonTheorem/All.lean` by `old/scripts/benchmark.py`, then
 maintained by hand (edits marked `-- ported:`). See `old/benchmark/README.md` for the source
 and the markers, and `old/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
