@@ -40,8 +40,9 @@ theorem erdos_kac (a b : ℝ) (hab : a < b) :
 -- not refactored: needs explicit default values (`normalizedOmega n` for `n ≤ 2`, the ratio at
 -- `N = 0`); postponed.
 -- junk, benign: `normalizedOmega n` divides by `√(log (log n))`, which is junk (`√` of a negative
--- number, or `0`) for `n ≤ 15`, and `card / N` is junk at `N = 0`. Finitely many terms do not
--- change the limit; the intended statement only concerns large `n` and `N`.
+-- number, or `0`) for `n ≤ 2` (`log (log n) > 0` from `n = 3`, as `log 3 > 1`), and `card / N` is
+-- junk at `N = 0`. Finitely many terms do not change the limit; the intended statement only
+-- concerns large `n` and `N`.
 #well_defined_obligations erdos_kac
 prove_well_defined erdos_kac
 

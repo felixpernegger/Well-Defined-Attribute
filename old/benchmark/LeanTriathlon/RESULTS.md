@@ -33,7 +33,7 @@ or in places where junk cannot matter (limits, asymptotics, a.e. statements).
 |---|---|---|
 | `BauerFike` | junk, benign | `⨆ i : Fin n, ‖D i i‖` at `n = 0` is `sSup ∅ = 0`, so the norm axioms demand `norm 1 = 0 = 1`; vacuous at `n = 0`, as it must be |
 | `CriticalLineTheorem` | order | `riemannZeta s = 0 ∧ s.re = 1 / 2`: the guard of the pole comes second; `s = 1` fails it anyway |
-| `ErdosKacTheorem` | junk, benign | `normalizedOmega n` is junk for `n ≤ 15` (`√ (log (log n))` of a negative or `0`), `card / N` at `N = 0`; finitely many terms of a limit |
+| `ErdosKacTheorem` | junk, benign | `normalizedOmega n` is junk for `n ≤ 2` (`√ (log (log n))` of a negative or `0`), `card / N` at `N = 0`; finitely many terms of a limit |
 | `FareySequence` | junk, benign | `FareySet` divides by `d = 0` (`0` is in the set anyway); `FareyDifference` divides by `FareyCard 0 - 1 = 0`; irrelevant for `=O[atTop]` |
 | `FreimanTheorem` | junk, benign | `QuotSum ∅ = 0 / 0`; the conclusion still holds for `A = ∅` |
 | `GaussLucas` | junk, benign (excluding) | `roots 0 = ∅` makes the hypothesis false for constant `p`, where the claim would fail; the informal statement presupposes `p` non-constant |
