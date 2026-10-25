@@ -47,7 +47,8 @@ theorem erdos_1064 : {n | φ n > φ (n - φ n)}.HasDensity 1 := by
   sorry
 
 #well_defined_obligations erdos_1064
-prove_well_defined erdos_1064
+prove_well_defined erdos_1064 by
+  exact Nat.totient_le n
 
 /--
 Let $ϕ(n)$ be the Euler's totient function, there exist infinitely many $n$
@@ -83,7 +84,8 @@ theorem erdos_1064.variants.k2 : {n | φ n < φ (n - φ n)}.Infinite := by
     omega
 
 #well_defined_obligations erdos_1064.variants.k2
-prove_well_defined erdos_1064.variants.k2
+prove_well_defined erdos_1064.variants.k2 by
+  exact Nat.totient_le n
 
 open Asymptotics Filter
 
@@ -102,7 +104,8 @@ theorem erdos_1064.variants.general_function (f : ℕ → ℕ)
   sorry
 
 #well_defined_obligations erdos_1064.variants.general_function
-prove_well_defined erdos_1064.variants.general_function
+prove_well_defined erdos_1064.variants.general_function by
+  exact Nat.totient_le n
 
 
 end Erdos1064

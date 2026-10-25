@@ -45,6 +45,8 @@ theorem erdos_249 : answer(sorry) ↔ Irrational (∑' n : ℕ, (φ n) / (2 ^ n)
   sorry
 
 #well_defined_obligations erdos_249
-prove_well_defined erdos_249
+prove_well_defined erdos_249 by
+  -- sorry: `φ n ≤ n`, so the terms are at most `n / 2 ^ n`.
+  sorry
 
 end Erdos249

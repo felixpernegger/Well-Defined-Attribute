@@ -44,7 +44,10 @@ theorem erdos_932 :
   sorry
 
 #well_defined_obligations erdos_932
-prove_well_defined erdos_932
+prove_well_defined erdos_932 by
+  -- sorry: elements of `Ioo (nth Prime r) (nth Prime (r + 1))` are `> 2`, the primes are infinite
+  -- (`encard = ⊤`) and `nth Prime` is monotone.
+  all_goals sorry
 
 /--
 Erdős could show that the density of $r$ such that at least one such $n$ exists is $0$.
@@ -56,6 +59,8 @@ theorem erdos_932.variants.one_le :
   sorry
 
 #well_defined_obligations erdos_932.variants.one_le
-prove_well_defined erdos_932.variants.one_le
+prove_well_defined erdos_932.variants.one_le by
+  -- sorry: as `erdos_932`.
+  all_goals sorry
 
 end Erdos932

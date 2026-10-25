@@ -51,7 +51,12 @@ theorem erdos_1049 :
   sorry
 
 #well_defined_obligations erdos_1049
-prove_well_defined erdos_1049
+prove_well_defined erdos_1049 by
+  · intro h
+    have : (1:ℝ) < (t:ℝ) ^ (n:ℕ) := one_lt_pow₀ (by exact_mod_cast ‹t > 1›) (PNat.ne_zero n)
+    linarith
+  · -- sorry: `t ^ n - 1 ≥ (t - 1) t ^ (n - 1)` for `t > 1`, a geometric bound.
+    sorry
 
 /--
 Erdős [Er48] proved that this is true if $t\geq 2$ is an integer.
@@ -62,7 +67,12 @@ theorem erdos_1049.variants.geq_2_integer :
   sorry
 
 #well_defined_obligations erdos_1049.variants.geq_2_integer
-prove_well_defined erdos_1049.variants.geq_2_integer
+prove_well_defined erdos_1049.variants.geq_2_integer by
+  · intro h
+    have : (1:ℝ) < (t:ℝ) ^ (n:ℕ) := one_lt_pow₀ (by exact_mod_cast (by omega : (1:ℤ) < t)) (PNat.ne_zero n)
+    linarith
+  · -- sorry: `t ^ n - 1 ≥ t ^ n / 2` for `t ≥ 2`, a geometric bound.
+    sorry
 
 /--
 Convergent case (`|t| > 1`).
@@ -265,6 +275,10 @@ theorem lambert_series_eq_num_divisor_sum : ∀ t : ℚ,
   · exact lambert_convergent (t : ℝ) ht
   · exact lambert_divergent (t : ℝ) ht
 
+-- JUNK, missing hypothesis: the Lambert series identity needs `|t| > 1` (the problem has `t > 1`),
+-- but here `t : ℚ` is arbitrary. For `|t| ≤ 1` the statement is still true, only by junk: for
+-- `0 < |t| < 1` both series diverge (`tsum = 0`); at `t = 1` the left terms are `1 / 0 = 0` and
+-- the right series diverges; at `t = 0`, `t = -1` both sides are likewise `0`.
 #well_defined_obligations lambert_series_eq_num_divisor_sum
 prove_well_defined lambert_series_eq_num_divisor_sum
 

@@ -67,6 +67,8 @@ theorem erdos_351 :
     answer(True) ↔ ∀ P : ℚ[X], 0 < P.natDegree → 0 < P.leadingCoeff → HasCompleteImage P := by
   sorry
 
+-- self-guarding: `P.leadingCoeff` and `P.natDegree` are junk for `P = 0`, which the hypothesis
+-- `0 < P.natDegree` excludes.
 #well_defined_obligations erdos_351
 prove_well_defined erdos_351
 

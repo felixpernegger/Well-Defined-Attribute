@@ -48,6 +48,10 @@ noncomputable def minMaximalSidonSet (N : ℕ) : ℕ :=
   sInf (((Icc 1 N).powerset.filter fun (A : Finset ℕ) ↦
     Set.IsMaximalSidonSetIn (A : Set ℕ) N).image card : Set ℕ)
 
+-- sorry: a maximal Sidon subset of the finite `[1, N]` exists (extend `∅`); `BddBelow` is trivial.
+well_defined_iff (N : ℕ) : minMaximalSidonSet N if [] := by
+  sorry
+
 /--
 Does there exist a maximal Sidon set $A\subset \{1,\ldots,N\}$ of size $O(N^{1/3})$?
 
@@ -89,6 +93,7 @@ theorem erdos_156.variants.ruzsa_upper_bound :
       (fun N ↦ ((N : ℝ) * Real.log N) ^ (1 / 3 : ℝ)) := by
   sorry
 
+-- junk, benign: `log N` at `N = 0` in an asymptotic (`≪`) bound.
 #well_defined_obligations erdos_156.variants.ruzsa_upper_bound
 prove_well_defined erdos_156.variants.ruzsa_upper_bound
 

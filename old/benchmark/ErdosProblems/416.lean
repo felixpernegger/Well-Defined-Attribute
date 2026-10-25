@@ -63,6 +63,8 @@ theorem erdos_416.parts.ii :
     Filter.Tendsto (fun x => V x / f x) atTop (𝓝 1) := by
   sorry
 
+-- junk, benign: asymptotic; `V x` is junk only for `x < 0`, and the answer `f` has to be eventually
+-- nonzero for the statement to be meaningful.
 #well_defined_obligations erdos_416.parts.ii
 prove_well_defined erdos_416.parts.ii
 

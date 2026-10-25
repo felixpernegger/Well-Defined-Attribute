@@ -47,6 +47,9 @@ theorem erdos_1139 :
       atTop.limsup (fun k : ℕ ↦ (((u (k + 1) : ℝ) - (u k : ℝ)) / Real.log (↑k + 1) : EReal)) = ⊤ := by
   sorry
 
+-- junk, benign: `log (0 + 1) = 0` makes the `k = 0` term junk, one term of a `limsup`. The other
+-- conditions hold: `{n | 0 < n ∧ Ω n ≤ 2}` contains the primes, so `nth` is defined, and the
+-- differences of real numbers in `EReal` are never `⊤`, `⊥`.
 #well_defined_obligations erdos_1139
 prove_well_defined erdos_1139
 

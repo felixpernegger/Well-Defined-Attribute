@@ -61,6 +61,9 @@ This is described as 'easy to see' in [Er74b]. -/
 theorem erdos_770.variants.odd_h_unbounded : Unbounded (· ≤ ·) (ENat.toNat '' (h '' Odd)):= by
   sorry
 
+-- junk, benign: in `h n = sInf {m : ℕ∞ | 2 < m ∧ …}`, `m.toNat` is junk at `m = ⊤`, but there the
+-- `gcd` over `Icc 2 0 = ∅` is `0 ≠ 1`, so `⊤` is never in the set. `ENat.toNat (h n)` is junk `0`
+-- for `h n = ⊤`, which does not change whether the image is unbounded.
 #well_defined_obligations erdos_770.variants.odd_h_unbounded
 prove_well_defined erdos_770.variants.odd_h_unbounded
 
@@ -89,6 +92,8 @@ theorem erdos_770.parts.iii : answer(sorry) ↔ ∀ ε > 0, ∀ᶠ n in atTop,
     p > (n : ℝ) ^ (ε : ℝ) → h n = p := by
   sorry
 
+-- junk, benign: `sSup {m | m.Prime ∧ m - 1 ∣ n}` is unbounded (junk) only at `n = 0`, excluded by
+-- `∀ᶠ n in atTop`; `h n` as `erdos_770.variants.odd_h_unbounded`.
 #well_defined_obligations erdos_770.parts.iii
 prove_well_defined erdos_770.parts.iii
 
@@ -97,6 +102,7 @@ prove_well_defined erdos_770.parts.iii
 theorem erdos_770.variants.three : {n | h n = 3}.Infinite := by
   sorry
 
+-- junk, benign: as `erdos_770.variants.odd_h_unbounded`, `⊤` is never in the set defining `h n`.
 #well_defined_obligations erdos_770.variants.three
 prove_well_defined erdos_770.variants.three
 

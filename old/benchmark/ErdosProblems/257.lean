@@ -45,6 +45,8 @@ theorem erdos_257 : answer(sorry) ↔ ∀ (A : Set ℕ), A.Infinite →
     Irrational (∑' n : A, (1 : ℝ) / (2 ^ n.1 - 1)) := by
   sorry
 
+-- junk, benign: for `0 ∈ A` the term `1 / (2 ^ 0 - 1) = 1 / 0` is the junk `0`; the informal sets
+-- consist of positive integers, where the sum is the intended one. Summability holds.
 #well_defined_obligations erdos_257
 prove_well_defined erdos_257
 
@@ -95,6 +97,8 @@ theorem erdos_257.variants.tsum_top_eq :
   rw [← (tsum_zero_pnat_eq_tsum_nat hsummL), ← (tsum_zero_pnat_eq_tsum_nat hsummR)]
   simpa using key
 
+-- junk, benign: both `n = 0` terms are junk `0` (`1 / 0` and `divisors 0 = ∅`), so the identity
+-- holds term for term with the intended sums over `n ≥ 1`. Summability holds.
 #well_defined_obligations erdos_257.variants.tsum_top_eq
 prove_well_defined erdos_257.variants.tsum_top_eq
 
@@ -112,6 +116,8 @@ theorem erdos_257.variants.tsum_top :
     Irrational <| ∑' n, n.divisors.card / (2 ^ n : ℝ) := by
   sorry
 
+-- junk, benign: the `n = 0` term is the junk `0` (`divisors 0 = ∅`), as intended. Summability
+-- holds.
 #well_defined_obligations erdos_257.variants.tsum_top
 prove_well_defined erdos_257.variants.tsum_top
 

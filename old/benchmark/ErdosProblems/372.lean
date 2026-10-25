@@ -46,6 +46,8 @@ theorem erdos_372 :
       Nat.maxPrimeFac (n + 1) > Nat.maxPrimeFac (n + 2)}.Infinite := by
   sorry
 
+-- junk, benign: `maxPrimeFac` is junk only for `n ≤ 1`, finitely many elements of a set whose
+-- infinitude is asserted.
 #well_defined_obligations erdos_372
 prove_well_defined erdos_372
 

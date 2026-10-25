@@ -58,7 +58,13 @@ theorem erdos_1050 : Irrational (∑' n : ℕ, (1 : ℝ) / ((2 : ℝ) ^ (n + 1) 
   sorry
 
 #well_defined_obligations erdos_1050
-prove_well_defined erdos_1050
+prove_well_defined erdos_1050 by
+  · intro h
+    have h3 : (2:ℕ) ^ (n + 1) = 3 := by exact_mod_cast (by linarith : (2:ℝ) ^ (n + 1) = 3)
+    have := congrArg (· % 2) h3
+    simp [Nat.pow_succ, Nat.mul_mod_left] at this
+  · -- sorry: `2 ^ (n + 1) - 3 ≥ 2 ^ n / 2` for `n ≥ 2`, a geometric bound.
+    sorry
 
 /-- **Erdős Problem 1050, variant [Er48].** Erdős proved that the related series
 $\sum_{n=1}^\infty \frac{1}{2^n - 1}$ (which equals the Lambert series $\sum_n \frac{\tau(n)}{2^n}$,
@@ -72,7 +78,12 @@ theorem erdos_1050.variants.two_pow_sub_one :
   sorry
 
 #well_defined_obligations erdos_1050.variants.two_pow_sub_one
-prove_well_defined erdos_1050.variants.two_pow_sub_one
+prove_well_defined erdos_1050.variants.two_pow_sub_one by
+  · intro h
+    have : (1:ℝ) < 2 ^ (n + 1) := one_lt_pow₀ (by norm_num) (by omega)
+    linarith
+  · -- sorry: `2 ^ (n + 1) - 1 ≥ 2 ^ n`, a geometric bound.
+    sorry
 
 /-- **Erdős Problem 1050, variant [Bo91].** Borwein's general theorem: for every integer $q \ge 2$
 and rational $r \ne 0$ with $r \ne -q^n$ for all $n \ge 1$, the series $\sum_{n=1}^\infty \frac{1}{q^n + r}$
@@ -86,7 +97,13 @@ theorem erdos_1050.variants.borwein (q : ℤ) (hq : 2 ≤ q) (r : ℚ) (hr : r �
   sorry
 
 #well_defined_obligations erdos_1050.variants.borwein
-prove_well_defined erdos_1050.variants.borwein
+prove_well_defined erdos_1050.variants.borwein by
+  · intro h
+    apply hne (n + 1) (by omega)
+    have : (r:ℝ) = -((q:ℝ) ^ (n + 1)) := by linarith
+    exact_mod_cast this
+  · -- sorry: `q ^ (n + 1) + r ≥ q ^ (n + 1) / 2` eventually, a geometric bound.
+    sorry
 
 /-- **Erdős Problem 1050, variant [Er88c] (open).** Erdős conjectured that
 $\sum_{n=1}^\infty \frac{1}{2^n + t}$ is *transcendental* for every integer $t \ne 0$ — strictly
@@ -103,6 +120,13 @@ theorem erdos_1050.variants.transcendental :
   sorry
 
 #well_defined_obligations erdos_1050.variants.transcendental
-prove_well_defined erdos_1050.variants.transcendental
+prove_well_defined erdos_1050.variants.transcendental by
+  · intro h
+    rename_i _ hne
+    apply hne (n + 1) (by omega)
+    have : (t:ℝ) = -((2:ℝ) ^ (n + 1)) := by linarith
+    exact_mod_cast this
+  · -- sorry: `2 ^ (n + 1) + t ≥ 2 ^ n` eventually, a geometric bound.
+    sorry
 
 end Erdos1050

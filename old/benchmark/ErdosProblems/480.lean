@@ -47,7 +47,10 @@ theorem erdos_480 : answer(True) ↔ ∀ (x : ℕ → ℝ), (∀ n, x n ∈ Set.
   sorry
 
 #well_defined_obligations erdos_480
-prove_well_defined erdos_480
+prove_well_defined erdos_480 by
+  -- sorry: the terms `n * |x (m + n) - x m|` lie in `[0, n]` (`x m ∈ [0, 1]`), so the `liminf` is
+  -- bounded and cobounded and the `liminf`s are bounded below by `0`.
+  all_goals sorry
 
 /--
 This was proved by Chung and Graham \cite{ChGr84}, who in fact prove that
@@ -64,7 +67,9 @@ theorem erdos_480.variants.chung_graham :
   sorry
 
 #well_defined_obligations erdos_480.variants.chung_graham
-prove_well_defined erdos_480.variants.chung_graham
+prove_well_defined erdos_480.variants.chung_graham by
+  -- sorry: as `erdos_480`; `∑ 1 / fib (2k)` converges (`fib` grows exponentially).
+  all_goals sorry
 
 /--
 They also prove that this constant is best possible.
@@ -77,6 +82,8 @@ theorem erdos_480.variants.chung_graham_best_possible :
   sorry
 
 #well_defined_obligations erdos_480.variants.chung_graham_best_possible
-prove_well_defined erdos_480.variants.chung_graham_best_possible
+prove_well_defined erdos_480.variants.chung_graham_best_possible by
+  -- sorry: as `erdos_480.variants.chung_graham`.
+  all_goals sorry
 
 end Erdos480

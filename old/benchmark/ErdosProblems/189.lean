@@ -99,6 +99,9 @@ theorem erdos_189.variants.parallelogram :
       (fun a b c d ↦ dist a b * dist b c * (∡ a b c).sin) := by
   sorry
 
+-- junk, benign: the area function is checked everywhere, and `∡ a b c` is junk only for `a = b`
+-- or `c = b`, where `dist a b * dist b c = 0` makes the area `0` anyway (and `Erdos189For` only
+-- uses convex quadrilaterals).
 #well_defined_obligations erdos_189.variants.parallelogram
 prove_well_defined erdos_189.variants.parallelogram
 

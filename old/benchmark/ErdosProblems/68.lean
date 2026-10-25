@@ -44,7 +44,13 @@ theorem erdos_68 :
   sorry
 
 #well_defined_obligations erdos_68
-prove_well_defined erdos_68
+prove_well_defined erdos_68 by
+  · intro h
+    have : (2:ℝ) ≤ (n + 2).factorial := by
+      exact_mod_cast le_trans (by omega) (Nat.self_le_factorial (n + 2))
+    linarith
+  · -- sorry: `(n+2)! - 1 ≥ (n+2)!/2`, so the terms are at most `2/(n+2)!` (exponential series).
+    sorry
 
 /--
 $$\sum_{n=2}^\infty \frac{1}{n!-1} = \sum_{n=2}^\infty \sum_{k=1}^\infty \frac{1}{(n!)^k}$$
@@ -71,6 +77,12 @@ theorem sum_factorial_inv_eq_geometric :
   exact ((hshift.congr_fun hf_eq).tsum_eq.trans (by simp only [hr_def]; field_simp))
 
 #well_defined_obligations sum_factorial_inv_eq_geometric
-prove_well_defined sum_factorial_inv_eq_geometric
+prove_well_defined sum_factorial_inv_eq_geometric by
+  · intro h
+    have : (2:ℝ) ≤ (n + 2).factorial := by
+      exact_mod_cast le_trans (by omega) (Nat.self_le_factorial (n + 2))
+    linarith
+  -- sorry: the series are dominated by `2/(n+2)!` and geometric series of ratio `1/(n+2)! ≤ 1/2`.
+  all_goals sorry
 
 end Erdos68

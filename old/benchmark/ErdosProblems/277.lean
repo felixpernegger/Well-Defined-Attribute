@@ -50,6 +50,7 @@ theorem erdos_277 :
       ∀ (m : StrictCoveringSystem ℤ), ∃ i, (n : ℤ) ∉ m.moduli i  := by
   sorry
 
+-- junk, self-refuting: `n = 0` cannot witness `σ 1 0 > c * 0`, as both sides are `0`.
 #well_defined_obligations erdos_277
 prove_well_defined erdos_277
 

@@ -55,6 +55,7 @@ theorem erdos_413.parts.i :
     answer(sorry) ↔ { n | IsBarrier (fun m => ω m) n }.Infinite := by
   sorry
 
+-- junk, benign: `IsBarrier` also quantifies over `m = 0`, where `ω 0 = 0` gives `0 ≤ n`.
 #well_defined_obligations erdos_413.parts.i
 prove_well_defined erdos_413.parts.i
 
@@ -79,6 +80,7 @@ theorem erdos_413.variants.hasPosDensity_barrier_expProd :
     { n | IsBarrier (fun m => expProd m) n }.HasPosDensity := by
   sorry
 
+-- junk, benign: at `m = 0`, `expProd 0 = 1` gives `1 ≤ n`, true for every `n ≥ 1`.
 #well_defined_obligations erdos_413.variants.hasPosDensity_barrier_expProd
 prove_well_defined erdos_413.variants.hasPosDensity_barrier_expProd
 
@@ -88,6 +90,7 @@ theorem erdos_413.variants.bigOmega :
     answer(sorry) ↔ { n | IsBarrier (fun m => Ω m) n }.Infinite := by
   sorry
 
+-- junk, benign: as `erdos_413.parts.i` (`Ω 0 = 0`).
 #well_defined_obligations erdos_413.variants.bigOmega
 prove_well_defined erdos_413.variants.bigOmega
 
@@ -97,6 +100,7 @@ theorem erdos_413.variants.bigOmega_largest_barrier_lt_100k :
     IsGreatest {n : ℕ | n < 10 ^ 5 ∧ IsBarrier (fun m => Ω m) n} 99840 := by
   sorry
 
+-- junk, benign: as `erdos_413.parts.i` (`Ω 0 = 0`).
 #well_defined_obligations erdos_413.variants.bigOmega_largest_barrier_lt_100k
 prove_well_defined erdos_413.variants.bigOmega_largest_barrier_lt_100k
 
@@ -107,6 +111,7 @@ theorem erdos_413.parts.ii :
         (∃ ε > (0 : ℝ), { n | IsBarrier (fun n => ε * ω n) n }.Infinite) := by
   sorry
 
+-- junk, benign: as `erdos_413.parts.i` (`ω 0 = 0`).
 #well_defined_obligations erdos_413.parts.ii
 prove_well_defined erdos_413.parts.ii
 

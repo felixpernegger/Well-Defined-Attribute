@@ -47,6 +47,8 @@ theorem erdos_913 : answer(sorry) ↔
     { n | Set.InjOn (n * (n + 1)).factorization (n * (n + 1)).primeFactors }.Infinite := by
   sorry
 
+-- junk, benign: `n = 0` gives `factorization 0`, junk, for one element of a set whose infinitude is
+-- asked.
 #well_defined_obligations erdos_913
 prove_well_defined erdos_913
 
@@ -59,7 +61,9 @@ theorem erdos_913.variants.infinite_many_8p_sq_add_one_primes :
   sorry
 
 #well_defined_obligations erdos_913.variants.infinite_many_8p_sq_add_one_primes
-prove_well_defined erdos_913.variants.infinite_many_8p_sq_add_one_primes
+prove_well_defined erdos_913.variants.infinite_many_8p_sq_add_one_primes by
+  have hp : 2 ≤ p := Nat.Prime.two_le ‹_›
+  nlinarith
 
 /-- If there are infinitely many primes $p$ such that $8p^2 - 1$ is prime, then this is true. -/
 @[category research solved, AMS 11]
@@ -109,7 +113,9 @@ theorem erdos_913.variants.conditional (h : { p | p.Prime ∧ (8 * p ^ 2 - 1).Pr
   rw [Set.injOn_insert (by simp [*]), Set.injOn_insert (by simp [hp''])]
   simp [aux₄, hp'', Ne.symm, aux₅]
 
+-- junk, benign: as `erdos_913`, at `n = 0` only.
 #well_defined_obligations erdos_913.variants.conditional
-prove_well_defined erdos_913.variants.conditional
+prove_well_defined erdos_913.variants.conditional by
+  all_goals try (have hp : 2 ≤ p := Nat.Prime.two_le ‹_›; nlinarith)
 
 end Erdos913

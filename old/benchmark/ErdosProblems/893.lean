@@ -55,6 +55,7 @@ theorem erdos_893 :
     answer(sorry) ↔ Tendsto (fun n : ℕ => (f (2 * n) : ℝ) / (f n : ℝ)) atTop atTop := by
   sorry
 
+-- junk, benign: `f 0 = 0` only at `n = 0`, irrelevant for the limit.
 #well_defined_obligations erdos_893
 prove_well_defined erdos_893
 
@@ -69,6 +70,8 @@ theorem erdos_893.variants.unbounded :
    ¬ BddAbove (Set.range fun n : ℕ => (f (2 * n) : ℝ) / f n) := by
   sorry
 
+-- junk, benign: `f 0 = 0` makes the `n = 0` ratio junk `0`, which does not change unboundedness;
+-- `f n ≥ 1` for `n ≥ 1`.
 #well_defined_obligations erdos_893.variants.unbounded
 prove_well_defined erdos_893.variants.unbounded
 

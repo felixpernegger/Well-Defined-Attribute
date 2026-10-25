@@ -45,6 +45,9 @@ theorem erdos_503 (n : ℕ) :
     IsGreatest {(A.ncard) | (A : Set (ℝ^n)) (hA : A.IsIsosceles)} answer(sorry) := by
   sorry
 
+-- JUNK, weaker than intended: `A.ncard = 0` for an infinite isosceles set, so the maximum does
+-- not rule out infinite isosceles sets, which the informal statement does. (They do not exist,
+-- so the truth value is unaffected.)
 #well_defined_obligations erdos_503
 prove_well_defined erdos_503
 
@@ -59,6 +62,7 @@ theorem erdos_503.variants.R2 :
     IsGreatest {(A.ncard) | (A : Set ℝ²) (hA : A.IsIsosceles)} 6 := by
   sorry
 
+-- JUNK, weaker than intended: as `erdos_503`.
 #well_defined_obligations erdos_503.variants.R2
 prove_well_defined erdos_503.variants.R2
 
@@ -72,6 +76,7 @@ theorem erdos_503.variants.R3 :
     IsGreatest {(A.ncard) | (A : Set ℝ³) (hA : A.IsIsosceles)} 8 := by
   sorry
 
+-- JUNK, weaker than intended: as `erdos_503`.
 #well_defined_obligations erdos_503.variants.R3
 prove_well_defined erdos_503.variants.R3
 
@@ -88,6 +93,7 @@ theorem erdos_503.variants.upper_bound (n : ℕ) :
     ∀ m ∈ {(A.ncard) | (A : Set (ℝ^n)) (hA : A.IsIsosceles)}, m ≤ (n + 2).choose 2 := by
   sorry
 
+-- JUNK, weaker than intended: as `erdos_503`, infinite isosceles sets would pass as `0 ≤ …`.
 #well_defined_obligations erdos_503.variants.upper_bound
 prove_well_defined erdos_503.variants.upper_bound
 
@@ -102,6 +108,7 @@ theorem erdos_503.variants.lower_bound (n : ℕ) :
     (n + 1).choose 2 ≤ sSup {(A.ncard) | (A : Set (ℝ^n)) (hA : A.IsIsosceles)} := by
   sorry
 
+-- JUNK, weaker than intended: as `erdos_503`; also `sSup` is junk `0` if the sizes were unbounded.
 #well_defined_obligations erdos_503.variants.lower_bound
 prove_well_defined erdos_503.variants.lower_bound
 

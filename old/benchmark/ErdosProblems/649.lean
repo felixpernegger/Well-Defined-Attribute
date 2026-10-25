@@ -54,6 +54,8 @@ theorem erdos_649 : answer(False) ↔
       ∃ n : ℕ, n.maxPrimeFac = p ∧ (n + 1).maxPrimeFac = q := by
   sorry
 
+-- junk, benign: `maxPrimeFac 0 = 0` and `maxPrimeFac 1 = 1` are junk but not prime, so `n ≤ 1`
+-- never witnesses.
 #well_defined_obligations erdos_649
 prove_well_defined erdos_649
 
@@ -67,6 +69,7 @@ theorem erdos_649.variants.no_solution_two_seven :
   -- ported: proof broken by the Mathlib bump (v4.35.0-rc2), sorried.
   sorry
 
+-- junk, benign: as `erdos_649`, `n ≤ 1` is no solution.
 #well_defined_obligations erdos_649.variants.no_solution_two_seven
 prove_well_defined erdos_649.variants.no_solution_two_seven
 
@@ -86,6 +89,7 @@ theorem erdos_649.variants.tong (p : ℕ) (hp : p.Prime) :
       q.Prime ∧ ¬ ∃ n : ℕ, n.maxPrimeFac = p ∧ (n + 1).maxPrimeFac = q}.Infinite := by
   sorry
 
+-- junk, benign: as `erdos_649`, `n ≤ 1` is no solution.
 #well_defined_obligations erdos_649.variants.tong
 prove_well_defined erdos_649.variants.tong
 
@@ -100,6 +104,7 @@ theorem erdos_649.variants.tong_question : answer(sorry) ↔
         p.Prime ∧ ¬ ∃ n : ℕ, n.maxPrimeFac = p ∧ (n + 1).maxPrimeFac = q}.Infinite := by
   sorry
 
+-- junk, benign: as `erdos_649`, `n ≤ 1` is no solution.
 #well_defined_obligations erdos_649.variants.tong_question
 prove_well_defined erdos_649.variants.tong_question
 
@@ -114,6 +119,7 @@ theorem erdos_649.variants.sampaio :
     ¬ ∃ n : ℕ, n.maxPrimeFac = 19 ∧ (n + 1).maxPrimeFac = 2 := by
   sorry
 
+-- junk, benign: as `erdos_649`, `n ≤ 1` is no solution.
 #well_defined_obligations erdos_649.variants.sampaio
 prove_well_defined erdos_649.variants.sampaio
 
@@ -127,6 +133,7 @@ theorem erdos_649.variants.rmm_2020 :
       ∀ n : ℕ, n.maxPrimeFac * (n + 1).maxPrimeFac ≠ 2 * p}.Infinite := by
   sorry
 
+-- junk, benign: for `n ≤ 1` the products are `0 * 1 = 0` and `1 * 2 = 2`, both `≠ 2 * p` for odd `p`.
 #well_defined_obligations erdos_649.variants.rmm_2020
 prove_well_defined erdos_649.variants.rmm_2020
 

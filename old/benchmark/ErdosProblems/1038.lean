@@ -49,7 +49,8 @@ theorem erdos_1038.parts.i (n : ℕ) : answer(sorry) =
   sorry
 
 #well_defined_obligations erdos_1038.parts.i
-prove_well_defined erdos_1038.parts.i
+prove_well_defined erdos_1038.parts.i by
+  all_goals (apply Polynomial.Monic.ne_zero; assumption)
 
 /-- The supremum of `|{x ∈ ℝ : |f x| < 1}|` over all monic polynomials `f` such that
 all of its roots are real and contained in `[-1,1]` is `2 * 2 ^ (1 / 2)`. This is proved in
@@ -62,7 +63,8 @@ theorem erdos_1038.parts.ii (n : ℕ) : 2 * 2 ^ (1 / 2 : ℝ) =
   sorry
 
 #well_defined_obligations erdos_1038.parts.ii
-prove_well_defined erdos_1038.parts.ii
+prove_well_defined erdos_1038.parts.ii by
+  all_goals (apply Polynomial.Monic.ne_zero; assumption)
 
 /-- The infimum of `|{x ∈ ℝ : |f x| < 1}|` over all nonconstant monic polynomials `f` such that
 all of its roots are real and contained in `[-1,1]` is `< 1.835`. -/
@@ -73,7 +75,8 @@ theorem erdos_1038.variants.inf_upperBound (n : ℕ) : ⨅ f : {f : Polynomial �
   sorry
 
 #well_defined_obligations erdos_1038.variants.inf_upperBound
-prove_well_defined erdos_1038.variants.inf_upperBound
+prove_well_defined erdos_1038.variants.inf_upperBound by
+  all_goals (apply Polynomial.Monic.ne_zero; assumption)
 
 /-- The infimum of `|{x ∈ ℝ : |f x| < 1}|` over all nonconstant monic polynomials `f` such that
 all of its roots are real and contained in `[-1,1]` is `≥ 2 ^ (4 / 3) - 1`. -/
@@ -85,6 +88,9 @@ theorem erdos_1038.varaints.inf_lowerBound (n : ℕ) : 2 ^ (4 / 3 : ℝ) - 1 ≤
   sorry
 
 #well_defined_obligations erdos_1038.varaints.inf_lowerBound
-prove_well_defined erdos_1038.varaints.inf_lowerBound
+prove_well_defined erdos_1038.varaints.inf_lowerBound by
+  all_goals first
+    | exact ENNReal.one_le_rpow (by norm_num) (by norm_num)
+    | (apply Polynomial.Monic.ne_zero; assumption)
 
 end Erdos1038

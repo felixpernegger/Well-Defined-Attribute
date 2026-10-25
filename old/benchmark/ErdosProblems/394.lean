@@ -108,6 +108,8 @@ theorem erdos_394.variants.hall_bound :
     (fun x ↦ x ^ 2 * (Real.log (Real.log (Real.log x)) / Real.log (Real.log x))) := by
   sorry
 
+-- junk, benign: the logarithms are junk for small `x` in an asymptotic (`≪`) bound. `t k n` needs a
+-- witness, `m = n` (`n ≥ 1`, `k ≥ 1`): true.
 #well_defined_obligations erdos_394.variants.hall_bound
 prove_well_defined erdos_394.variants.hall_bound
 
@@ -133,6 +135,7 @@ theorem erdos_394.variants.lower_bound :
     (fun x ↦ ∑ n ∈ Icc 1 ⌊x⌋₊, (t 2 n : ℝ)) := by
   sorry
 
+-- junk, benign: `log x` at small `x` in an asymptotic (`≪`) bound; `t 2 n` is defined for `n ≥ 1`.
 #well_defined_obligations erdos_394.variants.lower_bound
 prove_well_defined erdos_394.variants.lower_bound
 
@@ -148,7 +151,9 @@ theorem erdos_394.variants.factorial_gap_conjecture :
   sorry
 
 #well_defined_obligations erdos_394.variants.factorial_gap_conjecture
-prove_well_defined erdos_394.variants.factorial_gap_conjecture
+prove_well_defined erdos_394.variants.factorial_gap_conjecture by
+  -- sorry: as `erdos_394.variants.factorial_gap_10`.
+  all_goals sorry
 
 set_option maxRecDepth 20000 in
 /--
@@ -180,6 +185,9 @@ theorem erdos_394.variants.factorial_gap_10 :
   interval_cases k <;> simp_all
 
 #well_defined_obligations erdos_394.variants.factorial_gap_10
-prove_well_defined erdos_394.variants.factorial_gap_10
+prove_well_defined erdos_394.variants.factorial_gap_10 by
+  -- sorry: `t k n` has the witness `m = n` for `n ≥ 1`, `k ≥ 1`, and `t k n ≥ 1` as the witnesses
+  -- are positive.
+  all_goals sorry
 
 end Erdos394

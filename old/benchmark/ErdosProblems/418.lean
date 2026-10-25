@@ -65,7 +65,8 @@ theorem erdos_418 : answer(True) ↔ { (n - n.totient : ℕ) | n }ᶜ.Infinite :
   sorry
 
 #well_defined_obligations erdos_418
-prove_well_defined erdos_418
+prove_well_defined erdos_418 by
+  exact Nat.totient_le n
 
 /--
 It follows from a slight strengthening of the Goldbach conjecture that every odd number can be
@@ -112,7 +113,8 @@ theorem erdos_418.variants.odd_noncototient :
   sorry
 
 #well_defined_obligations erdos_418.variants.odd_noncototient
-prove_well_defined erdos_418.variants.odd_noncototient
+prove_well_defined erdos_418.variants.odd_noncototient by
+  exact Nat.totient_le n
 
 /--
 A sanity check for the definition: $7$ is a cototient, since $7 = 15 - \phi(15)$ and $\phi(15) = 8$.
@@ -137,6 +139,7 @@ theorem erdos_418.variants.sigma :
     0 < { (σ 1 n - n : ℕ) | n }ᶜ.lowerDensity := by
   sorry
 
+-- junk, benign: `n = 0` adds `σ 1 0 - 0 = 0` (junk), which `n = 1` adds anyway.
 #well_defined_obligations erdos_418.variants.sigma
 prove_well_defined erdos_418.variants.sigma
 
@@ -150,7 +153,8 @@ theorem erdos_418.variants.soln :
   sorry
 
 #well_defined_obligations erdos_418.variants.soln
-prove_well_defined erdos_418.variants.soln
+prove_well_defined erdos_418.variants.soln by
+  exact Nat.totient_le n
 
 /--
 It is open whether the set of non-cototients has positive (lower) density.
@@ -161,6 +165,7 @@ theorem erdos_418.variants.density :
   sorry
 
 #well_defined_obligations erdos_418.variants.density
-prove_well_defined erdos_418.variants.density
+prove_well_defined erdos_418.variants.density by
+  exact Nat.totient_le n
 
 end Erdos418

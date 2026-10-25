@@ -53,6 +53,8 @@ theorem erdos_250  : (∀ x, HasSum (fun (n : ℕ) => σ 1 n / (2 : ℝ) ^ n) x 
     answer(True):= by
   sorry
 
+-- junk, benign: `σ 1 0 = 0` (junk) is the `n = 0` term, which the informal sum over `n ≥ 1`
+-- does not have; the value of the sum is the intended one.
 #well_defined_obligations erdos_250
 prove_well_defined erdos_250
 

@@ -168,6 +168,8 @@ theorem erdos_97.variants.three_unit_distance_cut_min :
       HasNUnitDistancePointsOn 3 B A ∧ HasNUnitDistancePointsOn 3 A B} = 20 := by
   sorry
 
+-- self-guarding (conclusion): `sInf ∅ = 0 ≠ 20`, so the statement itself requires the set to be
+-- nonempty.
 #well_defined_obligations erdos_97.variants.three_unit_distance_cut_min
 prove_well_defined erdos_97.variants.three_unit_distance_cut_min
 

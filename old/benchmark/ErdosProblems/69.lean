@@ -47,7 +47,9 @@ theorem erdos_69 : Irrational <| ∑' n, ω (n + 2) / 2 ^ (n + 2) := by
   sorry
 
 #well_defined_obligations erdos_69
-prove_well_defined erdos_69
+prove_well_defined erdos_69 by
+  -- sorry: `ω(n + 2) ≤ n + 2`, so the terms are at most `(n + 2)/2^(n + 2)`.
+  sorry
 
 /--
 Tao observed that `erdos_69` is a special case of `erdos_257`, since
@@ -62,6 +64,13 @@ theorem erdos_69.variants.specialisation_of_erdos_257 :
   sorry
 
 #well_defined_obligations erdos_69.variants.specialisation_of_erdos_257
-prove_well_defined erdos_69.variants.specialisation_of_erdos_257
+prove_well_defined erdos_69.variants.specialisation_of_erdos_257 by
+  · -- sorry: `ω(n + 2) ≤ n + 2`, so the terms are at most `(n + 2)/2^(n + 2)`.
+    sorry
+  · have h2 : 2 ≤ (p : ℕ) := p.2.two_le
+    have : (2:ℝ) ^ 2 ≤ 2 ^ (p : ℕ) := pow_le_pow_right₀ (by norm_num) h2
+    intro h; nlinarith
+  · -- sorry: `2^p - 1 ≥ 2^(p-1)`, a subseries of a geometric series.
+    sorry
 
 end Erdos69

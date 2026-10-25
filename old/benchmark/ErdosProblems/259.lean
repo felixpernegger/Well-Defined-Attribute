@@ -46,6 +46,7 @@ This is true, and was proved by Chen and Ruzsa.
 theorem erdos_259 : Irrational (∑' n : ℕ, (μ n) ^ 2 * n / (2 ^ n)) := by
   sorry
 
+-- junk, benign: the `n = 0` term `μ 0 ^ 2 * 0 / 1` is `0` whatever `μ 0` is. Summability holds.
 #well_defined_obligations erdos_259
 prove_well_defined erdos_259
 

@@ -43,8 +43,13 @@ theorem erdos_267 : answer(True) ↔ ∀ᵉ (n : ℕ → ℕ) (c > (1 : ℚ)), S
     Irrational (∑' k, 1 / (Nat.fib <| n k)) := by
   sorry
 
+-- junk, self-refuting: `n 0 = 0` makes `c ≤ n 1 / n 0 = 0` false for `c > 1`, so the junk
+-- sequences are excluded and then `n k ≥ 1`, `fib (n k) ≠ 0`, and the sum converges.
 #well_defined_obligations erdos_267
-prove_well_defined erdos_267
+prove_well_defined erdos_267 by
+  -- sorry: `n 0 ≠ 0` by the ratio hypothesis at `k = 0`, then `n k ≥ 1`, `fib (n k) ≥ 1` and the
+  -- terms decay geometrically (`n` strictly increasing, `fib` exponential).
+  all_goals sorry
 
 /--
 Let $F_1=F_2=1$ and $F_{n+1} = F_n + F_{n-1}$ be the Fibonacci sequence.
@@ -57,6 +62,8 @@ theorem erdos_267.variants.generalisation_ratio_limit_to_infinity : answer(sorry
     Irrational (∑' k, 1 / (Nat.fib <| n k)) := by
   sorry
 
+-- junk, benign: if `n 0 = 0`, the first term `1 / fib 0` is the junk `0` (the informal sequence is
+-- positive); the other terms are meaningful and summable.
 #well_defined_obligations erdos_267.variants.generalisation_ratio_limit_to_infinity
 prove_well_defined erdos_267.variants.generalisation_ratio_limit_to_infinity
 
@@ -76,7 +83,9 @@ theorem erdos_267.variants.specialization_pow_two :
   sorry
 
 #well_defined_obligations erdos_267.variants.specialization_pow_two
-prove_well_defined erdos_267.variants.specialization_pow_two
+prove_well_defined erdos_267.variants.specialization_pow_two by
+  -- sorry: `fib (2 ^ k) ≥ 2 ^ (k - 1)`, so the terms decay geometrically.
+  sorry
 
 /--
 The sum $\sum_n \frac 1 {F_{n}}$ itself was proved to be irrational by André-Jeannin.
@@ -88,6 +97,8 @@ theorem erdos_267.variants.fibonacci_inverse_sum :
     Irrational <| ∑' k, 1 / (Nat.fib k) := by
   sorry
 
+-- junk, benign: the `k = 0` term `1 / fib 0 = 1 / 0` is the junk `0`, as the informal sum starts at
+-- `k = 1`. Summability holds (`fib` grows exponentially).
 #well_defined_obligations erdos_267.variants.fibonacci_inverse_sum
 prove_well_defined erdos_267.variants.fibonacci_inverse_sum
 

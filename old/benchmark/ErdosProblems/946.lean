@@ -57,6 +57,7 @@ Here τ is the divisor counting function, which is `σ 0` in mathlib.
 theorem erdos_946 : {n : ℕ | σ 0 n = σ 0 (n + 1)}.Infinite := by
   sorry
 
+-- junk, benign: `σ 0 0 = 0 ≠ σ 0 1 = 1`, so the junk `n = 0` is not in the set.
 #well_defined_obligations erdos_946
 prove_well_defined erdos_946
 
@@ -67,6 +68,7 @@ There are infinitely many $n$ such that $τ(n) = τ(n + 5040)$. Proved in [Sp81]
 theorem erdos_946.variants.spiro_5040 : {n : ℕ | σ 0 n = σ 0 (n + 5040)}.Infinite := by
   sorry
 
+-- junk, benign: `σ 0 0 = 0 ≠ σ 0 5040`, so the junk `n = 0` is not in the set.
 #well_defined_obligations erdos_946.variants.spiro_5040
 prove_well_defined erdos_946.variants.spiro_5040
 

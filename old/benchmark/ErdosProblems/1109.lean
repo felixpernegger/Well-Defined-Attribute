@@ -54,6 +54,13 @@ noncomputable def f (N : ℕ) : ℕ :=
   sSup {k : ℕ | ∃ A : Finset ℕ,
     A ⊆ Finset.Icc 1 N ∧ (∀ n ∈ A + A, Squarefree n) ∧ A.card = k}
 
+-- `A = ∅` is a candidate and the sizes are at most `N`.
+well_defined_iff (N : ℕ) : f N if [] := by
+  intro N; wd_unfold; simp only [iff_true]
+  refine ⟨⟨0, ∅, Finset.empty_subset _, by simp, rfl⟩, ⟨N, ?_⟩⟩
+  rintro k ⟨A, hA, -, rfl⟩
+  simpa using Finset.card_le_card hA
+
 /--
 Let $f(N)$ be the size of the largest subset $A\subseteq \{1,\ldots,N\}$ such that
 every $n\in A+A$ is squarefree. Estimate $f(N)$. In particular, is it true that

@@ -80,7 +80,11 @@ theorem erdos_1047 : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_1047
-prove_well_defined erdos_1047
+prove_well_defined erdos_1047 by
+  all_goals first
+    | exact Polynomial.map_ne_zero (Polynomial.Monic.ne_zero (by assumption))
+    -- sorry: the sublevel set of a nonzero polynomial has at most `deg f` components.
+    | sorry
 
 /--
 The answer is no, as shown by Pommerenke [Po61], who showed that, if $k$ is sufficiently large,
@@ -97,6 +101,7 @@ theorem erdos_1047.variants.pommerenke :
           ¬ Convex ℝ (connectedComponentIn (sublevelSet (X ^ k * (X - C (a : ℂ))) 1) 0) := by
   sorry
 
+-- junk, benign: `1 / k` at `k = 0`, excluded by `∀ᶠ k in atTop`.
 #well_defined_obligations erdos_1047.variants.pommerenke
 prove_well_defined erdos_1047.variants.pommerenke
 
@@ -114,7 +119,9 @@ theorem erdos_1047.variants.goodman :
   sorry
 
 #well_defined_obligations erdos_1047.variants.goodman
-prove_well_defined erdos_1047.variants.goodman
+prove_well_defined erdos_1047.variants.goodman by
+  -- sorry: the sublevel set of a nonzero polynomial has at most `deg f` components.
+  sorry
 
 /--
 Goodman [Go66] constructed an example with simple roots, of degree $4$.
@@ -127,7 +134,12 @@ theorem erdos_1047.variants.goodman_simple_roots :
   sorry
 
 #well_defined_obligations erdos_1047.variants.goodman_simple_roots
-prove_well_defined erdos_1047.variants.goodman_simple_roots
+prove_well_defined erdos_1047.variants.goodman_simple_roots by
+  all_goals first
+    | (apply Polynomial.Monic.ne_zero; assumption)
+    | exact Polynomial.map_ne_zero (Polynomial.Monic.ne_zero (by assumption))
+    -- sorry: the sublevel set of a nonzero polynomial has at most `deg f` components.
+    | sorry
 
 /--
 The referee of the paper [Go66] also gave the example of $\lvert z(z^5-1)\rvert< 5\cdot 6^{-6/5}$.
@@ -141,7 +153,9 @@ theorem erdos_1047.variants.referee :
   sorry
 
 #well_defined_obligations erdos_1047.variants.referee
-prove_well_defined erdos_1047.variants.referee
+prove_well_defined erdos_1047.variants.referee by
+  -- sorry: the sublevel set of a nonzero polynomial has at most `deg f` components.
+  sorry
 
 /--
 Goodman raises the question of the maximum number of non-convex components of
@@ -159,6 +173,10 @@ theorem erdos_1047.variants.max_non_convex_components (n : ℕ) :
   sorry
 
 #well_defined_obligations erdos_1047.variants.max_non_convex_components
-prove_well_defined erdos_1047.variants.max_non_convex_components
+prove_well_defined erdos_1047.variants.max_non_convex_components by
+  all_goals first
+    | (apply Polynomial.Monic.ne_zero; assumption)
+    -- sorry: the sublevel set of a nonzero polynomial has at most `deg f` components.
+    | sorry
 
 end Erdos1047

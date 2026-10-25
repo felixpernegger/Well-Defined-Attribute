@@ -76,8 +76,12 @@ When $A_n = n$, the function $f$ defined above counts the number of odd divisors
 theorem f_id : f id = fun n ↦ #{d ∈ n.divisors | Odd d} := by
   sorry
 
+-- junk, benign: at `n = 0` both sides are junk `0` (no interval of positive integers sums to
+-- `0`, `divisors 0 = ∅`), so the identity holds there as well.
 #well_defined_obligations f_id
-prove_well_defined f_id
+prove_well_defined f_id by
+  -- sorry: `A = id` has `A i ≥ 1` for `i ≥ 1`, so only finitely many intervals sum to `n`.
+  all_goals try sorry
 
 /--
 Let $A=\{a_1 < \cdots\}$ be an infinite sequence of integers. Let $f(n)$ count the number of
@@ -92,7 +96,10 @@ theorem erdos_358.parts.i :
   sorry
 
 #well_defined_obligations erdos_358.parts.i
-prove_well_defined erdos_358.parts.i
+prove_well_defined erdos_358.parts.i by
+  -- sorry: `A` strictly increasing gives `A i ≥ 1` for `i ≥ 1`, so only intervals inside `[1, n]` sum
+  -- to `n` and the representations are finite.
+  sorry
 
 /--
 Let $A=\{a_1 < \cdots\}$ be an infinite sequence of integers. Let $f(n)$ count the number of
@@ -107,7 +114,9 @@ theorem erdos_358.parts.ii :
   sorry
 
 #well_defined_obligations erdos_358.parts.ii
-prove_well_defined erdos_358.parts.ii
+prove_well_defined erdos_358.parts.ii by
+  -- sorry: as `erdos_358.parts.i`, the representations of `n` are finite.
+  sorry
 
 /--
 When $A =\{a_1 < \cdots\}$ corresponds to the set of primes, it is conjectured that the
@@ -119,7 +128,9 @@ theorem erdos_358.variants.prime_set :
   sorry
 
 #well_defined_obligations erdos_358.variants.prime_set
-prove_well_defined erdos_358.variants.prime_set
+prove_well_defined erdos_358.variants.prime_set by
+  -- sorry: as `erdos_358.parts.i` (the primes are strictly increasing).
+  sorry
 
 /--
 When $A =\{a_1 < \cdots\}$ corresponds to the set of primes, it is conjectured that the set of
@@ -198,7 +209,9 @@ theorem erdos_358.variants.one_le :
   exact one_le_g_of_two_le_f hA hn₀ hn
 
 #well_defined_obligations erdos_358.variants.one_le
-prove_well_defined erdos_358.variants.one_le
+prove_well_defined erdos_358.variants.one_le by
+  -- sorry: as `erdos_358.parts.i`, for the non-trivial representations.
+  sorry
 
 
 end Erdos358

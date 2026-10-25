@@ -52,6 +52,7 @@ Are there any odd weird numbers?
 theorem erdos_470.parts.i : answer(sorry) ↔ ∃ n : ℕ, n.Weird ∧ Odd n := by
   sorry
 
+-- junk, benign: `Nat.Weird 0` is `False` (`0` is not abundant), the intended value.
 #well_defined_obligations erdos_470.parts.i
 prove_well_defined erdos_470.parts.i
 
@@ -111,6 +112,7 @@ theorem erdos_470.variants.smallest_weird_eq_70 : (∀ n < 70, ¬n.Weird) ∧ (7
     | exact ⟨by decide, ({10, 20, 30} : Finset ℕ), by decide, by decide⟩
     | exact ⟨by decide, ({11, 22, 33} : Finset ℕ), by decide, by decide⟩
 
+-- junk, benign: `Nat.Weird 0` is `False`, as `¬ Weird 0` requires.
 #well_defined_obligations erdos_470.variants.smallest_weird_eq_70
 prove_well_defined erdos_470.variants.smallest_weird_eq_70
 
@@ -160,6 +162,7 @@ theorem erdos_470.variants.abundancy_index :
     (∀ n : ℕ, n.Weird → ¬Odd n) → ∀ n, n.Weird → AbundancyIndex n < 4 := by
   sorry
 
+-- junk, benign: `Nat.Weird 0` is `False`, so `n ≠ 0` for weird `n`; the junk is never used.
 #well_defined_obligations erdos_470.variants.abundancy_index
 prove_well_defined erdos_470.variants.abundancy_index
 

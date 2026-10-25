@@ -43,6 +43,9 @@ $$ -/
 theorem erdos_647 : answer(sorry) ↔ ∃ n > 24, ⨆ m : Fin n, m + σ 0 m ≤ n + 2 := by
   sorry
 
+-- junk, benign: the `m = 0` term `0 + σ 0 0 = 0` is junk but `≤ n + 2` either way;
+-- `Nonempty (Fin n)` holds for `n > 24` (and `⨆ ∅ = 0 = ⊥` on `ℕ` is meaningful, see
+-- `old/Questionable/Overtagging.md`).
 #well_defined_obligations erdos_647
 prove_well_defined erdos_647
 
@@ -51,6 +54,7 @@ prove_well_defined erdos_647
 theorem erdos_647.variants.twenty_four : ⨆ m : Fin 24, (m : ℕ) + σ 0 m ≤ 26 := by
   exact ciSup_le <| by decide
 
+-- junk, benign: as `erdos_647`, the `m = 0` term is `0`.
 #well_defined_obligations erdos_647.variants.twenty_four
 prove_well_defined erdos_647.variants.twenty_four
 
@@ -77,6 +81,8 @@ theorem erdos_647.variants.infinite :
     answer(sorry) ↔ ∀ k, { n | ⨆ m : Set.Ioo (n - k) n, ↑m + σ 0 m ≤ n + 2 }.Infinite := by
   sorry
 
+-- junk, benign: `n - k` truncates and `Ioo (n - k) n` may be empty only for `n ≤ k`, finitely many
+-- `n` of a set whose infinitude is asked; `σ 0 0` (junk `0`) only at `m = 0`.
 #well_defined_obligations erdos_647.variants.infinite
 prove_well_defined erdos_647.variants.infinite
 

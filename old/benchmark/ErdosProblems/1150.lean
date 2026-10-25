@@ -47,6 +47,9 @@ theorem erdos_1150 :
         ⨆ z : Metric.sphere (0 : ℂ) 1, ‖P.eval (z : ℂ)‖ > (1 + c) * Real.sqrt n := by
   sorry
 
+-- self-guarding: `P.natDegree` (and `P.eval` bounds) need `P ≠ 0`, which follows from the
+-- hypothesis `∀ i ≤ P.natDegree, P.coeff i = ±1` at `i = 0`. `BddAbove` of `‖P z‖` on the circle
+-- holds (compact).
 #well_defined_obligations erdos_1150
 prove_well_defined erdos_1150
 

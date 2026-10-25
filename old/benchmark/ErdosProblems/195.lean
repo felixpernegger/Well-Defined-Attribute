@@ -52,6 +52,8 @@ theorem erdos_195 :
     answer(sorry) = sSup {k : ℕ | ∀ f : ℕ ≃ ℤ, HasMonotoneAP f k} := by
   sorry
 
+-- junk, benign: `answer(sorry) = sSup S` with the intended answer pins down a bounded,
+-- nonempty `S` (as known); the junk value `0` is not the intended answer.
 #well_defined_obligations erdos_195
 prove_well_defined erdos_195
 
@@ -63,6 +65,9 @@ theorem erdos_195.variants.leq_5_bound :
     5 ≥ sSup {k : ℕ | ∀ f : ℕ ≃ ℤ, HasMonotoneAP f k} := by
   sorry
 
+-- JUNK, weaker than intended: `sSup S = 0` for an unbounded `S ⊆ ℕ`, so `5 ≥ sSup S` holds
+-- whether or not `S` is bounded; the informal bound also says that `S` is bounded (true, so the
+-- statement keeps its truth value).
 #well_defined_obligations erdos_195.variants.leq_5_bound
 prove_well_defined erdos_195.variants.leq_5_bound
 
@@ -74,6 +79,7 @@ theorem erdos_195.variants.leq_4_bound :
     4 ≥ sSup {k : ℕ | ∀ f : ℕ ≃ ℤ, HasMonotoneAP f k} := by
   sorry
 
+-- JUNK, weaker than intended: as `leq_5_bound`, `4 ≥ sSup S` also holds for unbounded `S`.
 #well_defined_obligations erdos_195.variants.leq_4_bound
 prove_well_defined erdos_195.variants.leq_4_bound
 

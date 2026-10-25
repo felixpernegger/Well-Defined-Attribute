@@ -58,6 +58,9 @@ noncomputable def f (d n : ℕ) : ℕ :=
 theorem erdos_1084.variants.upper_d1 : f 1 n = n - 1 := by
   sorry
 
+-- junk, benign: `f d n` is a `⨆` in `ℕ`, whose `Nonempty` conditions are overtagging (`⨆ ∅ = 0 = ⊥`
+-- is meaningful, see `old/Questionable/Overtagging.md`); it is bounded (`≤ n²` unit distances).
+-- `n - 1` truncates at `n = 0`, where `f 1 0 = 0` agrees.
 #well_defined_obligations erdos_1084.variants.upper_d1
 prove_well_defined erdos_1084.variants.upper_d1
 
@@ -66,6 +69,7 @@ prove_well_defined erdos_1084.variants.upper_d1
 theorem erdos_1084.variants.easy_upper_d2 (hn : n ≠ 0) : f 2 n < 3 * n := by
   sorry
 
+-- junk, benign: as `erdos_1084.variants.upper_d1` (overtagging of `⨆` in `ℕ`).
 #well_defined_obligations erdos_1084.variants.easy_upper_d2
 prove_well_defined erdos_1084.variants.easy_upper_d2
 
@@ -74,6 +78,7 @@ prove_well_defined erdos_1084.variants.easy_upper_d2
 theorem erdos_1084.variants.upper_d2 : ∃ c > (0 : ℝ), ∀ n > 0, f 2 n < 3 * n - c * sqrt n := by
   sorry
 
+-- junk, benign: as `erdos_1084.variants.upper_d1` (overtagging of `⨆` in `ℕ`).
 #well_defined_obligations erdos_1084.variants.upper_d2
 prove_well_defined erdos_1084.variants.upper_d2
 
@@ -86,6 +91,7 @@ Note: in [Er75f] is read $9n^2 + 6n$, but this seems to be a typo.
 theorem erdos_1084.variants.triangular_optimal_d2 : f 2 (3 * n ^ 2 + 3 * n + 1) = 9 * n ^ 2 + 3 * n := by
   sorry
 
+-- junk, benign: as `erdos_1084.variants.upper_d1` (overtagging of `⨆` in `ℕ`).
 #well_defined_obligations erdos_1084.variants.triangular_optimal_d2
 prove_well_defined erdos_1084.variants.triangular_optimal_d2
 

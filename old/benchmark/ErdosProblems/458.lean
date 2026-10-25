@@ -51,6 +51,9 @@ theorem erdos_458 :
     sorry
 
 #well_defined_obligations erdos_458
-prove_well_defined erdos_458
+prove_well_defined erdos_458 by
+  -- sorry: `Prime` here is `_root_.Prime`, which on `ℕ` is `Nat.Prime` (`Nat.prime_iff`): the set is
+  -- infinite (`encard = ⊤`) and `nth Prime (k + 1) ≥ 2`.
+  all_goals sorry
 
 end Erdos458

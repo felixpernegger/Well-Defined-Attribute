@@ -302,7 +302,7 @@ def run(suite, args):
         (logs / f"{n}.log").write_text(log, encoding="utf-8")
         errors = re.findall(r"^\S+:\d+:\d+: error(?:\([^)]*\))?: (.*)$", log, re.M)
         wd = [e for e in errors if e.startswith("could not prove that")]
-        sorries = len(re.findall(r"^\s*-- sorry:", (out / f"{n}.lean").read_text(), re.M))
+        sorries = len(re.findall(r"^[\s·]*-- sorry:", (out / f"{n}.lean").read_text(), re.M))
         if log == "timeout":
             st = "timeout"
         elif len(errors) > len(wd):
@@ -364,18 +364,18 @@ def guarded(goal):
     return any(" : " in l and REL_RE.search(l.split(" : ", 1)[1]) for l in ctx)
 
 
-ASYMPTOTIC_RE = re.compile(r"atTop|Tendsto|=O\[|=o\[|~\[|=Θ\[|limsup|liminf|∀ᶠ|∃ᶠ|density|Density")
+ASYMPTOTIC_RE = re.compile(r"atTop|Tendsto|=O\[|=o\[|~\[|=Θ\[|≪|≫|limsup|liminf|∀ᶠ|∃ᶠ|density|Density")
 
 
 def asymptotic(path):
-    """For each main statement of a benchmark file (by the last component of its name), whether
-    its statement is asymptotic: junk at finitely many values cannot matter there."""
+    """For each theorem of a benchmark file (by its name as written), whether its statement is
+    asymptotic: junk at finitely many values cannot matter there."""
     lines = path.read_text(encoding="utf-8").splitlines()
     out = {}
     for i, k, n, _ in decls(lines):
         if k in ("theorem", "lemma"):
             text = "\n".join(lines[i:decl_end(lines, i)]).split(":=", 1)[0]
-            out[n.split(".")[-1]] = bool(ASYMPTOTIC_RE.search(text))
+            out[n] = bool(ASYMPTOTIC_RE.search(text))
     return out
 
 
@@ -425,10 +425,10 @@ def buckets(suite, args):
             verdicts = [("?", "")] * len(goals)
         for (thm, goal), (v, _) in zip(goals, verdicts):
             tgt = " ".join(goal.split("⊢", 1)[-1].split())
+            a = asym.get(thm, next((v for k, v in asym.items() if k.endswith("." + thm)
+                                    or thm.endswith("." + k)), False))
             rows.append("\t".join([n, thm, kind_of(goal), str(guarded(goal)).lower(),
-                                   str(asym.get(thm.split(".")[-1], False)).lower()
-                                   if thm.split(".")[-1] in asym else
-                                   str(any(asym.values())).lower(), v, tgt[:200]]))
+                                   str(a).lower(), v, tgt[:200]]))
     (suite.out / "triage.tsv").write_text("\n".join(rows) + "\n", encoding="utf-8")
     print(len(rows) - 1, "unsolved obligations")
 
