@@ -4,9 +4,9 @@
 The tags that can first be stated in the Mathlib module `Mathlib.M` live in the mirror module
 `WellDefinedMathlib.Mathlib.M` (file `old/WellDefinedMathlib/Mathlib/M.lean`), which imports
 `Mathlib.M`, `WellDefinedMathlib.Core` and the mirrors of the nearest mirrored ancestors of
-`Mathlib.M`. Only modules with tags are mirrored. The vendored `FormalConjecturesForMathlib`
-(`vendor/`) is mirrored the same way, under `WellDefinedMathlib.FormalConjecturesForMathlib`, and
-so are the core libraries `Init` and `Std` (`WellDefinedMathlib.Init.Data.List.Basic`, …); a mirror
+`Mathlib.M`. Only modules with tags are mirrored. The vendored libraries (`vendor/`:
+`FormalConjecturesForMathlib`, `LiveLeanTriathlonSorry`) are mirrored the same way, under
+`WellDefinedMathlib.FormalConjecturesForMathlib` and so on, and so are the core libraries `Init` and `Std` (`WellDefinedMathlib.Init.Data.List.Basic`, …); a mirror
 of a core module imports `WellDefinedOld` instead of `WellDefinedMathlib.Core`. Tags of
 declarations from outside these live in `WellDefinedMathlib.Core`, whose import block (the mirrors
 of the core modules) is generated and whose rest is hand-written. `#well_defined_home` prints where
@@ -84,11 +84,13 @@ CORE_SOURCES = toolchain_sources()
 SOURCES = {
     "Mathlib": REPO / ".lake" / "packages" / "mathlib",
     "FormalConjecturesForMathlib": REPO / "vendor",
+    "LiveLeanTriathlonSorry": REPO / "vendor",
     "Init": CORE_SOURCES,
     "Std": CORE_SOURCES,
 }
 CORE_ROOTS = ("Init", "Std")
-VENDORED = "FormalConjecturesForMathlib"
+VENDORED = "FormalConjecturesForMathlib"  # the one whose statements `usage` and `plan` count
+VENDORED_LIBS = (VENDORED, "LiveLeanTriathlonSorry")
 DUMP_FILE = REPO / ".lake" / "wd_mirror.json"
 CORE_DUMP_FILE = REPO / ".lake" / "wd_mirror_core.json"
 DUMP_SCRIPT = OLD / "scripts" / "MirrorDump.lean"
@@ -160,10 +162,10 @@ def is_mirrorable(mod):
     return path is not None and path.exists()
 
 
-def vendored_modules():
-    src = SOURCES[VENDORED]
+def vendored_modules(lib):
+    src = SOURCES[lib]
     return [".".join(p.relative_to(src).with_suffix("").parts)
-            for p in sorted((src / VENDORED).rglob("*.lean"))] + [VENDORED]
+            for p in sorted((src / lib).rglob("*.lean"))] + [lib]
 
 
 def mirrored_modules():
@@ -472,12 +474,12 @@ def stale_targets(target):
     return {unquote(m) for m in STALE_RE.findall(r.stdout + r.stderr)}
 
 
-def build_vendored(graph):
-    """Build the vendored library one module at a time. Returns the modules that failed."""
+def build_vendored(graph, lib):
+    """Build the vendored library `lib` one module at a time. Returns the modules that failed."""
     failed = set()
-    if up_to_date(VENDORED):
+    if up_to_date(lib):
         return failed
-    mods = vendored_modules()
+    mods = vendored_modules(lib)
     for mod in sorted(mods, key=lambda m: len([a for a in mods if a in graph.ancestors(m)])):
         if any(a in failed for a in graph.direct_imports(mod)):
             failed.add(mod)
@@ -498,9 +500,10 @@ def build(graph, mods, core_only=False):
     failed = set()
     root = CORE if core_only else "WellDefinedMathlib"
     if not core_only:
-        failed = build_vendored(graph)
-        if failed:
-            sys.exit(f"{VENDORED} does not build: " + ", ".join(sorted(failed)))
+        for lib in VENDORED_LIBS:
+            failed = build_vendored(graph, lib)
+            if failed:
+                sys.exit(f"{lib} does not build: " + ", ".join(sorted(failed)))
     r = run(["lake", "build", LIBRARY])
     if r.returncode != 0:
         print(r.stdout[-4000:] + r.stderr[-2000:])
