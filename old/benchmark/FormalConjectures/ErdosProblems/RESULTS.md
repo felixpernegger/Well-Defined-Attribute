@@ -47,9 +47,12 @@ checked in Lean.
 The sample of the other non-asymptotic failures (40 theorems) found 19 statements whose
 obligations are true but missed by the discharger (13 now proved, 6 with a `sorry`), 11 benign
 junk instances, 4 intended truncations, 2 self-guarding and 2 self-refuting ones, one overtagging
-and one degenerate case, and no misformalization. Asymptotic statements were not triaged: their
-failures are, as far as sampled, junk at finitely many arguments (`↑n ≠ 0`, `log n ≠ 0` at small
-`n`), which a limit cannot see.
+and one degenerate case, and no misformalization. Asymptotic statements were neither triaged nor
+sampled. "Asymptotic" is a syntactic label (`benchmark.py buckets`): the statement's text contains
+`atTop`, `Tendsto`, `=O`, `≪`, `limsup`, `∀ᶠ` or "density"; it is not checked that the failing
+obligations lie inside the limit. Of the 647, only 135 fail solely on obligations of the shape
+`≠ 0`, `0 < …`, `≤` (typically junk at small `n`, which a limit cannot see); 405 have an obligation
+behind a local definition, not inspected.
 
 ## Typical benign junk
 
@@ -66,9 +69,10 @@ failures are, as far as sampled, junk at finitely many arguments (`↑n ≠ 0`, 
 1. **Context pruning drops instance binders** (seen in LeanTriathlon): obligations lost
    `[Fintype V]`, which finiteness proofs need. All Erdős files set
    `well_defined.pruneContext false`.
-2. **Asymptotic contexts.** Most failures (647 of the untriaged) are obligations inside
-   `Tendsto … atTop`, `=O[atTop]`, `≪`, `limsup`, `∀ᶠ`: the checker demands them for all
-   arguments, where only eventual ones matter. Likewise a function passed as an argument must be
+2. **Asymptotic contexts.** 647 of the untriaged failures are in statements containing
+   `Tendsto … atTop`, `=O[atTop]`, `≪`, `limsup`, `∀ᶠ` (syntactic label, see above). Where the
+   failing obligation is inside such a limit, the checker demands it for all arguments, where only
+   eventual ones matter. Likewise a function passed as an argument must be
    well defined everywhere, even if only its behaviour along `atTop` is used (5,
    `limitPointSet`). Eventual obligations would remove most of this noise.
 3. **Overtagging fixed: complete lattices.** `sSup`, `sInf`, `iSup`, `iInf`, `limsup`, `liminf` were
