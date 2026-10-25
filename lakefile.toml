@@ -66,3 +66,9 @@ leanOptions = { autoImplicit = false, weak.linter.mathlibStandardSet = false }
 name = "WellDefinedBenchmark"
 srcDir = "old"
 roots = ["WellDefinedBenchmark"]
+
+# Vendored from formal-conjectures (see `vendor/README.md`): `answer(…)` and the attributes.
+[[lean_lib]]
+name = "FormalConjecturesUtil"
+srcDir = "vendor"
+leanOptions = { autoImplicit = false, weak.linter.mathlibStandardSet = false }

@@ -11,6 +11,13 @@ Module names are unchanged. Changes made to compile against Mathlib v4.35.0-rc2 
 Well-definedness tags for these declarations live in the mirror
 `old/WellDefinedMathlib/FormalConjecturesForMathlib/` (see `old/scripts/mirror.py`).
 
+`FormalConjecturesUtil/` and `FormalConjecturesUtil.lean` (the `answer(…)` elaborator and the
+`category`/`AMS` attributes that the problem files use) are copied from the same repository at
+commit `12eb5ac3` (the `v4.34` bump), for the Erdős benchmark (`old/benchmark/ErdosProblems/`). They
+build unchanged against Mathlib v4.35.0-rc2. Not vendored: `FormalConjecturesUtil/Linters/`
+(development tooling); the root imports `FormalConjecturesUtil.Attributes.Basic` in their place
+(`-- WellDefined:`).
+
 # Vendored: `LiveLeanTriathlonSorry` (support layer only)
 
 `LiveLeanTriathlonSorry/Mathlib/`, `LiveLeanTriathlonSorry/Util/` and a root
