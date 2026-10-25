@@ -55,10 +55,11 @@ truncations, 19 self-refuting, 2 self-guarding, 2 overtagging, and the three new
 triaged nor sampled. "Asymptotic" is a syntactic label (`benchmark.py buckets`): the statement's
 text before `:=` contains `atTop`, `Tendsto`, `=O`, `≪`, `limsup`, `∀ᶠ` or "density"; it is not
 checked that the failing obligations lie inside the limit. It misses limits inside definitions
-(785, 945, 1026, 1145; also 5, 61, 160 have junk only under `atTop`), and, a bug of
-`asymptotic()`, limits after a `:=` inside the statement: it cuts the text at the first `:=`, which
-may be a named argument `(T := 1)` (996) or a `let` (1002 `kesten`, 392, 416, 507). These were
-triaged as non-asymptotic. Of the 647, only 135 fail solely on obligations of the shape
+(785, 945, 1026, 1145; also 5, 61 have junk only under `atTop`). A bug of `asymptotic()`, now
+fixed, cut the statement at its first `:=`, which may be a named argument `(T := 1)` or a `let`, and
+ignored `type_of%`: 15 failing statements (16, 160, 392, 416 ×3, 507 ×2, 538, 857, 996 ×2, 1002,
+1063, 1139) were labelled non-asymptotic and are triaged anyway. 25 of the 243 triaged statements
+are asymptotic. Of the 647, only 135 fail solely on obligations of the shape
 `≠ 0`, `0 < …`, `≤` (typically junk at small `n`, which a limit cannot see); 405 have an obligation
 behind a local definition, not inspected.
 

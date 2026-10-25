@@ -383,17 +383,36 @@ def guarded(goal):
 
 
 ASYMPTOTIC_RE = re.compile(r"atTop|Tendsto|=O\[|=o\[|~\[|=Θ\[|≪|≫|limsup|liminf|∀ᶠ|∃ᶠ|density|Density")
+PROOF_RE = re.compile(r":=\s*(?:by|sorry)\b")
+
+
+def statement(text):
+    """The text of a declaration up to its proof: the first `:= by` / `:= sorry` outside
+    brackets. A plain first `:=` would stop at a named argument `(T := 1)` or a `let`."""
+    depth = 0
+    for i, ch in enumerate(text):
+        if ch in "([{⟨⦃":
+            depth += 1
+        elif ch in ")]}⟩⦄":
+            depth -= 1
+        elif depth == 0 and PROOF_RE.match(text, i):
+            return text[:i]
+    return text
 
 
 def asymptotic(path):
     """For each theorem of a benchmark file (by its name as written), whether its statement is
-    asymptotic: junk at finitely many values cannot matter there."""
+    asymptotic: junk at finitely many values cannot matter there. A statement `type_of% X` is
+    asymptotic if the theorem `X` of the same file is."""
     lines = path.read_text(encoding="utf-8").splitlines()
-    out = {}
+    out, refs = {}, {}
     for i, k, n, _ in decls(lines):
         if k in ("theorem", "lemma"):
-            text = "\n".join(lines[i:decl_end(lines, i)]).split(":=", 1)[0]
+            text = statement("\n".join(lines[i:decl_end(lines, i)]))
             out[n] = bool(ASYMPTOTIC_RE.search(text))
+            refs[n] = re.findall(r"type_of%\s*@?([^\s()]+)", text)
+    for n in out:  # theorems only refer to earlier ones, so one pass in order suffices
+        out[n] = out[n] or any(out.get(r, False) for r in refs[n])
     return out
 
 
