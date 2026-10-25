@@ -71,10 +71,9 @@ theorem erdos_974 {n : ℕ} [NeZero n] (z : Fin n → ℂ) (hz : z 0 = 1)
 
 #well_defined_obligations erdos_974
 prove_well_defined erdos_974 by
-  · exact Nat.pos_of_ne_zero (NeZero.ne n)
-  · wd_unfold
-    exact ⟨fun _ _ c => Complex.normSq_nonneg c, fun _ he _ _ _ _ => even_iff_two_dvd.mp he,
-      fun _ _ _ _ _ _ => two_ne_zero⟩
+  wd_unfold
+  exact ⟨fun _ _ c => Complex.normSq_nonneg c, fun _ he _ _ _ _ => even_iff_two_dvd.mp he,
+    fun _ _ _ _ _ _ => two_ne_zero⟩
 
 /--
 Erdős speculates that this may be true if there are two distinct $(n-1)$-tuples of consecutive

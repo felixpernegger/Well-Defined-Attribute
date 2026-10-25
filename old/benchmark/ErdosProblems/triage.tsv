@@ -102,12 +102,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 1047	erdos_1047.variants.pommerenke	ne_zero	true	true	?	↑k ≠ 0
 1047	erdos_1047.variants.pommerenke	ne_zero	true	true	?	↑k ≠ 0
 1047	erdos_1047.variants.pommerenke	finite	true	true	?	(componentsIn (sublevelSet (X ^ k * (X - C ↑a)) 1)).Finite
-1048	erdos_1048	ne_zero	true	false	?	f ≠ 0
 1048	erdos_1048.variants.pommerenke_ncard_components	finite	true	false	?	{C | ∃ z ∈ levelSet f, C = connectedComponentIn (levelSet f) z}.Finite
-1048	erdos_1048.variants.r_le_one	ne_zero	true	false	?	f ≠ 0
-1048	erdos_1048.variants.diam_ge_two	ne_zero	true	false	?	f ≠ 0
-1048	erdos_1048.variants.diam_gt_inv_r	ne_zero	true	false	?	f ≠ 0
-1048	erdos_1048.variants.diam_gt_two_sub_sq	ne_zero	true	false	?	f ≠ 0
 1048	erdos_1048.variants.diam_gt_two_sub_sq	pos	true	false	?	0 ≤ 2 - r ^ 2
 1048	erdos_1048.variants.diam_gt_two_sub_sq	def	true	false	?	levelSet.WellDefinedAt f
 1049	lambert_series_eq_num_divisor_sum	ne_zero	false	false	?	↑t ^ ↑n - 1 ≠ 0
@@ -309,14 +304,12 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 1148	erdos_1148	def	false	true	?	Erdos1148Prop.WellDefinedAt n well-definedness obligations of 'erdos_1148.variants.lower_bound': ✗ Erdos1148Prop.WellDefinedAt 6563
 1148	erdos_1148.variants.lower_bound	def	false	false	?	Erdos1148Prop.WellDefinedAt 6563
 1148	erdos_1148.variants.weaker	def	false	false	?	erdos_1148_weaker_prop.WellDefinedAt n
-115	erdos_115	ne_zero	true	true	?	p ≠ 0
 1150	erdos_1150	ne_zero	true	true	?	P ≠ 0
 1150	erdos_1150	ne_zero	true	true	?	P ≠ 0
 1150	erdos_1150	bdd	true	true	?	BddAbove (Set.range fun z ↦ ‖Polynomial.eval (↑z) P‖) well-definedness obligations of 'erdos_1150.variants.parseval_lower_bound': ✗ ∀ (P : ℂ[X]) (n i : ℕ), P ≠ 0 ✗ ∀ (P : ℂ[X]) (n : ℕ), (∀ i ≤ P.natDe
 1150	erdos_1150.variants.parseval_lower_bound	ne_zero	false	false	?	P ≠ 0
 1150	erdos_1150.variants.parseval_lower_bound	ne_zero	true	false	?	P ≠ 0
 1150	erdos_1150.variants.parseval_lower_bound	bdd	true	false	?	BddAbove (Set.range fun z ↦ ‖Polynomial.eval (↑z) P‖)
-116	erdos_116.variants.log	ne_zero	true	false	?	Real.log ↑n ≠ 0
 116	erdos_116.variants.upper	ne_zero	true	false	?	Real.log (Real.log ↑n) ≠ 0
 116	erdos_116.variants.upper	pos	true	false	?	0 ≤ C / Real.log (Real.log ↑n)
 1188	erdos_1188	def	false	true	?	coveringCount.WellDefinedAt x
@@ -468,7 +461,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 154	erdos_154	ne_zero	true	true	?	↑(#(A k + A k)) ≠ 0
 154	erdos_154.variants.lindstrom	ne_zero	true	true	?	√↑(N k) ≠ 0
 154	erdos_154.variants.lindstrom	ne_zero	true	true	?	√↑(N k) ≠ 0
-156	erdos_156	def	false	true	?	minMaximalSidonSet.WellDefinedAt N
+156	erdos_156.variants.ruzsa_upper_bound	pos	false	true	?	0 < ↑N
 158	erdos_158	pos	true	true	?	↑N = 0 → 0 ≤ -1 / 2
 158	erdos_158	limsup	true	true	?	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun N ↦ ↑(A ∩ Set.Iio N).ncard * ↑N ^ (-1 / 2)
 158	erdos_158	limsup	true	true	?	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun N ↦ ↑(A ∩ Set.Iio N).ncard * ↑N ^ (-1 / 2)
@@ -644,9 +637,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 247	erdos_247	other	true	true	?	↑(n k) = ⊤ ∨ ↑(n k) = ⊥ → ↑k.succ ≠ ⊤ ∧ ↑k.succ ≠ ⊥
 247	erdos_247	tsum	true	true	?	Summable fun k ↦ 1 / 2 ^ n k
 247	erdos_247.variants.strong_condition	tsum	true	true	?	Summable fun k ↦ 1 / 2 ^ n k
-249	erdos_249	tsum	false	false	?	Summable fun n ↦ ↑(φ n) / 2 ^ n
 250	erdos_250	ne_zero	false	false	?	n ≠ 0
-251	erdos_251	tsum	false	false	?	Summable fun n ↦ ↑(Nat.nth Nat.Prime n) / 2 ^ n
 252	erdos_252	def	true	false	?	erdos_252_sum.WellDefinedAt k
 252	erdos_252.variants.k_eq_zero	def	false	false	?	erdos_252_sum.WellDefinedAt 0
 252	erdos_252.variants.k_eq_one	def	false	false	?	erdos_252_sum.WellDefinedAt 1
@@ -691,8 +682,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 261	erdos_261.parts.i	def	true	false	?	Erdos261Prop.WellDefinedAt n
 261	erdos_261.variants.le_10000	def	true	false	?	Erdos261Prop.WellDefinedAt n
 261	erdos_261.parts.ii	def	true	false	?	Erdos261Prop.WellDefinedAt n
-261	erdos_261.parts.iii	def	true	false	?	Erdos261InfiniteRepresentation.WellDefinedAt x a
-261	erdos_261.variants.two_representations	def	true	false	?	Erdos261InfiniteRepresentation.WellDefinedAt x a
 263	erdos_263.parts.i	def	false	false	?	IsIrrationalitySequence.WellDefinedAt fun n ↦ 2 ^ 2 ^ n
 263	erdos_263.parts.ii	def	true	true	?	IsIrrationalitySequence.WellDefinedAt a
 263	erdos_263.parts.ii	ne_zero	true	true	?	↑n ≠ 0
@@ -720,12 +709,8 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 266	erdos_266	ne_zero	true	false	?	↑(a x✝) ≠ 0
 266	erdos_266	tsum	true	false	?	Summable fun n ↦ 1 / (↑(a n) + ↑t)
 266	erdos_266.variants.all_rationals	ne_zero	true	false	?	↑(a n) + ↑t ≠ 0
-267	erdos_267	ne_zero	true	false	?	↑(n k) ≠ 0
-267	erdos_267	ne_zero	true	false	?	↑(Nat.fib (n k)) ≠ 0
-267	erdos_267	tsum	true	false	?	Summable fun k ↦ 1 / ↑(Nat.fib (n k))
 267	erdos_267.variants.generalisation_ratio_limit_to_infinity	ne_zero	true	true	?	↑(Nat.fib (n k)) ≠ 0
 267	erdos_267.variants.generalisation_ratio_limit_to_infinity	tsum	true	true	?	Summable fun k ↦ 1 / ↑(Nat.fib (n k))
-267	erdos_267.variants.specialization_pow_two	tsum	false	false	?	Summable fun k ↦ 1 / ↑(Nat.fib (2 ^ k))
 267	erdos_267.variants.fibonacci_inverse_sum	ne_zero	false	false	?	↑(Nat.fib k) ≠ 0
 267	erdos_267.variants.fibonacci_inverse_sum	tsum	false	false	?	Summable fun k ↦ 1 / ↑(Nat.fib k)
 268	erdos_268	ne_zero	true	false	?	↑↑n ≠ 0
@@ -743,8 +728,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 272	erdos_272.variants.szabo	def	false	true	?	maxArithInterCard.WellDefinedAt N
 272	erdos_272.variants.szabo	pos	false	true	?	0 < ↑N
 272	erdos_272.variants.szabo_strong	def	false	true	?	maxArithInterCard.WellDefinedAt N
-274	herzog_schonheim	other	true	false	?	(P.parts i).FiniteIndex
-274	herzog_schonheim	other	true	false	?	(P.parts j).FiniteIndex
 277	erdos_277	ne_zero	false	false	?	n ≠ 0
 280	erdos_280	ne_zero	true	true	?	↑k ≠ 0
 282	greedyUnitFractionRem	nonempty	true	false	?	{n | n ∈ A ∧ 1 / x ≤ ↑n}.Nonempty
@@ -876,19 +859,11 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 315	erdos_315	limsup	true	true	?	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun i ↦ ↑(a i) ^ (1 / 2) ^ (i + 1)
 315	erdos_315	limsup	true	true	?	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun i ↦ ↑(a i) ^ (1 / 2) ^ (i + 1)
 315	erdos_315	def	true	true	?	c₀.WellDefinedAt
-316	erdos_316	ne_zero	true	false	?	∀ x ∈ A₁, ↑x ≠ 0
-316	erdos_316	ne_zero	true	false	?	∀ x ∈ A₂, ↑x ≠ 0 well-definedness obligations of 'erdos_316.variants.multiset': ✗ ∀ (A : Multiset ℕ), 0 ∉ A → 1 ∉ A → ∀ (x : ℚ), x ≠ 0 ✗ ∀ (A : Multiset ℕ), 0 ∉ A → 1 ∉ A → (Multiset.map (fun x ↦ 1 / 
 316	erdos_316.variants.multiset	ne_zero	true	false	?	x✝ ≠ 0
 316	erdos_316.variants.multiset	ne_zero	true	false	?	x✝ ≠ 0
 316	erdos_316.variants.multiset	ne_zero	true	false	?	x✝ ≠ 0
 316	erdos_316.variants.generalized	ne_zero	true	false	?	∀ x ∈ p, ↑x ≠ 0
-318	erdos_318.variants.univ	def	false	false	?	P₁.WellDefinedAt univ
-318	erdos_318.variants.odd	def	false	false	?	P₁.WellDefinedAt {n | Odd n}
 318	erdos_318.variants.contain_single_even	finite	true	false	?	{n | n ∈ A \ {0} ∧ Even n}.Finite
-318	erdos_318.variants.contain_single_even	def	true	false	?	P₁.WellDefinedAt A
-318	erdos_318.parts.i	def	true	true	?	P₁.WellDefinedAt A
-318	erdos_318.variants.infinite_AP	def	true	false	?	P₁.WellDefinedAt A
-318	erdos_318.parts.ii	def	false	false	?	P₁.WellDefinedAt ({n | IsSquare n} \ {1})
 319	erdos_319	ne_zero	true	false	?	∀ x ∈ A, ↑x ≠ 0
 319	erdos_319	ne_zero	true	false	?	∀ x ∈ A', ↑x ≠ 0
 319	erdos_319.variants.isTheta	ne_zero	true	true	?	∀ x ∈ A, ↑x ≠ 0
@@ -1080,7 +1055,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 377	erdos_377.variants.ub	pos	true	true	?	0 < ↑n
 377	erdos_377.variants.ub	pos	true	true	?	0 < Real.log ↑n
 379	erdos_379	def	false	true	?	S.WellDefinedAt n
-383	erdos_383	le	true	false	?	1 < ∏ i ∈ Finset.Icc 0 k, (p ^ 2 + i)
 385	erdos_385.parts.i	def	false	true	?	F.WellDefinedAt n
 385	erdos_385.parts.ii	def	false	true	?	F.WellDefinedAt n
 385	erdos_385.parts.ii	le	false	true	?	n ≤ F n
@@ -1174,8 +1148,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 413	erdos_413.variants.bigOmega	ne_zero	false	false	?	m ≠ 0
 413	erdos_413.variants.bigOmega_largest_barrier_lt_100k	ne_zero	true	false	?	m ≠ 0
 413	erdos_413.parts.ii	ne_zero	true	false	?	n ≠ 0
-414	erdos_414	def	true	false	?	∀ i_1 < i, (∀ y ∈ ∅, h.WellDefinedAt y) ∧ h.WellDefinedAt (WellDefined.rawIterate h i_1 m)
-414	erdos_414	def	true	false	?	∀ i < j, (∀ y ∈ ∅, h.WellDefinedAt y) ∧ h.WellDefinedAt (WellDefined.rawIterate h i n)
 416	erdos_416.parts.i	def	false	true	?	V.WellDefinedAt (2 * x)
 416	erdos_416.parts.i	def	false	true	?	V.WellDefinedAt x
 416	erdos_416.parts.i	ne_zero	false	true	?	V x ≠ 0
@@ -1220,10 +1192,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 423	erdos_423.variants.lower_bound	pos	true	true	?	0 < ↑n
 423	erdos_423.variants.lower_bound	pos	true	true	?	0 < Real.log ↑n
 424	sequenceSet	def	true	false	?	nextGeneration.WellDefinedAt (sequenceSet n)
-427	erdos_427.variants.shiu	def	false	false	?	ShiuTheorem.WellDefinedAt
-427	erdos_427	def	false	false	?	erdos427.WellDefinedAt
-427	erdos_427.variants.of_shiu	def	false	false	?	ShiuTheorem.WellDefinedAt
-427	erdos_427.variants.of_shiu	def	false	false	?	erdos427.WellDefinedAt
 428	erdos_428	def	true	true	?	primeDensityRatio.WellDefinedAt A n
 428	erdos_428	limsup	true	true	?	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun n ↦ primeDensityRatio A n
 428	erdos_428	limsup	true	true	?	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun n ↦ primeDensityRatio A n
@@ -1293,7 +1261,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 45	erdos_45	ne_zero	true	false	?	n ≠ 0
 45	erdos_45	ne_zero	true	false	?	n ≠ 0
 452	erdos_452	def	false	false	?	largeOmegaIntervalLength.WellDefinedAt x
-453	erdos_453	def	false	false	?	EventuallyHasPrimeWitness.WellDefinedAt
 454	erdos_454	def	false	true	?	f.WellDefinedAt n
 454	erdos_454	le	false	true	?	↑n < (Set.ofPred Prime).encard
 454	erdos_454	le	false	true	?	2 * ↑(Nat.nth Prime n) ≤ ↑(f n)
@@ -1335,7 +1302,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 457	erdos_457.variants.one_sub	def	true	true	?	q.WellDefinedAt n (Real.log ↑n)
 459	erdos_459	def	true	false	?	f.WellDefinedAt u
 459	erdos_459	def	true	false	?	f.WellDefinedAt u
-459	erdos_459.variants.upper_tight	def	true	false	?	f.WellDefinedAt p
 46	erdos_46	ne_zero	true	false	?	∀ x ∈ S, ↑x ≠ 0
 46	erdos_46.variants.infinitely_many_disjoint	ne_zero	true	false	?	∀ x ∈ S i, ↑x ≠ 0
 46	erdos_46.variants.positive_rat	ne_zero	true	false	?	∀ x ∈ S, ↑x ≠ 0
@@ -1399,9 +1365,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 503	erdos_503.variants.lower_bound	nonempty	false	false	?	{x | ∃ A, ∃ (_ : A.IsIsosceles), A.ncard = x}.Nonempty
 503	erdos_503.variants.lower_bound	bdd	false	false	?	BddAbove {x | ∃ A, ∃ (_ : A.IsIsosceles), A.ncard = x}
 506	erdos_506	def	true	false	?	numCircles.WellDefinedAt ↑P
-506	erdos_506.variants.large_n	def	true	false	?	numCircles.WellDefinedAt ↑P
-506	erdos_506.variants.large_n	other	true	false	?	2 ∣ n - 1
-506	erdos_506.variants.large_n	le	true	false	?	(n - 1) / 2 ≤ (n - 1).choose 2 + 1
 506	erdos_506.variants.small_n	def	true	false	?	numCircles.WellDefinedAt ↑P
 506	erdos_506.variants.segre_n_eq_eight	def	true	false	?	numCircles.WellDefinedAt ↑P
 507	erdos_507.equivalent	def	false	true	?	α.WellDefinedAt n
@@ -1529,7 +1492,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 600	erdos_600.parts.ii	ne_zero	true	true	?	↑(eFunction n r) ≠ 0
 600	erdos_600.variants.ruzsa_szemeredi_upper_bound	def	false	true	?	eFunction.WellDefinedAt n r
 609	erdos_609	def	false	true	?	f.WellDefinedAt n
-61	erdos_61	def	true	false	?	IsErdosHajnalLowerBound.WellDefinedAt H fun n ↦ ↑n ^ c
 61	erdos_61.variants.erha89	pos	true	false	?	0 < ↑n
 61	erdos_61.variants.erha89	def	true	false	?	IsErdosHajnalLowerBound.WellDefinedAt H fun n ↦ rexp (c * √(log ↑n))
 61	erdos_61.variants.bnss23	pos	true	false	?	0 < ↑n
@@ -1558,7 +1520,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 624	erdos_624	pos	false	true	?	0 < ↑n
 639	erdos_639	other	true	true	?	4 ∣ n ^ 2
 64	erdos_64	nonempty	true	false	?	Nonempty V
-646	erdos_646	other	true	false	?	p ≠ 1
 647	erdos_647	ne_zero	true	false	?	↑m ≠ 0
 647	erdos_647	bdd	true	false	?	Nonempty (Fin n) well-definedness obligations of 'erdos_647.variants.twenty_four': ✗ ∀ (m : Fin 24), ↑m ≠ 0 ✓ Nonempty (Fin 24) ✓ BddAbove (Set.range fun m ↦ ↑m + (σ 0) ↑m)
 647	erdos_647.variants.twenty_four	ne_zero	true	false	?	↑m ≠ 0
@@ -1618,14 +1579,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 683	erdos_683.variant.erdos_log	def	true	false	?	P.WellDefinedAt n k
 683	erdos_683.variant.exp_sqrt	other	true	false	?	2 ∣ n
 683	erdos_683.variant.exp_sqrt	def	true	false	?	P.WellDefinedAt n k
-686	erdos_686	ne_zero	true	false	?	↑(∏ i ∈ Finset.Icc 1 k, (n + i)) ≠ 0
-686	erdos_686.variants.square	ne_zero	true	false	?	↑(∏ i ∈ Finset.Icc 1 k, (n + i)) ≠ 0
-686	erdos_686.variants.four	ne_zero	true	false	?	↑(∏ i ∈ Finset.Icc 1 k, (n + i)) ≠ 0 well-definedness obligations of 'erdos_686.variants.four_two': ✓ ∀ (n m : ℕ), m ≥ n + 2 → ∀ x ∈ Finset.Icc 1 2, True ✗ ∀ (n m : ℕ), m ≥ n + 2 → ↑(∏ i ∈ Finset.Icc 
-686	erdos_686.variants.four_two	ne_zero	true	false	?	↑(∏ i ∈ Finset.Icc 1 2, (n + i)) ≠ 0
-686	erdos_686.variants.four_three	ne_zero	true	false	?	↑(∏ i ∈ Finset.Icc 1 3, (n + i)) ≠ 0 well-definedness obligations of 'erdos_686.variants.nine': ✓ ∀ k ≥ 2, ∀ (n m : ℕ), m ≥ n + k → ∀ x ∈ Finset.Icc 1 k, True ✗ ∀ k ≥ 2, ∀ (n m : ℕ), m ≥ n + k → ↑(∏ i
-686	erdos_686.variants.nine	ne_zero	true	false	?	↑(∏ i ∈ Finset.Icc 1 k, (n + i)) ≠ 0
-686	erdos_686.variants.twenty_five	ne_zero	true	false	?	↑(∏ i ∈ Finset.Icc 1 k, (n + i)) ≠ 0 well-definedness obligations of 'erdos_686.variants.non_square': ✓ ∀ N ≥ 2, ¬IsSquare N → ∀ k ≥ 2, ∀ (n m : ℕ), m ≥ n + k → ∀ x ∈ Finset.Icc 1 k, True ✗ ∀ N ≥ 2, ¬
-686	erdos_686.variants.non_square	ne_zero	true	false	?	↑(∏ i ∈ Finset.Icc 1 k, (n + i)) ≠ 0
 688	erdos_688.parts.i	def	false	true	?	epsilonFunction.WellDefinedAt n
 688	erdos_688.parts.ii	def	false	true	?	epsilonFunction.WellDefinedAt n
 688	erdos_688.variants.lglglg_over_lglg_is_big_o	pos	false	true	?	0 < ↑n
@@ -1686,9 +1639,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 726	erdos_726.variants.mertens_estimate	pos	false	true	?	0 < ↑n
 726	erdos_726.variants.mertens_estimate	pos	false	true	?	0 < Real.log ↑n
 728	erdos_728	le	true	true	?	n ≤ a + b
-730	erdos_730	def	false	false	?	S.WellDefinedAt well-definedness obligations of 'erdos_730.variants.explicit_pairs': ✗ S.WellDefinedAt
-730	erdos_730.variants.explicit_pairs	def	false	false	?	S.WellDefinedAt well-definedness obligations of 'erdos_730.variants.delta_ne_one': ✗ ∀ (n m : ℕ), S.WellDefinedAt
-730	erdos_730.variants.delta_ne_one	def	false	false	?	S.WellDefinedAt
 74	erdos_74	def	true	true	?	SimpleGraph.maxSubgraphEdgeDistToBipartite.WellDefinedAt G n
 74	erdos_74.variants.sqrt	def	true	false	?	SimpleGraph.maxSubgraphEdgeDistToBipartite.WellDefinedAt G n
 742	erdos_742	def	true	false	?	IsDiameter2Critical.WellDefinedAt G
@@ -2251,12 +2201,8 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 97	erdos_97.variants.three_unit_distance_cut_min	nonempty	false	false	?	{n | ∃ V A B, n = V.card ∧ ConvexIndep ↑V ∧ A.Nonempty ∧ B.Nonempty ∧ IsCut V A B ∧ HasNUnitDistancePointsOn 3 B A ∧ HasNUnitDistancePointsOn 3 A B}.Nonempty
 970	erdos_970	def	true	false	?	jacobsthalFunction.WellDefinedAt k
 971	erdos_971	def	true	true	?	∀ x ∈ Iio d, (x.Coprime d → leastCongruentPrime.WellDefinedAt x d) ∧ (x.Coprime d → 0 < ↑d)
-971	erdos_971.variants.infinite_sequence	def	true	false	?	∀ x ∈ Iio d, (x.Coprime d → leastCongruentPrime.WellDefinedAt x d) ∧ (x.Coprime d → 0 < ↑d)
 971	erdos_971.variants.many_small	def	true	true	?	∀ x ∈ Iio d, (x.Coprime d → leastCongruentPrime.WellDefinedAt x d) ∧ (x.Coprime d → 0 < ↑d)
 972	erdos_972	def	true	false	?	primeSet.WellDefinedAt α
-974	erdos_974	pos	true	false	?	0 < n
-974	erdos_974	def	true	false	?	IsTuranConfiguration.WellDefinedAt z
-974	erdos_974.variants.two_tuples	pos	true	false	?	0 < n
 974	erdos_974.variants.two_tuples	def	true	false	?	IsTuranConfiguration.WellDefinedAt z
 975	erdos_975	ne_zero	false	true	?	f ≠ 0
 975	erdos_975	def	true	true	?	Erdos975Sum.WellDefinedAt f x
@@ -2319,8 +2265,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 990	erdos_990.variants.erdos_turan	pos	true	false	?	0 ≤ ↑f.natDegree * Real.log (M f)
 990	erdos_990.variants.hayman	def	true	false	?	rootArgCount.WellDefinedAt f (Set.Icc α β)
 990	erdos_990.variants.hayman	ne_zero	true	false	?	f ≠ 0
-990	erdos_990.variants.counterexample	def	true	false	?	M.WellDefinedAt f
-990	erdos_990.variants.counterexample	ne_zero	true	false	?	f ≠ 0
 996	erdos_996	def	true	false	?	fourierPartial.WellDefinedAt f k a✝
 996	erdos_996	integral	true	false	?	AEStronglyMeasurable (↑↑f - fourierPartial f k) haarAddCircle
 996	erdos_996	other	true	false	?	eLpNorm (↑↑f - fourierPartial f k) 2 haarAddCircle ≠ ⊤

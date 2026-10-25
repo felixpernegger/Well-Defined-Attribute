@@ -30,10 +30,10 @@ problem	status	wd_failures	sorries	first_other_error
 1043	pass	0	0	
 1044	fail	4	0	
 1047	fail	1	5	
-1048	fail	5	0	
-1049	fail	1	0	
+1048	fail	2	0	
+1049	fail	1	2	
 105	pass	0	0	
-1050	pass	0	0	
+1050	sorry	0	4	
 1051	fail	2	0	
 1052	pass	0	0	
 1054	fail	5	0	
@@ -101,7 +101,7 @@ problem	status	wd_failures	sorries	first_other_error
 1145	fail	1	0	
 1146	pass	0	0	
 1148	fail	3	0	
-115	fail	1	0	
+115	pass	0	0	
 1150	fail	2	0	
 1159	pass	0	0	
 116	fail	1	0	
@@ -217,10 +217,10 @@ problem	status	wd_failures	sorries	first_other_error
 246	pass	0	0	
 247	fail	2	0	
 248	pass	0	0	
-249	fail	1	0	
+249	sorry	0	1	
 25	pass	0	0	
 250	fail	1	0	
-251	fail	1	0	
+251	sorry	0	1	
 252	fail	9	0	
 253	fail	1	0	
 254	fail	2	0	
@@ -233,7 +233,7 @@ problem	status	wd_failures	sorries	first_other_error
 263	fail	7	0	
 264	fail	5	0	
 266	fail	2	0	
-267	fail	4	0	
+267	fail	2	2	
 268	fail	1	0	
 269	fail	3	0	
 270	fail	4	0	
@@ -325,7 +325,7 @@ problem	status	wd_failures	sorries	first_other_error
 377	fail	5	0	
 379	fail	1	0	
 38	pass	0	0	
-383	fail	1	0	
+383	sorry	0	1	
 385	fail	3	0	
 386	fail	3	0	
 387	fail	2	0	
@@ -352,7 +352,7 @@ problem	status	wd_failures	sorries	first_other_error
 410	fail	1	0	
 412	fail	1	0	
 413	fail	5	0	
-414	fail	1	0	
+414	sorry	0	1	
 416	fail	6	0	
 417	fail	2	0	
 418	fail	1	0	
@@ -387,7 +387,7 @@ problem	status	wd_failures	sorries	first_other_error
 456	fail	7	0	
 457	fail	3	0	
 458	sorry	0	1	
-459	fail	2	0	
+459	fail	1	1	
 46	fail	3	0	
 462	fail	1	0	
 463	pass	0	0	
@@ -518,14 +518,14 @@ problem	status	wd_failures	sorries	first_other_error
 674	pass	0	0	
 677	pass	0	0	
 678	pass	0	0	
-68	sorry	0	1	
+68	sorry	0	2	
 680	fail	2	0	
 681	pass	0	0	
 683	fail	4	0	
-686	fail	7	0	
+686	pass	0	0	
 688	fail	3	0	
 689	pass	0	0	
-69	sorry	0	1	
+69	sorry	0	3	
 692	fail	1	0	
 694	fail	1	0	
 695	fail	2	0	
@@ -685,7 +685,7 @@ problem	status	wd_failures	sorries	first_other_error
 968	fail	5	0	
 97	fail	1	0	
 970	fail	1	0	
-971	fail	3	0	
+971	fail	2	1	
 972	fail	1	0	
 973	pass	0	0	
 974	fail	1	0	
@@ -698,6 +698,6 @@ problem	status	wd_failures	sorries	first_other_error
 986	fail	1	0	
 987	fail	8	0	
 99	fail	1	0	
-990	fail	4	0	
+990	fail	3	1	
 996	fail	2	0	
 997	pass	0	0	
