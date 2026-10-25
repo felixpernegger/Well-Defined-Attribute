@@ -13,7 +13,8 @@ Well-definedness tags for these declarations live in the mirror
 
 `FormalConjecturesUtil/` and `FormalConjecturesUtil.lean` (the `answer(…)` elaborator and the
 `category`/`AMS` attributes that the problem files use) are copied from the same repository at
-commit `12eb5ac3` (the `v4.34` bump), for the Erdős benchmark (`old/benchmark/ErdosProblems/`). They
+commit `12eb5ac3` (the `v4.34` bump), for the Erdős and Wikipedia benchmarks (`old/benchmark/ErdosProblems/`,
+`old/benchmark/Wikipedia/`). They
 build unchanged against Mathlib v4.35.0-rc2. Not vendored: `FormalConjecturesUtil/Linters/`
 (development tooling); the root imports `FormalConjecturesUtil.Attributes.Basic` in their place
 (`-- WellDefined:`).

@@ -1,0 +1,108 @@
+/-
+Copyright 2025 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+import FormalConjecturesUtil
+import WellDefinedBenchmark
+
+-- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.
+set_option well_defined.pruneContext false
+
+
+/-!
+# Infinite Regular Primes
+
+We define the notion of regular primes, which are prime numbers that are coprime with the
+cardinality of the class group of the `p`-th cyclotomic field. We also state that there are
+infinitely many regular primes.
+
+*Reference:* [Wikipedia](https://en.wikipedia.org/wiki/Regular_prime)
+-/
+
+/-! Mirrored from `FormalConjectures/Wikipedia/RegularPrimes.lean` (formal-conjectures) by
+`old/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`old/benchmark/README.md` for the source and the markers, and
+`old/benchmark/Wikipedia/RESULTS.md` for the triage. -/
+
+open scoped NumberField
+
+variable (p : ℕ)
+
+namespace RegularPrimes
+
+/-- A natural prime number `p` is regular if `p` is coprime with the order of the class group
+of the `p`-th cyclotomic field. -/
+@[well_defined for body]
+noncomputable def IsRegularPrime [Fact p.Prime] : Prop :=
+  p.Coprime <| Fintype.card <| ClassGroup (𝓞 <| CyclotomicField p ℚ)
+
+/-- The prime 37 is not a regular prime. -/
+@[category textbook, AMS 11]
+theorem not_isRegularPrime_37 : ¬ @IsRegularPrime 37 (by decide) := by
+  sorry
+
+#well_defined_obligations not_isRegularPrime_37
+prove_well_defined not_isRegularPrime_37
+
+/-- The set of regular primes. -/
+@[well_defined for body]
+def regularPrimes : Set ℕ := { p | ∃ (hp : Nat.Prime p), @IsRegularPrime p ⟨hp⟩ }
+
+/-- The set of irregular primes. -/
+@[well_defined for body]
+def irregularPrimes : Set ℕ := { p | ∃ (hp : Nat.Prime p), ¬ @IsRegularPrime p ⟨hp⟩ }
+
+/-- The primes 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, and 31 are regular. -/
+@[category textbook, AMS 11]
+lemma small_regular_primes :
+    { 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31 } ⊆ regularPrimes := by
+  sorry
+
+#well_defined_obligations small_regular_primes
+prove_well_defined small_regular_primes
+
+/-- **Kummer's criterion.** An equivalent definition of a regular prime `p` is that it does not
+divide the numerator of any of the Bernoulli numbers $B_k$ for $k = 2, 4, 6, \dots, p - 3$.
+Not in Mathlib. -/
+@[category textbook, AMS 11]
+theorem isRegularPrime_iff_Bernoulli (p : ℕ) [Fact p.Prime] :
+    IsRegularPrime p ↔ ∀ k ∈ Finset.Icc 2 (p - 3), Even k → ¬ (p : ℤ) ∣ (bernoulli' k).num := by
+  sorry
+
+-- junk, benign: `p - 3` truncates for `p = 2, 3`, giving `Icc 2 0 = ∅`, the intended empty range.
+#well_defined_obligations isRegularPrime_iff_Bernoulli
+prove_well_defined isRegularPrime_iff_Bernoulli
+
+/-- The set of irregular primes is infinite. -/
+@[category research solved, AMS 11]
+theorem infinitude_of_irregularprimes : irregularPrimes.Infinite := by
+  sorry
+
+#well_defined_obligations infinitude_of_irregularprimes
+prove_well_defined infinitude_of_irregularprimes
+
+/-- Conjecture: The set of regular primes is infinite. -/
+@[well_defined for body]
+def RegularPrimeConjecture : Prop :=
+  regularPrimes.Infinite
+
+/-- Conjecture: The set of regular primes is infinite. -/
+@[category research open, AMS 11]
+theorem regularprime_conjecture : RegularPrimeConjecture := by
+  sorry
+
+#well_defined_obligations regularprime_conjecture
+prove_well_defined regularprime_conjecture
+
+end RegularPrimes

@@ -5,8 +5,10 @@
                             the commit pinned in `old/benchmark/README.md`). The files are then
                             maintained by hand, so existing ones are only overwritten with
                             `--force`.
-  run SUITE [NAME…]         run the files (all, or the given problems) one at a time with
-                            `lake env lean` and update `status.tsv` (logs in `.lake/<suite>/`).
+  run SUITE [-j N] [NAME…]  run the files (all, or the given problems) with `lake env lean`, `N`
+                            at a time (default 1; each process needs ~1 GB of its own besides the
+                            shared Mathlib files, so `-j 3` fits in 16 GB), and update `status.tsv`
+                            (logs in `.lake/<suite>/`).
   refute SUITE [NAME…]      for the failing problems (or the given ones), run a copy in which
                             every `prove_well_defined X` without a proof tests each unsolved
                             obligation with `plausible` (logs in `.lake/<suite>-refute/`).
@@ -15,8 +17,10 @@
                             in context, and the `plausible` verdict (`refuted` means that the junk
                             value is reachable under the hypotheses).
 
-Suites: `leantriathlon` (`LiveLeanTriathlonSorry/<Name>/All.lean` → `LeanTriathlon/<Name>.lean`)
-and `erdos` (`FormalConjectures/ErdosProblems/<N>.lean` → `ErdosProblems/<N>.lean`).
+Suites: `leantriathlon` (`LiveLeanTriathlonSorry/<Name>/All.lean` → `LeanTriathlon/<Name>.lean`),
+and the collections of formal-conjectures: `erdos` (`FormalConjectures/ErdosProblems/<N>.lean` →
+`ErdosProblems/<N>.lean`) and `wikipedia` (`FormalConjectures/Wikipedia/<Name>.lean` →
+`Wikipedia/<Name>.lean`).
 
 Each file keeps the upstream text up to these mechanical changes: no `module` system (`public
 import` becomes `import`, `@[expose] public section` is dropped), `import WellDefinedBenchmark`
@@ -28,6 +32,7 @@ import` becomes `import`, `@[expose] public section` is dropped), `import WellDe
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent.parent
@@ -200,23 +205,23 @@ PRUNE_OFF = ["-- tool: context pruning drops instance binders (`[Fintype V]`, �
              "set_option well_defined.pruneContext false"]
 LINTER_OPTION_RE = re.compile(r"^set_option linter\.style\.(category_answer|category|ams_linter|"
                               r"answer|formal_proof|exists_implication|latex_docstring|"
-                              r"namespace|stub)\b.* in$")
+                              r"namespace|stub|answer_attribute)\b.*$")
 
 
-class Erdos:
-    """The Erdős problems of formal-conjectures: `FormalConjectures/ErdosProblems/<N>.lean`. Main
-    statements are the declarations tagged `category research …`, `textbook`, `undergraduate`,
-    `graduate` or `high_school` (not `test` or `API`). An imported problem (`FormalConjectures.…`)
-    is inlined: its body comes first, without checks of its own statements."""
-    name = "erdos"
-    out = BENCH / "ErdosProblems"
-    collection = "FormalConjectures/ErdosProblems"
+class Collection:
+    """A collection of formal-conjectures: `FormalConjectures/<dir>/<Name>.lean`. Main statements
+    are the declarations tagged `category research …`, `textbook`, `undergraduate`, `graduate` or
+    `high_school` (not `test` or `API`). An imported problem (`FormalConjectures.…`) is inlined:
+    its body comes first, without checks of its own statements."""
     main_attr_re = re.compile(
         r"\bcategory\s+(research|textbook|undergraduate|graduate|high_school)\b")
 
+    def __init__(self, name, dir):
+        self.name, self.out, self.collection = name, BENCH / dir, f"FormalConjectures/{dir}"
+
     def names(self, src):
         return sorted((p.stem.strip("«»") for p in (src / self.collection).glob("*.lean")),
-                      key=lambda n: (len(n), n))
+                      key=lambda n: (len(n), n) if n.isdigit() else (0, n))
 
     def path(self, src, module):
         """The source file of a module `FormalConjectures.…` (names may be written `«28»`)."""
@@ -257,7 +262,7 @@ class Erdos:
             f"/-! Mirrored from `{self.collection}/{path.name}` (formal-conjectures) by",
             "`old/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See",
             "`old/benchmark/README.md` for the source and the markers, and",
-            "`old/benchmark/ErdosProblems/RESULTS.md` for the triage. -/",
+            f"`old/benchmark/{self.out.name}/RESULTS.md` for the triage. -/",
             "",
         ]
         out += tag_defs(inlined + add_checks(body, mains))
@@ -267,7 +272,8 @@ class Erdos:
         return "\n".join(out).rstrip("\n") + "\n", [n for _, n in mains]
 
 
-SUITES = {s.name: s for s in (LeanTriathlon(), Erdos())}
+SUITES = {s.name: s for s in (LeanTriathlon(), Collection("erdos", "ErdosProblems"),
+                               Collection("wikipedia", "Wikipedia"))}
 
 
 def gen(suite, args):
@@ -284,40 +290,51 @@ def gen(suite, args):
         print(path.name, ", ".join(mains))
 
 
+def check(suite, n):
+    """Run one benchmark file; its `status.tsv` line."""
+    out, logs = suite.out, REPO / ".lake" / suite.name
+    try:
+        r = subprocess.run(["lake", "env", "lean", *LEAN_OPTS, str(out / f"{n}.lean")],
+                           cwd=REPO, capture_output=True, text=True, timeout=TIMEOUT)
+        log = r.stdout + r.stderr
+    except subprocess.TimeoutExpired:
+        log = "timeout"
+    (logs / f"{n}.log").write_text(log, encoding="utf-8")
+    errors = re.findall(r"^\S+:\d+:\d+: error(?:\([^)]*\))?: (.*)$", log, re.M)
+    wd = [e for e in errors if e.startswith("could not prove that")]
+    sorries = len(re.findall(r"^[\s·]*-- sorry:", (out / f"{n}.lean").read_text(), re.M))
+    if log == "timeout":
+        st = "timeout"
+    elif len(errors) > len(wd):
+        st = "error"
+    elif wd:
+        st = "fail"
+    else:
+        st = "sorry" if sorries else "pass"
+    other = next((e for e in errors if e not in wd), "")
+    return f"{n}\t{st}\t{len(wd)}\t{sorries}\t{other[:120]}"
+
+
 def run(suite, args):
-    out, logs, status_file = suite.out, REPO / ".lake" / suite.name, suite.out / "status.tsv"
-    names = args or sorted(p.stem for p in out.glob("*.lean"))
-    logs.mkdir(parents=True, exist_ok=True)
+    jobs = 1
+    if "-j" in args:
+        i = args.index("-j")
+        jobs, args = int(args[i + 1]), args[:i] + args[i + 2:]
+    status_file = suite.out / "status.tsv"
+    names = args or sorted(p.stem for p in suite.out.glob("*.lean"))
+    (REPO / ".lake" / suite.name).mkdir(parents=True, exist_ok=True)
     status = {}
     if status_file.exists():
         for line in status_file.read_text(encoding="utf-8").splitlines()[1:]:
             status[line.split("\t")[0]] = line
-    for n in names:
-        try:
-            r = subprocess.run(["lake", "env", "lean", *LEAN_OPTS, str(out / f"{n}.lean")],
-                               cwd=REPO, capture_output=True, text=True, timeout=TIMEOUT)
-            log = r.stdout + r.stderr
-        except subprocess.TimeoutExpired:
-            log = "timeout"
-        (logs / f"{n}.log").write_text(log, encoding="utf-8")
-        errors = re.findall(r"^\S+:\d+:\d+: error(?:\([^)]*\))?: (.*)$", log, re.M)
-        wd = [e for e in errors if e.startswith("could not prove that")]
-        sorries = len(re.findall(r"^[\s·]*-- sorry:", (out / f"{n}.lean").read_text(), re.M))
-        if log == "timeout":
-            st = "timeout"
-        elif len(errors) > len(wd):
-            st = "error"
-        elif wd:
-            st = "fail"
-        else:
-            st = "sorry" if sorries else "pass"
-        other = next((e for e in errors if e not in wd), "")
-        status[n] = f"{n}\t{st}\t{len(wd)}\t{sorries}\t{other[:120]}"
-        print(status[n], flush=True)
-        # Written after every problem, so that an interrupted run keeps its results.
-        status_file.write_text("problem\tstatus\twd_failures\tsorries\tfirst_other_error\n"
-                               + "\n".join(status[k] for k in sorted(status)) + "\n",
-                               encoding="utf-8")
+    with ThreadPoolExecutor(jobs) as pool:
+        for n, line in zip(names, pool.map(lambda n: check(suite, n), names)):
+            status[n] = line
+            print(line, flush=True)
+            # Written after every problem, so that an interrupted run keeps its results.
+            status_file.write_text("problem\tstatus\twd_failures\tsorries\tfirst_other_error\n"
+                                   + "\n".join(status[k] for k in sorted(status)) + "\n",
+                                   encoding="utf-8")
 
 
 # `wd_refute`: test the goal with `plausible`, report the verdict and close the goal.
@@ -340,7 +357,7 @@ elab "wd_refute" : tactic => do
     admitGoal g
 """
 
-FAIL_RE = re.compile(r"^\S+:(\d+):\d+: error(?:\([^)]*\))?: could not prove that '([^']+)' is well "
+FAIL_RE = re.compile(r"^\S+:(\d+):\d+: error(?:\([^)]*\))?: could not prove that '(.+?)' is well "
                      r"defined, unsolved obligations:\n(.*?)(?=^\S+:\d+:\d+: |\Z)", re.M | re.S)
 REFUTE_RE = re.compile(r"^\S+:(\d+):\d+: info: WD_REFUTE (\S+): (.*?)(?=^\S+:\d+:\d+: |\Z)",
                        re.M | re.S)

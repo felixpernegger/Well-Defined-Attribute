@@ -34,8 +34,8 @@ Work happens in `old/`; `new/` is listed for completeness.
 | `old/scripts/` | – | – | `mirror.py` (maintains the mirror), `MirrorDump.lean`, `MirrorDumpCore.lean` (dump logic in `WellDefinedOld/MirrorDump.lean`) |
 | `vendor/` | `FormalConjecturesForMathlib` | yes | vendored from formal-conjectures (`vendor/README.md`), ported to v4.35.0-rc2 |
 | `vendor/LiveLeanTriathlonSorry/` | `LiveLeanTriathlonSorry` | yes | support layer of LeanTriathlon (`vendor/README.md`), ported to v4.35.0-rc2 |
-| `old/benchmark/` | – (+ `WellDefinedBenchmark`, `old/WellDefinedBenchmark.lean`) | yes | miniF2F, LeanTriathlon and Erdős (formal-conjectures) benchmarks for `prove_well_defined`, run file by file (`old/benchmark/README.md`, `old/scripts/benchmark.py`) |
-| `vendor/FormalConjecturesUtil/` | `FormalConjecturesUtil` | yes | `answer(…)` and attributes of formal-conjectures, for the Erdős benchmark |
+| `old/benchmark/` | – (+ `WellDefinedBenchmark`, `old/WellDefinedBenchmark.lean`) | yes | miniF2F, LeanTriathlon, Erdős and Wikipedia (formal-conjectures) benchmarks for `prove_well_defined`, run file by file (`old/benchmark/README.md`, `old/scripts/benchmark.py`) |
+| `vendor/FormalConjecturesUtil/` | `FormalConjecturesUtil` | yes | `answer(…)` and attributes of formal-conjectures, for the Erdős and Wikipedia benchmarks |
 | `new/WellDefined/` | `WellDefined` | no | the redesign (commit `9540d9a`), reference only: `Pattern`, `Resolve`, `Check`, `Attribute` |
 | `new/WellDefinedTest/` | `WellDefinedTest` | some files | its tests, derived file-by-file from the old ones |
 | `new/WellDefinedConjectures/` | `WellDefinedConjectures` | **all of Mathlib** | conjectures tagged with the *new* attribute; `MathlibTags.lean` + `NumberTheory/{Erdos,OEIS,Wikipedia,Green}.lean`, each with a tagged `…Copy.lean` |
