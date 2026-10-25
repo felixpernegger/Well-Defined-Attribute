@@ -697,3 +697,48 @@ info: well-definedness obligations of 'closedDiv':
 #well_defined_obligations closedDiv
 
 end
+
+/-! ## An argument whose type matches the parameter type only up to unfolding
+
+Pattern arguments are matched up to reducible-and-instances transparency, and Lean then also
+checked the type of each assigned pattern variable at that transparency. An argument
+`v : Fin 3 → Nat` for a parameter of type `MyZMod 3 → Nat` (accepted by the elaborator, which
+unfolds `MyZMod 3` to `Fin 3`) failed that check, so the pattern did not match and the obligation
+was silently dropped (found in Green's problem 57: `![…] : Fin 3 → ℂ` at `ZMod 3 → ℂ`). -/
+
+section
+
+set_option linter.unusedVariables false
+
+/-- A type family defined by pattern matching, like `ZMod`. -/
+def MyZMod : Nat → Type
+  | 0 => Int
+  | n + 1 => Fin (n + 1)
+
+/-- A function whose second parameter has a type depending on the first. -/
+def tyArg (G : Type) (a : G → Nat) (n : Nat) : Nat := n
+
+declare_well_defined (G : Type) (a : G → Nat) (n : Nat) : tyArg G a n if [n ≠ 0]
+
+/-- A vector of the unfolded type `Fin 3 → Nat`. -/
+def vec3 : Fin 3 → Nat := fun _ => 0
+
+/--
+info: tyArg (MyZMod 3) vec3 0 is well defined if
+  0 ≠ 0
+by the pattern
+  fun G a n ↦ tyArg G a n
+-/
+#guard_msgs in
+#well_defined_at tyArg (MyZMod 3) vec3 0
+
+theorem tyArgUnfolded (n : Nat) : tyArg (MyZMod 3) vec3 n = n := rfl
+
+/--
+info: well-definedness obligations of 'tyArgUnfolded':
+  ✗ ∀ (n : Nat), n ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations tyArgUnfolded
+
+end

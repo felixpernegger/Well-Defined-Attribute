@@ -218,7 +218,12 @@ def PatternEntry.matchWith? (entry : PatternEntry) (e : Expr)
     let us ← entry.levelParams.mapM fun _ => mkFreshLevelMVar
     let (ms, bis, p) ←
       lambdaMetaTelescope (entry.pattern.instantiateLevelParams entry.levelParams us)
-    unless ← withReducibleAndInstances (isDefEq p e) do return none
+    -- The arguments are matched up to reducible-and-instances transparency, but the type of a
+    -- value assigned to a pattern variable is checked up to default transparency, as the
+    -- elaborator accepted it: `![…] : Fin 3 → ℂ` is an argument of type `ZMod 3 → ℂ`.
+    let typesUpToDefault := (·.set `backward.isDefEq.respectTransparency.types false)
+    unless ← withOptions typesUpToDefault (withReducibleAndInstances (isDefEq p e)) do
+      return none
     -- Instance arguments not determined by unification are synthesized.
     for m in ms, bi in bis do
       if bi.isInstImplicit && !(← m.mvarId!.isAssigned) then

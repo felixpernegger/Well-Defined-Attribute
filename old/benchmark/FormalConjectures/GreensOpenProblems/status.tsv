@@ -40,7 +40,7 @@ problem	status	wd_failures	sorries	first_other_error
 52	pass	0	0	
 53	pass	0	0	
 54	pass	0	0	
-57	pass	0	0	
+57	sorry	0	1	
 58	pass	0	0	
 60	pass	0	0	
 61	pass	0	0	

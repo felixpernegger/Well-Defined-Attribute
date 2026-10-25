@@ -9,7 +9,7 @@ The main statements are the declarations tagged `category research …` or `text
 below it. See `old/benchmark/README.md` for the setup; `status.tsv` is the last run, `triage.tsv`
 lists every unsolved obligation.
 
-**156 of the 218 checks succeed** (56 of them through one of 12 `sorry`s for an evidently true
+**156 of the 218 checks succeed** (57 of them through one of 13 `sorry`s for an evidently true
 side condition), **62 fail**, and **every failure is triaged** (a comment above its check).
 
 **No statement is false, vacuous or weaker than intended because of junk.** All 62 failures are
@@ -21,8 +21,8 @@ benign; 43 of them are asymptotic statements.
 |---|---|
 | certified by `wd_discharger` alone | 34 |
 | certified with the named tactics of `old/WellDefinedBenchmark.lean` (`wd_arith`, `wd_lt_tactics`, `wd_erdos`, `wd_split`) | 15 |
-| certified with a hand proof, in `prove_well_defined … by` (`positivity`, short proofs) or in a `well_defined_iff` of a local definition | 51 |
-| certified with a `sorry` (evidently true side condition, reason in the file) | 56 |
+| certified with a hand proof, in `prove_well_defined … by` (`positivity`, short proofs) or in a `well_defined_iff` of a local definition | 50 |
+| certified with a `sorry` (evidently true side condition, reason in the file) | 57 |
 | **certified in total** | **156** |
 | `junk, benign`: junk only at degenerate values, in limits, or coinciding with the intended value | 61 |
 | `junk, benign (excluding)`: the junk value excludes a degenerate case the problem excludes too | 1 |
@@ -58,20 +58,22 @@ certifies every statement using the definition: 40 checks of 14 go through `W`'s
 
 ## Sorries
 
-12 `-- sorry:` lemmas, which 56 checks rely on: the finite van der Waerden theorem for `W k r`
+13 `-- sorry:` lemmas, which 57 checks rely on: the finite van der Waerden theorem for `W k r`
 (14, 40 checks; Mathlib only has the infinite form, `Combinatorics.exists_mono_homothetic_copy`),
 Rado's theorem (21), nonemptiness of the exponent set by [FSS20] (19) and of `N₀ r` by [GrSa25]
 (22), the upstream-sorried `minCopies_set_nonempty` [Ma15] (41, four uses), boundedness of `maxY x`
 by the Chinese remainder theorem (46), finiteness of the zero set of a nonzero trigonometric
-polynomial (82). Each has its reason next to it.
+polynomial (82), boundedness of the support functions of `Φ` and `Φ'`
+(57). Each has its reason next to it.
 
 ## Findings about the checker and the tags
 
-1. **Soundness gap: an argument whose type matches the parameter only up to unfolding drops the
-   obligation.** In 57, `supportFn (ZMod 3) ![-1, -3, 3] S` (`![…] : Fin 3 → ℂ` at a parameter of
-   type `ZMod 3 → ℂ`) gets no obligation at all, and `#well_defined_obligations` reports none;
-   `fun i => ![…] i` or a variable `a : ZMod 3 → ℂ` gets `supportFn.WellDefinedAt …` as expected.
-   Here the missed obligations hold (`-- tool:` comment in 57). Not yet fixed in `old/`.
+1. **Soundness gap (fixed): an argument whose type matches the parameter only up to unfolding
+   dropped the obligation.** In 57, `supportFn (ZMod 3) ![-1, -3, 3] S` (`![…] : Fin 3 → ℂ` at a
+   parameter of type `ZMod 3 → ℂ`) got no obligation at all: matching a pattern checked the types
+   of assigned pattern variables at reducible transparency. They are now checked at default
+   transparency, as the elaborator does (`PatternEntry.matchWith?`, regression in
+   `Regressions.lean`). The obligations of 57 now appear and hold.
 2. **Mathlib v4.35.0-rc2 cannot synthesize `Module (ZMod 2) (Fin n → ZMod 2)`** (plain
    `import Mathlib`), so 51–53 need `set_option backward.isDefEq.respectTransparency false`
    (`-- ported:`), and 50 uses it locally for `Module.rank_lt_aleph0`.

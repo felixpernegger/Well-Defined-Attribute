@@ -127,10 +127,6 @@ theorem green_57.variants.z3_functional :
       supportFn (ZMod 3) a (Φ' (ZMod 3)) < supportFn (ZMod 3) a (Φ (ZMod 3)) := by
   sorry
 
--- tool: the checker misses the obligation `supportFn.WellDefinedAt (ZMod 3) a (Φ' (ZMod 3))` (and
--- for `Φ`): `a = ![…] : Fin 3 → ℂ` matches the parameter type `ZMod 3 → ℂ` only up to unfolding
--- `ZMod 3`, so `supportFn`'s pattern does not apply. It holds: `functional a '' Φ` is nonempty
--- (`0 ∈ baseΦ`) and bounded (`|φ g| ≤ 1` on `baseΦ`, hence on its convex hull).
 #well_defined_obligations green_57.variants.z3_functional
 prove_well_defined green_57.variants.z3_functional by
   all_goals wd_split
@@ -138,6 +134,12 @@ prove_well_defined green_57.variants.z3_functional by
     | exact Complex.normSq_nonneg _
     | trivial
     | exact pow_ne_zero _ (Nat.cast_ne_zero.2 Fintype.card_ne_zero)
+    -- `functional a '' Φ` and `functional a '' Φ'` are nonempty: `0 ∈ baseΦ`, `0 ∈ baseΦ'`.
+    | exact ⟨_, 0, subset_convexHull ℝ _ ⟨0, 0, 0, by simp, by simp, by simp,
+        by funext g; simp [tripleKernel]⟩, rfl⟩
+    -- sorry: they are bounded above: `‖φ g‖ ≤ 1` on `baseΦ` and `baseΦ'` (an average of products
+    -- of values of norm `≤ 1`), hence on their convex hulls, so `functional a φ ≤ ∑ g, ‖a g‖`.
+    | sorry
 
 /-- Do $\Phi(\mathbb{Z}/3\mathbb{Z})$ and $\Phi'(\mathbb{Z}/3\mathbb{Z})$ coincide?
 

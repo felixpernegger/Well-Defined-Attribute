@@ -18,6 +18,9 @@ open WellDefined
 -- The largest antichain in `S`: `findGreatest` up to `S.card`, which bounds every antichain of `S`
 -- (`width_spec`), and the empty antichain gives `0`.
 declare_well_defined {P : Type*} [PartialOrder P] (S : Finset P) : PartialOrder.width S for body
-well_defined_iff {P : Type*} [PartialOrder P] (S : Finset P) : PartialOrder.width S if []
+well_defined_iff {P : Type*} [PartialOrder P] (S : Finset P) : PartialOrder.width S if [] := by
+  intro P _ S
+  unfold PartialOrder.width.WellDefinedAt
+  exact iff_true_intro ⟨0, Nat.zero_le _, ∅, Finset.empty_subset _, by simp, rfl⟩
 
 /-! ## Tags of operations not declared in this module -/
