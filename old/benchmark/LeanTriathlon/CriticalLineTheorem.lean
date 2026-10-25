@@ -1,0 +1,28 @@
+/-
+Copyright (c) 2026 Project Numina. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Numina Team
+-/
+
+import Mathlib
+import LiveLeanTriathlonSorry.Util.Attributes
+import WellDefinedBenchmark
+
+/-! # LeanTriathlon: `CriticalLineTheorem`
+
+Mirrored from `LiveLeanTriathlonSorry/CriticalLineTheorem/All.lean` by `old/scripts/leantriathlon.py`, then
+maintained by hand (edits marked `-- ported:`). See `old/benchmark/README.md` for the source
+and the markers, and `old/benchmark/LeanTriathlon/RESULTS.md` for the triage.
+-/
+
+section Main
+
+open Set
+
+@[AMS 11]
+theorem critical_line : {s : ℂ | riemannZeta s = 0 ∧ s.re = 1 / 2}.Infinite := by sorry
+
+#well_defined_obligations critical_line
+prove_well_defined critical_line
+
+end Main

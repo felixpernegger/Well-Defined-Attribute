@@ -1,0 +1,48 @@
+/-
+Copyright (c) 2025 Kalle Kytölä. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Kalle Kytölä and Numina team
+-/
+
+import Mathlib.MeasureTheory.Order.Group.Lattice
+import Mathlib.Probability.Martingale.Convergence
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Data.Int.Star
+import Mathlib.Probability.Independence.Basic
+import Mathlib.Tactic.Attr.Register
+import LiveLeanTriathlonSorry.Mathlib.Analysis.Normed.Group.EventuallyEqSum
+import LiveLeanTriathlonSorry.Mathlib.Probability.Moments.Variance
+import LiveLeanTriathlonSorry.Mathlib.Probability.Moments.VarianceALittleMore
+import LiveLeanTriathlonSorry.Util.Attributes
+import LiveLeanTriathlonSorry.Mathlib.Probability.Martingale.Basic
+import WellDefinedBenchmark
+
+/-! # LeanTriathlon: `KolmogorovThreeSeriesSufficient`
+
+Mirrored from `LiveLeanTriathlonSorry/KolmogorovThreeSeriesSufficient/All.lean` by `old/scripts/leantriathlon.py`, then
+maintained by hand (edits marked `-- ported:`). See `old/benchmark/README.md` for the source
+and the markers, and `old/benchmark/LeanTriathlon/RESULTS.md` for the triage.
+-/
+
+section Main
+
+open MeasureTheory ProbabilityTheory Filter Topology
+
+open scoped ENNReal NNReal
+
+variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+
+@[AMS 40]
+theorem kolmogorov_three_series_sufficiency
+    (X : ℕ → Ω → ℝ) (X_mble : ∀ n, Measurable (X n)) (X_indep : iIndepFun X P)
+    {b : ℝ} (b_pos : 0 < b) (sum_pr_gt_finite : ∑' n, P {ω | b < |X n ω|} ≠ ∞)
+    (sum_ev_indic_finite : ∃ s,
+      Tendsto (fun N ↦ ∑ n ∈ Finset.range N, ∫ ω, ((Set.indicator {ω | |X n ω| ≤ b} (X n)) ω) ∂P)
+        atTop (𝓝 s))
+    (sum_var_indic_finite : ∑' n, evariance (Set.indicator {ω | |X n ω| ≤ b} (X n)) P ≠ ∞) :
+    ∀ᵐ ω ∂P, ∃ s, Tendsto (fun N ↦ ∑ n ∈ Finset.range N, X n ω) atTop (𝓝 s) := by sorry
+
+#well_defined_obligations kolmogorov_three_series_sufficiency
+prove_well_defined kolmogorov_three_series_sufficiency
+
+end Main

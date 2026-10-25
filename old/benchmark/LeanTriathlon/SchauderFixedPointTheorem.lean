@@ -1,0 +1,37 @@
+/-
+Copyright (c) 2026 Project Numina. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Numina Team
+-/
+
+import Mathlib
+import LiveLeanTriathlonSorry.Util.Attributes
+import WellDefinedBenchmark
+
+/-! # LeanTriathlon: `SchauderFixedPointTheorem`
+
+Mirrored from `LiveLeanTriathlonSorry/SchauderFixedPointTheorem/All.lean` by `old/scripts/leantriathlon.py`, then
+maintained by hand (edits marked `-- ported:`). See `old/benchmark/README.md` for the source
+and the markers, and `old/benchmark/LeanTriathlon/RESULTS.md` for the triage.
+-/
+
+section Main
+
+open Set Filter Topology
+
+open Set in
+
+@[AMS 46]
+theorem SchauderFixedPointTheorem
+    {E : Type*}
+    [AddCommGroup E] [Module ℝ E]
+    [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
+    [T2Space E] [LocallyConvexSpace ℝ E]
+    {C : Set E} (hne : C.Nonempty) (hconv : Convex ℝ C) (hcpt : IsCompact C)
+    {f : E → E} (hf : Continuous f) (hfc : MapsTo f C C) :
+    ∃ x ∈ C, f x = x := by sorry
+
+#well_defined_obligations SchauderFixedPointTheorem
+prove_well_defined SchauderFixedPointTheorem
+
+end Main

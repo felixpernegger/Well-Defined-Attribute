@@ -1,0 +1,29 @@
+/-
+Copyright (c) 2026 Project Numina. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Numina Team
+-/
+
+import Mathlib
+import LiveLeanTriathlonSorry.Util.Attributes
+import WellDefinedBenchmark
+
+/-! # LeanTriathlon: `LagrangeTheorem`
+
+Mirrored from `LiveLeanTriathlonSorry/LagrangeTheorem/All.lean` by `old/scripts/leantriathlon.py`, then
+maintained by hand (edits marked `-- ported:`). See `old/benchmark/README.md` for the source
+and the markers, and `old/benchmark/LeanTriathlon/RESULTS.md` for the triage.
+-/
+
+section Main
+
+open Polynomial Nat
+
+@[AMS 11]
+theorem lagrange {p : ℕ} (hp : p.Prime) {f : Polynomial ℤ} (h : ∃ n : ℕ, ¬ (↑p : ℤ) ∣ f.coeff n):
+    {n : ℕ | n < p ∧ ↑p ∣ eval (↑n : ℤ) f}.ncard ≤ f.natDegree := sorry
+
+#well_defined_obligations lagrange
+prove_well_defined lagrange
+
+end Main

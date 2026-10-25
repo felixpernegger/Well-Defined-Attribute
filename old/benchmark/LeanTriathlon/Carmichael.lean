@@ -1,0 +1,40 @@
+/-
+Copyright (c) 2026 Project Numina. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Numina Team
+-/
+
+import Mathlib
+import LiveLeanTriathlonSorry.Util.Attributes
+import WellDefinedBenchmark
+
+/-! # LeanTriathlon: `Carmichael`
+
+Mirrored from `LiveLeanTriathlonSorry/Carmichael/All.lean` by `old/scripts/leantriathlon.py`, then
+maintained by hand (edits marked `-- ported:`). See `old/benchmark/README.md` for the source
+and the markers, and `old/benchmark/LeanTriathlon/RESULTS.md` for the triage.
+-/
+
+section Main
+
+open Nat Int
+
+@[well_defined for body]
+def U (p q : ℤ) : ℕ → ℤ
+  | 0 => 0
+  | 1 => 1
+  | n + 2 => p * U p q (n + 1) - q * U p q n
+
+@[AMS 11]
+theorem carmichael {p q : ℤ} {n : ℕ}
+    (hn : n ∉ ({1, 2, 6} : Set ℕ))
+    (hn12 : n ≠ 12 ∨ (p ≠ 1 ∧ p ≠ -1) ∨ q ≠ -1)
+    (hpq : IsCoprime p q)
+    (hpq_disc : 0 < p ^ 2 - 4 * q)
+    (hpq' : p ≠ 0) (hq : q ≠ 0) :
+    (∃ r : ℕ, r.Prime ∧ (↑r : ℤ) ∣ U p q n ∧ ∀ m > 0, m < n → ¬ (↑r : ℤ) ∣ U p q m ) := by sorry
+
+#well_defined_obligations carmichael
+prove_well_defined carmichael
+
+end Main
