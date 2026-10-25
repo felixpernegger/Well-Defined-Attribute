@@ -28,6 +28,7 @@ theorem merten_first {n : ℕ} (hn : 2 ≤ n) :
 
 #well_defined_obligations merten_first
 prove_well_defined merten_first by
+  all_goals try wd_arith
   intro x hx
   have := (Finset.mem_filter.mp hx).2.pos
   exact ⟨by exact_mod_cast this, by positivity⟩

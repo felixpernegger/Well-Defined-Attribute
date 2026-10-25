@@ -29,6 +29,7 @@ theorem jordan_schur : ∃ f : ℕ → ℝ, ∀ n : ℕ, ∀ G : Subgroup (Gener
     Finite G → ∃ H : Subgroup G, H.Normal ∧ H.Abelian ∧ H.index ≤ f n := by sorry
 
 #well_defined_obligations jordan_schur
-prove_well_defined jordan_schur
+prove_well_defined jordan_schur by
+  all_goals wd_lt_tactics
 
 end Main

@@ -28,6 +28,7 @@ theorem totient_lower_bound {n : ℕ} (hn : 2 < n) :
 
 #well_defined_obligations totient_lower_bound
 prove_well_defined totient_lower_bound by
+  all_goals try first | wd_arith | wd_lt_tactics
   all_goals
     -- `n ≥ 3 > e`, so `log (log n) > 0`.
     have h1 : 1 < Real.log n := by

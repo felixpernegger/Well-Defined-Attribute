@@ -35,6 +35,7 @@ theorem casorati_weierstrass (f : ℂ → ℂ) {s : Set ℂ} {c : ℂ}
     Dense (f '' s) := by sorry
 
 #well_defined_obligations casorati_weierstrass
-prove_well_defined casorati_weierstrass
+prove_well_defined casorati_weierstrass by
+  all_goals wd_lt_tactics
 
 end Main

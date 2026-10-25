@@ -181,13 +181,14 @@ theorem upperBound {J E : Type*} [Fintype J] [NormedAddCommGroup E] [InnerProduc
 -- tool: context pruning drops the `FiniteDimensional` instances, which the obligations need.
 set_option well_defined.pruneContext false in
 prove_well_defined upperBound by
+  all_goals try wd_lt_tactics
   all_goals first
     | (intro x _; exact ⟨Module.rank_lt_aleph0 _ _, two_ne_zero⟩)
-    | -- The `iSup` ranges over a nonempty set (`A := D.reg`); everything is finite-dimensional.
+    | -- Everything is finite-dimensional. (The `iSup` in `ℝ≥0∞` is total since the complete-lattice
+      -- tags, so its nonemptiness and boundedness are no longer obligations.)
       (wd_unfold
        exact ⟨fun _ _ _ => inferInstance, fun _ => ⟨fun _ _ => inferInstance,
-        fun _ _ => ⟨inferInstance, inferInstance⟩, fun _ _ => trivial, inferInstance, inferInstance⟩,
-        ⟨⟨D.reg, fun j => ⟨D.pos_reg j, le_rfl⟩⟩⟩, OrderTop.bddAbove _⟩)
+        fun _ _ => ⟨inferInstance, inferInstance⟩, fun _ _ => trivial, inferInstance, inferInstance⟩⟩)
 
 end BrascampLieb
 

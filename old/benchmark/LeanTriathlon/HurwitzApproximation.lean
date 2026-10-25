@@ -29,7 +29,8 @@ theorem hurwitz_approximation (ξ : ℝ) (hξ : Irrational ξ) :
     { q : ℚ | |ξ - q| < 1 / (sqrt 5 * q.den ^ 2) }.Infinite := by sorry
 
 #well_defined_obligations hurwitz_approximation
-prove_well_defined hurwitz_approximation
+prove_well_defined hurwitz_approximation by
+  all_goals wd_arith
 
 end
 

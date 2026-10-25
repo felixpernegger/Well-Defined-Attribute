@@ -18,7 +18,7 @@ or in places where junk cannot matter (limits, asymptotics, a.e. statements).
 | Outcome | Problems |
 |---|---|
 | certified, discharger alone | 56 |
-| certified after hand proofs, `well_defined_iff` or a discharger extension | 42 |
+| certified after hand proofs, `well_defined_iff` or a named tactic | 42 |
 | certified with a `sorry` (helper definition only) | 1 |
 | **certified in total** | **99** |
 | `junk, benign`: junk only at degenerate values that cannot matter | 7 |
@@ -92,6 +92,8 @@ just `IsPositive` (condition `T.IsPositive → FiniteDimensional 𝕜 E`). Its u
 5. **The runner had to learn the new error format** `error(lean.invalidField):` and the like,
    which a plain `error:` match misses; the first run counted `BergeTheorem` and
    `HeightOnePrimesUfd` (a Mathlib rename) as passing.
-6. **Discharger extension** (`old/WellDefinedBenchmark.lean`): instances, sums over and subsets
-   of finite types, `0 ≤ normSq z`, `0 < log n`, finite ranks, all also behind the predicates
-   of `for body` definitions (`wd_unfold`).
+6. **Named tactics** (`old/WellDefinedBenchmark.lean`, called explicitly in
+   `prove_well_defined … by`; `wd_discharger` itself stays `wd_unfold` and `grind`): `wd_arith` and
+   `wd_lt_tactics` for instances, sums over and subsets of finite types, `0 ≤ normSq z`,
+   `0 < log n`, finite ranks, also behind the predicates of `for body` definitions (13
+   statements). They were discharger extensions in the first runs.

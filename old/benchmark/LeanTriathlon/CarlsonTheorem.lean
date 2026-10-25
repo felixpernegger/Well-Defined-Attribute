@@ -26,6 +26,7 @@ theorem carlson {f : ℂ → ℂ} (f_diff : Differentiable ℂ f)
     (f_nat : ∀ n : ℕ, f n = 0): f = 0 := by sorry
 
 #well_defined_obligations carlson
-prove_well_defined carlson
+prove_well_defined carlson by
+  all_goals wd_lt_tactics
 
 end Main

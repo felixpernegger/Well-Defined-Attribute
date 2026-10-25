@@ -50,6 +50,7 @@ theorem kolmogorov_three_series_necessity
 
 #well_defined_obligations kolmogorov_three_series_necessity
 prove_well_defined kolmogorov_three_series_necessity by
+  all_goals try first | wd_arith | wd_lt_tactics
   -- The truncations are measurable and bounded by `b`, hence integrable.
   · intro n _
     refine ⟨inferInstance, ?_⟩

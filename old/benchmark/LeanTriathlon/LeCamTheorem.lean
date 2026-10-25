@@ -43,6 +43,7 @@ theorem LeCamTheorem (ps : List unitInterval) (hps : ∀ p ∈ ps, 0 ≤ p ∧ p
 
 #well_defined_obligations LeCamTheorem
 prove_well_defined LeCamTheorem by
+  all_goals try wd_arith
   · exact PMF.apply_ne_top _ _
   · -- A PMF and the Poisson weights are summable.
     refine Summable.abs (Summable.sub ?_ ?_)

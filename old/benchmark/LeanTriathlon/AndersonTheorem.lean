@@ -53,6 +53,7 @@ theorem anderson {n : ℕ} (hn : 0 < n) {c : ℝ} {y : RSpace n} {E : Set (RSpac
 
 #well_defined_obligations anderson
 prove_well_defined anderson by
+  all_goals try wd_lt_tactics
   · exact (f_int.comp_add_right y).restrict
   · exact (f_int.comp_add_right (c • y)).restrict
 

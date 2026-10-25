@@ -24,6 +24,7 @@ theorem robin : RiemannHypothesis ↔ ∀ n > 5040,
     σ 1 n < exp (eulerMascheroniConstant) * n * log (log n) := by sorry
 
 #well_defined_obligations robin
-prove_well_defined robin
+prove_well_defined robin by
+  all_goals first | wd_arith | wd_lt_tactics
 
 end Main

@@ -25,6 +25,7 @@ theorem koebe {f : ℂ → ℂ} (f_inj : InjOn f (ball 0 1)) (f_diff : Different
 
 #well_defined_obligations koebe
 prove_well_defined koebe by
+  all_goals try wd_lt_tactics
   exact f_diff.differentiableAt (Metric.isOpen_ball.mem_nhds (by simp))
 
 end Main

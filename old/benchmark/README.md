@@ -68,10 +68,11 @@ Source: [project-numina/LeanTriathlon](https://github.com/project-numina/LeanTri
   `LiveLeanTriathlonSorry` (`vendor/`, see `vendor/README.md`); its definitions are tagged in
   `old/WellDefinedMathlib/LiveLeanTriathlonSorry/`.
 - `old/WellDefinedBenchmark.lean` (Lake library `WellDefinedBenchmark`) imports Mathlib and all tags
-  and extends `wd_discharger`: the two miniF2F extensions plus one for LeanTriathlon's side
-  conditions.
-- `python3 old/scripts/benchmark.py run leantriathlon [NAME…]` runs the files one at a time (about 10 s
-  each) as `lake env lean -Dpp.unicode.fun=true -DautoImplicit=false -DrelaxedAutoImplicit=false`
+  and defines named tactics for side conditions that `grind` misses (`wd_arith`, the two miniF2F
+  extensions; `wd_lt_tactics`, LeanTriathlon's; `wd_erdos`, `wd_free_bot`, `wd_leaves`). It does
+  not extend `wd_discharger`: a statement that needs them calls them in `prove_well_defined … by`.
+- `python3 old/scripts/benchmark.py run leantriathlon [-j N] [NAME…]` runs the files, `N` at a time (about
+  10 s each) as `lake env lean -Dpp.unicode.fun=true -DautoImplicit=false -DrelaxedAutoImplicit=false`
   (upstream's `autoImplicit = false`), writes `LeanTriathlon/status.tsv` and the logs to
   `.lake/leantriathlon/`.
 
