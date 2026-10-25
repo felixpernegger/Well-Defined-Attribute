@@ -19,8 +19,9 @@
 
 Suites: `leantriathlon` (`LiveLeanTriathlonSorry/<Name>/All.lean` → `LeanTriathlon/<Name>.lean`),
 and the collections of formal-conjectures, in `FormalConjectures/`: `erdos`
-(`FormalConjectures/ErdosProblems/<N>.lean` → `FormalConjectures/ErdosProblems/<N>.lean`) and
-`wikipedia` (`FormalConjectures/Wikipedia/<Name>.lean` → `FormalConjectures/Wikipedia/<Name>.lean`).
+(`FormalConjectures/ErdosProblems/<N>.lean` → `FormalConjectures/ErdosProblems/<N>.lean`),
+`wikipedia` (`FormalConjectures/Wikipedia/<Name>.lean` → `FormalConjectures/Wikipedia/<Name>.lean`)
+and `green` (`FormalConjectures/GreensOpenProblems/<N>.lean` → the same path).
 
 Each file keeps the upstream text up to these mechanical changes: no `module` system (`public
 import` becomes `import`, `@[expose] public section` is dropped), `import WellDefinedBenchmark`
@@ -274,7 +275,8 @@ class Collection:
 
 
 SUITES = {s.name: s for s in (LeanTriathlon(), Collection("erdos", "ErdosProblems"),
-                               Collection("wikipedia", "Wikipedia"))}
+                               Collection("wikipedia", "Wikipedia"),
+                               Collection("green", "GreensOpenProblems"))}
 
 
 def gen(suite, args):
