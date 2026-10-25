@@ -11,7 +11,7 @@ definitions certified on their own: 1898 checks. See `old/benchmark/README.md` f
 condition), **1078 fail**. As agreed, the triage is prioritized: every failure that is not
 asymptotic and has an obligation without hypotheses in context (priority 1, 46 files) is triaged
 completely, plus a random 10% sample of the other non-asymptotic failures (40 theorems). 80 failing
-statements carry a triage comment; **998 are untriaged** (646 asymptotic, 352 not).
+statements carry a triage comment; **998 are untriaged** (647 asymptotic, 351 not).
 
 **No triaged statement is false or vacuous because of junk.** Three statement groups are weaker
 than intended or true only by junk:
@@ -40,8 +40,8 @@ checked in Lean.
 | `junk, self-refuting`: the junk value falsifies the hypothesis containing it | 3 |
 | `intended truncation`: `ℕ` division meant as floor | 3 |
 | `junk, benign (overtagging)`, `junk, degenerate` | 2 |
-| untriaged, asymptotic statement (`atTop`, `Tendsto`, `=O`, `≪`, `limsup`, `∀ᶠ`, density) | 646 |
-| untriaged, other | 352 |
+| untriaged, asymptotic statement (`atTop`, `Tendsto`, `=O`, `≪`, `limsup`, `∀ᶠ`, density) | 647 |
+| untriaged, other | 351 |
 | **failing in total** | **1078** |
 
 The sample of the other non-asymptotic failures (40 theorems) found 19 statements whose
@@ -66,7 +66,7 @@ failures are, as far as sampled, junk at finitely many arguments (`↑n ≠ 0`, 
 1. **Context pruning drops instance binders** (seen in LeanTriathlon): obligations lost
    `[Fintype V]`, which finiteness proofs need. All Erdős files set
    `well_defined.pruneContext false`.
-2. **Asymptotic contexts.** Most failures (646 of the untriaged) are obligations inside
+2. **Asymptotic contexts.** Most failures (647 of the untriaged) are obligations inside
    `Tendsto … atTop`, `=O[atTop]`, `≪`, `limsup`, `∀ᶠ`: the checker demands them for all
    arguments, where only eventual ones matter. Likewise a function passed as an argument must be
    well defined everywhere, even if only its behaviour along `atTop` is used (5,
