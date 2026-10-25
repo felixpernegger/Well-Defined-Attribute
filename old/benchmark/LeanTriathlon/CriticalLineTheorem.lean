@@ -22,6 +22,8 @@ open Set
 @[AMS 11]
 theorem critical_line : {s : ℂ | riemannZeta s = 0 ∧ s.re = 1 / 2}.Infinite := by sorry
 
+-- order: `riemannZeta s` comes before the guard `s.re = 1 / 2`, which excludes the pole `s = 1`.
+-- Harmless: `s = 1` fails `s.re = 1 / 2` whatever the junk value `riemannZeta 1` is.
 #well_defined_obligations critical_line
 prove_well_defined critical_line
 

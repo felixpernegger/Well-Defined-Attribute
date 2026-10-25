@@ -24,6 +24,7 @@ theorem koebe {f : ℂ → ℂ} (f_inj : InjOn f (ball 0 1)) (f_diff : Different
    ball (f 0) (‖deriv f 0‖ / 4) ⊆ f '' (ball 0 1) := by sorry
 
 #well_defined_obligations koebe
-prove_well_defined koebe
+prove_well_defined koebe by
+  exact f_diff.differentiableAt (Metric.isOpen_ball.mem_nhds (by simp))
 
 end Main

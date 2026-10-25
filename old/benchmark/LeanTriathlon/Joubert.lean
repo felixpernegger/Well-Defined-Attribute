@@ -27,6 +27,7 @@ theorem exists_generator_of_minpoly_with_some_zero_coeffs (K L : Type*)
   (∃ c4 c2 c1 c0 : K, minpoly K a = X ^ 6 + C c4 * X ^ 4 + C c2 * X ^ 2 + C c1 * X + C c0) := by sorry
 
 #well_defined_obligations exists_generator_of_minpoly_with_some_zero_coeffs
-prove_well_defined exists_generator_of_minpoly_with_some_zero_coeffs
+prove_well_defined exists_generator_of_minpoly_with_some_zero_coeffs by
+  exact Algebra.IsSeparable.isIntegral K a
 
 end Main

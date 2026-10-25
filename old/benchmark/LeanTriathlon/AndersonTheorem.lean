@@ -52,6 +52,8 @@ theorem anderson {n : ℕ} (hn : 0 < n) {c : ℝ} {y : RSpace n} {E : Set (RSpac
     ∫ x in E, f (x + y) ≤ ∫ x in E, f (x + c • y) := by sorry
 
 #well_defined_obligations anderson
-prove_well_defined anderson
+prove_well_defined anderson by
+  · exact (f_int.comp_add_right y).restrict
+  · exact (f_int.comp_add_right (c • y)).restrict
 
 end Main

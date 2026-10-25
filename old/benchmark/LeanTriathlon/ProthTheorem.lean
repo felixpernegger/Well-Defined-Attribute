@@ -29,6 +29,12 @@ def IsProth (n : ℕ) : Prop :=
 theorem proth {n : ℕ} (h : IsProth n) : n.Prime ↔ ∃ a : ℕ, a ^ ((n - 1) / 2) ≡ -1 [ZMOD n] := by sorry
 
 #well_defined_obligations proth
-prove_well_defined proth
+prove_well_defined proth by
+  · obtain ⟨k, a, -, -, rfl⟩ := h
+    omega
+  · -- `k` odd and `k < 2 ^ a` force `a ≥ 1`.
+    obtain ⟨k, a, hk, hka, rfl⟩ := h
+    have ha : a ≠ 0 := by rintro rfl; simp at hka; subst hka; simp at hk
+    simpa using Dvd.dvd.mul_left (dvd_pow_self 2 ha) k
 
 end Main

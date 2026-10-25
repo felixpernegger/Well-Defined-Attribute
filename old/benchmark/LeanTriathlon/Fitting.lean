@@ -23,11 +23,15 @@ open scoped commutatorElement
 
 variable {G : Type*} [Group G]
 
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def commFin (H : ℕ → Subgroup G) (n : ℕ) : Subgroup G :=
   match n with
   | 0 => H 0
   | n + 1 => ⁅commFin H n, H (n + 1)⁆
+
+#well_defined_obligations commFin
+prove_well_defined commFin
 
 end Background
 

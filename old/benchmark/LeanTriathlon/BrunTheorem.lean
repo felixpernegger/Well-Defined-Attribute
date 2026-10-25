@@ -29,6 +29,7 @@ open Classical in
 theorem brun : Summable (fun n ↦ if n ∈ TwinPrimes then 1 / (n : ℝ) else 0) := by sorry
 
 #well_defined_obligations brun
-prove_well_defined brun
+prove_well_defined brun by
+  exact Nat.cast_ne_zero.mpr h.1.ne_zero
 
 end Main

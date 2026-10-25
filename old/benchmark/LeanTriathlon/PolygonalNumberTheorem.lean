@@ -22,6 +22,13 @@ section Main
 @[well_defined for body]
 def pol_num (m : ℤ) (k : ℤ) := m * k * (k - 1) / 2 + k
 
+well_defined_iff (m k : ℤ) : pol_num m k if [] := by
+  intro m k; wd_unfold
+  simp only [iff_true]
+  refine ⟨?_, two_ne_zero⟩
+  rw [mul_assoc]
+  exact Dvd.dvd.mul_left (Int.even_mul_pred_self k).two_dvd m
+
 theorem polygonal_number_theorem_even (m N : ℤ) (hm1 : m ≥ 3) (hN : N ≥ 28 * m ^ 3) (hm2 : Even m) :
     ∃ (k1 k2 k3 k4 : ℤ), N = pol_num m k1 + pol_num m k2 + pol_num m k3 + pol_num m k4 ∨ N =
     pol_num m k1 + pol_num m k2 + pol_num m k3 + pol_num m k4 + 1 := by sorry

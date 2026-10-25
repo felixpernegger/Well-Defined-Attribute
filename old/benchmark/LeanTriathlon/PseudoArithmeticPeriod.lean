@@ -21,6 +21,15 @@ section Main
 noncomputable def A002326 (n : ℕ) : ℕ :=
   sInf {m : ℕ | 0 < m ∧ (2 * n + 1) ∣ 2 ^ m - 1}
 
+-- The multiplicative order of `2` modulo the odd `2 * n + 1` exists (Euler).
+well_defined_iff (n : ℕ) : A002326 n if [] := by
+  intro n; wd_unfold
+  simp only [iff_true]
+  refine ⟨fun m _ => Nat.one_le_two_pow, ?_, OrderBot.bddBelow _⟩
+  have hcop : Nat.Coprime 2 (2 * n + 1) := Nat.coprime_two_left.mpr (odd_two_mul_add_one n)
+  refine ⟨Nat.totient (2 * n + 1), Nat.totient_pos.mpr (by omega), ?_⟩
+  exact (Nat.modEq_iff_dvd' Nat.one_le_two_pow).mp (Nat.ModEq.pow_totient hcop).symm
+
 @[well_defined for body]
 noncomputable abbrev a := A002326
 

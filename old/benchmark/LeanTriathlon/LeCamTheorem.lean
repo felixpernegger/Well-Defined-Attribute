@@ -17,13 +17,17 @@ and the markers, and `old/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 
 section Main
 
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 noncomputable def independentSum {α : Type} [AddMonoid α] : List (PMF α) → PMF α
   | [] => PMF.pure 0
   | X :: XS => do
     let x ← X
     let y ← independentSum XS
     pure (x + y)
+
+#well_defined_obligations independentSum
+prove_well_defined independentSum
 
 @[well_defined for body]
 noncomputable def PMF.bernoulliNat_of_unitInterval (p : unitInterval) : PMF ℕ := do
@@ -38,6 +42,11 @@ theorem LeCamTheorem (ps : List unitInterval) (hps : ∀ p ∈ ps, 0 ≤ p ∧ p
     |(sum k).toReal - (Real.exp (-mean) * mean ^ k / k.factorial)| ≤ 2 * (ps.map (fun p => p.val ^ 2)).sum := sorry
 
 #well_defined_obligations LeCamTheorem
-prove_well_defined LeCamTheorem
+prove_well_defined LeCamTheorem by
+  · exact PMF.apply_ne_top _ _
+  · -- A PMF and the Poisson weights are summable.
+    refine Summable.abs (Summable.sub ?_ ?_)
+    · exact ENNReal.summable_toReal (PMF.tsum_coe_ne_top _)
+    · simpa [mul_div_assoc] using (Real.summable_pow_div_factorial _).mul_left (Real.exp _)
 
 end Main

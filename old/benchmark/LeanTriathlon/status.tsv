@@ -1,29 +1,29 @@
 problem	status	wd_failures	sorries	first_other_error
-AndersonTheorem	fail	1	0	
+AndersonTheorem	pass	0	0	
 Apery	pass	0	0	
-AztecDiamond	fail	1	0	
+AztecDiamond	pass	0	0	
 BanachMazur	pass	0	0	
 BauerFike	fail	1	0	
 BeckmanQuarlesTheorem	pass	0	0	
-BergeTheorem	fail	1	0	
-BondyTheorem	error	0	0	`simp` made no progress
+BergeTheorem	pass	0	0	
+BondyTheorem	pass	0	0	
 BorsukUlamTheorem	pass	0	0	
-BrascampLieb	fail	1	0	
+BrascampLieb	pass	0	0	
 BrooksTheorem	pass	0	0	
-BrunTheorem	fail	1	0	
-BrunTitchmarshTheorem	fail	1	0	
+BrunTheorem	pass	0	0	
+BrunTitchmarshTheorem	pass	0	0	
 BrunnMinkowski	pass	0	0	
-CameronErdos	error	1	0	`IsSumFree` has already been declared
+CameronErdos	pass	0	0	
 CaristiFixedPointTheorem	pass	0	0	
-CarlsonTheorem	fail	1	0	
-Carmichael	error	0	0	`well_defined for body` cannot be used for the recursive definition 'U'; state its conditions explicitly
+CarlsonTheorem	pass	0	0	
+Carmichael	pass	0	0	
 CartanBrauerHuaTheorem	pass	0	0	
-CasoratiWeierstrass	fail	1	0	
+CasoratiWeierstrass	pass	0	0	
 ChenTheorem	pass	0	0	
 ColimitValuationRing	pass	0	0	
-CondorcetJury	fail	1	0	
+CondorcetJury	pass	0	0	
 ContinuousMappingAs	pass	0	0	
-ContinuousMappingLaw	error	0	0	Application type mismatch: The argument
+ContinuousMappingLaw	pass	0	0	
 CriticalLineTheorem	fail	1	0	
 DeBruijnErdos	pass	0	0	
 DefinabilityNaturalsInRationals	pass	0	0	
@@ -37,9 +37,9 @@ FareySequence	fail	1	0
 FeitThompsonTheorem	pass	0	0	
 Fifteen	pass	0	0	
 FinitelyManyPrimesDimOne	pass	0	0	
-Fitting	error	0	0	`well_defined for body` cannot be used for the recursive definition 'commFin'; state its conditions explicitly
-FrankWolfe	error	1	0	`well_defined for body` cannot be used for the recursive definition 'frankWolfeSeq'; state its conditions explicitly
-FreimanTheorem	error	1	0	unexpected token '@['; expected 'lemma'
+Fitting	pass	0	0	
+FrankWolfe	pass	0	0	
+FreimanTheorem	fail	1	0	
 FriedlanderIwaniecTheorem	pass	0	0	
 Froda	pass	0	0	
 GaussLucas	fail	1	0	
@@ -47,59 +47,59 @@ GelfondSchneiderTheorem	pass	0	0
 GreenTaoTheorem	pass	0	0	
 GrushkoTheorem	pass	0	0	
 HardyLittlewoodTauberian	fail	1	0	
-HasseTheoremOnEllipticCurves	fail	1	0	
+HasseTheoremOnEllipticCurves	pass	0	0	
 HeightOnePrimesUfd	pass	0	0	
 Hinge	pass	0	0	
 HurwitzApproximation	pass	0	0	
 InverseEigenvalue	pass	0	0	
-JacobiFourSquareTheorem	fail	1	0	
+JacobiFourSquareTheorem	pass	0	0	
 JacobsonMorozovTheorem	pass	0	0	
 JonesLemma	pass	0	0	
-JordanSchurTheorem	fail	1	0	
-Joubert	fail	1	0	
+JordanSchurTheorem	pass	0	0	
+Joubert	pass	0	0	
 KaplanskyTheoremOnQuadraticForms	pass	0	0	
-KoebeQuarterTheorem	fail	1	0	
-KolmogorovThreeSeriesNecessary	fail	1	0	
-KolmogorovThreeSeriesSufficient	fail	1	0	
+KoebeQuarterTheorem	pass	0	0	
+KolmogorovThreeSeriesNecessary	pass	0	0	
+KolmogorovThreeSeriesSufficient	pass	0	0	
 KoukoulopoulosMaynard	fail	1	0	
-Kraft	fail	1	0	
+Kraft	pass	0	0	
 KroneckerWeberTheorem	pass	0	0	
 KrullSeparationLemma	pass	0	0	
-LagrangeTheorem	fail	1	0	
-LeCamTheorem	error	1	0	`well_defined for body` cannot be used for the recursive definition 'independentSum'; state its conditions explicitly
+LagrangeTheorem	pass	0	0	
+LeCamTheorem	pass	0	0	
 LeastCommonMultipleLowerBound	pass	0	0	
 LevitzkyTheorem	pass	0	0	
-LinnikTheorem	fail	1	0	
+LinnikTheorem	pass	0	0	
 LukacsProportionSumIndependenceTheorem	fail	1	0	
-LusinTheorem	fail	1	0	
-McMillan	fail	1	0	
+LusinTheorem	pass	0	0	
+McMillan	pass	0	0	
 MergelyanTheorem	pass	0	0	
-MertensFirstTheorem	fail	1	0	
+MertensFirstTheorem	pass	0	0	
 MittagLeffler	pass	0	0	
-MycielskiTheorem	error	0	0	Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+MycielskiTheorem	pass	0	0	
 NagellLutzTheorem	fail	2	0	
-NonSquareFreeWeird	fail	1	0	
+NonSquareFreeWeird	pass	0	0	
 OreTheorem	pass	0	0	
 PicardGroupUfd	pass	0	0	
 PicardTheorem	pass	0	0	
-PolygonalNumberTheorem	fail	1	0	
-PrekopaLeindler	fail	1	0	
-ProthTheorem	fail	1	0	
-PseudoArithmeticPeriod	fail	1	0	
-RamanujanNagellEquation	fail	1	0	
+PolygonalNumberTheorem	pass	0	0	
+PrekopaLeindler	pass	0	0	
+ProthTheorem	pass	0	0	
+PseudoArithmeticPeriod	pass	0	0	
+RamanujanNagellEquation	pass	0	0	
 RiemannSeries	pass	0	0	
 RisingSunLemma	pass	0	0	
-RobinTheorem	fail	1	0	
-RothTheorem	fail	1	0	
-RoucheCapelli	fail	1	0	
+RobinTheorem	pass	0	0	
+RothTheorem	pass	0	0	
+RoucheCapelli	pass	0	0	
 SchanuelLemma	pass	0	0	
 SchauderFixedPointTheorem	pass	0	0	
 SchurRamsey	pass	0	0	
-SinkhornTheorem	error	0	0	`well_defined for body` cannot be used for the recursive definition 'RCseq'; state its conditions explicitly
+SinkhornTheorem	sorry	0	1	
 StarOfDavid	fail	1	0	
-SzemerediTheorem	error	0	0	Ambiguous term
+SzemerediTheorem	fail	1	0	
 SzemerediTrotterTheorem	pass	0	0	
-TotientGrowthRate	fail	1	0	
+TotientGrowthRate	pass	0	0	
 TverbergTheorem	pass	0	0	
 TwoFactorTheorem	pass	0	0	
 TwoNinety	pass	0	0	
@@ -108,5 +108,5 @@ Vantieghem	pass	0	0
 VonStaudtClausen	pass	0	0	
 WaringProblem	pass	0	0	
 Wolstenholme	pass	0	0	
-Worpitzky	fail	1	0	
-ZsigmondyTheorem	fail	1	0	
+Worpitzky	pass	0	0	
+ZsigmondyTheorem	pass	0	0	

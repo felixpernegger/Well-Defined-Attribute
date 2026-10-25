@@ -31,3 +31,21 @@ macro_rules
              | (apply Real.log_pos; first | assumption | (norm_cast <;> omega) | linarith))
         | (apply ne_of_lt; nlinarith)
         | nlinarith))
+
+/-- Side conditions of the research-level statements of LeanTriathlon that the two extensions above
+miss: instances (`CompleteSpace ℝ`), sums over and subsets of finite types, `0 ≤ normSq z`, and
+`0 < log n` from a lower bound on `n`, finite ranks of finite-dimensional spaces; also behind the predicates of `for body` definitions. -/
+macro_rules
+  | `(tactic| wd_discharger) => `(tactic| (
+      intros
+      try wd_unfold
+      intros
+      first
+        | infer_instance
+        | exact Summable.of_finite
+        | exact Set.toFinite _
+        | exact Complex.normSq_nonneg _
+        | exact Module.rank_lt_aleph0 _ _
+        | (simp only [Module.rank_lt_aleph0, implies_true, and_self, true_and, and_true,
+            Finset.mem_univ, forall_const]; done)
+        | (apply Real.log_pos; first | (norm_cast; omega) | (norm_num at *; linarith))))

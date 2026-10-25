@@ -36,6 +36,8 @@ theorem lukacs_proportion_sum_independence_iff
       HasLaw X (gammaMeasure alpha r) P ∧
       HasLaw Y (gammaMeasure gamma r) P := by sorry
 
+-- junk, benign: `X ω / (X ω + Y ω)` is junk only where `X ω + Y ω = 0`, a null set by `hXpos`,
+-- `hYpos`; independence does not see null sets.
 #well_defined_obligations lukacs_proportion_sum_independence_iff
 prove_well_defined lukacs_proportion_sum_independence_iff
 

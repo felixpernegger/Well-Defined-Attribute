@@ -70,6 +70,8 @@ theorem mcmillan (C : Code σ) (hC : UniquelyDecodable C) :
     kraftSum C ≤ 1 := by sorry
 
 #well_defined_obligations mcmillan
-prove_well_defined mcmillan
+prove_well_defined mcmillan by
+  wd_unfold
+  simp [Fintype.card_ne_zero]
 
 end Main

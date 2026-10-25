@@ -27,6 +27,9 @@ theorem merten_first {n : ℕ} (hn : 2 ≤ n) :
   |- Real.log n + ∑ k ∈ PrimesLe n, Real.log k / k| ≤ 2 := by sorry
 
 #well_defined_obligations merten_first
-prove_well_defined merten_first
+prove_well_defined merten_first by
+  intro x hx
+  have := (Finset.mem_filter.mp hx).2.pos
+  exact ⟨by exact_mod_cast this, by positivity⟩
 
 end Main

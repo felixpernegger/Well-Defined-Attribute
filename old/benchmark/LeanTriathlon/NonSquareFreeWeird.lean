@@ -29,6 +29,10 @@ section Definitions
 @[well_defined for body]
 def Nat.oddPart (n : ℕ) : ℕ := ordCompl[2] n
 
+well_defined_iff (n : ℕ) : n.oddPart if n ≠ 0 := by
+  intro n; wd_unfold
+  exact ⟨fun h => h.1, fun h => ⟨h, Nat.ordProj_dvd n 2, by positivity⟩⟩
+
 end Definitions
 
 section HelperLemmas
@@ -41,7 +45,9 @@ section MainTheorem
 theorem weird_squarefree_infinite : ∀ N, ∃ n > N, Weird n ∧ ¬ Squarefree (n.oddPart) := by sorry
 
 #well_defined_obligations weird_squarefree_infinite
-prove_well_defined weird_squarefree_infinite
+prove_well_defined weird_squarefree_infinite by
+  rintro rfl
+  simp [Nat.Weird, Nat.Abundant] at h
 
 end MainTheorem
 

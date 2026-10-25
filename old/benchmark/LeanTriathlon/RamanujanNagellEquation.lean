@@ -24,6 +24,8 @@ theorem ramanujan_nagell (n : ℕ) (hn : 3 ≤ n):
     (∃ x, 2 ^ n - 7 = x ^ 2) ↔ n ∈ ({3, 4, 5, 7, 15} : Set ℕ) := by sorry
 
 #well_defined_obligations ramanujan_nagell
-prove_well_defined ramanujan_nagell
+prove_well_defined ramanujan_nagell by
+  calc 7 ≤ 2 ^ 3 := by norm_num
+    _ ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) hn
 
 end Main

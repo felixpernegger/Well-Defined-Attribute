@@ -43,6 +43,18 @@ theorem kolmogorov_three_series_sufficiency
     ∀ᵐ ω ∂P, ∃ s, Tendsto (fun N ↦ ∑ n ∈ Finset.range N, X n ω) atTop (𝓝 s) := by sorry
 
 #well_defined_obligations kolmogorov_three_series_sufficiency
-prove_well_defined kolmogorov_three_series_sufficiency
+prove_well_defined kolmogorov_three_series_sufficiency by
+  -- The truncations are measurable and bounded by `b`, hence integrable.
+  · intro n _
+    refine ⟨inferInstance, ?_⟩
+    have hm : MeasurableSet {ω | |X n ω| ≤ b} :=
+      measurableSet_le (continuous_abs.measurable.comp (X_mble n)) measurable_const
+    refine (integrable_const b).mono' ((X_mble n).indicator hm).aestronglyMeasurable
+      (ae_of_all _ fun ω => ?_)
+    by_cases hω : ω ∈ {ω | |X n ω| ≤ b}
+    · simpa [Set.indicator_of_mem hω, Real.norm_eq_abs] using hω
+    · simp [Set.indicator_of_notMem hω, b_pos.le]
+  · exact ((X_mble n).indicator (measurableSet_le (continuous_abs.measurable.comp (X_mble n))
+      measurable_const)).aestronglyMeasurable
 
 end Main

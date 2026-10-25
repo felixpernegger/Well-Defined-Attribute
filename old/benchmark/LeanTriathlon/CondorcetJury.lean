@@ -34,6 +34,9 @@ section Binomial
 def PMF.apply_NNReal {α : Type} (p : PMF α) (a : α) : NNReal :=
   ENNReal.toNNReal (p a)
 
+well_defined_iff {α : Type} (p : PMF α) (a : α) : p.apply_NNReal a if [] := by
+  intros; wd_unfold; simpa using PMF.apply_ne_top _ _
+
 end Binomial
 
 section Definitions

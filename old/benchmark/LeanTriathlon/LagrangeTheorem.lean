@@ -24,6 +24,10 @@ theorem lagrange {p : ℕ} (hp : p.Prime) {f : Polynomial ℤ} (h : ∃ n : ℕ,
     {n : ℕ | n < p ∧ ↑p ∣ eval (↑n : ℤ) f}.ncard ≤ f.natDegree := sorry
 
 #well_defined_obligations lagrange
-prove_well_defined lagrange
+prove_well_defined lagrange by
+  · exact (Set.finite_Iio p).subset fun n hn => hn.1
+  · rintro rfl
+    obtain ⟨n, hn⟩ := h
+    simp at hn
 
 end Main

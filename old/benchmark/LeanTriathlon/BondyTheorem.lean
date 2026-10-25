@@ -22,10 +22,10 @@ open Set Finset
 @[well_defined for body]
 def hypercubeGraph (n : ℕ) : SimpleGraph (Finset (Fin n)) where
   Adj A B := (symmDiff A B).card = 1
-  symm A B h := by
-    simp only at *
+  -- ported: `symm` is a `Std.Symm` structure now.
+  symm := ⟨fun A B h => by
     rw [symmDiff_comm]
-    exact h
+    exact h⟩
   loopless := ⟨ by simp ⟩
 
 @[AMS 05]

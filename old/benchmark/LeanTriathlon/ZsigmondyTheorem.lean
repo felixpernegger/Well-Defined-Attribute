@@ -35,6 +35,8 @@ theorem zsigmondy_theorem
     ∃ p, IsPrimitivePrimeDivisor a b n p := by sorry
 
 #well_defined_obligations zsigmondy_theorem
-prove_well_defined zsigmondy_theorem
+prove_well_defined zsigmondy_theorem by
+  wd_unfold
+  exact ⟨Nat.pow_le_pow_left ha_gt_b.le _, fun _ _ k _ _ => Nat.pow_le_pow_left ha_gt_b.le k⟩
 
 end Main

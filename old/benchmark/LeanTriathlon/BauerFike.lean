@@ -58,6 +58,9 @@ theorem bauer_fike
     (μ : ℂ) (hμ : Module.End.HasEigenvalue (toLin' (A + δA)) μ) :
     ∃ i : Fin n, ‖Λ i i - μ‖ ≤ conditionNumber norm V * norm δA := by sorry
 
+-- junk, benign: `⨆ i : Fin n, ‖D i i‖` needs `Nonempty (Fin n)`. At `n = 0` it is `sSup ∅ = 0`, so
+-- `IsSubordinateMatrixNorm` demands `norm 1 = 0 = 1` and is unsatisfiable; the statement is then
+-- vacuous, as it has to be (no eigenvalues in dimension 0). The other conjuncts hold.
 #well_defined_obligations bauer_fike
 prove_well_defined bauer_fike
 

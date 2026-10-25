@@ -43,7 +43,10 @@ theorem worpitzky (n : ℕ) (x : R) :
     ∑ k ∈ Finset.range (n + 1), (↑(EulerianNumber n k) : R) * Ring.choose (x + k) n = x ^ n := by sorry
 
 #well_defined_obligations worpitzky
-prove_well_defined worpitzky
+prove_well_defined worpitzky by
+  intro k _
+  wd_unfold
+  exact ⟨fun _ _ _ => Set.toFinite _, Set.toFinite _⟩
 
 end
 

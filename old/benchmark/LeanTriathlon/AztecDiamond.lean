@@ -33,6 +33,25 @@ theorem aztecDiamond_tiling (n : ℕ) :
     Nat.card (DominoTiling (AztecDiamond n)) = 2 ^ ((n + 1).choose 2) := by sorry
 
 #well_defined_obligations aztecDiamond_tiling
-prove_well_defined aztecDiamond_tiling
+prove_well_defined aztecDiamond_tiling by
+  -- The diamond lies in a box, and a tiling is determined by its pairing `f : s → s`.
+  have : (AztecDiamond n).Finite := by
+    refine (Set.finite_Icc ((-(n : ℤ), -(n : ℤ)) : ℤ × ℤ) ((n : ℤ) + 1, (n : ℤ) + 1)).subset ?_
+    rintro ⟨a, b⟩ h
+    simp only [AztecDiamond, Set.mem_setOf_eq] at h
+    have ha := le_trans (abs_nonneg _) (le_trans (le_add_of_nonneg_right (abs_nonneg _)) h)
+    have hb := le_trans (abs_nonneg _) (le_trans (le_add_of_nonneg_left (abs_nonneg _)) h)
+    have ha' := abs_le.mp (le_trans (le_add_of_nonneg_right (abs_nonneg ((b : ℝ) - 0.5))) h)
+    have hb' := abs_le.mp (le_trans (le_add_of_nonneg_left (abs_nonneg ((a : ℝ) - 0.5))) h)
+    simp only [Set.mem_Icc, Prod.mk_le_mk]
+    refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;>
+      first
+        | (have : (-(n : ℝ)) < a := by linarith [ha'.1]); exact_mod_cast this.le
+        | (have : (-(n : ℝ)) < b := by linarith [hb'.1]); exact_mod_cast this.le
+        | (have : (a : ℝ) < n + 1 := by linarith [ha'.2]); exact_mod_cast this.le
+        | (have : (b : ℝ) < n + 1 := by linarith [hb'.2]); exact_mod_cast this.le
+  have := this.to_subtype
+  exact Finite.of_injective (fun t : DominoTiling (AztecDiamond n) => t.f)
+    (fun t t' h => by cases t; cases t'; simp_all)
 
 end Main

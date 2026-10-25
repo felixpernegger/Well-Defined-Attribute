@@ -27,7 +27,11 @@ theorem Complex.mem_convexHull_roots_of_mem_derivative_roots (p : ℂ[X]) (z : �
     (z_mem_roots_p_derivative : z ∈ p.derivative.roots) :
     z ∈ convexHull ℝ (p.roots.toFinset : Set ℂ) := sorry
 
+-- junk, benign: for constant `p`, `derivative p = 0` and `roots 0 = ∅`, so the hypothesis is false.
+-- The junk value excludes constant `p`, for which the claim would fail (every `z` is a root of
+-- `0`); the informal statement presupposes `p` non-constant. `p ≠ 0` follows from the hypothesis.
 #well_defined_obligations Complex.mem_convexHull_roots_of_mem_derivative_roots
-prove_well_defined Complex.mem_convexHull_roots_of_mem_derivative_roots
+prove_well_defined Complex.mem_convexHull_roots_of_mem_derivative_roots by
+  all_goals try (rintro rfl; simp at z_mem_roots_p_derivative)
 
 end Main

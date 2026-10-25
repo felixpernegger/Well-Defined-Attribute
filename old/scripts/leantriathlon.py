@@ -92,6 +92,8 @@ def tag_defs(lines):
                 line = line.replace("@[", "@[well_defined for body, ", 1)
             elif out and ATTR_LINE_RE.match(out[-1]):
                 out[-1] = out[-1].replace("@[", "@[well_defined for body, ", 1)
+            elif out and out[-1].strip() == "noncomputable":
+                out.insert(len(out) - 1, "@[well_defined for body]")
             else:
                 out.append("@[well_defined for body]")
         out.append(line)
@@ -162,7 +164,7 @@ def run(args):
         except subprocess.TimeoutExpired:
             log = "timeout"
         (LOGS / f"{n}.log").write_text(log, encoding="utf-8")
-        errors = re.findall(r"^\S+:\d+:\d+: error: (.*)$", log, re.M)
+        errors = re.findall(r"^\S+:\d+:\d+: error(?:\([^)]*\))?: (.*)$", log, re.M)
         wd = [e for e in errors if e.startswith("could not prove that")]
         sorries = len(re.findall(r"^\s*-- sorry:", (OUT / f"{n}.lean").read_text(), re.M))
         if log == "timeout":

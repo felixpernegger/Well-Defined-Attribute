@@ -37,9 +37,11 @@ variable {X₀ : Set X} {g : X → Y}
 theorem ProbabilityMeasure.tendsto_map_of_forall_continuousAt
     (g_cont : ∀ x ∈ X₀, ContinuousAt g x) (g_mble : Measurable g)
     (P_supp : ∀ᵐ x ∂(P.toMeasure), x ∈ X₀) (Ps_lim : Tendsto Ps atTop (𝓝 P)) :
-    Tendsto (fun n ↦ (Ps n).map g_mble.aemeasurable) atTop (𝓝 (P.map g_mble.aemeasurable)) := by sorry
+    -- ported: `ProbabilityMeasure.map` takes the function now, not its `AEMeasurable` proof.
+    Tendsto (fun n ↦ (Ps n).map g) atTop (𝓝 (P.map g)) := by sorry
 
 #well_defined_obligations ProbabilityMeasure.tendsto_map_of_forall_continuousAt
-prove_well_defined ProbabilityMeasure.tendsto_map_of_forall_continuousAt
+prove_well_defined ProbabilityMeasure.tendsto_map_of_forall_continuousAt by
+  all_goals exact g_mble.aemeasurable
 
 end Main

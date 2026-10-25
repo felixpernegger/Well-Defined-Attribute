@@ -21,7 +21,8 @@ open Set
 
 variable {d : ℕ}
 
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 noncomputable def frankWolfeSeq
     (lmo : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
     (x₀ : EuclideanSpace ℝ (Fin d)) : ℕ → EuclideanSpace ℝ (Fin d)
@@ -29,6 +30,9 @@ noncomputable def frankWolfeSeq
   | k + 1 =>
     let xk := frankWolfeSeq lmo x₀ k
     xk + (2 / ((k : ℝ) + 2)) • (lmo xk - xk)
+
+#well_defined_obligations frankWolfeSeq
+prove_well_defined frankWolfeSeq
 
 @[AMS 49]
 theorem frank_wolfe_convergence_rate
@@ -49,6 +53,7 @@ theorem frank_wolfe_convergence_rate
         f (frankWolfeSeq lmo x₀ k) - f x_star ≤ C / ((k : ℝ) + 2) := by sorry
 
 #well_defined_obligations frank_wolfe_convergence_rate
-prove_well_defined frank_wolfe_convergence_rate
+prove_well_defined frank_wolfe_convergence_rate by
+  all_goals exact hf_diff _
 
 end Main

@@ -24,6 +24,9 @@ theorem tauberian {a : ℕ → ℝ} (ha : 0 ≤ a)
     (h : (fun (y : ℝ) ↦ ∑' k : ℕ, a k * rexp (-k * y)) ~[𝓝[>] 0] (fun (y : ℝ) ↦ 1 / y)) :
     (fun n ↦ ∑ k ∈ Finset.range n, a k) ~[atTop] (fun n ↦ ↑n) := sorry
 
+-- self-guarding: `∑' k, a k * exp (-k * y)` is only summable for small `y > 0` if `h` holds: as
+-- `a ≥ 0`, divergence at `y₀` means divergence on `(0, y₀]`, where the junk `tsum = 0` contradicts
+-- `~ 1 / y`. `y ≠ 0` holds eventually in `𝓝[>] 0`, the only place `h` looks.
 #well_defined_obligations tauberian
 prove_well_defined tauberian
 

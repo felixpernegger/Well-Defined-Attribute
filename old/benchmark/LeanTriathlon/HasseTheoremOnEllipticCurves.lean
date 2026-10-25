@@ -22,6 +22,12 @@ theorem HasseBound (F : Type*) [Finite F] [Field F] (E : WeierstrassCurve.Affine
     abs ((Nat.card <| E.Point : ℝ) - (Nat.card F + 1)) ≤ 2 * Real.sqrt (Nat.card F) := sorry
 
 #well_defined_obligations HasseBound
-prove_well_defined HasseBound
+prove_well_defined HasseBound by
+  -- A point is `0` or a pair `(x, y)` of a finite field.
+  refine Finite.of_injective (β := Option (F × F))
+    (fun P => match P with
+      | .zero => none
+      | .some (x := x) (y := y) _ => some (x, y)) ?_
+  rintro (_ | ⟨x, y, h⟩) (_ | ⟨x', y', h'⟩) hPQ <;> simp_all
 
 end Main

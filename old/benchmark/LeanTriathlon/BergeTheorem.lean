@@ -48,6 +48,9 @@ theorem SimpleGraph.Subgraph.IsMatching.berge
     ∀ {u v : V} (p : G.Walk u v), ¬M.IsAugmentingPath p := by sorry
 
 #well_defined_obligations SimpleGraph.Subgraph.IsMatching.berge
-prove_well_defined SimpleGraph.Subgraph.IsMatching.berge
+-- tool: context pruning drops `[Fintype V] [DecidableEq V]`, which the obligations need.
+set_option well_defined.pruneContext false in
+prove_well_defined SimpleGraph.Subgraph.IsMatching.berge by
+  all_goals exact Set.toFinite _
 
 end Main

@@ -30,10 +30,11 @@ def mycielskian : SimpleGraph (V ⊕ V ⊕ Unit) where
     | .inr (.inl _),  .inr (.inr _)  => True
     | .inr (.inr _),  .inr (.inl _)  => True
     | _,              _              => False
-  symm := by
+  -- ported: `symm` is a `Std.Symm` structure now.
+  symm := ⟨by
     intro x y h
     rcases x with vi | ui | ⟨⟩ <;> rcases y with vj | uj | ⟨⟩ <;>
-      first | exact G.symm h | exact h
+      first | exact G.symm.symm _ _ h | exact h⟩
   loopless := ⟨fun x h => by
     rcases x with v | u | ⟨⟩
     .

@@ -77,7 +77,9 @@ theorem kraft (ls : List ℕ) (hkraft : kraftSum σ ls ≤ 1) :
       C.val.map List.length = (ls : Multiset ℕ) := by sorry
 
 #well_defined_obligations kraft
-prove_well_defined kraft
+prove_well_defined kraft by
+  wd_unfold
+  simp [Fintype.card_ne_zero]
 
 end Kraft
 

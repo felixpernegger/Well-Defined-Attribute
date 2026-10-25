@@ -25,6 +25,14 @@ theorem brunTitchmarsh {x q a : ℕ} (ha : a < q) (hq : q < x) :
       < 2 * x / (φ q * Real.log (x / (q : ℝ))) := by sorry
 
 #well_defined_obligations brunTitchmarsh
-prove_well_defined brunTitchmarsh
+prove_well_defined brunTitchmarsh by
+  · exact Nat.cast_ne_zero.mpr (by omega)
+  · have : 0 < q := by omega
+    have : 0 < x := by omega
+    positivity
+  · refine mul_ne_zero (Nat.cast_ne_zero.mpr (Nat.totient_pos.mpr (by omega)).ne') ?_
+    refine (Real.log_pos ?_).ne'
+    rw [one_lt_div (by exact_mod_cast (show 0 < q by omega))]
+    exact_mod_cast hq
 
 end Main

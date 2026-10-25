@@ -36,4 +36,10 @@ lemma prekopa_leindler_dim1
     PL_dim1_conclusion t f g h := by sorry
 
 #well_defined_obligations prekopa_leindler_dim1
-prove_well_defined prekopa_leindler_dim1
+prove_well_defined prekopa_leindler_dim1 by
+  · wd_unfold
+    exact ⟨hf_nonneg, fun _ _ => by linarith, hg_nonneg, fun _ _ => h0t.le⟩
+  · wd_unfold
+    exact ⟨inferInstance, hf_integrable, integral_nonneg hf_nonneg, fun _ => by linarith,
+      hg_integrable, integral_nonneg hg_nonneg, fun _ => h0t.le, by linarith, fun _ => by linarith,
+      h0t.le, fun _ => h0t.le, hh_integrable⟩

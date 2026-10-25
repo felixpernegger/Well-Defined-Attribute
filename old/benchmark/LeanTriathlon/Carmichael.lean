@@ -19,11 +19,15 @@ section Main
 
 open Nat Int
 
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def U (p q : ℤ) : ℕ → ℤ
   | 0 => 0
   | 1 => 1
   | n + 2 => p * U p q (n + 1) - q * U p q n
+
+#well_defined_obligations U
+prove_well_defined U
 
 @[AMS 11]
 theorem carmichael {p q : ℤ} {n : ℕ}

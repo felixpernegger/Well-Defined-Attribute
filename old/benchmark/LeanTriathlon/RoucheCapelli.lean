@@ -43,6 +43,11 @@ def ColumnSpace {K : Type*} [Field K] {m n : ℕ} (A : Matrix (Fin m) (Fin n) K)
 noncomputable def MatrixRank {K : Type*} [Field K] {m n : ℕ} (A : Matrix (Fin m) (Fin n) K) : ℕ :=
   Module.finrank K (ColumnSpace A)
 
+well_defined_iff {K : Type*} [Field K] {m n : ℕ} (A : Matrix (Fin m) (Fin n) K) :
+    MatrixRank A if [] := by
+  intros; wd_unfold
+  simpa using Module.rank_lt_aleph0 _ _
+
 @[AMS 15]
 theorem rouche_capelli {K : Type*} [Field K] {m n : ℕ}
     (sys : SystemOfLinearEquations K m n) :

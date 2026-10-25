@@ -24,6 +24,7 @@ theorem lusin {a b ε : ℝ} (ab : a < b) {f : ℝ → ℂ} (f_meas : Measurable
     ∃ E ⊆ Icc a b, IsCompact E ∧ Continuous (restrict E f) ∧ b - a - ε < (volume E).toReal := by sorry
 
 #well_defined_obligations lusin
-prove_well_defined lusin
+prove_well_defined lusin by
+  exact (by assumption : IsCompact E).measure_lt_top.ne
 
 end Main

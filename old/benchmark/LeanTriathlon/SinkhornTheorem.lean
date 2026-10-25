@@ -28,7 +28,8 @@ abbrev RSMatrix (N : ℕ) := Matrix (Fin N) (Fin N) ℝ
 
 variable {N : ℕ}
 
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined if ∀ i j, 0 < A i j]
 noncomputable def RCseq (A : RSMatrix N) (n : ℕ) : (RVec N × RVec N) :=
   match n with
   | 0 => (1, (1 ᵥ* A)⁻¹)
@@ -38,6 +39,17 @@ noncomputable def RCseq (A : RSMatrix N) (n : ℕ) : (RVec N × RVec N) :=
     let d' := (A' *ᵥ 1)⁻¹;
     let e' := (1 ᵥ* ((diagonal d') * A'))⁻¹;
     (d' * d, e * e')
+
+#well_defined_obligations RCseq
+prove_well_defined RCseq by
+  · -- A column sum of a positive matrix.
+    rename_i a
+    refine ne_of_gt ?_
+    simp only [vecMul, dotProduct, Pi.one_apply, one_mul]
+    exact Finset.sum_pos (fun i _ => h_wd i a) ⟨a, Finset.mem_univ _⟩
+  -- sorry: by induction on `n` the scalings `d`, `e` stay positive, so the row and column sums of
+  -- the positive matrices `diagonal d * A * diagonal e` (and its rescaling) are positive.
+  all_goals sorry
 
 @[well_defined for body]
 noncomputable def RCseqLeft (A : RSMatrix N) (n : ℕ) : RVec N := (RCseq A n).1

@@ -29,9 +29,8 @@ structure GFLP where
 def setOfGFLP (A : GFLP) : Set ℤ :=
   {e | ∃ f : Fin A.dim → ℕ, (∀ i : Fin A.dim, f i < A.L i)
     ∧ e = A.x0 + ∑ i : Fin A.dim, f i * A.x i}
-noncomputable
-
 @[well_defined for body]
+noncomputable
 def QuotSum (A : Finset ℤ) : ℝ :=
   (A + A).card / (A.card : ℝ)
 
@@ -43,7 +42,15 @@ theorem Freiman (K : ℝ) : ∃ dim size : ℕ,
         ∧ L.dim ≤ dim
         ∧ (setOfGFLP L).ncard ≤ size * A.card := by sorry
 
+-- junk, benign: `QuotSum ∅ = 0 / 0 = 0`, so `A = ∅` passes `QuotSum A ≤ K` for `K ≥ 0`; the
+-- conclusion still holds there (a progression with some `L i = 0` is empty). The finiteness
+-- needed by `ncard` holds: a progression is the image of a finite box.
 #well_defined_obligations Freiman
-prove_well_defined Freiman
+prove_well_defined Freiman by
+  all_goals try
+    have hbox := Set.Finite.pi (t := fun i => Set.Iio (L.L i)) fun i => Set.finite_Iio _
+    refine (hbox.image fun f => L.x0 + ∑ i : Fin L.dim, (f i : ℤ) * L.x i).subset ?_
+    rintro e ⟨f, hf, rfl⟩
+    exact ⟨f, by simpa using hf, rfl⟩
 
 end Main
