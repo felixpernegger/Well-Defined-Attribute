@@ -16,6 +16,9 @@ limitations under the License.
 import FormalConjecturesUtil
 import WellDefinedBenchmark
 
+-- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.
+set_option well_defined.pruneContext false
+
 /-! Mirrored from `FormalConjectures/ErdosProblems/287.lean` (formal-conjectures) by
 `old/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `old/benchmark/README.md` for the source and the markers, and

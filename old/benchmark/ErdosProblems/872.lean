@@ -16,6 +16,9 @@ limitations under the License.
 import FormalConjecturesUtil
 import WellDefinedBenchmark
 
+-- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.
+set_option well_defined.pruneContext false
+
 
 /-!
 # Erdős Problem 872

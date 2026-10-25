@@ -196,6 +196,8 @@ class LeanTriathlon:
         return "\n".join(out).rstrip("\n") + "\n", [n for _, n in mains]
 
 
+PRUNE_OFF = ["-- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.",
+             "set_option well_defined.pruneContext false"]
 LINTER_OPTION_RE = re.compile(r"^set_option linter\.style\.(category_answer|category|ams_linter|"
                               r"answer|formal_proof|exists_implication|latex_docstring|"
                               r"namespace|stub)\b.* in$")
@@ -249,6 +251,7 @@ class Erdos:
         plain, inlined = self.inline(src, imports, set())
         mains = [(i, n) for i, _, n, a in decls(body) if self.main_attr_re.search(a)]
         out = header + [f"import {i}" for i in dict.fromkeys(plain)] + ["import WellDefinedBenchmark"]
+        out += ["", *PRUNE_OFF]
         out += middle
         out += [
             f"/-! Mirrored from `{self.collection}/{path.name}` (formal-conjectures) by",

@@ -49,3 +49,22 @@ macro_rules
         | (simp only [Module.rank_lt_aleph0, implies_true, and_self, true_and, and_true,
             Finset.mem_univ, forall_const]; done)
         | (apply Real.log_pos; first | (norm_cast; omega) | (norm_num at *; linarith))))
+
+/-- `extremalNumber n H` needs `H.Free ⊥`: true when `H` has the edge `0 — 1` (cycles, cliques). -/
+macro_rules
+  | `(tactic| wd_discharger) => `(tactic| (
+      intros
+      apply SimpleGraph.free_bot
+      rw [ne_eq, ← SimpleGraph.edgeSet_eq_empty, ← ne_eq, ← Set.nonempty_iff_ne_empty]
+      exact ⟨s(0, 1), by simp [SimpleGraph.cycleGraph_adj]⟩))
+
+/-- Recurring side conditions of the Erdős problems: clique and independence numbers of finite
+graphs (`BddAbove`), `Nat.nth Nat.Prime n` (`n < encard` of the primes), densities relative to
+`univ` (`∀ᶠ b, (univ ∩ Iio b).Nonempty`). -/
+macro_rules
+  | `(tactic| wd_discharger) => `(tactic| (
+      intros
+      first
+        | exact ⟨Fintype.card _, by rintro _ ⟨s, hs⟩; exact hs.card_eq ▸ s.card_le_univ⟩
+        | (rw [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]; exact ENat.natCast_lt_top _)
+        | exact Filter.eventually_atTop.2 ⟨1, fun b hb => ⟨0, by simp; omega⟩⟩))
