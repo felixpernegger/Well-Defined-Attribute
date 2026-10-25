@@ -53,7 +53,12 @@ theorem green_82 : (answer(sorry) : ℕ+ → ℕ∞) = minZeros := by
   sorry
 
 #well_defined_obligations green_82
-prove_well_defined green_82
+prove_well_defined green_82 by
+  wd_split
+  · trivial
+  -- sorry: for `#A = n ≥ 1`, `∑ a ∈ A, cos (2π a θ)` is a nonzero trigonometric polynomial (its
+  -- Fourier coefficient at `max |a|` is positive), so it has finitely many zeros in `[0, 1)`.
+  · sorry
 
 /-- Lower bound: every set has at least $(\log \log n)^{1-o(1)}$ zeros. -/
 @[category research solved, AMS 11 42]
@@ -64,6 +69,10 @@ theorem green_82_lower_bound :
         ({θ : ℝ | θ ∈ Ico 0 1 ∧ ∑ a ∈ A, cos (2 * π * a * θ) = 0} : Set ℝ).ncard := by
   sorry
 
+-- junk, benign: inside `∀ᶠ n in atTop`: `log n`, `log (log n)` are junk for `n ≤ 2`
+-- (`log (log n) ≤ 0`, so the `rpow` and the `⌊·⌋₊` see negative arguments), and at `n = 0` the
+-- zero set of the empty sum is all of `[0, 1)`, infinite, so its `ncard` is `0`. All small `n`,
+-- invisible to `atTop`.
 #well_defined_obligations green_82_lower_bound
 prove_well_defined green_82_lower_bound
 
@@ -76,6 +85,13 @@ theorem green_82_upper_bound :
   sorry
 
 #well_defined_obligations green_82_upper_bound
-prove_well_defined green_82_upper_bound
+prove_well_defined green_82_upper_bound by
+  all_goals first
+    | exact Nat.cast_pos.2 ‹n ≥ 1›
+    | positivity
+    | exact mul_nonneg ‹C > 0›.le (Real.rpow_nonneg (by positivity) _)
+    -- sorry: for `#A = n ≥ 1`, `∑ a ∈ A, cos (2π a θ)` is a nonzero trigonometric polynomial (its
+    -- Fourier coefficient at `max |a|` is positive), so it has finitely many zeros in `[0, 1)`.
+    | sorry
 
 end Green82

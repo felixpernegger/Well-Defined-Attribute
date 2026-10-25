@@ -68,7 +68,8 @@ theorem green_54 :
   sorry
 
 #well_defined_obligations green_54
-prove_well_defined green_54
+prove_well_defined green_54 by
+  all_goals wd_lt_tactics
 
 /--
 The same statement is known to be false for the sumset $2K = K + K$ instead of $10K$.
@@ -80,6 +81,7 @@ theorem green_54_known_case : ¬ (∀ K : Set (ℕ → ℝ), IsCompact K → Bal
   sorry
 
 #well_defined_obligations green_54_known_case
-prove_well_defined green_54_known_case
+prove_well_defined green_54_known_case by
+  all_goals wd_lt_tactics
 
 end Green54

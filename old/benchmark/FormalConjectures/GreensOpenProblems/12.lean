@@ -54,6 +54,8 @@ theorem green_12 : answer(sorry) ↔
     (valid_tuples.card : ℝ) ≥ α ^ 15 * (N : ℝ) ^ 10 := by
   sorry
 
+-- junk, benign: `i + 1`, `i + 2` in `Fin 5` wrap around (`↑i + 1 < 5` fails at `i = 4`), which is
+-- the intended reading ("indices modulo 5"); `card G ≠ 0` holds (a group is nonempty).
 #well_defined_obligations green_12
 prove_well_defined green_12
 

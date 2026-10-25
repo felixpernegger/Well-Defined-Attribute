@@ -60,7 +60,11 @@ theorem green_85 :
   sorry
 
 #well_defined_obligations green_85
-prove_well_defined green_85
+prove_well_defined green_85 by
+  all_goals first
+    | infer_instance
+    | exact ne_top_of_le_ne_top (isCompact_Icc.prod isCompact_Icc).measure_lt_top.ne
+        (measure_mono ‹A ⊆ _›)
 
 /--
 From [Gr24] "It is quite easy to show using Cauchy-Schwarz that there must be such a rectangle with
@@ -79,6 +83,9 @@ theorem green_85_loose :
       c * α ^ 2 * (Real.log (1/α))⁻¹ ≤ |x₁ - x₂| * |y₁ - y₂| := by
   sorry
 
+-- junk, benign: `(log (1 / α))⁻¹` is the junk `0` at `α = 1` (e.g. `A = (0, 1)²`), where the bound
+-- becomes trivial; `∀ᶠ α in 𝓝[>] 0` only concerns small `α`. The other obligations hold: `volume`
+-- is s-finite, `volume A ≤ volume ([0, 1]²) < ⊤`, and `α > 0` (`A` is open and nonempty).
 #well_defined_obligations green_85_loose
 prove_well_defined green_85_loose
 

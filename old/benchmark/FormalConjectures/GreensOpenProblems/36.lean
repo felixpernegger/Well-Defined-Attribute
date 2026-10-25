@@ -74,6 +74,8 @@ theorem green_36 :
           Green36Property A B := by
   sorry
 
+-- junk, benign: `(n : ℝ) ^ (2 - ε)` at `n = 0` with `ε > 2` (`0 ^ x` for `x < 0`), invisible to
+-- `∃ᶠ n in atTop`; the second instance is vacuous (`i : Fin 0`).
 #well_defined_obligations green_36
 prove_well_defined green_36
 
@@ -88,6 +90,8 @@ theorem green_36.variants.cks05 :
           SimultaneousDoubleProduct A B := by
   sorry
 
+-- junk, benign: `(n : ℝ) ^ (2 - ε)` at `n = 0` with `ε > 2` (`0 ^ x` for `x < 0`), invisible to
+-- `∃ᶠ n in atTop`; the second instance is vacuous (`i : Fin 0`).
 #well_defined_obligations green_36.variants.cks05
 prove_well_defined green_36.variants.cks05
 

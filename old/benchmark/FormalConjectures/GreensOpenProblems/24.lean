@@ -53,6 +53,16 @@ noncomputable def max013AffineTranslates (n : ℕ) : ℕ :=
       k = ((A ×ˢ A).filter (fun (x, y) ↦ x ≠ y ∧ x + 3 * (y - x) ∈ A)).card
   }
 
+-- The image of `range n` is a candidate, and every count is at most `n ^ 2`.
+well_defined_iff (n : ℕ) : max013AffineTranslates n if [] := by
+  intro n; wd_unfold; simp only [iff_true]
+  refine ⟨fun _ _ _ _ _ => trivial, ⟨_, (Finset.range n).image Int.ofNat, by
+      rw [Finset.card_image_of_injective _ Int.ofNat_injective, Finset.card_range], rfl⟩,
+    ⟨n ^ 2, ?_⟩⟩
+  rintro k ⟨A, hA, rfl⟩
+  apply le_trans (Finset.card_filter_le _ _)
+  rw [Finset.card_product, hA, pow_two]
+
 /--
 If $A$ is a set of $n$ integers, what is the maximum number of affine translates of the set
 $\lbrace 0,1,3 \rbrace$ that $A$ can contain?
@@ -94,6 +104,8 @@ noncomputable def gamma : ℝ :=
 theorem upper_HL : gamma ≤ 3/4 := by
   sorry
 
+-- junk, benign: `max013AffineTranslates n / n ^ 2` divides by `0` at `n = 0`, invisible to
+-- `limsup … atTop`; the ratio lies in `[0, 1]` (`upper_trivial`), so the `limsup` is bounded.
 #well_defined_obligations upper_HL
 prove_well_defined upper_HL
 
@@ -102,6 +114,8 @@ prove_well_defined upper_HL
 theorem lower_HL : gamma ≥ 1/12 := by
   sorry
 
+-- junk, benign: `max013AffineTranslates n / n ^ 2` divides by `0` at `n = 0`, invisible to
+-- `limsup … atTop`; the ratio lies in `[0, 1]` (`upper_trivial`), so the `limsup` is bounded.
 #well_defined_obligations lower_HL
 prove_well_defined lower_HL
 
@@ -110,6 +124,8 @@ prove_well_defined lower_HL
 theorem conjecture : gamma = 1/3 := by
   sorry
 
+-- junk, benign: `max013AffineTranslates n / n ^ 2` divides by `0` at `n = 0`, invisible to
+-- `limsup … atTop`; the ratio lies in `[0, 1]` (`upper_trivial`), so the `limsup` is bounded.
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

@@ -127,8 +127,17 @@ theorem green_57.variants.z3_functional :
       supportFn (ZMod 3) a (Φ' (ZMod 3)) < supportFn (ZMod 3) a (Φ (ZMod 3)) := by
   sorry
 
+-- tool: the checker misses the obligation `supportFn.WellDefinedAt (ZMod 3) a (Φ' (ZMod 3))` (and
+-- for `Φ`): `a = ![…] : Fin 3 → ℂ` matches the parameter type `ZMod 3 → ℂ` only up to unfolding
+-- `ZMod 3`, so `supportFn`'s pattern does not apply. It holds: `functional a '' Φ` is nonempty
+-- (`0 ∈ baseΦ`) and bounded (`|φ g| ≤ 1` on `baseΦ`, hence on its convex hull).
 #well_defined_obligations green_57.variants.z3_functional
-prove_well_defined green_57.variants.z3_functional
+prove_well_defined green_57.variants.z3_functional by
+  all_goals wd_split
+  all_goals first
+    | exact Complex.normSq_nonneg _
+    | trivial
+    | exact pow_ne_zero _ (Nat.cast_ne_zero.2 Fintype.card_ne_zero)
 
 /-- Do $\Phi(\mathbb{Z}/3\mathbb{Z})$ and $\Phi'(\mathbb{Z}/3\mathbb{Z})$ coincide?
 
@@ -144,7 +153,12 @@ theorem green_57.variants.z3 :
   sorry
 
 #well_defined_obligations green_57.variants.z3
-prove_well_defined green_57.variants.z3
+prove_well_defined green_57.variants.z3 by
+  all_goals wd_split
+  all_goals first
+    | exact Complex.normSq_nonneg _
+    | trivial
+    | exact pow_ne_zero _ (Nat.cast_ne_zero.2 Fintype.card_ne_zero)
 /--
 Is it true that for every finite abelian group $G$ the spaces $\Phi(G)$ and $\Phi'(G)$,
 obtained from kernels $\phi(g) = \mathbb{E}_{x_1 + x_2 + x_3 = g} f_1(x_2, x_3)
@@ -163,7 +177,12 @@ theorem green_57 :
   sorry
 
 #well_defined_obligations green_57
-prove_well_defined green_57
+prove_well_defined green_57 by
+  all_goals wd_split
+  all_goals first
+    | exact Complex.normSq_nonneg _
+    | trivial
+    | exact pow_ne_zero _ (Nat.cast_ne_zero.2 Fintype.card_ne_zero)
 
 
 

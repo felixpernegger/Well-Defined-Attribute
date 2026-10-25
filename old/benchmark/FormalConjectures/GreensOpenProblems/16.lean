@@ -51,6 +51,14 @@ def SolutionFree (A : Finset ℕ) : Prop :=
 noncomputable def f (N : ℕ) : ℕ :=
   sSup {k : ℕ | ∃ A : Finset ℕ, A ⊆ Icc 1 N ∧ SolutionFree A ∧ A.card = k}
 
+-- `∅` is solution-free, and every candidate has at most `N` elements.
+well_defined_iff (N : ℕ) : f N if [] := by
+  intro N
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨⟨0, ∅, empty_subset _, by simp [SolutionFree], rfl⟩,
+    ⟨N, by rintro _ ⟨A, hA, -, rfl⟩; simpa using card_le_card hA⟩⟩
+
 /-- What is the largest subset of $[N]$ with no solution to $x + 3y = 2z + 2w$ in distinct integers $x, y, z, w$? -/
 @[category research open, AMS 5 11]
 theorem green_16 (N : ℕ) :
@@ -77,6 +85,8 @@ theorem green_16_upper_bound :
     ∃ c > (0 : ℝ), (fun N ↦ (f N : ℝ)) ≪ fun N ↦ (N : ℝ) * exp (-c * (log N) ^ (1 / 7 : ℝ)) := by
   sorry
 
+-- junk, benign: `log N` at `N = 0` (`0 < N`), invisible to `≪` (`=O[atTop]`); the base condition
+-- `0 ≤ log N` of `(log N) ^ (1 / 7)` holds for natural `N`.
 #well_defined_obligations green_16_upper_bound
 prove_well_defined green_16_upper_bound
 
@@ -98,6 +108,14 @@ def ZhaoSolutionFree (A : Finset ℕ) : Prop :=
 noncomputable def g (N : ℕ) : ℕ :=
   sSup {k : ℕ | ∃ A : Finset ℕ, A ⊆ Icc 1 N ∧ ZhaoSolutionFree A ∧ A.card = k}
 
+-- `∅` is solution-free, and every candidate has at most `N` elements.
+well_defined_iff (N : ℕ) : g N if [] := by
+  intro N
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨⟨0, ∅, empty_subset _, by simp [ZhaoSolutionFree], rfl⟩,
+    ⟨N, by rintro _ ⟨A, hA, -, rfl⟩; simpa using card_le_card hA⟩⟩
+
 /-- From [Yufei Zhao]: Is there a subset of $\{1, \ldots, N\}$ of size
 $N^{1/3 - o(1)}$ with no nontrivial solutions to $x + 2y + 3z = x' + 2y' + 3z'$? -/
 @[category research open, AMS 5 11]
@@ -106,6 +124,8 @@ theorem zhao_question :
       ∀ᶠ N in atTop, (g N : ℝ) ≥ (N : ℝ) ^ (1 / 3 - h N) := by
   sorry
 
+-- junk, benign: `N ^ (1 / 3 - h N)` at `N = 0` with a possibly negative exponent (`0 ^ e = 0`
+-- instead of `∞`), invisible to `∀ᶠ N in atTop`.
 #well_defined_obligations zhao_question
 prove_well_defined zhao_question
 

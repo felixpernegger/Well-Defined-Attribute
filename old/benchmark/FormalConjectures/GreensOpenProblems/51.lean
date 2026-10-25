@@ -19,6 +19,10 @@ import WellDefinedBenchmark
 -- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.
 set_option well_defined.pruneContext false
 
+-- ported: Mathlib v4.35.0-rc2 does not synthesize `Module (ZMod 2) (𝔽₂ n)` over the
+-- semiring of `ZMod 2` as a field (`DivisionRing`, `FiniteDimensional`) without this.
+set_option backward.isDefEq.respectTransparency false
+
 
 /-!
 # Green's Open Problem 51
@@ -50,6 +54,16 @@ namespace Green51
 noncomputable def guaranteedMaxCosetDim (n : ℕ) (α : ℝ) : ℕ :=
   sInf { maxCosetDim (ZMod 2) (𝔽₂ n) ↑(A + A) | (A : Finset (𝔽₂ n)) (_h : A.dens ≥ α) }
 
+-- Some `A` has density `≥ α` iff `α ≤ 1` (`univ`); otherwise the `sInf` is the junk `sInf ∅ = 0`.
+well_defined_iff (n : ℕ) (α : ℝ) : guaranteedMaxCosetDim n α if α ≤ 1 := by
+  intro n α
+  wd_unfold
+  constructor
+  · rintro ⟨-, ⟨_, A, hA, -⟩, -⟩
+    exact le_trans hA (by exact_mod_cast A.dens_le_one)
+  · intro h
+    exact ⟨fun _ _ => inferInstance, ⟨_, Finset.univ, by simpa using h, rfl⟩, OrderBot.bddBelow _⟩
+
 /--
 Suppose that $A \subset \mathbb{F}_2^n$ is a set of density $\alpha$. What is the largest size of coset
 guaranteed to be contained in $2A$?
@@ -61,6 +75,8 @@ of a guaranteed coset.
 theorem green_51 : answer(sorry) = guaranteedMaxCosetDim := by
   sorry
 
+-- junk, benign: for `α > 1` no `A` has density `≥ α`, and `guaranteedMaxCosetDim n α` is the junk
+-- `sInf ∅ = 0`; densities above `1` are degenerate, and the answer is left open (`sorry`).
 #well_defined_obligations green_51
 prove_well_defined green_51
 
@@ -95,6 +111,8 @@ theorem green_51.one_half :
           n ≤ guaranteedMaxCosetDim n α + c := by
   sorry
 
+-- junk, benign: `k / √n` divides by `√0 = 0` at `n = 0`, invisible to `∀ᶠ n in atTop`;
+-- `guaranteedMaxCosetDim n α` is well defined since `α ≤ 1`.
 #well_defined_obligations green_51.one_half
 prove_well_defined green_51.one_half
 
@@ -115,6 +133,10 @@ theorem green_51.lower_ap :
         exp (c * log (N : ℝ) ^ (1/2 : ℝ)) ≤ guaranteedMaxAPLength N α := by
   sorry
 
+-- junk, benign: `log N` at `N = 0` (`0 < N` fails), invisible to `∀ᶠ N in atTop`. The other
+-- obligations hold: `guaranteedMaxAPLength N α` is well defined for `α ≤ 1` (`Icc 1 N` has
+-- `α N ≤ N` elements; the APs in the finite `A + A` include `∅` and have length `≤ #(A + A)`), and
+-- `0 ≤ log N`.
 #well_defined_obligations green_51.lower_ap
 prove_well_defined green_51.lower_ap
 
@@ -129,6 +151,10 @@ theorem green_51.upper_ap :
         guaranteedMaxAPLength N α ≤ exp (c * log (N : ℝ) ^ (2/3 + ε : ℝ)) := by
   sorry
 
+-- junk, benign: `log N` at `N = 0` (`0 < N` fails), invisible to `∀ᶠ N in atTop`. The other
+-- obligations hold: `guaranteedMaxAPLength N α` is well defined for `α < 1 / 2` (`Icc 1 N` has
+-- `α N ≤ N` elements; the APs in the finite `A + A` include `∅` and have length `≤ #(A + A)`), and
+-- `0 ≤ log N`.
 #well_defined_obligations green_51.upper_ap
 prove_well_defined green_51.upper_ap
 

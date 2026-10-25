@@ -83,7 +83,9 @@ theorem green_41 : ∀ ε > 0, minCopies ε = (answer(sorry) : ℝ → ℕ) ε :
   sorry
 
 #well_defined_obligations green_41
-prove_well_defined green_41
+prove_well_defined green_41 by
+  -- sorry: [Ma15] (`minCopies_set_nonempty`, sorried upstream) makes the set nonempty for `ε > 0`.
+  all_goals (wd_unfold; exact ⟨minCopies_set_nonempty _ ‹_›, OrderBot.bddBelow _⟩)
 
 /--
 Can the triple-exponential bound of [KrLe25] be improved by one exponential? That is, do
@@ -97,7 +99,11 @@ theorem green_41.variants.double_exponential_bound : answer(sorry) ↔
   sorry
 
 #well_defined_obligations green_41.variants.double_exponential_bound
-prove_well_defined green_41.variants.double_exponential_bound
+prove_well_defined green_41.variants.double_exponential_bound by
+  -- sorry: [Ma15] (`minCopies_set_nonempty`, sorried upstream) makes the set nonempty for `ε > 0`.
+  all_goals
+    wd_unfold
+    exact ⟨minCopies_set_nonempty _ (Set.mem_Ioc.1 ‹_›).1, OrderBot.bddBelow _⟩
 
 /-- Is $\varepsilon^{-C}$ rotations enough? -/
 @[category research open, AMS 51 52]
@@ -106,7 +112,11 @@ theorem green_41.variants.polynomial_bound : answer(sorry) ↔
   sorry
 
 #well_defined_obligations green_41.variants.polynomial_bound
-prove_well_defined green_41.variants.polynomial_bound
+prove_well_defined green_41.variants.polynomial_bound by
+  -- sorry: [Ma15] (`minCopies_set_nonempty`, sorried upstream) makes the set nonempty for `ε > 0`.
+  all_goals
+    wd_unfold
+    exact ⟨minCopies_set_nonempty _ (Set.mem_Ioc.1 ‹_›).1, OrderBot.bddBelow _⟩
 
 /--
 [KrLe25] have established the first quantitative bound, showing via an analysis of [Ma15]'s method
@@ -118,6 +128,10 @@ theorem green_41.variants.kravitz_leng :
   sorry
 
 #well_defined_obligations green_41.variants.kravitz_leng
-prove_well_defined green_41.variants.kravitz_leng
+prove_well_defined green_41.variants.kravitz_leng by
+  -- sorry: [Ma15] (`minCopies_set_nonempty`, sorried upstream) makes the set nonempty for `ε > 0`.
+  all_goals
+    wd_unfold
+    exact ⟨minCopies_set_nonempty _ (Set.mem_Ioc.1 ‹_›).1, OrderBot.bddBelow _⟩
 
 end Green41

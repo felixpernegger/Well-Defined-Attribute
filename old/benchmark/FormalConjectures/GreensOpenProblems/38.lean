@@ -75,6 +75,18 @@ at $0$.
 noncomputable def LargestAdmissibleCardinality : ℕ → ℝ := fun n ↦
   (sSup (ValidCardinalities n) : ℕ)
 
+-- `∅` is admissible, and every admissible set has at most `7 ^ n` elements (as in the tests
+-- `green_38.test_zero_mem_validCardinalities` and `green_38.test_bound_above` below).
+well_defined_iff (n : ℕ) : LargestAdmissibleCardinality n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  refine ⟨⟨0, ∅, by simp [IntersectsOnlyAtZero], Finset.card_empty⟩, ⟨7 ^ n, ?_⟩⟩
+  rintro _ ⟨A, _, rfl⟩
+  calc A.card
+    _ ≤ Fintype.card (𝔽₇ n) := A.card_le_univ
+    _ = _ := by simp
+
 /-- The lower bound constant $C_1 \approx 3.2578$ from [Po20]. -/
 @[well_defined for body]
 noncomputable def C₁ : ℝ := (367 : ℝ) ^ (5⁻¹ : ℝ)
@@ -82,6 +94,14 @@ noncomputable def C₁ : ℝ := (367 : ℝ) ^ (5⁻¹ : ℝ)
 /-- The upper bound constant $C_2 \approx 3.3177$ from [La79]. -/
 @[well_defined for body]
 noncomputable def C₂ : ℝ := (7 * Real.cos (Real.pi / 7)) / (1 + Real.cos (Real.pi / 7))
+
+-- `cos (π / 7) > 0`.
+well_defined_iff : C₂ if [] := by
+  wd_unfold
+  have := Real.cos_pos_of_mem_Ioo (x := Real.pi / 7)
+    ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩
+  simp only [iff_true]
+  exact ⟨by norm_num, ne_of_gt (by linarith)⟩
 
 /-- Can we improve the lower bound? The answer sequence must be eventually nonnegative, since
 `=O` compares norms. -/

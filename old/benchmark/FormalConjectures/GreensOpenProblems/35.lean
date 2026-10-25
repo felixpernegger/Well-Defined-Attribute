@@ -79,6 +79,10 @@ theorem green_35.lower :
       (ENNReal.ofReal (Real.sqrt (4 / 7)) < lb 2 ∨ 0.64 < lb ∞) := by
   sorry
 
+-- junk, benign: `c.WellDefinedAt` asks that `f ⋆ f` converge at every point, for every density `f`;
+-- it diverges e.g. at `x = 1` for `f x ∝ |x - 1/2| ^ (-1/2)` on `[0, 1]`, where Mathlib's convolution
+-- is `0`. For integrable `f`, `f ⋆ f` is integrable, so this happens only on a null set, invisible
+-- to `eLpNorm`.
 #well_defined_obligations green_35.lower
 prove_well_defined green_35.lower
 
@@ -90,6 +94,7 @@ theorem green_35.upper :
     (∀ p, 1 < p → c p ≤ ub p) ∧ ub ∞ < 0.7516 := by
   sorry
 
+-- junk, benign: `f ⋆ f` diverges on a null set for some densities `f` (see `green_35.lower`).
 #well_defined_obligations green_35.upper
 prove_well_defined green_35.upper
 
@@ -101,6 +106,7 @@ namespace variants
 theorem c_2_lower : ENNReal.ofReal (Real.sqrt (4 / 7)) ≤ c 2 := by
   sorry
 
+-- junk, benign: `f ⋆ f` diverges on a null set for some densities `f` (see `green_35.lower`).
 #well_defined_obligations c_2_lower
 prove_well_defined c_2_lower
 
@@ -109,6 +115,7 @@ prove_well_defined c_2_lower
 theorem c_inf_lower : 0.64 ≤ c ∞ := by
   sorry
 
+-- junk, benign: `f ⋆ f` diverges on a null set for some densities `f` (see `green_35.lower`).
 #well_defined_obligations c_inf_lower
 prove_well_defined c_inf_lower
 
@@ -118,6 +125,7 @@ autoconvolution supremum $1.50972\ldots$, which rescales to $0.75486\ldots$. -/
 theorem c_inf_upper : c ∞ ≤ 0.7549 := by
   sorry
 
+-- junk, benign: `f ⋆ f` diverges on a null set for some densities `f` (see `green_35.lower`).
 #well_defined_obligations c_inf_upper
 prove_well_defined c_inf_upper
 
@@ -128,6 +136,7 @@ $0.75265$. -/
 theorem c_inf_upper_ae25 : c ∞ ≤ 0.75265 := by
   sorry
 
+-- junk, benign: `f ⋆ f` diverges on a null set for some densities `f` (see `green_35.lower`).
 #well_defined_obligations c_inf_upper_ae25
 prove_well_defined c_inf_upper_ae25
 
@@ -137,6 +146,7 @@ supremum at most $1.5032$, which rescales to $0.7516$. -/
 theorem c_inf_upper_ggtw25 : c ∞ ≤ 0.7516 := by
   sorry
 
+-- junk, benign: `f ⋆ f` diverges on a null set for some densities `f` (see `green_35.lower`).
 #well_defined_obligations c_inf_upper_ggtw25
 prove_well_defined c_inf_upper_ggtw25
 
@@ -145,6 +155,7 @@ prove_well_defined c_inf_upper_ggtw25
 theorem c_inf_lower_young : (c 2) ^ 2 ≤ c ∞ := by
   sorry
 
+-- junk, benign: `f ⋆ f` diverges on a null set for some densities `f` (see `green_35.lower`).
 #well_defined_obligations c_inf_lower_young
 prove_well_defined c_inf_lower_young
 

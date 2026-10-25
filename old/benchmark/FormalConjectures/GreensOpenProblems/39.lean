@@ -56,6 +56,14 @@ def proportionCoverable (p k c : ℕ) : ℚ :=
     let coverable := S.filter (fun A => ∃ T : Finset (ZMod p), T.card ≤ c ∧ A + T = Finset.univ)
     (coverable.card : ℚ) / (S.card : ℚ)
 
+-- The denominator is `p.choose k ≠ 0`, as `k ≤ p` in that branch.
+well_defined_iff (p k c : ℕ) : proportionCoverable p k c if [] := by
+  intro p k c; wd_unfold; simp only [iff_true]
+  refine ⟨fun _ _ _ _ => trivial, fun h hk => ?_⟩
+  have : NeZero p := ⟨h⟩
+  rw [Finset.card_powersetCard, Finset.card_univ, ZMod.card]
+  exact_mod_cast (Nat.choose_pos (by omega)).ne'
+
 @[category test, AMS 5 60]
 theorem proportionCoverable_p_p_1 : proportionCoverable 3 3 1 = 1 := by decide +kernel
 
@@ -140,6 +148,7 @@ theorem green_39.variant_theta : answer(sorry) ↔
   sorry
 
 #well_defined_obligations green_39.variant_theta
-prove_well_defined green_39.variant_theta
+prove_well_defined green_39.variant_theta by
+  all_goals positivity
 
 end Green39

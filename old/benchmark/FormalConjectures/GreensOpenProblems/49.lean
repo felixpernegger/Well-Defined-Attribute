@@ -69,7 +69,8 @@ theorem green_49 : answer(True) ↔
   sorry
 
 #well_defined_obligations green_49
-prove_well_defined green_49
+prove_well_defined green_49 by
+  all_goals wd_lt_tactics
 
 -- TODO(jgd) Formulate the analogue (still open) conjecture for subsets of $\mathbb{Z}$ [Gr24, Problem 49, p.25]
 end Green49

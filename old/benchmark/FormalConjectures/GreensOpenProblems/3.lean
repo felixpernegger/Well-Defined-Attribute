@@ -51,6 +51,7 @@ theorem green_3 :
   sorry
 
 #well_defined_obligations green_3
-prove_well_defined green_3
+prove_well_defined green_3 by
+  all_goals wd_arith
 
 end Green3

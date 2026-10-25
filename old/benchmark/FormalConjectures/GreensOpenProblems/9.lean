@@ -55,6 +55,8 @@ theorem green_9_i :
     (fun (N : ℕ) ↦ (r 3 N : ℝ)) ≪ fun (N : ℕ) ↦ (N : ℝ) * (Real.log N) ^ (-10 : ℝ) := by
   sorry
 
+-- junk, benign: `Real.log N` at `N = 0` (`0 < N`) and `(log N) ^ (-c)` at `log N = 0` (`N ≤ 1`,
+-- `0 ^ (-c) = 0` instead of `∞`), invisible to `≪` (`=O[atTop]`).
 #well_defined_obligations green_9_i
 prove_well_defined green_9_i
 
@@ -67,6 +69,8 @@ theorem green_9_ii : answer(sorry) ↔
       ≪ fun (N : ℕ) ↦ (N : ℝ) * (Real.log N) ^ (-c) := by
   sorry
 
+-- junk, benign: `Real.log N` at `N = 0` (`0 < N`) and `(log N) ^ (-c)` at `log N = 0` (`N ≤ 1`,
+-- `0 ^ (-c) = 0` instead of `∞`), invisible to `≪` (`=O[atTop]`).
 #well_defined_obligations green_9_ii
 prove_well_defined green_9_ii
 
@@ -80,7 +84,8 @@ theorem green_9_iii : answer(sorry) ↔
   sorry
 
 #well_defined_obligations green_9_iii
-prove_well_defined green_9_iii
+prove_well_defined green_9_iii by
+  all_goals wd_arith
 
 -- TODO(jeangud): Add some additional bounds from the literature.
 

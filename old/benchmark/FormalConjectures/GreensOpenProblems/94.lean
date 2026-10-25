@@ -50,7 +50,8 @@ theorem green_94_outer_measure :
   sorry
 
 #well_defined_obligations green_94_outer_measure
-prove_well_defined green_94_outer_measure
+prove_well_defined green_94_outer_measure by
+  all_goals wd_arith
 
 /--
 Let `A ⊂ R` be a set of positive measure. Does $A$ contain an affine copy of `{1, 1/2, 1/4, . . . }`?
@@ -63,6 +64,7 @@ theorem green_94 :
   sorry
 
 #well_defined_obligations green_94
-prove_well_defined green_94
+prove_well_defined green_94 by
+  all_goals wd_arith
 
 end Green94

@@ -79,6 +79,8 @@ theorem green_25.upper :
     ¬ ∀ᶠ N in atTop, Property25 (ans N) N := by
   sorry
 
+-- junk, benign: `bestUpper N = N / log N` divides by `log N = 0` at `N ≤ 1` (and `log 0`),
+-- invisible to `=o[atTop]`/`=Θ[atTop]`/`≫`.
 #well_defined_obligations green_25.upper
 prove_well_defined green_25.upper
 
@@ -94,6 +96,8 @@ theorem green_25.lower :
       ∀ᶠ N in atTop, Property25 (k N) N := by
   sorry
 
+-- junk, benign: `bestLower N = log (log N)` needs `log N > 0`, i.e. `N ≥ 2`; junk at `N ≤ 1` is
+-- invisible to `=o[atTop]`.
 #well_defined_obligations green_25.lower
 prove_well_defined green_25.lower
 
@@ -111,6 +115,8 @@ theorem green_25.variants.lower_ess89 :
     ∀ᶠ N in atTop, Property25 (k N) N := by
   sorry
 
+-- junk, benign: `bestLower N = log (log N)` needs `log N > 0`, i.e. `N ≥ 2`; junk at `N ≤ 1` is
+-- invisible to `=o[atTop]`.
 #well_defined_obligations green_25.variants.lower_ess89
 prove_well_defined green_25.variants.lower_ess89
 
@@ -128,6 +134,8 @@ theorem green_25.variants.upper_ess89 :
     ¬ ∀ᶠ N in atTop, Property25 (k N) N := by
   sorry
 
+-- junk, benign: `bestUpper N = N / log N` divides by `log N = 0` at `N ≤ 1` (and `log 0`),
+-- invisible to `=o[atTop]`/`=Θ[atTop]`/`≫`.
 #well_defined_obligations green_25.variants.upper_ess89
 prove_well_defined green_25.variants.upper_ess89
 
@@ -144,6 +152,8 @@ theorem green_25.variants.upper_ess89_trivial :
     ¬ ∀ᶠ N in atTop, Property25 (k N) N := by
   sorry
 
+-- junk, benign: `bestUpper N = N / log N` divides by `log N = 0` at `N ≤ 1` (and `log 0`),
+-- invisible to `=o[atTop]`/`=Θ[atTop]`/`≫`.
 #well_defined_obligations green_25.variants.upper_ess89_trivial
 prove_well_defined green_25.variants.upper_ess89_trivial
 

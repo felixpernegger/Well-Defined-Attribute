@@ -54,6 +54,8 @@ theorem green_61 :
   sorry
 
 #well_defined_obligations green_61
-prove_well_defined green_61
+prove_well_defined green_61 by
+  intro h0
+  exact absurd (Nat.cast_eq_zero.1 h0) (by omega)
 
 end Green61

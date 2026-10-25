@@ -62,6 +62,26 @@ structure AllowedSet (k : ℕ) (N : ℕ) (s : Finset (ℕ × ℕ)) : Prop where
 noncomputable def AllowedSetSize (k : ℕ) (N : ℕ) : ℕ :=
   sSup {r | ∃ s, r = s.card ∧ AllowedSet k N s}
 
+-- For `k ≥ 1`, `∅` is allowed and allowed sets lie in `[N]²`; for `k = 0` no set is allowed (the
+-- empty `t ⊆ s` would have to be non-collinear), so `AllowedSetSize 0 N` is the junk `sSup ∅`.
+well_defined_iff (k N : ℕ) : AllowedSetSize k N if 1 ≤ k := by
+  intro k N
+  wd_unfold
+  constructor
+  · rintro ⟨⟨_, s, rfl, hs⟩, -⟩
+    by_contra hk
+    exact hs.not_collinear (Finset.empty_subset s) (by simp; omega) (by simp [collinear_empty])
+  · intro hk
+    refine ⟨⟨0, ∅, rfl, ⟨by simp, fun t ht hc => ?_⟩⟩, ⟨N * N, ?_⟩⟩
+    · rw [Finset.subset_empty.1 ht] at hc
+      simp at hc
+      omega
+    · rintro r ⟨s, rfl, hs⟩
+      calc s.card ≤ (Finset.range N ×ˢ Finset.range N).card :=
+            Finset.card_le_card fun i hi => by
+              simpa [Finset.mem_product] using hs.is_bounded i hi
+        _ = N * N := by simp
+
 /-- By the pigeon hole principle, the size of a subset of an $N \times N$ grid such that no $k$
 points lie on a line is bounded by $\leq (k - 1) * N$. -/
 @[category textbook, AMS 5 52]
@@ -87,6 +107,8 @@ theorem allowedSetSize_le {k : ℕ} {N : ℕ} :
     _ ≤ ∑ _x ∈ Finset.range N, (k - 1) := Finset.sum_le_sum key
     _ = (k - 1) * N := by simp [mul_comm]
 
+-- junk, benign: at `k = 0` no set is allowed, so `AllowedSetSize 0 N = sSup ∅ = 0`, and `k - 1`
+-- truncates to `0`: the bound reads `0 ≤ 0`, a degenerate case of the pigeonhole bound.
 #well_defined_obligations allowedSetSize_le
 prove_well_defined allowedSetSize_le
 

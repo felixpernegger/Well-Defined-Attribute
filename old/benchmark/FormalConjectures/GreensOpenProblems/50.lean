@@ -67,6 +67,14 @@ theorem green_50 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations green_50
-prove_well_defined green_50
+prove_well_defined green_50 by
+  all_goals first
+    | infer_instance
+    -- Mathlib v4.35.0-rc2 only finds `Module.Finite (ZMod 2) W` with this option (as in 51–53).
+    | (set_option backward.isDefEq.respectTransparency false in exact Module.rank_lt_aleph0 _ _)
+    | (have h := Finset.dens_pos.2 ‹Finset.Nonempty _›
+       first
+         | exact_mod_cast h.ne'
+         | exact one_div_pos.2 (by exact_mod_cast h))
 
 end Green50

@@ -70,6 +70,16 @@ def CohnElkiesAdmissible (f : V → ℝ) : Prop :=
     (∀ x : V, |f x| ≤ C / (1 + ‖x‖) ^ ((Module.finrank ℝ V : ℝ) + δ)) ∧
     (∀ t : V, |fHat f t| ≤ C / (1 + ‖t‖) ^ ((Module.finrank ℝ V : ℝ) + δ))
 
+-- `V` is finite-dimensional and `1 + ‖x‖ > 0`.
+well_defined_iff (f : V → ℝ) : CohnElkiesAdmissible f if [] := by
+  intros
+  wd_unfold
+  simp only [iff_true]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intros <;>
+    first
+      | exact Module.rank_lt_aleph0 _ _
+      | positivity
+
 /--
 The structural rules a function must satisfy to successfully pass through
 the Cohn-Elkies scheme and generate *some* valid upper bound.
@@ -92,6 +102,13 @@ def CohnElkiesOptimal (d : ℕ) (bound : ℝ) : Prop :=
   ∃ f : ℝ^d → ℝ,
     SatisfiesCohnElkiesScheme f ∧
     f 0 / fHat f 0 = bound
+
+-- `0 < fHat f 0` is part of `SatisfiesCohnElkiesScheme f`.
+well_defined_iff (d : ℕ) (bound : ℝ) : CohnElkiesOptimal d bound if [] := by
+  intro d bound
+  wd_unfold
+  simp only [iff_true]
+  exact fun f hf => hf.2.2.2.2.1.ne'
 
 /--
 Can the Cohn-Elkies scheme be used to prove the optimal bound for circle-packings in 2 dimensions?

@@ -94,6 +94,7 @@ theorem green_26.variants.alm91 :
           ∑ i, A i = univ := by
   sorry
 
+-- junk, benign: `Real.log n` at `n = 0`, invisible to `=O[atTop]`.
 #well_defined_obligations green_26.variants.alm91
 prove_well_defined green_26.variants.alm91
 

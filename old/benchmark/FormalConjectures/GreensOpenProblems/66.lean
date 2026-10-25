@@ -52,6 +52,7 @@ theorem green_66 :
           (n : ℝ) ∈ Set.Icc (X - (1 / 10 : ℝ) * X ^ (1 / 4 : ℝ)) X := by
   sorry
 
+-- junk, benign: `X ^ (1 / 4 : ℝ)` is junk for `X < 0`, invisible to `∀ᶠ X in atTop`.
 #well_defined_obligations green_66
 prove_well_defined green_66
 
@@ -67,6 +68,7 @@ theorem green_66.variants.trivial_bound :
   -- below `X - u ^ 2`.
   sorry
 
+-- junk, benign: `X ^ (1 / 4 : ℝ)` is junk for `X < 0`, invisible to `∀ᶠ X in atTop`.
 #well_defined_obligations green_66.variants.trivial_bound
 prove_well_defined green_66.variants.trivial_bound
 

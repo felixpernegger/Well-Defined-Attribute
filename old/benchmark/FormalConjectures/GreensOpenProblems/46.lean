@@ -53,6 +53,12 @@ def IsCoveredByResidues (x y : ℕ) : Prop :=
 noncomputable def maxY (x : ℕ) : ℝ :=
   ((sSup { y | IsCoveredByResidues x y } : ℕ) : ℝ)
 
+-- sorry: `0` is covered (`Icc 1 0 = ∅`); by the Chinese remainder theorem some
+-- `m ∈ [1, ∏_{p ≤ x} p]` has `m ≡ a p + 1 [MOD p]` for every prime `p ≤ x`, so no
+-- `y ≥ ∏_{p ≤ x} p` is covered.
+well_defined_iff (x : ℕ) : maxY x if [] := by
+  sorry
+
 /-- Best-known lower bound [Ra38]. -/
 @[well_defined for body]
 noncomputable def bestLower (x : ℕ) : ℝ :=
@@ -69,6 +75,8 @@ theorem green_46.improve_lower :
     (bestLower =o[atTop] ans) ∧ (ans ≪ maxY) := by
   sorry
 
+-- junk, benign: `bestLower x` takes `log (log (log x))` and divides by `log (log x)`, junk for
+-- `x ≤ 2` (`log (log x) ≤ 0`); `=o[atTop]` and `≪` do not see small `x`.
 #well_defined_obligations green_46.improve_lower
 prove_well_defined green_46.improve_lower
 
@@ -89,6 +97,8 @@ theorem green_46.improve_upper_conjectured :
       maxY ≪ fun x ↦ (x : ℝ) ^ (1 + o x) := by
   sorry
 
+-- junk, benign: `(x : ℝ) ^ (1 + o x)` at `x = 0` is junk if `1 + o 0 < 0`; `≪` does not see
+-- `x = 0`.
 #well_defined_obligations green_46.improve_upper_conjectured
 prove_well_defined green_46.improve_upper_conjectured
 
@@ -98,6 +108,8 @@ theorem green_46.variants.lower :
     bestLower ≪ maxY := by
   sorry
 
+-- junk, benign: `bestLower x` takes `log (log (log x))` and divides by `log (log x)`, junk for
+-- `x ≤ 2` (`log (log x) ≤ 0`); `=o[atTop]` and `≪` do not see small `x`.
 #well_defined_obligations green_46.variants.lower
 prove_well_defined green_46.variants.lower
 

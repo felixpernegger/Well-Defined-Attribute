@@ -19,6 +19,10 @@ import WellDefinedBenchmark
 -- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.
 set_option well_defined.pruneContext false
 
+-- ported: Mathlib v4.35.0-rc2 does not synthesize `Module (ZMod 2) (𝔽₂ n)` over the
+-- semiring of `ZMod 2` as a field (`DivisionRing`, `FiniteDimensional`) without this.
+set_option backward.isDefEq.respectTransparency false
+
 
 /-!
 # Green's Open Problem 52
@@ -50,7 +54,8 @@ theorem green_52 :
   sorry
 
 #well_defined_obligations green_52
-prove_well_defined green_52
+prove_well_defined green_52 by
+  all_goals wd_lt_tactics
 
 /--
 Could $2A$ even contain a coset of codimension $O(\log K)$?
@@ -74,7 +79,8 @@ theorem green_52_log :
   sorry
 
 #well_defined_obligations green_52_log
-prove_well_defined green_52_log
+prove_well_defined green_52_log by
+  all_goals first | wd_lt_tactics | wd_arith
 
 -- TODO(jgd): Implement variants from Green's comments [Gr24].
 

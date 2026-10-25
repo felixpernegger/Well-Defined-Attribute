@@ -68,6 +68,17 @@ or a blue $r$-term progression.
 @[well_defined for body]
 noncomputable def W (k r : ℕ) : ℕ := sInf (mixedMonoAPGuaranteeSet k r)
 
+-- sorry: van der Waerden's theorem in its finite form (Mathlib only has the infinite
+-- `Combinatorics.exists_mono_homothetic_copy`): for `N ≥ W(max k r)` every 2-colouring of
+-- `{1, …, N}` has a monochromatic `max k r`-term progression, so the set is nonempty.
+well_defined_iff (k r : ℕ) : W k r if [] := by
+  intro k r
+  wd_unfold
+  simp only [iff_true]
+  refine ⟨⟨fun _ _ _ _ _ _ => by norm_num, fun _ _ _ _ _ _ _ => by norm_num⟩, ?_,
+    OrderBot.bddBelow _⟩
+  sorry
+
 /--
 Is $W(k, r)$ a polynomial in $r$, for fixed $k$?
 
@@ -115,6 +126,9 @@ theorem green_14_lower_bound_green :
     (fun (r : ℕ) => Real.exp (c * (Real.log r)^(4/3 - o r))) =O[atTop] fun r => (W 3 r : ℝ) := by
   sorry
 
+-- junk, benign: `Real.log r` at `r = 0` (`0 < r`) and `(log r) ^ e` at `r ≤ 1` (possibly negative
+-- exponent of `0`), invisible to `=O[atTop]`; `W 3 r` exists by van der Waerden (`well_defined_iff`
+-- above).
 #well_defined_obligations green_14_lower_bound_green
 prove_well_defined green_14_lower_bound_green
 
@@ -125,6 +139,9 @@ theorem green_14_lower_bound_hunter :
     (fun (r : ℕ) => Real.exp (c * (Real.log r)^(2 - o r))) =O[atTop] (fun r => (W 3 r : ℝ)) := by
   sorry
 
+-- junk, benign: `Real.log r` at `r = 0` (`0 < r`) and `(log r) ^ e` at `r ≤ 1` (possibly negative
+-- exponent of `0`), invisible to `=O[atTop]`; `W 3 r` exists by van der Waerden (`well_defined_iff`
+-- above).
 #well_defined_obligations green_14_lower_bound_hunter
 prove_well_defined green_14_lower_bound_hunter
 
@@ -135,6 +152,8 @@ theorem green_14_lower_bound_brown_landman_robertson :
     (fun (r : ℕ) => (r : ℝ)^(2 - 1 / Real.log (Real.log r))) =O[atTop] (fun r => (W 3 r : ℝ)) := by
   sorry
 
+-- junk, benign: `log (log r)` and `1 / log (log r)` need `r ≥ 2` (`0 < log r`), and `r ^ e` at
+-- `r = 0`; junk only at `r ≤ 1`, invisible to `=O[atTop]`.
 #well_defined_obligations green_14_lower_bound_brown_landman_robertson
 prove_well_defined green_14_lower_bound_brown_landman_robertson
 
@@ -145,6 +164,7 @@ theorem green_14_lower_bound_li_shu :
     (fun (r : ℕ) => ((r : ℝ) / Real.log r)^2) =O[atTop] (fun r => (W 3 r : ℝ)) := by
   sorry
 
+-- junk, benign: `r / log r` at `r ≤ 1` (`log r ≠ 0`, `0 < r`), invisible to `=O[atTop]`.
 #well_defined_obligations green_14_lower_bound_li_shu
 prove_well_defined green_14_lower_bound_li_shu
 
@@ -155,6 +175,8 @@ theorem green_14_upper_bound_schoen :
     (fun (r : ℕ) => ((W 3 r) : ℝ)) =O[atTop] (fun r => Real.exp ((r : ℝ) ^ (1 - c))) := by
   sorry
 
+-- junk, benign: `r ^ (1 - c)` at `r = 0` with `1 - c < 0` (`0 ^ e = 0` instead of `∞`), invisible
+-- to `=O[atTop]`.
 #well_defined_obligations green_14_upper_bound_schoen
 prove_well_defined green_14_upper_bound_schoen
 
@@ -165,6 +187,9 @@ theorem green_14_upper_bound_kelley_meka :
     (fun (r : ℕ) => ((W 3 r) : ℝ)) =O[atTop] (fun r => Real.exp (C * (Real.log r)^C)) := by
   sorry
 
+-- junk, benign: `Real.log r` at `r = 0` (`0 < r`) and `(log r) ^ e` at `r ≤ 1` (possibly negative
+-- exponent of `0`), invisible to `=O[atTop]`; `W 3 r` exists by van der Waerden (`well_defined_iff`
+-- above).
 #well_defined_obligations green_14_upper_bound_kelley_meka
 prove_well_defined green_14_upper_bound_kelley_meka
 
@@ -185,6 +210,9 @@ theorem green_14_variant_2r2 :
        (∃ s : Finset (Icc 1 (2 * r^2 - 1)), ({(s' : ℕ) | s' ∈ s}).IsAPOfLength r ∧ ∀ x ∈ s, c x = 1)) := by
   sorry
 
+-- junk, benign: the type `Σ r, Icc 1 (2 * r ^ 2 - 1) → Fin 2` truncates `2 * 0 ^ 2 - 1` to `0`
+-- at `r = 0`; `Icc 1 0 = ∅` is the intended `{1, …, -1} = ∅`. For the chosen `r ≥ 3` there is no
+-- truncation (`1 ≤ 2 * r ^ 2`).
 #well_defined_obligations green_14_variant_2r2
 prove_well_defined green_14_variant_2r2
 

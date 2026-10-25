@@ -67,6 +67,15 @@ monochromatic sum-product property.
 noncomputable def N₀ (r : ℕ) : ℕ :=
   sInf {N | ∀ c : Icc 1 N → Fin r, HasMonochromaticSumProduct N r c}
 
+-- sorry: the set is nonempty: for `r = 0` already `N = 1` (no colouring exists), for `r ≥ 1` by
+-- [GrSa25, Theorem 1.1] (`N₀ r ≤ exp (exp (r ^ 50))` for large `r`, and an `r`-colouring is also
+-- an `r'`-colouring for `r ≤ r'`).
+well_defined_iff (r : ℕ) : N₀ r if [] := by
+  intro r
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨sorry, OrderBot.bddBelow _⟩
+
 open scoped Asymptotics
 
 /-- The upper bound function from [GrSa25]. -/

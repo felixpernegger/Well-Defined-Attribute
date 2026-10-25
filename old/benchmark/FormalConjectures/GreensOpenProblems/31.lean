@@ -190,7 +190,8 @@ theorem green_31.variants.sidon_01n : answer(sorry) ↔
   sorry
 
 #well_defined_obligations green_31.variants.sidon_01n
-prove_well_defined green_31.variants.sidon_01n
+prove_well_defined green_31.variants.sidon_01n by
+  all_goals positivity
 
 /--
 The best-known upper bound for a Sidon subset of $\{0, 1\}^n$ ($N = 2^n$) is $N^{0.5753}$ [CLZ01].
@@ -203,6 +204,7 @@ theorem green_31.variants.sidon_01n_clz01 :
   sorry
 
 #well_defined_obligations green_31.variants.sidon_01n_clz01
-prove_well_defined green_31.variants.sidon_01n_clz01
+prove_well_defined green_31.variants.sidon_01n_clz01 by
+  all_goals positivity
 
 end Green31

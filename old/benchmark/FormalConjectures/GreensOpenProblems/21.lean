@@ -87,6 +87,10 @@ theorem green_21 : answer(sorry) ↔ ∃ B : ℕ → ℕ, ∀ (k : ℕ) (a : Fin
     ¬ RadoCondition a → minColours a ≤ B k := by
   sorry
 
+-- junk, benign (excluding): at `k = 0` the empty tuple fails `RadoCondition`, every colouring has
+-- the monochromatic solution `0 = 0`, and `minColours a = sInf ∅ = 0` (`minColours_eq_zero`); the
+-- intended value is `∞`, which would falsify any bound, but the problem tacitly has `k ≥ 1` and the
+-- junk `0 ≤ B 0` just drops this degenerate case. For `k ≥ 1` the set is nonempty by Rado's theorem.
 #well_defined_obligations green_21
 prove_well_defined green_21
 
@@ -100,7 +104,10 @@ theorem green_21.variants.fox_kleitman (a : Fin 3 → ℤ) (ha : ¬ RadoConditio
   sorry
 
 #well_defined_obligations green_21.variants.fox_kleitman
-prove_well_defined green_21.variants.fox_kleitman
+prove_well_defined green_21.variants.fox_kleitman by
+  -- sorry: Rado's theorem [Ra33]: `a` fails Rado's condition, so some finite colouring of `ℕ`
+  -- has no monochromatic solution and the set of `minColours a` is nonempty.
+  all_goals (wd_unfold; exact ⟨by intros; trivial, sorry, OrderBot.bddBelow _⟩)
 
 /--
 Green [Gr24] is not sure that the constant $24$ of [FoKl06] is sharp, and remarks that it might
@@ -115,7 +122,10 @@ theorem green_21.variants.fox_kleitman_sharp :
   sorry
 
 #well_defined_obligations green_21.variants.fox_kleitman_sharp
-prove_well_defined green_21.variants.fox_kleitman_sharp
+prove_well_defined green_21.variants.fox_kleitman_sharp by
+  -- sorry: Rado's theorem [Ra33]: `a` fails Rado's condition, so some finite colouring of `ℕ`
+  -- has no monochromatic solution and the set of `minColours a` is nonempty.
+  all_goals (wd_unfold; exact ⟨by intros; trivial, sorry, OrderBot.bddBelow _⟩)
 
 /--
 A question [FoKl06, Conjecture 5] of Fox and Kleitman, which they call a 'modular analogue' of
@@ -173,7 +183,13 @@ theorem green_21.variants.milicevic : ∀ k : ℕ, ∃ K : ℕ, ∀ r : ℕ, 0 <
   sorry
 
 #well_defined_obligations green_21.variants.milicevic
-prove_well_defined green_21.variants.milicevic
+prove_well_defined green_21.variants.milicevic by
+  -- `i : Fin k` gives the nonempty `I = {i}` with `2 ^ 0 ∣ _`, and every candidate is `≤ r`.
+  all_goals first
+    | (wd_unfold
+       exact ⟨by intros; trivial, by intros; positivity, ⟨0, Nat.zero_le _, {i},
+         singleton_nonempty i, by simp⟩, ⟨r, fun _ hd => hd.1⟩⟩)
+    | (unfold maxDepth; exact csSup_le' fun _ hd => hd.1)
 
 /--
 Not satisfying `RadoCondition` is Green's phrasing "if $\sum_{i \in I} a_i = 0$ then

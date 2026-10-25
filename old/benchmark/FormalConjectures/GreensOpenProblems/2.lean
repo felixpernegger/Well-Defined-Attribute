@@ -67,6 +67,8 @@ theorem green_2 : answer(sorry) ↔
       (maxRestrictedSumAvoidingSubsetSize A : ℝ) ≥ (Real.log n) ^ 100 := by
   sorry
 
+-- junk, benign: `Real.log n` at `n = 0` (`0 < n`), invisible to `∀ᶠ n in atTop`; there
+-- `(log 0) ^ 100 = 0` would make the bound trivial anyway.
 #well_defined_obligations green_2
 prove_well_defined green_2
 
@@ -79,6 +81,8 @@ theorem green_2_lower_bound_sanders :
       maxRestrictedSumAvoidingSubsetSize A ≥ Real.log n ^ (1 + c) := by
   sorry
 
+-- junk, benign: `Real.log n` at `n = 0` (`0 < n`), invisible to `∀ᶠ n in atTop`; the base
+-- condition `0 ≤ log n` of `log n ^ (1 + c)` holds for natural `n`.
 #well_defined_obligations green_2_lower_bound_sanders
 prove_well_defined green_2_lower_bound_sanders
 
@@ -108,6 +112,8 @@ theorem green_2_upper_bound_choi :
       (maxRestrictedSumAvoidingSubsetSize A : ℝ) ≤ A.card ^ (2 / 5 + o A.card) := by
   sorry
 
+-- junk, benign: `A.card ^ (2 / 5 + o A.card)` at `A.card = 0` (a possibly negative exponent of
+-- `0`), invisible to `∀ᶠ n in atTop`.
 #well_defined_obligations green_2_upper_bound_choi
 prove_well_defined green_2_upper_bound_choi
 
@@ -120,6 +126,8 @@ theorem green_2_upper_bound_ruzsa :
       (maxRestrictedSumAvoidingSubsetSize A : ℝ) < Real.exp (C * Real.sqrt (Real.log A.card)) := by
   sorry
 
+-- junk, benign: `Real.log A.card` at `A.card = 0` (`0 < A.card`), invisible to `∀ᶠ n in atTop`;
+-- `0 ≤ log A.card` (for `√`) holds for natural arguments.
 #well_defined_obligations green_2_upper_bound_ruzsa
 prove_well_defined green_2_upper_bound_ruzsa
 

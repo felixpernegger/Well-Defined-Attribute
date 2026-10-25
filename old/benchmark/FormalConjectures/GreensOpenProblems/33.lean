@@ -56,7 +56,8 @@ theorem green_33 :
   sorry
 
 #well_defined_obligations green_33
-prove_well_defined green_33
+prove_well_defined green_33 by
+  all_goals positivity
 
 /-- Trivial lower bound: if $A + A = \mathbb{Z}/q\mathbb{Z}$, then $|A|^2 \geq q$,
 since the sumset $A + A$ has at most $|A|^2$ elements. -/

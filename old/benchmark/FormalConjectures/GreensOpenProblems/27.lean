@@ -69,6 +69,9 @@ theorem green_27.equivalent :
   (answer(sorry) : ℕ → ℝ) ~[primesAtTop] m := by
   sorry
 
+-- junk, benign: `m p` is `sInf ∅ = 0` where no admissible `A` exists: `p = 0` (`ZMod 0 = ℤ`, the
+-- sum of the two largest elements is unique), `p = 1`, and the prime `p = 2` (`{0, 1}` has the
+-- unique sum `1`); `primesAtTop` ignores non-primes and finitely many primes.
 #well_defined_obligations green_27.equivalent
 prove_well_defined green_27.equivalent
 
@@ -79,6 +82,10 @@ theorem green_27.lower :
     (lowerBest =o[primesAtTop] ans) ∧ (ans =O[primesAtTop] m) := by
   sorry
 
+-- junk, benign: `m p` is `sInf ∅ = 0` where no admissible `A` exists: `p = 0` (`ZMod 0 = ℤ`, the
+-- sum of the two largest elements is unique), `p = 1`, and the prime `p = 2` (`{0, 1}` has the
+-- unique sum `1`); `primesAtTop` ignores non-primes and finitely many primes.
+-- `lowerBest p` needs `log (log (log (log p))) ≠ 0` etc., junk at small `p`.
 #well_defined_obligations green_27.lower
 prove_well_defined green_27.lower
 
@@ -89,6 +96,10 @@ theorem green_27.upper :
     (ans =o[primesAtTop] upperBest) ∧ (m =O[primesAtTop] ans) := by
   sorry
 
+-- junk, benign: `m p` is `sInf ∅ = 0` where no admissible `A` exists: `p = 0` (`ZMod 0 = ℤ`, the
+-- sum of the two largest elements is unique), `p = 1`, and the prime `p = 2` (`{0, 1}` has the
+-- unique sum `1`); `primesAtTop` ignores non-primes and finitely many primes.
+-- `upperBest p = log p ^ 2` at `p = 0`, not a prime.
 #well_defined_obligations green_27.upper
 prove_well_defined green_27.upper
 
@@ -102,6 +113,10 @@ theorem green_27.variants.lower_be23 :
       ω p * Real.log (p : ℝ) ≤ m p := by
   sorry
 
+-- junk, benign: `m p` is `sInf ∅ = 0` where no admissible `A` exists: `p = 0` (`ZMod 0 = ℤ`, the
+-- sum of the two largest elements is unique), `p = 1`, and the prime `p = 2` (`{0, 1}` has the
+-- unique sum `1`); `primesAtTop` ignores non-primes and finitely many primes.
+-- `log p` at `p = 0`, not a prime.
 #well_defined_obligations green_27.variants.lower_be23
 prove_well_defined green_27.variants.lower_be23
 
@@ -112,6 +127,10 @@ theorem green_27.variants.upper_be23 :
   m =O[primesAtTop] upperBest := by
   sorry
 
+-- junk, benign: `m p` is `sInf ∅ = 0` where no admissible `A` exists: `p = 0` (`ZMod 0 = ℤ`, the
+-- sum of the two largest elements is unique), `p = 1`, and the prime `p = 2` (`{0, 1}` has the
+-- unique sum `1`); `primesAtTop` ignores non-primes and finitely many primes.
+-- `upperBest p = log p ^ 2` at `p = 0`, not a prime.
 #well_defined_obligations green_27.variants.upper_be23
 prove_well_defined green_27.variants.upper_be23
 
@@ -121,6 +140,10 @@ theorem green_27.variants.previous_lower :
   (fun p ↦ Real.log (p : ℝ)) =O[primesAtTop] m := by
   sorry
 
+-- junk, benign: `m p` is `sInf ∅ = 0` where no admissible `A` exists: `p = 0` (`ZMod 0 = ℤ`, the
+-- sum of the two largest elements is unique), `p = 1`, and the prime `p = 2` (`{0, 1}` has the
+-- unique sum `1`); `primesAtTop` ignores non-primes and finitely many primes.
+-- `log p` at `p = 0`, not a prime.
 #well_defined_obligations green_27.variants.previous_lower
 prove_well_defined green_27.variants.previous_lower
 
@@ -130,6 +153,9 @@ theorem green_27.variants.previous_upper :
   m =O[primesAtTop] (fun p ↦ Real.sqrt (p : ℝ)) := by
   sorry
 
+-- junk, benign: `m p` is `sInf ∅ = 0` where no admissible `A` exists: `p = 0` (`ZMod 0 = ℤ`, the
+-- sum of the two largest elements is unique), `p = 1`, and the prime `p = 2` (`{0, 1}` has the
+-- unique sum `1`); `primesAtTop` ignores non-primes and finitely many primes.
 #well_defined_obligations green_27.variants.previous_upper
 prove_well_defined green_27.variants.previous_upper
 

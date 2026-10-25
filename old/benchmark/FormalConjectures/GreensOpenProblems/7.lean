@@ -168,6 +168,7 @@ theorem green_7.variants.positive_density :
   sorry
 
 #well_defined_obligations green_7.variants.positive_density
-prove_well_defined green_7.variants.positive_density
+prove_well_defined green_7.variants.positive_density by
+  all_goals first | infer_instance | wd_erdos
 
 end Green7

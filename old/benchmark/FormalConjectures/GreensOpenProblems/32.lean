@@ -86,6 +86,12 @@ def HasLargeGapDilate (ω : ℕ → ℝ) : Prop :=
     ∀ A : Finset (ZMod p), A.card = ⌊ω p⌋₊ →
     ∃ c : (ZMod p)ˣ, HasGap (c • A) ⌊100 * (p : ℝ) / ω p⌋₊
 
+-- `100 < ω p` is assumed before `⌊ω p⌋₊` and `100 * p / ω p` are used.
+well_defined_iff (ω : ℕ → ℝ) : HasLargeGapDilate ω if [] := by
+  intro ω; wd_unfold; simp only [iff_true]
+  refine ⟨fun p _ h _ _ => by linarith, fun _ _ _ _ _ _ _ _ _ => trivial,
+    fun p _ h _ _ _ _ => by positivity, fun p _ h _ _ _ _ => by positivity⟩
+
 /--
 Let $p$ be a prime and let $A \subset \mathbb{Z}/p\mathbb{Z}$ be a set of size $\lfloor \sqrt{p} \rfloor$.
 Is there a dilate of $A$ containing a gap of length $100\sqrt{p}$?
@@ -107,7 +113,13 @@ theorem green_32.variants.sh20_general :
   sorry
 
 #well_defined_obligations green_32.variants.sh20_general
-prove_well_defined green_32.variants.sh20_general
+prove_well_defined green_32.variants.sh20_general by
+  · exact_mod_cast (by omega : A.card ≠ 0)
+  · rename_i hp _
+    have := Fact.mk hp
+    have hAp : A.card ≤ p := by simpa [ZMod.card] using A.card_le_univ
+    rw [sub_nonneg, le_div_iff₀ (by exact_mod_cast (by omega : 0 < A.card))]
+    exact_mod_cast (by omega : 2 * A.card ≤ 2 * p)
 
 /--
 [Sh20] has used the polynomial method to show that this is true with 100 replaced by 2 [Gr24].
@@ -124,7 +136,13 @@ theorem green_32.variants.sh20_sqrt :
   sorry
 
 #well_defined_obligations green_32.variants.sh20_sqrt
-prove_well_defined green_32.variants.sh20_sqrt
+prove_well_defined green_32.variants.sh20_sqrt by
+  all_goals first
+    | positivity
+    | (rename_i hp _
+       apply Nat.le_floor
+       have : (1 : ℝ) ≤ √p := Real.one_le_sqrt.2 (by exact_mod_cast hp.one_lt.le)
+       push_cast; linarith)
 
 /-- In the regime $\omega(p) \sim c p$, this is Szemerédi's theorem [Gr24]. -/
 @[category research solved, AMS 5 11]
@@ -150,6 +168,8 @@ theorem green_32.variants.dirichlet_regime :
       HasLargeGapDilate ω := by
   sorry
 
+-- junk, benign: `Real.log p` at `p = 0`, inside `∀ᶠ p in atTop` (there it is even self-refuting:
+-- `101 ≤ ω 0 ≤ c * log 0 = 0` fails).
 #well_defined_obligations green_32.variants.dirichlet_regime
 prove_well_defined green_32.variants.dirichlet_regime
 
@@ -161,6 +181,7 @@ theorem green_32.variants.log_regime :
       HasLargeGapDilate ω) := by
   sorry
 
+-- junk, benign: `Real.log p` at `p = 0`, invisible to `~[atTop]`.
 #well_defined_obligations green_32.variants.log_regime
 prove_well_defined green_32.variants.log_regime
 
@@ -172,6 +193,11 @@ the affine space $v + W$ has size at least $L$ and is disjoint from $A$.
 def HasCosetHole {n : ℕ} (A : Finset (𝔽₂ n)) (L : ℕ) : Prop :=
   ∃ W : Submodule (ZMod 2) (𝔽₂ n), ∃ v : 𝔽₂ n,
     L ≤ Nat.card W ∧ ∀ w : W, v + (w : 𝔽₂ n) ∉ A
+
+-- Subspaces of the finite space `𝔽₂ n` are finite.
+well_defined_iff {n : ℕ} (A : Finset (𝔽₂ n)) (L : ℕ) : HasCosetHole A L if [] := by
+  intro n A L; wd_unfold; simp only [iff_true]
+  intro W _; infer_instance
 
 /-- The empty set in $\mathbb{F}_2^n$ has a coset hole (using the trivial subspace). -/
 @[category test, AMS 5 11]
@@ -192,6 +218,7 @@ theorem green_32.variants.finite_field :
   sorry
 
 #well_defined_obligations green_32.variants.finite_field
-prove_well_defined green_32.variants.finite_field
+prove_well_defined green_32.variants.finite_field by
+  all_goals positivity
 
 end Green32

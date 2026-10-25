@@ -60,6 +60,10 @@ theorem green_47 :
       ∨ (∃ P : Polynomial ℚ, P.degree = 2 ∧ ∀ a ∈ A, ∃ z : ℤ, (a : ℚ) = P.eval (z : ℚ)) := by
   sorry
 
+-- junk, benign: `(p + 1) / 2` truncates only at `p = 2` (`3 / 2 = 1`), where `ncard ≤ 1` says
+-- the same as `ncard ≤ 3 / 2`, and `∀ᶠ p in atTop` ignores it; `log X ^ 100` is `0` at `X = 0, 1`
+-- (division junk), invisible to `≪`. The other obligations hold: the image of `A` in `ZMod p` is
+-- finite, and so is `A ∩ Iic X`.
 #well_defined_obligations green_47
 prove_well_defined green_47
 

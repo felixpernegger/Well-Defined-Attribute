@@ -143,6 +143,11 @@ theorem green_77 :
       α ≪ fun n ↦ n ^ (-2 + o n) := by
   sorry
 
+-- junk, benign: `α n` is the junk `sSup ∅ = 0` for `n ≤ 2` (no `n` points are non-collinear), and
+-- `n ^ (-2 + o n)` is junk at `n = 0`; `≪` does not see small `n`. The checker also asks for
+-- `minTriangleArea S` at every `S` (a function argument of the image), junk `sInf ∅` for `S` with
+-- fewer than three points; the image only uses non-collinear `S`, where it is defined. For `n ≥ 3`,
+-- `α n` is a `sSup` of a nonempty set bounded by the area of the disc.
 #well_defined_obligations green_77
 prove_well_defined green_77
 

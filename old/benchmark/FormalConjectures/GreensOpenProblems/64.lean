@@ -49,6 +49,8 @@ theorem green_64 :
     answer(sorry) ↔ {p : ℕ | p.Prime ∧ Odd (Ω (p - 2))}.Infinite := by
   sorry
 
+-- junk, benign: `Ω (p - 2)` at `p = 2` is `Ω 0 = 0` (even), so `2` is not in the set; one prime
+-- more or less does not change whether the set is infinite. (`2 ≤ p` holds for primes.)
 #well_defined_obligations green_64
 prove_well_defined green_64
 
@@ -84,6 +86,7 @@ theorem green_64.variants.p_sub_one :
   sorry
 
 #well_defined_obligations green_64.variants.p_sub_one
-prove_well_defined green_64.variants.p_sub_one
+prove_well_defined green_64.variants.p_sub_one by
+  all_goals (have := ‹Nat.Prime _›.two_le; omega)
 
 end Green64

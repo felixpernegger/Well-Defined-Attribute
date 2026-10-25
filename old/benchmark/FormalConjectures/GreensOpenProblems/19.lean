@@ -81,6 +81,17 @@ def ValidExponent (c : ℝ) : Prop :=
 @[well_defined for body]
 noncomputable def C : ℝ := sInf {c | ValidExponent c}
 
+-- sorry: the set of valid exponents is nonempty ([FSS20]: `c = 4` is valid) and bounded below by
+-- `0` (for `c < 0`, `K * α ^ c > 1` for small `α`, while `#(S d univ) ≤ N ^ 2`).
+well_defined_iff : C if [] := by
+  wd_unfold
+  simp only [iff_true]
+  refine ⟨fun c => ⟨?_, ?_, ?_⟩, ?_⟩
+  · intros; trivial
+  · intros; linarith
+  · intros; linarith
+  · sorry
+
 /--
 What is $C$, the infimum of all exponents $c$ for which the following is true, uniformly for
 $0 < \alpha < 1$? Suppose that $A \subset \mathbb{F}_2^n \times \mathbb{F}_2^n$ is a set of density

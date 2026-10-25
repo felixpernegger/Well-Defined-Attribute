@@ -46,7 +46,8 @@ theorem green_4 (n : ℕ) :
   sorry
 
 #well_defined_obligations green_4
-prove_well_defined green_4
+prove_well_defined green_4 by
+  all_goals wd_lt_tactics
 
 /-- Defines a family of subsets of $A_n$ where each permutation $\pi$ in a subset obeys $\pi(x)$
 and $\forall v \in I$, $\pi(v)\notin I$ for a fixed $x$ and $I$. It is easy to demonstrate that such
@@ -68,6 +69,7 @@ theorem large_green_4 : ∀ᶠ n in .atTop,
   sorry
 
 #well_defined_obligations large_green_4
-prove_well_defined large_green_4
+prove_well_defined large_green_4 by
+  all_goals wd_lt_tactics
 
 end Green4

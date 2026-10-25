@@ -65,7 +65,9 @@ theorem green_5 :
   sorry
 
 #well_defined_obligations green_5
-prove_well_defined green_5
+prove_well_defined green_5 by
+  -- `Fintype.card G ≠ 0`: a group is nonempty.
+  all_goals wd_arith
 
 /--
 Kedlaya [Ke97] observed, refining some work of Babai and Sós [BaSo85], that it follows from the
@@ -95,7 +97,8 @@ theorem green_5.variants.sl_two (p : ℕ) [Fact p.Prime] :
   sorry
 
 #well_defined_obligations green_5.variants.sl_two
-prove_well_defined green_5.variants.sl_two
+prove_well_defined green_5.variants.sl_two by
+  all_goals wd_lt_tactics
 
 /--
 For the largest product-free subsets of $\mathrm{SL}_2(\mathbb{F}_p)$ of order $n$, the

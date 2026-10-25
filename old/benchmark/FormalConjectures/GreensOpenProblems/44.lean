@@ -56,6 +56,8 @@ theorem green_44 :
       10 * remaining.card ≤ N := by
   sorry
 
+-- junk, benign: `p i / 2` truncates for odd `p i`; the docstring fixes this reading (`⌊p_i / 2⌋`
+-- residue classes), so the floor is the intended value.
 #well_defined_obligations green_44
 prove_well_defined green_44
 
@@ -71,6 +73,8 @@ theorem green_44.variants.less_than_sqrt :
       10 * remaining.card ≤ N := by
   sorry
 
+-- junk, benign: `p i / 2` truncates for odd `p i`; the docstring fixes this reading (`⌊p_i / 2⌋`
+-- residue classes), so the floor is the intended value.
 #well_defined_obligations green_44.variants.less_than_sqrt
 prove_well_defined green_44.variants.less_than_sqrt
 
