@@ -11,6 +11,9 @@ of the mirror when this folder was created.
   The docstring documents `s.ncard = 0` for infinite `s`.
 - `Nat.card` ([mirror](../WellDefinedMathlib/Mathlib/SetTheory/Cardinal/Finite.lean)): tagged
   `Finite α`. The docstring documents `Nat.card α = 0` for infinite `α`.
+- `Matrix.inv` ([mirror](../WellDefinedMathlib/Mathlib/LinearAlgebra/Matrix/NonsingularInverse.lean)):
+  `A⁻¹` tagged `IsUnit A.det`. The docstring documents `A⁻¹ = 0` for a singular `A`. Found
+  missing by the LeanTriathlon benchmark (`BauerFike`'s condition number).
 - `Matroid.restrict` ([mirror](../WellDefinedMathlib/Mathlib/Combinatorics/Matroid/Minor/Restrict.lean)):
   tagged `R ⊆ M.E`. The docstring documents the value for `R ⊄ M.E` instead of calling it junk.
   It is tagged because the honest restriction only makes sense for `R ⊆ M.E`.

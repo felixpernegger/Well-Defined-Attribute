@@ -1,19 +1,12 @@
 import Mathlib.Combinatorics.Configuration
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 import WellDefinedMathlib.Mathlib.CategoryTheory.ConcreteCategory.Forget
 import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Products
 import WellDefinedMathlib.Mathlib.Data.Nat.Totient
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Trace
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
 import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 
 /-!

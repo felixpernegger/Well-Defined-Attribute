@@ -368,6 +368,7 @@ import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Ideal
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Permanent
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.SemiringInverse
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Trace

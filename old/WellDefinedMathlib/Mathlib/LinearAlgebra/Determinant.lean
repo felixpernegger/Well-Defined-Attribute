@@ -6,13 +6,8 @@ import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
 import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Totient
 import WellDefinedMathlib.Mathlib.GroupTheory.Exponent
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Ideal
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Trace
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
+import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Determinant`
