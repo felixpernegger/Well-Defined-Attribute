@@ -47,6 +47,8 @@ theorem erdos_383 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_383
-prove_well_defined erdos_383
+prove_well_defined erdos_383 by
+  -- sorry: the product has the factor `p ^ 2 + 0 ≥ 4` and all factors are positive.
+  sorry
 
 end Erdos383

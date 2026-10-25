@@ -70,7 +70,10 @@ theorem erdos_971.variants.infinite_sequence :
   sorry
 
 #well_defined_obligations erdos_971.variants.infinite_sequence
-prove_well_defined erdos_971.variants.infinite_sequence
+prove_well_defined erdos_971.variants.infinite_sequence by
+  -- sorry: for coprime `a`, `d` with `a < d` there is a prime `≡ a [MOD d]` (Dirichlet), so
+  -- `leastCongruentPrime` is defined; `0 < d` from `a < d`.
+  all_goals sorry
 
 /--
 Erdős [Er49c] proved that for any `ε > 0` we have `p(a, d) < ε * φ(d) * log d` for `≫_ε φ(d)` many

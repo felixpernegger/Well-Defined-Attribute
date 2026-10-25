@@ -88,6 +88,8 @@ The integer $6563$ cannot be written as $x^2 + y^2 - z^2$ with $\max(x^2, y^2, z
 theorem erdos_1148.variants.lower_bound : ¬ Erdos1148Prop 6563 := by
   decide +native
 
+-- junk, benign: `n = x ^ 2 + y ^ 2 - z ^ 2` truncates in `ℕ`, but the truncated value `0` is never
+-- `n = 6563`.
 #well_defined_obligations erdos_1148.variants.lower_bound
 prove_well_defined erdos_1148.variants.lower_bound
 

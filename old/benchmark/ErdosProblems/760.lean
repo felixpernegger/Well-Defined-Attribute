@@ -79,6 +79,7 @@ theorem erdos_760.variants.erdos_gimbel :
           (c * Real.sqrt ((m : ℝ) / Real.log (m : ℝ)) ≤ (k : ℝ)) := by
   sorry
 
+-- junk, benign: `m / log m` is junk only for `χ(G) = m ≤ 1`, where the bound is vacuous anyway.
 #well_defined_obligations erdos_760.variants.erdos_gimbel
 prove_well_defined erdos_760.variants.erdos_gimbel
 

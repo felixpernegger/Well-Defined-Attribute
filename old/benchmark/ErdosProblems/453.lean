@@ -68,6 +68,12 @@ theorem erdos_453 : answer(False) ↔ EventuallyHasPrimeWitness := by
   sorry
 
 #well_defined_obligations erdos_453
-prove_well_defined erdos_453
+prove_well_defined erdos_453 by
+  -- The primes are infinite, so `nth Prime` is defined; `i ≤ n` for `i < n`.
+  wd_unfold
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> intros <;>
+    first
+      | omega
+      | (rw [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]; exact ENat.natCast_lt_top _)
 
 end Erdos453

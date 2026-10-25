@@ -229,6 +229,9 @@ theorem erdos_5.variants.merikoski_measure : ∀ T > (0 : ℝ),
     ENNReal.ofReal (T / 3) ≤ volume (limitPointSet ∩ Icc 0 T) := by
   sorry
 
+-- junk, benign: `normalizedGap n` divides by `log n`, junk at `n ≤ 1`; `limitPointSet` only uses its
+-- cluster points along `atTop`. (tool: a function argument must be well defined everywhere, so
+-- the `for body` predicate asks for all `n`.)
 #well_defined_obligations erdos_5.variants.merikoski_measure
 prove_well_defined erdos_5.variants.merikoski_measure
 

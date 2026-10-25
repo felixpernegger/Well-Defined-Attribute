@@ -94,6 +94,7 @@ theorem erdos_16.variant.romanoff :
     positive_lower_density S := by
   sorry
 
+-- junk, benign: `count / n` at `n = 0`, one term of an asymptotic `liminf`.
 #well_defined_obligations erdos_16.variant.romanoff
 prove_well_defined erdos_16.variant.romanoff
 

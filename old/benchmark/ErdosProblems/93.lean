@@ -67,6 +67,7 @@ theorem erdos_93 (A : Finset ℝ²) (hA : ConvexIndep (A : Set ℝ²)) :
     A.card / 2 ≤ distinctDistances A := by
   sorry
 
+-- intended truncation: `A.card / 2` is `⌊n / 2⌋`, as in the informal bound.
 #well_defined_obligations erdos_93
 prove_well_defined erdos_93
 

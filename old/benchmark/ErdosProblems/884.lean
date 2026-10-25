@@ -118,6 +118,8 @@ theorem erdos_884_false_of_hardy_littlewood
     ¬Erdos884Prop := by
   sorry
 
+-- junk, benign: `Erdos884Prop` is an asymptotic `≪` statement; the divisor sums are junk only at
+-- `n = 0`.
 #well_defined_obligations erdos_884_false_of_hardy_littlewood
 prove_well_defined erdos_884_false_of_hardy_littlewood
 

@@ -57,6 +57,12 @@ def Erdos261InfiniteRepresentation (x : ℚ) (a : ℕ → ℕ) : Prop :=
   StrictMono a ∧ (1 ≤ a) ∧ Summable (fun k => (a k) / (2 ^ (a k) : ℚ)) ∧
     x = ∑' k, (a k) / (2 ^ (a k) : ℚ)
 
+-- `2 ^ a k ≠ 0`, and the `tsum` is guarded by the `Summable` conjunct.
+well_defined_iff (x : ℚ) (a : ℕ → ℕ) : Erdos261InfiniteRepresentation x a if [] := by
+  intro x a; wd_unfold; simp only [iff_true]
+  exact ⟨fun _ _ _ => pow_ne_zero _ two_ne_zero, fun _ _ _ _ => pow_ne_zero _ two_ne_zero,
+    fun _ _ h => h⟩
+
 /-- For every positive integer $m$, if $n = 2^{m+1} - m - 2$, then
 $$\frac{n}{2^n} = \sum_{n < k \le n + m} \frac{k}{2^k}.$$
 

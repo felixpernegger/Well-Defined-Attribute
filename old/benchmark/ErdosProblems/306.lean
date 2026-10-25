@@ -48,6 +48,8 @@ theorem erdos_306 : answer(sorry) ↔ ∀ (q : ℚ), 0 < q → Squarefree q.den 
     q = ∑ i ∈ Finset.Icc 1 (Fin.last k), (1 : ℚ) / (n i) := by
   sorry
 
+-- junk, self-refuting: for `k = 0`, `1 : Fin 1` wraps to `0` and the sum is over `{0}`, but then
+-- `ω (n 0) = ω 1 = 0 ≠ 2`. `n i ≠ 0` for `i ≥ 1` follows from `n 0 = 1` and `StrictMono n`.
 #well_defined_obligations erdos_306
 prove_well_defined erdos_306
 

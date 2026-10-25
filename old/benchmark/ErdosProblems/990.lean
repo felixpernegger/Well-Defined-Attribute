@@ -137,6 +137,8 @@ theorem erdos_990.variants.counterexample :
   sorry
 
 #well_defined_obligations erdos_990.variants.counterexample
-prove_well_defined erdos_990.variants.counterexample
+prove_well_defined erdos_990.variants.counterexample by
+  -- sorry: `f.coeff 0 ≠ 0` gives `f ≠ 0`, so `M f` is defined (`√(‖f 0‖ * ‖lead f‖) ≠ 0`).
+  all_goals sorry
 
 end Erdos990

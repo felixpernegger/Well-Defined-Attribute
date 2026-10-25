@@ -68,3 +68,15 @@ macro_rules
         | exact ⟨Fintype.card _, by rintro _ ⟨s, hs⟩; exact hs.card_eq ▸ s.card_le_univ⟩
         | (rw [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]; exact ENat.natCast_lt_top _)
         | exact Filter.eventually_atTop.2 ⟨1, fun b hb => ⟨0, by simp; omega⟩⟩))
+
+/-- Gaps found while triaging the Erdős problems: products of positive factors, `NeZero`, monic
+polynomials, primes, `φ n ≤ n`. -/
+macro_rules
+  | `(tactic| wd_discharger) => `(tactic| (
+      intros
+      first
+        | exact Nat.cast_ne_zero.mpr (Finset.prod_ne_zero_iff.mpr fun i hi => by simp at hi; omega)
+        | exact Nat.pos_of_ne_zero (NeZero.ne _)
+        | (apply Polynomial.Monic.ne_zero; assumption)
+        | (apply Nat.Prime.ne_one; assumption)
+        | exact Nat.totient_le _))

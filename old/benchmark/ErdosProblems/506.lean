@@ -92,8 +92,12 @@ theorem erdos_506.variants.large_n (n : ℕ) (hn : 393 < n) :
       answer((n - 1).choose 2 + 1 - (n - 1) / 2) := by
   sorry
 
+-- intended truncation: `(n - 1) / 2` is the floor in the answer.
 #well_defined_obligations erdos_506.variants.large_n
-prove_well_defined erdos_506.variants.large_n
+prove_well_defined erdos_506.variants.large_n by
+  -- sorry: a finite point set meets each sphere in finitely many points and finitely many spheres
+  -- pass through 3 of its points; `(n - 1) / 2 ≤ (n - 1).choose 2 + 1` for `n ≥ 3`.
+  all_goals try sorry
 
 /--
 The problem appears to remain open for small $n$: Elliott's answer is established only for

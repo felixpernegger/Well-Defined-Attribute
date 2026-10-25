@@ -68,6 +68,9 @@ theorem erdos_742 :
     G.edgeFinset.card ≤ (Fintype.card V) ^ 2 / 4 := by
   sorry
 
+-- intended truncation: `card V ^ 2 / 4` is `⌊n² / 4⌋`. `diam` is junk `0` for disconnected
+-- graphs, and the definition is written so that this is harmless: `G.diam = 2` excludes them,
+-- and `(G.deleteEdges {e}).diam ≠ 2` holds for a disconnecting deletion, as intended.
 #well_defined_obligations erdos_742
 prove_well_defined erdos_742
 

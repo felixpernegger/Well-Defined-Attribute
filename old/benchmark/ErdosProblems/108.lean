@@ -50,6 +50,8 @@ theorem erdos_108 :
     (SimpleGraph.chromaticNumber H.coe ≥ k) := by
   sorry
 
+-- junk, benign (overtagging): `girth` is tagged `¬IsAcyclic`, but `girth = ⊤` for forests is
+-- the usual convention, under which the statement is as intended.
 #well_defined_obligations erdos_108
 prove_well_defined erdos_108
 

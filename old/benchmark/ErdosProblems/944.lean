@@ -99,6 +99,8 @@ theorem erdos_944.variants.dirac_conjecture.k_sub_one_not_prime (k : ℕ) (hk : 
     (h : ¬ (k - 1).Prime) : ∃ (V : Type u) (G : SimpleGraph V), G.IsErdos944 k 1 := by
   sorry
 
+-- junk, benign: critical edge sets of a `k`-critical graph are finite (critical graphs are finite
+-- by de Bruijn–Erdős), so their `ncard` is meaningful.
 #well_defined_obligations erdos_944.variants.dirac_conjecture.k_sub_one_not_prime
 prove_well_defined erdos_944.variants.dirac_conjecture.k_sub_one_not_prime
 

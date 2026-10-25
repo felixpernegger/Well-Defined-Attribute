@@ -155,7 +155,8 @@ theorem erdos_1048.variants.r_le_one (r : ℝ) (hr₀ : 0 < r) (hr₁ : r ≤ 1)
   sorry
 
 #well_defined_obligations erdos_1048.variants.r_le_one
-prove_well_defined erdos_1048.variants.r_le_one
+prove_well_defined erdos_1048.variants.r_le_one by
+  exact hmonic.ne_zero
 
 /--
 If $0\leq r\leq 1/2$ then the component which contains $0$ must have diameter $\geq 2$, which

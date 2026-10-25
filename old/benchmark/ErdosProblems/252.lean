@@ -137,6 +137,8 @@ theorem erdos_252.variants.schinzel (hs : ∀ (fs : Finset (Polynomial ℤ)),
     ∀ k, Irrational (erdos_252_sum k) := by
   sorry
 
+-- junk, benign: the `n = 0` term `σ k 0 / 0!` is the junk `0`; the informal sum starts at `n = 1`.
+-- Summability holds (`σ k n ≤ n ^ (k + 1)`).
 #well_defined_obligations erdos_252.variants.schinzel
 prove_well_defined erdos_252.variants.schinzel
 

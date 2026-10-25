@@ -104,6 +104,8 @@ theorem herzog_schonheim {G : Type*} [Group G] (hG : 1 < ENat.card G) {ι : Type
   sorry
 
 #well_defined_obligations herzog_schonheim
-prove_well_defined herzog_schonheim
+prove_well_defined herzog_schonheim by
+  -- sorry: in a finite exact covering by cosets every subgroup has finite index (B. H. Neumann).
+  all_goals sorry
 
 end Erdos274

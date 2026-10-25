@@ -185,6 +185,9 @@ theorem erdos_750.variants.c_gt_quarter :
           ∃ I ⊆ S, G.IsIndepSet I ∧ m / 2 - c * m ≤ I.ncard := by
   sorry
 
+-- junk, benign: `m / 2 - c * m` truncates in `ℝ≥0` for `c ≥ 1 / 2`, where the real difference is
+-- negative and the bound trivial either way. `S.ncard = m > 0` forces `S` finite (an infinite `S`
+-- has `ncard` junk `0`), and `I ⊆ S` is then finite.
 #well_defined_obligations erdos_750.variants.c_gt_quarter
 prove_well_defined erdos_750.variants.c_gt_quarter
 

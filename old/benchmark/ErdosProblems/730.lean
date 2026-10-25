@@ -40,6 +40,10 @@ namespace Erdos730
 abbrev S :=
   {(n, m) : ℕ × ℕ | n < m ∧ n.centralBinom.primeFactors = m.centralBinom.primeFactors}
 
+-- Central binomial coefficients are positive.
+well_defined_iff : S if [] := by
+  wd_unfold; simp [Nat.centralBinom_ne_zero]
+
 
 /--
 Are there infinitely many pairs of integers $n < m$ such that $\binom{2n}{n}$

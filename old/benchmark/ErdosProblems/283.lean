@@ -83,6 +83,9 @@ Graham [Gr63] has proved this when $p(x)=x$.
 theorem erdos_283.variants.graham : Condition X := by
   sorry
 
+-- self-guarding: `p.leadingCoeff` needs `p ≠ 0`, which follows from `p.leadingCoeff > 0` in the
+-- same chain of hypotheses. The other conditions (`k ≥ 1` for the `Fin` numerals, `n i ≠ 0` from
+-- `n 0 = 0` and `StrictMono n`) hold.
 #well_defined_obligations erdos_283.variants.graham
 prove_well_defined erdos_283.variants.graham
 

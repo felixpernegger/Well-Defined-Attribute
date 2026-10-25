@@ -148,6 +148,8 @@ theorem erdos_375.variants.log : ∃ c > 0, ∀ n k : ℕ,
     ∃ p : Fin k → ℕ, p.Injective ∧ ∀ i, (p i).Prime ∧ p i ∣ n + i + 1 := by
   sorry
 
+-- junk, self-refuting: for small `n` the bound `c * (log n / log (log n)) ^ 3` is junk or
+-- negative, so the hypothesis `k < …` holds for no `k`; for large `n` all logarithms are positive.
 #well_defined_obligations erdos_375.variants.log
 prove_well_defined erdos_375.variants.log
 

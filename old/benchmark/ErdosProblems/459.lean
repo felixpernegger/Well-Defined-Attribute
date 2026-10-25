@@ -68,6 +68,8 @@ theorem erdos_459.variants.upper_tight {p : ℕ} (hp : p.Prime) : f p = p ^ 2 :=
   sorry
 
 #well_defined_obligations erdos_459.variants.upper_tight
-prove_well_defined erdos_459.variants.upper_tight
+prove_well_defined erdos_459.variants.upper_tight by
+  -- sorry: `v = p ^ 2` is a candidate (`p ^ 2 > p`, same prime factors) and `p ≠ 0`.
+  sorry
 
 end Erdos459

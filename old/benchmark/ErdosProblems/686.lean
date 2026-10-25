@@ -114,7 +114,8 @@ theorem erdos_686.variants.four_three :
   sorry
 
 #well_defined_obligations erdos_686.variants.four_three
-prove_well_defined erdos_686.variants.four_three
+prove_well_defined erdos_686.variants.four_three by
+  exact Nat.cast_ne_zero.mpr (Finset.prod_ne_zero_iff.mpr fun i hi => by simp at hi; omega)
 
 /--
 Can $9$ be written as

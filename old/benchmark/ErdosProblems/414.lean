@@ -47,6 +47,8 @@ theorem erdos_414 : answer(sorry) ↔ ∀ᵉ  (m > 0) (n > 0), ∃ i j, h^[i] m 
   sorry
 
 #well_defined_obligations erdos_414
-prove_well_defined erdos_414
+prove_well_defined erdos_414 by
+  -- sorry: the iterates of `h` from `m > 0` stay positive (`h n ≥ n`), by induction.
+  all_goals sorry
 
 end Erdos414

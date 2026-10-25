@@ -87,6 +87,8 @@ theorem erdos_180 : answer(False) ↔
       family.Nonempty → IsCyclicFamily family → IsCompactFamily family := by
   sorry
 
+-- junk, degenerate: `extremalNumber n F` is junk for an edgeless `F` (contained in every large
+-- graph), so a family containing one is compact by junk. The problem concerns graphs with edges.
 #well_defined_obligations erdos_180
 prove_well_defined erdos_180
 

@@ -85,6 +85,7 @@ theorem erdos_350 (A : Finset ℕ) (hA : DecidableDistinctSubsetSums A) :
     ∑ n ∈ A, (1 / n : ℝ) < 2 := by
   sorry
 
+-- self-guarding: distinct subset sums exclude `0 ∈ A` (`∅` and `{0}` have the same sum).
 #well_defined_obligations erdos_350
 prove_well_defined erdos_350
 

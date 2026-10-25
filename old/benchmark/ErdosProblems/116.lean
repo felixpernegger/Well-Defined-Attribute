@@ -92,7 +92,9 @@ theorem erdos_116.variants.log : ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 2 ≤ n →
   sorry
 
 #well_defined_obligations erdos_116.variants.log
-prove_well_defined erdos_116.variants.log
+prove_well_defined erdos_116.variants.log by
+  have : (1:ℝ) < n := by exact_mod_cast (by omega : 1 < n)
+  exact (Real.log_pos this).ne'
 
 /--
 Krishnapur, Lundberg, and Ramachandran [KLR25] proved that there are polynomials with
@@ -105,6 +107,8 @@ theorem erdos_116.variants.upper : ∃ C : ℝ, ∀ n : ℕ, 3 ≤ n →
       volume {w : ℂ | ‖∏ i, (w - z i)‖ < 1} ≤ ENNReal.ofReal (C / Real.log (Real.log n)) := by
   sorry
 
+-- junk, benign: `ENNReal.ofReal` clips negative `C / log (log n)` to `0`, which only makes the
+-- bound harder; `log (log n) > 0` for `n ≥ 3`.
 #well_defined_obligations erdos_116.variants.upper
 prove_well_defined erdos_116.variants.upper
 

@@ -139,6 +139,8 @@ theorem erdos_501.variants.closed_size3 : answer(True) ↔
       ∃ X : Set ℝ, 3 ≤ X.ncard ∧ X.Pairwise (fun x y => x ∉ A y) := by
   sorry
 
+-- junk, benign: an infinite `X` has `ncard` junk `0`, but any infinite witness contains a
+-- 3-element witness with the same pairwise property.
 #well_defined_obligations erdos_501.variants.closed_size3
 prove_well_defined erdos_501.variants.closed_size3
 

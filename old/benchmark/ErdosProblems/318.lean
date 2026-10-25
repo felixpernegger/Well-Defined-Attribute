@@ -53,6 +53,12 @@ def P₁ (A : Set ℕ) : Prop := ∀ (f : ℕ → ℝ),
   Set.range f ⊆ {1, -1} →
   ∃ S : Finset ℕ, S.Nonempty ∧ ↑S ⊆ A \ {0} ∧ ∑ n ∈ S, f n / n = 0
 
+-- The `n` in the sum lie in `A \ {0}`.
+well_defined_iff (A : Set ℕ) : P₁ A if [] := by
+  intro A; wd_unfold; simp only [iff_true]
+  intro f _ _ _ S _ hS x hx h0
+  exact (hS hx).2 (by exact_mod_cast h0)
+
 /-- `ℕ` has property `P₁`. This is proved in [ErSt75]. -/
 @[category research solved, AMS 11, formal_proof using lean4 at
   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos318.lean#L761"]

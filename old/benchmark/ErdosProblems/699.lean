@@ -39,6 +39,7 @@ theorem sylvester_schur (n i : ℕ) (hi : 1 ≤ i) (hi_half : i ≤ n / 2) :
     ∃ p : ℕ, p.Prime ∧ i < p ∧ p ∣ Nat.choose n i := by
   sorry
 
+-- intended truncation: `i ≤ n / 2` is `i ≤ ⌊n / 2⌋`.
 #well_defined_obligations sylvester_schur
 prove_well_defined sylvester_schur
 

@@ -55,6 +55,8 @@ theorem erdos_646 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_646
-prove_well_defined erdos_646
+prove_well_defined erdos_646 by
+  rename_i hS hp
+  exact (hS p hp).ne_one
 
 end Erdos646

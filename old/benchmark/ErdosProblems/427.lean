@@ -47,6 +47,12 @@ def erdos427 : Prop := ∀ (n d : ℕ),
     d ≠ 0 → ∃ k, k ≠ 0 ∧
     d ∣ ∑ i ∈ Finset.Ico n (n + k), i.nth Nat.Prime
 
+-- `Nat.nth Nat.Prime` is defined everywhere: the primes are infinite.
+well_defined_iff : erdos427 if [] := by
+  wd_unfold; simp only [iff_true]
+  intros
+  rw [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]; exact ENat.natCast_lt_top _
+
 /--
 The statement of Shiu's theorem:
 for any $k \geq 1$ and $(a, q) = 1$ there exist infinitely many $k$-tuples of consecutive primes
@@ -57,6 +63,12 @@ $p_m, \dots, p_{m + k - 1}$ all of which are congruent to $a$ modulo $q$.
 @[well_defined for body]
 def ShiuTheorem : Prop := ∀ (k a q : ℕ), 1 ≤ k → 1 ≤ q → a.gcd q = 1 →
     { m : ℕ | ∀ p ∈ (Finset.Ico m (m + k)).image (Nat.nth Nat.Prime), p ≡ a [MOD q]}.Infinite
+
+-- `Nat.nth Nat.Prime` is defined everywhere: the primes are infinite.
+well_defined_iff : ShiuTheorem if [] := by
+  wd_unfold; simp only [iff_true]
+  intros
+  rw [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]; exact ENat.natCast_lt_top _
 
 
 /--

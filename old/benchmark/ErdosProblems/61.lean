@@ -59,7 +59,11 @@ theorem erdos_61 :
   sorry
 
 #well_defined_obligations erdos_61
-prove_well_defined erdos_61
+prove_well_defined erdos_61 by
+  -- Clique and independence numbers of graphs on `Fin n` are bounded by `n`.
+  wd_unfold
+  exact ⟨fun _ _ _ => ⟨Fintype.card _, by rintro _ ⟨s, hs⟩; exact hs.card_eq ▸ s.card_le_univ⟩,
+    fun _ _ _ _ => ⟨Fintype.card _, by rintro _ ⟨s, hs⟩; exact hs.card_eq ▸ s.card_le_univ⟩⟩
 
 /--
 Erdős and Hajnal [ErHa89] proved that we can take $f(n) = \exp(c_H \sqrt{\log n})$

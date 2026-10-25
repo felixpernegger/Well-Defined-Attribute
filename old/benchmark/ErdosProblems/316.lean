@@ -62,7 +62,12 @@ theorem erdos_316 : answer(False) ↔ ∀ A : Finset ℕ, 0 ∉ A → 1 ∉ A �
   decide +kernel
 
 #well_defined_obligations erdos_316
-prove_well_defined erdos_316
+prove_well_defined erdos_316 by
+  all_goals
+    intro x hx h0
+    have h0' : x = 0 := by exact_mod_cast h0
+    subst h0'
+    simp_all
 
 /-- This is not true if $A$ is a multiset, for example $2,3,3,5,5,5,5$. -/
 @[category textbook, AMS 5 11]

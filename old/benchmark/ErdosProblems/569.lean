@@ -55,6 +55,8 @@ theorem erdos_569 :
             c k := by
   sorry
 
+-- junk, benign: `sInf ∅ = 0`, but the set is nonempty by the known linear bound for odd cycles
+-- (the answer `c k` presupposes it); it is bounded below by `0`.
 #well_defined_obligations erdos_569
 prove_well_defined erdos_569
 
