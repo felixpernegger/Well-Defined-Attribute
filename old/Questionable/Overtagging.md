@@ -34,6 +34,12 @@ BddBelow s]`, the conditions of `ℝ`, reused for the class.
   A pattern cannot exclude complete lattices. This needs either per-type tags (`ℕ`, `ℤ`?, `ℝ`
   already exist) or resolver support for "a more specific instance wins" or "skip if
   `CompleteLattice α` is found".
+
+  **Fixed with per-type tags** (Erdős benchmark): `sSup`, `sInf`, `iSup`, `iInf` are total on
+  `ℕ∞` ([mirror](../WellDefinedMathlib/Mathlib/Data/ENat/Lattice.lean)), `ℝ≥0∞`
+  ([mirror](../WellDefinedMathlib/Mathlib/Basic/ENNReal/Basic.lean)) and `EReal`
+  ([mirror](../WellDefinedMathlib/Mathlib/Data/EReal/Basic.lean)); the concrete type is more
+  specific than the class pattern. Other complete lattices are still affected.
 - **Spill-over through unfolding: `x⁻¹` on `ℝ≥0∞`.** `ENNReal`'s inverse is defined as
   `sInf {b | 1 ≤ x * b}`, and the checker sees through the instance.
   - `(x : ℝ≥0∞) : x⁻¹ ≤ ⊤` gives `✗ {b | 1 ≤ x * b}.Nonempty` and `✗ BddBelow {b | 1 ≤ x * b}`.
@@ -55,6 +61,11 @@ discharged.
 These are true (`isBounded_le_of_top`, `isCobounded_le_of_bot`), but measure theory uses
 `limsup` on `ℝ≥0∞` constantly, so this is a lot of noise. Fix it with a complete-lattice
 exception, as for `sSup`, or with discharger lemmas.
+
+**Fixed with per-type tags** for `limsup`/`liminf` (Erdős benchmark, e.g. Erdős 28 on `ℕ∞`):
+total on `ℝ≥0∞` and `EReal` ([mirror](../WellDefinedMathlib/Mathlib/Order/Filter/ENNReal.lean))
+and `ℕ∞` ([mirror](../WellDefinedMathlib/Mathlib/Analysis/SpecificLimits/Normed.lean), the first
+module importing both). `limsSup`/`limsInf` are not fixed.
 
 ## Honest-convention tags that are noisy (all marked Questionable)
 

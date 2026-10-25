@@ -6,6 +6,7 @@ import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
 import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Basic
 import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
 import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
+import WellDefinedMathlib.Mathlib.Topology.Instances.ENat
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.PowerSeries.PiTopology`

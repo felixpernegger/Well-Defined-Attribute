@@ -1,15 +1,10 @@
 import FormalConjecturesForMathlib.Analysis.HasGaps
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Expect
-import WellDefinedMathlib.Mathlib.Basic.Real.ENatENNReal
-import WellDefinedMathlib.Mathlib.Data.EReal.Inv
 import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
-import WellDefinedMathlib.Mathlib.Data.Set.Card
 import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
 import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
-import WellDefinedMathlib.Mathlib.Topology.MetricSpace.Bounded
+import WellDefinedMathlib.Mathlib.Topology.Instances.EReal.Lemmas
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Analysis.HasGaps`

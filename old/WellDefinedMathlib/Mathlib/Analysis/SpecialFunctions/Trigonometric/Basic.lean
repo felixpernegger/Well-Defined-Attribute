@@ -1,17 +1,12 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 import WellDefinedMathlib.Mathlib.Analysis.Complex.Trigonometric
-import WellDefinedMathlib.Mathlib.Basic.Real.ENatENNReal
-import WellDefinedMathlib.Mathlib.Data.EReal.Inv
+import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
 import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
 import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
-import WellDefinedMathlib.Mathlib.Topology.OpenPartialHomeomorph.Defs
-import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic`

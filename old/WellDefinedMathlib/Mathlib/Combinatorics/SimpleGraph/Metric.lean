@@ -2,7 +2,7 @@ import Mathlib.Combinatorics.SimpleGraph.Metric
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
 import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
-import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
+import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Metric`

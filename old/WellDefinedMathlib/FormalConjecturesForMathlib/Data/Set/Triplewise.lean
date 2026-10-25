@@ -1,11 +1,10 @@
 import FormalConjecturesForMathlib.Data.Set.Triplewise
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Data.Finset.Max
+import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
 import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
 import WellDefinedMathlib.Mathlib.Data.Set.Card
-import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Data.Set.Triplewise`

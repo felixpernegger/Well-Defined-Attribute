@@ -4,13 +4,11 @@ import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
 import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
+import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
 import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
 import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
 import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
-import WellDefinedMathlib.Mathlib.Topology.OpenPartialHomeomorph.Defs
-import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric`

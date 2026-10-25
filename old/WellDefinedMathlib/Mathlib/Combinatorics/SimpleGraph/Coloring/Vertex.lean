@@ -1,6 +1,7 @@
 import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
+import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex`

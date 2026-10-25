@@ -1,11 +1,8 @@
 import Mathlib.Order.KrullDimension
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Data.ENat.Basic
+import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
 import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
-import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Order.KrullDimension`

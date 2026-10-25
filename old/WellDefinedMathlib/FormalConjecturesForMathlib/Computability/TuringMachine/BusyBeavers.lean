@@ -1,12 +1,6 @@
 import FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Data.ENat.Basic
-import WellDefinedMathlib.Mathlib.Data.Finset.Max
-import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
-import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
-import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
+import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers`

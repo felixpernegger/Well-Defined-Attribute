@@ -1,18 +1,6 @@
 import Mathlib.Analysis.Real.OfDigits
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Expect
-import WellDefinedMathlib.Mathlib.Basic.Real.ENatENNReal
-import WellDefinedMathlib.Mathlib.Data.EReal.Inv
-import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
-import WellDefinedMathlib.Mathlib.Data.Set.Card
-import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
-import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
-import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
-import WellDefinedMathlib.Mathlib.Topology.MetricSpace.Bounded
-import WellDefinedMathlib.Mathlib.Topology.OpenPartialHomeomorph.Defs
-import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
+import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Real.OfDigits`

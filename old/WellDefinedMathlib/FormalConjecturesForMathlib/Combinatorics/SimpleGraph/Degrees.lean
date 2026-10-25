@@ -2,6 +2,7 @@ import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
 import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
+import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees`

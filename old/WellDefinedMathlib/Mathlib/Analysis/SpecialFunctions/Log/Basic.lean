@@ -1,18 +1,13 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
 import WellDefinedMathlib.Mathlib.Analysis.Complex.Trigonometric
-import WellDefinedMathlib.Mathlib.Basic.Real.ENatENNReal
-import WellDefinedMathlib.Mathlib.Data.EReal.Inv
+import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
 import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
 import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
 import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
-import WellDefinedMathlib.Mathlib.Topology.OpenPartialHomeomorph.Defs
-import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Log.Basic`

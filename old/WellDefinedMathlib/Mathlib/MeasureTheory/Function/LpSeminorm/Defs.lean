@@ -2,6 +2,7 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
 import WellDefinedMathlib.Mathlib.MeasureTheory.Constructions.Pi
+import WellDefinedMathlib.Mathlib.Order.Filter.ENNReal
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Function.LpSeminorm.Defs`

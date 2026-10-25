@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.ArithmeticFunction.LFunction
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
 import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
 import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs

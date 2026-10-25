@@ -94,3 +94,10 @@ declare_well_defined (x : EReal) : x.toENNReal if 0 ≤ x
 
 -- Questionable: `⊤ + ⊥ = ⊥` is documented (as `⊥` absorbing), but it is an indeterminate form.
 declare_well_defined (a b : EReal) : a + b if [a = ⊤ → b ≠ ⊥, a = ⊥ → b ≠ ⊤]
+
+-- Overtagging fix: `EReal` is a complete lattice: `sSup`, `sInf`, `iSup` and `iInf` of all sets and families are
+-- meaningful (`sSup ∅ = ⊥`), so the generic conditionally-complete tags do not apply.
+declare_well_defined (s : Set EReal) : sSup s if []
+declare_well_defined (s : Set EReal) : sInf s if []
+declare_well_defined {ι : Sort*} (f : ι → EReal) : iSup f if []
+declare_well_defined {ι : Sort*} (f : ι → EReal) : iInf f if []

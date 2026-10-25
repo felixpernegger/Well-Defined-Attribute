@@ -110,3 +110,10 @@ declare_well_defined (a b : ENNReal) : a - b if [b ≤ a, b ≠ ⊤]
 -- Questionable: `0 / 0 = 0` and `∞ / ∞ = 0` (via `∞⁻¹ = 0`, `0 * ∞ = 0`) are indeterminate
 -- forms; `a / 0 = ∞` for `a ≠ 0` is the honest extended value.
 declare_well_defined (a b : ENNReal) : a / b if [a = 0 → b ≠ 0, a = ⊤ → b ≠ ⊤]
+
+-- Overtagging fix: `ℝ≥0∞` is a complete lattice: `sSup`, `sInf`, `iSup` and `iInf` of all sets and
+-- families are meaningful (`sSup ∅ = ⊥`), so the generic conditionally-complete tags do not apply.
+declare_well_defined (s : Set ENNReal) : sSup s if []
+declare_well_defined (s : Set ENNReal) : sInf s if []
+declare_well_defined {ι : Sort*} (f : ι → ENNReal) : iSup f if []
+declare_well_defined {ι : Sort*} (f : ι → ENNReal) : iInf f if []

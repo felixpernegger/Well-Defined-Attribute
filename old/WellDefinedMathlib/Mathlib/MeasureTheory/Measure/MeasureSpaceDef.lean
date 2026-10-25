@@ -1,11 +1,11 @@
 import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import WellDefinedMathlib.Mathlib.Data.EReal.Inv
 import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
 import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
 import WellDefinedMathlib.Mathlib.MeasureTheory.OuterMeasure.AE
+import WellDefinedMathlib.Mathlib.Topology.Instances.EReal.Lemmas
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.MeasureSpaceDef`

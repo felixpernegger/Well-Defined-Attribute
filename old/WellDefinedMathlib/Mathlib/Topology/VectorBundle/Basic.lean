@@ -1,7 +1,7 @@
 import Mathlib.Topology.VectorBundle.Basic
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
+import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
 import WellDefinedMathlib.Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import WellDefinedMathlib.Mathlib.Topology.FiberBundle.Trivialization
 

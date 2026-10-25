@@ -1,8 +1,7 @@
 import Mathlib.Order.Height
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Max
+import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 import WellDefinedMathlib.Mathlib.Data.Set.Card
-import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
 
 /-!
 # Well-definedness tags for `Mathlib.Order.Height`

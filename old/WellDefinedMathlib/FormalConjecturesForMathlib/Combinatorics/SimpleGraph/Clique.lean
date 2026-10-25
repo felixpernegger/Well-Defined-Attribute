@@ -1,6 +1,7 @@
 import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
+import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique`
