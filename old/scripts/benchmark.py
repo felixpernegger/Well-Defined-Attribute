@@ -18,9 +18,9 @@
                             value is reachable under the hypotheses).
 
 Suites: `leantriathlon` (`LiveLeanTriathlonSorry/<Name>/All.lean` → `LeanTriathlon/<Name>.lean`),
-and the collections of formal-conjectures: `erdos` (`FormalConjectures/ErdosProblems/<N>.lean` →
-`ErdosProblems/<N>.lean`) and `wikipedia` (`FormalConjectures/Wikipedia/<Name>.lean` →
-`Wikipedia/<Name>.lean`).
+and the collections of formal-conjectures, in `FormalConjectures/`: `erdos`
+(`FormalConjectures/ErdosProblems/<N>.lean` → `FormalConjectures/ErdosProblems/<N>.lean`) and
+`wikipedia` (`FormalConjectures/Wikipedia/<Name>.lean` → `FormalConjectures/Wikipedia/<Name>.lean`).
 
 Each file keeps the upstream text up to these mechanical changes: no `module` system (`public
 import` becomes `import`, `@[expose] public section` is dropped), `import WellDefinedBenchmark`
@@ -217,7 +217,8 @@ class Collection:
         r"\bcategory\s+(research|textbook|undergraduate|graduate|high_school)\b")
 
     def __init__(self, name, dir):
-        self.name, self.out, self.collection = name, BENCH / dir, f"FormalConjectures/{dir}"
+        self.name, self.out = name, BENCH / "FormalConjectures" / dir
+        self.collection = f"FormalConjectures/{dir}"
 
     def names(self, src):
         return sorted((p.stem.strip("«»") for p in (src / self.collection).glob("*.lean")),
@@ -262,7 +263,7 @@ class Collection:
             f"/-! Mirrored from `{self.collection}/{path.name}` (formal-conjectures) by",
             "`old/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See",
             "`old/benchmark/README.md` for the source and the markers, and",
-            f"`old/benchmark/{self.out.name}/RESULTS.md` for the triage. -/",
+            f"`old/benchmark/{self.collection}/RESULTS.md` for the triage. -/",
             "",
         ]
         out += tag_defs(inlined + add_checks(body, mains))
