@@ -68,7 +68,8 @@ theorem erdos_1034 : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_1034
-prove_well_defined erdos_1034
+prove_well_defined erdos_1034 by
+  all_goals wd_lt_tactics
 
 /--
 Erdős and Faudree asked about the threshold $h(n)$ such that every graph with $n$ vertices and
@@ -86,7 +87,8 @@ theorem erdos_1034.variants.lower_bound (ε : ℝ) (hε : 0 < ε) :
   sorry
 
 #well_defined_obligations erdos_1034.variants.lower_bound
-prove_well_defined erdos_1034.variants.lower_bound
+prove_well_defined erdos_1034.variants.lower_bound by
+  all_goals wd_lt_tactics
 
 /--
 The construction of Ma and Tang [MaTa25] of a graph with $n$ vertices and $>n^2/4$ edges in which
@@ -103,7 +105,8 @@ theorem erdos_1034.variants.upper_bound (ε : ℝ) (hε : 0 < ε) :
   sorry
 
 #well_defined_obligations erdos_1034.variants.upper_bound
-prove_well_defined erdos_1034.variants.upper_bound
+prove_well_defined erdos_1034.variants.upper_bound by
+  all_goals wd_lt_tactics
 
 /--
 Erdős suggested that the answer is different if $G$ has no $K_4$. In the comments Ma and Tang
@@ -121,6 +124,7 @@ theorem erdos_1034.variants.k4_free (ε : ℝ) (hε : 0 < ε) :
   sorry
 
 #well_defined_obligations erdos_1034.variants.k4_free
-prove_well_defined erdos_1034.variants.k4_free
+prove_well_defined erdos_1034.variants.k4_free by
+  all_goals wd_lt_tactics
 
 end Erdos1034

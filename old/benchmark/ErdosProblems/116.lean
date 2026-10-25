@@ -78,7 +78,8 @@ theorem erdos_116 : answer(True) ↔ ∃ c : ℝ, 0 < c ∧ ∃ C : ℕ, ∀ n :
   sorry
 
 #well_defined_obligations erdos_116
-prove_well_defined erdos_116
+prove_well_defined erdos_116 by
+  all_goals first | wd_arith | wd_lt_tactics
 
 /--
 The lower bound $\lvert\{ z: \lvert p(z)\rvert <1\}\rvert \gg (\log n)^{-1}$ was proved by
@@ -93,6 +94,7 @@ theorem erdos_116.variants.log : ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 2 ≤ n →
 
 #well_defined_obligations erdos_116.variants.log
 prove_well_defined erdos_116.variants.log by
+  all_goals try first | wd_arith | wd_lt_tactics
   have : (1:ℝ) < n := by exact_mod_cast (by omega : 1 < n)
   exact (Real.log_pos this).ne'
 
@@ -119,6 +121,7 @@ theorem erdos_116.variants.polya (n : ℕ) (z : Fin n → ℂ) :
   sorry
 
 #well_defined_obligations erdos_116.variants.polya
-prove_well_defined erdos_116.variants.polya
+prove_well_defined erdos_116.variants.polya by
+  all_goals first | wd_arith | wd_lt_tactics
 
 end Erdos116

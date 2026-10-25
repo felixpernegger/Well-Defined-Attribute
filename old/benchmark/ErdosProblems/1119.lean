@@ -107,7 +107,8 @@ theorem erdos_1119.variants.easy_case (m : Cardinal.{0}) (hm : ℵ₀ < m)
   sorry
 
 #well_defined_obligations erdos_1119.variants.easy_case
-prove_well_defined erdos_1119.variants.easy_case
+prove_well_defined erdos_1119.variants.easy_case by
+  all_goals wd_arith
 
 /--
 Erdős's theorem [Er64g], answering a question of Wetzel: if $\mathfrak{c} > \aleph_1$,

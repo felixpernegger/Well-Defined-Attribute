@@ -112,6 +112,7 @@ theorem erdos_628.variants.independence_number_2 (V : Type*) [Fintype V] (G : Si
   sorry
 
 #well_defined_obligations erdos_628.variants.independence_number_2
-prove_well_defined erdos_628.variants.independence_number_2
+prove_well_defined erdos_628.variants.independence_number_2 by
+  all_goals wd_erdos
 
 end Erdos628

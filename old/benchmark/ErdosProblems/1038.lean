@@ -50,6 +50,7 @@ theorem erdos_1038.parts.i (n : ℕ) : answer(sorry) =
 
 #well_defined_obligations erdos_1038.parts.i
 prove_well_defined erdos_1038.parts.i by
+  all_goals try wd_erdos
   all_goals (apply Polynomial.Monic.ne_zero; assumption)
 
 /-- The supremum of `|{x ∈ ℝ : |f x| < 1}|` over all monic polynomials `f` such that
@@ -64,6 +65,7 @@ theorem erdos_1038.parts.ii (n : ℕ) : 2 * 2 ^ (1 / 2 : ℝ) =
 
 #well_defined_obligations erdos_1038.parts.ii
 prove_well_defined erdos_1038.parts.ii by
+  all_goals try wd_erdos
   all_goals (apply Polynomial.Monic.ne_zero; assumption)
 
 /-- The infimum of `|{x ∈ ℝ : |f x| < 1}|` over all nonconstant monic polynomials `f` such that
@@ -76,6 +78,7 @@ theorem erdos_1038.variants.inf_upperBound (n : ℕ) : ⨅ f : {f : Polynomial �
 
 #well_defined_obligations erdos_1038.variants.inf_upperBound
 prove_well_defined erdos_1038.variants.inf_upperBound by
+  all_goals try wd_erdos
   all_goals (apply Polynomial.Monic.ne_zero; assumption)
 
 /-- The infimum of `|{x ∈ ℝ : |f x| < 1}|` over all nonconstant monic polynomials `f` such that
@@ -89,6 +92,7 @@ theorem erdos_1038.varaints.inf_lowerBound (n : ℕ) : 2 ^ (4 / 3 : ℝ) - 1 ≤
 
 #well_defined_obligations erdos_1038.varaints.inf_lowerBound
 prove_well_defined erdos_1038.varaints.inf_lowerBound by
+  all_goals try first | wd_arith | wd_erdos
   all_goals first
     | exact ENNReal.one_le_rpow (by norm_num) (by norm_num)
     | (apply Polynomial.Monic.ne_zero; assumption)

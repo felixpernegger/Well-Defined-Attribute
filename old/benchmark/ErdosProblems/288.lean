@@ -46,7 +46,8 @@ theorem erdos_288 : answer(sorry) ↔ Set.Finite { I : Fin 2 → ℕ+ × ℕ+ |
   sorry
 
 #well_defined_obligations erdos_288
-prove_well_defined erdos_288
+prove_well_defined erdos_288 by
+  all_goals wd_arith
 
 /--
 This is still open even if $|I_2| = 1$.
@@ -57,7 +58,8 @@ theorem erdos_288.variants.i2_card_eq_1 : answer(sorry) ↔ Set.Finite { (I, n�
   sorry
 
 #well_defined_obligations erdos_288.variants.i2_card_eq_1
-prove_well_defined erdos_288.variants.i2_card_eq_1
+prove_well_defined erdos_288.variants.i2_card_eq_1 by
+  all_goals wd_arith
 
 /--
 It is perhaps true with two intervals replaced by any $k$ intervals.
@@ -69,7 +71,8 @@ theorem erdos_288.variants.k_intervals : answer(sorry) ↔ ∀ k, Set.Finite { I
   sorry
 
 #well_defined_obligations erdos_288.variants.k_intervals
-prove_well_defined erdos_288.variants.k_intervals
+prove_well_defined erdos_288.variants.k_intervals by
+  all_goals wd_arith
 
 /--
 Is it true for any $k > 2$ that only finitely many $k$ intervals satisfy this condition?
@@ -82,6 +85,7 @@ theorem erdos_288.variants.exists_k_gt_2 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_288.variants.exists_k_gt_2
-prove_well_defined erdos_288.variants.exists_k_gt_2
+prove_well_defined erdos_288.variants.exists_k_gt_2 by
+  all_goals wd_arith
 
 end Erdos288

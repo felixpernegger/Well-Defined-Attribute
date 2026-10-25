@@ -55,7 +55,8 @@ theorem erdos_1008 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_1008
-prove_well_defined erdos_1008
+prove_well_defined erdos_1008 by
+  all_goals wd_lt_tactics
 
 /--
 Originally asked by Bollobás and Erdős in 'a colloquium on graph theory at Tihany' with $m^{2/3}$
@@ -70,7 +71,8 @@ theorem erdos_1008.variants.three_quarters : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_1008.variants.three_quarters
-prove_well_defined erdos_1008.variants.three_quarters
+prove_well_defined erdos_1008.variants.three_quarters by
+  all_goals wd_lt_tactics
 
 /--
 Folkman's counterexample $K_{n,n^2}$, which has $n^3$ edges, and yet every subgraph with
@@ -84,7 +86,8 @@ theorem erdos_1008.variants.folkman (n : ℕ) :
   sorry
 
 #well_defined_obligations erdos_1008.variants.folkman
-prove_well_defined erdos_1008.variants.folkman
+prove_well_defined erdos_1008.variants.folkman by
+  all_goals wd_lt_tactics
 
 /--
 In [Er71] Erdős revises the conjecture to $m^{2/3}$, and notes $\gg m^{1/2}$ is trivial.
@@ -97,6 +100,7 @@ theorem erdos_1008.variants.lower_bound :
   sorry
 
 #well_defined_obligations erdos_1008.variants.lower_bound
-prove_well_defined erdos_1008.variants.lower_bound
+prove_well_defined erdos_1008.variants.lower_bound by
+  all_goals wd_lt_tactics
 
 end Erdos1008

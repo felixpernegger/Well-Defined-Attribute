@@ -41,7 +41,8 @@ theorem erdos_244 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_244
-prove_well_defined erdos_244
+prove_well_defined erdos_244 by
+  all_goals first | wd_arith | wd_lt_tactics | wd_erdos
 
 /-- Romanoff [Ro34] proved that the answer is yes if $C$ is an integer.
 
@@ -53,6 +54,7 @@ theorem erdos_244.variants.Romanoff {C : ℕ} (hC : 1 < C) :
   sorry
 
 #well_defined_obligations erdos_244.variants.Romanoff
-prove_well_defined erdos_244.variants.Romanoff
+prove_well_defined erdos_244.variants.Romanoff by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 end Erdos244

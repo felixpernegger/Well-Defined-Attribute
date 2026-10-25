@@ -84,7 +84,8 @@ theorem erdos_424 : answer(sorry) ↔ 0 < generatedSet.lowerDensity := by
   sorry
 
 #well_defined_obligations erdos_424
-prove_well_defined erdos_424
+prove_well_defined erdos_424 by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 /--
 A literal interpretation of "positive density": the natural density of `generatedSet` exists

@@ -48,6 +48,7 @@ theorem erdos_480 : answer(True) ↔ ∀ (x : ℕ → ℝ), (∀ n, x n ∈ Set.
 
 #well_defined_obligations erdos_480
 prove_well_defined erdos_480 by
+  all_goals try wd_lt_tactics
   -- sorry: the terms `n * |x (m + n) - x m|` lie in `[0, n]` (`x m ∈ [0, 1]`), so the `liminf` is
   -- bounded and cobounded and the `liminf`s are bounded below by `0`.
   all_goals sorry
@@ -68,6 +69,7 @@ theorem erdos_480.variants.chung_graham :
 
 #well_defined_obligations erdos_480.variants.chung_graham
 prove_well_defined erdos_480.variants.chung_graham by
+  all_goals try first | wd_arith | wd_lt_tactics
   -- sorry: as `erdos_480`; `∑ 1 / fib (2k)` converges (`fib` grows exponentially).
   all_goals sorry
 
@@ -83,6 +85,7 @@ theorem erdos_480.variants.chung_graham_best_possible :
 
 #well_defined_obligations erdos_480.variants.chung_graham_best_possible
 prove_well_defined erdos_480.variants.chung_graham_best_possible by
+  all_goals try first | wd_arith | wd_lt_tactics
   -- sorry: as `erdos_480.variants.chung_graham`.
   all_goals sorry
 

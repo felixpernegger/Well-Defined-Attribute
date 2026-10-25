@@ -47,6 +47,7 @@ theorem erdos_128 :
   sorry
 
 #well_defined_obligations erdos_128
-prove_well_defined erdos_128
+prove_well_defined erdos_128 by
+  all_goals wd_lt_tactics
 
 end Erdos128

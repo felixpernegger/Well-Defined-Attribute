@@ -50,7 +50,8 @@ lemma erdos_499 :
   sorry
 
 #well_defined_obligations erdos_499
-prove_well_defined erdos_499
+prove_well_defined erdos_499 by
+  all_goals wd_arith
 
 /--
 The conjecture of van der Waerden, which states that the permanent of a doubly stochastic matrix is
@@ -68,7 +69,8 @@ lemma vanDerWaerden (n : ℕ) (M : Matrix (Fin n) (Fin n) ℝ) (hM : M ∈ doubl
   sorry
 
 #well_defined_obligations vanDerWaerden
-prove_well_defined vanDerWaerden
+prove_well_defined vanDerWaerden by
+  all_goals wd_arith
 
 /--
 A weaker version of Erdős' problem 499, which asks whether for every doubly stochastic matrix, there

@@ -95,7 +95,7 @@ theorem erdos_509 : answer(sorry) ↔ ∀ (f : ℂ[X]), f.Monic → f.natDegree 
 
 #well_defined_obligations erdos_509
 prove_well_defined erdos_509 by
-  exact Polynomial.Monic.ne_zero (by assumption)
+  all_goals first | wd_lt_tactics | wd_erdos
 
 /--
 Let $f(z) ∈ ℂ[z]$ be a monic non-constant polynomial. Can the set
@@ -113,7 +113,7 @@ theorem erdos_509.variants.Cartan_bound : answer(True) ↔ ∀ (f : ℂ[X]), f.M
 
 #well_defined_obligations erdos_509.variants.Cartan_bound
 prove_well_defined erdos_509.variants.Cartan_bound by
-  exact Polynomial.Monic.ne_zero (by assumption)
+  all_goals first | wd_lt_tactics | wd_erdos
 
 /--
 Let $f(z) ∈ ℂ[z]$ be a monic non-constant polynomial. Can the set
@@ -139,6 +139,6 @@ theorem erdos_509.variants.Pommerenke_connected : answer(True) ↔ ∀ (f : ℂ[
 
 #well_defined_obligations erdos_509.variants.Pommerenke_connected
 prove_well_defined erdos_509.variants.Pommerenke_connected by
-  exact Polynomial.Monic.ne_zero (by assumption)
+  all_goals first | wd_lt_tactics | wd_erdos
 
 end Erdos509

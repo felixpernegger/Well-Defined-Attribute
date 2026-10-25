@@ -57,6 +57,7 @@ theorem erdos_1077 :
   sorry
 
 #well_defined_obligations erdos_1077
-prove_well_defined erdos_1077
+prove_well_defined erdos_1077 by
+  all_goals wd_lt_tactics
 
 end Erdos1077

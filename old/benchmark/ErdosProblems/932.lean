@@ -45,6 +45,7 @@ theorem erdos_932 :
 
 #well_defined_obligations erdos_932
 prove_well_defined erdos_932 by
+  all_goals try wd_erdos
   -- sorry: elements of `Ioo (nth Prime r) (nth Prime (r + 1))` are `> 2`, the primes are infinite
   -- (`encard = ⊤`) and `nth Prime` is monotone.
   all_goals sorry
@@ -60,6 +61,7 @@ theorem erdos_932.variants.one_le :
 
 #well_defined_obligations erdos_932.variants.one_le
 prove_well_defined erdos_932.variants.one_le by
+  all_goals try wd_erdos
   -- sorry: as `erdos_932`.
   all_goals sorry
 

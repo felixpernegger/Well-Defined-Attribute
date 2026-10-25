@@ -71,7 +71,8 @@ theorem erdos_1043 :
   sorry
 
 #well_defined_obligations erdos_1043
-prove_well_defined erdos_1043
+prove_well_defined erdos_1043 by
+  all_goals wd_lt_tactics
 
 /--
 On the other hand, Pommerenke also proved there always exists a line such that the projection has
@@ -85,6 +86,7 @@ theorem erdos_1043.variants.weak :
   sorry
 
 #well_defined_obligations erdos_1043.variants.weak
-prove_well_defined erdos_1043.variants.weak
+prove_well_defined erdos_1043.variants.weak by
+  all_goals wd_lt_tactics
 
 end Erdos1043

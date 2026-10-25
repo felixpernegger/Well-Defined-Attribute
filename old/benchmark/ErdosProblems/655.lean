@@ -62,7 +62,8 @@ theorem erdos_655 :
   sorry
 
 #well_defined_obligations erdos_655
-prove_well_defined erdos_655
+prove_well_defined erdos_655 by
+  all_goals wd_lt_tactics
 
 /-- Let $x_1,\ldots,x_n\in \mathbb{R}^2$ be such that no circle whose centre is one
 of the $x_i$ contains three other points. Are there at least$$(1+c)\frac{n}{2}$$
@@ -79,6 +80,7 @@ theorem erdos_655.variants.general_position :
   sorry
 
 #well_defined_obligations erdos_655.variants.general_position
-prove_well_defined erdos_655.variants.general_position
+prove_well_defined erdos_655.variants.general_position by
+  all_goals wd_lt_tactics
 
 end Erdos655

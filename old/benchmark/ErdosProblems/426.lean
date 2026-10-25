@@ -80,6 +80,7 @@ theorem erdos_426 : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_426
-prove_well_defined erdos_426
+prove_well_defined erdos_426 by
+  all_goals first | wd_arith | wd_lt_tactics
 
 end Erdos426

@@ -75,7 +75,8 @@ theorem erdos_915 : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_915
-prove_well_defined erdos_915
+prove_well_defined erdos_915 by
+  all_goals wd_lt_tactics
 
 /--
 The edge-disjoint reading of [erdős_915](https://www.erdosproblems.com/915). Mader [Ma73] proved
@@ -94,6 +95,7 @@ theorem erdos_915.variants.edge_disjoint : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_915.variants.edge_disjoint
-prove_well_defined erdos_915.variants.edge_disjoint
+prove_well_defined erdos_915.variants.edge_disjoint by
+  all_goals wd_lt_tactics
 
 end Erdos915

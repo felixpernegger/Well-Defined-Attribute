@@ -82,6 +82,7 @@ theorem erdos_325.variants.wooley :
   sorry
 
 #well_defined_obligations erdos_325.variants.wooley
-prove_well_defined erdos_325.variants.wooley
+prove_well_defined erdos_325.variants.wooley by
+  all_goals wd_lt_tactics
 
 end Erdos325

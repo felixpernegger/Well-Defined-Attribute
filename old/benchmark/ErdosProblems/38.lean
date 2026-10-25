@@ -67,6 +67,7 @@ theorem erdos_38 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_38
-prove_well_defined erdos_38
+prove_well_defined erdos_38 by
+  all_goals wd_lt_tactics
 
 end Erdos38

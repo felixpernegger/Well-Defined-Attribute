@@ -111,7 +111,8 @@ theorem erdos_918.variants.erdos_hajnal (hGCH : ∀ c : Cardinal.{u}, ℵ₀ ≤
   sorry
 
 #well_defined_obligations erdos_918.variants.erdos_hajnal
-prove_well_defined erdos_918.variants.erdos_hajnal
+prove_well_defined erdos_918.variants.erdos_hajnal by
+  all_goals wd_arith
 
 /-- In [Er69b] the questions are stated with $= \aleph_0$ rather than $\leq\aleph_0$. This is
 a likely typo since it can be shown that no such graph exists in this case.

@@ -63,6 +63,7 @@ theorem erdos_316 : answer(False) ↔ ∀ A : Finset ℕ, 0 ∉ A → 1 ∉ A �
 
 #well_defined_obligations erdos_316
 prove_well_defined erdos_316 by
+  all_goals try wd_arith
   all_goals
     intro x hx h0
     have h0' : x = 0 := by exact_mod_cast h0

@@ -73,7 +73,8 @@ theorem erdos_1080 :
   sorry
 
 #well_defined_obligations erdos_1080
-prove_well_defined erdos_1080
+prove_well_defined erdos_1080 by
+  all_goals first | wd_arith | wd_lt_tactics
 
 -- TODO: Add Erdos C_8 variant.
 -- TODO: Add Lazebnik, Ustimenko, and Woldar's lower bound.

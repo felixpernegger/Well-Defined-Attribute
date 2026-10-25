@@ -78,6 +78,7 @@ theorem sum_factorial_inv_eq_geometric :
 
 #well_defined_obligations sum_factorial_inv_eq_geometric
 prove_well_defined sum_factorial_inv_eq_geometric by
+  all_goals try wd_arith
   · intro h
     have : (2:ℝ) ≤ (n + 2).factorial := by
       exact_mod_cast le_trans (by omega) (Nat.self_le_factorial (n + 2))

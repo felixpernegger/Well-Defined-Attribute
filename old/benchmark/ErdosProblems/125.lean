@@ -89,7 +89,8 @@ theorem erdos_125.variants.positive_lower_density :
   sorry
 
 #well_defined_obligations erdos_125.variants.positive_lower_density
-prove_well_defined erdos_125.variants.positive_lower_density
+prove_well_defined erdos_125.variants.positive_lower_density by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 
 /--
@@ -102,7 +103,8 @@ theorem erdos_125.variants.positive_upper_density :
   sorry
 
 #well_defined_obligations erdos_125.variants.positive_upper_density
-prove_well_defined erdos_125.variants.positive_upper_density
+prove_well_defined erdos_125.variants.positive_upper_density by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 /--
 Case 1:
@@ -114,7 +116,8 @@ theorem erdos_125.variants.zero_density :
   sorry
 
 #well_defined_obligations erdos_125.variants.zero_density
-prove_well_defined erdos_125.variants.zero_density
+prove_well_defined erdos_125.variants.zero_density by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 /--
 Case 2:
@@ -126,7 +129,8 @@ theorem erdos_125.variants.zero_lower_positive_upper_density :
   sorry
 
 #well_defined_obligations erdos_125.variants.zero_lower_positive_upper_density
-prove_well_defined erdos_125.variants.zero_lower_positive_upper_density
+prove_well_defined erdos_125.variants.zero_lower_positive_upper_density by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 /--
 Case 4:
@@ -141,6 +145,7 @@ theorem erdos_125.variants.positive_unequal_density :
   sorry
 
 #well_defined_obligations erdos_125.variants.positive_unequal_density
-prove_well_defined erdos_125.variants.positive_unequal_density
+prove_well_defined erdos_125.variants.positive_unequal_density by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 end Erdos125

@@ -75,6 +75,7 @@ theorem erdos_14.parts.ii :
   sorry
 
 #well_defined_obligations erdos_14.parts.ii
-prove_well_defined erdos_14.parts.ii
+prove_well_defined erdos_14.parts.ii by
+  all_goals wd_lt_tactics
 
 end Erdos14

@@ -154,6 +154,7 @@ theorem erdos_342.parts.iii :
   sorry
 
 #well_defined_obligations erdos_342.parts.iii
-prove_well_defined erdos_342.parts.iii
+prove_well_defined erdos_342.parts.iii by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 end Erdos342

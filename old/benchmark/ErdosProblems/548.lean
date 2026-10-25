@@ -60,6 +60,7 @@ theorem erdos_548 (n k : ℕ) (hk : k + 1 ≤ n) (G : SimpleGraph (Fin n))
   sorry
 
 #well_defined_obligations erdos_548
-prove_well_defined erdos_548
+prove_well_defined erdos_548 by
+  all_goals wd_lt_tactics
 
 end Erdos548

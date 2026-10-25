@@ -70,7 +70,8 @@ theorem erdos_22 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_22
-prove_well_defined erdos_22
+prove_well_defined erdos_22 by
+  all_goals wd_erdos
 
 open scoped Classical in
 /--
@@ -89,7 +90,8 @@ theorem erdos_22.variants.szemeredi_upper (ε : ℝ) (hε : 0 < ε) :
   sorry
 
 #well_defined_obligations erdos_22.variants.szemeredi_upper
-prove_well_defined erdos_22.variants.szemeredi_upper
+prove_well_defined erdos_22.variants.szemeredi_upper by
+  all_goals wd_erdos
 
 open scoped Classical in
 /--
@@ -106,7 +108,8 @@ theorem erdos_22.variants.bollobas_erdos_lower (ε δ : ℝ) (hε : 0 < ε) (hδ
   sorry
 
 #well_defined_obligations erdos_22.variants.bollobas_erdos_lower
-prove_well_defined erdos_22.variants.bollobas_erdos_lower
+prove_well_defined erdos_22.variants.bollobas_erdos_lower by
+  all_goals wd_erdos
 
 open scoped Classical in
 /--

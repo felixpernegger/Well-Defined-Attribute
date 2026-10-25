@@ -7,11 +7,11 @@ declarations tagged `category research …` or `textbook`, 1889 of them, plus 9 
 definitions certified on their own: 1898 checks. See `old/benchmark/README.md` for the setup;
 `status.tsv` is the last run (per file), `triage.tsv` lists every unsolved obligation.
 
-**821 of the 1898 checks succeed** (39 of them with a `sorry` for an evidently true side
-condition), **1077 fail**. As agreed, the triage is prioritized: every failure that is not
+**820 of the 1898 checks succeed** (39 of them with a `sorry` for an evidently true side
+condition), **1078 fail**. As agreed, the triage is prioritized: every failure that is not
 asymptotic and has an obligation without hypotheses in context (priority 1, 46 files) is triaged
 completely, plus a random 10% sample of the other non-asymptotic failures (40 theorems). 80 failing
-statements carry a triage comment; **997 are untriaged** (646 asymptotic, 351 not).
+statements carry a triage comment; **998 are untriaged** (646 asymptotic, 352 not).
 
 **No triaged statement is false or vacuous because of junk.** Three statement groups are weaker
 than intended or true only by junk:
@@ -29,9 +29,11 @@ checked in Lean.
 
 | Outcome | Statements |
 |---|---|
-| certified, discharger and hand proofs | 782 |
+| certified by `wd_discharger` alone (`wd_unfold`, `grind`) | 612 |
+| certified with the named tactics of `old/WellDefinedBenchmark.lean` (`wd_lt_tactics`, `wd_erdos`, `wd_arith`, `wd_free_bot`) | 158 |
+| certified with a hand proof | 11 |
 | certified with a `sorry` (evidently true side condition, reason in the file) | 39 |
-| **certified in total** | **821** |
+| **certified in total** | **820** |
 | `junk, benign`: junk only at degenerate values or coinciding with the intended value | 59 |
 | `JUNK, weaker than intended` / `missing hypothesis` (table above) | 8 |
 | `self-guarding` (incl. one in the conclusion) | 5 |
@@ -39,8 +41,8 @@ checked in Lean.
 | `intended truncation`: `ℕ` division meant as floor | 3 |
 | `junk, benign (overtagging)`, `junk, degenerate` | 2 |
 | untriaged, asymptotic statement (`atTop`, `Tendsto`, `=O`, `≪`, `limsup`, `∀ᶠ`, density) | 646 |
-| untriaged, other | 351 |
-| **failing in total** | **1077** |
+| untriaged, other | 352 |
+| **failing in total** | **1078** |
 
 The sample of the other non-asymptotic failures (40 theorems) found 19 statements whose
 obligations are true but missed by the discharger (13 now proved, 6 with a `sorry`), 11 benign
@@ -75,9 +77,13 @@ failures are, as far as sampled, junk at finitely many arguments (`↑n ≠ 0`, 
    (`old/Questionable/Overtagging.md`).
 4. **Overtagging left:** `⨆`/`sSup` on `ℕ` still require `Nonempty` (`⨆ ∅ = 0 = ⊥` is
    meaningful, 647, 1084); `girth` requires `¬IsAcyclic` (`⊤` for forests is the convention, 108).
-5. **Discharger extensions** (`old/WellDefinedBenchmark.lean`): clique and independence numbers of
-   finite graphs, `Nat.nth Nat.Prime`, densities relative to `univ`, `H.Free ⊥` for graphs with an
-   edge, products of positive factors, `NeZero`, monic polynomials, primes, `φ n ≤ n`.
+5. **Named tactics** (`old/WellDefinedBenchmark.lean`, called explicitly in
+   `prove_well_defined … by`; `wd_discharger` itself stays `wd_unfold` and `grind`): `wd_erdos` for
+   clique and independence numbers of finite graphs, `Nat.nth Nat.Prime`, densities relative to
+   `univ`, products of positive factors, `NeZero`, monic polynomials, primes, `φ n ≤ n`;
+   `wd_free_bot` for `H.Free ⊥` (graphs with an edge); with `wd_arith` and `wd_lt_tactics`, 158
+   statements. They were discharger extensions in the first runs; hand proofs that those
+   extensions had made dead code (in 418, 509, 686, 1048, 1064) are replaced by the tactic.
 6. **`plausible` does not help.** The plan used it to find refutable obligations; nearly all
    obligations are about `Finset`s, sets, reals or custom predicates without `Testable` instances
    (`untestable`), so the pass was dropped and replaced by the structural priority above
@@ -85,6 +91,8 @@ failures are, as far as sampled, junk at finitely many arguments (`↑n ≠ 0`, 
 7. **Self-guarding** again (`0 < addOrderOf`-style idioms, `0 < P.natDegree`, 351, 1150, 283),
    as in miniF2F and LeanTriathlon.
 8. **`Fin` numerals wrap**: `1 : Fin (k + 1)` is `0` for `k = 0` (306), harmless there.
+9. **Names with `'`**: the failure regexes of the scripts truncated `erdos_158.variants.isSidon'`,
+   which was counted as certified (821 instead of 820); fixed.
 
 ## Sorries
 

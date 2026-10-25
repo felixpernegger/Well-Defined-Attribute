@@ -47,7 +47,8 @@ theorem erdos_749 : answer(sorry) ↔ ∀ ε > (0 : ℝ),
   sorry
 
 #well_defined_obligations erdos_749
-prove_well_defined erdos_749
+prove_well_defined erdos_749 by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 
 -- TODO(firsching): add a "similar question" for the upper density.

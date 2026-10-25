@@ -54,7 +54,8 @@ theorem erdos_741.parts.i : answer(True) ↔ ∀ A : Set ℕ, 0 < upperDensity (
   sorry
 
 #well_defined_obligations erdos_741.parts.i
-prove_well_defined erdos_741.parts.i
+prove_well_defined erdos_741.parts.i by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 /--
 Let $A\subseteq \mathbb{N}$ be such that $A+A$ has positive lower density.
@@ -68,7 +69,8 @@ theorem erdos_741.variants.lower : answer(sorry) ↔ ∀ A : Set ℕ, 0 < lowerD
   sorry
 
 #well_defined_obligations erdos_741.variants.lower
-prove_well_defined erdos_741.variants.lower
+prove_well_defined erdos_741.variants.lower by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 /--
 Let $A\subseteq \mathbb{N}$ be such that $A+A$ has positive density in the literal sense that its

@@ -158,7 +158,8 @@ theorem erdos_12.variants.schoen (A : Set ℕ) (hA : IsGood A) (hA' : A.Pairwise
   sorry
 
 #well_defined_obligations erdos_12.variants.schoen
-prove_well_defined erdos_12.variants.schoen
+prove_well_defined erdos_12.variants.schoen by
+  all_goals wd_lt_tactics
 
 /--
 Let $A$ be a set of natural numbers with the property that there are no distinct $a,b,c \in A$ such

@@ -170,7 +170,8 @@ theorem dyadic_two_isGoodPair (k : ℕ) : IsGoodPair (1 / 2 ^ k) 2 := by
   sorry
 
 #well_defined_obligations dyadic_two_isGoodPair
-prove_well_defined dyadic_two_isGoodPair
+prove_well_defined dyadic_two_isGoodPair by
+  all_goals wd_arith
 
 /-- **Integer leading coefficient $t \ge 2$ blocks completeness.** For every integer base
 $\alpha$, the pair $(t, \alpha)$ with integer $t \ge 2$ is not good: $\lfloor t\alpha^n\rfloor =

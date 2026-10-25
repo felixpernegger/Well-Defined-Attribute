@@ -48,7 +48,8 @@ theorem erdos_317 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_317
-prove_well_defined erdos_317
+prove_well_defined erdos_317 by
+  all_goals wd_arith
 
 /--
 Is it true that for sufficiently large $n$, for any $\delta_k\in \{-1,0,1\}$,
@@ -63,7 +64,8 @@ theorem erdos_317.variants.claim2 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_317.variants.claim2
-prove_well_defined erdos_317.variants.claim2
+prove_well_defined erdos_317.variants.claim2 by
+  all_goals wd_arith
 
 /--
 Inequality in `erdos_317.variants.claim2` is obvious, the problem is strict inequality.
@@ -76,7 +78,8 @@ lemma claim2_inequality : ∀ᶠ n in atTop,
   sorry
 
 #well_defined_obligations claim2_inequality
-prove_well_defined claim2_inequality
+prove_well_defined claim2_inequality by
+  all_goals wd_arith
 
 /--
 `erdos_317.variants.claim2` fails for small $n$, for example
@@ -92,6 +95,7 @@ theorem erdos_317.variants.counterexample : ¬ (∀  δ : (Fin 4) → ℚ, δ ''
   exact ⟨by grind, by simp; rfl⟩
 
 #well_defined_obligations erdos_317.variants.counterexample
-prove_well_defined erdos_317.variants.counterexample
+prove_well_defined erdos_317.variants.counterexample by
+  all_goals wd_arith
 
 end Erdos317

@@ -82,6 +82,7 @@ theorem erdos_762.variants.steiner :
   sorry
 
 #well_defined_obligations erdos_762.variants.steiner
-prove_well_defined erdos_762.variants.steiner
+prove_well_defined erdos_762.variants.steiner by
+  all_goals wd_erdos
 
 end Erdos762

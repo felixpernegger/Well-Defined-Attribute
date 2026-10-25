@@ -72,6 +72,7 @@ theorem erdos_914.variants.equitable_colouring {r m : ℕ} (hr : 2 ≤ r) (hm : 
   sorry
 
 #well_defined_obligations erdos_914.variants.equitable_colouring
-prove_well_defined erdos_914.variants.equitable_colouring
+prove_well_defined erdos_914.variants.equitable_colouring by
+  all_goals wd_lt_tactics
 
 end Erdos914

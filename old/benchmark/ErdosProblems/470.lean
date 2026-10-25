@@ -151,7 +151,8 @@ theorem erdos_470.variants.odd_weird_prime_div :
   sorry
 
 #well_defined_obligations erdos_470.variants.odd_weird_prime_div
-prove_well_defined erdos_470.variants.odd_weird_prime_div
+prove_well_defined erdos_470.variants.odd_weird_prime_div by
+  all_goals wd_lt_tactics
 
 /--
 If there are no odd weird numbers then every weird number has abundancy index < 4.

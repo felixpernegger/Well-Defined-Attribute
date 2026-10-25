@@ -67,7 +67,8 @@ theorem erdos_579 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_579
-prove_well_defined erdos_579
+prove_well_defined erdos_579 by
+  all_goals wd_erdos
 
 open scoped Classical in
 /--
@@ -86,7 +87,8 @@ theorem erdos_579.variants.ehss_large_delta (δ : ℝ) (hδ : 1 / 8 < δ) :
   sorry
 
 #well_defined_obligations erdos_579.variants.ehss_large_delta
-prove_well_defined erdos_579.variants.ehss_large_delta
+prove_well_defined erdos_579.variants.ehss_large_delta by
+  all_goals wd_erdos
 
 /--
 Sanity check that the forbidden structure is non-trivial: the octahedron is of course not

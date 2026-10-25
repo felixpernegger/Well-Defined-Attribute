@@ -71,6 +71,7 @@ theorem erdos_974 {n : ℕ} [NeZero n] (z : Fin n → ℂ) (hz : z 0 = 1)
 
 #well_defined_obligations erdos_974
 prove_well_defined erdos_974 by
+  all_goals try wd_erdos
   wd_unfold
   exact ⟨fun _ _ c => Complex.normSq_nonneg c, fun _ he _ _ _ _ => even_iff_two_dvd.mp he,
     fun _ _ _ _ _ _ => two_ne_zero⟩

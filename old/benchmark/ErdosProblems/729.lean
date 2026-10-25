@@ -54,6 +54,7 @@ theorem erdos_729 :
   sorry
 
 #well_defined_obligations erdos_729
-prove_well_defined erdos_729
+prove_well_defined erdos_729 by
+  all_goals wd_arith
 
 end Erdos729

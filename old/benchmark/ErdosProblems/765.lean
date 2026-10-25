@@ -68,7 +68,8 @@ theorem erdos_765 :
   sorry
 
 #well_defined_obligations erdos_765
-prove_well_defined erdos_765
+prove_well_defined erdos_765 by
+  all_goals wd_free_bot
 
 /--
 Erdős [Er93] conjectured that $\mathrm{ex}(n; C_4) = \frac{n^{3/2}}{2} + \frac n4 + O(n^{1/2})$ for all
@@ -83,6 +84,7 @@ theorem erdos_765.variants.second_term : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_765.variants.second_term
-prove_well_defined erdos_765.variants.second_term
+prove_well_defined erdos_765.variants.second_term by
+  all_goals wd_free_bot
 
 end Erdos765

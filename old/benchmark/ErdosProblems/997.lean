@@ -77,7 +77,8 @@ theorem erdos_997 :
   sorry
 
 #well_defined_obligations erdos_997
-prove_well_defined erdos_997
+prove_well_defined erdos_997 by
+  all_goals wd_erdos
 
 /--
 Erdős proved that, if $n_k$ is a lacunary sequence, then the sequence $\{ \alpha n_k\}$ is not
@@ -106,6 +107,7 @@ theorem erdos_997.variants.irrational :
   sorry
 
 #well_defined_obligations erdos_997.variants.irrational
-prove_well_defined erdos_997.variants.irrational
+prove_well_defined erdos_997.variants.irrational by
+  all_goals wd_erdos
 
 end Erdos997

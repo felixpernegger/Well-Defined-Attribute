@@ -48,7 +48,8 @@ theorem erdos_686 :
   sorry
 
 #well_defined_obligations erdos_686
-prove_well_defined erdos_686
+prove_well_defined erdos_686 by
+  all_goals wd_erdos
 
 /--
 Can every square $N≥2$ be written as
@@ -62,7 +63,8 @@ theorem erdos_686.variants.square :
   sorry
 
 #well_defined_obligations erdos_686.variants.square
-prove_well_defined erdos_686.variants.square
+prove_well_defined erdos_686.variants.square by
+  all_goals wd_erdos
 
 /--
 Can $4$ be written as
@@ -76,7 +78,8 @@ theorem erdos_686.variants.four :
   sorry
 
 #well_defined_obligations erdos_686.variants.four
-prove_well_defined erdos_686.variants.four
+prove_well_defined erdos_686.variants.four by
+  all_goals wd_erdos
 
 /--
 The number $4$ cannot be written as
@@ -98,7 +101,8 @@ theorem erdos_686.variants.four_two :
   by_cases hc : m < 2 * (n + 1) <;> nlinarith
 
 #well_defined_obligations erdos_686.variants.four_two
-prove_well_defined erdos_686.variants.four_two
+prove_well_defined erdos_686.variants.four_two by
+  all_goals wd_erdos
 
 /--
 The number $4$ cannot be written as
@@ -115,7 +119,7 @@ theorem erdos_686.variants.four_three :
 
 #well_defined_obligations erdos_686.variants.four_three
 prove_well_defined erdos_686.variants.four_three by
-  exact Nat.cast_ne_zero.mpr (Finset.prod_ne_zero_iff.mpr fun i hi => by simp at hi; omega)
+  all_goals wd_erdos
 
 /--
 Can $9$ be written as
@@ -132,7 +136,8 @@ theorem erdos_686.variants.nine :
   norm_num [Finset.prod_Icc_succ_top, Finset.Icc_self, Finset.prod_singleton]
 
 #well_defined_obligations erdos_686.variants.nine
-prove_well_defined erdos_686.variants.nine
+prove_well_defined erdos_686.variants.nine by
+  all_goals wd_erdos
 
 /--
 Can $25$ be written as
@@ -146,7 +151,8 @@ theorem erdos_686.variants.twenty_five :
   sorry
 
 #well_defined_obligations erdos_686.variants.twenty_five
-prove_well_defined erdos_686.variants.twenty_five
+prove_well_defined erdos_686.variants.twenty_five by
+  all_goals wd_erdos
 
 /--
 Can every non-square $N≥2$ be written as
@@ -218,7 +224,8 @@ theorem erdos_686.variants.non_square :
   omega
 
 #well_defined_obligations erdos_686.variants.non_square
-prove_well_defined erdos_686.variants.non_square
+prove_well_defined erdos_686.variants.non_square by
+  all_goals wd_erdos
 
 -- TODO: also formalize the follow-up question:
 -- “If $n$ and $k$ are fixed then can one say anything about the set of integers so represented?”

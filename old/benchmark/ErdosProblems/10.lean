@@ -69,7 +69,8 @@ theorem erdos_10.variants.gallagher (ε : ℝ)
   sorry
 
 #well_defined_obligations erdos_10.variants.gallagher
-prove_well_defined erdos_10.variants.gallagher
+prove_well_defined erdos_10.variants.gallagher by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 /--
 Granville and Soundararajan [GrSo98] have conjectured that at most $3$

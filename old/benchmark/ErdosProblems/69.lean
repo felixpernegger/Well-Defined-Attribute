@@ -48,6 +48,7 @@ theorem erdos_69 : Irrational <| ∑' n, ω (n + 2) / 2 ^ (n + 2) := by
 
 #well_defined_obligations erdos_69
 prove_well_defined erdos_69 by
+  all_goals try wd_arith
   -- sorry: `ω(n + 2) ≤ n + 2`, so the terms are at most `(n + 2)/2^(n + 2)`.
   sorry
 
@@ -65,6 +66,7 @@ theorem erdos_69.variants.specialisation_of_erdos_257 :
 
 #well_defined_obligations erdos_69.variants.specialisation_of_erdos_257
 prove_well_defined erdos_69.variants.specialisation_of_erdos_257 by
+  all_goals try wd_arith
   · -- sorry: `ω(n + 2) ≤ n + 2`, so the terms are at most `(n + 2)/2^(n + 2)`.
     sorry
   · have h2 : 2 ≤ (p : ℕ) := p.2.two_le

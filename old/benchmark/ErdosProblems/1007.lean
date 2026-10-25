@@ -63,7 +63,8 @@ theorem erdos_1007 :
   sorry
 
 #well_defined_obligations erdos_1007
-prove_well_defined erdos_1007
+prove_well_defined erdos_1007 by
+  all_goals wd_lt_tactics
 
 /--
 The smallest number of edges in a graph of dimension $4$ is achieved solely by $K_{3,3}$.
@@ -76,7 +77,8 @@ theorem erdos_1007.variants.dimension_four_extremal (n : ℕ) (G : SimpleGraph (
   sorry
 
 #well_defined_obligations erdos_1007.variants.dimension_four_extremal
-prove_well_defined erdos_1007.variants.dimension_four_extremal
+prove_well_defined erdos_1007.variants.dimension_four_extremal by
+  all_goals wd_lt_tactics
 
 /--
 The smallest number of edges in a graph of dimension $5$ is $15$.
@@ -88,7 +90,8 @@ theorem erdos_1007.variants.dimension_five :
   sorry
 
 #well_defined_obligations erdos_1007.variants.dimension_five
-prove_well_defined erdos_1007.variants.dimension_five
+prove_well_defined erdos_1007.variants.dimension_five by
+  all_goals wd_lt_tactics
 
 /--
 The smallest number of edges in a graph of dimension $5$ is achieved by $K_6$ and $K_{1,3,3}$.
@@ -101,6 +104,7 @@ theorem erdos_1007.variants.dimension_five_extremal :
   sorry
 
 #well_defined_obligations erdos_1007.variants.dimension_five_extremal
-prove_well_defined erdos_1007.variants.dimension_five_extremal
+prove_well_defined erdos_1007.variants.dimension_five_extremal by
+  all_goals wd_lt_tactics
 
 end Erdos1007

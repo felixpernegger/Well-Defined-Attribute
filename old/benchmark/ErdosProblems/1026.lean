@@ -160,6 +160,7 @@ theorem erdos_1026.variants.weighted_erdos_szekeres (k : ℕ) (hk : 0 < k) (x : 
   sorry
 
 #well_defined_obligations erdos_1026.variants.weighted_erdos_szekeres
-prove_well_defined erdos_1026.variants.weighted_erdos_szekeres
+prove_well_defined erdos_1026.variants.weighted_erdos_szekeres by
+  all_goals wd_arith
 
 end Erdos1026

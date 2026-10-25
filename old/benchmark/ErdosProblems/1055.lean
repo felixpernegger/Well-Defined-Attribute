@@ -96,7 +96,8 @@ theorem erdos_1055.variants.erdos_limit :
   sorry
 
 #well_defined_obligations erdos_1055.variants.erdos_limit
-prove_well_defined erdos_1055.variants.erdos_limit
+prove_well_defined erdos_1055.variants.erdos_limit by
+  all_goals wd_arith
 
 /-- A prime $p$ is in class $1$ if the only prime divisors of $p+1$ are
 $2$ or $3$. In general, a prime $p$ is in class $r$ if every prime factor
@@ -109,7 +110,8 @@ theorem erdos_1055.variants.selfridge_limit :
   sorry
 
 #well_defined_obligations erdos_1055.variants.selfridge_limit
-prove_well_defined erdos_1055.variants.selfridge_limit
+prove_well_defined erdos_1055.variants.selfridge_limit by
+  all_goals wd_arith
 
 -- TODO(Paul-Lez): formalize the rest of the problems on the page.
 

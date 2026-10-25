@@ -84,6 +84,7 @@ theorem erdos_267.variants.specialization_pow_two :
 
 #well_defined_obligations erdos_267.variants.specialization_pow_two
 prove_well_defined erdos_267.variants.specialization_pow_two by
+  all_goals try wd_arith
   -- sorry: `fib (2 ^ k) ≥ 2 ^ (k - 1)`, so the terms decay geometrically.
   sorry
 

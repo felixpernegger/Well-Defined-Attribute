@@ -42,6 +42,7 @@ theorem erdos_251 : answer(sorry) ↔ Irrational (∑' n : ℕ, (Nat.nth Nat.Pri
 
 #well_defined_obligations erdos_251
 prove_well_defined erdos_251 by
+  all_goals try first | wd_arith | wd_erdos
   -- sorry: `nth Prime n ≤ 2 ^ (n + 1)` (Bertrand), so the terms are dominated by a geometric series.
   sorry
 

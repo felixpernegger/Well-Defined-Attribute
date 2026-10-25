@@ -87,6 +87,7 @@ theorem erdos_9 : answer(sorry) ↔ 0 < Erdos9A.upperDensity := by
   sorry
 
 #well_defined_obligations erdos_9
-prove_well_defined erdos_9
+prove_well_defined erdos_9 by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 end Erdos9

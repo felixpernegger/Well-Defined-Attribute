@@ -95,7 +95,7 @@ Apache 2.0: the 702 files of `FormalConjectures/ErdosProblems`.
   checks); the options of the unvendored linters are commented out; every file sets
   `well_defined.pruneContext false` (`-- tool:`), as pruning drops instance binders.
 - `answer(…)` and the attributes come from the vendored `FormalConjecturesUtil` (`vendor/`).
-- `python3 old/scripts/benchmark.py run erdos [N…]` (about 10 s per file) writes `status.tsv`;
+- `python3 old/scripts/benchmark.py run erdos [-j 3] [N…]` (about 10 s per file, ~40 min for all with `-j 3`) writes `status.tsv`;
   `buckets erdos` writes `triage.tsv`, one row per unsolved obligation with its kind, whether
   hypotheses are in context, and whether the statement is asymptotic (the triage priority).
 - Markers as above. `ErdosProblems/RESULTS.md` has the (prioritized) triage.

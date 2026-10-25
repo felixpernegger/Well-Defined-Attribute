@@ -64,7 +64,8 @@ theorem erdos_973 :
   sorry
 
 #well_defined_obligations erdos_973
-prove_well_defined erdos_973
+prove_well_defined erdos_973 by
+  all_goals wd_lt_tactics
 
 /--
 The result of [LYZ26] that settles the problem: for every fixed $\lambda>0$ and all large enough
@@ -83,7 +84,8 @@ theorem erdos_973.variants.luo_yang_zhu (lam : ℝ) (hlam : 0 < lam) :
   sorry
 
 #well_defined_obligations erdos_973.variants.luo_yang_zhu
-prove_well_defined erdos_973.variants.luo_yang_zhu
+prove_well_defined erdos_973.variants.luo_yang_zhu by
+  all_goals wd_lt_tactics
 
 /--
 Erdős proved (as described on p.35 of [Tu84b]) that such a sequence does exist with
@@ -99,7 +101,8 @@ theorem erdos_973.variants.le_one :
   sorry
 
 #well_defined_obligations erdos_973.variants.le_one
-prove_well_defined erdos_973.variants.le_one
+prove_well_defined erdos_973.variants.le_one by
+  all_goals wd_lt_tactics
 
 /--
 In [Er92f] (a different) Erdős refines this analysis, proving that if
@@ -119,7 +122,8 @@ theorem erdos_973.variants.m2_bounds :
   sorry
 
 #well_defined_obligations erdos_973.variants.m2_bounds
-prove_well_defined erdos_973.variants.m2_bounds
+prove_well_defined erdos_973.variants.m2_bounds by
+  all_goals wd_lt_tactics
 
 /--
 Tang notes in the comments that Theorem 6.1 of [Tu84b] implies that, if $\lvert z_i\rvert \geq 1$
@@ -137,6 +141,7 @@ theorem erdos_973.variants.tang :
   sorry
 
 #well_defined_obligations erdos_973.variants.tang
-prove_well_defined erdos_973.variants.tang
+prove_well_defined erdos_973.variants.tang by
+  all_goals first | wd_arith | wd_lt_tactics
 
 end Erdos973

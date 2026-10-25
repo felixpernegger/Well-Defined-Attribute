@@ -129,6 +129,7 @@ theorem erdos_358.variants.prime_set :
 
 #well_defined_obligations erdos_358.variants.prime_set
 prove_well_defined erdos_358.variants.prime_set by
+  all_goals try wd_erdos
   -- sorry: as `erdos_358.parts.i` (the primes are strictly increasing).
   sorry
 
@@ -142,7 +143,8 @@ theorem erdos_358.variants.prime_set_density_representation :
   sorry
 
 #well_defined_obligations erdos_358.variants.prime_set_density_representation
-prove_well_defined erdos_358.variants.prime_set_density_representation
+prove_well_defined erdos_358.variants.prime_set_density_representation by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 /--
 If $A$ is strictly increasing then any $n > 0$ has at most one representation

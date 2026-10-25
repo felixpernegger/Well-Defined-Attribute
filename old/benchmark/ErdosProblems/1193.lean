@@ -56,7 +56,8 @@ theorem erdos_1193.parts.i : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_1193.parts.i
-prove_well_defined erdos_1193.parts.i
+prove_well_defined erdos_1193.parts.i by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 /--
 Let $A\subset \mathbb{N}$ and let $g(n)$ be a non-decreasing function of $n$ which is always $>0$.
@@ -76,7 +77,8 @@ theorem erdos_1193.parts.ii : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_1193.parts.ii
-prove_well_defined erdos_1193.parts.ii
+prove_well_defined erdos_1193.parts.ii by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 /--
 Indeed if $A=\mathbb{N}$ (assuming $0\in\mathbb{N}$) then $1_A\ast 1_A(n)=n+1$ for all $n$.
@@ -98,6 +100,7 @@ theorem erdos_1193.variants.upper_density_pos :
   sorry
 
 #well_defined_obligations erdos_1193.variants.upper_density_pos
-prove_well_defined erdos_1193.variants.upper_density_pos
+prove_well_defined erdos_1193.variants.upper_density_pos by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 end Erdos1193

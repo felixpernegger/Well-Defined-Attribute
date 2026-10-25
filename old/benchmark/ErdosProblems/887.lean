@@ -46,7 +46,8 @@ theorem erdos_887.parts.i : ∀ C > (0 : ℝ), ∀ᶠ n in atTop,
   sorry
 
 #well_defined_obligations erdos_887.parts.i
-prove_well_defined erdos_887.parts.i
+prove_well_defined erdos_887.parts.i by
+  all_goals wd_arith
 
 /--
 Is there an absolute constant $K$ such that, for every $C > 0$, if $n$ is sufficiently large then
@@ -58,7 +59,8 @@ theorem erdos_887.parts.ii : ∃ K, ∀ C > (0 : ℝ), ∀ᶠ n in atTop,
   sorry
 
 #well_defined_obligations erdos_887.parts.ii
-prove_well_defined erdos_887.parts.ii
+prove_well_defined erdos_887.parts.ii by
+  all_goals wd_arith
 
 /--
 A question of Erdős and Rosenfeld, who proved that there are infinitely many $n$ with (at least)
@@ -70,7 +72,8 @@ theorem erdos_887.variants.rosenfeld_infinite : ∃ C > (0 : ℝ),
   sorry
 
 #well_defined_obligations erdos_887.variants.rosenfeld_infinite
-prove_well_defined erdos_887.variants.rosenfeld_infinite
+prove_well_defined erdos_887.variants.rosenfeld_infinite by
+  all_goals wd_arith
 
 /--
 Erdős and Rosenfeld, ask whether $4$ is the best possible $K$ for the infinitude of $n$
@@ -83,6 +86,7 @@ theorem erdos_887.variants.rosenfeld_4 :
   sorry
 
 #well_defined_obligations erdos_887.variants.rosenfeld_4
-prove_well_defined erdos_887.variants.rosenfeld_4
+prove_well_defined erdos_887.variants.rosenfeld_4 by
+  all_goals wd_arith
 
 end Erdos887

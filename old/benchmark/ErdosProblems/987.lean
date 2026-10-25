@@ -97,7 +97,8 @@ theorem erdos_987.variants.sup_limsup_infty
   sorry
 
 #well_defined_obligations erdos_987.variants.sup_limsup_infty
-prove_well_defined erdos_987.variants.sup_limsup_infty
+prove_well_defined erdos_987.variants.sup_limsup_infty by
+  all_goals wd_lt_tactics
 
 /-- Erdős [Er65b] proved that, for every infinite sequence $x_1, x_2, \ldots \in (0, 1)$,
 $A_k \gg \log k$ for infinitely many $k$. -/
@@ -186,7 +187,8 @@ theorem erdos_987.variants.sqrt_log_upper_bound :
   sorry
 
 #well_defined_obligations erdos_987.variants.sqrt_log_upper_bound
-prove_well_defined erdos_987.variants.sqrt_log_upper_bound
+prove_well_defined erdos_987.variants.sqrt_log_upper_bound by
+  all_goals first | wd_arith | wd_lt_tactics
 
 /- ## Question 2 -/
 

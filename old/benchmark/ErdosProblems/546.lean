@@ -54,7 +54,8 @@ theorem erdos_546 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_546
-prove_well_defined erdos_546
+prove_well_defined erdos_546 by
+  all_goals wd_lt_tactics
 
 -- TODO: Add variants of the problem.
 

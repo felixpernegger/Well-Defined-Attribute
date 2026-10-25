@@ -56,6 +56,7 @@ theorem erdos_215 : answer(True) ↔ ∃ S : Set ℂ, ∀ u t : ℂ, ‖u‖ = 1
   sorry
 
 #well_defined_obligations erdos_215
-prove_well_defined erdos_215
+prove_well_defined erdos_215 by
+  all_goals wd_lt_tactics
 
 end Erdos215

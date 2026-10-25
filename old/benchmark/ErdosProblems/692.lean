@@ -82,7 +82,8 @@ theorem erdos_692.parts.i : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_692.parts.i
-prove_well_defined erdos_692.parts.i
+prove_well_defined erdos_692.parts.i by
+  all_goals wd_lt_tactics
 
 /--
 Let $\delta_1(n,m)$ be the density of the set of integers with exactly one divisor in $(n,m)$.
@@ -95,7 +96,8 @@ theorem erdos_692.parts.ii (n : ℕ) :
   sorry
 
 #well_defined_obligations erdos_692.parts.ii
-prove_well_defined erdos_692.parts.ii
+prove_well_defined erdos_692.parts.ii by
+  all_goals wd_lt_tactics
 
 /--
 Erdős proved that
@@ -122,7 +124,8 @@ theorem erdos_692.variants.cambie_three :
   sorry
 
 #well_defined_obligations erdos_692.variants.cambie_three
-prove_well_defined erdos_692.variants.cambie_three
+prove_well_defined erdos_692.variants.cambie_three by
+  all_goals wd_lt_tactics
 
 /--
 Cambie [Ca25] has shown that, for fixed $n$, the sequence $\delta_1(n,m)$ has superpolynomially
@@ -136,6 +139,7 @@ theorem erdos_692.variants.cambie_local_maxima (k : ℕ) :
   sorry
 
 #well_defined_obligations erdos_692.variants.cambie_local_maxima
-prove_well_defined erdos_692.variants.cambie_local_maxima
+prove_well_defined erdos_692.variants.cambie_local_maxima by
+  all_goals wd_lt_tactics
 
 end Erdos692

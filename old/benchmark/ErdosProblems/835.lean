@@ -126,7 +126,8 @@ prove_well_defined johnsonBound
 lemma indepNum_johnson_le_johnsonBound : α(J(n, k)) ≤ johnsonBound n 4 k := sorry
 
 #well_defined_obligations indepNum_johnson_le_johnsonBound
-prove_well_defined indepNum_johnson_le_johnsonBound
+prove_well_defined indepNum_johnson_le_johnsonBound by
+  all_goals wd_erdos
 
 /-- Johnson's bound for the chromatic number of the Johnson graph. -/
 @[category research solved, AMS 5]

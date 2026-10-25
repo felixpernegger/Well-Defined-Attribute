@@ -112,7 +112,8 @@ theorem erdos_1048 : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_1048
-prove_well_defined erdos_1048
+prove_well_defined erdos_1048 by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 /--
 Pommerenke [Po61] proved the answer is no for $r>1$, showing that if $f(z)=z^n-r^n$ then
@@ -142,7 +143,8 @@ theorem erdos_1048.variants.pommerenke_diam_tendsto_zero (r : ℝ) (hr : 1 < r) 
   sorry
 
 #well_defined_obligations erdos_1048.variants.pommerenke_diam_tendsto_zero
-prove_well_defined erdos_1048.variants.pommerenke_diam_tendsto_zero
+prove_well_defined erdos_1048.variants.pommerenke_diam_tendsto_zero by
+  all_goals wd_lt_tactics
 
 /--
 On the other hand, if $0<r\leq 1$, then the answer is yes, as also shown by Pommerenke [Po61].
@@ -156,7 +158,7 @@ theorem erdos_1048.variants.r_le_one (r : ℝ) (hr₀ : 0 < r) (hr₁ : r ≤ 1)
 
 #well_defined_obligations erdos_1048.variants.r_le_one
 prove_well_defined erdos_1048.variants.r_le_one by
-  exact hmonic.ne_zero
+  all_goals first | wd_lt_tactics | wd_erdos
 
 /--
 If $0\leq r\leq 1/2$ then the component which contains $0$ must have diameter $\geq 2$, which
@@ -169,7 +171,8 @@ theorem erdos_1048.variants.diam_ge_two (r : ℝ) (hr₀ : 0 ≤ r) (hr₁ : r �
   sorry
 
 #well_defined_obligations erdos_1048.variants.diam_ge_two
-prove_well_defined erdos_1048.variants.diam_ge_two
+prove_well_defined erdos_1048.variants.diam_ge_two by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 /--
 If $0\leq r\leq 1/2$ then the component which contains $0$ must have diameter $\geq 2$, which
@@ -181,7 +184,8 @@ theorem erdos_1048.variants.diam_ge_two_is_best (n : ℕ) (hn : 1 ≤ n) :
   sorry
 
 #well_defined_obligations erdos_1048.variants.diam_ge_two_is_best
-prove_well_defined erdos_1048.variants.diam_ge_two_is_best
+prove_well_defined erdos_1048.variants.diam_ge_two_is_best by
+  all_goals wd_lt_tactics
 
 /--
 If $1/2<r\leq \frac{\sqrt{5}-1}{2}$ then the component which contains $0$ must have
@@ -195,7 +199,8 @@ theorem erdos_1048.variants.diam_gt_inv_r (r : ℝ) (hr₀ : 1 / 2 < r)
   sorry
 
 #well_defined_obligations erdos_1048.variants.diam_gt_inv_r
-prove_well_defined erdos_1048.variants.diam_gt_inv_r
+prove_well_defined erdos_1048.variants.diam_gt_inv_r by
+  all_goals first | wd_arith | wd_lt_tactics | wd_erdos
 
 /--
 If $\frac{\sqrt{5}-1}{2}\leq r\leq 1$ then the component which contains $0$ must have

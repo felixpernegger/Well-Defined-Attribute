@@ -45,7 +45,8 @@ theorem erdos_723 :
   sorry
 
 #well_defined_obligations erdos_723
-prove_well_defined erdos_723
+prove_well_defined erdos_723 by
+  all_goals wd_lt_tactics
 
 /--
 These always exist if $n$ is a prime power.
@@ -57,7 +58,8 @@ theorem erdos_723.variants.prime_power_is_projplane_order :
   sorry
 
 #well_defined_obligations erdos_723.variants.prime_power_is_projplane_order
-prove_well_defined erdos_723.variants.prime_power_is_projplane_order
+prove_well_defined erdos_723.variants.prime_power_is_projplane_order by
+  all_goals wd_lt_tactics
 
 /--
 This conjecture has been proved for $n \leq 11$.
@@ -68,7 +70,8 @@ theorem erdos_723.variants.leq_11 {P L : Type} [Membership P L] [Fintype P] [Fin
   sorry
 
 #well_defined_obligations erdos_723.variants.leq_11
-prove_well_defined erdos_723.variants.leq_11
+prove_well_defined erdos_723.variants.leq_11 by
+  all_goals wd_lt_tactics
 
 /--
 It is open whether there exists a projective plane of order 12.
@@ -80,7 +83,8 @@ theorem erdos_723.variants.eq_12 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_723.variants.eq_12
-prove_well_defined erdos_723.variants.eq_12
+prove_well_defined erdos_723.variants.eq_12 by
+  all_goals wd_lt_tactics
 
 /--
 Bruck and Ryser have proved that if $n \equiv 1 (\mod 4)$ or $n \equiv 2 (\mod 4)$ then $n$ must be
@@ -93,6 +97,7 @@ theorem erdos_723.variants.bruck_ryser {P L : Type} [Membership P L] [Fintype P]
   sorry
 
 #well_defined_obligations erdos_723.variants.bruck_ryser
-prove_well_defined erdos_723.variants.bruck_ryser
+prove_well_defined erdos_723.variants.bruck_ryser by
+  all_goals wd_lt_tactics
 
 end Erdos723

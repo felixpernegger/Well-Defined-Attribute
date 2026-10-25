@@ -79,7 +79,8 @@ theorem erdos_545 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_545
-prove_well_defined erdos_545
+prove_well_defined erdos_545 by
+  all_goals wd_lt_tactics
 
 -- TODO: Add variants of the problem.
 

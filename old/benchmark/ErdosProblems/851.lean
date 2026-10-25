@@ -54,7 +54,8 @@ theorem erdos_851.variants.romanoff : 0 < Set.lowerDensity twoPowAddPrimeSet := 
   sorry
 
 #well_defined_obligations erdos_851.variants.romanoff
-prove_well_defined erdos_851.variants.romanoff
+prove_well_defined erdos_851.variants.romanoff by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 /--
 Let $\epsilon > 0$. Is there some $r \ll_\epsilon 1$ such that the density of integers of the

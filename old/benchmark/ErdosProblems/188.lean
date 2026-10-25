@@ -56,7 +56,8 @@ theorem erdos_188 : IsLeast s answer(sorry) := by
   sorry
 
 #well_defined_obligations erdos_188
-prove_well_defined erdos_188
+prove_well_defined erdos_188 by
+  all_goals wd_lt_tactics
 
 /--
 Old and new problems and results in combinatorial number theory by Erdős & Graham (Page 14, 15):
@@ -70,7 +71,8 @@ theorem erdos_188.variants.nonempty : s.Nonempty := by
   sorry
 
 #well_defined_obligations erdos_188.variants.nonempty
-prove_well_defined erdos_188.variants.nonempty
+prove_well_defined erdos_188.variants.nonempty by
+  all_goals wd_lt_tactics
 
 /--
 Old and new problems and results in combinatorial number theory by Erdős & Graham (Page 15):
@@ -83,6 +85,7 @@ theorem erdos_188.variants.estimate : (∀ k, k ∈ s → 5 ≤ k) ∧ (∃ k �
   sorry
 
 #well_defined_obligations erdos_188.variants.estimate
-prove_well_defined erdos_188.variants.estimate
+prove_well_defined erdos_188.variants.estimate by
+  all_goals wd_lt_tactics
 
 end Erdos188

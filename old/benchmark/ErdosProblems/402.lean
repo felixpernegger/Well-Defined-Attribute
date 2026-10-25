@@ -46,7 +46,8 @@ theorem erdos_402 (A : Finset ℕ) (h₁ : 0 ∉ A) (h₂ : A.Nonempty) : ∃ᵉ
   sorry
 
 #well_defined_obligations erdos_402
-prove_well_defined erdos_402
+prove_well_defined erdos_402 by
+  all_goals wd_arith
 
 /-- A conjecture of Graham [Gr70], who also conjectured that (assuming $A$ itself
 has no common divisor) the only cases where equality is achieved are when

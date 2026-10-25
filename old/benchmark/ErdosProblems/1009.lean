@@ -80,6 +80,7 @@ theorem erdos_1009.variants.sauer : ∀ r : ℕ, 1 ≤ r → ∃ G : SimpleGraph
   sorry
 
 #well_defined_obligations erdos_1009.variants.sauer
-prove_well_defined erdos_1009.variants.sauer
+prove_well_defined erdos_1009.variants.sauer by
+  all_goals wd_lt_tactics
 
 end Erdos1009

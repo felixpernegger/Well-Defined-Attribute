@@ -81,6 +81,7 @@ theorem erdos_1047 : answer(False) ↔
 
 #well_defined_obligations erdos_1047
 prove_well_defined erdos_1047 by
+  all_goals try wd_lt_tactics
   all_goals first
     | exact Polynomial.map_ne_zero (Polynomial.Monic.ne_zero (by assumption))
     -- sorry: the sublevel set of a nonzero polynomial has at most `deg f` components.
@@ -120,6 +121,7 @@ theorem erdos_1047.variants.goodman :
 
 #well_defined_obligations erdos_1047.variants.goodman
 prove_well_defined erdos_1047.variants.goodman by
+  all_goals try wd_lt_tactics
   -- sorry: the sublevel set of a nonzero polynomial has at most `deg f` components.
   sorry
 
@@ -135,6 +137,7 @@ theorem erdos_1047.variants.goodman_simple_roots :
 
 #well_defined_obligations erdos_1047.variants.goodman_simple_roots
 prove_well_defined erdos_1047.variants.goodman_simple_roots by
+  all_goals try first | wd_lt_tactics | wd_erdos
   all_goals first
     | (apply Polynomial.Monic.ne_zero; assumption)
     | exact Polynomial.map_ne_zero (Polynomial.Monic.ne_zero (by assumption))
@@ -154,6 +157,7 @@ theorem erdos_1047.variants.referee :
 
 #well_defined_obligations erdos_1047.variants.referee
 prove_well_defined erdos_1047.variants.referee by
+  all_goals try wd_lt_tactics
   -- sorry: the sublevel set of a nonzero polynomial has at most `deg f` components.
   sorry
 
@@ -174,6 +178,7 @@ theorem erdos_1047.variants.max_non_convex_components (n : ℕ) :
 
 #well_defined_obligations erdos_1047.variants.max_non_convex_components
 prove_well_defined erdos_1047.variants.max_non_convex_components by
+  all_goals try first | wd_lt_tactics | wd_erdos
   all_goals first
     | (apply Polynomial.Monic.ne_zero; assumption)
     -- sorry: the sublevel set of a nonzero polynomial has at most `deg f` components.

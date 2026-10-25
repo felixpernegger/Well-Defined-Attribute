@@ -141,7 +141,8 @@ theorem erdos_357.variants.infinite_set_lower_density (A : ℕ → ℕ) (hA : St
   sorry
 
 #well_defined_obligations erdos_357.variants.infinite_set_lower_density
-prove_well_defined erdos_357.variants.infinite_set_lower_density
+prove_well_defined erdos_357.variants.infinite_set_lower_density by
+  all_goals first | wd_lt_tactics | wd_erdos
 
 /--  Suppose $A$ is an infinite set such that all finite sums of consecutive terms of $A$ are distinct.
 Then it is conjectured that $A$ has density 0. -/

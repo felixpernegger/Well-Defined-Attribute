@@ -104,7 +104,8 @@ theorem erdos_340.variants.isTheta (ε : ℝ) (hε : ε > 0) :
   sorry
 
 #well_defined_obligations erdos_340.variants.isTheta
-prove_well_defined erdos_340.variants.isTheta
+prove_well_defined erdos_340.variants.isTheta by
+  all_goals wd_lt_tactics
 
 /--
 It is trivial that this sequence grows at least like $\gg N^{1/3}$.
@@ -116,7 +117,8 @@ theorem erdos_340.variants.third (ε : ℝ) (hε : ε > 0) :
   sorry
 
 #well_defined_obligations erdos_340.variants.third
-prove_well_defined erdos_340.variants.third
+prove_well_defined erdos_340.variants.third by
+  all_goals wd_lt_tactics
 
 /--
 Erdős and Graham [ErGr80] also asked about the difference set $A - A$ and whether this has

@@ -54,6 +54,7 @@ theorem erdos_1159 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_1159
-prove_well_defined erdos_1159
+prove_well_defined erdos_1159 by
+  all_goals wd_lt_tactics
 
 end Erdos1159

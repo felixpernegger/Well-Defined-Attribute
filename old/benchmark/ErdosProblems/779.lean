@@ -49,6 +49,7 @@ theorem erdos_779 (n : ℕ) (hn : n ≥ 1): let P := ∏ i ∈ range (n + 1), nt
   sorry
 
 #well_defined_obligations erdos_779
-prove_well_defined erdos_779
+prove_well_defined erdos_779 by
+  all_goals wd_erdos
 
 end Erdos779

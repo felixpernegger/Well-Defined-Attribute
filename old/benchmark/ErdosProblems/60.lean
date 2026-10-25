@@ -53,7 +53,8 @@ theorem erdos_60 :
   sorry
 
 #well_defined_obligations erdos_60
-prove_well_defined erdos_60
+prove_well_defined erdos_60 by
+  all_goals first | wd_lt_tactics | wd_free_bot
 
 /- ## Variants and partial results -/
 
@@ -73,7 +74,8 @@ theorem erdos_60.variants.he_ma_yang :
   sorry
 
 #well_defined_obligations erdos_60.variants.he_ma_yang
-prove_well_defined erdos_60.variants.he_ma_yang
+prove_well_defined erdos_60.variants.he_ma_yang by
+  all_goals first | wd_arith | wd_lt_tactics | wd_free_bot
 
 /--
 Erdős and Simonovits conjectured that at least 2 copies of $C_4$ are guaranteed.
@@ -87,6 +89,7 @@ theorem erdos_60.variants.two_copies :
   sorry
 
 #well_defined_obligations erdos_60.variants.two_copies
-prove_well_defined erdos_60.variants.two_copies
+prove_well_defined erdos_60.variants.two_copies by
+  all_goals first | wd_lt_tactics | wd_free_bot
 
 end Erdos60
