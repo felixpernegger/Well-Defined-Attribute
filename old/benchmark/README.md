@@ -42,6 +42,9 @@ Markers in the files:
 | `-- refactored: …` | a failing statement `X` that has a junk-free reformulation `X.refactored` (certified by `prove_well_defined`) and a proof `X.iff_refactored : type_of% X ↔ type_of% X.refactored`; `X` itself is kept unchanged (LeanTriathlon) |
 | `-- not refactored: …` | a failing statement for which no junk-free reformulation is done yet, with the reason |
 
+The refactoring strategy (conventions, rewrite patterns, procedure, checks) is in
+`old/benchmark/REFACTORING.md`.
+
 Run one file at a time (about 30 s and 5 GB each):
 
 ```
