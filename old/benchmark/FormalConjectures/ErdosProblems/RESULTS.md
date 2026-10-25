@@ -54,9 +54,11 @@ truncations, 19 self-refuting, 2 self-guarding, 2 overtagging, and the three new
 (312, 321, 1051). No misformalization, nothing unresolved. Asymptotic statements were neither
 triaged nor sampled. "Asymptotic" is a syntactic label (`benchmark.py buckets`): the statement's
 text before `:=` contains `atTop`, `Tendsto`, `=O`, `≪`, `limsup`, `∀ᶠ` or "density"; it is not
-checked that the failing obligations lie inside the limit. It misses limits inside definitions or
-`let`s (392, 416, 507, 785, 945, 1026, 1145; also 5, 61, 160 have junk only under `atTop`), which
-were triaged as non-asymptotic. Of the 647, only 135 fail solely on obligations of the shape
+checked that the failing obligations lie inside the limit. It misses limits inside definitions
+(785, 945, 1026, 1145; also 5, 61, 160 have junk only under `atTop`), and, a bug of
+`asymptotic()`, limits after a `:=` inside the statement: it cuts the text at the first `:=`, which
+may be a named argument `(T := 1)` (996) or a `let` (1002 `kesten`, 392, 416, 507). These were
+triaged as non-asymptotic. Of the 647, only 135 fail solely on obligations of the shape
 `≠ 0`, `0 < …`, `≤` (typically junk at small `n`, which a limit cannot see); 405 have an obligation
 behind a local definition, not inspected.
 
@@ -127,7 +129,24 @@ behind a local definition, not inspected.
     650); finiteness of subsets of finite sets and of sign-vector sets (395, 498, 757, 847);
     `∏ i ∈ Icc a b, (n + i) ≠ 0` without a cast (930, 931); `Irreducible.ne_zero`,
     `Polynomial.map_monic_ne_zero` (978, 1041); `(completeGraph (Fin r)).Free ⊥` for variable
-    `r ≥ 2` (1079); `¬IsAcyclic` from `chromaticNumber ≥ 3` (751).
+    `r ≥ 2` (1079); `¬IsAcyclic` from `chromaticNumber ≥ 3` (751); `1 < n` in `ℕ+` from `2 < n`
+    (422); `0 ∉ s` for parts of a `Finpartition` (316, 538); `IsOfFinOrder (q : ZMod p)` for
+    `0 < q < p` (985); `normSq ≥ 0` behind `levelSet.WellDefinedAt`; `Set.Finite.sub`.
+15. **`omega` misses `1 < k + 1`** from `Fin` numerals inside a `Condition` (283); `norm_num; omega`
+    works, so some instance path for `+` or `1` is not reducible.
+16. **Lemma order:** a statement may need a lemma of its own file that is declared after it
+    (107: `nonempty_cardSet`, so `erdos_107` uses a `sorry` instead).
+
+## Borderline verdicts
+
+- **Certified via sorried lemmas:** `erdos_138.variants.prime`, `.upper` and
+  `erdos_107.ersz_bounds` are certified with lemmas of their files (`monoAP_guarantee_set_nonempty`,
+  van der Waerden; `nonempty_cardSet`, Erdős–Szekeres) that are themselves stated with `sorry`.
+- **268 (`junk, benign`)**: with `0 ∈ A` the junk terms `1/0 = 0` make the formal set the intended
+  one plus translates; the statement only asks for nonempty interior, which the intended set
+  already has, so it is weaker only in principle.
+- **507 `lower`/`upper` (`junk, benign`)**: the `BddAbove` obligation is true but not proved (said
+  in the comment).
 
 ## Sorries
 
