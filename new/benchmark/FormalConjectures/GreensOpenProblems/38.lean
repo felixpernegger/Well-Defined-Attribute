@@ -73,39 +73,32 @@ theorem green_38.test_n1_lower :
 The largest subset $A \subset \mathbb{F}_7^n$ for which $A - A$ intersects $\{-1, 0, 1\}^n$ only
 at $0$.
 -/
-@[well_defined x0]
-noncomputable def LargestAdmissibleCardinality : ℕ → ℝ := fun n ↦
-  (sSup (ValidCardinalities n) : ℕ)
-
 -- `∅` is admissible, and every admissible set has at most `7 ^ n` elements (as in the tests
 -- `green_38.test_zero_mem_validCardinalities` and `green_38.test_bound_above` below).
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (n : ℕ) : LargestAdmissibleCardinality n if [] := by
--- |   intro n
--- |   wd_unfold
--- |   simp only [iff_true]
--- |   refine ⟨⟨0, ∅, by simp [IntersectsOnlyAtZero], Finset.card_empty⟩, ⟨7 ^ n, ?_⟩⟩
--- |   rintro _ ⟨A, _, rfl⟩
--- |   calc A.card
--- |     _ ≤ Fintype.card (𝔽₇ n) := A.card_le_univ
--- |     _ = _ := by simp
+-- port: proof of the old `well_defined_iff … if []`.
+@[well_defined x0 by
+  all_goals first
+    | exact ⟨0, ∅, by simp [IntersectsOnlyAtZero], Finset.card_empty⟩
+    | (refine ⟨7 ^ x0, ?_⟩
+       rintro _ ⟨A, _, rfl⟩
+       calc A.card
+         _ ≤ Fintype.card (𝔽₇ x0) := A.card_le_univ
+         _ = _ := by simp)]
+noncomputable def LargestAdmissibleCardinality : ℕ → ℝ := fun n ↦
+  (sSup (ValidCardinalities n) : ℕ)
 
 /-- The lower bound constant $C_1 \approx 3.2578$ from [Po20]. -/
 @[well_defined]
 noncomputable def C₁ : ℝ := (367 : ℝ) ^ (5⁻¹ : ℝ)
 
 /-- The upper bound constant $C_2 \approx 3.3177$ from [La79]. -/
-@[well_defined]
-noncomputable def C₂ : ℝ := (7 * Real.cos (Real.pi / 7)) / (1 + Real.cos (Real.pi / 7))
-
 -- `cos (π / 7) > 0`.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff : C₂ if [] := by
--- |   wd_unfold
--- |   have := Real.cos_pos_of_mem_Ioo (x := Real.pi / 7)
--- |     ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩
--- |   simp only [iff_true]
--- |   exact ⟨by norm_num, ne_of_gt (by linarith)⟩
+-- port: proof of the old `well_defined_iff … if []`.
+@[well_defined by
+  have := Real.cos_pos_of_mem_Ioo (x := Real.pi / 7)
+    ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩
+  exact ne_of_gt (by linarith)]
+noncomputable def C₂ : ℝ := (7 * Real.cos (Real.pi / 7)) / (1 + Real.cos (Real.pi / 7))
 
 /-- Can we improve the lower bound? The answer sequence must be eventually nonnegative, since
 `=O` compares norms. -/

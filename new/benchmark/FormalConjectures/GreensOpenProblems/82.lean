@@ -56,12 +56,11 @@ theorem green_82 : (answer(sorry) : ℕ+ → ℕ∞) = minZeros := by
   sorry
 
 #well_defined_obligations green_82
+-- port: the trivial obligation of the old `wd_split` is closed by the discharger now.
 attribute [well_defined by
-  wd_split
-  · trivial
   -- sorry: for `#A = n ≥ 1`, `∑ a ∈ A, cos (2π a θ)` is a nonzero trigonometric polynomial (its
   -- Fourier coefficient at `max |a|` is positive), so it has finitely many zeros in `[0, 1)`.
-  · sorry
+  sorry
   ] green_82
 
 /-- Lower bound: every set has at least $(\log \log n)^{1-o(1)}$ zeros. -/

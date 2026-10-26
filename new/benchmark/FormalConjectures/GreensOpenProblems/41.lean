@@ -89,7 +89,10 @@ theorem green_41 : ∀ ε > 0, minCopies ε = (answer(sorry) : ℝ → ℕ) ε :
 #well_defined_obligations green_41
 attribute [well_defined by
   -- sorry: [Ma15] (`minCopies_set_nonempty`, sorried upstream) makes the set nonempty for `ε > 0`.
-  all_goals (exact ⟨minCopies_set_nonempty _ ‹_›, OrderBot.bddBelow _⟩)
+  -- port: the two obligations are separate goals now.
+  all_goals first
+    | exact OrderBot.bddBelow _
+    | exact minCopies_set_nonempty _ ‹_›
   ] green_41
 
 /--
@@ -106,8 +109,10 @@ theorem green_41.variants.double_exponential_bound : answer(sorry) ↔
 #well_defined_obligations green_41.variants.double_exponential_bound
 attribute [well_defined by
   -- sorry: [Ma15] (`minCopies_set_nonempty`, sorried upstream) makes the set nonempty for `ε > 0`.
-  all_goals
-    exact ⟨minCopies_set_nonempty _ (Set.mem_Ioc.1 ‹_›).1, OrderBot.bddBelow _⟩
+  -- port: the two obligations are separate goals now.
+  all_goals first
+    | exact OrderBot.bddBelow _
+    | exact minCopies_set_nonempty _ (Set.mem_Ioc.1 ‹_›).1
   ] green_41.variants.double_exponential_bound
 
 /-- Is $\varepsilon^{-C}$ rotations enough? -/
@@ -119,8 +124,10 @@ theorem green_41.variants.polynomial_bound : answer(sorry) ↔
 #well_defined_obligations green_41.variants.polynomial_bound
 attribute [well_defined by
   -- sorry: [Ma15] (`minCopies_set_nonempty`, sorried upstream) makes the set nonempty for `ε > 0`.
-  all_goals
-    exact ⟨minCopies_set_nonempty _ (Set.mem_Ioc.1 ‹_›).1, OrderBot.bddBelow _⟩
+  -- port: the two obligations are separate goals now.
+  all_goals first
+    | exact OrderBot.bddBelow _
+    | exact minCopies_set_nonempty _ (Set.mem_Ioc.1 ‹_›).1
   ] green_41.variants.polynomial_bound
 
 /--
@@ -135,8 +142,10 @@ theorem green_41.variants.kravitz_leng :
 #well_defined_obligations green_41.variants.kravitz_leng
 attribute [well_defined by
   -- sorry: [Ma15] (`minCopies_set_nonempty`, sorried upstream) makes the set nonempty for `ε > 0`.
-  all_goals
-    exact ⟨minCopies_set_nonempty _ (Set.mem_Ioc.1 ‹_›).1, OrderBot.bddBelow _⟩
+  -- port: the two obligations are separate goals now.
+  all_goals first
+    | exact OrderBot.bddBelow _
+    | exact minCopies_set_nonempty _ (Set.mem_Ioc.1 ‹_›).1
   ] green_41.variants.kravitz_leng
 
 end Green41

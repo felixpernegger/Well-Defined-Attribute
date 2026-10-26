@@ -66,22 +66,16 @@ Definition 2.1 from [CoEl03]: A function is admissible if it is continuous and b
 and its Fourier transform decay sufficiently fast. Continuity is essential: changing `f` at a
 single point leaves `fHat f` unchanged, so without it every positive bound would be achievable.
 -/
-@[well_defined]
+-- `V` is finite-dimensional and `1 + ‖x‖ > 0`.
+-- port: proof of the old `well_defined_iff … if []`.
+@[well_defined by
+  all_goals first
+    | exact Module.rank_lt_aleph0 _ _
+    | positivity]
 def CohnElkiesAdmissible (f : V → ℝ) : Prop :=
   Continuous f ∧ ∃ C > 0, ∃ δ > 0,
     (∀ x : V, |f x| ≤ C / (1 + ‖x‖) ^ ((Module.finrank ℝ V : ℝ) + δ)) ∧
     (∀ t : V, |fHat f t| ≤ C / (1 + ‖t‖) ^ ((Module.finrank ℝ V : ℝ) + δ))
-
--- `V` is finite-dimensional and `1 + ‖x‖ > 0`.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (f : V → ℝ) : CohnElkiesAdmissible f if [] := by
--- |   intros
--- |   wd_unfold
--- |   simp only [iff_true]
--- |   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intros <;>
--- |     first
--- |       | exact Module.rank_lt_aleph0 _ _
--- |       | positivity
 
 /--
 The structural rules a function must satisfy to successfully pass through
@@ -100,19 +94,13 @@ def SatisfiesCohnElkiesScheme (f : V → ℝ) : Prop :=
 The statement that there exists a function in dimension `d` satisfying the Cohn-Elkies
 scheme which achieves the center density bound `bound`.
 -/
-@[well_defined]
+-- `0 < fHat f 0` is part of `SatisfiesCohnElkiesScheme f`.
+-- port: proof of the old `well_defined_iff … if []`.
+@[well_defined by exact h.2.2.2.2.1.ne']
 def CohnElkiesOptimal (d : ℕ) (bound : ℝ) : Prop :=
   ∃ f : ℝ^d → ℝ,
     SatisfiesCohnElkiesScheme f ∧
     f 0 / fHat f 0 = bound
-
--- `0 < fHat f 0` is part of `SatisfiesCohnElkiesScheme f`.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (d : ℕ) (bound : ℝ) : CohnElkiesOptimal d bound if [] := by
--- |   intro d bound
--- |   wd_unfold
--- |   simp only [iff_true]
--- |   exact fun f hf => hf.2.2.2.2.1.ne'
 
 /--
 Can the Cohn-Elkies scheme be used to prove the optimal bound for circle-packings in 2 dimensions?

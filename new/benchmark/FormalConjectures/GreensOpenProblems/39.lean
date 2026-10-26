@@ -48,7 +48,13 @@ $\mathbb{Z}/p\mathbb{Z}$ using at most $c$ translates.
 
 If p = 0 or k > p, return 0 by convention.
 -/
-@[well_defined]
+-- The denominator is `p.choose k ≠ 0`, as `k ≤ p` in that branch.
+-- port: proof of the old `well_defined_iff … if []`.
+@[well_defined by
+  rename_i hp
+  have : NeZero p := ⟨hp⟩
+  rw [Finset.card_powersetCard, Finset.card_univ, ZMod.card]
+  exact_mod_cast (Nat.choose_pos (by omega)).ne']
 def proportionCoverable (p k c : ℕ) : ℚ :=
   if h : p = 0 then 0
   else if k > p then 0
@@ -57,15 +63,6 @@ def proportionCoverable (p k c : ℕ) : ℚ :=
     let S : Finset (Finset (ZMod p)) := Finset.powersetCard k Finset.univ
     let coverable := S.filter (fun A => ∃ T : Finset (ZMod p), T.card ≤ c ∧ A + T = Finset.univ)
     (coverable.card : ℚ) / (S.card : ℚ)
-
--- The denominator is `p.choose k ≠ 0`, as `k ≤ p` in that branch.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (p k c : ℕ) : proportionCoverable p k c if [] := by
--- |   intro p k c; wd_unfold; simp only [iff_true]
--- |   refine ⟨fun _ _ _ _ => trivial, fun h hk => ?_⟩
--- |   have : NeZero p := ⟨h⟩
--- |   rw [Finset.card_powersetCard, Finset.card_univ, ZMod.card]
--- |   exact_mod_cast (Nat.choose_pos (by omega)).ne'
 
 @[category test, AMS 5 60]
 theorem proportionCoverable_p_p_1 : proportionCoverable 3 3 1 = 1 := by decide +kernel

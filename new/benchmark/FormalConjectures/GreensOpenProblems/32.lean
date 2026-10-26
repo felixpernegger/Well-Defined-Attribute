@@ -81,19 +81,14 @@ The generalized problem: for a prime $p$ and a set $A \subset \mathbb{Z}/p\mathb
 $\lfloor \omega(p) \rfloor$, is there a dilate of $A$ containing a gap of length
 $\lfloor 100p/\omega(p) \rfloor$?
 -/
-@[well_defined]
+-- `100 < ω p` is assumed before `⌊ω p⌋₊` and `100 * p / ω p` are used.
+@[well_defined by
+  all_goals exact div_nonneg (by positivity) (by linarith)]
 def HasLargeGapDilate (ω : ℕ → ℝ) : Prop :=
   ∀ᶠ p in atTop, p.Prime →
     100 < ω p ∧ ω p < p ∧
     ∀ A : Finset (ZMod p), A.card = ⌊ω p⌋₊ →
     ∃ c : (ZMod p)ˣ, HasGap (c • A) ⌊100 * (p : ℝ) / ω p⌋₊
-
--- `100 < ω p` is assumed before `⌊ω p⌋₊` and `100 * p / ω p` are used.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (ω : ℕ → ℝ) : HasLargeGapDilate ω if [] := by
--- |   intro ω; wd_unfold; simp only [iff_true]
--- |   refine ⟨fun p _ h _ _ => by linarith, fun _ _ _ _ _ _ _ _ _ => trivial,
--- |     fun p _ h _ _ _ _ => by positivity, fun p _ h _ _ _ _ => by positivity⟩
 
 /--
 Let $p$ be a prime and let $A \subset \mathbb{Z}/p\mathbb{Z}$ be a set of size $\lfloor \sqrt{p} \rfloor$.
@@ -194,16 +189,11 @@ attribute [well_defined] green_32.variants.log_regime
 A set $A$ has a coset hole of size $L$ if there exists a subspace $W$ and a vector $v$ such that
 the affine space $v + W$ has size at least $L$ and is disjoint from $A$.
 -/
-@[well_defined]
+-- Subspaces of the finite space `𝔽₂ n` are finite.
+@[well_defined by all_goals infer_instance]
 def HasCosetHole {n : ℕ} (A : Finset (𝔽₂ n)) (L : ℕ) : Prop :=
   ∃ W : Submodule (ZMod 2) (𝔽₂ n), ∃ v : 𝔽₂ n,
     L ≤ Nat.card W ∧ ∀ w : W, v + (w : 𝔽₂ n) ∉ A
-
--- Subspaces of the finite space `𝔽₂ n` are finite.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff {n : ℕ} (A : Finset (𝔽₂ n)) (L : ℕ) : HasCosetHole A L if [] := by
--- |   intro n A L; wd_unfold; simp only [iff_true]
--- |   intro W _; infer_instance
 
 /-- The empty set in $\mathbb{F}_2^n$ has a coset hole (using the trivial subspace). -/
 @[category test, AMS 5 11]

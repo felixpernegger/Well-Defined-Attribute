@@ -74,7 +74,10 @@ bounded by 1 in sup norm. -/
     ∀ (φ : G → ℂ) (f₁ f₂ f₃ : G × G → ℂ), (∀ (p : G × G), ‖f₁ p‖ ≤ (1 : ℝ)) → ∀ (p : G × G), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (f₂ p),
     ∀ (φ : G → ℂ) (f₁ f₂ f₃ : G × G → ℂ), (∀ (p : G × G), ‖f₁ p‖ ≤ (1 : ℝ)) → (∀ (p : G × G), ‖f₂ p‖ ≤ (1 : ℝ)) → ∀ (p : G × G), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (f₃ p),
     ∀ (φ : G → ℂ) (f₁ f₂ f₃ : G × G → ℂ), (∀ (p : G × G), ‖f₁ p‖ ≤ (1 : ℝ)) → (∀ (p : G × G), ‖f₂ p‖ ≤ (1 : ℝ)) → (∀ (p : G × G), ‖f₃ p‖ ≤ (1 : ℝ)) → ∀ (a : G), well_defined% (Green57.tripleKernel G f₁ f₂ f₃ a)]
-  by all_goals try wd_conds]
+  by all_goals first
+    | wd_conds
+    -- port: `wd_conds` cannot instantiate the unused `φ` of the last condition.
+    | exact pow_ne_zero _ (Nat.cast_ne_zero.2 Fintype.card_ne_zero)]
 def baseΦ : Set (G → ℂ) :=
   {φ | ∃ f₁ f₂ f₃ : G × G → ℂ,
     (∀ p, ‖f₁ p‖ ≤ 1) ∧ (∀ p, ‖f₂ p‖ ≤ 1) ∧ (∀ p, ‖f₃ p‖ ≤ 1) ∧
@@ -86,7 +89,10 @@ def baseΦ : Set (G → ℂ) :=
     ∀ (φ : G → ℂ) (f₁ f₂ : G × G → ℂ) (h : G → ℂ), (∀ (p : G × G), ‖f₁ p‖ ≤ (1 : ℝ)) → ∀ (p : G × G), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (f₂ p),
     ∀ (φ : G → ℂ) (f₁ f₂ : G × G → ℂ) (h : G → ℂ), (∀ (p : G × G), ‖f₁ p‖ ≤ (1 : ℝ)) → (∀ (p : G × G), ‖f₂ p‖ ≤ (1 : ℝ)) → ∀ (x : G), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (h x),
     ∀ (φ : G → ℂ) (f₁ f₂ : G × G → ℂ) (h : G → ℂ), (∀ (p : G × G), ‖f₁ p‖ ≤ (1 : ℝ)) → (∀ (p : G × G), ‖f₂ p‖ ≤ (1 : ℝ)) → (∀ (x : G), ‖h x‖ ≤ (1 : ℝ)) → ∀ (a : G), well_defined% (Green57.tripleKernel G f₁ f₂ (fun (p : G × G) ↦ h (p.1 + p.2)) a)]
-  by all_goals try wd_conds]
+  by all_goals first
+    | wd_conds
+    -- port: `wd_conds` cannot instantiate the unused `φ` of the last condition.
+    | exact pow_ne_zero _ (Nat.cast_ne_zero.2 Fintype.card_ne_zero)]
 def baseΦ' : Set (G → ℂ) :=
   {φ | ∃ f₁ f₂ : G × G → ℂ, ∃ h : G → ℂ,
     (∀ p, ‖f₁ p‖ ≤ 1) ∧ (∀ p, ‖f₂ p‖ ≤ 1) ∧ (∀ x, ‖h x‖ ≤ 1) ∧
@@ -99,13 +105,25 @@ contains 0, the absolutely convex hull over ℂ (i.e., the set of
 $\sum c_i \phi_i$ with $\phi_i \in \text{baseΦ}$ and $\sum |c_i| \le 1$)
 coincides with the real convex hull. -/
 @[well_defined if [well_defined% (Green57.baseΦ G)]
-  by all_goals try wd_conds]
+  -- port: the condition is the conjunction of the four conditions of `baseΦ`.
+  by all_goals first
+    | wd_conds
+    | exact h_wd.1
+    | exact h_wd.2.1
+    | exact h_wd.2.2.1
+    | exact h_wd.2.2.2]
 def Φ : Set (G → ℂ) :=
   convexHull ℝ (baseΦ G)
 
 /-- The restricted space `Φ′(G)` of "convex combinations" of kernels from `baseΦ'`. -/
 @[well_defined if [well_defined% (Green57.baseΦ' G)]
-  by all_goals try wd_conds]
+  -- port: the condition is the conjunction of the four conditions of `baseΦ'`.
+  by all_goals first
+    | wd_conds
+    | exact h_wd.1
+    | exact h_wd.2.1
+    | exact h_wd.2.2.1
+    | exact h_wd.2.2.2]
 def Φ' : Set (G → ℂ) :=
   convexHull ℝ (baseΦ' G)
 

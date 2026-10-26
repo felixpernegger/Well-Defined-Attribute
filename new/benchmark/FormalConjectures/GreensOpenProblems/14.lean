@@ -69,20 +69,14 @@ We define the 2-colour van der Waerden numbers $W(k, r)$ to be the least quantit
 $\{1, ... , W(k, r)\}$ is coloured red and blue then there is either a red $k$-term progression
 or a blue $r$-term progression.
 -/
-@[well_defined]
+@[well_defined by
+  all_goals first
+    | exact OrderBot.bddBelow _
+    -- sorry: van der Waerden's theorem in its finite form (Mathlib only has the infinite
+    -- `Combinatorics.exists_mono_homothetic_copy`): for `N ≥ W(max k r)` every 2-colouring of
+    -- `{1, …, N}` has a monochromatic `max k r`-term progression, so the set is nonempty.
+    | sorry]
 noncomputable def W (k r : ℕ) : ℕ := sInf (mixedMonoAPGuaranteeSet k r)
-
--- sorry: van der Waerden's theorem in its finite form (Mathlib only has the infinite
--- `Combinatorics.exists_mono_homothetic_copy`): for `N ≥ W(max k r)` every 2-colouring of
--- `{1, …, N}` has a monochromatic `max k r`-term progression, so the set is nonempty.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (k r : ℕ) : W k r if [] := by
--- |   intro k r
--- |   wd_unfold
--- |   simp only [iff_true]
--- |   refine ⟨⟨fun _ _ _ _ _ _ => by norm_num, fun _ _ _ _ _ _ _ => by norm_num⟩, ?_,
--- |     OrderBot.bddBelow _⟩
--- |   sorry
 
 /--
 Is $W(k, r)$ a polynomial in $r$, for fixed $k$?
@@ -132,8 +126,8 @@ theorem green_14_lower_bound_green :
   sorry
 
 -- junk, benign: `Real.log r` at `r = 0` (`0 < r`) and `(log r) ^ e` at `r ≤ 1` (possibly negative
--- exponent of `0`), invisible to `=O[atTop]`; `W 3 r` exists by van der Waerden (`well_defined_iff`
--- above).
+-- exponent of `0`), invisible to `=O[atTop]`; `W 3 r` exists by van der Waerden (sorry in
+-- `W`'s check, port).
 #well_defined_obligations green_14_lower_bound_green
 attribute [well_defined] green_14_lower_bound_green
 
@@ -145,8 +139,8 @@ theorem green_14_lower_bound_hunter :
   sorry
 
 -- junk, benign: `Real.log r` at `r = 0` (`0 < r`) and `(log r) ^ e` at `r ≤ 1` (possibly negative
--- exponent of `0`), invisible to `=O[atTop]`; `W 3 r` exists by van der Waerden (`well_defined_iff`
--- above).
+-- exponent of `0`), invisible to `=O[atTop]`; `W 3 r` exists by van der Waerden (sorry in
+-- `W`'s check, port).
 #well_defined_obligations green_14_lower_bound_hunter
 attribute [well_defined] green_14_lower_bound_hunter
 
@@ -193,8 +187,8 @@ theorem green_14_upper_bound_kelley_meka :
   sorry
 
 -- junk, benign: `Real.log r` at `r = 0` (`0 < r`) and `(log r) ^ e` at `r ≤ 1` (possibly negative
--- exponent of `0`), invisible to `=O[atTop]`; `W 3 r` exists by van der Waerden (`well_defined_iff`
--- above).
+-- exponent of `0`), invisible to `=O[atTop]`; `W 3 r` exists by van der Waerden (sorry in
+-- `W`'s check, port).
 #well_defined_obligations green_14_upper_bound_kelley_meka
 attribute [well_defined] green_14_upper_bound_kelley_meka
 

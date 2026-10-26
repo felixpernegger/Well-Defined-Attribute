@@ -57,17 +57,11 @@ def IsCoveringSubspace (n r : ℕ) (V : Submodule (ZMod 2) (𝔽₂ n)) : Prop :
 
 /-- The minimal covering density over all covering subspaces for a given n and r.
     We compute in `ℝ≥0∞` (ENNReal) to gracefully handle any potential divergence. -/
-@[well_defined]
+-- Subsets of the finite space `𝔽₂ n` are finite, and `2 ^ n ≠ 0, ∞` in `ℝ≥0∞`.
+@[well_defined by all_goals first | infer_instance | (intro; simp)]
 noncomputable def minDensity (n r : ℕ) : ℝ≥0∞ :=
   ⨅ (V : Submodule (ZMod 2) (𝔽₂ n)) (_ : IsCoveringSubspace n r V),
     (Nat.card V : ℝ≥0∞) * (Nat.card (hammingBall n r) : ℝ≥0∞) / (2 ^ n : ℝ≥0∞)
-
--- Subsets of the finite space `𝔽₂ n` are finite, and `2 ^ n ≠ 0, ∞` in `ℝ≥0∞`.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (n r : ℕ) : minDensity n r if [] := by
--- |   intro n r; wd_unfold; simp only [iff_true]
--- |   exact ⟨fun _ _ => inferInstance, fun _ _ => inferInstance, fun _ _ _ => by simp,
--- |     fun _ _ _ => by simp⟩
 
 /--
 Let $f(r)$ be the smallest constant such that there exists an infinite sequence of $n$'s together
@@ -143,17 +137,11 @@ def hammingBallFinset (n r : ℕ) : Finset (𝔽₂ n) :=
 def IsCoveringFinset (n r : ℕ) (V : Finset (𝔽₂ n)) : Prop :=
   V + hammingBallFinset n r = Finset.univ
 
-@[well_defined]
+-- As for `minDensity`.
+@[well_defined by all_goals first | infer_instance | (intro; simp)]
 noncomputable def minDensityFinset (n r : ℕ) : ℝ≥0∞ :=
   ⨅ (V : Finset (𝔽₂ n)) (_ : IsCoveringFinset n r V),
     (V.card : ℝ≥0∞) * (Nat.card (hammingBall n r) : ℝ≥0∞) / (2 ^ n : ℝ≥0∞)
-
--- As for `minDensity`.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (n r : ℕ) : minDensityFinset n r if [] := by
--- |   intro n r; wd_unfold; simp only [iff_true]
--- |   exact ⟨fun _ => by simp, fun _ _ => inferInstance, fun _ _ _ => by simp,
--- |     fun _ _ _ => by simp⟩
 
 @[well_defined]
 noncomputable def f_tilde (r : ℕ) : ℝ≥0∞ :=

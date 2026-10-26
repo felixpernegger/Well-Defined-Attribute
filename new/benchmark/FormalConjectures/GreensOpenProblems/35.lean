@@ -70,7 +70,15 @@ def IsUnitIntervalDensity (f : ℝ → ℝ) : Prop :=
   Integrable f ∧ (∀ x, 0 ≤ f x) ∧ Function.support f ⊆ .Icc (0 : ℝ) 1 ∧ ∫ x, f x = 1
 
 /-- The infimum of $\|f \ast f\|_p$ over unit-interval densities. -/
-@[well_defined]
+@[well_defined by
+  all_goals try first
+    | (intros; infer_instance)
+    | exact (h.1.integrable_convolution (ContinuousLinearMap.lsmul ℝ ℝ) h.1).aestronglyMeasurable]
+-- junk, benign: `f ⋆ f` must converge at every point, for every density `f`; it diverges e.g. at
+-- `x = 1` for `f x ∝ |x - 1/2| ^ (-1/2)` on `[0, 1]`, where Mathlib's convolution is `0`. For
+-- integrable `f`, `f ⋆ f` is integrable, so this happens only on a null set, invisible to
+-- `eLpNorm`. (port: old reported this at the 8 statements using `c`, which pass now. The comment
+-- is below the attribute because `benchmark.py triaged` only skips one-line attributes.)
 noncomputable def c (p : ℝ≥0∞) : ℝ≥0∞ :=
   sInf { r | ∃ f, IsUnitIntervalDensity f ∧ r = eLpNorm (f ⋆ f) p }
 
@@ -83,12 +91,8 @@ theorem green_35.lower :
       (ENNReal.ofReal (Real.sqrt (4 / 7)) < lb 2 ∨ 0.64 < lb ∞) := by
   sorry
 
--- junk, benign: `c.WellDefinedAt` asks that `f ⋆ f` converge at every point, for every density `f`;
--- it diverges e.g. at `x = 1` for `f x ∝ |x - 1/2| ^ (-1/2)` on `[0, 1]`, where Mathlib's convolution
--- is `0`. For integrable `f`, `f ⋆ f` is integrable, so this happens only on a null set, invisible
--- to `eLpNorm`.
 #well_defined_obligations green_35.lower
-attribute [well_defined] green_35.lower
+attribute [well_defined by all_goals positivity] green_35.lower
 
 /-- Upper bound for $c(p)$ for $1 < p \le \infty$, improving the best-known value $0.7516$ at
 $p = \infty$. -/
@@ -98,7 +102,6 @@ theorem green_35.upper :
     (∀ p, 1 < p → c p ≤ ub p) ∧ ub ∞ < 0.7516 := by
   sorry
 
--- junk, benign: `f ⋆ f` diverges on a null set for some densities `f` (see `green_35.lower`).
 #well_defined_obligations green_35.upper
 attribute [well_defined] green_35.upper
 
@@ -110,16 +113,14 @@ namespace variants
 theorem c_2_lower : ENNReal.ofReal (Real.sqrt (4 / 7)) ≤ c 2 := by
   sorry
 
--- junk, benign: `f ⋆ f` diverges on a null set for some densities `f` (see `green_35.lower`).
 #well_defined_obligations c_2_lower
-attribute [well_defined] c_2_lower
+attribute [well_defined by all_goals positivity] c_2_lower
 
 /-- Best-known lower bound for $c(\infty)$ due to Cloninger and Steinerberger ([CS17]). -/
 @[category research solved, AMS 26 28 42]
 theorem c_inf_lower : 0.64 ≤ c ∞ := by
   sorry
 
--- junk, benign: `f ⋆ f` diverges on a null set for some densities `f` (see `green_35.lower`).
 #well_defined_obligations c_inf_lower
 attribute [well_defined] c_inf_lower
 
@@ -129,7 +130,6 @@ autoconvolution supremum $1.50972\ldots$, which rescales to $0.75486\ldots$. -/
 theorem c_inf_upper : c ∞ ≤ 0.7549 := by
   sorry
 
--- junk, benign: `f ⋆ f` diverges on a null set for some densities `f` (see `green_35.lower`).
 #well_defined_obligations c_inf_upper
 attribute [well_defined] c_inf_upper
 
@@ -140,7 +140,6 @@ $0.75265$. -/
 theorem c_inf_upper_ae25 : c ∞ ≤ 0.75265 := by
   sorry
 
--- junk, benign: `f ⋆ f` diverges on a null set for some densities `f` (see `green_35.lower`).
 #well_defined_obligations c_inf_upper_ae25
 attribute [well_defined] c_inf_upper_ae25
 
@@ -150,7 +149,6 @@ supremum at most $1.5032$, which rescales to $0.7516$. -/
 theorem c_inf_upper_ggtw25 : c ∞ ≤ 0.7516 := by
   sorry
 
--- junk, benign: `f ⋆ f` diverges on a null set for some densities `f` (see `green_35.lower`).
 #well_defined_obligations c_inf_upper_ggtw25
 attribute [well_defined] c_inf_upper_ggtw25
 
@@ -159,7 +157,6 @@ attribute [well_defined] c_inf_upper_ggtw25
 theorem c_inf_lower_young : (c 2) ^ 2 ≤ c ∞ := by
   sorry
 
--- junk, benign: `f ⋆ f` diverges on a null set for some densities `f` (see `green_35.lower`).
 #well_defined_obligations c_inf_lower_young
 attribute [well_defined] c_inf_lower_young
 

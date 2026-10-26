@@ -49,18 +49,14 @@ def SolutionFree (A : Finset ℕ) : Prop :=
     x + 3 * y ≠ 2 * z + 2 * w
 
 /-- The maximum size of a solution-free subset of $[N]$. -/
-@[well_defined]
+-- `∅` is solution-free, and every candidate has at most `N` elements.
+-- port: proof of the old `well_defined_iff … if []`.
+@[well_defined by
+  all_goals first
+    | exact ⟨0, ∅, empty_subset _, by simp [SolutionFree], rfl⟩
+    | exact ⟨N, by rintro _ ⟨A, hA, -, rfl⟩; simpa using card_le_card hA⟩]
 noncomputable def f (N : ℕ) : ℕ :=
   sSup {k : ℕ | ∃ A : Finset ℕ, A ⊆ Icc 1 N ∧ SolutionFree A ∧ A.card = k}
-
--- `∅` is solution-free, and every candidate has at most `N` elements.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (N : ℕ) : f N if [] := by
--- |   intro N
--- |   wd_unfold
--- |   simp only [iff_true]
--- |   exact ⟨⟨0, ∅, empty_subset _, by simp [SolutionFree], rfl⟩,
--- |     ⟨N, by rintro _ ⟨A, hA, -, rfl⟩; simpa using card_le_card hA⟩⟩
 
 /-- What is the largest subset of $[N]$ with no solution to $x + 3y = 2z + 2w$ in distinct integers $x, y, z, w$? -/
 @[category research open, AMS 5 11]
@@ -107,18 +103,14 @@ def ZhaoSolutionFree (A : Finset ℕ) : Prop :=
     x + 2 * y + 3 * z = x' + 2 * y' + 3 * z' → IsTrivialZhaoSolution x y z x' y' z'
 
 /-- The maximum size of a Zhao-solution-free subset of $[N]$. -/
-@[well_defined]
+-- `∅` is solution-free, and every candidate has at most `N` elements.
+-- port: proof of the old `well_defined_iff … if []`.
+@[well_defined by
+  all_goals first
+    | exact ⟨0, ∅, empty_subset _, by simp [ZhaoSolutionFree], rfl⟩
+    | exact ⟨N, by rintro _ ⟨A, hA, -, rfl⟩; simpa using card_le_card hA⟩]
 noncomputable def g (N : ℕ) : ℕ :=
   sSup {k : ℕ | ∃ A : Finset ℕ, A ⊆ Icc 1 N ∧ ZhaoSolutionFree A ∧ A.card = k}
-
--- `∅` is solution-free, and every candidate has at most `N` elements.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (N : ℕ) : g N if [] := by
--- |   intro N
--- |   wd_unfold
--- |   simp only [iff_true]
--- |   exact ⟨⟨0, ∅, empty_subset _, by simp [ZhaoSolutionFree], rfl⟩,
--- |     ⟨N, by rintro _ ⟨A, hA, -, rfl⟩; simpa using card_le_card hA⟩⟩
 
 /-- From [Yufei Zhao]: Is there a subset of $\{1, \ldots, N\}$ of size
 $N^{1/3 - o(1)}$ with no nontrivial solutions to $x + 2y + 3z = x' + 2y' + 3z'$? -/

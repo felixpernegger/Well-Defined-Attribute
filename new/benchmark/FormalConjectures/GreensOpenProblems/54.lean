@@ -49,7 +49,8 @@ namespace Green54
 
 /-- The infinite-dimensional Gaussian measure γ∞ on ℝ^ℕ,
 defined as the countable product of standard Gaussian measures. -/
-@[well_defined]
+-- port: the obligation `IsProbabilityMeasure (gaussianReal 0 1)`, proved at the uses in old.
+@[well_defined by all_goals wd_lt_tactics]
 noncomputable def gaussianMeasureInf : Measure (ℕ → ℝ) :=
   Measure.infinitePi (fun _ : ℕ => gaussianReal 0 1)
 
@@ -70,9 +71,8 @@ theorem green_54 :
   sorry
 
 #well_defined_obligations green_54
-attribute [well_defined by
-  all_goals wd_lt_tactics
-  ] green_54
+-- port: its obligations moved to `gaussianMeasureInf`.
+attribute [well_defined] green_54
 
 /--
 The same statement is known to be false for the sumset $2K = K + K$ instead of $10K$.
@@ -84,8 +84,7 @@ theorem green_54_known_case : ¬ (∀ K : Set (ℕ → ℝ), IsCompact K → Bal
   sorry
 
 #well_defined_obligations green_54_known_case
-attribute [well_defined by
-  all_goals wd_lt_tactics
-  ] green_54_known_case
+-- port: its obligations moved to `gaussianMeasureInf`.
+attribute [well_defined] green_54_known_case
 
 end Green54

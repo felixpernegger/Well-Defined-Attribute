@@ -51,16 +51,13 @@ def IsCoveredByResidues (x y : ℕ) : Prop :=
   ∃ a : ℕ → ℕ, ∀ m ∈ Finset.Icc 1 y, ∃ p ≤ x, p.Prime ∧ m ≡ a p [MOD p]
 
 /-- The maximum $y$ for a given $x$, cast to a real number for asymptotics. -/
-@[well_defined]
-noncomputable def maxY (x : ℕ) : ℝ :=
-  ((sSup { y | IsCoveredByResidues x y } : ℕ) : ℝ)
-
--- sorry: `0` is covered (`Icc 1 0 = ∅`); by the Chinese remainder theorem some
+-- sorry: `0` is covered (`Icc 1 0 = ∅`, proved); by the Chinese remainder theorem some
 -- `m ∈ [1, ∏_{p ≤ x} p]` has `m ≡ a p + 1 [MOD p]` for every prime `p ≤ x`, so no
 -- `y ≥ ∏_{p ≤ x} p` is covered.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (x : ℕ) : maxY x if [] := by
--- |   sorry
+-- port: the sorry of the old `well_defined_iff … if []`, now only for `BddAbove`.
+@[well_defined by all_goals first | exact ⟨0, id, by simp⟩ | sorry]
+noncomputable def maxY (x : ℕ) : ℝ :=
+  ((sSup { y | IsCoveredByResidues x y } : ℕ) : ℝ)
 
 /-- Best-known lower bound [Ra38]. -/
 @[well_defined if [(0 : ℝ) < (↑x : ℝ),

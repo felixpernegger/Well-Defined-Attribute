@@ -81,20 +81,12 @@ def ValidExponent (c : ℝ) : Prop :=
           ∃ d : 𝔽₂ n, d ≠ 0 ∧ ((S d A).card : ℝ) ≥ K * α^c * N^2
 
 /-- The infimum of all valid exponents [Gr26]. -/
-@[well_defined]
-noncomputable def C : ℝ := sInf {c | ValidExponent c}
-
 -- sorry: the set of valid exponents is nonempty ([FSS20]: `c = 4` is valid) and bounded below by
 -- `0` (for `c < 0`, `K * α ^ c > 1` for small `α`, while `#(S d univ) ≤ N ^ 2`).
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff : C if [] := by
--- |   wd_unfold
--- |   simp only [iff_true]
--- |   refine ⟨fun c => ⟨?_, ?_, ?_⟩, ?_⟩
--- |   · intros; trivial
--- |   · intros; linarith
--- |   · intros; linarith
--- |   · sorry
+-- port: the sorry of the old `well_defined_iff … if []`; the conditions of `ValidExponent c` are
+-- closed by the discharger.
+@[well_defined by all_goals sorry]
+noncomputable def C : ℝ := sInf {c | ValidExponent c}
 
 /--
 What is $C$, the infimum of all exponents $c$ for which the following is true, uniformly for

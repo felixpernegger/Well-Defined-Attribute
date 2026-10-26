@@ -52,21 +52,15 @@ open scoped Pointwise
 namespace Green51
 
 /-- The largest dimension of a coset guaranteed to be contained in $2A$ for $A \subseteq \mathbb{F}_2^n$ with density $\alpha$. -/
-@[well_defined if [α ≤ (1 : ℝ)]
-  by all_goals try wd_conds]
+-- Some `A` has density `≥ α` iff `α ≤ 1` (`univ`); otherwise the `sInf` is the junk `sInf ∅ = 0`.
+-- port: proof of the old `well_defined_iff … if α ≤ 1` (its direction `←`).
+@[well_defined if [α ≤ (1 : ℝ)] by
+  all_goals first
+    | exact inferInstance
+    | exact ⟨_, Finset.univ, by simpa using h_wd, rfl⟩
+    | exact OrderBot.bddBelow _]
 noncomputable def guaranteedMaxCosetDim (n : ℕ) (α : ℝ) : ℕ :=
   sInf { maxCosetDim (ZMod 2) (𝔽₂ n) ↑(A + A) | (A : Finset (𝔽₂ n)) (_h : A.dens ≥ α) }
-
--- Some `A` has density `≥ α` iff `α ≤ 1` (`univ`); otherwise the `sInf` is the junk `sInf ∅ = 0`.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (n : ℕ) (α : ℝ) : guaranteedMaxCosetDim n α if α ≤ 1 := by
--- |   intro n α
--- |   wd_unfold
--- |   constructor
--- |   · rintro ⟨-, ⟨_, A, hA, -⟩, -⟩
--- |     exact le_trans hA (by exact_mod_cast A.dens_le_one)
--- |   · intro h
--- |     exact ⟨fun _ _ => inferInstance, ⟨_, Finset.univ, by simpa using h, rfl⟩, OrderBot.bddBelow _⟩
 
 /--
 Suppose that $A \subset \mathbb{F}_2^n$ is a set of density $\alpha$. What is the largest size of coset
@@ -124,8 +118,9 @@ attribute [well_defined] green_51.one_half
 The largest length of an arithmetic progression guaranteed to be contained in $A+A$
 for $A \subseteq \{1, \dots, N\}$ with density $\alpha$.
 -/
-@[well_defined if [∀ (x : ℕ), ∀ A ⊆ Finset.Icc (1 : ℕ) N, α * (↑N : ℝ) ≤ (↑A.card : ℝ) → Set.Nonempty (α := ℕ) {l : ℕ | ∃ s ⊆ (↑A : Set ℕ) + (↑A : Set ℕ), s.IsAPOfLength (↑l : ℕ∞)},
-    ∀ (x : ℕ), ∀ A ⊆ Finset.Icc (1 : ℕ) N, α * (↑N : ℝ) ≤ (↑A.card : ℝ) → BddAbove (α := ℕ) {l : ℕ | ∃ s ⊆ (↑A : Set ℕ) + (↑A : Set ℕ), s.IsAPOfLength (↑l : ℕ∞)},
+-- port: dropped the unused binder `∀ (x : ℕ),` of the dumped first two conditions.
+@[well_defined if [∀ A ⊆ Finset.Icc (1 : ℕ) N, α * (↑N : ℝ) ≤ (↑A.card : ℝ) → Set.Nonempty (α := ℕ) {l : ℕ | ∃ s ⊆ (↑A : Set ℕ) + (↑A : Set ℕ), s.IsAPOfLength (↑l : ℕ∞)},
+    ∀ A ⊆ Finset.Icc (1 : ℕ) N, α * (↑N : ℝ) ≤ (↑A.card : ℝ) → BddAbove (α := ℕ) {l : ℕ | ∃ s ⊆ (↑A : Set ℕ) + (↑A : Set ℕ), s.IsAPOfLength (↑l : ℕ∞)},
     Set.Nonempty (α := ℕ) {x : ℕ | ∃ (A : Finset ℕ) (_ : A ⊆ Finset.Icc (1 : ℕ) N) (_ : α * (↑N : ℝ) ≤ (↑A.card : ℝ)), sSup {l : ℕ | ∃ s ⊆ (↑A : Set ℕ) + (↑A : Set ℕ), s.IsAPOfLength (↑l : ℕ∞)} = x},
     BddBelow (α := ℕ) {x : ℕ | ∃ (A : Finset ℕ) (_ : A ⊆ Finset.Icc (1 : ℕ) N) (_ : α * (↑N : ℝ) ≤ (↑A.card : ℝ)), sSup {l : ℕ | ∃ s ⊆ (↑A : Set ℕ) + (↑A : Set ℕ), s.IsAPOfLength (↑l : ℕ∞)} = x}]
   by all_goals try wd_conds]

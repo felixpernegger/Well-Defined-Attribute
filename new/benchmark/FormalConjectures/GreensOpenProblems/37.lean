@@ -49,26 +49,23 @@ def IsAPCover (A : Set ℕ) (N k : ℕ) : Prop := ∀ d, 1 ≤ d ∧ d ≤ N →
 
 /-- The minimum size of a subset of `ℕ` that contains, for each `d = 1, …, N`,
 an arithmetic progression of length `k` with common difference `d`. -/
-@[well_defined]
+-- `range (k * N)` contains the progressions `{0, d, …, (k - 1) d}` for `d ≤ N`.
+@[well_defined by
+  · refine ⟨_, Finset.range (k * N), rfl, ?_⟩
+    rintro d ⟨hd1, hdN⟩
+    refine ⟨0, ((Finset.range k).image (· * d) : Finset ℕ), ?_, ?_, ?_⟩
+    · intro x hx
+      simp only [Finset.coe_image, Finset.coe_range, Set.mem_image, Set.mem_Iio] at hx
+      obtain ⟨n, hn, rfl⟩ := hx
+      simp only [Finset.coe_range, Set.mem_Iio]
+      exact lt_of_le_of_lt (Nat.mul_le_mul_left n hdN) (Nat.mul_lt_mul_of_pos_right hn (by omega))
+    · rw [ENat.card_coe_set_eq, Set.encard_coe_eq_coe_finsetCard,
+        Finset.card_image_of_injective _ (fun a b h => Nat.eq_of_mul_eq_mul_right (by omega) h),
+        Finset.card_range]
+    · ext x; simp
+  · exact OrderBot.bddBelow _]
 noncomputable def m (N k : ℕ) : ℕ :=
   sInf { m | ∃ A : Finset ℕ, A.card = m ∧ IsAPCover (A : Set ℕ) N k }
-
--- `range (k * N)` contains the progressions `{0, d, …, (k - 1) d}` for `d ≤ N`.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (N k : ℕ) : m N k if [] := by
--- |   intro N k; wd_unfold; simp only [iff_true]
--- |   refine ⟨⟨_, Finset.range (k * N), rfl, ?_⟩, ⟨0, fun _ _ => Nat.zero_le _⟩⟩
--- |   rintro d ⟨hd1, hdN⟩
--- |   refine ⟨0, ((Finset.range k).image (· * d) : Finset ℕ), ?_, ?_, ?_⟩
--- |   · intro x hx
--- |     simp only [Finset.coe_image, Finset.coe_range, Set.mem_image, Set.mem_Iio] at hx
--- |     obtain ⟨n, hn, rfl⟩ := hx
--- |     simp only [Finset.coe_range, Set.mem_Iio]
--- |     exact lt_of_le_of_lt (Nat.mul_le_mul_left n hdN) (Nat.mul_lt_mul_of_pos_right hn (by omega))
--- |   · rw [ENat.card_coe_set_eq, Set.encard_coe_eq_coe_finsetCard,
--- |       Finset.card_image_of_injective _ (fun a b h => Nat.eq_of_mul_eq_mul_right (by omega) h),
--- |       Finset.card_range]
--- |   · ext x; simp
 
 /--
 Given a natural number `N`, what is the smallest size of a subset of `ℕ` that contains, for each `d = 1, …, N`,

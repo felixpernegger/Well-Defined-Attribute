@@ -46,7 +46,16 @@ namespace Green24
 The maximum number of $\lbrace 0,1,3 \rbrace$ affine translates that a set of size $n$ can
 contain.
 -/
-@[well_defined]
+-- The image of `range n` is a candidate, and every count is at most `n ^ 2`.
+-- port: proof of the old `well_defined_iff … if []`.
+@[well_defined by
+  all_goals first
+    | exact ⟨_, (Finset.range n).image Int.ofNat, by
+        rw [Finset.card_image_of_injective _ Int.ofNat_injective, Finset.card_range], rfl⟩
+    | (refine ⟨n ^ 2, ?_⟩
+       rintro k ⟨A, hA, rfl⟩
+       apply le_trans (Finset.card_filter_le _ _)
+       rw [Finset.card_product, hA, pow_two])]
 noncomputable def max013AffineTranslates (n : ℕ) : ℕ :=
   sSup { k |
     ∃ A : Finset ℤ,
@@ -54,17 +63,6 @@ noncomputable def max013AffineTranslates (n : ℕ) : ℕ :=
       -- Iterate over (x,y) = (a, a + d) in A × A (x ≠ y), and check if a + 3d = x + 3(y - x) ∈ A
       k = ((A ×ˢ A).filter (fun (x, y) ↦ x ≠ y ∧ x + 3 * (y - x) ∈ A)).card
   }
-
--- The image of `range n` is a candidate, and every count is at most `n ^ 2`.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (n : ℕ) : max013AffineTranslates n if [] := by
--- |   intro n; wd_unfold; simp only [iff_true]
--- |   refine ⟨fun _ _ _ _ _ => trivial, ⟨_, (Finset.range n).image Int.ofNat, by
--- |       rw [Finset.card_image_of_injective _ Int.ofNat_injective, Finset.card_range], rfl⟩,
--- |     ⟨n ^ 2, ?_⟩⟩
--- |   rintro k ⟨A, hA, rfl⟩
--- |   apply le_trans (Finset.card_filter_le _ _)
--- |   rw [Finset.card_product, hA, pow_two]
 
 /--
 If $A$ is a set of $n$ integers, what is the maximum number of affine translates of the set
@@ -97,8 +95,25 @@ theorem upper_trivial {n : ℕ} : max013AffineTranslates n ≤ n ^ 2 := by
 #well_defined_obligations upper_trivial
 attribute [well_defined] upper_trivial
 
+-- port: the two obligations of `gamma` besides the junk, as lemmas.
+/-- The ratio defining `gamma` is bounded above by `1` (`upper_trivial`). -/
+theorem ratio_isBoundedUnder :
+    IsBoundedUnder (· ≤ ·) atTop
+      (fun n : ℕ => (max013AffineTranslates n : ℝ) / ((n : ℝ)^2)) :=
+  isBoundedUnder_of ⟨1, fun _ => div_le_one_of_le₀ (by exact_mod_cast upper_trivial)
+    (by positivity)⟩
+
+/-- The ratio defining `gamma` is nonnegative, so its `limsup` is cobounded. -/
+theorem ratio_isCoboundedUnder :
+    IsCoboundedUnder (· ≤ ·) atTop
+      (fun n : ℕ => (max013AffineTranslates n : ℝ) / ((n : ℝ)^2)) :=
+  isCoboundedUnder_le_of_le atTop (x := 0) fun _ => by positivity
+
+-- junk, benign: `max013AffineTranslates n / n ^ 2` divides by `0` at `n = 0`, invisible to
+-- `limsup … atTop` (old: reported at `upper_HL`, `lower_HL` and `conjecture`, which pass now);
+-- the ratio lies in `[0, 1]`, so the `limsup` is bounded (proved).
 /-- The asymptotic constant $\gamma$ defined in [Aa19] p.579. -/
-@[well_defined]
+@[well_defined by all_goals try first | exact ratio_isBoundedUnder | exact ratio_isCoboundedUnder]
 noncomputable def gamma : ℝ :=
   limsup (fun n : ℕ => (max013AffineTranslates n : ℝ) / ((n : ℝ)^2)) atTop
 
@@ -107,8 +122,8 @@ noncomputable def gamma : ℝ :=
 theorem upper_HL : gamma ≤ 3/4 := by
   sorry
 
--- junk, benign: `max013AffineTranslates n / n ^ 2` divides by `0` at `n = 0`, invisible to
--- `limsup … atTop`; the ratio lies in `[0, 1]` (`upper_trivial`), so the `limsup` is bounded.
+-- port: passes in new; old: `junk, benign` through `gamma`, whose junk is now reported (and
+-- triaged) at `gamma` itself.
 #well_defined_obligations upper_HL
 attribute [well_defined] upper_HL
 
@@ -117,8 +132,8 @@ attribute [well_defined] upper_HL
 theorem lower_HL : gamma ≥ 1/12 := by
   sorry
 
--- junk, benign: `max013AffineTranslates n / n ^ 2` divides by `0` at `n = 0`, invisible to
--- `limsup … atTop`; the ratio lies in `[0, 1]` (`upper_trivial`), so the `limsup` is bounded.
+-- port: passes in new; old: `junk, benign` through `gamma`, whose junk is now reported (and
+-- triaged) at `gamma` itself.
 #well_defined_obligations lower_HL
 attribute [well_defined] lower_HL
 
@@ -127,8 +142,8 @@ attribute [well_defined] lower_HL
 theorem conjecture : gamma = 1/3 := by
   sorry
 
--- junk, benign: `max013AffineTranslates n / n ^ 2` divides by `0` at `n = 0`, invisible to
--- `limsup … atTop`; the ratio lies in `[0, 1]` (`upper_trivial`), so the `limsup` is bounded.
+-- port: passes in new; old: `junk, benign` through `gamma`, whose junk is now reported (and
+-- triaged) at `gamma` itself.
 #well_defined_obligations conjecture
 attribute [well_defined] conjecture
 

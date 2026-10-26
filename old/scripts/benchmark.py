@@ -698,8 +698,17 @@ def triage_comment(lines, i):
     """The bucket of the comment block ending right above line `i` (skipping a docstring and
     attribute lines in between), or `None`."""
     j = i - 1
-    while j >= 0 and (lines[j].startswith("@[") or lines[j].strip() == "noncomputable"):
+    while j >= 0 and lines[j].strip() == "noncomputable":
         j -= 1
+    # An attribute block, possibly over several lines (`@[well_defined if [c₁,\n    c₂] …]`).
+    k = j
+    while k >= 0 and k > j - 40 and not lines[k].startswith("@["):
+        if not lines[k][:1].isspace() and not lines[k].startswith("@[") and k != j:
+            break
+        k -= 1
+    if k >= 0 and lines[k].startswith("@[") and "\n".join(lines[k:j + 1]).count("[") \
+            == "\n".join(lines[k:j + 1]).count("]"):
+        j = k - 1
     if j >= 0 and lines[j].rstrip().endswith("-/"):  # a docstring: skip it
         while j >= 0 and not lines[j].lstrip().startswith("/--"):
             j -= 1

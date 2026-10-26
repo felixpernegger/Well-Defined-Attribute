@@ -96,7 +96,8 @@ theorem green_21 : answer(sorry) ↔ ∃ B : ℕ → ℕ, ∀ (k : ℕ) (a : Fin
 -- intended value is `∞`, which would falsify any bound, but the problem tacitly has `k ≥ 1` and the
 -- junk `0 ≤ B 0` just drops this degenerate case. For `k ≥ 1` the set is nonempty by Rado's theorem.
 #well_defined_obligations green_21
-attribute [well_defined] green_21
+-- port: `BddBelow` (noise for `sInf` on `ℕ`) is proved; the nonemptiness is the junk above.
+attribute [well_defined by all_goals try exact OrderBot.bddBelow _] green_21
 
 /--
 The answer was shown to be affirmative for $k = 3$ by Fox and Kleitman [FoKl06], who showed that
@@ -111,7 +112,8 @@ theorem green_21.variants.fox_kleitman (a : Fin 3 → ℤ) (ha : ¬ RadoConditio
 attribute [well_defined by
   -- sorry: Rado's theorem [Ra33]: `a` fails Rado's condition, so some finite colouring of `ℕ`
   -- has no monochromatic solution and the set of `minColours a` is nonempty.
-  all_goals (exact ⟨by intros; trivial, sorry, OrderBot.bddBelow _⟩)
+  -- port: the old proof also proved the trivial condition of `RadoCondition`.
+  all_goals first | exact OrderBot.bddBelow _ | sorry
   ] green_21.variants.fox_kleitman
 
 /--
@@ -130,7 +132,8 @@ theorem green_21.variants.fox_kleitman_sharp :
 attribute [well_defined by
   -- sorry: Rado's theorem [Ra33]: `a` fails Rado's condition, so some finite colouring of `ℕ`
   -- has no monochromatic solution and the set of `minColours a` is nonempty.
-  all_goals (exact ⟨by intros; trivial, sorry, OrderBot.bddBelow _⟩)
+  -- port: the old proof also proved the trivial condition of `RadoCondition`.
+  all_goals first | exact OrderBot.bddBelow _ | sorry
   ] green_21.variants.fox_kleitman_sharp
 
 /--
@@ -194,9 +197,10 @@ theorem green_21.variants.milicevic : ∀ k : ℕ, ∃ K : ℕ, ∀ r : ℕ, 0 <
 #well_defined_obligations green_21.variants.milicevic
 attribute [well_defined by
   -- `i : Fin k` gives the nonempty `I = {i}` with `2 ^ 0 ∣ _`, and every candidate is `≤ r`.
+  -- port: the conditions are explicit now (the first one is closed by the discharger).
   all_goals first
-    | (exact ⟨by intros; trivial, by intros; positivity, ⟨0, Nat.zero_le _, {i},
-         singleton_nonempty i, by simp⟩, ⟨r, fun _ hd => hd.1⟩⟩)
+    | exact ⟨0, Nat.zero_le _, {i}, singleton_nonempty i, by simp⟩
+    | exact ⟨r, fun _ hd => hd.1⟩
     | (unfold maxDepth; exact csSup_le' fun _ hd => hd.1)
   ] green_21.variants.milicevic
 

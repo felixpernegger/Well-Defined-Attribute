@@ -65,19 +65,15 @@ def HasMonochromaticSumProduct (N : ℕ) (r : ℕ) (coloring : Icc 1 N → Fin r
 $N_0(r)$ is the smallest $N$ such that every $r$-colouring of $\{1, \ldots, N\}$ has the
 monochromatic sum-product property.
 -/
-@[well_defined]
+@[well_defined by
+  all_goals first
+    | exact OrderBot.bddBelow _
+    -- sorry: the set is nonempty: for `r = 0` already `N = 1` (no colouring exists), for
+    -- `r ≥ 1` by [GrSa25, Theorem 1.1] (`N₀ r ≤ exp (exp (r ^ 50))` for large `r`, and an
+    -- `r`-colouring is also an `r'`-colouring for `r ≤ r'`).
+    | sorry]
 noncomputable def N₀ (r : ℕ) : ℕ :=
   sInf {N | ∀ c : Icc 1 N → Fin r, HasMonochromaticSumProduct N r c}
-
--- sorry: the set is nonempty: for `r = 0` already `N = 1` (no colouring exists), for `r ≥ 1` by
--- [GrSa25, Theorem 1.1] (`N₀ r ≤ exp (exp (r ^ 50))` for large `r`, and an `r`-colouring is also
--- an `r'`-colouring for `r ≤ r'`).
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (r : ℕ) : N₀ r if [] := by
--- |   intro r
--- |   wd_unfold
--- |   simp only [iff_true]
--- |   exact ⟨sorry, OrderBot.bddBelow _⟩
 
 open scoped Asymptotics
 
