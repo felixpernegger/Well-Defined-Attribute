@@ -10,8 +10,9 @@ Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. This is the onl
 
 **The focus is `old/`.** The original design in `old/WellDefinedOld/` is the one being audited,
 stress tested and developed. `new/` holds a later redesign that the user was asked to add but
-disagrees with; it is kept deliberately and not worked on. Treat it as reference material, and do
-not port, "fix", or align `old/` towards it unless asked.
+disagrees with; it is kept deliberately and not worked on, except for the benchmarks ported to it
+on request (`new/benchmark/`). Treat it as reference material, and do not port, "fix", or align
+`old/` towards it unless asked.
 
 **Commit after every finished task.** When the work for a prompt is done and verified, commit it
 (short imperative subject, body only if the why is not obvious). Do not leave finished work
@@ -35,6 +36,8 @@ Work happens in `old/`; `new/` is listed for completeness.
 | `vendor/` | `FormalConjecturesForMathlib` | yes | vendored from formal-conjectures (`vendor/README.md`), ported to v4.35.0-rc2 |
 | `vendor/LiveLeanTriathlonSorry/` | `LiveLeanTriathlonSorry` | yes | support layer of LeanTriathlon (`vendor/README.md`), ported to v4.35.0-rc2 |
 | `old/benchmark/` | – (+ `WellDefinedBenchmark`, `old/WellDefinedBenchmark.lean`) | yes | miniF2F, LeanTriathlon, and formal-conjectures (`FormalConjectures/<Collection>/`, every collection) benchmarks for `prove_well_defined`, run file by file (`old/benchmark/README.md`, `old/scripts/benchmark.py`); junk-free refactoring of failing statements: `old/benchmark/REFACTORING.md` |
+| `new/benchmark/` | – (+ `WellDefinedBenchmarkNew`, `new/WellDefinedBenchmarkNew.lean`) | yes | every benchmark of `old/benchmark/` ported to the new attribute (`new/benchmark/README.md`, procedure `new/benchmark/PORTING.md`); `benchmark.py … --new`; each `RESULTS.md` lists the verdicts that differ from old |
+| `new/WellDefinedMathlibNew/` | `WellDefinedMathlibNew` | **parts** | copy of the mirror importing `WellDefined`, for `new/benchmark`; tags are maintained in `old/WellDefinedMathlib/` and copied; build with `mirror.py build --new` |
 | `vendor/FormalConjecturesUtil/` | `FormalConjecturesUtil` | yes | `answer(…)` and attributes of formal-conjectures, for the formal-conjectures benchmarks |
 | `new/WellDefined/` | `WellDefined` | no | the redesign (commit `9540d9a`), reference only: `Pattern`, `Resolve`, `Check`, `Attribute` |
 | `new/WellDefinedTest/` | `WellDefinedTest` | some files | its tests, derived file-by-file from the old ones |

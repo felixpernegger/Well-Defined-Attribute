@@ -120,3 +120,6 @@ collections `Arxiv` (30, in subfolders `<arXiv id>/`), `Books` (9, in subfolders
   statement, often with the named tactics of `old/WellDefinedBenchmark.lean`.
 - Markers as above. Each collection's `RESULTS.md` has its results: the Erdős problems are
   triaged except for the asymptotic statements, the other collections completely.
+
+Every benchmark here is also ported to the new attribute design in `new/benchmark/` (see its
+`README.md`); tags are maintained here and copied to `new/WellDefinedMathlibNew/`.
