@@ -139,3 +139,8 @@ just `IsPositive` (condition `T.IsPositive → FiniteDimensional 𝕜 E`). Its u
    `wd_lt_tactics` for instances, sums over and subsets of finite types, `0 ≤ normSq z`,
    `0 < log n`, finite ranks, also behind the predicates of `for body` definitions (13
    statements). They were discharger extensions in the first runs.
+7. **Dropped obligation, fixed** (`69e9919`): an argument whose type matches the parameter only up
+   to unfolding dropped its obligation. In `BrascampLieb`, the `NNReal` division in
+   `loc_constant_g_of` divides by `⟨LinearMap.det …, _⟩ : {r : ℝ // 0 ≤ r}`, and `NNReal` is that
+   subtype only after unfolding, so its `≠ 0` condition was missing. It holds (the operator is
+   positive definite, `loc_c_PosDef`) and is now proved in the file.

@@ -187,8 +187,11 @@ prove_well_defined upperBound by
     | -- Everything is finite-dimensional. (The `iSup` in `ℝ≥0∞` is total since the complete-lattice
       -- tags, so its nonemptiness and boundedness are no longer obligations.)
       (wd_unfold
-       exact ⟨fun _ _ _ => inferInstance, fun _ => ⟨fun _ _ => inferInstance,
-        fun _ _ => ⟨inferInstance, inferInstance⟩, fun _ _ => trivial, inferInstance, inferInstance⟩⟩)
+       exact ⟨fun _ _ _ => inferInstance, fun A => ⟨fun _ _ => inferInstance,
+        fun _ _ => ⟨inferInstance, inferInstance⟩, fun _ _ => trivial, inferInstance,
+        -- The determinant in the denominator of `loc_constant_g_of` is positive (`loc_c_PosDef`).
+        ⟨inferInstance, fun h => (loc_c_PosDef _ _ fun j => (A.prop j).1).det_pos.ne'
+          (congrArg Subtype.val h)⟩⟩⟩)
 
 end BrascampLieb
 

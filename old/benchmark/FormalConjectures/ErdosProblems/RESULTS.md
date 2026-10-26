@@ -7,6 +7,10 @@ declarations tagged `category research …` or `textbook`, 1889 of them, plus 9 
 definitions certified on their own: 1898 checks. See `old/benchmark/README.md` for the setup;
 `status.tsv` is the last run (per file), `triage.tsv` lists every unsolved obligation.
 
+**Not re-run since the pattern-matching fix of 2026-10-26** (`69e9919`: an argument whose type
+matches the parameter only up to unfolding, e.g. `![…] : Fin 3 → ℂ` at `ZMod 3 → ℂ`, dropped its
+obligation). The fix only adds obligations, so a re-run may show failures that are not listed here.
+
 **1008 of the 1898 checks succeed** (72 of them with a `sorry` for an evidently true side
 condition), **890 fail**. Every non-asymptotic failure is triaged: first those with an obligation
 without hypotheses in context (priority 1, 46 files) and a random 10% sample of the rest (40
