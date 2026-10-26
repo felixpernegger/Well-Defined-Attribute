@@ -72,6 +72,12 @@ equally complete in the new design.
   and trivial conditions (harmless; drop them if they cause warnings).
 - `wd_split` uses `apply And.intro`, which also splits `<` on some orders (`Cardinal`); `intros`
   introduces `≠`.
+- (OEIS) An alternative of `first` that makes progress without closing its goal (`rcases … <;>
+  simp`) stops `first`: end such alternatives with `done`.
+- (OEIS) A condition false for (almost) every argument (a `let` before its guard, a `∀` over
+  junk inputs independent of the arguments) makes the definition unusable: drop it and triage the
+  junk at the definition. Huge dumped conditions that time out: replace them by the few that
+  matter, or by `@[well_defined]` plus a triage comment.
 
 ## How to check
 
