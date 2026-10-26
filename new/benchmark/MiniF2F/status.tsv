@@ -1,0 +1,5 @@
+problem	status	wd_failures	sorries	first_other_error
+V1/Test	fail	24	0	
+V1/Valid	fail	15	2	
+V2s/Test	fail	28	1	
+V2s/Valid	fail	31	2	
