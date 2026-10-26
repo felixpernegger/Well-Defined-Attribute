@@ -542,7 +542,12 @@ def strip_wd_unfold(lines):
     for l in text.split("\n") if lines else []:
         if l.strip() in ("wd_unfold", "· wd_unfold"):
             continue
-        out.append(WD_UNFOLD_RE.sub("", l))
+        l = WD_UNFOLD_RE.sub("", l)
+        # Alternatives and loops that only unfold (`| (fail_if_no_progress wd_unfold)`).
+        if re.fullmatch(r"\s*\|?\s*(?:\(?(?:fail_if_no_progress|repeat'?|try)\s+)*\(?wd_unfold\)*\s*",
+                        l):
+            continue
+        out.append(l)
     return out
 
 
@@ -569,7 +574,9 @@ def conds_attr(entry):
              for b in explicit]
     while names and names[-1] == "_":
         names.pop()
-    conds = [" ".join(c["cond"].split()) for c in entry["conds"]]
+    # A marker the unexpander missed (`WellDefinedDump.wdOf x`) is `well_defined% x`.
+    conds = [re.sub(r"(?:@)?WellDefinedDump\.wdOf\b", "well_defined%", " ".join(c["cond"].split()))
+             for c in entry["conds"]]
     head = "well_defined" + "".join(" " + n for n in names)
     if conds:
         # The conditions are the obligations of the body in the old design, so the body's
@@ -602,6 +609,14 @@ def port_text(text, entries, rel):
             if name:
                 explicit[name] = (i, m.group("inner"))
     checked = {PROVE_RE.match(l).group("name") for l in lines if PROVE_RE.match(l)}
+    # `for body` definitions are checked by their own attribute in the new design.
+    for_body = set()
+    for i, l in enumerate(lines):
+        m = ATTR_RE.match(l)
+        if m and "well_defined for body" in m.group("inner"):
+            _, name = decl_after(lines, i)
+            if name:
+                for_body.add(name)
     moved = {name: attr for name, (i, attr) in explicit.items() if name in checked}
     drop_attr = {explicit[name][0] for name in moved}
 
@@ -643,6 +658,13 @@ def port_text(text, entries, rel):
             i = j
             continue
         m = PROVE_RE.match(l)
+        if m and m.group("name") in for_body:
+            j = block_end(lines, i)
+            out.append(f"-- port: `{m.group('name')}` is checked by its own `@[well_defined]` "
+                       "attribute; the old check was:")
+            out += ["-- | " + x for x in lines[i:j]]
+            i = j
+            continue
         if m:
             name = m.group("name")
             j = block_end(lines, i)

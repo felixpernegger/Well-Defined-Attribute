@@ -98,9 +98,15 @@ macro "wd_leaves" : tactic => `(tactic| (
 /-- Obligations of a definition ported from the old design that follow from its own conditions
 (which are the obligations of its body there): a condition itself, or an instance of a
 `∀`-condition (the well-definedness of a later condition from an earlier one). -/
-macro "wd_conds" : tactic => `(tactic| (
-  intros
-  first
-    | assumption
-    | solve_by_elim (maxDepth := 6)
-    | grind))
+macro "wd_conds" : tactic => `(tactic| first
+  | (intros
+     first
+       | assumption
+       | solve_by_elim (maxDepth := 6)
+       | grind)
+  -- A conjunctive condition (`well_defined% (bar x)`), without introducing `≠`.
+  | (casesm* _ ∧ _
+     first
+       | assumption
+       | solve_by_elim (maxDepth := 6)
+       | grind))

@@ -54,6 +54,25 @@ equally complete in the new design.
 5. Sorries only with a real reason (`-- sorry: …`); unclear truth → `-- UNRESOLVED: …` and leave
    it failing.
 
+## Lessons from the first waves (miniF2F, LeanTriathlon, Green)
+
+- A definition's `by` block also runs on the well-definedness obligations of its *conditions*,
+  where `h_wd` does not exist yet: put `wd_conds` (or a tactic not mentioning `h_wd`) first, and
+  use `all_goals try first | …` so that a genuine leftover stays a `could not prove` failure
+  instead of a tactic error (which hides the definition from the failing checks).
+- Conditions of `sInf`/`sSup` arrive as separate goals (`Nonempty`, `BddBelow`) rather than one
+  conjunction; `OrderBot.bddBelow _` closes `BddBelow` on `ℕ`.
+- `well_defined% (bar x)` in a condition is one conjunction `h_wd`; `wd_conds` now splits it.
+- Parameter types of a definition (including instance binders) are checked left to right: an
+  upstream `variable` order can make a definition fail (`order`).
+- Junk in a constant, or in a condition independent of the arguments, fails the definition
+  itself; triage it above the attribute with the old verdict of the affected statements, which
+  may now pass (list them in the report).
+- Dump artefacts: elided proofs `⋯` in a condition (write them out), dummy binders `∀ (x : ℕ),`
+  and trivial conditions (harmless; drop them if they cause warnings).
+- `wd_split` uses `apply And.intro`, which also splits `<` on some orders (`Cardinal`); `intros`
+  introduces `≠`.
+
 ## How to check
 
 `python3 old/scripts/benchmark.py run <suite> --new <Name>` from the repo root (one file at a
