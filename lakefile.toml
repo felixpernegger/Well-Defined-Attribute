@@ -72,3 +72,14 @@ roots = ["WellDefinedBenchmark"]
 name = "FormalConjecturesUtil"
 srcDir = "vendor"
 leanOptions = { autoImplicit = false, weak.linter.mathlibStandardSet = false }
+
+# The tag mirror and the benchmark setup ported to the new design (`new/benchmark/`).
+[[lean_lib]]
+name = "WellDefinedMathlibNew"
+srcDir = "new"
+leanOptions = { weak.linter.style.header = false, weak.linter.style.longLine = false }
+
+[[lean_lib]]
+name = "WellDefinedBenchmarkNew"
+srcDir = "new"
+roots = ["WellDefinedBenchmarkNew"]

@@ -32,6 +32,9 @@ Commands (run from anywhere; Lean runs one process at a time):
   sync [--core] rewire the imports, build, dump, refresh the checklists; with `--core`, only the
                 mirror of core (no Mathlib, seconds)
   build         build the vendored library and the mirror one module at a time
+  build --new   the same for the copy of the mirror for the new design
+                (`new/WellDefinedMathlibNew`, see `new/benchmark/README.md`); the other
+                commands maintain the old mirror only, and the copy is updated by hand
   dump [--core] write the JSON dump of `old/scripts/MirrorDump.lean` (`MirrorDumpCore.lean`)
   check [-v]    report misplaced tags, stale imports, questionable comments without an entry and
                 review coverage (from the last dumps)
@@ -104,6 +107,7 @@ USAGE_ROOT = "FormalConjectures"
 PRIORITY_FILE = OLD / "Priority.md"
 
 PREFIX = "WellDefinedMathlib."
+ROOT_LIB = "WellDefinedMathlib"
 CORE = "WellDefinedMathlib.Core"
 LIBRARY = "WellDefinedOld"
 # Unmirrored modules whose declarations are tagged by hand in `WellDefinedMathlib.Core`
@@ -148,7 +152,7 @@ def library_of(mod):
 
 def mirror_path(mod):
     """The file of the mirror of the module `mod`."""
-    return OLD / (mirror_of(mod).replace(".", "/") + ".lean")
+    return MIRROR_DIR.parent / (mirror_of(mod).replace(".", "/") + ".lean")
 
 
 def source_path(mod):
@@ -172,7 +176,7 @@ def mirrored_modules():
     """The modules that have a mirror."""
     mods = []
     for p in sorted(MIRROR_DIR.rglob("*.lean")):
-        mod = ".".join(p.relative_to(OLD).with_suffix("").parts)
+        mod = ".".join(p.relative_to(MIRROR_DIR.parent).with_suffix("").parts)
         if mod != CORE:
             mods.append(mirrored(mod))
     return mods
@@ -498,7 +502,7 @@ def build(graph, mods, core_only=False):
     of Mathlib. Returns the modules that failed."""
     core = [m for m in mods if is_core(m)]
     failed = set()
-    root = CORE if core_only else "WellDefinedMathlib"
+    root = CORE if core_only else ROOT_LIB
     if not core_only:
         for lib in VENDORED_LIBS:
             failed = build_vendored(graph, lib)
@@ -537,13 +541,13 @@ def build(graph, mods, core_only=False):
         if r.returncode != 0:
             print(r.stdout[-4000:] + r.stderr[-2000:])
             if mod is None:
-                sys.exit("WellDefinedMathlib.Core does not build")
+                sys.exit(f"{CORE} does not build")
             failed.add(mod)
     if not failed and not core_only:
-        r = run(["lake", "build", "WellDefinedMathlib"])
+        r = run(["lake", "build", ROOT_LIB])
         if r.returncode != 0:
             print(r.stdout[-4000:] + r.stderr[-2000:])
-            sys.exit("WellDefinedMathlib does not build")
+            sys.exit(f"{ROOT_LIB} does not build")
     return failed
 
 
@@ -1057,10 +1061,26 @@ def cmd_bump():
     return cmd_check(False)
 
 
+def use_new_design():
+    """Point the script at the copy of the mirror for the new design (`new/WellDefinedMathlibNew`,
+    importing `WellDefined`)."""
+    global MIRROR_DIR, ROOT_FILE, CORE_FILE, PREFIX, ROOT_LIB, CORE, LIBRARY
+    MIRROR_DIR = REPO / "new" / "WellDefinedMathlibNew"
+    ROOT_FILE = REPO / "new" / "WellDefinedMathlibNew.lean"
+    CORE_FILE = MIRROR_DIR / "Core.lean"
+    PREFIX, ROOT_LIB = "WellDefinedMathlibNew.", "WellDefinedMathlibNew"
+    CORE, LIBRARY = "WellDefinedMathlibNew.Core", "WellDefined"
+
+
 def main(argv):
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0
+    if "--new" in argv:
+        argv = [a for a in argv if a != "--new"]
+        if argv[0] != "build":
+            sys.exit("--new is only supported for `build`")
+        use_new_design()
     cmd, args = argv[0], argv[1:]
     if cmd == "add" and args:
         cmd_add(args)
