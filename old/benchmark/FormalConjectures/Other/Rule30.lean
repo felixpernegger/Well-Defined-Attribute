@@ -58,10 +58,14 @@ def step (row : ℤ → Bool) : ℤ → Bool :=
 
 /-- The Rule 30 evolution from the single-black-cell initial condition: `state 0` is black
 exactly at position $0$, and each subsequent row is obtained by applying `step`. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def state : ℕ → ℤ → Bool
   | 0     => fun i => decide (i = 0)
   | t + 1 => step (state t)
+
+#well_defined_obligations state
+prove_well_defined state
 
 @[simp, category API, AMS 37 68]
 theorem state_zero (i : ℤ) : state 0 i = decide (i = 0) := rfl

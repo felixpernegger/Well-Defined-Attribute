@@ -160,7 +160,9 @@ theorem fract_three_halves_pow_injective :
   simp only [Int.cast_sub, Int.cast_mul, Int.cast_pow, Int.cast_ofNat] at hmod
   rw [show (2 : ZMod 2) = 0 from rfl, zero_pow (by omega), zero_pow (by omega),
     show (3 : ZMod 2) = 1 from rfl] at hmod
-  simp at hmod
+  -- ported: `simp` no longer closes `1 - 0 = 0` in `ZMod 2` with Mathlib v4.35.
+  simp only [one_pow, mul_zero, sub_zero] at hmod
+  exact absurd hmod (by decide)
 
 /--
 There is an accumulation point of the sequence `(3/2)^n` modulo `1`: its values are pairwise

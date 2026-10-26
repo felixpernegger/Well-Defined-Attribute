@@ -74,7 +74,11 @@ theorem bondy_conjecture :
   sorry
 
 #well_defined_obligations bondy_conjecture
-prove_well_defined bondy_conjecture
+prove_well_defined bondy_conjecture by
+  all_goals first
+    | exact Fintype.card_pos_iff.1 (lt_of_le_of_lt (Nat.zero_le _) ‹G.IsKConnected _›.1)
+    | exact ⟨_, _, _, ‹_›, rfl⟩
+    | exact ⟨_, fun n ⟨_, w, hw, hn⟩ => hn ▸ hw.isCircuit.isTrail.length_le_card_edgeFinset⟩
 
 /--
 The case $k = 1$ is Dirac's theorem. The condition reads $\delta(G) \geq n/2$, and no path in
@@ -89,7 +93,11 @@ theorem bondy_conjecture.variants.one {G : SimpleGraph V} [DecidableRel G.Adj]
   sorry
 
 #well_defined_obligations bondy_conjecture.variants.one
-prove_well_defined bondy_conjecture.variants.one
+prove_well_defined bondy_conjecture.variants.one by
+  all_goals first
+    | exact Fintype.card_pos_iff.1 (lt_of_le_of_lt (Nat.zero_le _) ‹G.IsKConnected _›.1)
+    | exact ⟨_, _, _, ‹_›, rfl⟩
+    | exact ⟨_, fun n ⟨_, w, hw, hn⟩ => hn ▸ hw.isCircuit.isTrail.length_le_card_edgeFinset⟩
 
 /--
 The case $k = 2$ is the theorem of Nash-Williams.
@@ -103,7 +111,11 @@ theorem bondy_conjecture.variants.two {G : SimpleGraph V} [DecidableRel G.Adj]
   sorry
 
 #well_defined_obligations bondy_conjecture.variants.two
-prove_well_defined bondy_conjecture.variants.two
+prove_well_defined bondy_conjecture.variants.two by
+  all_goals first
+    | exact Fintype.card_pos_iff.1 (lt_of_le_of_lt (Nat.zero_le _) ‹G.IsKConnected _›.1)
+    | exact ⟨_, _, _, ‹_›, rfl⟩
+    | exact ⟨_, fun n ⟨_, w, hw, hn⟩ => hn ▸ hw.isCircuit.isTrail.length_le_card_edgeFinset⟩
 
 /--
 The case $k = 3$ is proved.
@@ -117,7 +129,11 @@ theorem bondy_conjecture.variants.three {G : SimpleGraph V} [DecidableRel G.Adj]
   sorry
 
 #well_defined_obligations bondy_conjecture.variants.three
-prove_well_defined bondy_conjecture.variants.three
+prove_well_defined bondy_conjecture.variants.three by
+  all_goals first
+    | exact Fintype.card_pos_iff.1 (lt_of_le_of_lt (Nat.zero_le _) ‹G.IsKConnected _›.1)
+    | exact ⟨_, _, _, ‹_›, rfl⟩
+    | exact ⟨_, fun n ⟨_, w, hw, hn⟩ => hn ▸ hw.isCircuit.isTrail.length_le_card_edgeFinset⟩
 
 /--
 **Theorem 1.1 (Ma-Ning-Zhao, 2026).** The conjecture holds for every graph with enough
@@ -134,6 +150,10 @@ theorem bondy_conjecture.variants.large :
   sorry
 
 #well_defined_obligations bondy_conjecture.variants.large
-prove_well_defined bondy_conjecture.variants.large
+prove_well_defined bondy_conjecture.variants.large by
+  all_goals first
+    | exact Fintype.card_pos_iff.1 (lt_of_le_of_lt (Nat.zero_le _) ‹G.IsKConnected _›.1)
+    | exact ⟨_, _, _, ‹_›, rfl⟩
+    | exact ⟨_, fun n ⟨_, w, hw, hn⟩ => hn ▸ hw.isCircuit.isTrail.length_le_card_edgeFinset⟩
 
 end Arxiv.«2606.03696»

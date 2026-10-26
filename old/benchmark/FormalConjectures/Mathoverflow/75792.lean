@@ -119,7 +119,8 @@ theorem reachable_iff_of_two_le (m n : ℕ) (hm : 2 ≤ m) :
 `reachable_iff_of_two_le` reduces `Reachable m n` for `2 ≤ m` to statements `Reachable m' n'` with
 `m' < m`, so one unit of fuel per unit of `m` always suffices. Recursing on the fuel rather than on
 `m` makes this structural, so `Reachable.decide` below avoids well-founded recursion. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def Reachable.decAux : ∀ (f m n : ℕ), m ≤ f → Decidable (Reachable m n)
   |     _,     0,     n,  _ => isFalse (not_reachable_zero_fst n)
   |     _,     1,     0,  _ => isFalse (not_reachable_zero_snd 1)
@@ -137,6 +138,9 @@ def Reachable.decAux : ∀ (f m n : ℕ), m ≤ f → Decidable (Reachable m n)
       refine instDecidableAnd (dp := d hm₁) (dq := ?_)
       exact instDecidableAnd (dp := d hm₂)
   termination_by structural f => f
+
+#well_defined_obligations Reachable.decAux
+prove_well_defined Reachable.decAux
 
 instance Reachable.decide (m n : ℕ) : Decidable (Reachable m n) := Reachable.decAux m m n le_rfl
 

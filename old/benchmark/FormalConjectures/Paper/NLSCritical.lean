@@ -79,6 +79,10 @@ theorem NLS_apriori :
     L10_local l s.u ≤ f (energy (s.u 0)) := by
   sorry
 
+-- junk, benign: `L10_local l s.u` asks the inner integral `∫ x, ‖u t x‖ ^ 10` to be integrable for
+-- every `t : ℝ`, but `s.u t` is arbitrary outside `[-l, l]`; the outer integral only runs over
+-- `Icc (-l) l`, where `u t` is Schwartz (and `L10_loc` gives the outer integrability), so the junk
+-- `0` outside is never seen. `energy (s.u 0)` is defined: `s.u 0` is Schwartz (`0 ∈ [-l, l]`).
 #well_defined_obligations NLS_apriori
 prove_well_defined NLS_apriori
 

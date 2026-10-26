@@ -50,6 +50,18 @@ $\log p / \log q$ is irrational.
 @[well_defined for body]
 def MultiplicativelyIndependent (p q : ℕ) : Prop := Irrational (Real.log p / Real.log q)
 
+-- `log p` needs `p > 0`, and `log q` needs `q > 0` and is `≠ 0` iff moreover `q ≠ 1`.
+well_defined_iff (p q : ℕ) : MultiplicativelyIndependent p q if [0 < p, 1 < q] := by
+  intro p q
+  wd_unfold
+  simp only [Real.log_ne_zero]
+  constructor
+  · rintro ⟨h1, h2, h3, h4, -⟩
+    exact ⟨by exact_mod_cast h1, by norm_cast at h2 h3 h4; omega⟩
+  · rintro ⟨h1, h2⟩
+    refine ⟨by exact_mod_cast h1, by exact_mod_cast (by omega : 0 < q), ?_, ?_, ?_⟩ <;>
+      norm_cast <;> omega
+
 /--
 The map $T_n$ sends $x$ to $nx \bmod 1$ on the additive circle.
 -/
@@ -114,6 +126,7 @@ theorem conjecture_1_4 :
   sorry
 
 #well_defined_obligations conjecture_1_4
-prove_well_defined conjecture_1_4
+prove_well_defined conjecture_1_4 by
+  all_goals exact (Tn_continuous _).measurable.aemeasurable
 
 end Arxiv.id2303_01089

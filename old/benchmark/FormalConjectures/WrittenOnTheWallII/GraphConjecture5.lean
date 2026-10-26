@@ -57,6 +57,14 @@ theorem conjecture5 (G : SimpleGraph V) (h_conn : G.Connected) :
   sorry
 
 #well_defined_obligations conjecture5
-prove_well_defined conjecture5
+-- Some vertex is a centre, and the set of sphere sizes is finite.
+prove_well_defined conjecture5 by
+  all_goals first
+    | infer_instance
+    | (intros
+       exact ⟨fun _ => ‹G.Connected›.preconnected _ _, fun _ => inferInstance,
+         fun _ => radius_ne_top_iff.2 ‹_›⟩)
+    | exact (G.exists_eccent_eq_radius).elim fun u hu => ⟨_, u, hu, rfl⟩
+    | exact (Set.toFinite _).bddAbove
 
 end WrittenOnTheWallII.GraphConjecture5

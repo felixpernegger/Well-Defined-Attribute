@@ -122,7 +122,8 @@ the current player chooses one number `x`; if they are still strictly behind aft
 continue the same turn (so the recursive call keeps the same “current player”);
 once they catch up (score ≥ opponent), the turn ends and we swap players.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 noncomputable def valueAux (remaining : Finset ℕ) (s_me s_opp : ℕ) (isFirstMove : Bool) : Outcome :=
   -- If no numbers remain, the game is over. Compare final scores.
   if remaining = ∅ then
@@ -178,6 +179,9 @@ decreasing_by
   all_goals
     simpa [remaining'] using Finset.card_erase_lt_of_mem ‹_›
 
+#well_defined_obligations valueAux
+prove_well_defined valueAux
+
 /-- Public API: The game-theoretic value of Catch-Up on the set `S`, assuming optimal play.
 Returns `.win` if player 1 wins, `.loss` if player 2 wins, `.draw` if the game is tied. -/
 @[well_defined for body]
@@ -196,6 +200,7 @@ theorem value_of_even_mul_succ_self_div_two
   sorry
 
 #well_defined_obligations value_of_even_mul_succ_self_div_two
-prove_well_defined value_of_even_mul_succ_self_div_two
+prove_well_defined value_of_even_mul_succ_self_div_two by
+  all_goals exact even_iff_two_dvd.1 (Nat.even_mul_succ_self _)
 
 end CatchUp

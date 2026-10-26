@@ -111,6 +111,28 @@ the *total* number of reduction steps to reach the all-zero state). -/
 noncomputable def havelHakimiZeroStep (G : SimpleGraph α) [DecidableRel G.Adj] : ℕ :=
   sInf {i | 0 ∈ havelHakimiIterate G i ∨ havelHakimiIterate G i = []}
 
+-- Each step shortens the list by one (`havelHakimiStep_length_cons`), so the iterate number
+-- `length` is `[]` and the set is nonempty, as the docstring argues.
+well_defined_iff (G : SimpleGraph α) [DecidableRel G.Adj] : havelHakimiZeroStep G if [] := by
+  intro _ _ G _
+  wd_unfold
+  simp only [iff_true]
+  have hlen : ∀ (i : ℕ) (s : List ℕ), (havelHakimiStep^[i] s).length = s.length - i := by
+    intro i
+    induction i with
+    | zero => simp
+    | succ i ih =>
+      intro s
+      rw [Function.iterate_succ_apply']
+      generalize hs : havelHakimiStep^[i] s = t
+      have := ih s
+      rw [hs] at this
+      cases t with
+      | nil => simp [havelHakimiStep] at this ⊢; omega
+      | cons d rest => rw [havelHakimiStep_length_cons]; simp at this; omega
+  refine ⟨by simp, by simp, ⟨(descDegreeSequence G).length, Or.inr ?_⟩, OrderBot.bddBelow _⟩
+  rw [← List.length_eq_zero_iff, havelHakimiIterate, hlen, Nat.sub_self]
+
 /--
 WOWII [Conjecture 291](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
 
@@ -138,7 +160,14 @@ theorem conjecture291 : answer(False) ↔
   sorry
 
 #well_defined_obligations conjecture291
-prove_well_defined conjecture291
+-- `univ` totally dominates: every vertex of a connected nontrivial graph has a neighbour.
+prove_well_defined conjecture291 by
+  all_goals
+    classical
+    refine ⟨Finset.univ, fun v => ?_⟩
+    obtain ⟨w, hw⟩ := (G.degree_pos_iff_exists_adj v).1
+      (‹G.Connected›.preconnected.degree_pos_of_nontrivial v)
+    exact ⟨w, by simp, hw⟩
 
 -- Sanity checks
 

@@ -68,6 +68,10 @@ theorem conjecture34 :
       Int.ceil (distAvg C + distAvg M) ≤ (path G : ℤ) := by
   sorry
 
+-- junk, benign: the local function `distAvg S` divides by the number of pairs at nonzero distance
+-- for every `S` (`0 / 0` at `S = ∅`), but is only applied to the centre `C` and to `M`, which are
+-- nonempty, so in a connected nontrivial graph these pairs exist. The reachability obligations
+-- hold.
 #well_defined_obligations conjecture34
 prove_well_defined conjecture34
 

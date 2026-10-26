@@ -68,7 +68,10 @@ theorem conjecture194 : answer(False) ↔
   sorry
 
 #well_defined_obligations conjecture194
-prove_well_defined conjecture194
+prove_well_defined conjecture194 by
+  all_goals first
+    | exact ⟨Fintype.card _, by rintro _ ⟨s, hs⟩; exact hs.card_eq ▸ s.card_le_univ⟩
+    | infer_instance
 
 -- Sanity checks
 

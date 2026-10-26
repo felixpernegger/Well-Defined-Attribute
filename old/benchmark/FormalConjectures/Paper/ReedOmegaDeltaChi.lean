@@ -70,7 +70,8 @@ theorem reed_omega_delta_chi_conjecture_for_finite_graphs :
   sorry
 
 #well_defined_obligations reed_omega_delta_chi_conjecture_for_finite_graphs
-prove_well_defined reed_omega_delta_chi_conjecture_for_finite_graphs
+prove_well_defined reed_omega_delta_chi_conjecture_for_finite_graphs by
+  all_goals wd_erdos
 
 /--
 The simplest open case is when $\Delta(G) = 6$ and $\omega(G) = 2$.
@@ -81,6 +82,22 @@ theorem reed_conjecture_Δ_6_ω_2 :
     sorry
 
 #well_defined_obligations reed_conjecture_Δ_6_ω_2
-prove_well_defined reed_conjecture_Δ_6_ω_2
+prove_well_defined reed_conjecture_Δ_6_ω_2 by
+  -- A clique of size `n` gives a vertex of degree `n - 1 ≤ Δ = 6`.
+  classical
+  refine ⟨7, ?_⟩
+  rintro n ⟨s, hs⟩
+  rcases s.eq_empty_or_nonempty with rfl | ⟨v, hv⟩
+  · rw [← hs.card_eq]; simp
+  have h1 : ((s.erase v : Finset V) : Set V).encard ≤ G.edegree v := by
+    apply Set.encard_le_encard
+    intro w hw
+    rw [Finset.mem_coe, Finset.mem_erase] at hw
+    exact hs.isClique hv hw.2 (Ne.symm hw.1)
+  have h2 : G.edegree v ≤ 6 := ‹G.emaxDegree = 6› ▸ le_iSup (fun v => G.edegree v) v
+  rw [Set.encard_coe_eq_coe_finsetCard, Finset.card_erase_of_mem hv, hs.card_eq] at h1
+  have := h1.trans h2
+  norm_cast at this
+  omega
 
 end ReedOmegaDeltaChi

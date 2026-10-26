@@ -52,6 +52,10 @@ given by `∑_{j=0}^{n} x^j / j!` over `ℚ`, which is the
 noncomputable def truncatedExp (n : ℕ) : ℚ[X] :=
   ∑ j ∈ Finset.range (n + 1), (1 / j ! : ℚ) • X ^ j
 
+-- `j ! ≠ 0`.
+well_defined_iff (n : ℕ) : truncatedExp n if [] := by
+  intro n; wd_unfold; simp [Nat.factorial_ne_zero]
+
 /--
 **Schur's Theorem (1924):**
 Let `f_n(x) = ∑_{j=0}^n x^j/j!` be the `n`-th truncated

@@ -64,7 +64,8 @@ theorem ringel_conjecture_large :
   sorry
 
 #well_defined_obligations ringel_conjecture_large
-prove_well_defined ringel_conjecture_large
+prove_well_defined ringel_conjecture_large by
+  all_goals exact Set.toFinite _
 
 /--
 For all sufficiently large $n$, the complete graph $K_{2n+1}$ decomposes into
@@ -88,7 +89,10 @@ theorem kotzig_conjecture_large :
         ⨆ i, T.map (f i) = (⊤ : SimpleGraph (Fin (2 * n + 1))) := by
   sorry
 
+-- junk, benign: `f 0 v + i` in `Fin (2 * n + 1)` wraps around (`↑(f 0 v) + ↑i < 2 * n + 1` fails),
+-- which is the intended cyclic shift ("adding `i` mod `2n + 1`").
 #well_defined_obligations kotzig_conjecture_large
-prove_well_defined kotzig_conjecture_large
+prove_well_defined kotzig_conjecture_large by
+  all_goals try exact Set.toFinite _
 
 end Arxiv.«2001.02665»

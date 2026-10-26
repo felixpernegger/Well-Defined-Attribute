@@ -47,10 +47,14 @@ variable {G : Type*} [Group G]
 
 /-- The iterated commutator $[x,\, {}_n y]$, defined by $[x,\, {}_0 y] = x$ and
 $[x,\, {}_{n+1} y] = [[x,\, {}_n y], y]$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def engelCommutator (x y : G) : ℕ → G
   | 0 => x
   | n + 1 => ⁅engelCommutator x y n, y⁆
+
+#well_defined_obligations engelCommutator
+prove_well_defined engelCommutator
 
 /-- An element $y$ of a group $G$ is a (left) Engel element if for every
 $x \in G$ there is some $n$ with $[x,\, {}_n y] = 1$. -/

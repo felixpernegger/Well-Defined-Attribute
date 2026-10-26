@@ -57,6 +57,10 @@ theorem conjecture23 : answer(False) ↔
     ⌊(G.indepNum : ℝ) + distAvgSet G M / 2⌋ ≤ (b G : ℝ) := by
   sorry
 
+-- junk, benign: `distAvgSet G M` needs two maximum-degree vertices; with a unique one it is `0`, as
+-- documented ("Returns `0` when `S` contains fewer than two vertices"), and the bound reads
+-- `α(G) ≤ b(G)`, which always holds, so the junk adds no counterexample to `answer(False)`. The
+-- other obligations (bounded independent and bipartite sizes, reachability within `M`) hold.
 #well_defined_obligations conjecture23
 prove_well_defined conjecture23
 

@@ -51,6 +51,7 @@ theorem conjecture40 (h_conn : G.Connected) (h_nontrivial : 1 < Fintype.card α)
   sorry
 
 #well_defined_obligations conjecture40
-prove_well_defined conjecture40
+prove_well_defined conjecture40 by
+  all_goals exact ⟨Fintype.card _, by rintro _ ⟨s, -, rfl⟩; exact s.card_le_univ⟩
 
 end WrittenOnTheWallII.GraphConjecture40

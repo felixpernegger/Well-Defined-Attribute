@@ -309,6 +309,9 @@ theorem voronovskaja_theorem.bernstein_operators
     (𝓝 ((1 / 2) * x * (1 - x) * f'')) := by
   sorry
 
+-- junk, benign: `bezierBernstein n α f x` evaluates `f (k / n)`, junk `k / 0 = 0` at `n = 0`
+-- (`B₀` is meaningless), invisible to the limit `atTop`. The other side conditions hold: Bernstein tails are
+-- nonnegative on `I`, `α > 0`, `I` is uniquely differentiable, `f` is `C²` on `I`, `x (1 - x) ≥ 0`.
 #well_defined_obligations voronovskaja_theorem.bernstein_operators
 prove_well_defined voronovskaja_theorem.bernstein_operators
 
@@ -363,6 +366,10 @@ theorem voronovskaja_theorem.bezier_bernstein_operators
         ℝ → (ℝ → ℝ) → ℝ → ℝ) α f x)) := by
   sorry
 
+-- junk, benign: `bezierBernstein n α f x` evaluates `f (k / n)`, junk `k / 0 = 0` at `n = 0`
+-- (`B₀` is meaningless), invisible to the limit `atTop`. The other side conditions hold: Bernstein tails are
+-- nonnegative on `I`, `α > 0`, `I` is uniquely differentiable, `f` is `C²` on `I`, `x (1 - x) ≥ 0`,
+-- and the Gaussian tail integrand of `bezierBias α` is integrable.
 #well_defined_obligations voronovskaja_theorem.bezier_bernstein_operators
 prove_well_defined voronovskaja_theorem.bezier_bernstein_operators
 
@@ -381,6 +388,10 @@ theorem voronovskaja_theorem.bezier_bernstein_operators.variants.proposed_formul
       (𝓝 (bezierBias α * Real.sqrt (x * (1 - x)) * iteratedDerivWithin 1 f I x)) := by
   sorry
 
+-- junk, benign: `bezierBernstein n α f x` evaluates `f (k / n)`, junk `k / 0 = 0` at `n = 0`
+-- (`B₀` is meaningless), invisible to the limit `atTop`. The other side conditions hold: Bernstein tails are
+-- nonnegative on `I`, `α > 0`, `I` is uniquely differentiable, `f` is `C²` on `I`, `x (1 - x) ≥ 0`,
+-- and the Gaussian tail integrand of `bezierBias α` is integrable.
 #well_defined_obligations voronovskaja_theorem.bezier_bernstein_operators.variants.proposed_formula
 prove_well_defined voronovskaja_theorem.bezier_bernstein_operators.variants.proposed_formula
 
@@ -421,6 +432,9 @@ theorem voronovskaja_theorem.bezier_bernstein_operators.variants.eventually_smoo
           (𝓝 (limitFormula f x)) := by
   sorry
 
+-- junk, benign: `bezierBernstein n α f x` evaluates `f (k / n)`, junk `k / 0 = 0` at `n = 0`
+-- (`B₀` is meaningless), invisible to the limit `atTop`. The other side conditions hold: Bernstein tails are
+-- nonnegative on `I`, `α > 0`, `I` is uniquely differentiable, `f` is `C²` on `I`, `x (1 - x) ≥ 0`.
 #well_defined_obligations voronovskaja_theorem.bezier_bernstein_operators.variants.eventually_smooth
 prove_well_defined voronovskaja_theorem.bezier_bernstein_operators.variants.eventually_smooth
 
@@ -439,6 +453,9 @@ theorem voronovskaja_theorem.bezier_bernstein_operators.variants.eventually_smoo
             (𝓝 L) := by
   sorry
 
+-- junk, benign: `bezierBernstein n α f x` evaluates `f (k / n)`, junk `k / 0 = 0` at `n = 0`
+-- (`B₀` is meaningless), invisible to the limit `atTop`. The other side conditions hold: Bernstein tails are
+-- nonnegative on `I`, `α > 0`, `I` is uniquely differentiable, `f` is `C²` on `I`, `x (1 - x) ≥ 0`.
 #well_defined_obligations voronovskaja_theorem.bezier_bernstein_operators.variants.eventually_smooth.limit_exists
 prove_well_defined voronovskaja_theorem.bezier_bernstein_operators.variants.eventually_smooth.limit_exists
 
@@ -458,6 +475,9 @@ theorem voronovskaja_theorem.bezier_bernstein_operators.variants.answer_smoothne
         (𝓝 (limitFormula f x)) := by
   sorry
 
+-- junk, benign: `bezierBernstein n α f x` evaluates `f (k / n)`, junk `k / 0 = 0` at `n = 0`
+-- (`B₀` is meaningless), invisible to the limit `atTop`. The other side conditions hold: Bernstein tails are
+-- nonnegative on `I`, `α > 0`, `I` is uniquely differentiable, `f` is `C²` on `I`, `x (1 - x) ≥ 0`.
 #well_defined_obligations voronovskaja_theorem.bezier_bernstein_operators.variants.answer_smoothness
 prove_well_defined voronovskaja_theorem.bezier_bernstein_operators.variants.answer_smoothness
 

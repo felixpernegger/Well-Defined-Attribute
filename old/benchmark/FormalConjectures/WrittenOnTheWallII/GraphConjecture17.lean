@@ -51,7 +51,11 @@ theorem conjecture17 (G : SimpleGraph α) (h : G.Connected) :
   sorry
 
 #well_defined_obligations conjecture17
-prove_well_defined conjecture17
+prove_well_defined conjecture17 by
+  all_goals first
+    | exact ⟨Fintype.card _, by rintro _ ⟨s, hs⟩; exact hs.card_eq ▸ s.card_le_univ⟩
+    | exact connected_iff_ediam_ne_top.1 ‹_›
+    | exact ⟨Fintype.card _, by rintro _ ⟨s, -, rfl⟩; exact s.card_le_univ⟩
 
 -- Sanity checks
 

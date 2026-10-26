@@ -50,6 +50,9 @@ theorem conjecture4 (G : SimpleGraph α) [DecidableRel G.Adj] [Nontrivial α] (h
     NG G - 1 ≤ Ls G := by
   sorry
 
+-- junk, benign: `NG G` needs a non-edge, i.e. `G ≠ ⊤`. For the complete graph `K_n` it is the
+-- undocumented fallback `n`, and the bound reads `n - 1 ≤ Ls(K_n)`, which holds (a star is a
+-- spanning tree with `n - 1` leaves; `K_2` has `Ls = 2`).
 #well_defined_obligations conjecture4
 prove_well_defined conjecture4
 

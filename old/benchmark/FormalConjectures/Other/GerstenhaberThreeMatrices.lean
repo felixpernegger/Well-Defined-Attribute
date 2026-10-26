@@ -59,7 +59,8 @@ theorem finrank_adjoin_pair_le (A B : Matrix (Fin n) (Fin n) K) (hAB : Commute A
   sorry
 
 #well_defined_obligations finrank_adjoin_pair_le
-prove_well_defined finrank_adjoin_pair_le
+prove_well_defined finrank_adjoin_pair_le by
+  all_goals wd_lt_tactics
 
 /--
 **The Gerstenhaber problem**: if $A$, $B$, and $C$ are pairwise commuting
@@ -75,7 +76,8 @@ theorem finrank_adjoin_triple_le :
   sorry
 
 #well_defined_obligations finrank_adjoin_triple_le
-prove_well_defined finrank_adjoin_triple_le
+prove_well_defined finrank_adjoin_triple_le by
+  all_goals wd_lt_tactics
 
 /--
 The analogue of Gerstenhaber's theorem fails for four pairwise commuting matrices:
@@ -129,6 +131,7 @@ theorem exists_finrank_adjoin_quadruple_gt (K : Type*) [Field K] :
     omega
 
 #well_defined_obligations exists_finrank_adjoin_quadruple_gt
-prove_well_defined exists_finrank_adjoin_quadruple_gt
+prove_well_defined exists_finrank_adjoin_quadruple_gt by
+  all_goals wd_lt_tactics
 
 end Gerstenhaber

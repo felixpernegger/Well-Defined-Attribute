@@ -96,6 +96,8 @@ theorem generalized_riemann_hypothesis (q : ℕ) [NeZero q] (χ : DirichletChara
     s.re = 1 / 2 := by
   sorry
 
+-- junk, self-refuting: `χ.LFunction s` at the pole `s = 1` of `χ = 1` (level `1`) is Mathlib's
+-- value `riemannZeta 1 ≠ 0` (`riemannZeta_one_ne_zero`), so `hs` excludes it.
 #well_defined_obligations generalized_riemann_hypothesis
 prove_well_defined generalized_riemann_hypothesis
 

@@ -81,6 +81,12 @@ open scoped Matrix
 @[well_defined for body]
 abbrev SO3 := Matrix.specialOrthogonalGroup (Fin 3) ℝ
 
+-- `2` is a unit of `ℝ`.
+well_defined_iff : SO3 if [] := by
+  refine iff_of_true ?_ trivial
+  wd_unfold
+  exact isUnit_iff_ne_zero.2 two_ne_zero
+
 scoped notation "ℝ²" => Fin 2 → ℝ
 scoped notation "ℝ³" => Fin 3 → ℝ
 

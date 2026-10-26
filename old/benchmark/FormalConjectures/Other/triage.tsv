@@ -1,0 +1,11 @@
+problem	theorem	kind	guarded	asymptotic	verdict	goal
+BeaverMathOlympiad	beaver_math_olympiad_problem_2_antihydra	other	true	false	?	2 ∣ 3 * a n
+BeaverMathOlympiad	beaver_math_olympiad_problem_2_antihydra.variants.set	other	true	false	?	2 ∣ 3 * a n
+BeaverMathOlympiad	beaver_math_olympiad_problem_3	ne_zero	true	false	?	a n ≠ 0
+BeaverMathOlympiad	beaver_math_olympiad_problem_4	le	true	false	?	2 ≤ a n
+BeaverMathOlympiad	beaver_math_olympiad_problem_4	other	true	false	?	3 ∣ a n - 2
+BeaverMathOlympiad	beaver_math_olympiad_problem_8	other	true	false	?	2 ∣ b n
+BeaverMathOlympiad	beaver_math_olympiad_problem_8	other	true	false	?	2 ∣ b n
+BeaverMathOlympiad	beaver_math_olympiad_problem_8	other	true	false	?	2 ∣ b n
+BeaverMathOlympiad	beaver_math_olympiad_problem_8	other	true	false	?	2 ∣ b n + 1
+BeaverMathOlympiad	beaver_math_olympiad_problem_8	other	true	false	?	2 ∣ b i

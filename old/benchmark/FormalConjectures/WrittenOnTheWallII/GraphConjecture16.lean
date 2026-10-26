@@ -54,7 +54,12 @@ theorem conjecture16 (G : SimpleGraph α) (h : G.Connected) :
   sorry
 
 #well_defined_obligations conjecture16
-prove_well_defined conjecture16
+prove_well_defined conjecture16 by
+  all_goals first
+    | infer_instance
+    | exact radius_ne_top_iff.2 ‹_›
+    | (intros; exact Set.toFinite _)
+    | exact ⟨Fintype.card _, by rintro _ ⟨s, -, rfl⟩; exact s.card_le_univ⟩
 
 -- Sanity checks
 

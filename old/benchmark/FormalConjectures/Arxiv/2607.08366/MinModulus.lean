@@ -59,6 +59,13 @@ $2^n - 2^{\lfloor\log_2 n\rfloor}$. -/
 @[well_defined for body]
 def minModulus (n : ℕ) : ℕ := 2 ^ n - 2 ^ (Nat.log 2 n)
 
+-- `Nat.log 2 n` needs `n ≠ 0`; `Nat.log 2 n ≤ n`, so the subtraction does not truncate.
+well_defined_iff (n : ℕ) : minModulus n if n ≠ 0 := by
+  intro n
+  wd_unfold
+  exact ⟨fun h => h.2.1, fun h => ⟨by norm_num, h,
+    Nat.pow_le_pow_right (by norm_num : 0 < 2) (Nat.log_le_self 2 n)⟩⟩
+
 /--
 **Conjecture 1 (Fonollosa, 2026).** For every $n \geq 2$ and every
 $N < 2^n - 2^{\lfloor \log_2 n\rfloor}$, no set of $n$ residues mod $N$ is valid.

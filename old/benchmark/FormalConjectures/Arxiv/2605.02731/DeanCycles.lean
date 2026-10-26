@@ -60,6 +60,8 @@ theorem dean_conjecture :
         ∃ m ∈ G.cycleLengths, k ∣ m := by
   sorry
 
+-- junk, self-refuting: `G.minDegree` is `0` without vertices, which falsifies `k ≤ G.minDegree`
+-- (`k ≥ 3`).
 #well_defined_obligations dean_conjecture
 prove_well_defined dean_conjecture
 
@@ -72,6 +74,8 @@ theorem dean_conjecture.variants.five :
       [DecidableRel G.Adj], 5 ≤ G.minDegree → ∃ m ∈ G.cycleLengths, 5 ∣ m := by
   sorry
 
+-- junk, self-refuting: `G.minDegree` is `0` without vertices, which falsifies `k ≤ G.minDegree`
+-- (`k ≥ 3`).
 #well_defined_obligations dean_conjecture.variants.five
 prove_well_defined dean_conjecture.variants.five
 
@@ -84,6 +88,8 @@ theorem dean_conjecture.variants.three {V : Type} [Fintype V] [DecidableEq V]
     ∃ m ∈ G.cycleLengths, 3 ∣ m := by
   sorry
 
+-- junk, self-refuting: `G.minDegree` is `0` without vertices, which falsifies `k ≤ G.minDegree`
+-- (`k ≥ 3`).
 #well_defined_obligations dean_conjecture.variants.three
 prove_well_defined dean_conjecture.variants.three
 
@@ -96,6 +102,8 @@ theorem dean_conjecture.variants.four {V : Type} [Fintype V] [DecidableEq V]
     ∃ m ∈ G.cycleLengths, 4 ∣ m := by
   sorry
 
+-- junk, self-refuting: `G.minDegree` is `0` without vertices, which falsifies `k ≤ G.minDegree`
+-- (`k ≥ 3`).
 #well_defined_obligations dean_conjecture.variants.four
 prove_well_defined dean_conjecture.variants.four
 
@@ -109,6 +117,8 @@ theorem dean_conjecture.variants.six_le {V : Type} [Fintype V] [DecidableEq V] {
     ∃ m ∈ G.cycleLengths, k ∣ m := by
   sorry
 
+-- junk, self-refuting: `G.minDegree` is `0` without vertices, which falsifies `k ≤ G.minDegree`
+-- (`k ≥ 3`).
 #well_defined_obligations dean_conjecture.variants.six_le
 prove_well_defined dean_conjecture.variants.six_le
 

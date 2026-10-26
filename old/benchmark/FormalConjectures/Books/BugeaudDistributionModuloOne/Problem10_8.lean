@@ -58,7 +58,11 @@ theorem problem_10_8 (ξ : ℝ) (p : ℕ) (hp : p.Prime) :
   sorry
 
 #well_defined_obligations problem_10_8
-prove_well_defined problem_10_8
+prove_well_defined problem_10_8 by
+  all_goals first
+    | exact ⟨_, 1, le_rfl, rfl⟩
+    | exact ⟨0, by rintro _ ⟨q, -, rfl⟩; exact mul_nonneg (mul_nonneg (Nat.cast_nonneg _)
+        (by exact_mod_cast padicNorm.nonneg _)) (distToNearestInt_nonneg _)⟩
 
 /--
 The quadratic case of Problem 10.8. de Mathan and Teulié [dMT04] solved the
@@ -71,8 +75,14 @@ theorem problem_10_8.variants.quadratic (ξ : ℝ) (p : ℕ) (hp : p.Prime)
       x = q * padicNorm p q * distToNearestInt (q * ξ)} = 0 := by
   sorry
 
+-- junk, self-refuting: `minpoly ℚ ξ = 0` for transcendental `ξ`, whose `natDegree` `0` falsifies
+-- `hξ`.
 #well_defined_obligations problem_10_8.variants.quadratic
-prove_well_defined problem_10_8.variants.quadratic
+prove_well_defined problem_10_8.variants.quadratic by
+  all_goals try first
+    | exact ⟨_, 1, le_rfl, rfl⟩
+    | exact ⟨0, by rintro _ ⟨q, -, rfl⟩; exact mul_nonneg (mul_nonneg (Nat.cast_nonneg _)
+        (by exact_mod_cast padicNorm.nonneg _)) (distToNearestInt_nonneg _)⟩
 
 /--
 The exceptional set for Problem 10.8 has Hausdorff dimension zero (Einsiedler
@@ -85,6 +95,22 @@ theorem problem_10_8.variants.exceptional_set_dimH_zero (p : ℕ) (hp : p.Prime)
   sorry
 
 #well_defined_obligations problem_10_8.variants.exceptional_set_dimH_zero
-prove_well_defined problem_10_8.variants.exceptional_set_dimH_zero
+-- `q · |q|_p = 1` at `q = p ^ N`, so the sequence is frequently `≤ 1 / 2` (cobounded).
+prove_well_defined problem_10_8.variants.exceptional_set_dimH_zero by
+  · exact Filter.isBoundedUnder_of ⟨0, fun q => mul_nonneg (mul_nonneg (Nat.cast_nonneg _)
+        (by exact_mod_cast padicNorm.nonneg _)) (distToNearestInt_nonneg _)⟩
+  · have := Fact.mk hp
+    refine Filter.IsCobounded.of_frequently_le (l := 1) ?_
+    rw [Filter.frequently_map]
+    refine Filter.frequently_atTop.2 fun N => ⟨p ^ N, (Nat.lt_pow_self hp.one_lt).le, ?_⟩
+    have h1 : ((p ^ N : ℕ) : ℝ) * (padicNorm p ((p ^ N : ℕ) : ℚ) : ℝ) = 1 := by
+      have hp0 : (p : ℚ) ≠ 0 := by exact_mod_cast hp.ne_zero
+      rw [Nat.cast_pow, Nat.cast_pow, padicNorm.eq_zpow_of_nonzero (pow_ne_zero _ hp0),
+        padicValRat.pow, padicValRat.self hp.one_lt]
+      push_cast
+      rw [← zpow_natCast, ← zpow_add₀ (by exact_mod_cast hp.ne_zero)]
+      simp
+    rw [h1, one_mul]
+    exact (abs_sub_round _).trans (by norm_num)
 
 end Bugeaud08

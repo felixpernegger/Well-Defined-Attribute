@@ -53,6 +53,9 @@ theorem mathoverflow_17560.variants.all_nats {x : ℝ} (hx : ∀ n : ℕ, ∃ m 
     ∃ m : ℕ, x = m := by
   sorry
 
+-- junk, benign (excluding): `(n : ℝ) ^ x` at `n = 0` with `x < 0` is the junk `0 ^ x = 0`, a
+-- natural number, so the hypothesis holds trivially at `n = 0`; `0 ^ x` is meaningless for `x < 0`,
+-- and the problem tacitly quantifies over `n ≥ 1` (the conclusion follows from `n = 2, 3, …`).
 #well_defined_obligations mathoverflow_17560.variants.all_nats
 prove_well_defined mathoverflow_17560.variants.all_nats
 

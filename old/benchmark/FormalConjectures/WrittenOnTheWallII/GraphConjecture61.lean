@@ -54,7 +54,10 @@ theorem conjecture61 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
   sorry
 
 #well_defined_obligations conjecture61
-prove_well_defined conjecture61
+prove_well_defined conjecture61 by
+  all_goals first
+    | exact connected_iff_ediam_ne_top.1 ‹_›
+    | exact ⟨Fintype.card _, by rintro _ ⟨s, -, rfl⟩; exact s.card_le_univ⟩
 
 -- Sanity checks
 

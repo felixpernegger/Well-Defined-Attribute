@@ -96,6 +96,15 @@ $Δ u + u - u^3 = 0$ satisfying $∂₁u > 0$ everywhere, then the level sets of
 def DeGiorgi_conclusion (n : ℕ) [NeZero n] : Prop :=
   ∀ u : ℝ^n → ℝ, (IsBoundedSolution u ∧ HasPositiveDeriv u) → HasHyperplaneLevelSets u
 
+-- `n ≥ 1` (`NeZero n`), a bounded solution is `C²` hence line differentiable, and every subspace
+-- of `ℝ^n` is finite-dimensional.
+well_defined_iff (n : ℕ) [NeZero n] : DeGiorgi_conclusion n if [] := by
+  intro n _; wd_unfold; simp only [iff_true]
+  have hn : 0 < n := Nat.pos_of_ne_zero (NeZero.ne n)
+  refine ⟨fun u hu => ⟨fun _ => hn, fun x => ?_⟩,
+    fun u _ => ⟨fun _ _ _ _ => Module.rank_lt_aleph0 _ _, fun _ _ _ _ => hn⟩⟩
+  exact ((hu.regular.differentiable (by norm_num)) x).lineDifferentiableAt
+
 /--
 De Giorgi's conjecture holds in dimension $n ≤ 8$.
 -/

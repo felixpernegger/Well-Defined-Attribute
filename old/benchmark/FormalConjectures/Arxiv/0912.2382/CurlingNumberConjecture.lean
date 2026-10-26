@@ -47,17 +47,33 @@ that maximizes the value of $k$: this $k$ is the curling number of $S$, denoted 
 noncomputable def k (S : List ℤ) : ℕ :=
   sSup {k : ℕ | ∃ X Y : List ℤ, Y ≠ [] ∧ S = X ++ (List.replicate k Y).flatten}
 
+-- `k = 0` always fits (`X = S`), and `k ≤ S.length` since `Y ≠ []`.
+well_defined_iff (S : List ℤ) : k S if [] := by
+  intro S
+  wd_unfold
+  simp only [iff_true]
+  refine ⟨⟨0, S, [0], by simp, by simp⟩, ⟨S.length, ?_⟩⟩
+  rintro n ⟨X, Y, hY, rfl⟩
+  have : 1 ≤ Y.length := List.length_pos_iff.2 hY
+  simp only [List.length_append, List.length_flatten, List.map_replicate, List.sum_replicate,
+    smul_eq_mul]
+  nlinarith
+
 
 /--
 One starts with any initial
 sequence of integers $S₀$, and extends it by repeatedly appending the curling number of the current
 sequence.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 noncomputable def S (S₀ : List ℤ) (n : ℕ) : List ℤ :=
   match n with
   | 0 => S₀
   | n + 1 => (S S₀ n) ++ [Int.ofNat (k (S S₀ n))]
+
+#well_defined_obligations S
+prove_well_defined S
 
 /--
 The sequence will eventually reach $1$.

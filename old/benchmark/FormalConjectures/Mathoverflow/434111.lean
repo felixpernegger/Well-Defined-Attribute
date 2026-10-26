@@ -46,6 +46,10 @@ matching the MathOverflow question. -/
 @[well_defined for body]
 noncomputable def S (n : ℕ) : ℕ := ∑ k ∈ Finset.range n, nth Nat.Prime k
 
+-- `nth Nat.Prime k` is defined for every `k`: there are infinitely many primes.
+well_defined_iff (n : ℕ) : S n if [] := by
+  intro n; wd_unfold; simp only [iff_true]; wd_erdos
+
 /-- $\pi_n$ counts how many of $S_1,S_2,\dots,S_n$ are themselves prime,
 i.e. $\pi_n$ as used on MathOverflow (compare to $\pi_n$ in [Me18, Conjecture 3.3],
 which instead ranges over $S_2,S_4,\dots,S_{2n}$). -/
@@ -69,6 +73,8 @@ theorem restricted_prime_number_theorem :
     answer(sorry) ↔ ((fun n : ℕ => (piRestricted n : ℝ)) ~[atTop] (fun n : ℕ => (n : ℝ) / (2 * Real.log n))) := by
   sorry
 
+-- junk, benign: `n / (2 log n)` divides by `log n = 0` at `n = 0, 1`, invisible to `~[atTop]`;
+-- `nth Nat.Prime` is total (infinitely many primes).
 #well_defined_obligations restricted_prime_number_theorem
 prove_well_defined restricted_prime_number_theorem
 
@@ -83,6 +89,8 @@ theorem restricted_prime_number_theorem.variants.even_subsequence :
         (fun m : ℕ => (m : ℝ) / Real.log m)) := by
   sorry
 
+-- junk, benign: `m / log m` divides by `log n = 0` at `m = 0, 1`, invisible to `~[atTop]`;
+-- `nth Nat.Prime` is total (infinitely many primes).
 #well_defined_obligations restricted_prime_number_theorem.variants.even_subsequence
 prove_well_defined restricted_prime_number_theorem.variants.even_subsequence
 

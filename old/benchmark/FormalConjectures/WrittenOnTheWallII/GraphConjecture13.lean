@@ -53,7 +53,11 @@ theorem conjecture13 (G : SimpleGraph α) (h : G.Connected) :
   sorry
 
 #well_defined_obligations conjecture13
-prove_well_defined conjecture13
+prove_well_defined conjecture13 by
+  all_goals first
+    | exact connected_iff_ediam_ne_top.1 ‹_›
+    | (intros; exact Set.toFinite _)
+    | exact ⟨Fintype.card _, by rintro _ ⟨s, -, rfl⟩; exact s.card_le_univ⟩
 
 -- Sanity checks
 

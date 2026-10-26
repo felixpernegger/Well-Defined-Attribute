@@ -58,7 +58,10 @@ theorem problem_10_5 (K : IntermediateField ℚ ℝ) [FiniteDimensional ℚ K]
   sorry
 
 #well_defined_obligations problem_10_5
-prove_well_defined problem_10_5
+prove_well_defined problem_10_5 by
+  all_goals first
+    | exact Filter.isBoundedUnder_of ⟨1, fun n => (Int.fract_lt_one _).le⟩
+    | exact Filter.isCoboundedUnder_le_of_le Filter.atTop (fun n => Int.fract_nonneg _)
 
 /--
 Problem 10.5 ("moreover" clause). With the same hypotheses as `problem_10_5`, the

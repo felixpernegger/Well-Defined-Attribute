@@ -120,7 +120,8 @@ theorem conjecture322 (G : SimpleGraph α) [DecidableRel G.Adj] (_hG : G.Connect
   rw [minimal_card_two hS, minimal_card_two hT]
 
 #well_defined_obligations conjecture322
-prove_well_defined conjecture322
+prove_well_defined conjecture322 by
+  all_goals (intros; exact Set.toFinite _)
 
 -- Sanity checks
 

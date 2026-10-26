@@ -90,7 +90,8 @@ theorem suffix_prefix_avoidance_bound
   sorry
 
 #well_defined_obligations suffix_prefix_avoidance_bound
-prove_well_defined suffix_prefix_avoidance_bound
+prove_well_defined suffix_prefix_avoidance_bound by
+  all_goals exact mul_ne_zero (Real.exp_pos 1).ne' (Nat.cast_ne_zero.2 (by omega))
 
 /--
 $A$ and $B$ are sets of words of length $n$ over alphabet with $q \geq 1$ letters.
@@ -107,6 +108,7 @@ theorem suffix_prefix_avoidance_weaker_bound
   sorry
 
 #well_defined_obligations suffix_prefix_avoidance_weaker_bound
-prove_well_defined suffix_prefix_avoidance_weaker_bound
+prove_well_defined suffix_prefix_avoidance_weaker_bound by
+  all_goals exact Nat.cast_ne_zero.2 (by omega)
 
 end SuffixPrefixAvoidance

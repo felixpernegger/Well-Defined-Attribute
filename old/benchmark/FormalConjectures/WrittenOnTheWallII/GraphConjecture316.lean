@@ -57,7 +57,8 @@ theorem conjecture316 (G : SimpleGraph α) [DecidableRel G.Adj] (hG : G.Connecte
   sorry
 
 #well_defined_obligations conjecture316
-prove_well_defined conjecture316
+prove_well_defined conjecture316 by
+  all_goals exact ‹G.Connected›.nonempty
 
 -- Sanity checks
 

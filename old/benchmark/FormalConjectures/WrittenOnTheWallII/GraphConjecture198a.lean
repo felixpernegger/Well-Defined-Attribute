@@ -53,7 +53,8 @@ theorem conjecture198a (G : SimpleGraph α) (h : G.Connected)
   sorry
 
 #well_defined_obligations conjecture198a
-prove_well_defined conjecture198a
+prove_well_defined conjecture198a by
+  all_goals exact ⟨Fintype.card _, by rintro _ ⟨s, -, rfl⟩; exact s.card_le_univ⟩
 
 -- Sanity checks
 

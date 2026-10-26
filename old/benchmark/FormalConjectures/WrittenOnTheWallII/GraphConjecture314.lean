@@ -92,7 +92,18 @@ theorem conjecture314 [Nontrivial α] (G : SimpleGraph α) [DecidableRel G.Adj]
   sorry
 
 #well_defined_obligations conjecture314
-prove_well_defined conjecture314
+-- A single vertex is an induced path, and every candidate has at most `card α` vertices.
+prove_well_defined conjecture314 by
+  wd_unfold
+  obtain ⟨v⟩ := ‹G.Connected›.nonempty
+  have : Subsingleton ((({v} : Finset α) : Set α)) :=
+    ⟨fun a b => Subtype.ext (by have := a.2; have := b.2; simp_all)⟩
+  have : Nonempty ((({v} : Finset α) : Set α)) := ⟨⟨v, by simp⟩⟩
+  refine ⟨⟨1, {v}, rfl, ⟨.of_subsingleton, .of_subsingleton⟩, fun w => ?_⟩,
+    ⟨Fintype.card α, by rintro _ ⟨s, rfl, -⟩; exact s.card_le_univ⟩⟩
+  have := (G.induce _).degree_lt_card_verts w
+  have := Fintype.card_le_one_iff_subsingleton.2 ‹Subsingleton ((({v} : Finset α) : Set α))›
+  omega
 
 -- Sanity checks
 

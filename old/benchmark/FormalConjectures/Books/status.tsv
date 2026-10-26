@@ -1,0 +1,10 @@
+problem	status	wd_failures	sorries	first_other_error
+BorweinSineSeries	pass	0	0	
+BugeaudDistributionModuloOne/IntDistanceDistribution	pass	0	0	
+BugeaudDistributionModuloOne/Problem10_4	pass	0	0	
+BugeaudDistributionModuloOne/Problem10_5	pass	0	0	
+BugeaudDistributionModuloOne/Problem10_6	fail	2	0	
+BugeaudDistributionModuloOne/Problem10_7	fail	1	0	
+BugeaudDistributionModuloOne/Problem10_8	fail	1	0	
+BugeaudDistributionModuloOne/Problem10_9	pass	0	0	
+UniformDistributionOfSequences/Equidistribution	pass	0	0	

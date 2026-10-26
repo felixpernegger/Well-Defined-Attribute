@@ -61,7 +61,10 @@ theorem conjecture85 : answer(False) ↔
   sorry
 
 #well_defined_obligations conjecture85
-prove_well_defined conjecture85
+prove_well_defined conjecture85 by
+  all_goals first
+    | (intros; exact ‹G.Connected›.preconnected)
+    | infer_instance
 
 /-- The largest induced-tree order is a natural number. -/
 @[category test, AMS 5]

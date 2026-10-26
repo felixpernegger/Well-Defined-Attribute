@@ -109,6 +109,8 @@ theorem latinSquareNearTransversal : answer(sorry) ↔
     ∀ (n : ℕ) (L : LatinSquare n), ∃ ρ σ, IsNearTransversal L ρ σ := by
   sorry
 
+-- junk, benign: `Fin (n - 1)` at `n = 0` is `Fin 0`, so the empty latin square has the empty
+-- near-transversal; a near-transversal of size `-1` is meaningless and `n ≥ 1` is the tacit case.
 #well_defined_obligations latinSquareNearTransversal
 prove_well_defined latinSquareNearTransversal
 
@@ -179,6 +181,8 @@ theorem z_even (n : ℕ) : z (2 * (n + 1)) = 0 := by
     mul_dvd_mul_iff_left (Nat.succ_ne_zero n)] at hdvd
   omega
 
+-- junk, benign: `z n` is the number of transversals of the Cayley table `i + j` of `ℤ_n`, where
+-- the addition in `Fin n` wraps around (`↑i + ↑j < n` fails): the intended group law.
 #well_defined_obligations z_even
 prove_well_defined z_even
 
@@ -197,6 +201,8 @@ theorem numTransversalsZn : answer(sorry) ↔
         (z n : ℝ) ∈ Set.Icc (c₁ ^ n * n.factorial) (c₂ ^ n * n.factorial) := by
   sorry
 
+-- junk, benign: `z n` is the number of transversals of the Cayley table `i + j` of `ℤ_n`, where
+-- the addition in `Fin n` wraps around (`↑i + ↑j < n` fails): the intended group law.
 #well_defined_obligations numTransversalsZn
 prove_well_defined numTransversalsZn
 
@@ -215,6 +221,9 @@ theorem growthRateZn : answer(sorry) ↔
       (nhds (-1)) := by
   sorry
 
+-- junk, benign: `z n` is the number of transversals of the Cayley table `i + j` of `ℤ_n`, where
+-- the addition in `Fin n` wraps around (`↑i + ↑j < n` fails): the intended group law.
+-- `log (z n / n!)` also needs `z n > 0`, true for odd `n` (`σ = id`: `i ↦ 2 i` is a bijection).
 #well_defined_obligations growthRateZn
 prove_well_defined growthRateZn
 
@@ -238,7 +247,9 @@ theorem maxTransversalsBound :
   sorry
 
 #well_defined_obligations maxTransversalsBound
-prove_well_defined maxTransversalsBound
+prove_well_defined maxTransversalsBound by
+  all_goals exact div_nonneg (sub_nonneg.2 (by
+    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num), Real.sqrt_nonneg 3])) (by norm_num)
 
 /--
 MOLS existence problem: determine exactly which orders `n` admit a complete set of `n - 1`

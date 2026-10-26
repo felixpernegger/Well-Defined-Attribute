@@ -42,6 +42,10 @@ is also prime.
 def IsTwinPrime (p : ℕ) : Prop :=
   p.Prime ∧ ((p - 2).Prime ∨ (p + 2).Prime)
 
+-- `p - 2` is only evaluated for primes `p ≥ 2`.
+well_defined_iff (p : ℕ) : IsTwinPrime p if [] := by
+  intro p; wd_unfold; simp only [iff_true]; exact Nat.Prime.two_le
+
 @[category test, AMS 11]
 theorem t1 : ¬IsTwinPrime 2 := by
   norm_num [IsTwinPrime]

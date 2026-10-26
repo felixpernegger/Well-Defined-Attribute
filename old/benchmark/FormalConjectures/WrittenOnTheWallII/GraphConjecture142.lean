@@ -90,6 +90,9 @@ theorem conjecture142 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected
     (2 : ℝ) / 3 * (G.girth : ℝ) + (eccSet G B : ℝ) ≤ (largestInducedTreeSize G : ℝ) := by
   sorry
 
+-- junk, benign: `G.girth` is the junk `0` for acyclic `G` (trees), as the docstring states ("0 if
+-- acyclic"); the solved bound covers that case (diametral path). The other obligations (some
+-- vertex of maximum eccentricity, `Finite α`) hold.
 #well_defined_obligations conjecture142
 prove_well_defined conjecture142
 

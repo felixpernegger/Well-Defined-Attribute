@@ -112,11 +112,15 @@ def mkEdge {N D : Nat} (u v : V N) (i j : Fin D) : EdgeN N D :=
   ⟨u, v, i, j⟩
 
 /-- Ordered vertex list $[0, 1, \ldots, N-1]$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def vertices : (N : Nat) → List (V N)
   | 0 => []
   | N + 1 =>
       (0 : Fin (N + 1)) :: (vertices N).map Fin.succ
+
+#well_defined_obligations vertices
+prove_well_defined vertices
 
 /-
 ## `allEqual`: "all indices are equal"
@@ -176,7 +180,8 @@ matchings on the vertices in `L`. The recursion pairs the head vertex with each 
 recurses on the remaining vertices.
 
 For lists of odd length, there are no perfect matchings and the value is `0`. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def pmSumListAux {α : Type} [Semiring α] {N D : Nat}
     (W : WeightsN N D α) (ι : V N → Fin D) :
     Nat → List (V N) → α
@@ -189,6 +194,9 @@ def pmSumListAux {α : Type} [Semiring α] {N D : Nat}
           W (mkEdge v u (ι v) (ι u)) *
             pmSumListAux W ι n (vs.erase u)
         )).sum
+
+#well_defined_obligations pmSumListAux
+prove_well_defined pmSumListAux
 
 /-- Perfect-matching sum on a list: run `pmSumListAux` with `fuel = L.length`. -/
 @[well_defined for body]

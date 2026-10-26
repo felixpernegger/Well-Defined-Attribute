@@ -81,7 +81,8 @@ theorem conjecture200 : answer(False) ↔
   sorry
 
 #well_defined_obligations conjecture200
-prove_well_defined conjecture200
+prove_well_defined conjecture200 by
+  all_goals infer_instance
 
 -- Sanity checks
 

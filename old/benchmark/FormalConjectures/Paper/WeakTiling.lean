@@ -74,6 +74,27 @@ def IsWeakTilingMeasure (Ω : Set ℝ) (ν : Measure ℝ) : Prop :=
     ∫ t, Ω.indicator (fun _ => (1 : ℝ)) (x - t) ∂ν =
     Ωᶜ.indicator (fun _ => (1 : ℝ)) x
 
+-- `t ↦ 1_Ω (x - t)` is the indicator of the bounded set `x - Ω`, of finite `ν`-measure.
+well_defined_iff (Ω : Set ℝ) (ν : Measure ℝ) : IsWeakTilingMeasure Ω ν if [] := by
+  intro Ω ν; refine iff_of_true ?_ trivial
+  wd_unfold
+  refine ⟨fun _ _ _ _ => inferInstance, fun hb hm hν x => ?_⟩
+  obtain ⟨R, hR⟩ := hb.subset_closedBall 0
+  have hpre : MeasurableSet ((fun t => x - t) ⁻¹' Ω) :=
+    hm.preimage (measurable_const.sub measurable_id)
+  have hfin : ν ((fun t => x - t) ⁻¹' Ω) < ⊤ := by
+    refine lt_of_le_of_lt (measure_mono fun t ht => ?_)
+      (measure_closedBall_lt_top (x := x) (r := R))
+    have := hR ht
+    simp only [Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs] at this
+    rw [Metric.mem_closedBall, Real.dist_eq, abs_sub_comm]
+    exact this
+  have : (fun t => Ω.indicator (fun _ => (1 : ℝ)) (x - t)) =
+      ((fun t => x - t) ⁻¹' Ω).indicator (fun _ => 1) := by
+    ext t; by_cases h : x - t ∈ Ω <;> simp [h]
+  rw [this, integrable_indicator_iff hpre]
+  exact integrableOn_const hfin.ne
+
 /-- A **proper tiling** of $\Omega^c$ by translates of $\Omega$ is specified by a set of
     translation parameters $T \subseteq \mathbb{R}$ such that the sum of Dirac masses on $T$
     is a weak tiling measure for $\Omega$. -/
@@ -137,6 +158,8 @@ theorem problem_4_3 :
         (fun i => (c i : ℝ≥0∞) • Measure.sum (fun t : T i => Measure.dirac (t : ℝ))) := by
   sorry
 
+-- junk, self-refuting: `∑' i, c i` of a non-summable `c : ℕ → ℝ≥0` is `0`, which falsifies the
+-- conjunct `∑' i, c i = 1`; so the witnesses are summable, as intended.
 #well_defined_obligations problem_4_3
 prove_well_defined problem_4_3
 

@@ -52,7 +52,16 @@ theorem conjecture20 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
   sorry
 
 #well_defined_obligations conjecture20
-prove_well_defined conjecture20
+-- The average degree is at least `1`: every vertex of a connected nontrivial graph has a neighbour.
+prove_well_defined conjecture20 by
+  all_goals first
+    | exact Nat.cast_ne_zero.2 Fintype.card_ne_zero
+    | exact ⟨Fintype.card _, by rintro _ ⟨s, -, rfl⟩; exact s.card_le_univ⟩
+    | (apply ne_of_gt
+       rw [Int.cast_pos, Int.floor_pos, le_div_iff₀ (by exact_mod_cast Fintype.card_pos), one_mul]
+       have : ∀ v ∈ Finset.univ, (1 : ℝ) ≤ G.degree v := fun v _ => by
+         exact_mod_cast ‹G.Connected›.preconnected.degree_pos_of_nontrivial v
+       simpa using Finset.card_nsmul_le_sum _ _ 1 this)
 
 -- Sanity checks
 

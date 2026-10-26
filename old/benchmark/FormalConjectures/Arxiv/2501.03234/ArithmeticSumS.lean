@@ -47,6 +47,13 @@ $$S'(h, k) := \sum_{j=1}^{k-1}(-1)^{j + 1 + \lfloor \frac{hj}{k}\rfloor}.$$
 @[well_defined for body]
 def S' (h k : ℕ) : ℤ := ∑ j ∈ Finset.Ico 1 k, (-1 : ℤ) ^ (j + 1 + ⌊(h * j : ℚ) / k⌋₊)
 
+-- `j ∈ Ico 1 k` gives `k ≠ 0`, and the floored quotient is nonnegative.
+well_defined_iff (h k : ℕ) : S' h k if [] := by
+  intro h k
+  wd_unfold
+  simp only [iff_true, Finset.mem_Ico]
+  exact ⟨fun _ _ h => h, fun x hx => ⟨by norm_cast; omega, by positivity⟩⟩
+
 /--
 Define the sum
 $$S(k) := \sum_{h=1}^{k-1}S'(h, k)$$
@@ -60,7 +67,7 @@ Note that in Table 1 in https://arxiv.org/abs/2501.03234v1, there seems to be an
 -/
 @[category test, AMS 11]
 theorem S_fst_10 : List.map S (List.range 10) = [0, 0, 1, 2, 5, 4, 7, 10, 11, 8] := by
-  unfold S
+  -- tool: `unfold S` fails on the unapplied `S` once `S` carries `@[well_defined for body]`.
   decide +kernel
 
 end SumS

@@ -71,6 +71,7 @@ theorem conjecture2 (G : SimpleGraph α) (h : G.Connected) :
   2 * (averageIndepNeighbors G - 1) ≤ Ls G := by sorry
 
 #well_defined_obligations conjecture2
-prove_well_defined conjecture2
+prove_well_defined conjecture2 by
+  all_goals infer_instance
 
 end WrittenOnTheWallII.GraphConjecture2

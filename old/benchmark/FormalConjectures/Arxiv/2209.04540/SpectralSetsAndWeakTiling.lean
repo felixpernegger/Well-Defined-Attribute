@@ -55,7 +55,8 @@ theorem exists_nowhereDense_spectralSet :
   sorry
 
 #well_defined_obligations exists_nowhereDense_spectralSet
-prove_well_defined exists_nowhereDense_spectralSet
+prove_well_defined exists_nowhereDense_spectralSet by
+  all_goals intro _; infer_instance
 
 end NowhereDenseSpectralSet
 

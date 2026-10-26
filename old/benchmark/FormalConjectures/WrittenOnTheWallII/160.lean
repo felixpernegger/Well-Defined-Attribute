@@ -96,7 +96,8 @@ theorem conjecture160 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected
   sorry
 
 #well_defined_obligations conjecture160
-prove_well_defined conjecture160
+prove_well_defined conjecture160 by
+  all_goals (intros; exact Set.toFinite _)
 
 -- Sanity checks
 

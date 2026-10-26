@@ -86,12 +86,16 @@ from the language of monomodal logic into itself that preserves variables and th
 commutes with the standard truth-functional operators, and is such that `t □a` = `□t a & t a`.
 This implementation follows the definition in Steinsvold (AJL).
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def t (φ : Formula) : Formula :=
   match φ with
   | α ~> β => t α ~> t β
   | □α => □t α & t α
   | _ => φ
+
+#well_defined_obligations t
+prove_well_defined t
 
 @[inherit_doc t]
 scoped prefix:95 "■" => t
@@ -100,13 +104,16 @@ scoped prefix:95 "■" => t
 `Formula.subst σ φ` is the uniform substitution of `σ n` for each propositional variable
 `Atom n` in `φ`.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def Formula.subst (σ : ℕ → Formula) : Formula → Formula
   | Atom n => σ n
   | ⊥ => ⊥
   | α ~> β => subst σ α ~> subst σ β
   | □α => □(subst σ α)
 
+#well_defined_obligations Formula.subst
+prove_well_defined Formula.subst
 
 /--
 `KProof Γ φ` is the usual Hilbert‐style proof relation for the minimal normal modal logic K,

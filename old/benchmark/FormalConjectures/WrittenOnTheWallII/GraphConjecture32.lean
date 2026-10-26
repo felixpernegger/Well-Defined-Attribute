@@ -66,6 +66,10 @@ theorem conjecture32 : answer(False) ↔
       distavgA + (1 / 2 : ℝ) * eccavg M ≤ (path G : ℝ) := by
   sorry
 
+-- junk, benign: the local function `eccavg S` divides by `#S` for every `S`, but is only applied
+-- to the nonempty `M`; `distavgA` is `0 / 0 = 0` when `A` is a single vertex, which the docstring
+-- fixes as the intended value ("taken to be `0` when `A` has fewer than two vertices"). The other
+-- obligations (reachability, finite eccentricities, `#M ≠ 0`) hold.
 #well_defined_obligations conjecture32
 prove_well_defined conjecture32
 

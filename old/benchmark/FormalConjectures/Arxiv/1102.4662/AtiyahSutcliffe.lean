@@ -66,6 +66,14 @@ def directionLift (v : Point) : ℂ × ℂ :=
   else
     (((v 0 : ℂ) + (v 1 : ℂ) * Complex.I) / (‖v‖ - v 2 : ℝ), 1)
 
+-- The division is guarded by the `if` (the cast to `ℂ` of a nonzero real is nonzero).
+well_defined_iff (v : Point) : directionLift v if [] := by
+  intro v
+  wd_unfold
+  simp only [iff_true]
+  refine ⟨by omega, fun _ => by omega, fun _ => by omega, fun _ => by omega, fun h => ?_⟩
+  exact_mod_cast h
+
 /-- The homogeneous linear factor determined by a lifted direction. -/
 @[well_defined for body]
 def linearFactor (zw : ℂ × ℂ) : MvPolynomial (Fin 2) ℂ :=
@@ -87,16 +95,17 @@ theorem directionLift_xAxis :
     directionLift (EuclideanSpace.single (0 : Fin 3) (1 : ℝ)) = (1, 1) := by
   simp [directionLift]
 
+-- ported: `MvPolynomial.coeff` is no longer a constant in Mathlib v4.35 (`p.coeff m` still works).
 @[category test, AMS 51 70]
 theorem linearFactor_directionLift_ne_zero (v : Point) :
     linearFactor (directionLift v) ≠ 0 := by
   rw [directionLift]
   split
   · intro h
-    have := congrArg (MvPolynomial.coeff (Finsupp.single 0 1)) h
+    have := congrArg (fun p : MvPolynomial (Fin 2) ℂ => p.coeff (Finsupp.single 0 1)) h
     simp [linearFactor, coeff_X] at this
   · intro h
-    have := congrArg (MvPolynomial.coeff (Finsupp.single 1 1)) h
+    have := congrArg (fun p : MvPolynomial (Fin 2) ℂ => p.coeff (Finsupp.single 1 1)) h
     simp [linearFactor, coeff_X, Finsupp.single_eq_single_iff] at this
 
 @[category test, AMS 51 70]

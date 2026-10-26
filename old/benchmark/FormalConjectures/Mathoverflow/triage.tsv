@@ -1,0 +1,9 @@
+problem	theorem	kind	guarded	asymptotic	verdict	goal
+10799	mathoverflow_10799	pos	true	false	?	0 < ↑n
+10799	mathoverflow_10799	def	true	false	?	IsOptimal.WellDefinedAt p F
+10799	discrete_isoperimetric_inequality	pos	true	false	?	0 < μFamily p F
+17560	mathoverflow_17560.variants.all_nats	pos	false	false	?	↑n = 0 → 0 ≤ x
+434111	restricted_prime_number_theorem	pos	false	true	?	0 < ↑n
+434111	restricted_prime_number_theorem	ne_zero	false	true	?	2 * Real.log ↑n ≠ 0
+434111	restricted_prime_number_theorem.variants.even_subsequence	pos	false	true	?	0 < ↑m
+434111	restricted_prime_number_theorem.variants.even_subsequence	ne_zero	false	true	?	Real.log ↑m ≠ 0

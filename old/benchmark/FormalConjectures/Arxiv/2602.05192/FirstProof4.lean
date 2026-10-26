@@ -54,10 +54,28 @@ for $k = 0, 1, \dots, n$.
  -/
 @[well_defined for body]
 noncomputable def finiteAdditiveConvolution (n : ℕ) (p q : F[X]) : F[X] :=
-  let c := fun k => ∑ ij ∈ antidiagonal (k : ℕ),
+  -- tool: `c` inlined; as a `let`, `c k` was checked at every `k`, also `k > n`, where
+  -- `n - ij.2` truncates (`ij ∈ antidiagonal k`), although only `c k` for `k ≤ n` is used.
+  ∑ k ∈ range (n + 1), (∑ ij ∈ antidiagonal (k : ℕ),
       ((n - ij.1)! * (n - ij.2)! : F) / (n ! * (n - k)! : F) *
-      p.coeff (n - ij.1) * q.coeff (n - ij.2)
-  ∑ k ∈ range (n + 1), c k • X^(n - k)
+      p.coeff (n - ij.1) * q.coeff (n - ij.2)) • X^(n - k)
+
+-- In a field of positive characteristic `n!` can vanish (junk division); not over `ℝ`.
+-- `ij ∈ antidiagonal k` and `k ≤ n` give `ij.1, ij.2 ≤ n`; `(n - k)!` divides `n!`.
+well_defined_iff (n : ℕ) (p q : F[X]) : finiteAdditiveConvolution n p q if (n ! : F) ≠ 0 := by
+  intro _ _ n p q
+  wd_unfold
+  simp only [Finset.mem_range]
+  constructor
+  · intro h
+    simpa using ((h.2 0 (by omega)).2.1 (0, 0) (by simp)).2.2.2
+  · intro hn
+    refine ⟨fun _ _ _ _ _ _ _ h => h, fun x hx => ⟨fun _ _ _ _ h => h, fun y hy => ?_, by omega⟩⟩
+    have := Finset.HasAntidiagonal.mem_antidiagonal.1 hy
+    refine ⟨by omega, by omega, by omega, ?_⟩
+    obtain ⟨c, hc⟩ := Nat.factorial_dvd_factorial (Nat.sub_le n x)
+    refine mul_ne_zero hn fun h => hn ?_
+    rw [hc, Nat.cast_mul, h, zero_mul]
 
 local notation p " (⊞_"n ")" q:65  => finiteAdditiveConvolution n p q
 
@@ -144,6 +162,14 @@ noncomputable def Φ (p : ℝ[X]) : ℝ≥0∞ :=
   else
     ⊤
 
+-- Only `p.roots` needs `p ≠ 0`; the roots in `roots.erase i` differ from `i`.
+well_defined_iff (p : ℝ[X]) : Φ p if p ≠ 0 := by
+  intro p
+  wd_unfold
+  refine ⟨fun h => h.1, fun hp => ⟨hp, fun _ => hp, fun _ _ => hp, fun _ _ _ _ _ _ => hp,
+    fun _ x _ => ⟨hp, fun _ => hp, fun y hy => sub_ne_zero.2 (Finset.ne_of_mem_erase hy).symm⟩,
+    fun _ => by positivity⟩⟩
+
 /--
 A predicate that holds if $p(x)$ and $q(x)$ are monic real-rooted polynomials of
 degree $n$, then
@@ -153,6 +179,23 @@ $$\frac{1}{\Phi_n(p\boxplus_n q)} \ge \frac{1}{\Phi_n(p)}+\frac{1}{\Phi_n(q)}?$$
 def FourProp (p q : ℝ[X]) (n : ℕ) : Prop :=
     p.degree = n → p.roots.card = n → q.degree = n  → q.roots.card = n → p.Monic → q.Monic →
     1 / Φ p + 1 / Φ q ≤ 1 / Φ (p (⊞_n) q)
+
+-- `p ⊞_n q` is monic (for `n = 0`, `p = q = 1` and `1 ⊞_0 1 = 1`).
+well_defined_iff (p q : ℝ[X]) (n : ℕ) : FourProp p q n if [] := by
+  intro p q n
+  wd_unfold
+  simp only [iff_true]
+  have hn : (n ! : ℝ) ≠ 0 := by positivity
+  have hp : p.degree = n → p ≠ 0 := fun h h0 => by simp [h0] at h
+  have hq : q.degree = n → q ≠ 0 := fun h h0 => by simp [h0] at h
+  have hpq : p.degree = n → q.degree = n → p.Monic → q.Monic → p (⊞_n) q ≠ 0 := by
+    intro hpd hqd hpm hqm
+    rcases Nat.eq_zero_or_pos n with rfl | hn0
+    · rw [eq_one_of_monic_natDegree_zero hpm (natDegree_eq_of_degree_eq_some hpd),
+        eq_one_of_monic_natDegree_zero hqm (natDegree_eq_of_degree_eq_some hqd)]
+      simp [finiteAdditiveConvolution]
+    · exact (finiteAdditiveConvolution_monic' n p q hn0 hpd hqd hpm hqm).ne_zero
+  and_intros <;> intros <;> simp_all
 
 /--
 Is it true that if $p(x)$ and $q(x)$ are monic real-rooted polynomials of

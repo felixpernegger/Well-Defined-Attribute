@@ -59,7 +59,10 @@ theorem conjecture63 : answer(False) ↔
   sorry
 
 #well_defined_obligations conjecture63
-prove_well_defined conjecture63
+prove_well_defined conjecture63 by
+  all_goals first
+    | (intros; exact ‹G.Connected›.preconnected)
+    | exact ⟨Fintype.card _, by rintro _ ⟨s, -, rfl⟩; exact s.card_le_univ⟩
 
 /-- Every vertex is counted among the vertices at even distance from itself. -/
 @[category test, AMS 5]

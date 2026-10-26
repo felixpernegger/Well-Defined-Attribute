@@ -101,7 +101,8 @@ theorem waldschmidt :
   sorry
 
 #well_defined_obligations waldschmidt
-prove_well_defined waldschmidt
+prove_well_defined waldschmidt by
+  all_goals intro h; norm_cast at h; omega
 
 /--
 Waldschmidt's conjecture is stronger than Mahler's: since $\log n \le n$ for $n \ge 1$,

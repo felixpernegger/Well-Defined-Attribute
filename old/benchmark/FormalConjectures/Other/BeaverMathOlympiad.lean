@@ -113,6 +113,8 @@ theorem beaver_math_olympiad_problem_2_antihydra
     ∀ n, b n ≥ 0 := by
   sorry
 
+-- junk, benign: `3 * a n / 2` truncates for odd `a n`; the docstring defines the map as
+-- `H(n) = ⌊3n / 2⌋`, so the floor is the intended value.
 #well_defined_obligations beaver_math_olympiad_problem_2_antihydra
 prove_well_defined beaver_math_olympiad_problem_2_antihydra
 
@@ -130,6 +132,8 @@ theorem beaver_math_olympiad_problem_2_antihydra.variants.set
       2 * ((Finset.Ico 0 n).filter fun x ↦ Even (a x)).card := by
   sorry
 
+-- junk, benign: `3 * a n / 2` truncates for odd `a n`; the docstring defines the map as
+-- `H(n) = ⌊3n / 2⌋`, so the floor is the intended value.
 #well_defined_obligations beaver_math_olympiad_problem_2_antihydra.variants.set
 prove_well_defined beaver_math_olympiad_problem_2_antihydra.variants.set
 
@@ -160,6 +164,9 @@ theorem beaver_math_olympiad_problem_3
     ¬ (∃ n k, a n = 4 ^ k) := by
   sorry
 
+-- junk, benign: `padicValNat 2 (a n)` needs `a n ≠ 0`, which follows from `a_rec` itself
+-- (`a 0 = 2` and `a (n + 1) ≥ a n + 3`), but the obligation of `a_rec` cannot use `a_rec`;
+-- the junk `padicValNat 2 0 = 0` never occurs.
 #well_defined_obligations beaver_math_olympiad_problem_3
 prove_well_defined beaver_math_olympiad_problem_3
 
@@ -193,6 +200,9 @@ theorem beaver_math_olympiad_problem_4
     ¬ (∃ n, a n % 3 = 1) := by
   sorry
 
+-- junk, benign: `(a n - 2) / 3` truncates (and `a n - 2` at `a n = 1`) only when `a n ≡ 1 (mod 3)`,
+-- outside the two documented rules; the statement asks whether such a term ever occurs, and every
+-- term up to the first one is computed exactly, so the junk afterwards does not matter.
 #well_defined_obligations beaver_math_olympiad_problem_4
 prove_well_defined beaver_math_olympiad_problem_4
 
@@ -265,6 +275,8 @@ theorem beaver_math_olympiad_problem_8 : answer(sorry) ↔
     ∃ i, a i = b i / 2 + 1 := by
   sorry
 
+-- junk, benign: `b n / 2` and `(b n + 1) / 2` truncate (Euclidean division in `ℤ`, the floor for
+-- the divisor `2`); the docstring asks for `⌊b_n / 2⌋` and `⌊(b_n + 1) / 2⌋`, the intended value.
 #well_defined_obligations beaver_math_olympiad_problem_8
 prove_well_defined beaver_math_olympiad_problem_8
 

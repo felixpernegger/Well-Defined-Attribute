@@ -134,7 +134,9 @@ theorem casas_alvero_conjecture (hP' : HasCasasAlveroProp P) :
   sorry
 
 #well_defined_obligations casas_alvero_conjecture
-prove_well_defined casas_alvero_conjecture
+prove_well_defined casas_alvero_conjecture by
+  all_goals wd_split
+  all_goals first | trivial | (apply Polynomial.Monic.ne_zero; assumption)
 
 /--
 The Casas-Alvero conjecture holds for polynomials of prime power degree.
@@ -148,7 +150,9 @@ theorem casas_alvero.prime_power (p k : ℕ) (hp : p.Prime) (hd : P.natDegree = 
   sorry
 
 #well_defined_obligations casas_alvero.prime_power
-prove_well_defined casas_alvero.prime_power
+prove_well_defined casas_alvero.prime_power by
+  all_goals wd_split
+  all_goals first | trivial | (apply Polynomial.Monic.ne_zero; assumption)
 
 /--
 The Casas-Alvero conjecture holds for polynomials of degree `2p^k` where `p` is prime.
@@ -162,7 +166,9 @@ theorem casas_alvero.double_prime_power (p k : ℕ) (hp : p.Prime) (hd : P.natDe
   sorry
 
 #well_defined_obligations casas_alvero.double_prime_power
-prove_well_defined casas_alvero.double_prime_power
+prove_well_defined casas_alvero.double_prime_power by
+  all_goals wd_split
+  all_goals first | trivial | (apply Polynomial.Monic.ne_zero; assumption)
 
 end conjecture
 
@@ -183,6 +189,8 @@ theorem casas_alvero.positive_char_counterexample {p : ℕ} (hp : p.Prime) :
   sorry
 
 #well_defined_obligations casas_alvero.positive_char_counterexample
-prove_well_defined casas_alvero.positive_char_counterexample
+prove_well_defined casas_alvero.positive_char_counterexample by
+  all_goals wd_split
+  all_goals first | trivial | (apply Polynomial.Monic.ne_zero; assumption)
 
 end CasasAlvero

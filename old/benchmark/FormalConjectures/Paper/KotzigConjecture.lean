@@ -59,6 +59,9 @@ theorem kotzig_conjecture {V : Type} [Finite V]
       ⨆ i, T.map (f i) = (⊤ : SimpleGraph (Fin (2 * n + 1))) := by
   sorry
 
+-- junk, benign: `f 0 v + i` in `Fin (2 * n + 1)` wraps around (`↑(f 0 v) + ↑i < 2 * n + 1`
+-- fails), which is the intended "adding `i (mod 2n+1)`" of the docstring; `T.edgeSet` is finite
+-- (`V` is).
 #well_defined_obligations kotzig_conjecture
 prove_well_defined kotzig_conjecture
 

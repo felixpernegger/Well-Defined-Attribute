@@ -61,7 +61,8 @@ theorem conjecture315 (G : SimpleGraph α) [DecidableRel G.Adj] (hG : G.Connecte
   sorry
 
 #well_defined_obligations conjecture315
-prove_well_defined conjecture315
+prove_well_defined conjecture315 by
+  all_goals exact ⟨Fintype.card _, by rintro _ ⟨s, hs⟩; exact hs.card_eq ▸ s.card_le_univ⟩
 
 -- Sanity checks
 

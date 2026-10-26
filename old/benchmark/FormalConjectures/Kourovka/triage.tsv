@@ -1,0 +1,2 @@
+problem	theorem	kind	guarded	asymptotic	verdict	goal
+1_74	kourovka_1_74.variants.tarski_monster	def	true	false	?	IsTarskiMonster.WellDefinedAt G

@@ -59,6 +59,67 @@ noncomputable def C1a : ℝ :=
     C * (∫ x in (- 1 / 4)..(1 / 4), f x) ^ 2
       ≤ sSup {∫ x, f (t - x) * f x | t ∈ Icc (- 1 / 2 : ℝ) (1 / 2)}}
 
+-- Every autoconvolution is integrable and bounded by `‖f‖₂²` (Hölder), `C = 0` qualifies (the
+-- integrals are nonnegative), and the indicator of `[-1/4, 1/4]` bounds every `C` by `2`.
+well_defined_iff : C1a if [] := by
+  refine iff_of_true ?_ trivial
+  wd_unfold
+  have hint : ∀ f : ℝ → ℝ, MemLp f 2 → ∀ t : ℝ, Integrable (fun x ↦ f (t - x) * f x) := by
+    intro f hf t
+    have h1 : MemLp (fun x => f (t - x)) 2 :=
+      hf.comp_measurePreserving (Measure.measurePreserving_sub_left volume t)
+    exact h1.integrable_mul hf (p := 2) (q := 2)
+  refine ⟨fun _ _ _ _ => by norm_num, fun _ _ _ _ => inferInstance, ?_,
+    fun _ _ _ _ _ _ => by norm_num, fun _ _ _ _ _ _ _ => inferInstance, ?_, ?_, ?_, ?_, ?_⟩
+  · intro _ f _ hf
+    exact ((hf.locallyIntegrable (by norm_num)).integrableOn_isCompact
+      isCompact_uIcc).intervalIntegrable
+  · intro _ f _ hf _ t _
+    exact hint f hf t
+  · intro _ f _ _
+    exact ⟨_, 0, by norm_num, rfl⟩
+  · intro _ f hf0 hf
+    refine ⟨(∫ x, f x ^ (2 : ℝ)) ^ (1 / (2 : ℝ)) * (∫ x, f x ^ (2 : ℝ)) ^ (1 / (2 : ℝ)), ?_⟩
+    rintro _ ⟨t, _, rfl⟩
+    have h2 : MemLp f (ENNReal.ofReal 2) := by simpa using hf
+    have h1 : MemLp (fun x => f (t - x)) (ENNReal.ofReal 2) :=
+      h2.comp_measurePreserving (Measure.measurePreserving_sub_left volume t)
+    have := integral_mul_le_Lp_mul_Lq_of_nonneg (μ := volume) Real.HolderConjugate.two_two
+      (Filter.Eventually.of_forall fun x => hf0 (t - x)) (Filter.Eventually.of_forall hf0) h1 h2
+    rwa [integral_sub_left_eq_self (fun x => f x ^ (2 : ℝ)) volume t] at this
+  · refine ⟨0, fun f hf _ => ?_⟩
+    rw [zero_mul]
+    exact Real.sSup_nonneg (by
+      rintro _ ⟨t, _, rfl⟩
+      exact integral_nonneg fun x => mul_nonneg (hf _) (hf _))
+  · refine ⟨2, fun C hC => ?_⟩
+    set g : ℝ → ℝ := (Icc (-1 / 4 : ℝ) (1 / 4)).indicator (fun _ => (1 : ℝ)) with hg
+    have g0 : 0 ≤ g := fun x => Set.indicator_nonneg (fun _ _ => zero_le_one) x
+    have g1 : ∀ x, g x ≤ 1 := fun x => Set.indicator_le_self' (fun _ _ => zero_le_one) x
+    have gL : MemLp g 2 :=
+      memLp_indicator_const 2 measurableSet_Icc 1 (Or.inr measure_Icc_lt_top.ne)
+    have gI : Integrable g :=
+      memLp_one_iff_integrable.1 (memLp_indicator_const 1 measurableSet_Icc 1
+        (Or.inr measure_Icc_lt_top.ne))
+    have hI : ∫ x in (-1 / 4 : ℝ)..(1 / 4), g x = 1 / 2 := by
+      rw [intervalIntegral.integral_of_le (by norm_num),
+        setIntegral_congr_fun measurableSet_Ioc
+          (fun x hx => Set.indicator_of_mem (Ioc_subset_Icc_self hx) _)]
+      simp
+      norm_num
+    have hS : sSup {x | ∃ t ∈ Icc (-1 / 2 : ℝ) (1 / 2), ∫ (x : ℝ), g (t - x) * g x = x} ≤ 1 / 2 :=
+      csSup_le ⟨_, 0, by norm_num, rfl⟩ (by
+        rintro _ ⟨t, _, rfl⟩
+        calc ∫ x, g (t - x) * g x ≤ ∫ x, g x :=
+              integral_mono (hint g gL t) gI (fun x => mul_le_of_le_one_left (g0 x) (g1 (t - x)))
+          _ = 1 / 2 := by
+              rw [hg, integral_indicator_const _ measurableSet_Icc]
+              simp
+              norm_num)
+    have := hC g0 gL
+    rw [hI] at this
+    nlinarith
+
 /-- A lower bound, proven by Matolcsi-Vinuesa in [M2010]. -/
 @[category research solved, AMS 5 11 26]
 theorem c1a_lower_bound : 1.2748 ≤ C1a := by

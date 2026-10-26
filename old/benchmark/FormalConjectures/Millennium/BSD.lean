@@ -97,7 +97,10 @@ theorem exists_isLFunction (E : WeierstrassCurve K) [E.IsElliptic] : ∃ L, IsLF
   sorry
 
 #well_defined_obligations exists_isLFunction
-prove_well_defined exists_isLFunction
+prove_well_defined exists_isLFunction by
+  -- sorry: the Hasse bound `|a_𝔭| ≤ 2 √N𝔭` gives `|a_n| ≤ d(n) √n`, so the L-series of an
+  -- elliptic curve converges absolutely on `Re s > 3/2`.
+  all_goals (wd_unfold; exact ⟨fun _ _ => two_ne_zero, fun _ _ _ => sorry⟩)
 
 /-- **Hasse--Weil conjecture**: the $L$-series of an elliptic curve over a number field has a
 holomorphic continuation to the whole plane. -/
@@ -107,7 +110,10 @@ theorem exists_isHolomorphicLFunction (E : WeierstrassCurve K) [E.IsElliptic] :
   sorry
 
 #well_defined_obligations exists_isHolomorphicLFunction
-prove_well_defined exists_isHolomorphicLFunction
+prove_well_defined exists_isHolomorphicLFunction by
+  -- sorry: the Hasse bound `|a_𝔭| ≤ 2 √N𝔭` gives `|a_n| ≤ d(n) √n`, so the L-series of an
+  -- elliptic curve converges absolutely on `Re s > 3/2`.
+  all_goals (wd_unfold; exact ⟨fun _ _ => two_ne_zero, fun _ _ _ => sorry⟩)
 
 end NumberField
 
@@ -122,7 +128,10 @@ theorem exists_isHolomorphicLFunction_rat : ∃ L, IsHolomorphicLFunction E L :=
   sorry
 
 #well_defined_obligations exists_isHolomorphicLFunction_rat
-prove_well_defined exists_isHolomorphicLFunction_rat
+prove_well_defined exists_isHolomorphicLFunction_rat by
+  -- sorry: the Hasse bound `|a_𝔭| ≤ 2 √N𝔭` gives `|a_n| ≤ d(n) √n`, so the L-series of an
+  -- elliptic curve converges absolutely on `Re s > 3/2`.
+  all_goals (wd_unfold; exact ⟨fun _ _ => two_ne_zero, fun _ _ _ => sorry⟩)
 
 end Rat
 
@@ -145,7 +154,12 @@ theorem weak_birch_swinnerton_dyer_conjecture (K : Type*) [Field K] [NumberField
   sorry
 
 #well_defined_obligations weak_birch_swinnerton_dyer_conjecture
-prove_well_defined weak_birch_swinnerton_dyer_conjecture
+prove_well_defined weak_birch_swinnerton_dyer_conjecture by
+  -- sorry: the Hasse bound `|a_𝔭| ≤ 2 √N𝔭` gives `|a_n| ≤ d(n) √n`, so the L-series of an
+  -- elliptic curve converges absolutely on `Re s > 3/2`.
+  all_goals
+    wd_unfold
+    exact ⟨fun _ _ _ _ => ⟨fun _ _ => two_ne_zero, fun _ _ _ => sorry⟩, fun _ _ _ _ h => h.1 1⟩
 
 /-- The **weak Birch and Swinnerton-Dyer conjecture** over $\mathbb{Q}$, a Clay Millennium Prize
 Problem. -/
@@ -154,6 +168,11 @@ theorem weak_birch_swinnerton_dyer_conjecture_rat : Weak ℚ := by
   sorry
 
 #well_defined_obligations weak_birch_swinnerton_dyer_conjecture_rat
-prove_well_defined weak_birch_swinnerton_dyer_conjecture_rat
+prove_well_defined weak_birch_swinnerton_dyer_conjecture_rat by
+  -- sorry: the Hasse bound `|a_𝔭| ≤ 2 √N𝔭` gives `|a_n| ≤ d(n) √n`, so the L-series of an
+  -- elliptic curve converges absolutely on `Re s > 3/2`.
+  all_goals
+    wd_unfold
+    exact ⟨fun _ _ _ _ => ⟨fun _ _ => two_ne_zero, fun _ _ _ => sorry⟩, fun _ _ _ _ h => h.1 1⟩
 
 end BSD

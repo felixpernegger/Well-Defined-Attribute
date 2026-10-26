@@ -53,7 +53,21 @@ theorem conjecture3 {G : SimpleGraph α} [DecidableRel G.Adj] [Nontrivial α] (h
   sorry
 
 #well_defined_obligations conjecture3
-prove_well_defined conjecture3
+-- An independent set of maximum size dominates.
+prove_well_defined conjecture3 by
+  all_goals first
+    | (classical
+       obtain ⟨D, hD, hmax⟩ := Finset.exists_max_image
+         (Finset.univ.filter fun D : Finset α => G.IsIndepSet (D : Set α)) Finset.card ⟨∅, by simp⟩
+       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hD hmax
+       refine ⟨D, hD, fun v => ?_⟩
+       by_contra hv
+       simp only [not_or, not_exists, not_and] at hv
+       have := hmax (insert v D) (by
+         rw [Finset.coe_insert, isIndepSet_iff, Set.pairwise_insert]
+         exact ⟨hD, fun w hw _ => ⟨hv.2 w hw, fun h => hv.2 w hw h.symm⟩⟩)
+       rw [Finset.card_insert_of_notMem hv.1] at this
+       omega)
 
 -- Sanity checks
 

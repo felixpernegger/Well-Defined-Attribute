@@ -65,7 +65,13 @@ theorem conjecture36 : answer(False) ↔
   sorry
 
 #well_defined_obligations conjecture36
-prove_well_defined conjecture36
+prove_well_defined conjecture36 by
+  all_goals first
+    | infer_instance
+    | exact radius_ne_top_iff.2 ‹_›
+    | exact Nat.cast_ne_zero.2 (Nat.pos_iff_ne_zero.1 ‹_›)
+    | (wd_unfold
+       exact fun _ _ => ⟨‹G.Connected›.preconnected, fun _ _ => connected_iff_ediam_ne_top.1 ‹_›⟩)
 
 -- Sanity checks
 

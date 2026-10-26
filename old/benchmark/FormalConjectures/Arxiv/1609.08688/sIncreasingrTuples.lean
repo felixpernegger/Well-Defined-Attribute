@@ -189,6 +189,45 @@ lemma exists_pair_of_mem_Icc {s : List (Fin 3 → ℕ)} {n : ℕ} (_hn : 2 ≤ n
     Finset.exists_ne_map_eq_of_card_lt_of_maps_to ht_card hf
   exact ⟨i, j, hij, congrArg Prod.fst hfij, congrArg Prod.snd hfij⟩
 
+/-- The lengths in `maximalLength n` are at most `n ^ 2 + 1`: by pigeonhole on the first two
+coordinates for `n ≥ 2`, and since all triples are constant `1` (or there are none) for `n ≤ 1`. -/
+@[category API, AMS 5]
+lemma bddAbove_maximalLength (n : ℕ) :
+    BddAbove { List.length s | (s) (_ : ∀ a ∈ s, Set.range a ⊆ Set.Icc 1 n)
+      (_ : IsIncreasing₂ s) } := by
+  refine ⟨n ^ 2 + 1, ?_⟩
+  rintro _ ⟨s, hs_range, hs_inc, rfl⟩
+  by_cases hn : 2 ≤ n
+  · by_contra hle
+    obtain ⟨i, j, hij, h0, h1⟩ := exists_pair_of_mem_Icc hn hs_range (by omega)
+    have hp : s.Pairwise lt₂ := hs_inc
+    rcases lt_or_gt_of_ne hij with hij | hji
+    · exact (not_lt₂_of_exists 0 1 zero_ne_one h0.ge h1.ge) (List.pairwise_iff_get.1 hp i j hij)
+    · exact (not_lt₂_of_exists 0 1 zero_ne_one h0.le h1.le) (List.pairwise_iff_get.1 hp j i hji)
+  · have := isIncreasing₂_const_length (val := 1) hs_inc fun a ha j => by
+      have := hs_range a ha ⟨j, rfl⟩
+      simp only [Set.mem_Icc] at this
+      omega
+    show s.length ≤ n ^ 2 + 1
+    omega
+
+-- The empty sequence is `2`-increasing, and the lengths are bounded.
+well_defined_iff (n : ℕ) : maximalLength n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨⟨0, [], by simp, isIncreasing₂_nil, rfl⟩, bddAbove_maximalLength n⟩
+
+/-- If `F n = n ^ e` with `n > 1`, then `e ≥ 0`, since `F n ≥ 1`. -/
+@[category API, AMS 5]
+lemma nonneg_of_maximalLength_eq_rpow {n : ℕ} {e : ℝ} (hn : 1 < n)
+    (h : (F n : ℝ) = (n : ℝ) ^ e) : 0 ≤ e := by
+  have h1 : 1 ≤ F n := le_csSup (bddAbove_maximalLength n)
+    ⟨[fun _ => 1], by simp; omega, isIncreasing₂_singleton _, rfl⟩
+  have : (1 : ℝ) ≤ n ^ e := by rw [← h]; exact_mod_cast h1
+  by_contra! he
+  linarith [Real.rpow_lt_one_of_one_lt_of_neg (by exact_mod_cast hn : (1 : ℝ) < n) he]
+
 /--
 For all $n$ we have $F(n) \leq n^2$.
 
@@ -253,7 +292,8 @@ theorem maximalLength_le_isBigO : ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
   sorry
 
 #well_defined_obligations maximalLength_le_isBigO
-prove_well_defined maximalLength_le_isBigO
+prove_well_defined maximalLength_le_isBigO by
+  all_goals positivity
 
 /-- We define the product of two triples $(a, b, c)$ and $(d, e, f)$ by
 $((a, d), (b, e), (c, f))$, where the pairs are ordered lexicographically. -/
@@ -292,7 +332,10 @@ ordering the pairs lexicographically. -/
 @[category test, AMS 5]
 theorem isIncreasing₂_sequenceProduct_example :
     IsIncreasing₂ ([![1, 1, 1], ![2, 2, 2]] ⊗₂ [![1, 1, 1], ![2, 2, 2]]) := by
-  unfold IsIncreasing₂ sequenceProduct tripleProduct lt₂
+  -- tool: `unfold` fails on the unapplied `tripleProduct` and `lt₂` once they carry
+  -- `@[well_defined for body]`; `delta` works, and `decide` unfolds `tripleProduct` anyway.
+  unfold IsIncreasing₂ sequenceProduct
+  delta lt₂
   decide
 
 /-- Suppose that for some $n$ we have $F(n) = n ^ {\alpha}$. Then there are arbitrarily
@@ -303,7 +346,11 @@ theorem maximalLength_pow {n : ℕ} {e : ℝ} (hn : 1 < n) (h : F n = (n : ℝ) 
   sorry
 
 #well_defined_obligations maximalLength_pow
-prove_well_defined maximalLength_pow
+prove_well_defined maximalLength_pow by
+  all_goals intro h0
+  all_goals first
+    | exact absurd (by exact_mod_cast h0 : n = 0) (by omega)
+    | exact nonneg_of_maximalLength_eq_rpow ‹_› ‹_›
 
 /-- Moreover, for every $\beta < \alpha$ and all sufficiently large $m$ we have
 $F(m) \geq m^{\beta}$. -/
@@ -313,8 +360,14 @@ theorem maximalLength_pow_eventually {n : ℕ} {e : ℝ} (hn : 1 < n) (h : F n =
     ∀ᶠ m : ℕ in Filter.atTop, (m : ℝ) ^ b ≤ F m := by
   sorry
 
+-- junk, benign: `m ^ b` at `m = 0` with a possibly negative `b < e` (`0 ^ b = 0`), invisible to
+-- `∀ᶠ m in atTop`.
 #well_defined_obligations maximalLength_pow_eventually
-prove_well_defined maximalLength_pow_eventually
+prove_well_defined maximalLength_pow_eventually by
+  all_goals intro h0
+  all_goals try first
+    | exact absurd (by exact_mod_cast h0 : n = 0) (by omega)
+    | exact nonneg_of_maximalLength_eq_rpow ‹_› ‹_›
 
 /-- $F(n) \leq n^{3/2}$. -/
 @[category research open, AMS 5]

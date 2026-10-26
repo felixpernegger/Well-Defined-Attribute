@@ -91,12 +91,16 @@ noncomputable def mzvSpanOfWeight (n : ℕ) : Submodule ℚ ℝ :=
 The conjectured Zagier dimension sequence $d_n$, defined by $d_0 = 1$, $d_1 = 0$, $d_2 = 1$,
 and $d_n = d_{n-2} + d_{n-3}$ for $n \geq 3$.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def zagierDim : ℕ → ℕ
   | 0 => 1
   | 1 => 0
   | 2 => 1
   | (n + 3) => zagierDim (n + 1) + zagierDim n
+
+#well_defined_obligations zagierDim
+prove_well_defined zagierDim
 
 /--
 **Zagier's conjecture**
@@ -110,6 +114,10 @@ theorem zagier_conjecture :
     answer(sorry) ↔ ∀ n : ℕ, Module.finrank ℚ (mzvSpanOfWeight n) = zagierDim n := by
   sorry
 
+-- junk, benign: `mzvSetOfWeight n` is the image of `multiZeta` (a function argument, so it must be
+-- defined everywhere), but `multiZeta s` diverges for non-admissible `s` (`[1]`: harmonic series,
+-- junk `0`); the image only uses admissible indices, where the series converge. `finrank` is that
+-- of the span of finitely many values (finitely many admissible indices of weight `n`).
 #well_defined_obligations zagier_conjecture
 prove_well_defined zagier_conjecture
 
@@ -123,6 +131,10 @@ theorem zagier_upper_bound :
     ∀ n : ℕ, Module.finrank ℚ (mzvSpanOfWeight n) ≤ zagierDim n := by
   sorry
 
+-- junk, benign: `mzvSetOfWeight n` is the image of `multiZeta` (a function argument, so it must be
+-- defined everywhere), but `multiZeta s` diverges for non-admissible `s` (`[1]`: harmonic series,
+-- junk `0`); the image only uses admissible indices, where the series converge. `finrank` is that
+-- of the span of finitely many values (finitely many admissible indices of weight `n`).
 #well_defined_obligations zagier_upper_bound
 prove_well_defined zagier_upper_bound
 

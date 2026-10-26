@@ -66,8 +66,24 @@ theorem independentDominationEven (hIso : 0 < G.minDegree) (hEven : Even G.maxDe
     (D + 2)^2 * i ≤ (D^2 + 4) * n := by
   sorry
 
+-- junk, self-refuting: `G.minDegree` is `0` without vertices, which falsifies
+-- `hIso : 0 < G.minDegree`.
+-- (`indepDominationNumber` is well defined: a maximal independent set dominates.)
 #well_defined_obligations independentDominationEven
-prove_well_defined independentDominationEven
+prove_well_defined independentDominationEven by
+  all_goals try (
+    classical
+    obtain ⟨D, hD, hmax⟩ := Finset.exists_max_image
+      (Finset.univ.filter fun s : Finset V => G.IsIndepSet (s : Set V)) Finset.card ⟨∅, by simp⟩
+    refine ⟨D, (Finset.mem_filter.1 hD).2, fun v => ?_⟩
+    by_contra h
+    push Not at h
+    have hind : G.IsIndepSet ((insert v D : Finset V) : Set V) := by
+      rw [Finset.coe_insert, SimpleGraph.IsIndepSet, Set.pairwise_insert]
+      exact ⟨(Finset.mem_filter.1 hD).2, fun w hw _ => ⟨h.2 w hw, fun hwv => h.2 w hw hwv.symm⟩⟩
+    have := hmax (insert v D) (Finset.mem_filter.2 ⟨Finset.mem_univ _, hind⟩)
+    rw [Finset.card_insert_of_notMem (by simpa using h.1)] at this
+    omega)
 
 /--
 **Conjecture 1.6 (Odd case).**
@@ -85,7 +101,23 @@ theorem independentDominationOdd (hIso : 0 < G.minDegree) (hOdd : Odd G.maxDegre
     (D + 1) * (D + 3) * i ≤ (D^2 + 3) * n := by
   sorry
 
+-- junk, self-refuting: `G.minDegree` is `0` without vertices, which falsifies
+-- `hIso : 0 < G.minDegree`.
+-- (`indepDominationNumber` is well defined: a maximal independent set dominates.)
 #well_defined_obligations independentDominationOdd
-prove_well_defined independentDominationOdd
+prove_well_defined independentDominationOdd by
+  all_goals try (
+    classical
+    obtain ⟨D, hD, hmax⟩ := Finset.exists_max_image
+      (Finset.univ.filter fun s : Finset V => G.IsIndepSet (s : Set V)) Finset.card ⟨∅, by simp⟩
+    refine ⟨D, (Finset.mem_filter.1 hD).2, fun v => ?_⟩
+    by_contra h
+    push Not at h
+    have hind : G.IsIndepSet ((insert v D : Finset V) : Set V) := by
+      rw [Finset.coe_insert, SimpleGraph.IsIndepSet, Set.pairwise_insert]
+      exact ⟨(Finset.mem_filter.1 hD).2, fun w hw _ => ⟨h.2 w hw, fun hwv => h.2 w hw hwv.symm⟩⟩
+    have := hmax (insert v D) (Finset.mem_filter.2 ⟨Finset.mem_univ _, hind⟩)
+    rw [Finset.card_insert_of_notMem (by simpa using h.1)] at this
+    omega)
 
 end Arxiv.«2107.00295»

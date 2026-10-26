@@ -199,6 +199,10 @@ theorem conjecture65 : answer(False) ↔
     exact (by omega : ¬(16 : ℕ) ≤ Counterexample.graph.largestInducedForestSize)
       (by exact_mod_cast hc)
 
+-- junk, benign: `distMin G A` and `distMin G M` need two minimum-/maximum-degree vertices; with a
+-- unique one they are `0`, as documented ("Returns `0` when `S` contains fewer than two
+-- vertices"). That only lowers the conjectured bound, so it adds no counterexample to
+-- `answer(False)` (the counterexample has two of each). The other obligations hold.
 #well_defined_obligations conjecture65
 prove_well_defined conjecture65
 

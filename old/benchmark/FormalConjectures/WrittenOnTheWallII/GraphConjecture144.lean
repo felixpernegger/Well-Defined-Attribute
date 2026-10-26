@@ -77,6 +77,9 @@ theorem conjecture144 (G : SimpleGraph α) (h : G.Connected) :
     (G.girth : ℝ) - 1 + (ecc G G.center : ℝ) ≤ (largestInducedTreeSize G : ℝ) := by
   sorry
 
+-- junk, benign: `G.girth` is the junk `0` for acyclic `G` (trees), as the docstring states ("0 if
+-- acyclic"); the bound then reads `ecc(Centers) - 1 ≤ tree(G) = n`. The other obligations (the
+-- centre is nonempty, `Finite α`) hold.
 #well_defined_obligations conjecture144
 prove_well_defined conjecture144
 

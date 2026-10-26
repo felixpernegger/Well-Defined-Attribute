@@ -61,7 +61,10 @@ theorem conjecture59 : answer(False) ↔
   sorry
 
 #well_defined_obligations conjecture59
-prove_well_defined conjecture59
+prove_well_defined conjecture59 by
+  all_goals first
+    | exact ⟨Fintype.card _, by rintro _ ⟨s, -, rfl⟩; exact s.card_le_univ⟩
+    | (unfold b; positivity)
 
 -- Sanity checks
 

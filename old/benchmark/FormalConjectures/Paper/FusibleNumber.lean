@@ -83,6 +83,7 @@ theorem conj_7_1 (x y q : ℚ) (n : ℕ) (fus_x : IsFusible x) (fus_y : IsFusibl
   sorry
 
 #well_defined_obligations conj_7_1
-prove_well_defined conj_7_1
+prove_well_defined conj_7_1 by
+  all_goals positivity
 
 end FusibleNumber

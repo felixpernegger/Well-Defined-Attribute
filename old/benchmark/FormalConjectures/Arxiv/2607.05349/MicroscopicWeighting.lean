@@ -162,6 +162,9 @@ theorem microscopic_weighting_iff_finite_concentration :
       HasMicroscopicWeighting X ↔ HasFiniteConcentration (distanceMatrix X) := by
   sorry
 
+-- junk, benign: `weighting X t` inverts `Z t`, singular at `t = 0` (all ones) and at isolated
+-- zeros of the entire function `det (Z t) → 1`; `Tendsto … (𝓝[>] 0)` only sees small `t > 0`,
+-- where `Z t` is invertible.
 #well_defined_obligations microscopic_weighting_iff_finite_concentration
 prove_well_defined microscopic_weighting_iff_finite_concentration
 
@@ -174,6 +177,9 @@ theorem hasFiniteConcentration_of_hasMicroscopicWeighting
     (h : HasMicroscopicWeighting X) : HasFiniteConcentration (distanceMatrix X) := by
   sorry
 
+-- junk, benign: `weighting X t` inverts `Z t`, singular at `t = 0` (all ones) and at isolated
+-- zeros of the entire function `det (Z t) → 1`; `Tendsto … (𝓝[>] 0)` only sees small `t > 0`,
+-- where `Z t` is invertible.
 #well_defined_obligations hasFiniteConcentration_of_hasMicroscopicWeighting
 prove_well_defined hasFiniteConcentration_of_hasMicroscopicWeighting
 
@@ -186,6 +192,9 @@ theorem hasMicroscopicWeighting_iff_of_isUnit (h : IsUnit (distanceMatrix X).det
     HasMicroscopicWeighting X ↔ HasFiniteConcentration (distanceMatrix X) := by
   sorry
 
+-- junk, benign: `weighting X t` inverts `Z t`, singular at `t = 0` (all ones) and at isolated
+-- zeros of the entire function `det (Z t) → 1`; `Tendsto … (𝓝[>] 0)` only sees small `t > 0`,
+-- where `Z t` is invertible.
 #well_defined_obligations hasMicroscopicWeighting_iff_of_isUnit
 prove_well_defined hasMicroscopicWeighting_iff_of_isUnit
 

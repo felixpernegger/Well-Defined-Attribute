@@ -56,6 +56,11 @@ For $S \subseteq \{0, \ldots, n-1\}$, its probability is $p^{|S|} (1-p)^{n - |S|
 noncomputable def μ {n : ℕ} (p : ℝ) (S : Finset (Fin n)) : ℝ :=
   p ^ #S * (1 - p) ^ (n - #S)
 
+-- `#S ≤ n`: `S` is a subset of `Fin n`.
+well_defined_iff {n : ℕ} (p : ℝ) (S : Finset (Fin n)) : μ p S if [] := by
+  intro n p S; wd_unfold; simp only [iff_true]
+  exact S.card_le_univ.trans_eq (Fintype.card_fin n)
+
 /-- For $p = 1/2$, the $p$-biased measure is the uniform distribution:
 $\mu_{1/2}(S) = (1/2)^n$ for every $S \subseteq [n]$. -/
 @[category test, AMS 5]
@@ -195,6 +200,10 @@ theorem mathoverflow_10799 : answer(False) ↔
     ∃ p, s ≤ p ∧ p ≤ t ∧ IsOptimal p F := by
   sorry
 
+-- junk, benign: `IsOptimal p F` takes `logb p (μFamily p F)`, junk at `F = ∅` (a monotone family):
+-- `logb p 0 = 0`, so `IsOptimal p ∅` reads `0 ≤ 0`, as with the intended `0 · log (1/0) = 0`
+-- (by continuity). `0 < ↑n` for `log n` holds (`2 ≤ n`); the variants with `μ_t(F) = 1/2`
+-- (`F ≠ ∅`) are certified below.
 #well_defined_obligations mathoverflow_10799
 prove_well_defined mathoverflow_10799
 
@@ -223,7 +232,24 @@ theorem mathoverflow_10799.variants.kahn_kalai_conjecture_7 : answer(False) ↔
   sorry
 
 #well_defined_obligations mathoverflow_10799.variants.kahn_kalai_conjecture_7
-prove_well_defined mathoverflow_10799.variants.kahn_kalai_conjecture_7
+prove_well_defined mathoverflow_10799.variants.kahn_kalai_conjecture_7 by
+  all_goals wd_split
+  all_goals first
+    | trivial
+    | exact Nat.cast_pos.2 (by omega)
+    | (have hp : 0 < p := by linarith
+       have hp1 : p < 1 := by linarith
+       first
+         | exact hp.ne'
+         | exact hp1.ne
+         | exact hp
+         | exact one_div_pos.2 hp
+         | (unfold μFamily
+            apply Finset.sum_pos _ (Finset.nonempty_iff_ne_empty.2 (by
+                rintro rfl; norm_num [μFamily] at ‹μFamily t ∅ = 1 / 2›))
+            intro S _
+            have : 0 < 1 - p := by linarith
+            unfold μ; positivity))
 
 /--
 Weaker version proven by Kahn–Kalai (2006): for every fixed $\varepsilon > 0$ there is a constant
@@ -240,7 +266,26 @@ theorem mathoverflow_10799.variants.weak_kahn_kalai :
   sorry
 
 #well_defined_obligations mathoverflow_10799.variants.weak_kahn_kalai
-prove_well_defined mathoverflow_10799.variants.weak_kahn_kalai
+prove_well_defined mathoverflow_10799.variants.weak_kahn_kalai by
+  all_goals wd_split
+  all_goals first
+    | trivial
+    | exact absurd ‹(n : ℝ) = 0› (Nat.cast_pos.2 (lt_of_lt_of_le two_pos ‹2 ≤ n›)).ne'
+    | (have hn : (0 : ℝ) < n := Nat.cast_pos.2 (lt_of_lt_of_le two_pos ‹2 ≤ n›)
+       have hp : 0 < p :=
+         lt_of_lt_of_le (mul_pos (Real.rpow_pos_of_pos hn (-ε)) ‹0 < t›) ‹(n : ℝ) ^ (-ε) * t ≤ p›
+       have hp1 : p < 1 := lt_of_le_of_lt ‹p ≤ t› ‹t < 1›
+       first
+         | exact hp.ne'
+         | exact hp1.ne
+         | exact hp
+         | exact one_div_pos.2 hp
+         | (unfold μFamily
+            apply Finset.sum_pos _ (Finset.nonempty_iff_ne_empty.2 (by
+                rintro rfl; norm_num [μFamily] at ‹μFamily t ∅ = 1 / 2›))
+            intro S _
+            have : 0 < 1 - p := by linarith
+            unfold μ; positivity))
 
 /--
 Now a famous isoperimetric relation asserts that
@@ -260,6 +305,8 @@ theorem discrete_isoperimetric_inequality (n : ℕ) (p : ℝ) (hp : 0 < p) (hp' 
     edgeBoundary n p F ≥ m * Real.logb p m / p := by
   sorry
 
+-- junk, benign: `logb p (μFamily p F)` at `F = ∅`: `logb p 0 = 0`, and the inequality reads
+-- `0 ≥ 0`, as with the intended convention `0 · log 0 = 0`; for `F ≠ ∅`, `μ_p(F) > 0`.
 #well_defined_obligations discrete_isoperimetric_inequality
 prove_well_defined discrete_isoperimetric_inequality
 

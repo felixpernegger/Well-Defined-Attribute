@@ -49,6 +49,7 @@ theorem conjecture6 (G : SimpleGraph α) [DecidableRel G.Adj] (h_conn : G.Connec
   sorry
 
 #well_defined_obligations conjecture6
-prove_well_defined conjecture6
+prove_well_defined conjecture6 by
+  all_goals exact ⟨Fintype.card _, by rintro _ ⟨s, hs⟩; exact hs.card_eq ▸ s.card_le_univ⟩
 
 end WrittenOnTheWallII.GraphConjecture6

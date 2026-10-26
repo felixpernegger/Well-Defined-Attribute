@@ -60,6 +60,7 @@ theorem borwein_sine_series :
   sorry
 
 #well_defined_obligations borwein_sine_series
-prove_well_defined borwein_sine_series
+prove_well_defined borwein_sine_series by
+  all_goals positivity
 
 end BorweinSineSeries

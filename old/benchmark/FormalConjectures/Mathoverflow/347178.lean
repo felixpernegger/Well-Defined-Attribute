@@ -53,7 +53,8 @@ theorem mathoverflow_347178 :
   sorry
 
 #well_defined_obligations mathoverflow_347178
-prove_well_defined mathoverflow_347178
+prove_well_defined mathoverflow_347178 by
+  all_goals exact ContDiff.differentiable_one ‹ContDiff ℝ 1 _› _
 
 /--
 Let $f : \mathbb R^n \to \mathbb R,  n \geq 2$ be a $C^1$ function. Is the boundedness of
@@ -70,7 +71,8 @@ theorem mathoverflow_347178.variants.bounded_iff :
   sorry
 
 #well_defined_obligations mathoverflow_347178.variants.bounded_iff
-prove_well_defined mathoverflow_347178.variants.bounded_iff
+prove_well_defined mathoverflow_347178.variants.bounded_iff by
+  all_goals exact ContDiff.differentiable_one ‹ContDiff ℝ 1 _› _
 
 /--
 Let $f : \mathbb R^n \to \mathbb R,  n \geq 2$ be a $C^1$ function. Does the equality
@@ -85,6 +87,9 @@ theorem mathoverflow_347178.variants.bounded_only :
   sorry
 
 #well_defined_obligations mathoverflow_347178.variants.bounded_only
-prove_well_defined mathoverflow_347178.variants.bounded_only
+prove_well_defined mathoverflow_347178.variants.bounded_only by
+  all_goals first
+    | exact ContDiff.differentiable_one ‹ContDiff ℝ 1 _› _
+    | exact ⟨0⟩
 
 end Mathoverflow347178

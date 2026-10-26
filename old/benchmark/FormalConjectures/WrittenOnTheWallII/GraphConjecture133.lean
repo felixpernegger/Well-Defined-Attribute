@@ -60,7 +60,10 @@ theorem conjecture133 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected
   sorry
 
 #well_defined_obligations conjecture133
-prove_well_defined conjecture133
+prove_well_defined conjecture133 by
+  all_goals first
+    | infer_instance
+    | exact radius_ne_top_iff.2 ‹_›
 
 -- Sanity checks
 

@@ -58,6 +58,7 @@ theorem ringel_conjecture {V : Type} [Finite V]
   sorry
 
 #well_defined_obligations ringel_conjecture
-prove_well_defined ringel_conjecture
+prove_well_defined ringel_conjecture by
+  all_goals exact Set.toFinite _
 
 end RingelConjecture

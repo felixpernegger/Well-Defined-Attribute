@@ -106,10 +106,16 @@ theorem boshernitzan (r : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hunb : ¬ BddAbove
 prove_well_defined boshernitzan
 
 /-- The sequence defined by $m_0 = 2$ and $m_{n+1} = \lceil m_n (1 + 1/\log n) \rceil$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 noncomputable def mSeq : ℕ → ℕ
   | 0 => 2
   | (n + 1) => ⌈(mSeq n : ℝ) * (1 + 1 / Real.log n)⌉₊
+
+-- junk, benign: `log 0` and `1 / log n` at `n = 0, 1` (`log 0 = log 1 = 0`), where the book's
+-- recursion divides by zero too; the junk gives `m₁ = m₂ = 2`. `mSeq` only appears in test lemmas.
+#well_defined_obligations mSeq
+prove_well_defined mSeq
 
 /-- The sequence $m$ eventually grows at least geometrically with a logarithmic correction. -/
 @[well_defined for body]
@@ -162,6 +168,8 @@ theorem problem_10_6_variant_1 :
       Dense (Set.range fun n => (↑(ξ * m n) : AddCircle (1 : ℝ))) := by
   sorry
 
+-- junk, benign: `c / log n` at `n = 0, 1` and `m (n + 1) / m n` at `m 0 = 0` (`n = 0`), in
+-- `IsGenuinelySublacunary`, under `∀ᶠ n in atTop`.
 #well_defined_obligations problem_10_6_variant_1
 prove_well_defined problem_10_6_variant_1
 

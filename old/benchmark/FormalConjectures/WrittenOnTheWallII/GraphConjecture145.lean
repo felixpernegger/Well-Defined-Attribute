@@ -68,6 +68,13 @@ number `indepNeighborsCard G v`. This equals $\mathrm{lMin}$ from DeLaVina's not
 noncomputable def localIndependenceMin (G : SimpleGraph α) : ℕ :=
   Finset.univ.inf' Finset.univ_nonempty (indepNeighborsCard G)
 
+-- Every neighbourhood is finite.
+well_defined_iff (G : SimpleGraph α) : localIndependenceMin G if [] := by
+  intros
+  wd_unfold
+  simp only [iff_true]
+  exact fun _ => Set.toFinite _
+
 /--
 WOWII [Conjecture 145](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
 
@@ -99,7 +106,10 @@ theorem conjecture145 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected
   sorry
 
 #well_defined_obligations conjecture145
-prove_well_defined conjecture145
+prove_well_defined conjecture145 by
+  all_goals first
+    | infer_instance
+    | exact exists_eccent_eq_ediam_of_finite
 
 -- Sanity checks
 

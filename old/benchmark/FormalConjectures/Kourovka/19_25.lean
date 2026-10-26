@@ -52,6 +52,7 @@ theorem kourovka_19_25 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations kourovka_19_25
-prove_well_defined kourovka_19_25
+prove_well_defined kourovka_19_25 by
+  all_goals (intros; exact isOfFinOrder_of_finite _)
 
 end Kourovka.«19.25»

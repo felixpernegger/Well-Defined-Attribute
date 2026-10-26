@@ -45,6 +45,7 @@ theorem kourovka_20_76 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations kourovka_20_76
-prove_well_defined kourovka_20_76
+prove_well_defined kourovka_20_76 by
+  all_goals infer_instance
 
 end Kourovka.«20.76»

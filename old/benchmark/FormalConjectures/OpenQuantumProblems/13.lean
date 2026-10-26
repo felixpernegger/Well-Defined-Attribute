@@ -148,6 +148,13 @@ unitary has squared norm $1 / d$. -/
 def IsUnbiased {d : ℕ} (U V : UMat d) : Prop :=
   ∀ i j : Fin d, ‖relativeUnitary U V i j‖ ^ (2 : ℕ) = (d : ℝ)⁻¹
 
+-- `(d : ℝ)⁻¹` is only used under `i : Fin d`, so `d ≠ 0`.
+well_defined_iff {d : ℕ} (U V : UMat d) : IsUnbiased U V if [] := by
+  intros
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨fun _ _ => Complex.normSq_nonneg _, fun i _ => Nat.cast_ne_zero.2 i.pos.ne'⟩
+
 /-- Mutual unbiasedness is symmetric. -/
 @[category API, AMS 5 15 81 94]
 lemma IsUnbiased.symm {d : ℕ} {U V : UMat d} (hUV : IsUnbiased U V) :

@@ -72,6 +72,24 @@ theorem conjecture58 : answer(False) ↔
   sorry
 
 #well_defined_obligations conjecture58
-prove_well_defined conjecture58
+-- `l_avg G ≥ 1`: every vertex of a connected nontrivial graph has a neighbour, which is an
+-- independent set of its neighbourhood.
+prove_well_defined conjecture58 by
+  all_goals first
+    | infer_instance
+    | exact ⟨Fintype.card _, by rintro _ ⟨s, -, rfl⟩; exact s.card_le_univ⟩
+    | (apply ne_of_gt
+       unfold l_avg averageIndepNeighbors
+       apply div_pos _ (by exact_mod_cast Fintype.card_pos)
+       obtain ⟨v⟩ := ‹G.Connected›.nonempty
+       refine lt_of_lt_of_le ?_ (Finset.single_le_sum
+         (fun _ _ => by unfold indepNeighbors; positivity) (Finset.mem_univ v))
+       obtain ⟨w, hw⟩ := (G.degree_pos_iff_exists_adj v).1
+         (‹G.Connected›.preconnected.degree_pos_of_nontrivial v)
+       have := IsIndepSet.card_le_indepNum (G := G.induce (G.neighborSet v)) (t := {⟨w, hw⟩})
+         (by simp [isIndepSet_iff])
+       unfold indepNeighbors indepNeighborsCard
+       simp at this
+       exact_mod_cast this)
 
 end WrittenOnTheWallII.GraphConjecture58

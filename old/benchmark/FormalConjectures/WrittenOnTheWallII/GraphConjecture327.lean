@@ -79,7 +79,22 @@ theorem conjecture327 : answer(False) ↔
   sorry
 
 #well_defined_obligations conjecture327
-prove_well_defined conjecture327
+-- `univ` dominates, and an independent set of maximum size dominates.
+prove_well_defined conjecture327 by
+  all_goals first
+    | exact ⟨Finset.univ, fun v => Or.inl (by simp)⟩
+    | (classical
+       obtain ⟨D, hD, hmax⟩ := Finset.exists_max_image
+         (Finset.univ.filter fun D : Finset V => G.IsIndepSet (D : Set V)) Finset.card ⟨∅, by simp⟩
+       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hD hmax
+       refine ⟨D, hD, fun v => ?_⟩
+       by_contra hv
+       simp only [not_or, not_exists, not_and] at hv
+       have := hmax (insert v D) (by
+         rw [Finset.coe_insert, isIndepSet_iff, Set.pairwise_insert]
+         exact ⟨hD, fun w hw _ => ⟨hv.2 w hw, fun h => hv.2 w hw h.symm⟩⟩)
+       rw [Finset.card_insert_of_notMem hv.1] at this
+       omega)
 
 -- Sanity checks
 

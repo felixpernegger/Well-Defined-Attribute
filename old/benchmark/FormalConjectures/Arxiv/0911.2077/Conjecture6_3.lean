@@ -67,6 +67,12 @@ theorem arxiv.id0911_2077.conjecture6_3
   sorry
 
 #well_defined_obligations arxiv.id0911_2077.conjecture6_3
-prove_well_defined arxiv.id0911_2077.conjecture6_3
+prove_well_defined arxiv.id0911_2077.conjecture6_3 by
+  all_goals try obtain ⟨h0, h1⟩ := Set.mem_Ioo.1 h_p
+  all_goals first
+    | infer_instance
+    | nlinarith
+    | (rw [h_σ]; exact (Real.sqrt_pos.2 (by nlinarith)).ne')
+    | apply MeasureTheory.measure_ne_top
 
 end Arxiv.«0911.2077»

@@ -49,6 +49,8 @@ theorem problem_10_7 : answer(sorry) ↔
       ∃ c : ℝ, ∀ n : ℕ, 1 ≤ n → Int.fract (α ^ n) ∈ Set.Icc c (c + ε / α) := by
   sorry
 
+-- junk, benign: `ε / α` at `α = 0` (`0` is not Pisot, and `{0 ^ n} = 0 ∈ [0, 0]`); it only
+-- serves `M < 0`, and every `M ≥ 0` asks for an `α > M ≥ 0` anyway.
 #well_defined_obligations problem_10_7
 prove_well_defined problem_10_7
 

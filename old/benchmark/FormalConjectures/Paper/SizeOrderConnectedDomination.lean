@@ -66,6 +66,9 @@ theorem mukwembi_theorem_2_1 : answer(False) ↔
   sorry
 
 #well_defined_obligations mukwembi_theorem_2_1
-prove_well_defined mukwembi_theorem_2_1
+prove_well_defined mukwembi_theorem_2_1 by
+  -- `univ` is a connected dominating set of a connected graph.
+  all_goals refine ⟨Finset.univ, fun v => Or.inl (by simp), ?_⟩
+  all_goals rw [Finset.coe_univ]; exact (SimpleGraph.induceUnivIso _).connected_iff.2 ‹_›
 
 end SizeOrderConnectedDomination

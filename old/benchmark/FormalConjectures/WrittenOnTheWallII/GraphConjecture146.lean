@@ -89,7 +89,14 @@ theorem conjecture146 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected
   sorry
 
 #well_defined_obligations conjecture146
-prove_well_defined conjecture146
+-- `G ≤ graphSquare G`, so the square of a connected graph is connected and has finite radius.
+prove_well_defined conjecture146 by
+  all_goals first
+    | infer_instance
+    | exact exists_eccent_eq_ediam_of_finite
+    | (wd_unfold
+       refine ⟨inferInstance, radius_ne_top_iff.2 (‹G.Connected›.mono fun u v huv => ⟨huv.ne, ?_⟩)⟩
+       simp [edist_eq_one_iff_adj.2 huv])
 
 -- Sanity checks
 

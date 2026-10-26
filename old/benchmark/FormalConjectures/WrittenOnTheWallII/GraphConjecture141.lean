@@ -53,6 +53,9 @@ theorem conjecture141 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected
     (largestInducedTreeSize G : ℤ) := by
   sorry
 
+-- junk, benign: `G.girth` is the junk `0` for acyclic `G` (trees), as the docstring states ("0 if
+-- acyclic"); the bound then reads `max_v l(v) - 1 ≤ tree(G) = n`. `girth / 2` truncates, which is
+-- the docstring's `⌊girth(G) / 2⌋`. The other obligations (finite neighbourhoods, `Finite α`) hold.
 #well_defined_obligations conjecture141
 prove_well_defined conjecture141
 

@@ -113,6 +113,20 @@ theorem conjecture103 : answer(False) ↔
   norm_num [hfloor] at hbad
 
 #well_defined_obligations conjecture103
-prove_well_defined conjecture103
+-- `0 < averageEccentricity G` (for `log`): every eccentricity of a connected nontrivial graph is
+-- finite and nonzero.
+prove_well_defined conjecture103 by
+  all_goals first
+    | exact ⟨Fintype.card _, by rintro _ ⟨s, hs⟩; exact hs.card_eq ▸ s.card_le_univ⟩
+    | exact ⟨Fintype.card _, by rintro _ ⟨s, -, rfl⟩; exact s.card_le_univ⟩
+    | (unfold averageEccentricity
+       apply div_pos _ (by exact_mod_cast Fintype.card_pos)
+       obtain ⟨v⟩ := ‹G.Connected›.nonempty
+       have h1 := G.eccent_ne_zero v
+       have h2 := ne_top_of_le_ne_top (connected_iff_ediam_ne_top.1 ‹_›)
+         (G.eccent_le_ediam (u := v))
+       have h3 := Finset.single_le_sum (f := fun v => (G.eccent v).toNat)
+         (fun _ _ => Nat.zero_le _) (Finset.mem_univ v)
+       exact_mod_cast (ENat.toNat_pos h1 h2).trans_le h3)
 
 end WrittenOnTheWallII.GraphConjecture103

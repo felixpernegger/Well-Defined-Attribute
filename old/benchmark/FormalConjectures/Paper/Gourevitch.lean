@@ -49,6 +49,27 @@ theorem gourevitch_series_identity :
   sorry
 
 #well_defined_obligations gourevitch_series_identity
-prove_well_defined gourevitch_series_identity
+prove_well_defined gourevitch_series_identity by
+  -- Summable: `centralBinom n ≤ 4 ^ n`, so the terms are at most a cubic times `(1 / 64) ^ n`.
+  all_goals first
+    | positivity
+    | (have hr : ‖(1 / 64 : ℝ)‖ < 1 := by norm_num
+       have hs := (((summable_pow_mul_geometric_of_norm_lt_one 0 hr).add
+         ((summable_pow_mul_geometric_of_norm_lt_one 1 hr).mul_left 14)).add
+         ((summable_pow_mul_geometric_of_norm_lt_one 2 hr).mul_left 76)).add
+         ((summable_pow_mul_geometric_of_norm_lt_one 3 hr).mul_left 168)
+       refine Summable.of_nonneg_of_le (fun n => by positivity) (fun n => ?_) hs
+       have hc : (Nat.centralBinom n : ℝ) ^ 7 ≤ ((4 : ℝ) ^ 7) ^ n := by
+         rw [← pow_mul, mul_comm, pow_mul]
+         gcongr
+         exact_mod_cast Nat.centralBinom_le_four_pow n
+       have h2 : (2 : ℝ) ^ (20 * n) = (2 ^ 20) ^ n := pow_mul _ _ _
+       have h64 : ((4 : ℝ) ^ 7) ^ n / (2 ^ 20) ^ n = (1 / 64) ^ n := by
+         rw [← div_pow]; norm_num
+       set P : ℝ := 1 + 14 * (n : ℝ) + 76 * ↑n ^ 2 + 168 * ↑n ^ 3 with hP
+       calc P / 2 ^ (20 * n) * ↑n.centralBinom ^ 7
+           = P * (↑n.centralBinom ^ 7 / (2 ^ 20) ^ n) := by rw [h2]; ring
+         _ ≤ P * (((4 : ℝ) ^ 7) ^ n / (2 ^ 20) ^ n) := by gcongr
+         _ = _ := by rw [h64, hP]; simp; ring)
 
 end Gourevitch

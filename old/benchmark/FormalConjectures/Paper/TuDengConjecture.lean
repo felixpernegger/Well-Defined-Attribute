@@ -65,6 +65,11 @@ theorem tu_deng_conjecture (k : ℕ) (hk : 2 ≤ k) (t : ZMod (2 ^ k - 1)) (ht :
   sorry
 
 #well_defined_obligations tu_deng_conjecture
-prove_well_defined tu_deng_conjecture
+prove_well_defined tu_deng_conjecture by
+  all_goals have hk' : 2 ^ k - 1 ≠ 0 := by have := Nat.one_lt_two_pow (n := k) (by omega); omega
+  all_goals first
+    | exact hk'
+    | (haveI : NeZero (2 ^ k - 1) := ⟨hk'⟩
+       exact Set.toFinite _)
 
 end TuDengConjecture

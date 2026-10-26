@@ -266,7 +266,8 @@ theorem theorem1 (G : SimpleGraph α) (h_conn: G.Connected) [DecidableRel G.Adj]
   sorry
 
 #well_defined_obligations theorem1
-prove_well_defined theorem1
+prove_well_defined theorem1 by
+  all_goals exact ‹G.Connected›.nonempty
 
 /-- **Lemma 3.** For every `n` there exists a bipartite graph with
 `8 n` vertices, minimum degree `n + 1`, and `f = 3`. -/
@@ -321,7 +322,12 @@ theorem F_three : F 3 = 7 := by
   sorry
 
 #well_defined_obligations F_three
-prove_well_defined F_three
+prove_well_defined F_three by
+  wd_unfold
+  refine ⟨?_, OrderBot.bddBelow _⟩
+  -- sorry: a triangle-free graph with `χ = 3` and `f = 3` exists (the paper's 7-vertex example,
+  -- Theorem 2 and Lemma 3); the statement itself asserts one.
+  sorry
 
 /-- The smallest number of vertices of a triangle-free graph with chromatic number 4 and f=3 is at most 19. -/
 @[category research solved, AMS 5]
@@ -329,6 +335,11 @@ theorem F_four_le : F 4 ≤ 19 := by
   sorry
 
 #well_defined_obligations F_four_le
-prove_well_defined F_four_le
+prove_well_defined F_four_le by
+  wd_unfold
+  refine ⟨?_, OrderBot.bddBelow _⟩
+  -- sorry: a triangle-free graph with `χ = 4` and `f = 3` exists (the paper's 19-vertex example,
+  -- Theorem 2 and Lemma 3); the statement itself asserts one.
+  sorry
 
 end SimpleGraph

@@ -64,6 +64,9 @@ theorem conjecture143 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected
     (G.girth : ℝ) + 1 ≤ (largestInducedTreeSize G : ℝ) * (secondSmallestDegree G : ℝ) := by
   sorry
 
+-- junk, benign: `G.girth` is the junk `0` for acyclic `G` (trees), the case "girth is zero" of the
+-- docstring's proof, where the bound reads `1 ≤ tree(G) * σ(G)`. The other obligations
+-- (`1 < card α`, `Finite α`) hold.
 #well_defined_obligations conjecture143
 prove_well_defined conjecture143
 

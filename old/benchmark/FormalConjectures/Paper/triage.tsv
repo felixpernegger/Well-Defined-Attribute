@@ -1,0 +1,34 @@
+problem	theorem	kind	guarded	asymptotic	verdict	goal
+KotzigConjecture	kotzig_conjecture	finite	true	false	?	T.edgeSet.Finite
+KotzigConjecture	kotzig_conjecture	le	true	false	?	↑((f 0) v) + ↑i < 2 * n + 1
+LatinSquare	latinSquareNearTransversal	le	true	false	?	1 ≤ n
+LatinSquare	latinSquareNearTransversal	le	true	false	?	1 ≤ n
+LatinSquare	latinSquareNearTransversal	le	true	false	?	1 ≤ n
+LatinSquare	z_even	def	false	false	?	z.WellDefinedAt (2 * (n + 1))
+LatinSquare	numTransversalsZn	def	true	false	?	z.WellDefinedAt n
+LatinSquare	growthRateZn	def	false	true	?	z.WellDefinedAt (2 * k + 1)
+LatinSquare	growthRateZn	ne_zero	false	true	?	↑(2 * k + 1).factorial ≠ 0
+LatinSquare	growthRateZn	pos	false	true	?	0 < ↑(z (2 * k + 1)) / ↑(2 * k + 1).factorial
+NLSCritical	NLS_apriori	def	true	false	?	L10_local.WellDefinedAt l s.u
+NLSCritical	NLS_apriori	def	true	false	?	energy.WellDefinedAt (s.u 0)
+VoronovskajaTypeFormula	voronovskaja_theorem.bernstein_operators	other	true	true	?	ContDiffWithinAt ℝ (↑2) f I x
+VoronovskajaTypeFormula	voronovskaja_theorem.bernstein_operators	other	true	true	?	UniqueDiffOn ℝ I
+VoronovskajaTypeFormula	voronovskaja_theorem.bernstein_operators	def	true	true	?	bezierBernstein.WellDefinedAt n 1 f x
+VoronovskajaTypeFormula	voronovskaja_theorem.bezier_bernstein_operators	def	true	true	?	bezierBernstein.WellDefinedAt n α f x
+VoronovskajaTypeFormula	voronovskaja_theorem.bezier_bernstein_operators	def	true	true	?	bezierBias.WellDefinedAt α
+VoronovskajaTypeFormula	voronovskaja_theorem.bezier_bernstein_operators	pos	true	true	?	0 ≤ x * (1 - x)
+VoronovskajaTypeFormula	voronovskaja_theorem.bezier_bernstein_operators	other	true	true	?	ContDiffWithinAt ℝ (↑1) f I x
+VoronovskajaTypeFormula	voronovskaja_theorem.bezier_bernstein_operators	other	true	true	?	UniqueDiffOn ℝ I
+VoronovskajaTypeFormula	voronovskaja_theorem.bezier_bernstein_operators.variants.proposed_formula	def	true	true	?	bezierBernstein.WellDefinedAt n α f x
+VoronovskajaTypeFormula	voronovskaja_theorem.bezier_bernstein_operators.variants.proposed_formula	def	true	true	?	bezierBias.WellDefinedAt α
+VoronovskajaTypeFormula	voronovskaja_theorem.bezier_bernstein_operators.variants.proposed_formula	pos	true	true	?	0 ≤ x * (1 - x)
+VoronovskajaTypeFormula	voronovskaja_theorem.bezier_bernstein_operators.variants.proposed_formula	other	true	true	?	ContDiffWithinAt ℝ (↑1) f I x
+VoronovskajaTypeFormula	voronovskaja_theorem.bezier_bernstein_operators.variants.proposed_formula	other	true	true	?	UniqueDiffOn ℝ I
+VoronovskajaTypeFormula	voronovskaja_theorem.bezier_bernstein_operators.variants.eventually_smooth	def	true	true	?	bezierBernstein.WellDefinedAt n α f x
+VoronovskajaTypeFormula	voronovskaja_theorem.bezier_bernstein_operators.variants.eventually_smooth.limit_exists	def	true	true	?	bezierBernstein.WellDefinedAt n α f x
+VoronovskajaTypeFormula	voronovskaja_theorem.bezier_bernstein_operators.variants.answer_smoothness	def	true	true	?	bezierBernstein.WellDefinedAt n α f x
+WeakTiling	problem_4_3	tsum	true	false	?	Summable fun i ↦ c i
+ZagierMZV	zagier_conjecture	def	false	false	?	mzvSpanOfWeight.WellDefinedAt n
+ZagierMZV	zagier_conjecture	le	false	false	?	Module.rank ℚ ↥(mzvSpanOfWeight n) < Cardinal.aleph0
+ZagierMZV	zagier_upper_bound	def	false	false	?	mzvSpanOfWeight.WellDefinedAt n
+ZagierMZV	zagier_upper_bound	le	false	false	?	Module.rank ℚ ↥(mzvSpanOfWeight n) < Cardinal.aleph0

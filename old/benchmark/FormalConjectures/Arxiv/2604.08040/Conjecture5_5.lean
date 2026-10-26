@@ -83,7 +83,11 @@ theorem solvable_of_cyc_lt :
   sorry
 
 #well_defined_obligations solvable_of_cyc_lt
-prove_well_defined solvable_of_cyc_lt
+prove_well_defined solvable_of_cyc_lt by
+  all_goals wd_unfold
+  all_goals first
+    | infer_instance
+    | exact Fintype.card_ne_zero
 
 /--
 **Theorem 3.1.** Below $5 \cdot 2^{t-2}$ cyclic subgroups, the group is nilpotent.
@@ -93,8 +97,15 @@ theorem nilpotent_of_cyc_lt (h : cyc G < 5 * 2 ^ (numPrimeFactors G - 2)) :
     Group.IsNilpotent G := by
   sorry
 
+-- junk, benign: `numPrimeFactors G - 2` truncates to `0` for `t ≤ 1`, so the bound reads
+-- `cyc G < 5` instead of `5 / 2` or `5 / 4`; but then `G` is a `p`-group or trivial, hence
+-- nilpotent anyway.
 #well_defined_obligations nilpotent_of_cyc_lt
-prove_well_defined nilpotent_of_cyc_lt
+prove_well_defined nilpotent_of_cyc_lt by
+  all_goals try wd_unfold
+  all_goals try first
+    | infer_instance
+    | exact Fintype.card_ne_zero
 
 /--
 **Theorem 4.2.** Below $2^{t+1}$ cyclic subgroups, the group is supersolvable.
@@ -108,7 +119,11 @@ theorem solvable_of_cyc_lt_two_pow_succ (h : cyc G < 2 ^ (numPrimeFactors G + 1)
   sorry
 
 #well_defined_obligations solvable_of_cyc_lt_two_pow_succ
-prove_well_defined solvable_of_cyc_lt_two_pow_succ
+prove_well_defined solvable_of_cyc_lt_two_pow_succ by
+  all_goals wd_unfold
+  all_goals first
+    | infer_instance
+    | exact Fintype.card_ne_zero
 
 /- ## Sharpness & Test cases -/
 

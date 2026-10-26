@@ -59,6 +59,17 @@ independence number. A vertex $v$ is in the $\alpha$-core if $\alpha(G - v) < \a
 noncomputable def alphaCore (G : SimpleGraph α) : Finset α :=
   Finset.univ.filter (fun v => indepNumDeleteVertex G v < G.indepNum)
 
+-- Both independence numbers are bounded by the number of vertices.
+well_defined_iff (G : SimpleGraph α) : alphaCore G if [] := by
+  intro α _ G
+  wd_unfold
+  simp only [iff_true]
+  classical
+  exact fun v _ => ⟨⟨Fintype.card α, by
+    rintro _ ⟨s, hs⟩
+    exact hs.card_eq ▸ s.card_le_univ.trans (Fintype.card_subtype_le _)⟩,
+    ⟨Fintype.card _, by rintro _ ⟨s, hs⟩; exact hs.card_eq ▸ s.card_le_univ⟩⟩
+
 /--
 WOWII [Conjecture 101](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
 
@@ -75,6 +86,9 @@ theorem conjecture101 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected
     G.indepNum ≤ (Fintype.card α + (alphaCore G).card) / 2 := by
   sorry
 
+-- junk, benign: `(n + #alphaCore G) / 2` truncates in `ℕ` when the sum is odd; the docstring
+-- asks for this floor (`⌊(n + |alphaCore(G)|) / 2⌋`). The other obligation (`BddAbove` of the
+-- independent set sizes) holds.
 #well_defined_obligations conjecture101
 prove_well_defined conjecture101
 

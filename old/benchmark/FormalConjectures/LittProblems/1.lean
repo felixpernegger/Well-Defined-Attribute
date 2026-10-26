@@ -70,13 +70,14 @@ $f^{(n)}(z) \cdot q(z, f(z), \dots, f^{(n-1)}(z)) = p(z, f(z), \dots, f^{(n-1)}(
 The variable indexed by `0 : Fin (n + 1)` corresponds to $z$, and the variable indexed by
 `i.succ` corresponds to $y_i = f^{(i)}(z)$.
 -/
+-- ported: `PowerSeries.derivative` takes the ring implicitly in Mathlib v4.35 (`derivative ℚ`).
 @[well_defined for body]
 def IsSolutionOfAlgebraicODE (n : ℕ) (f : PowerSeries ℚ) (g : MvRatFunc (Fin (n + 1)) ℚ) : Prop :=
-  let pt : Fin (n + 1) → PowerSeries ℚ := Fin.cases X (fun i : Fin n ↦ (derivative ℚ)^[i.val] f)
+  let pt : Fin (n + 1) → PowerSeries ℚ := Fin.cases X (fun i : Fin n ↦ (derivative (R := ℚ))^[i.val] f)
   ∃ p q : MvPolynomial (Fin (n + 1)) ℚ,
     g = (algebraMap _ _ p) / (algebraMap _ _ q) ∧
     q.eval (PowerSeries.constantCoeff ∘ pt) ≠ 0 ∧
-    (derivative ℚ)^[n] f * MvPolynomial.aeval pt q = MvPolynomial.aeval pt p
+    (derivative (R := ℚ))^[n] f * MvPolynomial.aeval pt q = MvPolynomial.aeval pt p
 
 @[well_defined for body]
 def ℤAdjoinInvNat (N : ℕ) : Subalgebra ℤ ℚ := Algebra.adjoin ℤ {(1 / N : ℚ)}
@@ -109,6 +110,13 @@ def omegaSuperlinear (ω : Nat.Primes → ℤ) : Prop :=
   Filter.Tendsto (fun p : Nat.Primes ↦ (ω p : ℝ) / p)
     (Filter.comap (fun p : Nat.Primes ↦ (p : ℕ)) Filter.atTop) Filter.atTop
 
+-- A prime is nonzero, so `ω p / p` never divides by zero.
+well_defined_iff (ω : Nat.Primes → ℤ) : omegaSuperlinear ω if [] := by
+  intro ω
+  wd_unfold
+  simp only [iff_true]
+  exact fun p => by exact_mod_cast p.2.ne_zero
+
 /--
 Eisenstein's theorem (1852): an algebraic power series over $\mathbb{Q}[z]$ has bounded
 denominators, i.e., there exists $N$ such that all coefficients lie in $\mathbb{Z}[1/N]$.
@@ -118,6 +126,8 @@ theorem lam_litt.variants.eisenstein (f : PowerSeries ℚ) (hAlg : IsAlgebraic (
     ∃ N : ℕ, IsCoeffIntegralAdjointInvNat f N := by
   sorry
 
+-- junk, benign: `ℤAdjoinInvNat 0` is `ℤ[1 / 0] = ℤ[0] = ℤ`, the same as `ℤAdjoinInvNat 1`, so
+-- `N = 0` adds nothing to `∃ N`.
 #well_defined_obligations lam_litt.variants.eisenstein
 prove_well_defined lam_litt.variants.eisenstein
 
@@ -156,6 +166,8 @@ theorem lam_litt.variants.integrality_implies_omega_integrality
     · simp only [hpmem, ite_true] at hj; omega
     · exact den_coprime_of_mem_adjoinInvNat p.2 hpmem (hN j)
 
+-- junk, benign: `ℤAdjoinInvNat 0` is `ℤ[1 / 0] = ℤ[0] = ℤ`, the same as `ℤAdjoinInvNat 1`, so the
+-- case `N = 0` of the hypothesis is the case `N = 1`.
 #well_defined_obligations lam_litt.variants.integrality_implies_omega_integrality
 prove_well_defined lam_litt.variants.integrality_implies_omega_integrality
 
@@ -170,6 +182,9 @@ theorem lam_litt.variants.omega_integrality_implies_algebraicity {n : ℕ} (f : 
     ∃ N : ℕ, IsCoeffIntegralAdjointInvNat f N := by
   sorry
 
+-- junk, benign: `ℤAdjoinInvNat 0` is `ℤ[1 / 0] = ℤ[0] = ℤ`, the same as `ℤAdjoinInvNat 1`, so
+-- `N = 0` adds nothing to `∃ N`; and `p / q` at `q = 0` in `IsSolutionOfAlgebraicODE` is
+-- self-refuting (`q = 0` falsifies the next conjunct `q.eval … ≠ 0`).
 #well_defined_obligations lam_litt.variants.omega_integrality_implies_algebraicity
 prove_well_defined lam_litt.variants.omega_integrality_implies_algebraicity
 
@@ -184,6 +199,9 @@ theorem lam_litt.variants.integrality_implies_algebraicity {n : ℕ} (f : PowerS
     IsAlgebraic (Polynomial ℚ) f := by
   sorry
 
+-- junk, benign: `ℤAdjoinInvNat 0` is `ℤ[1 / 0] = ℤ[0] = ℤ`, the same as `ℤAdjoinInvNat 1`, so the
+-- case `N = 0` of the hypothesis is the case `N = 1`; and `p / q` at `q = 0` in
+-- `IsSolutionOfAlgebraicODE` is self-refuting (`q = 0` falsifies the next conjunct `q.eval … ≠ 0`).
 #well_defined_obligations lam_litt.variants.integrality_implies_algebraicity
 prove_well_defined lam_litt.variants.integrality_implies_algebraicity
 

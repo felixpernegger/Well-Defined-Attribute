@@ -285,6 +285,35 @@ theorem not_existsAME_zero_dim {n : ℕ} (hn : 1 ≤ n) : ¬ ExistsAME n 0 := by
 lemma card_config (m d : ℕ) : Fintype.card (Config m d) = d ^ m := by
   simp [Config]
 
+-- `IsAME` takes `n / 2` (needs `2 ∣ n`) and `(d ^ (n / 2))⁻¹` (needs `d ≠ 0` or `n = 0`), both
+-- only for normalized `ψ`, which exist iff `n = 0 ∨ d ≠ 0`.
+well_defined_iff (n d : ℕ) : ExistsAME n d if d = 0 ∨ 2 ∣ n := by
+  intro n d
+  wd_unfold
+  constructor
+  · intro h
+    by_contra hc
+    simp only [not_or] at hc
+    let x0 : Config n d := fun _ => ⟨0, Nat.pos_of_ne_zero hc.1⟩
+    exact hc.2 ((h (EuclideanSpace.single x0 1)).1 (by simp [IsNormalized]) (Equiv.refl _))
+  · intro h ψ
+    have hnd : IsNormalized ψ → n = 0 ∨ d ≠ 0 := by
+      intro hψ
+      by_contra hc
+      simp only [not_or, not_not] at hc
+      obtain ⟨hn, rfl⟩ := hc
+      have : IsEmpty (Config n 0) := ⟨fun f => Fin.elim0 (f ⟨0, Nat.pos_of_ne_zero hn⟩)⟩
+      have hzero : ψ = 0 := Subsingleton.elim _ _
+      simp [IsNormalized, hzero] at hψ
+    refine ⟨fun hψ _ => ?_, fun _ _ => two_ne_zero, fun hψ _ => ⟨by grind, ?_⟩⟩
+    · rcases hnd hψ with rfl | hd
+      · exact dvd_zero 2
+      · exact h.resolve_left hd
+    · rw [card_config, Nat.cast_ne_zero]
+      rcases hnd hψ with rfl | hd
+      · simp
+      · exact pow_ne_zero _ hd
+
 /-- The matrix entries of the maximally mixed state are diagonal and equal to the inverse subsystem dimension. -/
 @[category API, AMS 5 15 81 94]
 lemma maximallyMixed_apply {m d : ℕ} (x y : Config m d) :
@@ -682,6 +711,8 @@ prove_well_defined ame_2_exists
 theorem ame_3_exists {d : ℕ} (hd : 2 ≤ d) : ExistsAME 3 d := by
   exact ⟨ghzState d, ghzState_isAME (d := d) hd⟩
 
+-- junk, benign: for odd `n`, `IsAME` truncates `n / 2`; the docstring of `IsAME` asks for these
+-- subsystems of size `⌊n / 2⌋`, so the floor is the intended value.
 #well_defined_obligations ame_3_exists
 prove_well_defined ame_3_exists
 
@@ -758,6 +789,8 @@ prove_well_defined ame_2_2_exists
 theorem ame_3_2_exists : ExistsAME 3 2 := by
   simpa using ame_3_exists (d := 2) (by decide)
 
+-- junk, benign: for odd `n`, `IsAME` truncates `n / 2`; the docstring of `IsAME` asks for these
+-- subsystems of size `⌊n / 2⌋`, so the floor is the intended value.
 #well_defined_obligations ame_3_2_exists
 prove_well_defined ame_3_2_exists
 
@@ -766,6 +799,8 @@ prove_well_defined ame_3_2_exists
 theorem ame_5_2_exists : ExistsAME 5 2 := by
   sorry
 
+-- junk, benign: for odd `n`, `IsAME` truncates `n / 2`; the docstring of `IsAME` asks for these
+-- subsystems of size `⌊n / 2⌋`, so the floor is the intended value.
 #well_defined_obligations ame_5_2_exists
 prove_well_defined ame_5_2_exists
 
@@ -790,6 +825,8 @@ prove_well_defined ame_4_2_not_exists
 theorem ame_7_2_not_exists : ¬ ExistsAME 7 2 := by
   sorry
 
+-- junk, benign: for odd `n`, `IsAME` truncates `n / 2`; the docstring of `IsAME` asks for these
+-- subsystems of size `⌊n / 2⌋`, so the floor is the intended value.
 #well_defined_obligations ame_7_2_not_exists
 prove_well_defined ame_7_2_not_exists
 
@@ -801,6 +838,8 @@ with power-of-two constructions and the product property, this covers every `d �
 theorem ame_7_exists_iff (d : ℕ) : ExistsAME 7 d ↔ 3 ≤ d := by
   sorry
 
+-- junk, benign: for odd `n`, `IsAME` truncates `n / 2`; the docstring of `IsAME` asks for these
+-- subsystems of size `⌊n / 2⌋`, so the floor is the intended value.
 #well_defined_obligations ame_7_exists_iff
 prove_well_defined ame_7_exists_iff
 
@@ -833,6 +872,8 @@ theorem ame_7_6_open :
     exact (ame_7_exists_iff 6).2 (by norm_num)
   · simp
 
+-- junk, benign: for odd `n`, `IsAME` truncates `n / 2`; the docstring of `IsAME` asks for these
+-- subsystems of size `⌊n / 2⌋`, so the floor is the intended value.
 #well_defined_obligations ame_7_6_open
 prove_well_defined ame_7_6_open
 
@@ -846,6 +887,8 @@ theorem ame_7_10_open :
     exact (ame_7_exists_iff 10).2 (by norm_num)
   · simp
 
+-- junk, benign: for odd `n`, `IsAME` truncates `n / 2`; the docstring of `IsAME` asks for these
+-- subsystems of size `⌊n / 2⌋`, so the floor is the intended value.
 #well_defined_obligations ame_7_10_open
 prove_well_defined ame_7_10_open
 
@@ -882,6 +925,8 @@ theorem ame_9_6_open :
     answer(sorry) ↔ ExistsAME 9 6 := by
   sorry
 
+-- junk, benign: for odd `n`, `IsAME` truncates `n / 2`; the docstring of `IsAME` asks for these
+-- subsystems of size `⌊n / 2⌋`, so the floor is the intended value.
 #well_defined_obligations ame_9_6_open
 prove_well_defined ame_9_6_open
 
@@ -891,6 +936,8 @@ theorem ame_9_10_open :
     answer(sorry) ↔ ExistsAME 9 10 := by
   sorry
 
+-- junk, benign: for odd `n`, `IsAME` truncates `n / 2`; the docstring of `IsAME` asks for these
+-- subsystems of size `⌊n / 2⌋`, so the floor is the intended value.
 #well_defined_obligations ame_9_10_open
 prove_well_defined ame_9_10_open
 
@@ -918,6 +965,8 @@ theorem ame_11_3_open :
     answer(sorry) ↔ ExistsAME 11 3 := by
   sorry
 
+-- junk, benign: for odd `n`, `IsAME` truncates `n / 2`; the docstring of `IsAME` asks for these
+-- subsystems of size `⌊n / 2⌋`, so the floor is the intended value.
 #well_defined_obligations ame_11_3_open
 prove_well_defined ame_11_3_open
 
@@ -938,6 +987,8 @@ theorem ame_11_4_open :
     answer(True) ↔ ExistsAME 11 4 := by
   sorry
 
+-- junk, benign: for odd `n`, `IsAME` truncates `n / 2`; the docstring of `IsAME` asks for these
+-- subsystems of size `⌊n / 2⌋`, so the floor is the intended value.
 #well_defined_obligations ame_11_4_open
 prove_well_defined ame_11_4_open
 
@@ -951,6 +1002,8 @@ theorem ame_11_5_open :
     answer(True) ↔ ExistsAME 11 5 := by
   sorry
 
+-- junk, benign: for odd `n`, `IsAME` truncates `n / 2`; the docstring of `IsAME` asks for these
+-- subsystems of size `⌊n / 2⌋`, so the floor is the intended value.
 #well_defined_obligations ame_11_5_open
 prove_well_defined ame_11_5_open
 
@@ -960,6 +1013,8 @@ theorem ame_11_6_open :
     answer(sorry) ↔ ExistsAME 11 6 := by
   sorry
 
+-- junk, benign: for odd `n`, `IsAME` truncates `n / 2`; the docstring of `IsAME` asks for these
+-- subsystems of size `⌊n / 2⌋`, so the floor is the intended value.
 #well_defined_obligations ame_11_6_open
 prove_well_defined ame_11_6_open
 
@@ -969,6 +1024,8 @@ theorem ame_11_10_open :
     answer(sorry) ↔ ExistsAME 11 10 := by
   sorry
 
+-- junk, benign: for odd `n`, `IsAME` truncates `n / 2`; the docstring of `IsAME` asks for these
+-- subsystems of size `⌊n / 2⌋`, so the floor is the intended value.
 #well_defined_obligations ame_11_10_open
 prove_well_defined ame_11_10_open
 
@@ -1011,6 +1068,8 @@ theorem oqp_35 :
     {nd : ℕ × ℕ | 2 ≤ nd.1 ∧ 2 ≤ nd.2 ∧ ExistsAME nd.1 nd.2} = answer(sorry) := by
   sorry
 
+-- junk, benign: for odd `n`, `IsAME` truncates `n / 2`; the docstring of `IsAME` asks for these
+-- subsystems of size `⌊n / 2⌋`, so the floor is the intended value (`d ≥ 2` excludes `d = 0`).
 #well_defined_obligations oqp_35
 prove_well_defined oqp_35
 

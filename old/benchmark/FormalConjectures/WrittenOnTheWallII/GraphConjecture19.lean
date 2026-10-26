@@ -53,6 +53,13 @@ theorem conjecture19 (G : SimpleGraph α) [Nontrivial α] (h_conn : G.Connected)
   sorry
 
 #well_defined_obligations conjecture19
-prove_well_defined conjecture19
+prove_well_defined conjecture19 by
+  all_goals first
+    | (intros; exact ne_top_of_le_ne_top (connected_iff_ediam_ne_top.1 ‹_›) eccent_le_ediam)
+    | exact Nat.cast_ne_zero.2 Fintype.card_ne_zero
+    | (intros; exact Set.toFinite _)
+    | exact Set.range_nonempty _
+    | exact (Set.toFinite _).bddAbove
+    | exact ⟨Fintype.card _, by rintro _ ⟨s, -, rfl⟩; exact s.card_le_univ⟩
 
 end WrittenOnTheWallII.GraphConjecture19

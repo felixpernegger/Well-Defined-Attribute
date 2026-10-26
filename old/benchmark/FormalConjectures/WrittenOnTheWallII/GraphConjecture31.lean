@@ -65,7 +65,10 @@ theorem conjecture31 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
   sorry
 
 #well_defined_obligations conjecture31
-prove_well_defined conjecture31
+prove_well_defined conjecture31 by
+  all_goals first
+    | infer_instance
+    | exact radius_ne_top_iff.2 ‹_›
 
 -- Sanity checks
 

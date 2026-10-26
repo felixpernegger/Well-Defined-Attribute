@@ -54,7 +54,8 @@ theorem conjecture33 : answer(False) ↔
   sorry
 
 #well_defined_obligations conjecture33
-prove_well_defined conjecture33
+prove_well_defined conjecture33 by
+  all_goals exact (G.exists_maximal_degree_vertex).elim fun v hv => ⟨v, hv.symm⟩
 
 -- Sanity checks
 

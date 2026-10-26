@@ -69,6 +69,11 @@ Such a group is called an *anti-homogeneous group* (or *ah-group*).
 def HasDistinctConjClassSizes (G : Type*) [Group G] [Fintype G] : Prop :=
   Function.Injective (conjClassCard (G := G))
 
+-- Every conjugacy class of a finite group is finite.
+well_defined_iff (G : Type*) [Group G] [Fintype G] : HasDistinctConjClassSizes G if [] := by
+  intro G _ _; wd_unfold; simp only [iff_true]
+  intro c; exact Set.toFinite _
+
 /--
 Equivalently, two conjugacy classes with the same cardinality must coincide.
 -/

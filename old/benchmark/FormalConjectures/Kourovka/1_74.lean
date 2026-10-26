@@ -95,6 +95,8 @@ theorem kourovka_1_74.variants.tarski_monster : answer(True) ↔
       ¬ DiscreteTopology G := by
   sorry
 
+-- junk, self-refuting: `Nat.card H = p` needs `Finite H`; for an infinite subgroup `H` it is the
+-- junk `0 ≠ p` (`p` prime), so such an `H` violates the clause, as "order `p`" intends.
 #well_defined_obligations kourovka_1_74.variants.tarski_monster
 prove_well_defined kourovka_1_74.variants.tarski_monster
 

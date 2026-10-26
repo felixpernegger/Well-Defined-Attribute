@@ -73,7 +73,10 @@ theorem conjecture100 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected
   sorry
 
 #well_defined_obligations conjecture100
-prove_well_defined conjecture100
+prove_well_defined conjecture100 by
+  all_goals first
+    | (intros; exact Set.toFinite _)
+    | exact ⟨Fintype.card _, by rintro _ ⟨s, hs⟩; exact hs.card_eq ▸ s.card_le_univ⟩
 
 -- Sanity checks
 

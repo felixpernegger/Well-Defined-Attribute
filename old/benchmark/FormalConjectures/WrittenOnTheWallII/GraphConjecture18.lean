@@ -57,7 +57,11 @@ theorem conjecture18 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
   sorry
 
 #well_defined_obligations conjecture18
-prove_well_defined conjecture18
+prove_well_defined conjecture18 by
+  all_goals first
+    | exact ⟨Fintype.card _, by rintro _ ⟨s, hs⟩; exact hs.card_eq ▸ s.card_le_univ⟩
+    | (intros; exact ‹G.Connected›.preconnected _ _)
+    | exact ⟨Fintype.card _, by rintro _ ⟨s, -, rfl⟩; exact s.card_le_univ⟩
 
 -- Sanity checks
 

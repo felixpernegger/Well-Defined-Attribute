@@ -47,16 +47,32 @@ primes start a chain of exact length $k$, for each of the two kinds.
 namespace CunninghamChain
 
 /-- The `n`th term generated from `p` by the first-kind recurrence `q ↦ 2q + 1`. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def firstKindTerm (p : ℕ) : ℕ → ℕ
   | 0     => p
   | n + 1 => 2 * firstKindTerm p n + 1
 
+#well_defined_obligations firstKindTerm
+prove_well_defined firstKindTerm
+
 /-- The `n`th term generated from `p` by the second-kind recurrence `q ↦ 2q - 1`. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined if 1 ≤ p]
 def secondKindTerm (p : ℕ) : ℕ → ℕ
   | 0     => p
   | n + 1 => 2 * secondKindTerm p n - 1
+
+/-- From `p ≥ 1` on, every term is `≥ 1`, so `2 q - 1` never truncates. -/
+@[category API, AMS 11]
+theorem one_le_secondKindTerm {p : ℕ} (hp : 1 ≤ p) (n : ℕ) : 1 ≤ secondKindTerm p n := by
+  induction n with
+  | zero => simpa [secondKindTerm]
+  | succ n ih => simp only [secondKindTerm]; omega
+
+#well_defined_obligations secondKindTerm
+prove_well_defined secondKindTerm by
+  all_goals have := one_le_secondKindTerm ‹1 ≤ p› n; omega
 
 /-- `p` starts a first-kind Cunningham chain of exact positive length `k`. -/
 @[well_defined for body]
@@ -107,6 +123,8 @@ theorem infinitely_many_secondKind_chains (k : ℕ) (hk : 0 < k) :
     Set.Infinite {p : ℕ | IsSecondKindChainOfLength p k} := by
   sorry
 
+-- junk, self-refuting: `secondKindTerm 0 i` truncates `2 * 0 - 1` to `0`; at `p = 0` the chain
+-- condition already fails at `i = 0 < k`, as `secondKindTerm 0 0 = 0` is not prime.
 #well_defined_obligations infinitely_many_secondKind_chains
 prove_well_defined infinitely_many_secondKind_chains
 
