@@ -37,7 +37,8 @@ $$n^2 a(n) = 8(3n^2 - 3n + 1) a(n-1) - 128(n-1)^2 a(n-2)$$ for $n \ge 2$.
 namespace OeisA53175
 
 /-- Catalan-Larcombe-French sequence. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℕ
   | 0 => 1
   | 1 => 8
@@ -48,6 +49,13 @@ def a : ℕ → ℕ
     let term1 := 8 * (3 * n' ^ 2 - 3 * n' + 1) * an1
     let term2 := 128 * (n' - 1) ^ 2 * an2
     (term1 - term2) / (n' ^ 2)
+
+#well_defined_obligations a
+prove_well_defined a by
+  -- sorry: the recurrence yields the positive integer Catalan–Larcombe–French numbers (closed form
+  -- `∑ₖ C(2k,k)² C(2n-2k,n-k)² / C(n,k)`), so `term1 - term2` does not truncate and the division
+  -- by `n'²` is exact.
+  all_goals sorry
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = 1 := by
@@ -91,6 +99,7 @@ theorem conjecture (n : ℕ) :
   sorry
 
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+prove_well_defined conjecture by
+  positivity
 
 end OeisA53175

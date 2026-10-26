@@ -44,6 +44,23 @@ noncomputable def a (n : ℕ) : ℕ :=
   let startIdx : ℕ := (n * (n - 1)) / 2
   ∑ i ∈ Finset.range n, Nat.nth Nat.Prime (startIdx + i)
 
+-- `n (n - 1)` is even and there are infinitely many primes; only `n - 1` asks for `0 < n` (at
+-- `n = 0` the sum is empty anyway).
+well_defined_iff (n : ℕ) : a n if 0 < n := by
+  intro n
+  wd_unfold
+  have h2 : 2 ∣ n * (n - 1) := (Nat.even_mul_pred_self n).two_dvd
+  have hp : ∀ m : ℕ, (m : ℕ∞) < (Set.ofPred Nat.Prime).encard := fun m => by
+    rw [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]; exact ENat.natCast_lt_top _
+  constructor
+  · exact fun h => h.1
+  · intro h
+    simp only [Nat.one_le_iff_ne_zero.mpr h.ne', h2]
+    simp only [Finset.mem_range, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, implies_true,
+      true_and]
+    intro x _
+    exact_mod_cast hp (n * (n - 1) / 2 + x)
+
 /-- Value of the sequence `a` at 0. -/
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := by rfl

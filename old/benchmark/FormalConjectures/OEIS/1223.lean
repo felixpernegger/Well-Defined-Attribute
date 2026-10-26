@@ -42,6 +42,17 @@ noncomputable def a (n : ℕ) : ℕ :=
   if n = 0 then 0
   else Nat.nth Nat.Prime n - Nat.nth Nat.Prime (n - 1)
 
+-- Every prime gap is well defined: there are infinitely many primes, and `nth` is monotone.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  wd_split
+  all_goals first
+    | omega
+    | wd_erdos
+    | exact Nat.nth_monotone Nat.infinite_setOfPred_prime (Nat.sub_le _ _)
+
 /-- Helper definition for extracting a finite subsequence (pattern) as a list. -/
 @[well_defined for body]
 noncomputable def gapSubsequence (startIndex length : ℕ) : List ℕ :=

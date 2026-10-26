@@ -39,7 +39,8 @@ $$(2n+1)^3 a(n) = 32n^3 a(n-1) + (21n^3 + 22n^2 + 8n + 1) \binom{2n-1}{n}^4.$$
 namespace OeisA176477
 
 /-- Rational recurrence sequence $a(n)$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℚ
   | 0 => 0
   | 1 => 2
@@ -50,6 +51,10 @@ def a : ℕ → ℚ
       (21 * idx ^ 3 + 22 * idx ^ 2 + 8 * idx + 1) *
         ((2 * (n + 2) - 1).choose (n + 2) : ℚ) ^ 4) /
       (2 * idx + 1) ^ 3
+
+#well_defined_obligations a
+prove_well_defined a by
+  positivity
 
 /-- Value of the sequence `a` at 1. -/
 @[category test, AMS 11]

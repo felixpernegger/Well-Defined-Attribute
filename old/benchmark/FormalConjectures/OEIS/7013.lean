@@ -37,11 +37,15 @@ Catalan-Mersenne numbers: $a(0) = 2$; for $n \ge 0$, $a(n+1) = 2^{a(n)} - 1$.
 namespace OeisA7013
 
 /-- Catalan-Mersenne numbers: $a(0) = 2$, $a(n+1) = 2^{a(n)} - 1$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a (n : ℕ) : ℕ :=
   match n with
   | 0 => 2
   | n + 1 => 2 ^ a n - 1
+
+#well_defined_obligations a
+prove_well_defined a
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = 2 := by rfl

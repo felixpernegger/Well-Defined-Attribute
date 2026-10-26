@@ -37,16 +37,42 @@ for $n > 1$.
 namespace OeisA135508
 
 /-- Auxiliary sequence $x(n)$ with $x(1)=1$ and $x(n) = 2 x(n-1) + \operatorname{lcm}(x(n-1),n)$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def x : ℕ → ℕ
   | 0 => 0
   | 1 => 1
   | n + 1 => 2 * x n + Nat.lcm (x n) (n + 1)
 
+#well_defined_obligations x
+prove_well_defined x
+
 /-- $a(n) = x(n+1)/x(n) - 2$ for $n \ge 1$, and $a(0) = 0$. -/
 @[well_defined for body]
 def a (n : ℕ) : ℕ :=
   if n = 0 then 0 else (x (n + 1) / x n) - 2
+
+-- For `n ≥ 1`, `x (n + 1) = 2 x n + lcm (x n) (n + 1)` is a multiple of `x n ≠ 0`, at least
+-- `2 x n`.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  have hx : ∀ m, x (m + 1) ≠ 0 := by
+    intro m
+    induction m with
+    | zero => decide
+    | succ m ih =>
+      rw [show x (m + 1 + 1) = 2 * x (m + 1) + Nat.lcm (x (m + 1)) (m + 1 + 1) from rfl]
+      omega
+  rcases n with _ | m
+  · simp
+  · have hrec : x (m + 1 + 1) = 2 * x (m + 1) + Nat.lcm (x (m + 1)) (m + 1 + 1) := rfl
+    have hd : x (m + 1) ∣ x (m + 1 + 1) :=
+      hrec ▸ dvd_add (dvd_mul_left _ _) (Nat.dvd_lcm_left _ _)
+    refine ⟨fun _ => hd, fun _ => hx m, fun _ => ?_⟩
+    rw [Nat.le_div_iff_mul_le (Nat.pos_of_ne_zero (hx m)), hrec]
+    omega
 
 /-- Value of the sequence `a` at 0. -/
 @[category test, AMS 11]
@@ -77,6 +103,7 @@ theorem conjecture (p : ℕ) (hp : p.Prime) (hp_twin : ¬ (p - 2).Prime) : a (p 
   sorry
 
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+prove_well_defined conjecture by
+  all_goals exact hp.two_le
 
 end OeisA135508

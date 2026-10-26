@@ -48,6 +48,13 @@ def frac (n : ℕ) : ℚ :=
   let denTerm : ℕ := 2 * ((4 * n - 1).choose (2 * n))
   (numTerm : ℚ) / (denTerm : ℚ)
 
+-- `6 n - 2` and `4 n - 1` ask for `n ≥ 1`; then `C(4n-1, 2n) ≠ 0`.
+well_defined_iff (n : ℕ) : frac n if 1 ≤ n := by
+  intro n
+  wd_unfold
+  exact ⟨fun h => by omega, fun h => ⟨by omega, by omega,
+    Nat.cast_ne_zero.mpr (Nat.mul_ne_zero two_ne_zero (Nat.choose_pos (by omega)).ne')⟩⟩
+
 /--
 The primary defining sequence `a`.
 $a(n)$ is the numerator of $\binom{6n-2}{2n} / \left(2 \binom{4n-1}{2n}\right)$.
@@ -80,6 +87,15 @@ def b (n : ℕ) : ℕ :=
   (∏ k ∈ Finset.Icc 1 n, ((6 * k - 2)! * (2 * k - 1)!)) /
     (2 ^ n * ∏ k ∈ Finset.Icc 1 n, ((4 * k - 1)! * (4 * k - 2)!))
 
+well_defined_iff (n : ℕ) : b n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true, Finset.mem_Icc]
+  refine ⟨fun x hx => ⟨by omega, by omega⟩, fun x hx => ⟨by omega, by omega⟩, ?_, by positivity⟩
+  -- sorry: the division is exact: the quotient is A005156(n), the number of vertically symmetric
+  -- alternating sign matrices of order `2n + 1` (Kuperberg's product formula).
+  sorry
+
 @[category test, AMS 11]
 theorem b_0 : b 0 = 1 := by decide
 
@@ -107,6 +123,9 @@ theorem conjecture (n : ℕ) :
   sorry
 
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+prove_well_defined conjecture by
+  -- sorry: `b n ≥ 1`: it counts vertically symmetric alternating sign matrices of order `2n + 1`
+  -- (Kuperberg's product formula), and there is at least one (the one with a centred `1`s cross).
+  sorry
 
 end OeisA109074

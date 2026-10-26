@@ -41,6 +41,15 @@ namespace OeisA2326
 noncomputable def a (n : ℕ) : ℕ :=
   orderOf (2 : ZMod (2 * n + 1))
 
+-- `2` is a unit modulo the odd number `2 n + 1`, hence of finite order.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  have h : IsUnit ((2 : ℕ) : ZMod (2 * n + 1)) :=
+    (ZMod.isUnit_iff_coprime 2 (2 * n + 1)).2 (Nat.coprime_two_left.2 (odd_two_mul_add_one n))
+  exact_mod_cast h.isOfFinOrder
+
 /-- Value of the sequence `a` at 0. -/
 @[category test, AMS 11]
 theorem a_0 : a 0 = 1 := by
@@ -87,7 +96,12 @@ theorem conjecture1 (p : ℕ) (hp : p.Prime) (hp_odd : p ≠ 2) :
   sorry
 
 #well_defined_obligations conjecture1
-prove_well_defined conjecture1
+-- `p ^ k` is odd and positive, so `p ^ k - 1` is even.
+prove_well_defined conjecture1 by
+  all_goals have ho : Odd p := hp.eq_two_or_odd'.resolve_left hp_odd
+  all_goals first
+    | exact Nat.one_le_pow _ _ hp.pos
+    | exact even_iff_two_dvd.1 (Nat.Odd.sub_odd ho.pow odd_one)
 
 /--
 A generalization of the previous conjecture: For each $k \ge 2$, if $p$ is an odd prime
@@ -108,6 +122,11 @@ theorem conjecture2 (k : ℕ) (hk : 2 ≤ k) (p : ℕ) (hp : p.Prime) (hp_odd : 
   sorry
 
 #well_defined_obligations conjecture2
-prove_well_defined conjecture2
+-- `p ^ k` is odd and positive, so `p ^ k - 1` is even.
+prove_well_defined conjecture2 by
+  all_goals have ho : Odd p := hp.eq_two_or_odd'.resolve_left hp_odd
+  all_goals first
+    | exact Nat.one_le_pow _ _ hp.pos
+    | exact even_iff_two_dvd.1 (Nat.Odd.sub_odd ho.pow odd_one)
 
 end OeisA2326

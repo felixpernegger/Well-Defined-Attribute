@@ -47,6 +47,18 @@ noncomputable def a (n : ℕ) : ℕ :=
   let s : Set ℕ := { s | s > m ∧ s.IsSemiprime ∧ Odd s }
   sInf s - m
 
+-- `3 p` is an odd semiprime above `2 ^ n` for any prime `p > 2 ^ n + 2`.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  obtain ⟨p, hp, hp'⟩ := Nat.exists_infinite_primes (2 ^ n + 3)
+  have h2 := Nat.one_le_two_pow (n := n)
+  have hne : {s | s > 2 ^ n ∧ s.IsSemiprime ∧ Odd s}.Nonempty :=
+    ⟨3 * p, by omega, Nat.prime_three.mul_isAlmostPrime_two hp',
+      Nat.odd_mul.2 ⟨by decide, hp'.odd_of_ne_two (by omega)⟩⟩
+  exact ⟨hne, OrderBot.bddBelow _, le_csInf hne fun b hb => hb.1.le⟩
+
 @[category API, AMS 11]
 lemma a_eq_of (n val : ℕ)
   (h_mem : val.IsSemiprime ∧ Odd val)

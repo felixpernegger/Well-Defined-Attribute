@@ -84,7 +84,16 @@ private lemma log2_minFac_le (n : ℕ) : log2 (fermatNumber n).minFac ≤ 2^n :=
   exact one_lt_pow (by norm_num) (by norm_num)
 
 #well_defined_obligations log2_minFac_le
-prove_well_defined log2_minFac_le
+prove_well_defined log2_minFac_le by
+  · exact fermatNumber_ne_one n
+  · exact (minFac_pos _).ne'
+
+-- `F_n ≥ 3`, and `log2 P_n ≤ 2 ^ n` (`log2_minFac_le`).
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨fermatNumber_ne_one n, (minFac_pos _).ne', log2_minFac_le n⟩
 
 /--
 The minimization definition is equivalent to the closed form.
@@ -112,32 +121,35 @@ theorem a_equiv_a' (n : ℕ) : a n = a' n := by
     have := succ_le_of_lt hm
     omega
 
+-- ported: `norm_num [a]` already closes the goal in Mathlib v4.35 (dropped `; simp [log2_def]`).
 @[category test, AMS 11]
-theorem a_0 : a 0 = 0 := by norm_num [a]; simp [log2_def]
+theorem a_0 : a 0 = 0 := by norm_num [a]
 
+-- ported: `norm_num [a]` already closes the goal in Mathlib v4.35 (dropped `; simp [log2_def]`).
 @[category test, AMS 11]
-theorem a_1 : a 1 = 0 := by norm_num [a]; simp [log2_def]
+theorem a_1 : a 1 = 0 := by norm_num [a]
 
+-- ported: `norm_num [a]` already closes the goal in Mathlib v4.35 (dropped `; simp [log2_def]`).
 @[category test, AMS 11]
-theorem a_2 : a 2 = 0 := by norm_num [a]; simp [log2_def]
+theorem a_2 : a 2 = 0 := by norm_num [a]
 
+-- ported: `norm_num` already closes the goal in Mathlib v4.35 (dropped `decide`).
 @[category test, AMS 11]
 theorem a_3 : a 3 = 0 := by
   unfold a Nat.fermatNumber
   norm_num
-  decide
 
+-- ported: `norm_num` already closes the goal in Mathlib v4.35 (dropped `decide`).
 @[category test, AMS 11]
 theorem a_4 : a 4 = 0 := by
   unfold a Nat.fermatNumber
   norm_num
-  decide
 
+-- ported: `norm_num` already closes the goal in Mathlib v4.35 (dropped `decide`).
 @[category test, AMS 11]
 theorem a_5 : a 5 = 23 := by
   unfold a Nat.fermatNumber
   norm_num
-  decide
 
 @[category test, AMS 11]
 theorem a_6 : a 6 = 46 := by
@@ -165,7 +177,8 @@ theorem oeis_358684_conjecture_0 (n : ℕ) :
   · rw [Nat.log2_eq_log_two]
     apply Nat.le_log_of_pow_le (by decide)
     refine le_trans ?_ <| sub_le _ 1
-    apply Nat.ordProj_le 2
+    -- ported: `Nat.ordProj_le` is now about `factorization`; use `pow_padicValNat_dvd`.
+    refine Nat.le_of_dvd (Nat.pos_of_ne_zero ?_) pow_padicValNat_dvd
     exact Nat.sub_ne_zero_of_lt (Nat.minFac_prime (by norm_num)).one_lt
   · rw [Nat.log2_eq_log_two]
     have : (2 ^ 2 ^ n) + 1 < 2 ^ ((2 ^ n) + 1) := by
@@ -175,6 +188,12 @@ theorem oeis_358684_conjecture_0 (n : ℕ) :
     · exact (Nat.minFac_le (by bound)).trans_lt this
 
 #well_defined_obligations oeis_358684_conjecture_0
-prove_well_defined oeis_358684_conjecture_0
+prove_well_defined oeis_358684_conjecture_0 by
+  all_goals have hp := minFac_prime (fermatNumber_ne_one n)
+  all_goals first
+    | exact fermatNumber_ne_one n
+    | exact hp.one_lt.le
+    | exact Nat.sub_ne_zero_of_lt hp.one_lt
+    | exact Nat.sub_le _ _
 
 end OeisA358684

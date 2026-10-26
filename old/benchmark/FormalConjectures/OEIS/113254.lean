@@ -49,7 +49,8 @@ The sequence $a(n)$ is defined by the initial conditions $a(0)=-1, a(1)=4, a(2)=
 and the linear recurrence relation
 $a(n) = -4 * a (n-1) + 256 * a (n-3) + 4096 * a (n-4)$ for $n \ge 4$.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a (n : ℕ) : ℤ :=
   match n with
   | 0 => -1
@@ -57,6 +58,9 @@ def a (n : ℕ) : ℤ :=
   | 2 => 176
   | 3 => 3136
   | n' + 4 => -4 * a (n' + 3) + 256 * a (n' + 1) + 4096 * a n'
+
+#well_defined_obligations a
+prove_well_defined a
 
 
 @[category test, AMS 11]

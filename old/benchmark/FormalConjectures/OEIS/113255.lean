@@ -44,13 +44,17 @@ namespace OeisA113255
 a n is the sequence defined by the linear recurrence
 $a(n) = -4 a(n-1) + 324 a(n-3) + 6561 a(n-4)$ with initial values $-1, 4, 227, 5329$.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℤ
 | 0 => -1
 | 1 => 4
 | 2 => 227
 | 3 => 5329
 | n + 4 => -4 * a (n + 3) + 324 * a (n + 1) + 6561 * a n
+
+#well_defined_obligations a
+prove_well_defined a
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = -1 := by rfl

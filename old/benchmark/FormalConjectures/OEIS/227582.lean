@@ -71,6 +71,16 @@ def a (n : ℕ) : ℕ :=
   else
     0
 
+-- `baseSeq` is nonnegative (see the sorry).
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  -- sorry: the denominator is `(1 - x) ^ 3 (1 + x + x ^ 2 + x ^ 3 + x ^ 4)`, so `baseSeq` is a
+  -- quadratic quasi-polynomial of period 5, increasing from `2, 7, 14, 23, …` (checked
+  -- numerically).
+  exact ⟨fun h => h, fun _ => sorry⟩
+
 
 @[category test, AMS 11]
 lemma a_1 : a 1 = 2 := by dsimp [a]; native_decide
@@ -133,6 +143,10 @@ theorem a_eq_floor_harmonic_expr (n : ℕ) (hn : 0 < n) :
     sorry
 
 #well_defined_obligations a_eq_floor_harmonic_expr
-prove_well_defined a_eq_floor_harmonic_expr
+prove_well_defined a_eq_floor_harmonic_expr by
+  -- sorry: `2 H(n) - H(n² + n - 1) - γ ≈ 1 / (2 n²)` is positive (from
+  -- `1 / (2 m + 1) < H(m) - log m - γ < 1 / (2 m)`; it is `0.42…` at `n = 1`), so it is nonzero
+  -- and the floor of its inverse is `≥ 0`.
+  all_goals sorry
 
 end OeisA227582

@@ -41,6 +41,17 @@ open BigOperators
 def a (n : ℕ) : ℕ :=
   (∑ j ∈ Finset.Icc 1 n, ((3 : ℤ) ^ j + ((-2) : ℤ) ^ j)).toNat
 
+-- Every term is nonnegative: `|(-2) ^ j| = 2 ^ j ≤ 3 ^ j`.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  refine ⟨fun _ _ => trivial, Finset.sum_nonneg fun j _ => ?_⟩
+  have h1 : |((-2 : ℤ)) ^ j| = 2 ^ j := by rw [abs_pow]; norm_num
+  have h2 : (2 : ℤ) ^ j ≤ 3 ^ j := pow_le_pow_left₀ (by norm_num) (by norm_num) j
+  have h3 := neg_abs_le ((-2 : ℤ) ^ j)
+  linarith
+
 @[category test, AMS 11]
 theorem a_1 : a 1 = 1 := by decide
 
@@ -65,7 +76,11 @@ What is the next prime?
 theorem conjecture : answer(sorry) = a (sInf {n : ℕ | 431 < n ∧ (a n).Prime}) := by
   sorry
 
+-- junk, benign: if no further prime term exists, the `sInf` is the junk `sInf ∅ = 0` and the answer
+-- is `a 0 = 0` (empty sum), a value no term `a n`, `n ≥ 1`, takes; so it encodes "none" without
+-- clashing with a genuine answer.
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+prove_well_defined conjecture by
+  all_goals try exact OrderBot.bddBelow _
 
 end OeisA116150

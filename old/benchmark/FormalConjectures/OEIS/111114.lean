@@ -85,6 +85,9 @@ $a(n)$ is greater than $a(n+1)$.
 theorem conjecture : ∃ᶠ n in atTop, a n > a (n + 1) := by
   sorry
 
+-- junk, benign: `a n = p_n / π(n)` truncates (`π(n) ∤ p_n` in general); the docstring asks for the
+-- integer part, so the floor is the intended value. The junk at `n = 0, 1` (`0 - 1`, `π(n) = 0`)
+-- is ignored by `∃ᶠ … in atTop`; `p_n` itself is defined (infinitely many primes).
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

@@ -83,6 +83,13 @@ theorem conjecture (j k j' k' : ℕ)
   sorry
 
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+-- `2 < i ^ 2` is a prime below `i ^ 2` for `i ≥ 2`.
+prove_well_defined conjecture by
+  all_goals
+    intro x hx
+    rw [Finset.mem_Icc] at hx
+    refine Nat.cast_ne_zero.2
+      (Finset.card_ne_zero_of_mem (Nat.mem_primesBelow.2 ⟨?_, Nat.prime_two⟩))
+    nlinarith
 
 end OeisA38107

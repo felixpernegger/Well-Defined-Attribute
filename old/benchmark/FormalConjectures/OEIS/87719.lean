@@ -57,6 +57,8 @@ def countNotExceeding (n m : ℕ) : ℕ :=
 theorem a_exists (n : ℕ) : ∃ m, countExceeding n m > countNotExceeding n m := by
     sorry
 
+-- junk, benign: `Nat.minFac 1 = 1` (the tag asks `k ≠ 1`) puts `k = 1` among the `k ≤ lpf(k) ^ n`,
+-- as OEIS's convention `lpf(1) = 1` does (cf. `a 1 = 15`).
 #well_defined_obligations a_exists
 prove_well_defined a_exists
 
@@ -96,6 +98,8 @@ theorem a_3 : a 3 = 57 := by
 theorem a_formula {n : ℕ} (hn : n ≥ 1) : a n = 3 ^ n + 3 * 2 ^ n + 6 := by
   sorry
 
+-- junk, benign: through `a`, the `Nat.minFac 1 = 1` of `countExceeding`/`countNotExceeding` (see
+-- `a_exists`), which is OEIS's convention `lpf(1) = 1`.
 #well_defined_obligations a_formula
 prove_well_defined a_formula
 

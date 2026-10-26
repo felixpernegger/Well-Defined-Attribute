@@ -48,11 +48,15 @@ def F (n L : ℕ) : ℕ :=
 def a (n : ℕ) : ℕ := F n 4
 
 /-- Lucas numbers $L(0) = 2, L(1) = 1, L(n) = L(n-1) + L(n-2)$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def lucas : ℕ → ℕ
   | 0 => 2
   | 1 => 1
   | n + 2 => lucas (n + 1) + lucas n
+
+#well_defined_obligations lucas
+prove_well_defined lucas
 
 /-- Conjectured limit value for $F(n+1, L) / F(n, L)$. -/
 @[well_defined for body]
@@ -90,6 +94,8 @@ theorem conjecture (L : ℕ) :
     Tendsto (fun n => (F (n + 1) L : ℝ) / (F n L : ℝ)) atTop (nhds (limitValue L)) := by
   sorry
 
+-- junk, benign: `n / 2` in `F` asks `2 ∣ n`; the floor is the intended `⌊n / 2⌋` of the docstring
+-- (intended truncation). The quotient's denominator `F n L ≥ 1` (the term `k = 0`).
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

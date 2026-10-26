@@ -89,6 +89,17 @@ theorem conjecture : ∃ C : ℕ, ∀ n : ℕ, 2 ≤ n → a n ≤ C := by
   sorry
 
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+prove_well_defined conjecture by
+  wd_unfold
+  have h1 : (0 : ℝ) ≤ (round √(n.factorial : ℝ) : ℝ) := by
+    rw [round_eq]; exact_mod_cast Int.floor_nonneg.2 (by positivity)
+  refine ⟨by positivity, ?_, ?_⟩
+  · -- sorry: for `n ≥ 2`, `n!` is no square (Bertrand: a prime `p ∈ (n / 2, n]` divides `n!`
+    -- exactly once), so `round √n! ^ 2 ≠ n!`.
+    sorry
+  · rw [round_eq]
+    apply Int.floor_nonneg.2
+    have := div_nonneg h1 (abs_nonneg ((round √(n.factorial : ℝ) : ℝ) ^ 2 - n.factorial))
+    linarith
 
 end OeisA145355

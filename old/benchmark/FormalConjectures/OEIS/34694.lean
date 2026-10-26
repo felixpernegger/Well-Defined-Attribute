@@ -40,6 +40,23 @@ namespace OeisA34694
 noncomputable def a (n : ℕ) : ℕ :=
   sInf {p : ℕ | Nat.Prime p ∧ n ∣ (p - 1)}
 
+-- Primes `≡ 1 mod n` exist for `n ≠ 0` (`Nat.exists_prime_gt_modEq_one`); for `n = 0` the set is
+-- empty and `a 0` is the junk `sInf ∅ = 0`.
+well_defined_iff (n : ℕ) : a n if 0 < n := by
+  intro n
+  wd_unfold
+  constructor
+  · rintro ⟨-, ⟨p, hp, hd⟩, -⟩
+    rcases Nat.eq_zero_or_pos n with rfl | h
+    · rw [zero_dvd_iff] at hd
+      have := hp.two_le
+      omega
+    · exact h
+  · intro h
+    obtain ⟨p, hp, -, hmod⟩ := Nat.exists_prime_gt_modEq_one 0 h.ne'
+    exact ⟨fun p hp => hp.one_lt.le, ⟨p, hp, (Nat.modEq_iff_dvd' hp.one_lt.le).mp hmod.symm⟩,
+      OrderBot.bddBelow _⟩
+
 /-- Value of the sequence `a` at 1. -/
 @[category test, AMS 11]
 theorem a_1 : a 1 = 2 := IsLeast.csInf_eq <| by decide

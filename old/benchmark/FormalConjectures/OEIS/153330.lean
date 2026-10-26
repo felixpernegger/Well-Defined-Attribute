@@ -43,6 +43,13 @@ namespace OeisA153330
 def collatzStep (n : ℕ) : ℕ :=
   if n % 2 = 0 then n / 2 else 3 * n + 1
 
+-- `n / 2` is only taken for even `n`.
+well_defined_iff (n : ℕ) : collatzStep n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨two_pos, Nat.dvd_of_mod_eq_zero, fun _ => two_ne_zero⟩
+
 open Classical in
 /-- Number of iterations required to turn $n$ into 1 in the Collatz process,
 or `none` if $n$ does not terminate. -/
@@ -53,6 +60,13 @@ noncomputable def collatzSteps (n : ℕ) : Option ℕ :=
     some (sInf {k : ℕ | (collatzStep^[k]) n = 1})
   else
     none
+
+-- The `sInf` is guarded by the existence of a `k`.
+well_defined_iff (n : ℕ) : collatzSteps n if [] := by
+  intro n
+  wd_unfold
+  simp
+  exact fun _ x hx => ⟨x, hx⟩
 
 open Classical in
 /-- The sequence $a(n) = \mathrm{A006577}(n+1) - \mathrm{A006577}(n)$ for $n > 0$,
@@ -157,6 +171,8 @@ theorem conjecture1 :
       (((Finset.Icc 1 n).filter (fun i ↦ a i = some 0)).card : ℝ) / (n : ℝ)) := by
   sorry
 
+-- junk, benign: the frequency divides by `n`, junk only at `n = 0`, which `liminf … atTop`
+-- ignores. The boundedness side conditions of `liminf` hold: the frequencies lie in `[0, 1]`.
 #well_defined_obligations conjecture1
 prove_well_defined conjecture1
 
@@ -205,6 +221,12 @@ theorem conjecture4 (m : ℤ) (hm : m ≠ 1 ∧ m ≠ 3 ∧ m ≠ 6 ∧ m ≠ 16
       (nhds 1) := by
   sorry
 
+-- JUNK, stronger than intended: the ratio divides by the number of `i ≤ n` with `a i = -m`, and is
+-- `0 / 0 = 0` (not `→ 1`) for every `m` such that neither `m` nor `-m` occurs. By `conjecture3`
+-- this is every `m` with `|m| ∉ 5ℕ + 8ℕ` and `m ∉ {1, 3, 6}`, e.g. `m = ±2, ±4, ±7` (no `a n = ±2`
+-- for `n ≤ 2·10^6`), and `hm` does not exclude them; for `m = -1, -3, -6, -16` the ratio is
+-- `0 / (count of m) → 0`. So the formal statement is (conjecturally) false, while the intended
+-- conjecture is about values `m` that occur; it should assume that `-m` occurs (infinitely often).
 #well_defined_obligations conjecture4
 prove_well_defined conjecture4
 

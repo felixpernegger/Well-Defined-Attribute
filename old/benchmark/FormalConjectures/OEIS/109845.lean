@@ -43,7 +43,8 @@ and for $n \ge 3$:
 $$a(n) = a(n-1)^2 + (-1)^n a(n-1) + (-1)^n.$$
 We use $0$-based indexing here, so $a(n)$ corresponds to the OEIS sequence $a(n+1)$.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℕ
   | 0 => 2
   | 1 => 3
@@ -53,6 +54,23 @@ def a : ℕ → ℕ
       prev * prev - (prev + 1)
     else
       prev * prev + prev + 1
+
+#well_defined_obligations a
+-- `a (n + 1) ≥ 3`, so `a (n + 1) + 1 ≤ a (n + 1) ^ 2`.
+prove_well_defined a by
+  have h3 : ∀ n, 3 ≤ a (n + 1) := by
+    intro n
+    induction n with
+    | zero => decide
+    | succ n ih =>
+      have hsq : 3 * a (n + 1) ≤ a (n + 1) * a (n + 1) := Nat.mul_le_mul_right _ ih
+      show 3 ≤ a (n + 2)
+      rw [show a (n + 2) = if n % 2 = 0 then a (n + 1) * a (n + 1) - (a (n + 1) + 1)
+        else a (n + 1) * a (n + 1) + a (n + 1) + 1 from rfl]
+      split <;> omega
+  have := h3 n
+  have hsq : 3 * a (n + 1) ≤ a (n + 1) * a (n + 1) := Nat.mul_le_mul_right _ this
+  omega
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = 2 := by rfl

@@ -49,6 +49,18 @@ def a (n : ℕ) : ℕ :=
   |>.filter Nat.Prime
   |>.sup id
 
+-- The tag of `/` on `ℕ` asks for `2 ∣ n` in `n / 2`, where the floor `⌊n / 2⌋` is intended.
+well_defined_iff (n : ℕ) : a n if 2 ∣ n := by
+  intro n
+  wd_unfold
+  constructor
+  · exact fun h => h.1
+  · intro h
+    refine ⟨h, by norm_num, fun _ => h, fun _ => by norm_num, fun x hx => ?_, fun _ _ => h,
+      fun _ _ => by norm_num, fun _ x hx => ?_, fun _ _ => trivial⟩ <;>
+    · simp only [Finset.mem_Icc] at hx
+      omega
+
 @[category test, AMS 11]
 theorem a_1 : a 1 = 0 := by decide
 
@@ -72,6 +84,9 @@ theorem conjecture :
     answer(sorry) ↔ ∃ n : ℕ, n > 0 ∧ a n = 0 ∧ n ∉ ({1, 6, 30, 54} : Finset ℕ) := by
   sorry
 
+-- junk, benign: intended truncation; `n / 2` is the intended floor `⌊n / 2⌋` (docstring), and the
+-- tag of `/` on `ℕ` asks for `2 ∣ n`. (`a n = 0` for "no such prime" is the empty `sup`, as the
+-- docstring intends.)
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

@@ -54,13 +54,19 @@ The state of the Rule 167 elementary cellular automaton at time $t$ and position
 The initial condition is a single ON cell at $x=0$.
 $C(t, x)$ is structurally recursive on $t$.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def caState (t : ℕ) (x : ℤ) : ℕ :=
   match t with
   | 0 => if x = 0 then 1 else 0
   | t' + 1 =>
     let C_t' (y : ℤ) := caState t' y
     caRule167 (C_t' (x - 1)) (C_t' x) (C_t' (x + 1))
+
+-- junk, benign: `caRule167` extracts bit `i` of `167` as `167 / 2 ^ i % 2`, and the tag of `/`
+-- asks `2 ^ i ∣ 167`; the floor is the intended bit extraction (intended truncation).
+#well_defined_obligations caState
+prove_well_defined caState
 
 /-- The sequence of bits forming the middle column of the CA pattern, $C_{t, 0}$. -/
 @[well_defined for body]
@@ -116,6 +122,8 @@ theorem a_recurrence (n : ℕ) (hn : 2 ≤ n) : a n = 2 * a (n - 1) + 1 - oeisFl
     sorry
 
 #well_defined_obligations a_recurrence
-prove_well_defined a_recurrence
+prove_well_defined a_recurrence by
+  unfold oeisFloorTerm
+  split_ifs <;> omega
 
 end OeisA267581

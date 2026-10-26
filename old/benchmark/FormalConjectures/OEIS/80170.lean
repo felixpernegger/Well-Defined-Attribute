@@ -66,6 +66,30 @@ def B (k : ℕ) : Prop :=
   let P := ((Nat.divisors k).filter IsPrimePow).max.getD 0
   k / P > P
 
+-- For `k ≥ 2` some prime divides `k`, so `P` is a prime power dividing `k`; for `k = 1` there is no
+-- prime power divisor and `P` is the junk `getD … 0 = 0`.
+well_defined_iff (k : ℕ) : B k if 2 ≤ k := by
+  intro k
+  wd_unfold
+  constructor
+  · rintro ⟨hk0, -, -, -, hne⟩
+    by_contra h
+    obtain rfl : k = 1 := by omega
+    have h1 : Finset.filter IsPrimePow ({1} : Finset ℕ) = ∅ :=
+      Finset.filter_eq_empty_iff.mpr (by simp [not_isPrimePow_one])
+    simp [h1] at hne
+    exact hne rfl
+  · intro hk
+    obtain ⟨p, hp, hpk⟩ := Nat.exists_prime_and_dvd (show k ≠ 1 by omega)
+    have hmem : p ∈ k.divisors.filter IsPrimePow :=
+      Finset.mem_filter.mpr ⟨Nat.mem_divisors.mpr ⟨hpk, by omega⟩, hp.isPrimePow⟩
+    obtain ⟨P, hP⟩ := Finset.max_of_mem hmem
+    obtain ⟨hPd, hPpp⟩ := Finset.mem_filter.mp (Finset.mem_of_max hP)
+    have hget : ((k.divisors.filter IsPrimePow).max).getD 0 = P := by rw [hP]; rfl
+    rw [hget]
+    exact ⟨by omega, fun _ => by omega, fun _ _ => trivial, Nat.dvd_of_mem_divisors hPd,
+      hPpp.ne_zero⟩
+
 @[category test, AMS 11]
 theorem a_2 : ¬A 2 := by unfold A; decide
 

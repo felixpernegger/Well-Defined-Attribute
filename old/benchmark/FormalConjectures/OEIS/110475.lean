@@ -53,6 +53,14 @@ noncomputable def a (n : ℕ) : ℕ :=
   let numCarets := (s.filter fun p => f p > 1).card
   numAsterisks + numCarets
 
+-- `n.factorization` asks for `n ≠ 0`, and `numDistinctPrimes - 1` for a prime factor (`n ≥ 2`);
+-- at `n = 1` the truncation `0 - 1 = 0` coincides with the intended `a 1 = 0`.
+well_defined_iff (n : ℕ) : a n if 2 ≤ n := by
+  intro n
+  wd_unfold
+  rw [Nat.support_factorization, Finset.one_le_card, Nat.nonempty_primeFactors]
+  exact ⟨fun h => h.2.1, fun h => ⟨by omega, h, fun _ => by omega, fun _ _ => by omega⟩⟩
+
 /-- Term theorems verifying the first few values of the sequence against the official OEIS b-file -/
 @[category test, AMS 11]
 theorem a_1 : a 1 = 0 := by
@@ -103,6 +111,9 @@ theorem conjecture :
   ∀ m > 0, m ∉ exceptionalSet ↔ ∃ x y : ℕ, a x = 1 ∧ a y = 1 ∧ m = x + y := by
   sorry
 
+-- junk, self-refuting: `x` and `y` range over all of `ℕ`; at `x = 0` the junk `a 0 = 0`
+-- (`factorization 0 = 0`) falsifies `a x = 1`, so `0` is excluded as a summand, as intended (there
+-- is no `a(0)`); at `x = 1` the truncation gives the intended `a 1 = 0`.
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

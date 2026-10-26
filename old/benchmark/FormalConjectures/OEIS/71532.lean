@@ -43,6 +43,19 @@ open scoped Asymptotics
 def a (n : ℕ) : ℤ :=
   - ∑ k ∈ Icc 1 n, (-1 : ℤ) ^ (3 ^ k / 2 ^ k)
 
+-- The tag of `/` on `ℕ` asks for `2 ^ k ∣ 3 ^ k` in `3 ^ k / 2 ^ k`, where the floor
+-- `⌊(3 / 2) ^ k⌋` is intended; it fails from `k = 1` on.
+well_defined_iff (n : ℕ) : a n if n = 0 := by
+  intro n
+  wd_unfold
+  constructor
+  · intro h
+    by_contra hn
+    have := (h 1 (by simp; omega)).1
+    norm_num at this
+  · rintro rfl
+    simp
+
 /-- Value of the sequence `a` at 1. -/
 @[category test, AMS 11]
 theorem a_1 : a 1 = 1 := by
@@ -75,6 +88,8 @@ Is $a(n) > 0$ for all $n > 2$?
 theorem conjecture1 (n : ℕ) (hn : 2 < n) : 0 < a n := by
   sorry
 
+-- junk, benign: intended truncation; `3 ^ k / 2 ^ k` in `a n` is the intended floor `⌊(3 / 2) ^ k⌋`,
+-- and the tag of `/` on `ℕ` asks for `2 ^ k ∣ 3 ^ k` (`a.WellDefinedAt n ↔ n = 0`).
 #well_defined_obligations conjecture1
 prove_well_defined conjecture1
 
@@ -86,6 +101,8 @@ theorem conjecture2 :
     ∃ N : ℕ, ∀ n : ℕ, N ≤ n → (a n : ℝ) > Real.sqrt (n : ℝ) := by
   sorry
 
+-- junk, benign: intended truncation; `3 ^ k / 2 ^ k` in `a n` is the intended floor `⌊(3 / 2) ^ k⌋`,
+-- and the tag of `/` on `ℕ` asks for `2 ^ k ∣ 3 ^ k` (`a.WellDefinedAt n ↔ n = 0`).
 #well_defined_obligations conjecture2
 prove_well_defined conjecture2
 
@@ -97,6 +114,9 @@ theorem conjecture3 :
     ∃ C : ℝ, 0 < C ∧ (fun n : ℕ ↦ (a n : ℝ)) ~[atTop] (fun n : ℕ ↦ C * Real.log (n : ℝ) ^ 2) := by
   sorry
 
+-- junk, benign: intended truncation; `3 ^ k / 2 ^ k` in `a n` is the intended floor `⌊(3 / 2) ^ k⌋`,
+-- and the tag of `/` on `ℕ` asks for `2 ^ k ∣ 3 ^ k` (`a.WellDefinedAt n ↔ n = 0`). Also `log n` at
+-- `n = 0` (`0 < n`), invisible to `~[atTop]`.
 #well_defined_obligations conjecture3
 prove_well_defined conjecture3
 
@@ -110,6 +130,9 @@ theorem conjecture3_value :
       (fun n : ℕ ↦ (a n : ℝ)) ~[atTop] (fun n : ℕ ↦ C * Real.log (n : ℝ) ^ 2) := by
   sorry
 
+-- junk, benign: intended truncation; `3 ^ k / 2 ^ k` in `a n` is the intended floor `⌊(3 / 2) ^ k⌋`,
+-- and the tag of `/` on `ℕ` asks for `2 ^ k ∣ 3 ^ k` (`a.WellDefinedAt n ↔ n = 0`). Also `log n` at
+-- `n = 0` (`0 < n`), invisible to `~[atTop]`.
 #well_defined_obligations conjecture3_value
 prove_well_defined conjecture3_value
 

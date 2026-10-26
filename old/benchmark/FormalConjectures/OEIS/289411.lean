@@ -87,6 +87,10 @@ theorem a_symm (k : ℕ) (hk : 0 < k) :
     ∀ i : ℕ, i ≤ m_k → a (m_k - i) = a (m_k + i) := by
     sorry
 
+-- UNRESOLVED: `a n` takes `toNat` of the partial sum `∑ k ≤ n, sign (s(5 k) - s(k))`, which needs
+-- the sum to be `≥ 0` ("the sequence is non-negative", says the docstring). True for `n < 3·10^6`
+-- (checked numerically, with minimum `0`), but I know no proof; if it failed, the junk clipping to
+-- `0` could change the truth of the symmetry statement.
 #well_defined_obligations a_symm
 prove_well_defined a_symm
 

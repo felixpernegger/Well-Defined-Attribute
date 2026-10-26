@@ -48,13 +48,18 @@ def reverseDigits (k : ℕ) : ℕ :=
 a n is the Prime-th recurrence with reversal at each step.
 $a(n) = \operatorname{reversal}(p_{a(n-1)})$
 with $a(0)=1$, where $p_k$ is the $k$-th prime number (i.e., $p_1=2, p_2=3, \dots$). -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 noncomputable def a : ℕ → ℕ
   | 0 => 1
   | n + 1 =>
     let k := a n
     if k = 0 then 0
     else reverseDigits (Nat.nth Nat.Prime (k - 1))
+
+#well_defined_obligations a
+prove_well_defined a by
+  all_goals wd_erdos
 
 @[category API, AMS 11]
 lemma a_succ (n : ℕ) :
@@ -91,13 +96,18 @@ theorem a_4 : a 4 = 11 := by
   rfl
 
 /-- Definition of the generalized sequence starting at x. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 noncomputable def aStartAt (x : ℕ) : ℕ → ℕ
   | 0 => x
   | n + 1 =>
     let k := aStartAt x n
     if k = 0 then 0
     else reverseDigits (Nat.nth Nat.Prime (k - 1))
+
+#well_defined_obligations aStartAt
+prove_well_defined aStartAt by
+  all_goals wd_erdos
 
 /-- A sequence $f : \mathbb{N} \to \mathbb{N}$ is ultimately periodic if there exist
 $N, P \in \mathbb{N}$, with $P>0$, such that for all $n \ge N$, $f(n+P) = f(n)$. -/

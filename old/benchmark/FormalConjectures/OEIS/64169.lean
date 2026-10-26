@@ -41,6 +41,13 @@ namespace OeisA64169
 def H (n : ℕ) : ℚ :=
   ∑ k ∈ Finset.Icc 1 n, 1 / (k : ℚ)
 
+-- The summation index `k` is at least `1`.
+well_defined_iff (n : ℕ) : H n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true, Finset.mem_Icc]
+  exact fun x hx => Nat.cast_ne_zero.2 (by omega)
+
 /-- $a(n) = \text{numerator}(H_n) - \text{denominator}(H_n)$. -/
 @[well_defined for body]
 def a (n : ℕ) : ℤ :=

@@ -211,6 +211,8 @@ recursively defined Dirichlet square root by uniqueness.
 theorem f_nonnegative (n : ℕ) (h : n > 0) : f n ≥ 0 := by
   sorry
 
+-- junk, benign: `a005187 e` sums `e / 2 ^ k`, and the tag of `/` asks `2 ^ k ∣ e`; the floor is the
+-- intended `⌊e / 2 ^ k⌋` of the docstring (intended truncation). The rest of `f` is guarded.
 #well_defined_obligations f_nonnegative
 prove_well_defined f_nonnegative
 

@@ -74,6 +74,11 @@ theorem conjecture (n : ℕ) (hn : 1 < n) :
   sorry
 
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+prove_well_defined conjecture by
+  -- `0 = 0 ^ 2 % n` is a square modulo `n`, so `a n ≥ 1`.
+  unfold a
+  split
+  · omega
+  · exact Finset.card_pos.mpr ((Finset.nonempty_range_iff.mpr (by omega)).image _)
 
 end OeisA224

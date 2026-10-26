@@ -52,6 +52,28 @@ The primary defining sequence `a`.
 noncomputable def a (n : ℕ) : ℕ :=
   n.nth A
 
+/-- Powers `2 ^ (m + 2)` are terms: `φ (2 ^ (m + 2)) = 2 ^ (m + 1) = φ (3 · 2 ^ (m + 1))`. -/
+theorem A_two_pow (m : ℕ) : A (2 ^ (m + 2)) := by
+  have h2 : ∀ j, φ (2 ^ (j + 1)) = 2 ^ j := fun j => by
+    rw [Nat.totient_prime_pow Nat.prime_two (by omega)]; simp
+  have e : 2 ^ (m + 2) + 2 ^ (m + 1) = 3 * 2 ^ (m + 1) := by ring
+  refine ⟨by positivity, ?_⟩
+  rw [(h2 (m + 1) : φ (2 ^ (m + 2)) = 2 ^ (m + 1)), e,
+    Nat.totient_mul (Nat.Coprime.pow_right _ (by norm_num)), h2,
+    Nat.totient_prime Nat.prime_three]
+  ring
+
+-- The sequence is infinite: it contains every `2 ^ (m + 2)`.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  have hinf : (Set.ofPred A).Infinite := Set.infinite_of_forall_exists_gt fun k =>
+    ⟨2 ^ (k + 2), A_two_pow k, lt_of_lt_of_le Nat.lt_two_pow_self
+      (Nat.pow_le_pow_right (by norm_num) (by omega))⟩
+  rw [hinf.encard_eq]
+  exact ENat.natCast_lt_top _
+
 /-- Term theorems verifying the first few values of the sequence against the official OEIS b-file -/
 @[category test, AMS 11]
 theorem a_0 : a 0 = 1 := by

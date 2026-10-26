@@ -53,6 +53,14 @@ noncomputable def a (n : ℕ) : ℤ :=
   else
     -1
 
+-- For `n ≠ 0`, `k = 2 n - 1 ≥ 1`, so the subtractions do not truncate.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  refine ⟨fun h _ _ => by omega, fun h m _ => ?_, fun h _ _ _ => by omega, fun h _ m _ => ?_⟩ <;>
+    exact Nat.mul_pos (by omega) (by positivity)
+
 @[category API, AMS 11]
 lemma a_of_isLeast (hm : IsLeast {m | m ≠ 0 ∧ ((2 * n - 1) * 2 ^ m - 1).Prime} m) : a n = m := by
   rw [a, ite_eq_right (by rintro rfl; simp at hm), dite_eq_left ⟨m, hm.1⟩, find_of_isLeast hm]

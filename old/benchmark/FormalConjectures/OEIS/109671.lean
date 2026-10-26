@@ -43,7 +43,8 @@ The primary defining sequence `a`.
 $a(1)=1$; thereafter, $a(2n)=a(n)$, $a(2n+1)$ is the smallest positive number
 such that $|a(2n+1)-a(2n-1)|=a(n)$.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a (n : ℕ) : ℕ :=
   if n = 0 then 0
   else if n = 1 then 1
@@ -58,6 +59,9 @@ def a (n : ℕ) : ℕ :=
     else
       aPrevOdd + aMid
 termination_by n
+
+#well_defined_obligations a
+prove_well_defined a
 
 @[category test, AMS 11]
 theorem a_1 : a 1 = 1 := by native_decide

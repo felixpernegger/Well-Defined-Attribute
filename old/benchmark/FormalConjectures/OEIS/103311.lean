@@ -47,13 +47,17 @@ $$a(n) = 3a(n-1) - 4a(n-2) + 2a(n-3) - a(n-4)$$
 with initial terms $a(0)=0, a(1)=1, a(2)=1, a(3)=0$.
 The sequence takes values in $\mathbb{Z}$.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℤ
 | 0 => 0
 | 1 => 1
 | 2 => 1
 | 3 => 0
 | n + 4 => 3 * a (n + 3) - 4 * a (n + 2) + 2 * a (n + 1) - a n
+
+#well_defined_obligations a
+prove_well_defined a
 
 
 @[category test, AMS 11]

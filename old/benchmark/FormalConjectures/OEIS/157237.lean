@@ -52,6 +52,14 @@ def a (n : ℕ) : ℕ :=
          (N - (2 ^ x + 11 * 2 ^ y)).Prime ∧
          (N - (2 ^ x + 11 * 2 ^ y)) % 6 = 1 then 1 else 0
 
+-- `2 n - 1` is guarded by `n ≠ 0`, and `N - (2 ^ x + 11 · 2 ^ y)` by `2 ^ x + 11 · 2 ^ y < N`.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  wd_split
+  all_goals omega
+
 /-- Value of the sequence `a` at 1. -/
 @[category test, AMS 11]
 theorem a_1 : a 1 = 0 := by decide

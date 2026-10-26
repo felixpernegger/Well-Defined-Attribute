@@ -50,10 +50,14 @@ def IsBasePalindrome (b n : ℕ) : Prop :=
   n = revBase b n
 
 /-- Trajectory of 103 under the Reverse and Add! operation in base 3. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℕ
   | 0 => 103
   | n + 1 => a n + revBase 3 (a n)
+
+#well_defined_obligations a
+prove_well_defined a
 
 /-- Value of the sequence `a` at 0. -/
 @[category test, AMS 11]

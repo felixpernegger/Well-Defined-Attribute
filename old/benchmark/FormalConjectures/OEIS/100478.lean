@@ -45,7 +45,8 @@ Pentanacci $\pi$ sequence: $a(1)=a(2)=a(3)=a(4)=a(5)=1$;
 for $n>5$, $a(n) = \pi(\sum_{j=1}^5 a(n-j))$ where $\pi = A000720$.
 Note on indices: for $n \ge 0$, $a(n)$ corresponds to $A_{n+1}$ in the OEIS sequence.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 noncomputable def a (n : ℕ) : ℕ :=
   match n with
   | 0 => 1
@@ -57,12 +58,16 @@ noncomputable def a (n : ℕ) : ℕ :=
     let sumTerms := a (i + 4) + a (i + 3) + a (i + 2) + a (i + 1) + a i
     π sumTerms
 
+#well_defined_obligations a
+prove_well_defined a
+
 /--
 A general sequence defined by the Pentanacci $\pi$ recurrence, starting with arbitrary initial
 values $v: \text{Fin } 5 \to \mathbb{N}$.
 The sequence $a_{\mathrm{general}}(v, n)$ is the n-th term (0-indexed).
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 noncomputable def aGeneral (v : Fin 5 → ℕ) (n : ℕ) : ℕ :=
   match n with
   | 0 => v 0
@@ -75,6 +80,9 @@ noncomputable def aGeneral (v : Fin 5 → ℕ) (n : ℕ) : ℕ :=
       aGeneral v (i + 4) + aGeneral v (i + 3) + aGeneral v (i + 2) + aGeneral v (i + 1) +
         aGeneral v i
     π sumTerms
+
+#well_defined_obligations aGeneral
+prove_well_defined aGeneral
 
 /-- Term theorems verifying the first few values of the sequence against the official OEIS b-file -/
 @[category test, AMS 11]

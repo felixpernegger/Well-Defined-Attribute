@@ -75,6 +75,13 @@ noncomputable def ratExpression (n : ℕ) : ℚ :=
   else
     0
 
+-- Guarded by `n > 0`; `i + 1 ≠ 0`.
+well_defined_iff (n : ℕ) : ratExpression n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨fun h => Nat.cast_ne_zero.2 (by omega), fun _ _ _ => by positivity⟩
+
 /--
 Conjecture: for $n > 3$,
 $\textrm{numerator}(-2/n + \sum_{k=1}^{n} \frac{2^k}{k}) == 0 (\textrm{mod} n^2)$

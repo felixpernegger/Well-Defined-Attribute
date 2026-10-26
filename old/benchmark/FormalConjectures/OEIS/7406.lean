@@ -71,6 +71,13 @@ namespace OeisA7406
 def a (n : ℕ) : ℕ :=
   (∑ k ∈ Finset.Icc 1 n, (1 : ℚ) / (k : ℚ) ^ 2).num.natAbs
 
+-- The summation index `k` is at least `1`.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true, Finset.mem_Icc]
+  exact fun x hx => pow_ne_zero _ (Nat.cast_ne_zero.2 (by omega))
+
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := by decide +native
 

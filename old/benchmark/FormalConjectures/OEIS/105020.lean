@@ -111,6 +111,9 @@ theorem conjecture :
       (a k).IsSemiprime := by
   sorry
 
+-- junk, benign: `antidiagonalIndex n = (√(8 n + 1) - 1) / 2` truncates whenever `⌊√(8 n + 1)⌋` is
+-- even (e.g. `n = 2`); its docstring asks for exactly this floor. The other conditions of `a i`,
+-- `T_c ≤ i ≤ T_c + c` and `c - k ≤ c + 1`, are the defining property of the antidiagonal index.
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

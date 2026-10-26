@@ -44,13 +44,17 @@ namespace OeisA113252
 a n is the sequence defined by the linear recurrence
 $a(n) = -4 a(n-1) + 144 a(n-3) + 1296 a(n-4)$ with initial values $-1, 4, 92, 784$.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℤ
 | 0 => -1
 | 1 => 4
 | 2 => 92
 | 3 => 784
 | n + 4 => -4 * a (n + 3) + 144 * a (n + 1) + 1296 * a n
+
+#well_defined_obligations a
+prove_well_defined a
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = -1 := by rfl

@@ -45,6 +45,24 @@ def a (n : ℕ) : ℕ :=
     let diff : ℤ := (n.choose k : ℤ) - (if k = 0 then 0 else (n.choose (k - 1) : ℤ))
     (diff ^ 3).toNat
 
+-- `n / 2` asks for `2 ∣ n`; the cubed differences are `≥ 0`, as `choose n` increases up to `n / 2`.
+well_defined_iff (n : ℕ) : a n if 2 ∣ n := by
+  intro n
+  wd_unfold
+  constructor
+  · exact fun h => h.1
+  · intro h
+    refine ⟨h, two_ne_zero, fun _ => h, fun _ => two_ne_zero, fun _ _ h' => h',
+      fun x hx => ⟨fun hx0 => Nat.one_le_iff_ne_zero.2 hx0, ?_⟩⟩
+    have hx' : x ≤ n / 2 := Nat.lt_succ_iff.1 (Finset.mem_range.1 hx)
+    split_ifs with h0
+    · simp only [sub_zero]; positivity
+    · apply pow_nonneg
+      rw [sub_nonneg]
+      norm_cast
+      have := Nat.choose_le_succ_of_lt_half_left (r := x - 1) (n := n) (by omega)
+      rwa [Nat.sub_add_cancel (by omega)] at this
+
 /-- Auxiliary sequence $b(n) = a(2n-1)$. -/
 @[well_defined for body]
 def b (n : ℕ) : ℕ :=
@@ -79,6 +97,9 @@ theorem conjecture (n k p : ℕ) (hn : 0 < n) (hk : 0 < k) (hp : p.Prime) (hp_ge
     (b (n * p ^ k) : ℤ) ≡ (b (n * p ^ (k - 1)) : ℤ) [ZMOD (p : ℤ) ^ (3 * k)] := by
   sorry
 
+-- junk, benign: `b m = a (2 m - 1)`, and `a n` sums over `k ≤ n / 2`, which truncates for the odd
+-- `2 m - 1`; the docstring of `a` asks for `⌊n / 2⌋`, so the floor is the intended value. The rest
+-- holds: `1 ≤ 2 m` for `m = n p ^ k > 0`, and the cubed differences are `≥ 0` (`well_defined_iff`).
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

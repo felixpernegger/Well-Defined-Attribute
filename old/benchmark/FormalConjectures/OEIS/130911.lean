@@ -47,6 +47,12 @@ def signWeight (k : ℕ) : ℤ :=
 noncomputable def a (n : ℕ) : ℤ :=
   ∑ i ∈ Finset.range n, signWeight (Nat.nth Nat.Prime i)
 
+-- There are infinitely many primes.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]
+
 /-- Value of the sequence `a` at 0. -/
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := by rfl

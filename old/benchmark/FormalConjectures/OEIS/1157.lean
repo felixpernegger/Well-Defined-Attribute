@@ -70,6 +70,7 @@ theorem conjecture :
   sorry
 
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+prove_well_defined conjecture by
+  all_goals positivity
 
 end OeisA1157

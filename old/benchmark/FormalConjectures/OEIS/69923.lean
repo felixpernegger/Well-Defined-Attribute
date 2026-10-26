@@ -48,6 +48,17 @@ noncomputable def a (n : ℕ) : ℕ :=
     let p := Nat.nth Nat.Prime (n - 1)
     ((Icc (2 ^ n) (2 ^ n + p)).filter Nat.Prime).card
 
+-- There are infinitely many primes.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  wd_split
+  all_goals first
+    | omega
+    | trivial
+    | wd_erdos
+
 /-- Value of the sequence `a` at 1. -/
 @[category test, AMS 11]
 theorem a_1 : a 1 = 2 := by

@@ -77,7 +77,8 @@ theorem conjecture1 (k : ℕ) (hk : 2 < k) (n : ℕ) (hn : 2 ≤ n) :
   sorry
 
 #well_defined_obligations conjecture1
-prove_well_defined conjecture1
+prove_well_defined conjecture1 by
+  all_goals positivity
 
 /--
 Conjecture (ii): all the numbers $\pi(n^2)/n^2$ ($n = 1, 2, 3, \ldots$) are pairwise distinct.
@@ -95,6 +96,7 @@ theorem conjecture2 :
   sorry
 
 #well_defined_obligations conjecture2
-prove_well_defined conjecture2
+prove_well_defined conjecture2 by
+  all_goals positivity
 
 end OeisA38098

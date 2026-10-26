@@ -48,17 +48,49 @@ directly executable. -/
 def next (n : ℕ) : ℕ :=
   Nat.minFac (∏ d ∈ n.divisors, (d + n / d))
 
+-- `n.divisors` asks for `n ≠ 0`; then the product has the factor `1 + n ≥ 2`, so it is `≠ 1`.
+well_defined_iff (n : ℕ) : next n if n ≠ 0 := by
+  intro n
+  wd_unfold
+  constructor
+  · exact fun h => h.1
+  · intro h
+    refine ⟨h, fun _ => h,
+      fun x hx => ⟨Nat.dvd_of_mem_divisors hx, (Nat.pos_of_mem_divisors hx).ne'⟩, fun h3 => ?_⟩
+    have h1 : (1 + n / 1) ∣ ∏ d ∈ n.divisors, (d + n / d) :=
+      Finset.dvd_prod_of_mem _ (Nat.one_mem_divisors.mpr h)
+    rw [h3, Nat.dvd_one, Nat.div_one] at h1
+    omega
+
 /-- Product of the first $n$ terms of Chua's sequence. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def product : ℕ → ℕ
   | 0 => 1
   | n + 1 => product n * next (product n)
+
+/-- Every partial product is positive (`minFac` is positive). -/
+theorem product_ne_zero (n : ℕ) : product n ≠ 0 := by
+  induction n with
+  | zero => simp [product]
+  | succ k ih => simp only [product]; exact Nat.mul_ne_zero ih (Nat.minFac_pos _).ne'
+
+#well_defined_obligations product
+prove_well_defined product by
+  exact product_ne_zero _
 
 /-- Chua's sequence, extended by $a(0) = 1$. -/
 @[well_defined for body]
 def a : ℕ → ℕ
   | 0 => 1
   | n + 1 => next (product n)
+
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro m
+  wd_unfold
+  simp only [iff_true]
+  intro n _
+  exact product_ne_zero n
 
 @[category test, AMS 11]
 theorem a_1 : a 1 = 2 := by

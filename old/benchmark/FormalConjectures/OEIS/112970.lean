@@ -42,7 +42,8 @@ a n is the generalized Stern sequence, defined by the recurrence relations:
 $a(2n+1) = a(n)$ and $a(2n) = a(n)$ + $a(n-2)$ with $a(0) = 1$, $a(1) = 1$
 and $a(n) = 0$ for $n \le -1$.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a (n : ℕ) : ℕ :=
   if n = 0 then 1
   else if n = 1 then 1
@@ -57,6 +58,11 @@ def a (n : ℕ) : ℕ :=
         else a (k - 2)
       a k + aPrev
 termination_by n
+
+-- junk, benign: intended truncation; `k := n / 2` is the intended floor (for odd `n = 2k + 1` the
+-- recurrence uses `a k`), and the tag of `/` on `ℕ` asks for `2 ∣ n`, which fails for odd `n`.
+#well_defined_obligations a
+prove_well_defined a
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = 1 := by unfold a; rfl

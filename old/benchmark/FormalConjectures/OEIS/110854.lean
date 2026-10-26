@@ -114,6 +114,9 @@ theorem conjecture :
   ∀ d : ℕ, (d = 1 ∨ Even d) → ∃ n > 0, d = (a n).natAbs := by
   sorry
 
+-- junk, benign: the local function `p k = prime (k - 1)` is checked at every `k` (`∀ k, 1 ≤ k`),
+-- although `a n` (`n > 0`) only uses it at `k = 2n + 2, 2n + 1, 2n, 2n - 1 ≥ 1`; `p 0` would be
+-- the junk `prime (0 - 1) = 2`, but it is never used. Every other obligation holds.
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

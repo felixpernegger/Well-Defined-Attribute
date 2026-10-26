@@ -41,6 +41,14 @@ namespace OeisA7918
 noncomputable def a (n : ℕ) : ℕ :=
   sInf { p : ℕ | p.Prime ∧ n ≤ p }
 
+-- There are arbitrarily large primes.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  obtain ⟨p, hp, hp'⟩ := Nat.exists_infinite_primes n
+  exact ⟨⟨p, hp', hp⟩, OrderBot.bddBelow _⟩
+
 /-- Value of the sequence `a` at 0. -/
 @[category test, AMS 11]
 theorem a_0 : a 0 = 2 := by
@@ -92,7 +100,11 @@ theorem conjecture1 (n : ℕ) (hn : 0 < n) :
   sorry
 
 #well_defined_obligations conjecture1
-prove_well_defined conjecture1
+prove_well_defined conjecture1 by
+  all_goals first
+    | exact OrderBot.bddBelow _
+    -- sorry: the Green–Tao theorem gives an arithmetic progression of `n` primes.
+    | sorry
 
 /--
 If $n > 1$, then $a(n) < n^{n^{1/n}}$.
@@ -104,6 +116,11 @@ theorem conjecture2 (n : ℕ) (hn : 1 < n) :
   sorry
 
 #well_defined_obligations conjecture2
-prove_well_defined conjecture2
+prove_well_defined conjecture2 by
+  all_goals have hn0 : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
+  all_goals first
+    | exact hn0
+    | exact fun h => absurd h hn0
+    | exact fun h _ => absurd h hn0
 
 end OeisA7918

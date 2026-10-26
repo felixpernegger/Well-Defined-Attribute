@@ -90,7 +90,9 @@ theorem divisibility_fact (n : ℕ) (hn : 2 ≤ n) : (((a n)^4 - 1) : ℕ) ∣ (
   exact Nat.sub_one_dvd_pow_sub_one (a n ^ 4) m
 
 #well_defined_obligations divisibility_fact
-prove_well_defined divisibility_fact
+prove_well_defined divisibility_fact by
+  rw [Nat.one_le_iff_ne_zero]
+  simp [a]
 
 /--
 I conjecture that { $a(n)$ ; $n>1$ } are the numbers such that $n^4-1$ divides $2^n-1$,
@@ -102,6 +104,8 @@ theorem conjecture :
   ∀ k : ℕ, ((k^4 - 1) : ℕ) ∣ (2^k - 1 : ℕ) → k > 1 → ∃ n : ℕ, 2 ≤ n ∧ k = a n := by
   sorry
 
+-- junk, benign: `k ^ 4 - 1` truncates to `0` at `k = 0`; the hypothesis `0 ∣ 0` holds there, but
+-- the next hypothesis `k > 1` excludes `k = 0`.
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

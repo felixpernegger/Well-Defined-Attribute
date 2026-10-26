@@ -47,7 +47,8 @@ For $2 \le k \le n-1$, $R_k(n)$ is defined recursively:
 $$R_k(n) = k - \frac{k+1}{R_{k+1}(n)}$$
 The base case is $R_{n-1}(n) = (n-1) - \frac{n}{-4}$.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def continuedFractionDenominator (n k : ℕ) : ℚ :=
   if n ≤ 2 then 0
   else
@@ -64,6 +65,14 @@ def continuedFractionDenominator (n k : ℕ) : ℚ :=
         (k : ℚ) - (k + 1 : ℚ) / R_next
     else 0
 termination_by n - k
+
+#well_defined_obligations continuedFractionDenominator
+prove_well_defined continuedFractionDenominator by
+  -- sorry: `R_(k+1)(n) > 0`. `S_k = k (k - 2) / (k - 1)` solves `S_k = k - (k + 1) / S_(k+1)`, so
+  -- `e_k = R_k - S_k = (k + 1) e_(k+1) / (R_(k+1) S_(k+1))` has the sign of `e_(k+1)`, starting
+  -- from `e_(n-1) = (n - 1) / (n - 2) + n / 4 > 0`; hence `R_k = S_k + e_k > 0` for `k ≥ 2` (as for
+  -- the same continued fraction in A372761).
+  all_goals sorry
 
 /--
 Denominator of the continued fraction

@@ -75,6 +75,10 @@ Conjecture: the sequence A228828 is infinite.
 theorem conjecture : {a n | n}.Infinite := by
   sorry
 
+-- junk, benign: `a n` needs infinitely many `n` with `n ^ 2 + π n` prime, which is the open
+-- conjecture itself; if there were only finitely many, `Nat.nth` would give the junk `0` beyond
+-- them, adding at most the element `0` to a finite set, so the statement is false exactly when
+-- intended.
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

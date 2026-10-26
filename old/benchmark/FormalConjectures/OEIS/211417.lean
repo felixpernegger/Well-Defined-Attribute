@@ -48,6 +48,15 @@ def a (n : ℕ) : ℕ :=
   (Nat.factorial (30 * n) * Nat.factorial n) /
   (Nat.factorial (15 * n) * Nat.factorial (10 * n) * Nat.factorial (6 * n))
 
+-- The ratio is an integer (Chebyshev), and factorials are positive.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  -- sorry: Chebyshev's factorial ratio is integral, by Legendre's formula and
+  -- `⌊15 x⌋ + ⌊10 x⌋ + ⌊6 x⌋ ≤ ⌊30 x⌋ + ⌊x⌋` for real `x ≥ 0`.
+  exact ⟨sorry, by positivity⟩
+
 open Nat Int Finset
 
 @[well_defined for body]

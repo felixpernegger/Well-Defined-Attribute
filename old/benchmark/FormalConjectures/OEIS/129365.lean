@@ -97,6 +97,8 @@ theorem conjecture1 (n : ℕ) (hn : 0 < n) :
       ((Finset.Icc 1 n).prod fun j => (Finset.Icc 1 n).prod fun k => Nat.gcd j k) := by
   sorry
 
+-- junk, benign: `n / k` asks `k ∣ n`; the floor `⌊n / k⌋` is intended (intended truncation, as in
+-- the docstring of `a`).
 #well_defined_obligations conjecture1
 prove_well_defined conjecture1
 
@@ -120,6 +122,8 @@ theorem conjecture2 (n p : ℕ) (hn : 0 < n) (hp : p.Prime) :
     (∃ m : ℕ, a n = m ∧ p ∣ m) ↔ p ≤ n / 3 := by
   sorry
 
+-- junk, benign: `a n` floors `n / k` and `n / 3` floors, both as intended (`p ≤ ⌊n / 3⌋` iff
+-- `p ≤ n / 3` for natural `p`): intended truncation.
 #well_defined_obligations conjecture2
 prove_well_defined conjecture2
 
@@ -143,6 +147,7 @@ theorem conjecture3 (n p k : ℕ) (hn : 0 < n) (hp : p.Prime) (hk : k < p) :
     padicValRat p (a (n * p)) = padicValRat p (a (n * p + k)) := by
   sorry
 
+-- junk, benign: `a (n p)` and `a (n p + k)` floor `n / k` as intended (intended truncation).
 #well_defined_obligations conjecture3
 prove_well_defined conjecture3
 
@@ -163,7 +168,10 @@ theorem conjecture4 (n p : ℕ) (hn : 0 < n) (hp : p.Prime) :
     padicValRat p (a (n * p)) = ∑' i : ℕ, (b (n / p ^ i) : ℤ) := by
   sorry
 
+-- junk, benign: `a (n p)` and `n / p ^ i` floor as intended (intended truncation); the remaining
+-- obligations hold (`p ^ i ≠ 0`; the `tsum` has finite support since `b 0 = 0`).
 #well_defined_obligations conjecture4
-prove_well_defined conjecture4
+prove_well_defined conjecture4 by
+  all_goals try exact pow_ne_zero _ hp.ne_zero
 
 end OeisA129365

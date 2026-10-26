@@ -41,6 +41,13 @@ namespace OeisA53067
 @[well_defined for body]
 def triangular (n : ℕ) : ℕ := n * (n + 1) / 2
 
+-- `n (n + 1)` is even.
+well_defined_iff (n : ℕ) : triangular n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨even_iff_two_dvd.1 (Nat.even_mul_succ_self n), by omega⟩
+
 /-- Concatenates two natural numbers $a$ and $b$ base 10. -/
 @[well_defined for body]
 def concatenateNats (a b : ℕ) : ℕ :=
@@ -91,7 +98,10 @@ theorem conjecture :
   sorry
 
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+prove_well_defined conjecture by
+  all_goals first
+    | exact OrderBot.bddBelow _
+    | exact ‹∃ n, 2 < n ∧ Nat.Prime (a n)›
 
 
 end OeisA53067

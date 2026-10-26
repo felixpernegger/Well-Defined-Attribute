@@ -75,6 +75,10 @@ theorem conjecture :
     (fun n : ℕ => (a n : ℝ)) =O[Filter.atTop] (fun n : ℕ => (n ^ 3 : ℝ)) := by
   sorry
 
+-- junk, self-refuting: `2 ^ n - m` truncates to `0` for `m > 2 ^ n`, and `Nat.Prime 0` is false, so
+-- such `m` are never witnesses (in the first conjunct and in the `filter` of `a n`). For `a n` the
+-- checker also asks `m ≤ 2 ^ n` for every `m`, not only for `m ∈ List.range (2 ^ n + 1)`, where it
+-- holds: the `List.filter` predicate gets no membership hypothesis (tool limitation).
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

@@ -62,6 +62,16 @@ def a (n : ℕ) : ℕ :=
     -- The division is exact, since the result is an integer sequence.
     numerator / denominator
 
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  refine ⟨fun h => Nat.pos_of_ne_zero h, fun _ _ _ => Nat.one_le_two_pow, fun _ => ?_,
+    fun _ => Nat.factorial_ne_zero _⟩
+  -- sorry: the division is exact: `v₂(n!) ≤ n - 1`, and for odd `p ≤ n`, `v_p(n!) ≤ ⌊(n-1)/(p-1)⌋`
+  -- (Legendre), which is at most the number of `k < n` with `ord_p 2 ∣ k`, i.e. with `p ∣ 2 ^ k - 1`.
+  sorry
+
 
 @[category test, AMS 11]
 lemma a_1 : a 1 = 1 := by rfl

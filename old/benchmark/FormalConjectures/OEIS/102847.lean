@@ -36,10 +36,14 @@ namespace OeisA102847
 
 /-- The primary defining sequence `a`.
 $a(0)=1$, $a(n) = a(n-1)^2 + 2$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℕ
   | 0 => 1
   | n + 1 => (a n) ^ 2 + 2
+
+#well_defined_obligations a
+prove_well_defined a
 
 /-- Term theorems verifying the first few values of the sequence against the official OEIS b-file -/
 @[category test, AMS 11]
@@ -68,6 +72,10 @@ When is the next prime in the sequence?
 theorem conjecture : answer(sorry) = sInf {n : ℕ | 4 < n ∧ (a n).Prime} := by
   sorry
 
+-- junk, benign: whether a prime `a n` with `n > 4` exists is the open question; if none does,
+-- `sInf ∅ = 0`, which is no index `> 4` and so unambiguously encodes "no further prime" as the
+-- answer.
+-- (`BddBelow` holds trivially on `ℕ`.)
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

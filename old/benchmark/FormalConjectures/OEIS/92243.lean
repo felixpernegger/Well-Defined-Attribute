@@ -43,6 +43,15 @@ where $p_i$ is the $i$-th prime (0-indexed). -/
 noncomputable def primeGap (n : ℕ) : ℕ :=
   Nat.nth Nat.Prime n - Nat.nth Nat.Prime (n - 1)
 
+-- There are infinitely many primes and `nth` is monotone; only `n - 1` asks for `1 ≤ n`.
+well_defined_iff (n : ℕ) : primeGap n if 1 ≤ n := by
+  intro n
+  wd_unfold
+  have hp : ∀ m : ℕ, (m : ℕ∞) < (Set.ofPred Nat.Prime).encard := fun m => by
+    rw [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]; exact ENat.natCast_lt_top _
+  exact ⟨fun h => h.2.1, fun h => ⟨hp _, h, hp _,
+    Nat.nth_monotone Nat.infinite_setOfPred_prime (Nat.sub_le _ _)⟩⟩
+
 /-- Score at stage $n$ in "tug of war" between prime gap increases vs. prime gap decreases. -/
 @[well_defined for body]
 noncomputable def a (n : ℕ) : ℤ :=
@@ -50,6 +59,9 @@ noncomputable def a (n : ℕ) : ℤ :=
   else
     ∑ k ∈ Finset.Icc 2 n,
       ((primeGap k : ℤ) - (primeGap (k - 1) : ℤ)).sign
+
+-- The summation starts at `k = 2`, so `primeGap k` and `primeGap (k - 1)` have `k - 1 ≥ 1`.
+well_defined_iff (n : ℕ) : a n if []
 
 /-- Value of the sequence `a` at 0. -/
 @[category test, AMS 11]

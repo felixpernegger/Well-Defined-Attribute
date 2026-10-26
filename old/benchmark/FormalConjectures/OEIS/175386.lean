@@ -53,6 +53,13 @@ def a (n : ℕ) : ℕ :=
     (num : ℚ) / (i : ℚ)
   ).den
 
+-- `1 ≤ i ≤ n`, so `i + 1 ≤ 2 n` and `i ≠ 0`.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true, Finset.mem_Icc]
+  exact fun x hx => ⟨by omega, by omega, Nat.cast_ne_zero.2 (by omega)⟩
+
 
 
 @[category test, AMS 11]

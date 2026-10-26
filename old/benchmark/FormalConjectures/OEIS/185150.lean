@@ -45,6 +45,13 @@ def a (n : ℕ) : ℕ :=
   ∑ p ∈ Finset.Ioo (n ^ 2) ((n + 1) ^ 2),
     if p.Prime ∧ p ≠ 2 ∧ jacobiSym (n : ℤ) p = 1 then 1 else 0
 
+-- The Jacobi symbol is only taken at odd primes.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  exact fun _ _ hp h2 => hp.odd_of_ne_two h2
+
 /-- Value of the sequence `a` at 0. -/
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := by rfl

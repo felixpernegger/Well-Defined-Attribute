@@ -39,13 +39,17 @@ namespace OeisA107247
 /-- Nonacci number (Fibonacci 9-step number).
 $F_9(n)$ is defined by the linear recurrence $F_9(n+9) = \sum_{i=0}^8 F_9(n+i)$,
 with $F_9(0) = \dots = F_9(7) = 0$ and $F_9(8) = 1$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def nonacci : ℕ → ℕ
   | 0 => 0 | 1 => 0 | 2 => 0 | 3 => 0 | 4 => 0 | 5 => 0 | 6 => 0 | 7 => 0
   | 8 => 1
   | n + 9 =>
     nonacci (n + 8) + nonacci (n + 7) + nonacci (n + 6) + nonacci (n + 5) +
     nonacci (n + 4) + nonacci (n + 3) + nonacci (n + 2) + nonacci (n + 1) + nonacci n
+
+#well_defined_obligations nonacci
+prove_well_defined nonacci
 
 /--
 The primary defining sequence `a`.
@@ -106,6 +110,9 @@ theorem conjecture :
     answer(sorry) = a (sInf {n : ℕ | 8 < n ∧ (a n).Prime}) := by
   sorry
 
+-- junk, benign: whether a prime `a n` with `n > 8` exists is the open question; if none does, the
+-- answer becomes `a (sInf ∅) = a 0 = 0`, which is no prime and so unambiguously encodes "none".
+-- (`BddBelow` holds trivially on `ℕ`.)
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

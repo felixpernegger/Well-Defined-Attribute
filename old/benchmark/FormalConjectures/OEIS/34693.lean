@@ -40,6 +40,21 @@ open Filter
 @[well_defined for body]
 noncomputable def a (n : ℕ) : ℕ := Nat.nth (fun k ↦ (k * n + 1).Prime) 0
 
+-- For `n ≠ 0` there is a prime `p ≡ 1 mod n`; for `n = 0`, `k * 0 + 1 = 1` is never prime.
+well_defined_iff (n : ℕ) : a n if n ≠ 0 := by
+  intro n
+  wd_unfold
+  constructor
+  · rintro h rfl
+    simp [Nat.not_prime_one] at h
+  · intro hn
+    obtain ⟨p, hp, hp1, hmod⟩ := Nat.exists_prime_gt_modEq_one 1 hn
+    have hd : n ∣ p - 1 := (Nat.modEq_iff_dvd' (by omega)).1 hmod.symm
+    obtain ⟨k, hk⟩ := hd
+    have : 0 < ({k | (k * n + 1).Prime} : Set ℕ).encard :=
+      Set.encard_pos.2 ⟨k, by simp only [Set.mem_setOf_eq]; rw [mul_comm, ← hk]; convert hp; omega⟩
+    simpa using this
+
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := by simp [a]
 
@@ -112,6 +127,8 @@ prove_well_defined exists_k_best_possible
 theorem a_isBigO : (fun n ↦ (a n : ℝ)) =O[atTop] (fun n ↦ Real.log n * Real.log (Real.log n)) := by
   sorry
 
+-- junk, benign: `a 0 = 0` (no prime `k * 0 + 1`), `log 0`, `log (log 1)` and `log (log 0)` are junk
+-- only at `n = 0, 1`, which `=O[atTop]` ignores.
 #well_defined_obligations a_isBigO
 prove_well_defined a_isBigO
 
@@ -120,6 +137,8 @@ prove_well_defined a_isBigO
 theorem a_unbounded : ¬BddAbove (Set.range fun n ↦ a n / (Real.log n * Real.log (Real.log n))) := by
   sorry
 
+-- junk, benign: `a 0 = 0`, and the quotient divides by `log n * log (log n) = 0` (or takes `log` of
+-- `log n ≤ 0`) only at `n = 0, 1`; finitely many values do not change whether the range is bounded.
 #well_defined_obligations a_unbounded
 prove_well_defined a_unbounded
 

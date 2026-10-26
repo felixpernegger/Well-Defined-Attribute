@@ -51,6 +51,15 @@ def a (n : ℕ) : ℚ :=
     (n.factorial : ℚ) *
       ∑ d ∈ n.divisors, ((moebius (n / d) : ℤ) : ℚ) * harmonic d
 
+-- Divisors of `n ≠ 0` are positive and at most `n`.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  refine ⟨fun h => h, fun h _ => h, fun _ _ _ h _ => h, fun _ _ _ _ h => h, fun _ x hx => ?_⟩
+  have hx0 := Nat.pos_of_mem_divisors hx
+  exact ⟨Nat.dvd_of_mem_divisors hx, hx0.ne', (Nat.div_pos (Nat.divisor_le hx) hx0).ne'⟩
+
 /-- Value of the sequence `a` at 1. -/
 @[category test, AMS 11]
 theorem a_1 : a 1 = 1 := by

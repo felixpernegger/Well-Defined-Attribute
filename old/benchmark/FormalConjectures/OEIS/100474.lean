@@ -41,14 +41,33 @@ namespace OeisA100474
 @[well_defined for body]
 def triangular (n : ℕ) : ℕ := n * (n + 1) / 2
 
+-- `n (n + 1)` is even.
+well_defined_iff (n : ℕ) : triangular n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨even_iff_two_dvd.1 (Nat.even_mul_succ_self n), two_ne_zero⟩
+
 /-- The primary defining sequence `a`. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 noncomputable def a : ℕ → ℕ
   | 0 => 0
   | 1 => 1
   | n + 2 =>
     (Finset.Ico (triangular (n + 1) - 1) (triangular (n + 2) - 1)).prod (Nat.nth Nat.Prime) -
       a (n + 1)
+
+#well_defined_obligations a
+prove_well_defined a by
+  all_goals intros
+  all_goals first
+    | (rw [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]; exact ENat.natCast_lt_top _)
+    | (simp only [triangular]; apply (Nat.one_le_div_iff two_pos).2; nlinarith)
+    -- sorry: `a (n + 1) ≤ P (n + 1)`, the product of the `n + 1` primes of block `n + 1`, and
+    -- `P (n + 1) ≤ P (n + 2)`: block `n + 2` has more factors, each larger than those of
+    -- block `n + 1`.
+    | sorry
 
 @[category API, AMS 11]
 lemma nth_prime_five : Nat.nth Nat.Prime 5 = 13 := by
@@ -170,6 +189,10 @@ theorem next_semiprime :
   sorry
 
 #well_defined_obligations next_semiprime
-prove_well_defined next_semiprime
+prove_well_defined next_semiprime by
+  all_goals first
+    | exact OrderBot.bddBelow _
+    -- sorry: the linked formal proof exhibits the next semiprime term after `a 11`.
+    | sorry
 
 end OeisA100474

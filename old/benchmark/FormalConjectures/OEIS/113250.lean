@@ -42,13 +42,17 @@ namespace OeisA113250
 
 /-- a n is the sequence defined by the linear recurrence $a(n) = -4 a(n-1) + 64 a(n-3) + 256 a(n-4)$
 with initial values $-1, 4, 32, 64$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℤ
 | 0 => -1
 | 1 => 4
 | 2 => 32
 | 3 => 64
 | n + 4 => -4 * a (n + 3) + 64 * a (n + 1) + 256 * a n
+
+#well_defined_obligations a
+prove_well_defined a
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = -1 := by rfl

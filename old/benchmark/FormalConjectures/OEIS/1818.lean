@@ -94,7 +94,19 @@ theorem conjecture1 (n : ℕ) (hn : 1 ≤ n) :
   sorry
 
 #well_defined_obligations conjecture1
-prove_well_defined conjecture1
+-- `ζ ≠ 0`, and `ζ ^ (i - j) ≠ 1` since `0 < |i - j| < 2 n`.
+prove_well_defined conjecture1 by
+  all_goals
+    rename_i hζ
+    have hi := i.isLt
+    have hj := j.isLt
+    have hij : (i : ℕ) ≠ j := fun e => h (Fin.ext e)
+  · intro hz
+    exact absurd hz (hζ.ne_zero (by omega))
+  · rw [sub_ne_zero, ne_comm, Ne, hζ.zpow_eq_one_iff_dvd]
+    intro hd
+    have := Int.eq_zero_of_abs_lt_dvd hd (abs_lt.2 ⟨by push_cast; omega, by push_cast; omega⟩)
+    omega
 
 /--
 Conjecture 2: Let $p$ be an odd prime. Then the permanent of the $(p-1) \times (p-1)$ matrix
@@ -112,6 +124,25 @@ theorem conjecture2 {p : ℕ} (hp : p.Prime) (h_odd : p ≠ 2) :
   sorry
 
 #well_defined_obligations conjecture2
-prove_well_defined conjecture2
+prove_well_defined conjecture2 by
+  all_goals first
+    | (have := hp.eq_two_or_odd; have := hp.two_le; omega)
+    | skip
+  -- `i - j` and `j - i` are positive and below `p`, so units mod `p ^ 2`.
+  all_goals
+    wd_unfold
+    have hi := i.isLt
+    have hj := j.isLt
+    generalize hI : (i : ℕ) + 1 = I
+    generalize hJ : (j : ℕ) + 1 = J
+    intro hne
+    rw [Int.cast_sub, Int.cast_natCast, Int.cast_natCast]
+    rcases lt_or_gt_of_ne hne with h | h
+    · rw [← neg_sub, ← Nat.cast_sub h.le]
+      refine IsUnit.neg ((ZMod.isUnit_natCast_iff_not_dvd_pow hp two_pos).2 ?_)
+      exact Nat.not_dvd_of_pos_of_lt (by omega) (by omega)
+    · rw [← Nat.cast_sub h.le]
+      refine (ZMod.isUnit_natCast_iff_not_dvd_pow hp two_pos).2 ?_
+      exact Nat.not_dvd_of_pos_of_lt (by omega) (by omega)
 
 end OeisA1818

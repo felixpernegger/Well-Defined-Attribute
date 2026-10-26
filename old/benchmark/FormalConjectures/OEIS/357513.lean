@@ -49,6 +49,13 @@ A357513: $a(n) = \text{numerator of }
 def a (n : ℕ) : ℕ :=
  ∑ k ∈ (Finset.Icc 1 n), ((n.choose k : ℚ) ^ 2 * ((n + k).choose k : ℚ) ^ 2) / k ^ 3 |>.num.natAbs
 
+-- The summation index `k` is at least `1`.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true, Finset.mem_Icc]
+  exact fun x hx => pow_ne_zero _ (Nat.cast_ne_zero.2 (by omega))
+
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := rfl
 
@@ -103,6 +110,13 @@ noncomputable def u (m : ℕ) (n : ℕ) : ℕ :=
   ∑ k ∈ (Finset.Icc 1 n),
     ((n.choose k : ℚ) ^ 2 * ((n + k).choose k : ℚ) ^ 2) / k ^ (2 * m + 1) |>.num.natAbs
 
+-- The summation index `k` is at least `1`.
+well_defined_iff (m n : ℕ) : u m n if [] := by
+  intro m n
+  wd_unfold
+  simp only [iff_true, Finset.mem_Icc]
+  exact fun x hx => pow_ne_zero _ (Nat.cast_ne_zero.2 (by omega))
+
 /--
 We conjecture that $u(p-1) == 0 (mod p^4)$ for all primes $p$,
 with a finite number of exceptions that depend on $m$.
@@ -113,7 +127,8 @@ theorem general_supercongruence (m : ℕ) : ∃ (exceptions : Finset ℕ), ∀ p
   sorry
 
 #well_defined_obligations general_supercongruence
-prove_well_defined general_supercongruence
+prove_well_defined general_supercongruence by
+  all_goals exact (‹Nat.Prime p›).one_lt.le
 
 @[category test, AMS 11]
 theorem general_supercongruence_one_of_a357513_supercongruence :

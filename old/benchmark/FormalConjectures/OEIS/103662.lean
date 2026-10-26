@@ -95,6 +95,9 @@ representation, which in our definition results in $a(n) = 0$.
 theorem conjecture : ∃ n : ℕ, a n = 0 := by
   sorry
 
+-- junk, benign: `a n` is the junk `sInf ∅ ^ n = 0` if no base works, which is the value `0` the
+-- definition intends for this case (see its docstring); `∃ n, a n = 0` says that some exponent
+-- has no zeroless power, as intended.
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

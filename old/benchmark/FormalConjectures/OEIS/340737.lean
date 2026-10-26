@@ -58,7 +58,8 @@ $$a(n) = \begin{cases} \left(\frac{n+2}{2}\right) a(n-1) - a(n-2) -
 \left(\frac{n-2}{2}\right) a(n-3)
 & \text{if } n \text{ is even} \cr 2 a(n-1) + n a(n-2) & \text{if } n \text{ is odd} \end{cases}$$
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a (n : ℕ) : ℕ :=
   match n with
   | 0 => 0 -- Required for total function, O(1,1) suggests 0 is not relevant.
@@ -84,6 +85,11 @@ def a (n : ℕ) : ℕ :=
       2 * a_nm1 + n * a_nm2
 termination_by n
 
+-- UNRESOLVED: the even-step value `c₁ a(n-1) - a(n-2) - c₂ a(n-3)` must be `≥ 0`, or the
+-- truncated subtraction clips it; it is for `n < 3000` (checked numerically), no proof at hand.
+#well_defined_obligations a
+prove_well_defined a
+
 /--
 Denominators of a sequence of fractions converging to $e$.
 This sequence is defined by the same recurrence relation as a but with
@@ -94,7 +100,8 @@ $$b(n) = \begin{cases} \left(\frac{n+2}{2}\right) b(n-1) - b(n-2) -
 \left(\frac{n-2}{2}\right) b(n-3)
 & \text{if } n \text{ is even} \cr 2 b(n-1) + n b(n-2) & \text{if } n \text{ is odd} \end{cases}$$
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def b (n : ℕ) : ℕ :=
   match n with
   | 0 => 0
@@ -119,6 +126,11 @@ def b (n : ℕ) : ℕ :=
       -- n is odd, n $\ge$ 3
       2 * b_nm1 + n * b_nm2
 termination_by n
+
+-- UNRESOLVED: the even-step value `c₁ b(n-1) - b(n-2) - c₂ b(n-3)` must be `≥ 0`, or the
+-- truncated subtraction clips it; it is for `n < 3000` (checked numerically), no proof at hand.
+#well_defined_obligations b
+prove_well_defined b
 
 
 @[category test, AMS 11]
@@ -149,6 +161,8 @@ theorem tendsto_exp_one :
     Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (b n : ℝ)) Filter.atTop (nhds (Real.exp 1)) := by
     sorry
 
+-- junk, benign: `a 0 / b 0` divides by `b 0 = 0` (the sequences start at `n = 1`), invisible to
+-- the limit; `b n > 0` for `n ≥ 1`.
 #well_defined_obligations tendsto_exp_one
 prove_well_defined tendsto_exp_one
 

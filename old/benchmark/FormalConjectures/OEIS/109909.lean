@@ -46,6 +46,18 @@ def a (n : ℕ) : ℕ :=
   |>.filter Nat.Prime
   |>.card
 
+-- For `1 ≤ k < n`, `k (n - k) ≥ 1`.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  wd_split
+  all_goals try simp only [Finset.mem_Ico] at *
+  all_goals first
+    | omega
+    | trivial
+    | exact Nat.one_le_iff_ne_zero.2 (Nat.mul_ne_zero (by omega) (by omega))
+
 @[category test, AMS 11]
 theorem a_1 : a 1 = 0 := by decide
 

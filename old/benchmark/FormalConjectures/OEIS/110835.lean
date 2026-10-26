@@ -50,6 +50,15 @@ noncomputable def a (n : ℕ) : ℕ :=
   let s : Set ℕ := {m : ℕ | m > 0 ∧ IsPrimeFreeInterval m}
   sInf s
 
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  refine ⟨?_, OrderBot.bddBelow _⟩
+  -- sorry: prime gaps are arbitrarily long (`n · (2 n)! + n + j` is divisible by `n + j` for
+  -- `0 ≤ j ≤ n`, `n ≥ 2`; `m = 8` for `n = 1`; any `m` for `n = 0`), so some `m > 0` is prime free.
+  sorry
+
 /-- Term theorems verifying the first few values of the sequence against the official OEIS b-file -/
 @[category test, AMS 11]
 theorem a_1 : a 1 = 8 := by

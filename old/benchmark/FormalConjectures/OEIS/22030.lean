@@ -43,7 +43,8 @@ For even $n$, $a(n+2)$ is the greatest integer such that $a(n+2)/a(n+1) < a(n+1)
 for odd $n$, the least integer such that $a(n+2)/a(n+1) > a(n+1)/a(n)$;
 $a(0) = 4, a(1) = 16$.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a (n : ℕ) : ℕ :=
   match n with
   | 0 => 4
@@ -53,6 +54,12 @@ def a (n : ℕ) : ℕ :=
       (a (n + 1) ^ 2 + a n - 1) / a n - 1
     else
       (a (n + 1) ^ 2) / a n + 1
+
+-- junk, benign: intended truncation; `(a (n + 1) ^ 2 + a n - 1) / a n` and `a (n + 1) ^ 2 / a n` are
+-- the intended floors ("greatest/least integer such that …"), and the tag of `/` on `ℕ` asks for
+-- divisibility. The other obligations (`a n ≠ 0`, `1 ≤ …`) hold: the sequence is increasing from 4.
+#well_defined_obligations a
+prove_well_defined a
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = 4 := by rfl
@@ -84,6 +91,8 @@ theorem conjecture (n : ℕ) (hn : 4 ≤ n) :
   sorry
 
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+prove_well_defined conjecture by
+  -- sorry: `a (n - 3) ≤ 4 a (n - 1)` since the sequence is increasing (`a (n + 1) ≈ 3.9 a n`).
+  sorry
 
 end OeisA22030

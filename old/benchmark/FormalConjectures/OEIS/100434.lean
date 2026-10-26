@@ -41,7 +41,8 @@ namespace OeisA100434
 /-- The primary defining sequence `a`, which is the expansion of the generating function
 $(1+x)(3+x)/(1+6x^2+x^4)$. It satisfies the recurrence $a(n) = -6 a(n-2) - a(n-4)$
 for $n \ge 4$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℤ
   | 0 => 3
   | 1 => 4
@@ -49,8 +50,12 @@ def a : ℕ → ℤ
   | 3 => -24
   | n + 4 => -6 * a (n + 2) - a n
 
+#well_defined_obligations a
+prove_well_defined a
+
 /-- $c(n)$ starts with $(1, -3, -7, 17)$ and satisfies the same recurrence as `a` -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def c : ℕ → ℤ
   | 0 => 1
   | 1 => -3
@@ -58,14 +63,31 @@ def c : ℕ → ℤ
   | 3 => 17
   | n + 4 => -6 * c (n + 2) - c n
 
+#well_defined_obligations c
+prove_well_defined c
+
 /-- $d(n)$ starts with $(2, 4, -10, -24)$ and satisfies the same recurrence as `a` -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def d : ℕ → ℤ
   | 0 => 2
   | 1 => 4
   | 2 => -10
   | 3 => -24
   | n + 4 => -6 * d (n + 2) - d n
+
+#well_defined_obligations d
+prove_well_defined d
+
+/-- Every term of `d` is even: the initial values are, and the recurrence keeps it. -/
+theorem two_dvd_d : ∀ n, (2 : ℤ) ∣ d n
+  | 0 => ⟨1, rfl⟩
+  | 1 => ⟨2, rfl⟩
+  | 2 => ⟨-5, rfl⟩
+  | 3 => ⟨-12, rfl⟩
+  | n + 4 => by
+    show (2 : ℤ) ∣ -6 * d (n + 2) - d n
+    exact dvd_sub (dvd_mul_of_dvd_right (two_dvd_d (n + 2)) _) (two_dvd_d n)
 
 /-- $b(2n) = -c(2n+1)$, $b(2n+1) = c(2n)$ -/
 -- Sign corrected (even branch): see https://github.com/google-deepmind/formal-conjectures/issues/5025
@@ -83,11 +105,25 @@ def e (n : ℕ) : ℤ :=
     -- n is positive, so n-1 is safe in ℕ
     - (d (n - 1) / 2)
 
+-- The terms of `d` are even (`two_dvd_d`).
+well_defined_iff (n : ℕ) : e n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨two_pos, fun _ => two_dvd_d n, fun _ => two_ne_zero, fun _ => by omega,
+    fun _ => two_dvd_d _, fun _ => two_ne_zero⟩
+
 /-- $f(2n) = f(2n+1) = d(2n+1)/2$ -/
 @[well_defined for body]
 def f (n : ℕ) : ℤ :=
   let m := n / 2
   d (2 * m + 1) / 2
+
+-- `n / 2` asks for `2 ∣ n`; the terms of `d` are even (`two_dvd_d`).
+well_defined_iff (n : ℕ) : f n if 2 ∣ n := by
+  intro n
+  wd_unfold
+  exact ⟨fun h => h.1, fun h => ⟨h, two_ne_zero, two_dvd_d _, two_ne_zero⟩⟩
 
 /-- $g(2n) = 0, g(2n+1) = c(2n+1)$ -/
 @[well_defined for body]
@@ -203,6 +239,8 @@ plus linear arithmetic. (Numerically verified for $n < 600$ before formalization
 theorem conjecture2 (n : ℕ) : e n + f n = b n := by
   sorry
 
+-- junk, benign: `f n` takes `m := n / 2`, which truncates for odd `n`; the docstring of `f`
+-- (`f(2n) = f(2n+1)`) asks for exactly this floor. The divisions by `2` of terms of `d` are exact.
 #well_defined_obligations conjecture2
 prove_well_defined conjecture2
 

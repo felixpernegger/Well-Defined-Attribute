@@ -41,13 +41,17 @@ namespace OeisA28859
 /--
 A028859 (OEIS): $a(n+2) = 2 \cdot a(n+1) + 2 \cdot a(n)$; $a(0) = 1$, $a(1) = 3$.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a (n : ℕ) : ℕ :=
   match n with
   | 0 => 1
   | 1 => 3
   | (n + 2) => 2 * a (n + 1) + 2 * a n
 termination_by n
+
+#well_defined_obligations a
+prove_well_defined a
 
 set_option linter.unusedVariables false
 

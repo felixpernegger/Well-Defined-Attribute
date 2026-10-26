@@ -40,11 +40,15 @@ namespace OeisA108306
 /-- The primary defining sequence `a`.
 `a n` is the $n$-th term of the expansion of $(3x+1)/(1-3x-3x^2)$,
 satisfying $a(0)=1, a(1)=6, a(n)=3a(n-1)+3a(n-2)$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℕ
   | 0 => 1
   | 1 => 6
   | k + 2 => 3 * a (k + 1) + 3 * a k
+
+#well_defined_obligations a
+prove_well_defined a
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = 1 := by decide

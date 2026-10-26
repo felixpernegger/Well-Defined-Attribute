@@ -123,6 +123,17 @@ noncomputable def asymptoticTerm (n : ℕ) : ℝ :=
     let prefactor : ℝ := exp (-2) * (n_fac_R / (n_R - 2))
     prefactor * (1 + asymptoticSumPart n)
 
+-- Guarded by `n > 2`; the indices `k < n` give `1 ≤ n`.
+well_defined_iff (n : ℕ) : asymptoticTerm n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  refine ⟨fun h => sub_ne_zero.2 (by exact_mod_cast (show n ≠ 2 by omega)), fun _ => ?_⟩
+  wd_split
+  all_goals first
+    | assumption
+    | (simp only [Finset.mem_range] at *; omega)
+
 
 @[category test, AMS 11]
 lemma a_1 : a 1 = 0 := by rfl
@@ -152,6 +163,9 @@ theorem a_is_equivalent_asymptoticTerm :
     IsEquivalent atTop (fun n : ℕ => (a n : ℝ)) asymptoticTerm := by
     sorry
 
+-- junk, benign: `inner_sum n k` computes the lower bound `max 0 (k + 5 - n)` with a truncated
+-- `k + 5 - n` (the tag asks `n ≤ k + 5`); truncation at `0` is exactly the intended
+-- `max(k - n + 5, 0)`. The other side conditions of `a` hold for `n > 5`.
 #well_defined_obligations a_is_equivalent_asymptoticTerm
 prove_well_defined a_is_equivalent_asymptoticTerm
 

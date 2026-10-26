@@ -56,6 +56,13 @@ noncomputable def a (n : ℕ) : ℕ :=
   let primeBitsTrimmed := primeBitsFull.dropWhile (· = 0)
   ofDigits 10 primeBitsTrimmed.reverse
 
+-- There are infinitely many primes.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true, Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]
+  exact ⟨fun h => by omega, fun _ => ENat.natCast_lt_top _⟩
+
 /-- Term theorems verifying the first few values of the sequence against the official OEIS b-file -/
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := by

@@ -42,11 +42,15 @@ namespace OeisA120424
 def f (x : ℕ) : ℕ := if x % 2 = 0 then x / 2 else x
 
 /-- Half-Fibonacci sequence starting with $1, 3$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℕ
   | 0 => 1
   | 1 => 3
   | n + 2 => f (a (n + 1)) + f (a n)
+
+#well_defined_obligations a
+prove_well_defined a
 
 /-- Value of the sequence `a` at 0. -/
 @[category test, AMS 11]
@@ -77,6 +81,7 @@ theorem conjecture1 :
       Filter.atTop (nhds (1 / 2 : ℝ)) := by
   sorry
 
+-- junk, benign: the density quotient divides by `n = 0` at `n = 0`, invisible to the limit.
 #well_defined_obligations conjecture1
 prove_well_defined conjecture1
 

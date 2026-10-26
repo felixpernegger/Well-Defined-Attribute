@@ -56,6 +56,14 @@ def a (n : ℕ) : ℕ :=
     let F_n : ℚ := (B_nm1.num : ℚ) / n_q + (B_nm1.den : ℚ) / (n_q * n_q)
     F_n.den
 
+-- Everything is guarded by `n ≠ 0`.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  have hc : ¬n = 0 → (n : ℚ) ≠ 0 := fun h => by exact_mod_cast h
+  exact ⟨fun _ => by omega, hc, fun h => mul_ne_zero (hc h) (hc h)⟩
+
 /-- Definition of a Carmichael number $n$: a composite number s.t.
 $b^{n-1} \equiv 1 \pmod n$ for all $b$ coprime to $n$. -/
 @[well_defined for body]

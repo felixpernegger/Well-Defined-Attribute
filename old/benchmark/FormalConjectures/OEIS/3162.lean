@@ -49,6 +49,15 @@ def a (n : ℕ) : ℚ :=
   let denominator : ℚ := (n.choose (n / 2) : ℚ)
   numerator / denominator
 
+-- The tag of `/` on `ℕ` asks for `2 ∣ n` in `n / 2`, where the floor is intended (`⌊n / 2⌋` in the
+-- OEIS definition); everything else holds.
+well_defined_iff (n : ℕ) : a n if 2 ∣ n := by
+  intro n
+  wd_unfold
+  refine ⟨fun h => h.1, fun h => ⟨h, by norm_num, fun _ => h, fun _ => by norm_num,
+    fun x _ hx => by omega, ?_⟩⟩
+  exact Nat.cast_ne_zero.mpr (Nat.choose_pos (Nat.div_le_self _ _)).ne'
+
 /-- Auxiliary sequence $b(n) = a(2n-1)$. -/
 @[well_defined for body]
 def b (n : ℕ) : ℚ :=
@@ -88,6 +97,8 @@ is that proposal, not a solution to it.
 theorem a_is_integer (n : ℕ) : (a n).den = 1 := by
   sorry
 
+-- junk, benign: intended truncation; `n / 2` in `a n` is the intended floor `⌊n / 2⌋`, and the
+-- tag of `/` on `ℕ` asks for `2 ∣ n`, which fails for odd `n`.
 #well_defined_obligations a_is_integer
 prove_well_defined a_is_integer
 
@@ -101,6 +112,8 @@ theorem conjecture (n k p : ℕ) (hn : 0 < n) (hk : 0 < k) (hp : p.Prime) (hp_ge
     (b (n * p ^ k)).num ≡ (b (n * p ^ (k - 1))).num [ZMOD (p : ℤ) ^ (3 * k)] := by
   sorry
 
+-- junk, benign: intended truncation; `b m = a (2 m - 1)` takes `(2 m - 1) / 2 = m - 1` as the
+-- intended floor, and the tag of `/` on `ℕ` asks for `2 ∣ 2 m - 1`, which always fails.
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

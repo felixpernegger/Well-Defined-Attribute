@@ -89,9 +89,21 @@ noncomputable def phi : Real := goldenRatio
 @[well_defined for body]
 noncomputable def alphaConst : Real := Real.log 10 / Real.log phi - 4
 
+-- `φ > 1`, so `log φ > 0`.
+well_defined_iff : alphaConst if [] := by
+  wd_unfold
+  simp only [iff_true, phi]
+  exact ⟨by norm_num, Real.goldenRatio_pos, (Real.log_pos Real.one_lt_goldenRatio).ne'⟩
+
 /-- The constant $\beta = \log(5)/(2\log(\phi)) - 1$. -/
 @[well_defined for body]
 noncomputable def betaConst : Real := Real.log 5 / (2 * Real.log phi) - 1
+
+-- `φ > 1`, so `log φ > 0`.
+well_defined_iff : betaConst if [] := by
+  wd_unfold
+  simp only [iff_true, phi]
+  exact ⟨by norm_num, Real.goldenRatio_pos, by positivity [Real.log_pos Real.one_lt_goldenRatio]⟩
 
 /-- The partial sum $S(n) = \sum_{k=1}^n a(k)$. -/
 @[well_defined for body]

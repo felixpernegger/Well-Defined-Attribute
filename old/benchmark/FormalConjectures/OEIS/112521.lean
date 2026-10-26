@@ -75,13 +75,19 @@ theorem a_5 : a 5 = 60 := by decide
 `T n k` is the array defined as $T(1,1) = 1$, $T(i,j) = 0$ if $i<1$ or $j<1$,
 $T(n,k) = T(n,k-2) + T(n,k-1) - 2 T(n-1,k-1) + T(n-1,k) + T(n-2,k)$.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def T (n k : ℕ) : ℤ :=
   if n = 0 ∨ k = 0 then 0
   else if n = 1 ∧ k = 1 then 1
   else
     T n (k - 2) + T n (k - 1) - 2 * T (n - 1) (k - 1) + T (n - 1) k + T (n - 2) k
 termination_by n + k
+
+-- junk, benign: `T n (k - 2)` at `k = 1` and `T (n - 2) k` at `n = 1` truncate to index `0`, where
+-- `T` is `0`, exactly the intended `T(i, j) = 0` for `i < 1` or `j < 1`.
+#well_defined_obligations T
+prove_well_defined T
 
 /--
 Conjecture: Starting with $n=1$, $a(n)$ is the main diagonal of the array $T(n, k)$.
@@ -92,6 +98,9 @@ Conjecture: Starting with $n=1$, $a(n)$ is the main diagonal of the array $T(n, 
 theorem conjecture : ∀ (n : ℕ), n ≥ 1 → (a n : ℤ) = T n n := by
   sorry
 
+-- UNRESOLVED: `a n` is `Int.toNat` of the alternating sum `∑ j < n, (-1)^j C(2j, j) C(2n-j-2, n-j-1)`,
+-- so it needs the sum to be `≥ 0`: true for `n < 300` (checked numerically) and plausible since
+-- A112521 counts NOR bracketings, but no proof that the formula is a count is at hand.
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

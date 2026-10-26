@@ -43,6 +43,13 @@ namespace OeisA24356
 noncomputable def a (n : ℕ) : ℤ :=
   Matrix.det (Matrix.of fun (i j : Fin n) ↦ (Nat.nth Nat.Prime (i.val + j.val) : ℤ))
 
+-- There are infinitely many primes, so every `Nat.nth Nat.Prime` is well defined.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  wd_leaves
+
 /-- Value of the sequence `a` at 0. -/
 @[category test, AMS 11]
 theorem a_0 : a 0 = 1 := by

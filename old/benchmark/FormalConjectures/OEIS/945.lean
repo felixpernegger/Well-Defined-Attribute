@@ -51,16 +51,37 @@ write $b(n)$ for the product of the first $n$ official terms.
 namespace OeisA945
 
 /-- `b n` is the product of the first `n` terms of the Euclid-Mullin sequence. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def b : ℕ → ℕ
   | 0 => 1
   | n + 1 => b n * Nat.minFac (b n + 1)
+
+/-- Every partial product is positive (`minFac` of a number `≥ 2` is positive). -/
+theorem b_ne_zero (n : ℕ) : b n ≠ 0 := by
+  induction n with
+  | zero => simp [b]
+  | succ k ih => simp only [b]; exact Nat.mul_ne_zero ih (Nat.minFac_pos _).ne'
+
+#well_defined_obligations b
+prove_well_defined b by
+  have := b_ne_zero ‹_›
+  omega
 
 /-- The Euclid-Mullin sequence, extended by `a 0 = 1`. -/
 @[well_defined for body]
 def a : ℕ → ℕ
   | 0 => 1
   | n + 1 => Nat.minFac (b n + 1)
+
+-- `b n + 1 ≥ 2`, so `minFac` is applied to an argument `≠ 1`.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  intros
+  have := b_ne_zero ‹_›
+  omega
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = 1 := by rfl

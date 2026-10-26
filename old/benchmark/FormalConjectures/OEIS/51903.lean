@@ -78,7 +78,27 @@ theorem conjecture1 :
   sorry
 
 #well_defined_obligations conjecture1
-prove_well_defined conjecture1
+-- Every multiplicity is at most `length (primeFactorsList n) < 2 ^ length ≤ n`.
+prove_well_defined conjecture1 by
+  have hlen : n.primeFactorsList.length ≤ n := by
+    rcases n.eq_zero_or_pos with rfl | hn
+    · simp
+    · calc n.primeFactorsList.length ≤ 2 ^ n.primeFactorsList.length :=
+            Nat.lt_two_pow_self.le
+        _ ≤ n.primeFactorsList.prod :=
+            List.pow_length_le_prod _ _ fun x hx => (Nat.prime_of_mem_primeFactorsList hx).two_le
+        _ = n := Nat.prod_primeFactorsList hn.ne'
+  have key : ∀ l : List ℕ, (∀ x ∈ l, x ≤ n) → l.foldr max 0 ≤ n := by
+    intro l
+    induction l with
+    | nil => simp
+    | cons y l ih =>
+      intro h
+      exact max_le (h y (by simp)) (ih fun x hx => h x (by simp [hx]))
+  apply key
+  intro x hx
+  obtain ⟨p, -, rfl⟩ := List.mem_map.1 hx
+  exact List.count_le_length.trans hlen
 
 /--
 Are there odd numbers $n$ such that $a(n) > 1$ and $n \equiv a(n) \pmod{\lambda(n)}$?

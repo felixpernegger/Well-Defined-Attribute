@@ -125,6 +125,14 @@ def a (n : ℕ) : ℕ :=
   if n = 0 then 1
   else n / Nat.gcd n (∑ d ∈ n.divisors, d)
 
+-- `gcd n σ(n)` divides `n` and is positive for `n ≠ 0`.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨id, fun h _ => h, fun _ _ _ => trivial, fun _ => Nat.gcd_dvd_left _ _,
+    fun h => (Nat.gcd_pos_of_pos_left _ (Nat.pos_of_ne_zero h)).ne'⟩
+
 @[category test, AMS 11]
 theorem a_0 : a 0 = 1 := by decide
 

@@ -50,19 +50,33 @@ open scoped ArithmeticFunction.sigma
 def unitaryDivisors (n : ℕ) : Finset ℕ :=
   {d ∈ n.divisors | d.Coprime (n / d)}
 
+-- `n.divisors` asks for `n ≠ 0`; its elements divide `n` and are nonzero.
+well_defined_iff (n : ℕ) : unitaryDivisors n if n ≠ 0 := by
+  intro n
+  wd_unfold
+  exact ⟨fun h => h.1, fun h => ⟨h, fun _ => h,
+    fun x hx => ⟨Nat.dvd_of_mem_divisors hx, (Nat.pos_of_mem_divisors hx).ne'⟩⟩⟩
+
 /-- The sum of unitary divisors of $n$, denoted $\text{usigma}(n)$. -/
 @[well_defined for body]
 def usigma (n : ℕ) : ℕ :=
   ∑ d ∈ unitaryDivisors n, d
+
+well_defined_iff (n : ℕ) : usigma n if n ≠ 0
 
 /-- A number $n$ is in the sequence A063880 if $\sigma(n) = 2 \cdot \text{usigma}(n)$. -/
 @[well_defined for body]
 def A (n : ℕ) : Prop :=
   0 < n ∧ σ 1 n = 2 * usigma n
 
+-- `usigma n` is guarded by `0 < n`.
+well_defined_iff (n : ℕ) : A n if []
+
 /-- A term $n$ is primitive if no proper divisor of $n$ is in the sequence. -/
 @[well_defined for body]
 abbrev IsPrimitiveTerm (n : ℕ) : Prop := {n | A n}.IsPrimitive n
+
+well_defined_iff (n : ℕ) : IsPrimitiveTerm n if []
 
 /-- $108$ is in the sequence A063880. -/
 @[category test, AMS 11]

@@ -54,6 +54,14 @@ noncomputable def a (n : ℕ) : ℤ :=
   else
     0
 
+-- There are infinitely many primes, and `4 n ≥ 4` for `n > 0`.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true, Set.Infinite.encard_eq Nat.infinite_setOfPred_prime, ENat.natCast_lt_top,
+    implies_true, true_and, and_true]
+  split_ands <;> intro h <;> omega
+
 @[category API, AMS 11]
 lemma nth_prime_five : Nat.nth Nat.Prime 5 = 13 := by
   have h1 : (13).Prime := by decide
@@ -130,6 +138,13 @@ noncomputable def ratioSeq (N : ℕ) : ℝ :=
   else
     (positiveCount N : ℝ) / (negativeCount N : ℝ)
 
+-- The division is guarded by `negativeCount N ≠ 0`.
+well_defined_iff (N : ℕ) : ratioSeq N if [] := by
+  intro N
+  wd_unfold
+  simp only [iff_true]
+  exact fun h => Nat.cast_ne_zero.2 h
+
 /--
 This suggests the ratio is approaching a limit close to 0.87.
 
@@ -139,9 +154,10 @@ and L is in the interval (0.8, 0.9).
 @[category research open, AMS 11]
 theorem conjecture :
   ∃ L : ℝ, Tendsto ratioSeq atTop (nhds L) ∧ 0.8 < L ∧ L < 0.9 :=
+-- tool: the generator put the check between `:=` and the proof `by sorry` (column 0).
+by sorry
 
 #well_defined_obligations conjecture
 prove_well_defined conjecture
-by sorry
 
 end OeisA117027

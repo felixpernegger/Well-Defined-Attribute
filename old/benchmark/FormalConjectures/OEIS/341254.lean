@@ -58,6 +58,15 @@ noncomputable def a (n : ℕ) : ℕ :=
   let inner_floor : ℤ := Int.floor (r * n)
   (Int.floor (r * inner_floor.cast)).toNat
 
+-- `r > 0`, so both floors are nonnegative.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  have hr : 0 ≤ rConst := by unfold rConst; positivity
+  have h1 : (0 : ℤ) ≤ ⌊rConst * (n : ℝ)⌋ := Int.floor_nonneg.2 (mul_nonneg hr (Nat.cast_nonneg _))
+  exact ⟨⟨by norm_num, by norm_num⟩, Int.floor_nonneg.2 (mul_nonneg hr (Int.cast_nonneg h1))⟩
+
 
 @[category test, AMS 11]
 lemma a_1 : a 1 = 4 := by

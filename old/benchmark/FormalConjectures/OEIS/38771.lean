@@ -136,6 +136,16 @@ theorem a_n_exists (n : ℕ) : a n ≠ 0 := by
   have := Nat.sInf_mem ⟨_, hmem⟩
   exact fun h0 => by rw [h0] at this; exact absurd this.1.1 (by norm_num)
 
+-- The set is nonempty by `a_n_exists` (`sInf ∅ = 0`), and there are infinitely many primes.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  have hp : ∀ m : ℕ, (m : ℕ∞) < (Set.ofPred Nat.Prime).encard := fun m => by
+    rw [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]; exact ENat.natCast_lt_top _
+  exact ⟨fun x _ => hp x, fun _ _ x _ => hp x,
+    Nat.nonempty_of_pos_sInf (Nat.pos_of_ne_zero (a_n_exists n)), OrderBot.bddBelow _⟩
+
 #well_defined_obligations a_n_exists
 prove_well_defined a_n_exists
 
@@ -152,8 +162,24 @@ theorem conjecture1 :
     (liminf seq atTop = 1) ∧ (limsup seq atTop = 2) := by
   sorry
 
+-- junk, self-refuting: `a n ≥ p_n ^ 2`, but no upper bound of `a n / p_n ^ 2` is known; if the ratio
+-- were unbounded, `limsup` (and, if it tends to `∞`, `liminf`) would be the junk `0` in `ℝ`, which
+-- falsifies `limsup … = 2` (`liminf … = 1`) as the intended `∞` does.
 #well_defined_obligations conjecture1
-prove_well_defined conjecture1
+prove_well_defined conjecture1 by
+  all_goals try first
+    | wd_erdos
+    | (dsimp only
+       show _ ≠ 0
+       exact pow_ne_zero _ (Nat.cast_ne_zero.mpr (Nat.prime_nth_prime _).ne_zero))
+    | (apply Filter.isBoundedUnder_of
+       refine ⟨0, fun n => ?_⟩
+       dsimp only
+       positivity)
+    | (apply Filter.isCoboundedUnder_le_of_le atTop (x := (0 : ℝ))
+       intro n
+       dsimp only
+       positivity)
 
 /--
 All the terms in this sequence have exactly two prime factors.

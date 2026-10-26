@@ -79,6 +79,12 @@ open PowerSeries
 def ogfAScaled : PowerSeries ℚ :=
   PowerSeries.mk fun n => (a n : ℚ) / (3 ^ n : ℚ)
 
+-- `3 ^ n ≠ 0`.
+well_defined_iff : ogfAScaled if [] := by
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨fun _ _ _ _ _ => trivial, fun _ => by positivity⟩
+
 
 @[category test, AMS 11]
 lemma a_0 : a 0 = 1 := by decide +kernel

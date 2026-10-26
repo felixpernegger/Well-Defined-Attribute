@@ -80,6 +80,13 @@ theorem conjecture (n : ℕ) (hn : n > 0) :
   sorry
 
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+prove_well_defined conjecture by
+  · exact mul_ne_zero (by norm_num) (Nat.cast_ne_zero.2 (by omega))
+  · intro x hx
+    rw [Finset.mem_Icc] at hx
+    exact Nat.cast_ne_zero.2 (by omega)
+  -- sorry: `log 2 - (H_{2n} - H_n) = 1 / (4 n) - 1 / (16 n ^ 2) + O(n⁻⁴)`, so the denominator is
+  -- about `1 / (16 n ^ 2) > 0` (the sandwich of the `formal_proof`).
+  · sorry
 
 end OeisA108211

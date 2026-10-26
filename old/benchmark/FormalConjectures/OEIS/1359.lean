@@ -94,6 +94,10 @@ theorem conjecture (k : ℕ) (hk : k > 1) :
   sorry
 
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+prove_well_defined conjecture by
+  all_goals first
+    | wd_erdos
+    | exact (Nat.prime_nth_prime _).two_le
+    | exact Nat.nth_monotone Nat.infinite_setOfPred_prime (Nat.sub_le _ _)
 
 end OeisA1359

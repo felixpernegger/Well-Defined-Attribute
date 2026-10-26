@@ -41,7 +41,8 @@ namespace OeisA105801
 $a(n)$ is the Fibonacci-Collatz sequence: $a(1)=1, a(2)=2$; for $n > 2$,
 let $\mathrm{fib} = a(n-1) + a(n-2)$;
 if $\mathrm{fib}$ is odd then $a(n) = 3 \cdot \mathrm{fib} + 1$ else $a(n) = \mathrm{fib}/2$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℕ
   | 0 => 0 -- The sequence is 1-indexed, a(0) is a conventional filler.
   | 1 => 1
@@ -49,6 +50,9 @@ def a : ℕ → ℕ
   | n + 3 =>
     let fib := a (n + 2) + a (n + 1)
     if fib % 2 = 1 then 3 * fib + 1 else fib / 2
+
+#well_defined_obligations a
+prove_well_defined a
 
 /-- Term theorems verifying the first few values of the sequence against the official OEIS b-file -/
 @[category test, AMS 11]

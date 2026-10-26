@@ -51,6 +51,14 @@ noncomputable def a (n : ℕ) : ℕ :=
       fract ((n : ℝ) / (k : ℝ))
   (floor sumOfFractParts).toNat
 
+-- `k ≥ 1`, and the floor of a sum of fractional parts is nonnegative.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨fun x hx => Nat.cast_ne_zero.mpr (by simp at hx; omega),
+    Int.floor_nonneg.mpr (Finset.sum_nonneg fun k _ => Int.fract_nonneg _)⟩
+
 @[category API, AMS 11]
 lemma a_sum_1 (f : ℕ → ℝ) : (Icc 1 1).sum f = f 1 := by
   have h : Icc 1 1 = {1} := rfl

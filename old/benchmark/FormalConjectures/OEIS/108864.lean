@@ -70,6 +70,17 @@ $a(n)$ is the $n$-th number (0-indexed) such that its perfect deficiency is $\le
 noncomputable def a (n : ℕ) : ℕ :=
   n.nth A
 
+-- `A` is infinite, so `Nat.nth A` is defined everywhere.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  -- sorry: every power of two `2 ^ k` is in `A` (greedily subtracting its proper divisors
+  -- `1, 2, …, 2 ^ (k - 1)` leaves `1`), so `A` is infinite.
+  have h : (Set.ofPred A).Infinite := sorry
+  rw [Set.Infinite.encard_eq h]
+  exact ⟨fun _ _ _ _ h => h.2, ENat.natCast_lt_top _⟩
+
 /-- Term theorems verifying the first few values of the sequence against the official OEIS b-file -/
 @[category test, AMS 11]
 theorem a_0 : a 0 = 1 := by

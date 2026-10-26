@@ -88,6 +88,9 @@ theorem conjecture :
   sorry
 
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+prove_well_defined conjecture by
+  all_goals first
+    | exact OrderBot.bddBelow _
+    | exact ‹∃ n, 28341 < n ∧ ¬Squarefree (a n)›
 
 end OeisA70518

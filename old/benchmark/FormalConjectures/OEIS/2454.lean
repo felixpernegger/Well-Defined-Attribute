@@ -80,6 +80,18 @@ theorem conjecture (n : ℕ) :
   sorry
 
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+-- `ζ ≠ 0`, and `ζ ^ (j - k) ≠ 1` since `0 < |j - k| < 2 n + 1`.
+prove_well_defined conjecture by
+  all_goals first
+    | exact Nat.cast_ne_zero.2 (Nat.succ_ne_zero _)
+    | exact fun hz => absurd hz (‹IsPrimitiveRoot ζ _›.ne_zero (Nat.succ_ne_zero _))
+    | skip
+  rw [sub_ne_zero, ne_comm, Ne, ‹IsPrimitiveRoot ζ _›.zpow_eq_one_iff_dvd]
+  intro hd
+  have hj := j.isLt
+  have hk := k.isLt
+  have h0 := Int.eq_zero_of_abs_lt_dvd hd
+    (abs_sub_lt_iff.2 ⟨by push_cast; omega, by push_cast; omega⟩)
+  exact ‹¬j = k› (Fin.ext (by omega))
 
 end OeisA2454

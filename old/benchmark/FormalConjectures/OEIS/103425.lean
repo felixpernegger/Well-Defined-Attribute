@@ -39,12 +39,28 @@ The primary defining sequence `a`.
 $a(n)$ is defined by the recurrence relation $a(n) = 3 a(n-1) + a(n-2) - 3 a(n-3)$
 with initial terms $a(0)=1, a(1)=3, a(2)=5$.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℕ
   | 0 => 1
   | 1 => 3
   | 2 => 5
   | n + 3 => 3 * a (n + 2) + a (n + 1) - 3 * a n
+
+#well_defined_obligations a
+-- `a` is nondecreasing (`a n = (3 ^ n + 2 - (-1) ^ n) / 2`), so `3 a n ≤ 3 a (n + 2)`.
+prove_well_defined a by
+  have hmono : ∀ n, a n ≤ a (n + 1) ∧ a (n + 1) ≤ a (n + 2) := by
+    intro n
+    induction n with
+    | zero => decide
+    | succ n ih =>
+      have h3 : a (n + 3) = 3 * a (n + 2) + a (n + 1) - 3 * a n := rfl
+      refine ⟨ih.2, ?_⟩
+      show a (n + 2) ≤ a (n + 3)
+      omega
+  have := hmono n
+  omega
 
 /-- Term theorems verifying the first few values of the sequence against the official OEIS b-file -/
 @[category test, AMS 11]

@@ -37,12 +37,19 @@ $$a(n) = \frac{2^{a(n-1)} + 1}{a(n-2)}$$
 namespace OeisA78590
 
 /-- $a(1)=1, a(2)=1, a(n)=(2^{a(n-1)} + 1)/a(n-2)$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℕ
   | 0 => 0
   | 1 => 1
   | 2 => 1
   | n + 3 => (2 ^ a (n + 2) + 1) / a (n + 1)
+
+-- junk, benign: `/` truncates as soon as `a (n + 1) ∤ 2 ^ a (n + 2) + 1`, first for `a 7` (the
+-- rational term has denominator 19, which is why `conjecture` answers `False`). `conjecture` only
+-- needs the exact terms `a 5`, `a 6` to fail at `n = 7`; the truncated later terms do not matter.
+#well_defined_obligations a
+prove_well_defined a
 
 /-- Value of the sequence `a` at 1. -/
 @[category test, AMS 11]

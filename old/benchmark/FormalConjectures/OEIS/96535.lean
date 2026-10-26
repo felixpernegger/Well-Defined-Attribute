@@ -36,11 +36,15 @@ $a(0) = a(1) = 1$; $a(n) = (a(n-1) + a(n-2)) \pmod n$.
 namespace OeisA96535
 
 /-- Recurrence $a(n) = (a(n-1) + a(n-2)) \pmod n$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℕ
   | 0 => 1
   | 1 => 1
   | n + 2 => (a (n + 1) + a n) % (n + 2)
+
+#well_defined_obligations a
+prove_well_defined a
 
 /-- Value of the sequence `a` at 0. -/
 @[category test, AMS 11]

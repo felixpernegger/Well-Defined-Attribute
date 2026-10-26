@@ -59,6 +59,24 @@ def decimalAppend (a b : ℕ) : ℕ :=
 def primeFactorSplice (n : ℕ) : ℕ :=
   n.primeFactorsList.foldl decimalAppend 0
 
+/-- Prime-factor splicing maps numbers `≥ 2` to numbers `≥ 2`: the last prime factor is appended
+last. -/
+theorem two_le_primeFactorSplice {n : ℕ} (hn : 2 ≤ n) : 2 ≤ primeFactorSplice n := by
+  have hne : n.primeFactorsList ≠ [] := by
+    rw [ne_eq, Nat.primeFactorsList_eq_nil]
+    omega
+  unfold primeFactorSplice
+  rw [← List.dropLast_append_getLast hne, List.foldl_append]
+  simp only [List.foldl_cons, List.foldl_nil, decimalAppend]
+  exact le_add_left (Nat.prime_of_mem_primeFactorsList (List.getLast_mem hne)).two_le
+
+/-- Every iterate of prime-factor splicing from `n ≥ 2` is `≥ 2`. -/
+theorem two_le_iterate_primeFactorSplice {n : ℕ} (hn : 2 ≤ n) (i : ℕ) :
+    2 ≤ primeFactorSplice^[i] n := by
+  induction i with
+  | zero => exact hn
+  | succ i ih => rw [Function.iterate_succ_apply']; exact two_le_primeFactorSplice ih
+
 /-- A starting value reaches a prime after finitely many prime-factor splicing steps. -/
 @[well_defined for body]
 def ReachesPrime (n : ℕ) : Prop :=
@@ -70,7 +88,12 @@ theorem home_prime_conjecture : ∀ n : ℕ, 2 ≤ n → ReachesPrime n := by
   sorry
 
 #well_defined_obligations home_prime_conjecture
-prove_well_defined home_prime_conjecture
+prove_well_defined home_prime_conjecture by
+  -- `primeFactorsList` is only applied to iterates of `n ≥ 2`, which are `≥ 2`.
+  wd_split
+  all_goals first
+    | (norm_num at *; done)
+    | exact (Nat.lt_of_lt_of_le two_pos (two_le_iterate_primeFactorSplice ‹2 ≤ _› _)).ne'
 
 /-- The first step in the trajectory from $25$ is $25\mapsto55$. -/
 @[category test, AMS 11]

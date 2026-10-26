@@ -73,6 +73,8 @@ theorem conjecture :
       1.77 ≤ L ∧ L ≤ 1.78 := by
   sorry
 
+-- junk, benign: `π'(10 ^ n)` (primes `< 10 ^ n`, the same as `≤` for `n ≥ 1`) is `0` only at
+-- `n = 0`, where the quotient is junk; `Tendsto … atTop` ignores it.
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

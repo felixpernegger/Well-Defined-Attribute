@@ -48,7 +48,8 @@ Helper function for a, computing the pair $(a(n), b(n))$ such that:
 $a(n) = a(n-1)b(n-2) + a(n-2)b(n-1)$
 $b(n) = a(n-1)b(n-2) - a(n-2)b(n-1)$
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def abPair : ℕ → ℤ × ℤ
 | 0 => (1, 1)
 | 1 => (2, 1)
@@ -56,6 +57,9 @@ def abPair : ℕ → ℤ × ℤ
   let (a_n_plus_1, b_n_plus_1) := abPair (n + 1)
   let (a_n, b_n) := abPair n
   (a_n_plus_1 * b_n + a_n * b_n_plus_1, a_n_plus_1 * b_n - a_n * b_n_plus_1)
+
+#well_defined_obligations abPair
+prove_well_defined abPair
 
 /--
 The sequence defined by the mutual recurrence relations:
@@ -81,6 +85,21 @@ def kthPrimeFactor (k : ℕ) (n : ℤ) : ℕ :=
   let L := (primeFactorsList n.natAbs).dedup
   if h_len : k - 1 ≥ L.length then 1 else
   L[k - 1]
+
+-- `primeFactorsList` asks for `n.natAbs ≠ 0` once `k ≠ 0`.
+well_defined_iff (k : ℕ) (n : ℤ) : kthPrimeFactor k n if k = 0 ∨ n ≠ 0 := by
+  intro k n
+  wd_unfold
+  rw [Int.natAbs_ne_zero]
+  constructor
+  · rintro ⟨h, -⟩
+    by_cases hk : k = 0
+    · exact Or.inl hk
+    · exact Or.inr (h hk)
+  · rintro (hk | hn)
+    · exact ⟨fun h => absurd hk h, fun h => absurd hk h, fun h => absurd hk h,
+        fun h => absurd hk h⟩
+    · exact ⟨fun _ => hn, fun h => by omega, fun _ _ => hn, fun h _ => by omega⟩
 
 @[category test, AMS 11]
 lemma kthPrimeFactor_two_a_six : kthPrimeFactor 2 (a 6) = 5 := by decide +kernel
@@ -121,6 +140,9 @@ theorem kthPrimeFactor_periodic : ∀ k : ℕ, k ≥ 2 → ∃ N₀ p : ℕ, p >
     ∀ n : ℕ, n ≥ N₀ → kthPrimeFactor k (a (n + p)) = kthPrimeFactor k (a n) := by
     sorry
 
+-- junk, benign: `kthPrimeFactor k (a n)` needs `a n ≠ 0` (`primeFactorsList 0`); should some
+-- `a n` be `0`, the junk `primeFactorsList 0 = []` gives the value `1` that the docstring of
+-- `kthPrimeFactor` prescribes for `n = 0` (no `k`-th prime factor), so junk and intent coincide.
 #well_defined_obligations kthPrimeFactor_periodic
 prove_well_defined kthPrimeFactor_periodic
 

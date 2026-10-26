@@ -42,12 +42,16 @@ namespace OeisA260194
 OEIS A260194, shifted so that Lean index zero is the first OEIS term, with recurrence
 $a(n+3) = a(n+2) + \gcd(a(n+2),a(n))$ and initial values $a(0)=a(1)=a(2)=1$.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℕ
   | 0 => 1
   | 1 => 1
   | 2 => 1
   | n + 3 => a (n + 2) + Nat.gcd (a (n + 2)) (a n)
+
+#well_defined_obligations a
+prove_well_defined a
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = 1 := by rfl

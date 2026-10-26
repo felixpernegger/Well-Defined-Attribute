@@ -43,6 +43,12 @@ noncomputable def a (n : ℕ) : ℕ :=
   | 0 => 0
   | n' + 1 => Nat.nth Nat.Prime n'
 
+-- `Nat.nth Nat.Prime` is defined everywhere: there are infinitely many primes.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  cases n <;> simp [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]
+
 /-- Value of the sequence `a` at 0. -/
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := by rfl
@@ -81,6 +87,18 @@ theorem conjecture (n : ℕ) (hn : 0 < n) :
   sorry
 
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+-- `a n` is prime for `n > 0`.
+prove_well_defined conjecture by
+  all_goals have key : ∀ m, 0 < m → 0 < (a m : ℝ) ∧ 0 < Real.log (a m) := fun m hm => (by
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_lt hm
+    have hp := Nat.prime_nth_prime k
+    simp only [zero_add, a]
+    exact ⟨by exact_mod_cast hp.pos, Real.log_pos (by exact_mod_cast hp.one_lt)⟩)
+  all_goals first
+    | exact Nat.cast_ne_zero.2 hn.ne'
+    | exact (key _ hn).1
+    | exact (key _ hn).2
+    | exact (key _ n.succ_pos).1
+    | exact (key _ n.succ_pos).2
 
 end OeisA40

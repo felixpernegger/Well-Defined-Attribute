@@ -98,7 +98,11 @@ theorem conjecture1 (n : ℕ) (hn_gt_one : 1 < n) (hn_odd : Odd n) :
   sorry
 
 #well_defined_obligations conjecture1
-prove_well_defined conjecture1
+-- `n > 1`, so `ζ n ≠ 0` and `n, 2 n ≠ 1`.
+prove_well_defined conjecture1 by
+  · exact_mod_cast (show 2 * n ≠ 1 by omega)
+  · exact_mod_cast (show n ≠ 1 by omega)
+  · exact pow_ne_zero _ (riemannZeta_ne_zero_of_one_lt_re (by simp; exact_mod_cast hn_gt_one))
 
 /-- `t n` is used in the second conjecture. -/
 @[well_defined for body]
@@ -119,7 +123,10 @@ theorem conjecture2 :
       =O[atTop] (fun n : ℕ => 1 / (11:ℝ)^n) := by
   sorry
 
+-- junk, benign: `t 1` divides by `(ζ 1).re ^ 2`, with `riemannZeta 1` a junk value (the pole), and
+-- `t 0` uses `ζ 0`; both are invisible to `=O[atTop]`. The powers are nonzero.
 #well_defined_obligations conjecture2
-prove_well_defined conjecture2
+prove_well_defined conjecture2 by
+  all_goals try positivity
 
 end OeisA114362

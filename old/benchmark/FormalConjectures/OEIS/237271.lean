@@ -73,6 +73,14 @@ def a (n : ℕ) : ℕ :=
   -- The sequence value is 1 + the count
   1 + count
 
+-- For `n ≠ 0`, `1` is a divisor, so the sorted list of divisors is nonempty.
+well_defined_iff (n : ℕ) : a n if n ≠ 0 := by
+  intro n
+  wd_unfold
+  refine ⟨fun h => h.1, fun hn => ⟨hn, fun h => ?_⟩⟩
+  have hm : 1 ∈ n.divisors.sort (· ≤ ·) := by simp [hn]
+  simp [h] at hm
+
 @[well_defined for body]
 def sortedDivisorsList (n : ℕ) : List ℕ := (n.divisors.sort (· ≤ ·))
 
@@ -93,6 +101,14 @@ def num2DenseSublists (n : ℕ) : ℕ :=
     d_k_succ > 2 * d_k
 
   1 + num_jumps
+
+-- For `n ≠ 0`, `1` is a divisor, so the sorted list of divisors is nonempty.
+well_defined_iff (n : ℕ) : num2DenseSublists n if n ≠ 0 := by
+  intro n
+  wd_unfold
+  refine ⟨fun h => h.1, fun hn => ⟨hn, fun h => ?_⟩⟩
+  have hm : 1 ∈ sortedDivisorsList n := by simp [sortedDivisorsList, hn]
+  simp [h] at hm
 
 
 @[category test, AMS 11]
@@ -124,6 +140,8 @@ A formal proof has been found with the methods described in
 theorem conjecture_2 (n : ℕ) : a n = num2DenseSublists n := by
     sorry
 
+-- junk, benign: at `n = 0` both sides take `[].tail = []` of the empty divisor list and are `1`;
+-- `n = 0` is degenerate (the sequence starts at `1`).
 #well_defined_obligations conjecture_2
 prove_well_defined conjecture_2
 
@@ -148,7 +166,14 @@ theorem conjecture_1 (n : ℕ) (hn : 0 < n) :
   sorry
 
 #well_defined_obligations conjecture_1
-prove_well_defined conjecture_1
+-- Odd divisors with a nearby smaller divisor are among the odd divisors.
+prove_well_defined conjecture_1 by
+  all_goals first
+    | omega
+    | (unfold A239657 A001227
+       exact Finset.card_le_card fun m hm => by
+         simp only [Finset.mem_filter] at hm ⊢
+         exact ⟨hm.1, hm.2.1⟩)
 
 /--
 Theorem: "a(p^k) = k + 1, where p is an odd prime and k >= 0."
@@ -160,7 +185,8 @@ theorem a_odd_prime_pow (p k : ℕ) (hp : p.Prime) (ho : Odd p) :
   sorry
 
 #well_defined_obligations a_odd_prime_pow
-prove_well_defined a_odd_prime_pow
+prove_well_defined a_odd_prime_pow by
+  exact pow_ne_zero _ hp.ne_zero
 
 /--
 Conjecture 3: "a(n) is the number of divisors p of n such that p is greater than
@@ -177,6 +203,8 @@ theorem conjecture_3 (n : ℕ) :
       fun pair => pair.snd > 2 * pair.fst :=
   conjecture_2 n
 
+-- junk, benign: at `n = 0` both sides take `[].tail = []` of the empty divisor list and are `1`;
+-- `n = 0` is degenerate (the sequence starts at `1`).
 #well_defined_obligations conjecture_3
 prove_well_defined conjecture_3
 
@@ -192,7 +220,8 @@ theorem conjecture_4 (n : ℕ) (hn : 0 < n) : Odd (a (n ^ 2)) := by
   sorry
 
 #well_defined_obligations conjecture_4
-prove_well_defined conjecture_4
+prove_well_defined conjecture_4 by
+  positivity
 
 /--
 Conjecture 5: "a(A000384(n)) is odd." - _Omar E. Pol_, Oct 21 2025
@@ -207,7 +236,8 @@ theorem conjecture_5 (n : ℕ) (hn : 0 < n) : Odd (a (n * (2 * n - 1))) := by
   sorry
 
 #well_defined_obligations conjecture_5
-prove_well_defined conjecture_5
+prove_well_defined conjecture_5 by
+  exact Nat.mul_ne_zero (by omega) (by omega)
 
 /--
 Observation: "a(A002997(n)) >= 3, at least for 1 <= n <= 10000."
@@ -219,11 +249,16 @@ $b^{k-1} \equiv 1 \pmod k$ for every $b$ coprime to $k$. This is `IsCarmichael`,
 which also forces $k$ to be composite.
 -/
 @[category research open, AMS 11]
-theorem observation_carmichael (k : ℕ) (hk : IsCarmichael k) :
+-- ported: Mathlib v4.35 adds `Nat.IsCarmichael`, ambiguous with the vendored `IsCarmichael`
+-- under `open Nat`; upstream's (v4.34) is the vendored root one.
+theorem observation_carmichael (k : ℕ) (hk : _root_.IsCarmichael k) :
     3 ≤ a k := by
   sorry
 
 #well_defined_obligations observation_carmichael
-prove_well_defined observation_carmichael
+-- `IsCarmichael 0` would make `0` a Fermat pseudoprime to base `1`, which needs `1 < 0`.
+prove_well_defined observation_carmichael by
+  rintro rfl
+  exact absurd (hk 1 le_rfl (Nat.coprime_one_right 0)).2.2 (by omega)
 
 end OeisA237271

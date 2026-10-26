@@ -50,6 +50,16 @@ $$a(n) = n - \sum_{k \ge 0, 2^{k+1} \le n, n \equiv k \pmod{2^{k+1}}} 2^{k+1}$$ 
 def a (n : ℕ) : ℕ :=
   n - (range n).sum (fun k => if 2^(k+1) <= n ∧ n % 2^(k+1) = k then 2^(k+1) else 0)
 
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  refine ⟨fun _ _ _ => by positivity, ?_⟩
+  -- sorry: the sum is `≤ n`: if `k₁ < … < k_r` contribute, `n ≡ k_i (mod 2 ^ (k_i + 1))` forces
+  -- `k_{i+1} ≥ k_i + 2 ^ (k_i + 1)`, so `n ≥ 2 ^ (k_r + 1) + k_r ≥` the sum (checked
+  -- `n < 2 · 10⁵`).
+  sorry
+
 /-- Term theorems verifying the first few values of the sequence against the official OEIS b-file -/
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := by decide
@@ -77,13 +87,17 @@ open Int
 $a(n)$ is defined by the recurrence relation $a(1)=1$, and for $n>1$,
 $a(n) = a(n-1) \operatorname{XOR} (a(n-1) + n)$,
 where $\operatorname{XOR}$ is the bitwise exclusive-or operator (`^^^`). -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℕ
 | 0 => 0
 | 1 => 1
 | (n' + 2) =>
   let anMinus1 := a (n' + 1)
   anMinus1 ^^^ (anMinus1 + (n' + 2))
+
+#well_defined_obligations a
+prove_well_defined a
 
 /-- Term theorems verifying the first few values of the sequence against the official OEIS b-file -/
 @[category test, AMS 11]
@@ -115,6 +129,10 @@ theorem conjecture : answer(True) ↔ ∀ n : ℕ, 0 < n → a n = 2^n - 1 - Oei
   sorry
 
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+prove_well_defined conjecture by
+  all_goals
+    have : n < 2 ^ n := Nat.lt_two_pow_self
+    unfold OeisA105033.a
+    exact (Nat.sub_le _ _).trans (by omega)
 
 end OeisA102371

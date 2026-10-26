@@ -85,6 +85,9 @@ Conjecture: There are infinitely many composite numbers $n$ such that $a(n)$ is 
 theorem conjecture (M : ℕ) : ∃ n > M, 1 < n ∧ ¬ n.Prime ∧ a n ≠ 0 := by
   sorry
 
+-- junk, benign: `concatNum n k` subtracts `n - i` under `List.map` over `List.range (k + 1)`,
+-- and the checker loses `i ∈ List.range (k + 1)`, so it asks `∀ i, i ≤ n`; in `a n` only `i ≤ k < n`
+-- occur, so no truncation happens (`a n = 0` for "no prime" is the docstring's convention).
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

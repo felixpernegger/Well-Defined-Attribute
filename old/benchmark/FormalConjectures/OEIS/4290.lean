@@ -41,6 +41,19 @@ namespace OeisA4290
 noncomputable def a (n : ℕ) : ℕ :=
   sInf { m : ℕ | 0 < m ∧ n ∣ m ∧ ∀ d ∈ Nat.digits 10 m, d = 0 ∨ d = 1 }
 
+-- For `n ≠ 0` some positive multiple of `n` has only the digits 0 and 1; for `n = 0` none.
+well_defined_iff (n : ℕ) : a n if n ≠ 0 := by
+  intro n
+  wd_unfold
+  constructor
+  · rintro ⟨-, ⟨m, hm, hdvd, -⟩, -⟩ rfl
+    exact hm.ne' (Nat.eq_zero_of_zero_dvd hdvd)
+  · intro hn
+    refine ⟨fun _ _ _ _ => by norm_num, ?_, OrderBot.bddBelow _⟩
+    -- sorry: classical pigeonhole on the repunits `(10 ^ i - 1) / 9` modulo `n`: two of the first
+    -- `n + 1` agree, and their difference `(10 ^ (j - i) - 1) / 9 * 10 ^ i` is such a multiple.
+    sorry
+
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := by
   dsimp [a]
@@ -140,6 +153,8 @@ theorem conjecture (k : ℕ) :
     ∀ n < 10 ^ k - 1, a n < a (10 ^ k - 1) := by
   sorry
 
+-- junk, benign: `n = 0` is allowed, and `a 0 = sInf ∅ = 0` (no positive multiple of `0`); this
+-- coincides with OEIS's own `a(0) = 0` (test `a_0`), so the case `0 < a (10 ^ k - 1)` is intended.
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

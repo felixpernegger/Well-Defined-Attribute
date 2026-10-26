@@ -40,7 +40,8 @@ namespace OeisA114216
 The primary defining sequence `a`.
 $a(n)$ is the largest odd divisor of $a(n-1) + \textrm{prime}(n)$.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 noncomputable def a (n : ℕ) : ℕ :=
   match n with
   | 0 => 0
@@ -50,6 +51,13 @@ noncomputable def a (n : ℕ) : ℕ :=
     let sumVal : ℕ := prevA + pN
     let nu2 : ℕ := padicValNat 2 sumVal
     sumVal / (2 ^ nu2)
+
+#well_defined_obligations a
+prove_well_defined a by
+  all_goals first
+    | wd_erdos
+    | exact pow_padicValNat_dvd
+    | (have := (Nat.prime_nth_prime n').two_le; omega)
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := by

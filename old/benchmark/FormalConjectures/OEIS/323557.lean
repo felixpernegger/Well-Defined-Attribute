@@ -67,6 +67,16 @@ def a (m : ℕ) : ℤ :=
       else
         0
 
+-- `m - n (k + 1)` is guarded by `n (k + 1) ≤ m`.
+well_defined_iff (m : ℕ) : a m if [] := by
+  intro m
+  wd_unfold
+  simp only [iff_true]
+  wd_split
+  all_goals first
+    | assumption
+    | omega
+
 
 @[category test, AMS 11]
 lemma a_0 : a 0 = 1 := by rfl

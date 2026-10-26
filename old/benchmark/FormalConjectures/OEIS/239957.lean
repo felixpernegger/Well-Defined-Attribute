@@ -57,6 +57,14 @@ theorem conjecture (p : ℕ) (hp : p.Prime) : A p := by
   sorry
 
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+-- `0 < k ^ 2 + 1 < p` is a unit modulo the prime `p`, hence of finite order.
+prove_well_defined conjecture by
+  wd_unfold
+  haveI := Fact.mk hp
+  refine ⟨fun k hk => IsUnit.isOfFinOrder (Ne.isUnit fun h0 => ?_), fun _ _ => hp.one_lt.le⟩
+  have h1 : (((k ^ 2 + 1 : ℤ)) : ZMod p) = 0 := by push_cast; exact h0
+  rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at h1
+  have := Int.le_of_dvd (by positivity) h1
+  omega
 
 end OeisA239957

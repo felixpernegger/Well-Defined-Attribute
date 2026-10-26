@@ -48,6 +48,16 @@ noncomputable def a (n : ℕ) : ℕ :=
   if n = 0 then 0
   else ∑ i ∈ Ico (n - 1) (2 * n), Nat.nth Nat.Prime i
 
+-- There are infinitely many primes; `n - 1` is guarded by `n ≠ 0`.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  wd_split
+  all_goals first
+    | omega
+    | wd_erdos
+
 @[category API, AMS 11]
 lemma nth_prime_five : Nat.nth Nat.Prime 5 = 13 := by
   have h1 : Nat.count Nat.Prime 13 = 5 := by decide

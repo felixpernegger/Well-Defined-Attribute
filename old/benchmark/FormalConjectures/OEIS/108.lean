@@ -51,6 +51,15 @@ def a (n : ℕ) : ℕ := (Nat.choose (2 * n) n) / (n + 1)
 @[well_defined for body]
 def aRat (n : ℕ) : ℚ := (a n : ℚ)⁻¹
 
+-- Catalan numbers are positive: `n + 1 ∣ centralBinom n`.
+well_defined_iff (n : ℕ) : aRat n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true, a, Nat.cast_ne_zero]
+  have h := Nat.succ_dvd_centralBinom n
+  rw [Nat.centralBinom_eq_two_mul_choose] at h
+  exact ⟨⟨h, by omega⟩, (Nat.div_pos (Nat.le_of_dvd (Nat.choose_pos (by omega)) h) (by omega)).ne'⟩
+
 /-- The sum $\sum_{i=j}^k \frac{1}{a(i)}$ of reciprocals of Catalan numbers. -/
 @[well_defined for body]
 def catalanReciprocalSum (j k : ℕ) : ℚ :=

@@ -86,6 +86,8 @@ theorem conjecture1 :
   answer(sorry) = a (sInf {n : ℕ | 4 < n ∧ (a n).Prime}) := by
   sorry
 
+-- junk, benign: if no term after `a 4` is prime, `sInf ∅ = 0` makes the answer `a 0 = 1`, a
+-- non-prime sentinel that no genuine answer (a prime `a n`, `n > 4`) can equal; `BddBelow` holds.
 #well_defined_obligations conjecture1
 prove_well_defined conjecture1
 

@@ -41,6 +41,15 @@ namespace OeisA52709
 def a (n : ℕ) : ℕ :=
   ∑ k ∈ Finset.range n, ((Nat.choose (2 * k) k) / (k + 1)) * (Nat.choose k (n - 1 - k))
 
+-- `k + 1 ∣ C(2k, k)` (Catalan numbers), and `k < n` in the subtractions.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true, Finset.mem_range]
+  have hc : ∀ x : ℕ, x + 1 ∣ (2 * x).choose x := fun x => by
+    rw [← Nat.centralBinom_eq_two_mul_choose]; exact Nat.succ_dvd_centralBinom x
+  exact ⟨fun x _ _ _ _ => by omega, fun x hx => ⟨hc x, by omega, by omega, by omega⟩⟩
+
 @[category test, AMS 5 11]
 theorem a_0 : a 0 = 0 := by
   decide

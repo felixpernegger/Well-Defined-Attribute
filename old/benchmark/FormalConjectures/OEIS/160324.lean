@@ -80,6 +80,8 @@ In April 2009, _Zhi-Wei Sun_ conjectured that $a(n) > 0$ for every $n = 0, 1, 2,
 theorem conjecture1 (n : ℕ) : 0 < a n := by
   sorry
 
+-- junk, benign: `a n` uses `pentagonal 0`, `hexagonal 0`, where `polygonalNumber k 0` has
+-- `0 - 1 = 0` (the tag asks `1 ≤ x`); `0 · 0 = 0 · (-1)`, so `p_k(0) = 0` as intended.
 #well_defined_obligations conjecture1
 prove_well_defined conjecture1
 
@@ -94,6 +96,8 @@ theorem conjecture2 (m : ℕ) (hm : m > 2) (n : ℕ) :
     ∃ x : Fin m → ℕ, n = ∑ i : Fin m, polygonalNumber (m + (i : ℕ) + 1) (x i) := by
   sorry
 
+-- junk, benign: `polygonalNumber k 0` truncates `0 - 1` to `0`, giving the intended `p_k(0) = 0`;
+-- `2 ≤ k = m + i + 1` holds.
 #well_defined_obligations conjecture2
 prove_well_defined conjecture2
 
@@ -105,6 +109,8 @@ The sequence contains every positive integer.
 theorem conjecture3 (k : ℕ) (hk : 0 < k) : ∃ n : ℕ, a n = k := by
   sorry
 
+-- junk, benign: as `conjecture1`, `polygonalNumber k 0` truncates `0 - 1`, with the intended
+-- value `0`.
 #well_defined_obligations conjecture3
 prove_well_defined conjecture3
 
@@ -120,6 +126,8 @@ theorem conjecture4 (m : ℕ) (hm : 2 < m) (n : ℕ) :
       n = polygonalNumber (m + 1) x1 + polygonalNumber (m + 2) x2 + polygonalNumber (m + 3) x3 + r := by
   sorry
 
+-- junk, benign: `polygonalNumber k 0` truncates `0 - 1` to `0`, giving the intended `p_k(0) = 0`;
+-- `2 ≤ m + 1` holds.
 #well_defined_obligations conjecture4
 prove_well_defined conjecture4
 
@@ -134,6 +142,8 @@ theorem conjecture5 (m : ℕ) (hm : 2 < m) :
       ∃ x1 x2 x3 : ℕ, n = polygonalNumber (m + 1) x1 + polygonalNumber (m + 2) x2 + polygonalNumber (m + 3) x3 := by
   sorry
 
+-- junk, benign: `polygonalNumber k 0` truncates `0 - 1` to `0`, giving the intended `p_k(0) = 0`;
+-- `2 ≤ m + 1` holds.
 #well_defined_obligations conjecture5
 prove_well_defined conjecture5
 

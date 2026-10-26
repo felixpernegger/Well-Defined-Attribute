@@ -124,6 +124,9 @@ theorem a_div_prime_counting_bounded : ∃ C : ℝ,
     sorry
 
 #well_defined_obligations a_div_prime_counting_bounded
-prove_well_defined a_div_prime_counting_bounded
+-- `π n ≥ π 2 = 1` for `n ≥ 2`.
+prove_well_defined a_div_prime_counting_bounded by
+  exact Nat.cast_ne_zero.2 (Nat.pos_iff_ne_zero.1
+    (lt_of_lt_of_le (by decide : 0 < Nat.primeCounting 2) (Nat.monotone_primeCounting ‹2 ≤ n›)))
 
 end OeisA194806

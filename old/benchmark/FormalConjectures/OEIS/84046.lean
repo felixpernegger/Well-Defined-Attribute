@@ -118,6 +118,8 @@ $(x^9 - 3)(x^{18} + 3x^9 + 9)$, so $a(27) = 0$, but $27$ is not an even square.
 theorem conjecture : ¬ ∀ k : ℕ, a k = 0 → ∃ m : ℕ, k = (2 * m) ^ 2 := by
   sorry
 
+-- junk, benign: `a k = sInf ∅ = 0` when no prime `p` makes `p + k` a `k`-th power is exactly the
+-- docstring's "or 0 if no such prime exists" (`0` is never prime), so `a k = 0` means "no prime".
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

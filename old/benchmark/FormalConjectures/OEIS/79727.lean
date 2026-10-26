@@ -145,7 +145,8 @@ theorem conjecture2 (p : ℕ) (hp : OeisA3625.A p) :
   sorry
 
 #well_defined_obligations conjecture2
-prove_well_defined conjecture2
+prove_well_defined conjecture2 by
+  exact hp.1.one_lt.le
 
 /--
 Conjecture 3 (Peter Bala, 2024):
@@ -157,7 +158,13 @@ theorem conjecture3 (p : ℕ) (hp : OeisA3625.A p) :
   sorry
 
 #well_defined_obligations conjecture3
-prove_well_defined conjecture3
+-- Primes `≡ 3, 5, 6 mod 7` are odd, so `p ^ 2 - 1` is even.
+prove_well_defined conjecture3 by
+  all_goals have hodd : ∀ p, OeisA3625.A p → Odd p := fun p hp =>
+    hp.1.eq_two_or_odd'.resolve_left (by rintro rfl; simp [OeisA3625.A] at hp)
+  all_goals first
+    | exact Nat.one_le_pow _ _ hp.1.pos
+    | exact even_iff_two_dvd.1 (Nat.Odd.sub_odd (hodd p hp).pow odd_one)
 
 /--
 Conjecture 4 (Peter Bala, 2024):
@@ -169,6 +176,14 @@ theorem conjecture4 (S : Finset ℕ) (hS : ∀ p ∈ S, OeisA3625.A p) :
   sorry
 
 #well_defined_obligations conjecture4
-prove_well_defined conjecture4
+-- Primes `≡ 3, 5, 6 mod 7` are odd, so their product is odd and positive.
+prove_well_defined conjecture4 by
+  all_goals have hodd : ∀ p, OeisA3625.A p → Odd p := fun p hp =>
+    hp.1.eq_two_or_odd'.resolve_left (by rintro rfl; simp [OeisA3625.A] at hp)
+  all_goals have ho : Odd (∏ p ∈ S, p) :=
+    Finset.prod_induction _ Odd (fun _ _ => Odd.mul) odd_one fun p hp => hodd p (hS p hp)
+  all_goals first
+    | exact ho.pos
+    | exact even_iff_two_dvd.1 (Nat.Odd.sub_odd ho odd_one)
 
 end OeisA79727

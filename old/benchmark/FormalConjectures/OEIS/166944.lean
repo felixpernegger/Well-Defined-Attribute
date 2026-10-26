@@ -43,7 +43,8 @@ $a(n) = a(n-1) + \gcd(n-2, a(n-1))$ if $n$ is odd.
 namespace OeisA166944
 
 /-- Defining recurrence for $a(n)$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℕ
   | 0 => 0
   | 1 => 2
@@ -52,6 +53,9 @@ def a : ℕ → ℕ
     let idx := n + 2
     if idx % 2 = 0 then prev + Nat.gcd idx prev
     else prev + Nat.gcd (idx - 2) prev
+
+#well_defined_obligations a
+prove_well_defined a
 
 /-- Value of the sequence `a` at 1. -/
 @[category test, AMS 11]
@@ -76,6 +80,19 @@ theorem a_5 : a 5 = 9 := by decide
 /-- The difference sequence $d(n) = a(n) - a(n-1)$ for $n \ge 2$. -/
 @[well_defined for body]
 def d (n : ℕ) : ℕ := a n - a (n - 1)
+
+/-- `a` is monotone: each step adds a gcd. -/
+theorem a_le_succ : ∀ n, a n ≤ a (n + 1)
+  | 0 => by decide
+  | n + 1 => by simp only [a]; split <;> omega
+
+-- `a` is monotone, so `d n` needs only `n ≥ 1`.
+well_defined_iff (n : ℕ) : d n if 1 ≤ n := by
+  intro n
+  wd_unfold
+  refine ⟨fun h => h.1, fun h => ⟨h, ?_⟩⟩
+  have := a_le_succ (n - 1)
+  rwa [Nat.sub_add_cancel h] at this
 
 /-- A prime $p$ is the greater of a twin prime pair if $p$ and $p - 2$ are both prime. -/
 @[well_defined for body]

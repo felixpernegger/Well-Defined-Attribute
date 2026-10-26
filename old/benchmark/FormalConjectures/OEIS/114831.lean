@@ -43,7 +43,8 @@ open Filter Real Topology
 The primary defining sequence `a`.
 Each term is previous term plus floor of harmonic mean of two previous terms.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 noncomputable def a : ℕ → ℕ
 | 0 => 0 -- Dummy value, sequence starts at index 1
 | 1 => 1
@@ -55,6 +56,22 @@ noncomputable def a : ℕ → ℕ
   let den : ℚ := (an1 + an2 : ℕ).cast
   let harmonicTermFloor : ℕ := Int.toNat (num / den).floor
   an1 + harmonicTermFloor
+
+/-- The terms from `a 1` on are positive: the sequence starts with `1, 2` and never decreases. -/
+theorem one_le_a : ∀ n, 1 ≤ a (n + 1)
+  | 0 => by simp [a]
+  | 1 => by simp [a]
+  | n + 2 => by
+    have h : 1 ≤ a (n + 2) := one_le_a (n + 1)
+    simp only [a]
+    omega
+
+#well_defined_obligations a
+prove_well_defined a by
+  · have h : 1 ≤ a (n + 2) := one_le_a (n + 1)
+    exact Nat.cast_ne_zero.2 (by omega)
+  · change 0 ≤ ⌊(_ : ℚ)⌋
+    exact Int.floor_nonneg.2 (by positivity)
 
 @[category test, AMS 11]
 theorem a_1 : a 1 = 1 := by norm_num [a]
@@ -87,6 +104,8 @@ theorem conjecture3 :
     Tendsto (fun n ↦ (a (n + 1) : ℝ) / (a n : ℝ)) atTop (nhds (Real.sqrt 3)) := by
   sorry
 
+-- junk, benign: the ratio divides by the dummy `a 0 = 0` only at `n = 0`, which `Tendsto … atTop`
+-- ignores; `a n ≥ 1` for `n ≥ 1` (`one_le_a`).
 #well_defined_obligations conjecture3
 prove_well_defined conjecture3
 

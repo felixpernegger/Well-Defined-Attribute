@@ -56,6 +56,12 @@ def a (n : ℕ) : ℕ :=
   (Finset.range (n + 1)).sum fun k =>
     (n.choose k) * ((n + k).pred.choose k) * (k.factorial)
 
+-- `(n + k).pred` is junk only at `n = k = 0`.
+well_defined_iff (n : ℕ) : a n if 0 < n := by
+  intro n
+  wd_unfold
+  exact ⟨fun h => by simpa using h 0 (by simp), fun h _ _ => by omega⟩
+
 
 @[category test, AMS 11]
 lemma a_0 : a 0 = 1 := by rfl
@@ -84,6 +90,8 @@ A formal proof has been found with the methods described in
 theorem a_modeq : ∀ (n k : ℕ), Nat.ModEq k (a (n + k)) (a n) := by
     sorry
 
+-- junk, benign: `(n + k).pred` is junk only at `n = k = 0` (`a 0`), where `Nat.pred 0 = 0` gives
+-- `choose 0 0 = 1`, which is the intended `binom(-1, 0) = 1` (and `a 0 = 1` as in OEIS).
 #well_defined_obligations a_modeq
 prove_well_defined a_modeq
 

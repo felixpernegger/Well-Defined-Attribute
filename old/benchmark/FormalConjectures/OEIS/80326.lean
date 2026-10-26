@@ -47,6 +47,12 @@ def term (k : ℕ) : ℚ :=
   else if mu = 0 then 1
   else (1 : ℚ) / k
 
+-- `μ 0` is junk (arithmetic functions vanish at `0`); for `k ≠ 0` the division `1 / k` is fine.
+well_defined_iff (k : ℕ) : term k if k ≠ 0 := by
+  intro k
+  wd_unfold
+  exact ⟨fun h => h.1, fun hk => ⟨hk, fun _ => hk, fun _ _ => Nat.cast_ne_zero.2 hk⟩⟩
+
 /-- Denominator of $\sum_{k=1}^n k^{\mu(k)}$. -/
 @[well_defined for body]
 def a (n : ℕ) : ℕ :=

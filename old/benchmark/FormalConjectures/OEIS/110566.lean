@@ -36,6 +36,16 @@ namespace OeisA110566
 
 open Nat Finset Rat
 
+/-- The denominator of $H_n$ divides $\operatorname{lcm}(1, …, n)$. -/
+theorem harmonic_den_dvd_lcm : ∀ n, (harmonic n).den ∣ (Icc 1 n).lcm id
+  | 0 => by simp
+  | n + 1 => by
+    rw [harmonic_succ, ← Finset.insert_Icc_right_eq_Icc_add_one (by omega), Finset.lcm_insert]
+    refine (Rat.add_den_dvd_lcm _ _).trans
+      (Nat.lcm_dvd ((harmonic_den_dvd_lcm n).trans (_root_.dvd_lcm_right _ _)) ?_)
+    rw [Rat.inv_natCast_den, if_neg (by omega)]
+    exact _root_.dvd_lcm_left _ _
+
 /--
 The primary defining sequence `a`.
 $a(n) = \frac{\operatorname{lcm}_{k=1}^n k}{\operatorname{den}(H_n)}$
@@ -43,6 +53,13 @@ $a(n) = \frac{\operatorname{lcm}_{k=1}^n k}{\operatorname{den}(H_n)}$
 @[well_defined for body]
 def a (n : ℕ) : ℕ :=
   (Icc 1 n).lcm id / (harmonic n).den
+
+-- `harmonic_den_dvd_lcm`.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨harmonic_den_dvd_lcm n, (harmonic n).den_ne_zero⟩
 
 /-- Term theorems verifying the first few values of the sequence against the official OEIS b-file -/
 @[category test, AMS 11]

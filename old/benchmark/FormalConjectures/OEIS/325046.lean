@@ -106,6 +106,11 @@ indices.
 theorem odd_a_implies_pronic (N : ℕ) : a N % 2 = 1 → ∃ k : ℕ, N = k * (k + 1) := by
     sorry
 
+-- junk, benign: `a N` binds `R := N - n (k + 1)` before the guard `n (k + 1) ≤ N ∧ R % m = 0`,
+-- and the checker asks `n (k + 1) ≤ N` for every `k ≤ n ≤ N`, at the `let` (false for `n = k = N`).
+-- `R` is only used when the guard holds, so the truncated value is never used. Everything else
+-- holds (`m = n + 1 > 0`, and `m ∣ R` from `R % m = 0`). (The predicate `a.WellDefinedAt N` is
+-- huge: each use of `R` and `m` repeats the obligations of the `let`s.)
 #well_defined_obligations odd_a_implies_pronic
 prove_well_defined odd_a_implies_pronic
 

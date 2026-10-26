@@ -70,7 +70,10 @@ theorem a_5 : a 5 = 10 := by
 theorem conjecture (n : ℕ) (hn : 1 ≤ n) : a n ≤ (n ^ 2 - 1) / 2 := by
   sorry
 
+-- junk, benign: `(n ^ 2 - 1) / 2` asks `2 ∣ n ^ 2 - 1` (fails for even `n`); for the natural number
+-- `a n`, `a n ≤ ⌊(n ^ 2 - 1) / 2⌋` iff `a n ≤ (n ^ 2 - 1) / 2`, so the floor is harmless.
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+prove_well_defined conjecture by
+  all_goals try exact Nat.one_le_pow _ _ hn
 
 end OeisA48153

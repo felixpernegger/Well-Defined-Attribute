@@ -48,15 +48,30 @@ namespace OeisA185895
 noncomputable def P (n : ℕ) : Polynomial ℚ :=
   ∏ k ∈ Finset.Icc 1 n, (1 - C (1 / (k.factorial : ℚ)) * X ^ k)
 
+well_defined_iff (n : ℕ) : P n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  exact fun x _ => Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
+
 /-- The sequence $a(n) = n! [x^n] \prod_{k=1}^n (1 - x^k / k!)$. -/
 @[well_defined for body]
 noncomputable def a (n : ℕ) : ℤ :=
   if n = 0 then 1
   else (coeff (P n) n * (n.factorial : ℚ)).floor
 
+well_defined_iff (n : ℕ) : a n if []
+
 /-- A natural number $n$ is triangular if $n = k(k+1)/2$ for some $k \in \mathbb{N}$. -/
 @[well_defined for body]
 def IsTriangular (n : ℕ) : Prop := ∃ k : ℕ, n = k * (k + 1) / 2
+
+-- `k (k + 1)` is even.
+well_defined_iff (n : ℕ) : IsTriangular n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨fun k => (Nat.even_mul_succ_self k).two_dvd, fun _ => by norm_num⟩
 
 @[category API, AMS 11]
 lemma C_mul_X_pow_mul (a b : ℚ) (n m : ℕ) :
@@ -110,6 +125,8 @@ theorem a_4 : a 4 = 3 := by
 @[well_defined for body]
 noncomputable def c (n : ℕ) : ℤ :=
   ∑ k ∈ Finset.range (n + 1), a k * a (n - k)
+
+well_defined_iff (n : ℕ) : c n if []
 
 /--
 $a(n)$ differs in sign from $a(n-1)$ if and only if $n$ is a triangular number

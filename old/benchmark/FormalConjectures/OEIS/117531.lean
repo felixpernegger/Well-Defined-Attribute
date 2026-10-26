@@ -42,6 +42,15 @@ noncomputable def a (n : ℕ) : ℕ :=
   let pn : ℕ := Nat.nth Nat.Prime (n - 1)
   Finset.card ((Finset.Icc 1 n).filter fun k => (k ^ 2 - k + pn).Prime)
 
+-- `p_n` needs `n ≥ 1` (`n - 1` truncates at `0`); there are infinitely many primes.
+well_defined_iff (n : ℕ) : a n if 1 ≤ n := by
+  intro n
+  wd_unfold
+  have hp : ∀ m : ℕ, (m : ℕ∞) < (Set.ofPred Nat.Prime).encard := fun m => by
+    rw [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]; exact ENat.natCast_lt_top _
+  exact ⟨fun h => h.1, fun h => ⟨h, hp _, fun _ _ _ _ => h,
+    fun x _ => ⟨Nat.le_self_pow two_ne_zero x, h, hp _⟩⟩⟩
+
 /-- Value of the sequence `a` at 0. -/
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := by rfl

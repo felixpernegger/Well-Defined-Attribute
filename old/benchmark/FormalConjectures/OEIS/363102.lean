@@ -56,6 +56,23 @@ def a051403 (n : ℕ) : ℕ :=
   let fact_sum := Finset.sum (range (n + 1)) (fun k => k.factorial)
   ((n + 2) * fact_sum) / 2
 
+/-- `0! + 1! + ⋯ + (m + 1)!` is even. -/
+theorem two_dvd_sum_factorial : ∀ m, 2 ∣ ∑ k ∈ range (m + 2), k !
+  | 0 => by decide
+  | m + 1 => by
+    rw [Finset.sum_range_succ]
+    exact dvd_add (two_dvd_sum_factorial m) (Nat.dvd_factorial two_pos (by omega))
+
+-- `(m + 2) ∑ k ≤ m, k!` is even (`two_dvd_sum_factorial`, or `m + 2 = 2`).
+well_defined_iff (m : ℕ) : a051403 m if [] := by
+  intro m
+  wd_unfold
+  simp only [iff_true]
+  refine ⟨fun _ _ => trivial, ?_, two_ne_zero⟩
+  rcases m with _ | m
+  · decide
+  · exact dvd_mul_of_dvd_right (two_dvd_sum_factorial m) _
+
 /--
 Denominator of the continued fraction $1/(2-3/(3-4/(4-5/(...(n-1)-n/(-2)))))$.
 The sequence is defined by the formula:
@@ -70,6 +87,13 @@ def a (n : ℕ) : ℕ :=
   let denom_arg := 2 * a051403_nm3 + n * a051403_nm4
   -- The subtraction n^2 - 2 is safe for n >= 3.
   num / Nat.gcd num denom_arg
+
+-- `n - 4` needs `n ≥ 4`; then `n ^ 2 - 2 > 0`, so the gcd is positive and divides it.
+well_defined_iff (n : ℕ) : a n if 4 ≤ n := by
+  intro n
+  wd_unfold
+  exact ⟨fun h => h.2.2.1, fun h => ⟨by nlinarith, by omega, h, Nat.gcd_dvd_left _ _,
+    (Nat.gcd_pos_of_pos_left _ (Nat.sub_pos_of_lt (by nlinarith))).ne'⟩⟩
 
 
 @[category test, AMS 11]
@@ -99,6 +123,9 @@ A formal proof has been found with the methods described in
 theorem a_eq_one_or_prime : ∀ n : ℕ, 3 ≤ n → a n = 1 ∨ Nat.Prime (a n) := by
     sorry
 
+-- junk, benign: at `n = 3` the formula reads `A051403(n - 4) = A051403(-1)`, truncated to
+-- `A051403(0) = 1`; with the natural `A051403(-1) = 0` the gcd is `gcd(7, 2) = 1` as well, so
+-- `a 3 = 7` either way (the true denominator, test `a_3`). For `n ≥ 4` everything is defined.
 #well_defined_obligations a_eq_one_or_prime
 prove_well_defined a_eq_one_or_prime
 

@@ -42,10 +42,47 @@ namespace OeisA64313
 noncomputable def area (n : ℕ) : ℝ :=
   (n : ℝ) / (4 * Real.tan (Real.pi / (n : ℝ)))
 
+-- A regular `n`-gon needs `n ≥ 3`: at `n = 1, 2` the `tan` is `tan π = 0` and `tan (π / 2)`.
+well_defined_iff (n : ℕ) : area n if 3 ≤ n := by
+  intro n
+  wd_unfold
+  constructor
+  · rintro ⟨h0, hc, ht⟩
+    by_contra h
+    interval_cases n
+    · simp at h0
+    · simp [Real.tan_pi] at ht
+    · norm_num [Real.cos_pi_div_two] at hc
+  · intro h
+    have hn : (3 : ℝ) ≤ n := by exact_mod_cast h
+    have hpos : 0 < Real.pi / n := by positivity
+    have hlt : Real.pi / n < Real.pi / 2 :=
+      div_lt_div_of_pos_left Real.pi_pos (by norm_num) (by linarith)
+    have hc : 0 < Real.cos (Real.pi / n) := Real.cos_pos_of_mem_Ioo ⟨by linarith, hlt⟩
+    have ht : 0 < Real.tan (Real.pi / n) := Real.tan_pos_of_pos_of_lt_pi_div_two hpos hlt
+    exact ⟨by positivity, hc.ne', by positivity⟩
+
+/-- The area of a regular `n`-gon, `n ≥ 3`, is positive. -/
+theorem area_pos {n : ℕ} (h : 3 ≤ n) : 0 < area n := by
+  have hn : (3 : ℝ) ≤ n := by exact_mod_cast h
+  have hpos : 0 < Real.pi / n := by positivity
+  have hlt : Real.pi / n < Real.pi / 2 :=
+    div_lt_div_of_pos_left Real.pi_pos (by norm_num) (by linarith)
+  have ht : 0 < Real.tan (Real.pi / n) := Real.tan_pos_of_pos_of_lt_pi_div_two hpos hlt
+  unfold area
+  positivity
+
 /-- Integer part of area of a regular polygon with $n$ sides each of length 1. -/
 @[well_defined for body]
 noncomputable def a (n : ℕ) : ℕ :=
   (Int.floor (area n)).toNat
+
+well_defined_iff (n : ℕ) : a n if 3 ≤ n := by
+  intro n
+  wd_unfold
+  constructor
+  · exact fun h => h.1
+  · exact fun h => ⟨h, Int.floor_nonneg.mpr (area_pos h).le⟩
 
 @[category test, AMS 51]
 theorem a_1 : a 1 = 0 := by
@@ -120,6 +157,15 @@ theorem conjecture (n : ℕ) (hn : 3 ≤ n) :
   sorry
 
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+prove_well_defined conjecture by
+  all_goals first
+    | positivity
+    | (have hn : (3 : ℝ) ≤ n := by exact_mod_cast ‹3 ≤ n›
+       have hp := Real.pi_pos
+       have hp4 := Real.pi_le_four
+       apply Int.floor_nonneg.mpr
+       rw [sub_nonneg, div_le_div_iff₀ (by norm_num) (by positivity)]
+       nlinarith [mul_self_le_mul_self hp.le hp4,
+         mul_self_le_mul_self (by norm_num : (0 : ℝ) ≤ 3) hn])
 
 end OeisA64313

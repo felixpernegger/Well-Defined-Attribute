@@ -40,6 +40,11 @@ namespace OeisA55487
 noncomputable def a (n : ℕ) : ℕ :=
   sInf {m : ℕ | 0 < m ∧ m.totient = n.factorial}
 
+well_defined_iff (n : ℕ) : a n if [] := by
+  -- sorry: `n!` is a totient: `φ (n! ∏_{p ≤ n} p / (p - 1)) = n!`, where `∏_{p ≤ n} (p - 1)`
+  -- divides `(n - 1)!` (distinct factors), so the argument is an integer with prime factors `p ≤ n`.
+  sorry
+
 @[category test, AMS 11]
 theorem a_1 : a 1 = 1 := IsLeast.csInf_eq <| by decide
 
@@ -70,6 +75,19 @@ noncomputable def p (n : ℕ) : ℕ :=
 noncomputable def q (n : ℕ) : ℕ :=
   n.factorial / (p n - 1) + 1
 
+/-- If `p n` is prime, the set defining it is nonempty (`sInf ∅ = 0`), so `p n` is well defined. -/
+theorem p_wellDefinedAt {n : ℕ} (h : (p n).Prime) : p.WellDefinedAt n := by
+  wd_unfold
+  exact ⟨fun _ hp _ => hp.one_lt.le, fun _ hp _ _ => hp.one_lt.le, fun _ _ _ h => h,
+    fun _ hp _ _ => by have := hp.two_le; omega, Nat.nonempty_of_pos_sInf h.pos,
+    OrderBot.bddBelow _⟩
+
+/-- If `p n` is prime, it lies in its defining set, so `q n` is well defined. -/
+theorem q_wellDefinedAt {n : ℕ} (h : (p n).Prime) : q.WellDefinedAt n := by
+  have hm := Nat.sInf_mem (Nat.nonempty_of_pos_sInf h.pos)
+  unfold q.WellDefinedAt
+  exact ⟨p_wellDefinedAt h, h.one_lt.le, hm.2.2.1, by have := h.two_le; omega⟩
+
 /--
 Conjecture: unless $n! + 1$ is prime (i.e., $n \in \text{A002981}$), $a(n) = p q$ where $p$ is the
 least prime $> \sqrt{n!}$ such that $(p - 1) \mid n!$ and $q = \frac{n!}{p - 1} + 1$ is prime.
@@ -83,7 +101,12 @@ theorem conjecture (n : ℕ) (hn : 1 ≤ n) (h_not_prime : ¬ isFactorialPrime n
     (p n).Prime ∧ a n = p n * q n := by
   sorry
 
+-- junk, self-refuting: if no prime satisfies the search conditions, `p n` is the junk `sInf ∅ = 0`,
+-- which falsifies the conjunct `(p n).Prime` (as the docstring intends). Behind it everything holds.
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+prove_well_defined conjecture by
+  all_goals try first
+    | exact p_wellDefinedAt ‹_›
+    | exact q_wellDefinedAt ‹_›
 
 end OeisA55487

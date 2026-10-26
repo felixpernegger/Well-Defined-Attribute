@@ -40,6 +40,34 @@ namespace OeisA49473
 noncomputable def a (n : ℕ) : ℕ :=
   (Int.floor ((n : ℝ) / Real.sqrt 2 + 1 / 2)).toNat
 
+-- `√2 ≠ 0`, and the argument of `toNat` is the floor of a nonnegative number.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨by norm_num, by positivity, by norm_num, Int.floor_nonneg.mpr (by positivity)⟩
+
+/-- `a` is monotone. -/
+theorem a_mono {m n : ℕ} (h : m ≤ n) : a m ≤ a n := by
+  unfold a
+  have : (m : ℝ) ≤ n := by exact_mod_cast h
+  exact Int.toNat_le_toNat (Int.floor_mono (by gcongr))
+
+/-- `a n ≥ 1` for `n ≥ 1` (`1 / √2 + 1 / 2 ≥ 1`). -/
+theorem one_le_a {n : ℕ} (h : 1 ≤ n) : 1 ≤ a n := by
+  unfold a
+  have hn : (1 : ℝ) ≤ n := by exact_mod_cast h
+  have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
+  have hs0 : 0 < √2 := by positivity
+  have : (1 : ℤ) ≤ ⌊(n : ℝ) / √2 + 1 / 2⌋ := by
+    rw [Int.le_floor]
+    have : (1 : ℝ) / 2 ≤ n / √2 := by
+      rw [le_div_iff₀ hs0]
+      nlinarith
+    push_cast
+    linarith
+  omega
+
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := by
   dsimp [a]
@@ -182,15 +210,36 @@ noncomputable def zetaThreeReal : ℝ :=
 noncomputable def s (n : ℕ) : ℝ :=
   zetaThreeReal - ∑ k ∈ Finset.range n, (1 : ℝ) / ((k + 1 : ℝ) ^ 3)
 
+-- `ζ` is evaluated at `3 ≠ 1`, and `(k + 1) ^ 3 ≠ 0`.
+well_defined_iff (n : ℕ) : s n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨by norm_num, fun x _ => by positivity⟩
+
 /-- A001953: Nonhomogeneous Beatty sequence $\lfloor (k + 1/2)\sqrt{2} \rfloor$ for $k \ge 0$. -/
 @[well_defined for body]
 def A001953 : Set ℕ :=
   {n | ∃ k : ℕ, n = (Int.floor (((k : ℝ) + 1 / 2) * Real.sqrt 2)).toNat}
 
+-- The argument of `toNat` is the floor of a nonnegative number.
+well_defined_iff : A001953 if [] := by
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨fun _ _ => by norm_num, fun _ _ => by norm_num,
+    fun _ _ => Int.floor_nonneg.mpr (by positivity)⟩
+
 /-- A001954: Nonhomogeneous Beatty sequence $\lfloor (k + 1/2)(2 + \sqrt{2}) \rfloor$ for $k \ge 0$. -/
 @[well_defined for body]
 def A001954 : Set ℕ :=
   {n | ∃ k : ℕ, n = (Int.floor (((k : ℝ) + 1 / 2) * (2 + Real.sqrt 2))).toNat}
+
+-- The argument of `toNat` is the floor of a nonnegative number.
+well_defined_iff : A001954 if [] := by
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨fun _ _ => by norm_num, fun _ _ => by norm_num,
+    fun _ _ => Int.floor_nonneg.mpr (by positivity)⟩
 
 /--
 Let $s(n) = \zeta(3) - \sum_{k=1}^n \frac{1}{k^3}$.
@@ -210,6 +259,10 @@ theorem conjecture :
   sorry
 
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+prove_well_defined conjecture by
+  all_goals first
+    | exact a_mono (Nat.sub_le _ _)
+    | exact one_le_a ‹_›
+    | exact pow_ne_zero _ (Nat.cast_ne_zero.mpr (by omega))
 
 end OeisA49473

@@ -64,8 +64,12 @@ theorem conjecture1 :
     answer(sorry) = a (sInf {n : ℕ | 2 < n ∧ (a n).Prime}) := by
   sorry
 
+-- junk, benign: if no further prime term exists, the `sInf` is the junk `sInf ∅ = 0` and the answer
+-- is `a 0 = 0` (empty sum), a value no term `a n`, `n ≥ 1`, takes; so it encodes "none" without
+-- clashing with a genuine answer.
 #well_defined_obligations conjecture1
-prove_well_defined conjecture1
+prove_well_defined conjecture1 by
+  all_goals try exact OrderBot.bddBelow _
 
 /--
 What is the first square value after 1?
@@ -75,7 +79,11 @@ theorem conjecture2 :
     answer(sorry) = a (sInf {n : ℕ | 1 < n ∧ IsSquare (a n)}) := by
   sorry
 
+-- junk, benign: if no further square term exists, the `sInf` is the junk `sInf ∅ = 0` and the answer
+-- is `a 0 = 0` (empty sum), a value no term `a n`, `n ≥ 1`, takes; so it encodes "none" without
+-- clashing with a genuine answer.
 #well_defined_obligations conjecture2
-prove_well_defined conjecture2
+prove_well_defined conjecture2 by
+  all_goals try exact OrderBot.bddBelow _
 
 end OeisA113257

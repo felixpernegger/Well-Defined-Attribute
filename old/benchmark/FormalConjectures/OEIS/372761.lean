@@ -47,7 +47,8 @@ open Rat
 Recursive helper computing the continued fraction denominator $R_k(n)$ for $2 \le k \le n-1$,
 where $R_k(n) = k - \frac{k+1}{R_{k+1}(n)}$ with base case $R_{n-1}(n) = (n-1) - \frac{n}{n+4}$.
 -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def continuedFractionDenominator (n k : ℕ) : ℚ :=
   if n ≤ 2 then 0
   else
@@ -60,6 +61,9 @@ def continuedFractionDenominator (n k : ℕ) : ℚ :=
     else 0
 termination_by n - k
 
+#well_defined_obligations continuedFractionDenominator
+prove_well_defined continuedFractionDenominator
+
 /--
 Denominator of the continued fraction
 $$ \frac{1}{2 - \frac{3}{3 - \frac{4}{4 - \frac{5}{\dots - \frac{n-1}{(n-1) - \frac{n}{n+4}}}}}} $$
@@ -68,6 +72,17 @@ $$ \frac{1}{2 - \frac{3}{3 - \frac{4}{4 - \frac{5}{\dots - \frac{n-1}{(n-1) - \f
 def a (n : ℕ) : ℕ :=
   if n < 3 then 0 -- Sequence starts at n=3.
   else (1 / continuedFractionDenominator n 2).den
+
+-- The continued fraction `R_2(n)` is never `0` (see the sorry).
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  -- sorry: `S_k = k (k - 2) / (k - 1)` solves `S_k = k - (k + 1) / S_(k+1)`, and
+  -- `e_k = R_k(n) - S_k` has the sign of `e_(k+1)`, starting from
+  -- `e_(n-1) = (5 n - 4) / ((n - 2)(n + 4)) > 0`; so
+  -- `R_2(n) = e_2 > 0` (and the guard `R_next = 0` never fires). Checked exactly for `n < 400`.
+  exact fun _ => sorry
 
 
 @[category test, AMS 11]

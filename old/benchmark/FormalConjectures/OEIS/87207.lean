@@ -44,6 +44,15 @@ $a(n) = \sum_{p \in \mathrm{support}(\mathrm{factorization}(n))} 2^{\pi(p) - 1}$
 def a (n : ℕ) : ℕ :=
   ∑ p ∈ (Nat.factorization n).support, 2 ^ (Nat.primeCounting p - 1)
 
+-- `n.factorization` asks for `n ≠ 0`; its support consists of primes `p ≥ 2`, with `π p ≥ 1`.
+well_defined_iff (n : ℕ) : a n if n ≠ 0 := by
+  intro n
+  wd_unfold
+  refine ⟨fun h => h.1, fun h => ⟨h, fun _ => h, fun x hx => ?_⟩⟩
+  have hp : x.Prime := Nat.prime_of_mem_primeFactors (Nat.support_factorization n ▸ hx)
+  calc 1 = Nat.primeCounting 2 := by decide
+    _ ≤ Nat.primeCounting x := Nat.monotone_primeCounting hp.two_le
+
 /-- Value of the sequence `a` at 0. -/
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := by decide +kernel
@@ -72,6 +81,9 @@ Starting at any $n$ and iterating the map $n \mapsto a(n)$, we will always reach
 theorem conjecture (n : ℕ) : ∃ k : ℕ, (a^[k]) n = 0 := by
   sorry
 
+-- junk, benign: `a^[k] n` needs `a^[i] n ≠ 0` for all `i < k` (`n.factorization` asks for
+-- `n ≠ 0`), which fails for `k` beyond the first time `0` is reached and for `n = 0`; then the
+-- target `0` has already been reached, and the junk `a 0 = 0` keeps the orbit at the target.
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

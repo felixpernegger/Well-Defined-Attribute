@@ -46,6 +46,18 @@ nonnegative integers $x, y, z$. -/
 def A (n : ℕ) : Prop :=
   ∃ x y z : ℕ, n = x * (x + 1) / 2 + y * (3 * y + 1) / 2 + z * (5 * z + 1) / 2
 
+-- `x (x + 1)`, `y (3 y + 1)` and `z (5 z + 1)` are even.
+well_defined_iff (n : ℕ) : A n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  refine ⟨fun x _ _ => (Nat.even_mul_succ_self x).two_dvd, fun _ _ _ => by norm_num,
+    fun _ y _ => ?_, fun _ _ z => ?_⟩
+  · rw [Nat.dvd_iff_mod_eq_zero]
+    rcases Nat.mod_two_eq_zero_or_one y with h | h <;> simp [Nat.mul_mod, Nat.add_mod, h]
+  · rw [Nat.dvd_iff_mod_eq_zero]
+    rcases Nat.mod_two_eq_zero_or_one z with h | h <;> simp [Nat.mul_mod, Nat.add_mod, h]
+
 @[category test, AMS 11]
 theorem a_0 : A 0 :=
   ⟨0, 0, 0, by norm_num⟩

@@ -40,6 +40,15 @@ namespace OeisA53000
 noncomputable def a (n : ℕ) : ℕ :=
   (sInf {p | Nat.Prime p ∧ n ^ 2 < p}) - n ^ 2
 
+-- There is a prime above `n ^ 2`, and every such prime is `≥ n ^ 2`.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  obtain ⟨p, hp, hp'⟩ := Nat.exists_infinite_primes (n ^ 2 + 1)
+  have hne : {p | Nat.Prime p ∧ n ^ 2 < p}.Nonempty := ⟨p, hp', hp⟩
+  exact ⟨hne, OrderBot.bddBelow _, le_csInf hne fun b hb => hb.2.le⟩
+
 @[category test, AMS 11]
 theorem a_0 : a 0 = 2 := tsub_eq_of_eq_add <| IsLeast.csInf_eq <| by decide
 

@@ -108,6 +108,10 @@ A formal proof has been found with the methods described in
 theorem a_succ_eq : ∀ n : ℕ, 1 ≤ n → a (n + 1) = a n + 1 ∨ a (n + 1) = a n + 2 := by
     sorry
 
+-- junk, benign: `half_floor m = m / 2` and `half_ceil m = (m + 1) / 2` ask `2 ∣ m` resp.
+-- `2 ∣ m + 1`; the floor and ceiling are intended ("half of its mass, rounded down"). The `sInf` is
+-- not junk: the automaton stabilizes (configurations stay nonincreasing, so have `≤ n` cells, and
+-- `∑ i m_i ≤ n ^ 2` grows by `∑ ⌊m_i / 2⌋ ≥ 1` until all cells are `1`).
 #well_defined_obligations a_succ_eq
 prove_well_defined a_succ_eq
 

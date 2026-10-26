@@ -39,11 +39,15 @@ namespace OeisA87455
 
 /-- The primary defining sequence `a`, satisfying $a(n) = 2 a(n-1) - 3 a(n-2)$ for $n \ge 2$,
 with initial values $a(0)=1$ and $a(1)=1$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℤ
   | 0 => 1
   | 1 => 1
   | n + 2 => 2 * a (n + 1) - 3 * a n
+
+#well_defined_obligations a
+prove_well_defined a
 
 /-- The decimal significand of an integer `x`: the unique real number $S(x) \in [1, 10)$ such that
 $|x| = S(x) \cdot 10^k$ for some integer $k$, with the convention $S(0) = 0$. -/
@@ -90,6 +94,9 @@ It is an open question whether or not this sequence satisfies Benford's law
 theorem conjecture : answer(sorry) ↔ SatisfiesBenford a := by
   sorry
 
+-- junk, benign: the frequencies divide by `N`, junk only at `N = 0`, which `Tendsto … atTop`
+-- ignores. The rest holds: `significand (a n)` needs `a n ≠ 0` (no digits of `0`, `0 - 1`
+-- truncates), true as `a n ≡ 2 ^ n mod 3`.
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

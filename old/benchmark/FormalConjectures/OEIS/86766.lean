@@ -159,8 +159,14 @@ theorem conjecture1 :
         none := by
   sorry
 
+-- junk, benign: `a n` is the junk `sInf ∅ = 0` if no `r` gives a prime, which is the value `0` the
+-- definition intends for this case ("or `0` if no such prime exists"); so `a (10 ^ m) ≠ 0` says
+-- that a prime exists, as intended.
 #well_defined_obligations conjecture1
-prove_well_defined conjecture1
+prove_well_defined conjecture1 by
+  all_goals try first
+    | exact ‹∃ m, 1 < m ∧ a (10 ^ m) ≠ 0›
+    | exact OrderBot.bddBelow _
 
 
 /--
@@ -171,6 +177,8 @@ Conjecture: If $n$ is not of the form $10^m$ then $a(n)$ is nonzero.
 theorem conjecture2 (n : ℕ) (hn : 0 < n) (h : ∀ m : ℕ, n ≠ 10 ^ m) : a n ≠ 0 := by
   sorry
 
+-- junk, benign: `a n` is the junk `sInf ∅ = 0` if no `r` gives a prime, which is the value `0` the
+-- definition intends for this case; `a n ≠ 0` says that a prime exists, as intended.
 #well_defined_obligations conjecture2
 prove_well_defined conjecture2
 
@@ -190,6 +198,10 @@ theorem conjecture3 :
   sorry
 
 #well_defined_obligations conjecture3
-prove_well_defined conjecture3
+prove_well_defined conjecture3 by
+  all_goals first
+    | exact ‹∃ p, Nat.Prime p ∧ 2 < p ∧ _›
+    | exact OrderBot.bddBelow _
+    | (rw [sq, pow_mul]; simpa using Nat.sub_dvd_pow_sub_pow (10 ^ p) 1 p)
 
 end OeisA86766

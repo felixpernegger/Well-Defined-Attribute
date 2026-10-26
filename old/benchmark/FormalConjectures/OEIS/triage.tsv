@@ -1,0 +1,146 @@
+problem	theorem	kind	guarded	asymptotic	verdict	goal
+100434	conjecture2	other	false	false	?	2 ∣ n
+102847	conjecture	nonempty	false	false	?	{n | 4 < n ∧ Nat.Prime (a n)}.Nonempty
+102847	conjecture	bdd	false	false	?	BddBelow {n | 4 < n ∧ Nat.Prime (a n)}
+103662	conjecture	def	false	false	?	a.WellDefinedAt n
+105020	conjecture	def	true	false	?	a.WellDefinedAt i
+105020	conjecture	def	true	false	?	a.WellDefinedAt j
+105020	conjecture	def	true	false	?	a.WellDefinedAt k
+105210	sequenceStartingAt	def	true	false	?	nextTermFn.WellDefinedAt (sequenceStartingAt k n)
+105751	conjecture	ne_zero	false	true	?	↑n ≠ 0
+105751	conjecture.variants.moll_p_mod_4_eq_1	ne_zero	true	true	?	↑n ≠ 0
+107247	conjecture	nonempty	false	false	?	{n | 8 < n ∧ Nat.Prime (a n)}.Nonempty
+107247	conjecture	bdd	false	false	?	BddBelow {n | 8 < n ∧ Nat.Prime (a n)}
+108081	count_words_in_x_is_a_shifted	finite	true	false	?	(xN n).Finite
+108081	count_words_in_x_is_a_shifted	le	true	false	?	1 ≤ n - 1
+109905	conjecture	other	true	false	?	2 ∣ n
+109908	conjecture	def	true	false	?	a.WellDefinedAt n
+110475	conjecture	le	true	false	?	2 ≤ x
+110475	conjecture	le	true	false	?	2 ≤ y
+110854	conjecture	def	true	false	?	a.WellDefinedAt n
+111114	conjecture	def	false	true	?	a.WellDefinedAt n
+111114	conjecture	def	false	true	?	a.WellDefinedAt (n + 1)
+111291	conjecture	pos	false	true	?	0 < x
+111291	conjecture	ne_zero	false	true	?	2 * Real.log x ≠ 0
+112521	T	le	true	false	?	2 ≤ k
+112521	T	le	true	false	?	2 ≤ n
+112521	conjecture	def	true	false	?	a.WellDefinedAt n
+112970	a	other	true	false	?	2 ∣ n
+112970	a	other	true	false	?	2 ∣ n
+113213	conjecture	le	false	true	?	m ≤ 2 ^ n
+113213	conjecture	def	true	true	?	a.WellDefinedAt n
+113257	conjecture1	nonempty	false	false	?	{n | 2 < n ∧ Nat.Prime (a n)}.Nonempty
+113257	conjecture2	nonempty	false	false	?	{n | 1 < n ∧ IsSquare (a n)}.Nonempty
+113271	conjecture1	nonempty	false	false	?	{n | 4 < n ∧ Nat.Prime (a n)}.Nonempty
+113271	conjecture1	bdd	false	false	?	BddBelow {n | 4 < n ∧ Nat.Prime (a n)}
+114362	conjecture2	def	false	true	?	t.WellDefinedAt n
+114362	conjecture2	ne_zero	false	true	?	1 + t n ≠ 0
+1146	conjecture	le	false	false	?	1 ≤ k ^ 4
+114831	conjecture3	ne_zero	false	true	?	↑(a n) ≠ 0
+115366	conjecture	ne_zero	false	true	?	↑(10 ^ n).primeCounting' ≠ 0
+116150	conjecture	nonempty	false	false	?	{n | 431 < n ∧ Nat.Prime (a n)}.Nonempty
+120424	conjecture1	ne_zero	false	true	?	↑n ≠ 0
+129365	conjecture1	ne_zero	true	false	?	∀ x ∈ Finset.Icc 1 n, x ∣ n ∧ x ≠ 0
+129365	conjecture2	def	true	false	?	a.WellDefinedAt n
+129365	conjecture2	other	true	false	?	3 ∣ n
+129365	conjecture3	def	true	false	?	a.WellDefinedAt (n * p)
+129365	conjecture3	def	true	false	?	a.WellDefinedAt (n * p + k)
+129365	conjecture4	def	true	false	?	a.WellDefinedAt (n * p)
+129365	conjecture4	other	true	false	?	p ^ i ∣ n
+129365	conjecture4	tsum	true	false	?	Summable fun i ↦ ↑(b (n / p ^ i))
+153330	conjecture1	ne_zero	false	true	?	↑n ≠ 0
+153330	conjecture1	limsup	false	true	?	Filter.IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) Filter.atTop fun n ↦ ↑{i ∈ Finset.Icc 1 n | a i = some 0}.card / ↑n
+153330	conjecture1	limsup	false	true	?	Filter.IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) Filter.atTop fun n ↦ ↑{i ∈ Finset.Icc 1 n | a i = some 0}.card / ↑n
+153330	conjecture4	ne_zero	true	true	?	↑{i ∈ Finset.Icc 1 n | a i = some (-m)}.card ≠ 0
+160324	conjecture1	def	false	false	?	a.WellDefinedAt n
+160324	conjecture2	def	true	false	?	∀ x_1 ∈ Finset.univ, polygonalNumber.WellDefinedAt (m + ↑x_1 + 1) (x x_1)
+160324	conjecture3	def	true	false	?	a.WellDefinedAt n
+160324	conjecture4	def	true	false	?	polygonalNumber.WellDefinedAt (m + 1) x1
+160324	conjecture4	def	true	false	?	polygonalNumber.WellDefinedAt (m + 2) x2
+160324	conjecture4	def	true	false	?	polygonalNumber.WellDefinedAt (m + 3) x3
+160324	conjecture5	def	true	true	?	polygonalNumber.WellDefinedAt (m + 1) x1
+160324	conjecture5	def	true	true	?	polygonalNumber.WellDefinedAt (m + 2) x2
+160324	conjecture5	def	true	true	?	polygonalNumber.WellDefinedAt (m + 3) x3
+167918	conjecture1	nonempty	true	false	?	n ≠ 0 → {k | k > n ∧ S n ∣ S k}.Nonempty
+167918	conjecture1	le	true	false	?	1 ≤ a n
+167918	conjecture2	nonempty	true	false	?	n ≠ 0 → {k | k > n ∧ S n ∣ S k}.Nonempty
+167918	conjecture2	nonempty	true	false	?	n ≠ 0 → {k | k > n ∧ S n ∣ S k}.Nonempty
+167918	conjecture2	other	true	false	?	S n ∣ S (a n)
+167918	conjecture2	ne_zero	true	false	?	S n ≠ 0
+181546	conjecture	def	false	true	?	F.WellDefinedAt (n + 1) L
+181546	conjecture	def	false	true	?	F.WellDefinedAt n L
+181546	conjecture	ne_zero	false	true	?	↑(F n L) ≠ 0
+182510	conjecture1	finite	false	false	?	{n | a n = 0}.Finite
+22030	a	le	true	false	?	1 ≤ a (n + 1) ^ 2 + a n
+22030	a	other	true	false	?	a n ∣ a (n + 1) ^ 2 + a n - 1
+22030	a	ne_zero	true	false	?	a n ≠ 0
+22030	a	le	true	false	?	1 ≤ (a (n + 1) ^ 2 + a n - 1) / a n
+22030	a	other	true	false	?	a n ∣ a (n + 1) ^ 2
+22030	a	ne_zero	true	false	?	a n ≠ 0
+228828	conjecture	def	false	false	?	a.WellDefinedAt n
+237271	conjecture_2	ne_zero	false	false	?	n ≠ 0
+237271	conjecture_3	ne_zero	false	false	?	n ≠ 0
+237271	conjecture_3	def	false	false	?	sortedDivisorsList.WellDefinedAt n
+237271	conjecture_3	other	false	false	?	sortedDivisorsList n ≠ []
+2426	conjecture	def	true	false	?	a.WellDefinedAt n
+258667	a_is_equivalent_asymptoticTerm	def	false	true	?	a.WellDefinedAt n
+267581	caState	def	true	false	?	caRule167.WellDefinedAt ((fun y ↦ caState t' y) (x - 1)) ((fun y ↦ caState t' y) x) ((fun y ↦ caState t' y) (x + 1))
+278070	a_modeq	pos	false	false	?	0 < n + k
+278070	a_modeq	pos	false	false	?	0 < n
+289411	a_symm	def	true	false	?	a.WellDefinedAt (10 ^ k / 2 - 1 - i)
+289411	a_symm	def	true	false	?	a.WellDefinedAt (10 ^ k / 2 - 1 + i)
+300997	a_succ_eq	def	true	false	?	a.WellDefinedAt (n + 1)
+300997	a_succ_eq	def	true	false	?	a.WellDefinedAt n
+300997	a_succ_eq	def	true	false	?	a.WellDefinedAt (n + 1)
+300997	a_succ_eq	def	true	false	?	a.WellDefinedAt n
+3161	conjecture	def	true	false	?	b.WellDefinedAt (n * p ^ k)
+3161	conjecture	def	true	false	?	b.WellDefinedAt (n * p ^ (k - 1))
+3162	a_is_integer	other	false	false	?	2 ∣ n
+3162	conjecture	def	true	false	?	b.WellDefinedAt (n * p ^ k)
+3162	conjecture	def	true	false	?	b.WellDefinedAt (n * p ^ (k - 1))
+317940	f_nonnegative	def	true	false	?	f.WellDefinedAt n
+325046	odd_a_implies_pronic	def	false	false	?	a.WellDefinedAt N
+340737	a	ne_zero	true	false	?	0 ≤ Int.ofNat ((n' + 3 + 2) / 2) * Int.ofNat (a (n' + 3 - 1)) - Int.ofNat (a (n' + 3 - 2)) - Int.ofNat ((n' + 3 - 2) / 2) * Int.ofNat (a (n' + 3 - 3)) well-definedness obligations of 'b': ✓ ∀ (n n' : 
+340737	b	pos	true	false	?	0 ≤ Int.ofNat ((n' + 3 + 2) / 2) * Int.ofNat (b (n' + 3 - 1)) - Int.ofNat (b (n' + 3 - 2)) - Int.ofNat ((n' + 3 - 2) / 2) * Int.ofNat (b (n' + 3 - 3))
+340737	tendsto_exp_one	ne_zero	false	true	?	↑(b n) ≠ 0
+34693	a_isBigO	ne_zero	false	true	?	n ≠ 0
+34693	a_isBigO	pos	false	true	?	0 < ↑n
+34693	a_isBigO	pos	false	true	?	0 < Real.log ↑n
+34693	a_unbounded	ne_zero	false	false	?	n ≠ 0
+34693	a_unbounded	pos	false	false	?	0 < ↑n
+34693	a_unbounded	pos	false	false	?	0 < Real.log ↑n
+34693	a_unbounded	ne_zero	false	false	?	Real.log ↑n * Real.log (Real.log ↑n) ≠ 0
+363102	a_eq_one_or_prime	le	true	false	?	4 ≤ n
+363102	a_eq_one_or_prime	le	true	false	?	4 ≤ n
+382590	kthPrimeFactor_periodic	ne_zero	true	false	?	k = 0 ∨ a (n + p) ≠ 0
+382590	kthPrimeFactor_periodic	ne_zero	true	false	?	k = 0 ∨ a n ≠ 0
+38771	conjecture1	limsup	false	true	?	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun n ↦ ↑(a n) / (fun n ↦ ↑(Nat.nth Nat.Prime n) ^ 2) n
+38771	conjecture1	limsup	true	true	?	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun n ↦ ↑(a n) / (fun n ↦ ↑(Nat.nth Nat.Prime n) ^ 2) n
+4290	conjecture	ne_zero	true	false	?	n ≠ 0
+48153	conjecture	other	true	false	?	2 ∣ n ^ 2 - 1
+51293	tendsto_aReal_asymptotic	ne_zero	false	true	?	↑n ≠ 0
+51293	tendsto_aReal_asymptotic	ne_zero	false	true	?	↑n ^ 2 ≠ 0
+51293	tendsto_aReal_asymptotic	ne_zero	false	true	?	↑n ^ 3 ≠ 0
+51293	tendsto_aReal_asymptotic	ne_zero	false	true	?	↑n ^ 4 ≠ 0
+51293	tendsto_aReal_asymptotic	ne_zero	false	true	?	↑n ^ 5 ≠ 0
+51293	tendsto_aReal_asymptotic	ne_zero	false	true	?	↑n ^ 6 ≠ 0
+51293	tendsto_aReal_asymptotic	ne_zero	false	true	?	2 ^ (n + 1) / ↑n ^ 6 ≠ 0
+55487	conjecture	def	true	false	?	p.WellDefinedAt n
+71532	conjecture1	other	true	false	?	n = 0
+71532	conjecture2	other	true	false	?	n = 0
+71532	conjecture3	other	true	true	?	n = 0
+71532	conjecture3	pos	true	true	?	0 < ↑n
+71532	conjecture3_value	other	true	true	?	n = 0
+71532	conjecture3_value	pos	true	true	?	0 < ↑n
+78590	a	other	true	false	?	a (n + 1) ∣ 2 ^ a (n + 2) + 1
+78590	a	ne_zero	true	false	?	a (n + 1) ≠ 0
+84046	conjecture	def	false	false	?	a.WellDefinedAt k
+86766	conjecture1	def	true	false	?	a.WellDefinedAt (10 ^ m)
+86766	conjecture1	def	true	false	?	a.WellDefinedAt (10 ^ m)
+86766	conjecture2	def	true	false	?	a.WellDefinedAt n
+87207	conjecture	ne_zero	false	false	?	∀ i < k, (∀ y ∈ ∅, y ≠ 0) ∧ WellDefined.rawIterate OeisA87207.a i n ≠ 0
+87455	conjecture	def	false	false	?	SatisfiesBenford.WellDefinedAt a
+87571	conjecture	def	true	false	?	a.WellDefinedAt n
+87719	a_exists	def	false	false	?	countExceeding.WellDefinedAt n m
+87719	a_exists	def	false	false	?	countNotExceeding.WellDefinedAt n m
+87719	a_formula	def	true	false	?	a.WellDefinedAt n

@@ -72,6 +72,8 @@ theorem conjecture (n : ℕ) (hn : 3 < n) :
     n.Prime ↔ a n ≡ 1 [MOD n ^ 2] := by
   sorry
 
+-- junk, benign: `n / 2` in `a` asks for `2 ∣ n`; the truncation is the intended `⌊n / 2⌋` of the
+-- docstring (intended truncation).
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

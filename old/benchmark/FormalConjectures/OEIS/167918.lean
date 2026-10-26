@@ -37,15 +37,34 @@ namespace OeisA167918
 @[well_defined for body]
 noncomputable def P (i : ℕ) : ℕ := Nat.nth Nat.Prime (i - 1)
 
+-- There are infinitely many primes; `i - 1` needs `i ≥ 1`.
+well_defined_iff (i : ℕ) : P i if 1 ≤ i := by
+  intro i
+  wd_unfold
+  simp only [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime, ENat.natCast_lt_top, and_true]
+
 /-- $S(i) = p_i + p_{i+1}$. -/
 @[well_defined for body]
 noncomputable def S (i : ℕ) : ℕ := P i + P (i + 1)
+
+-- `P i` and `P (i + 1)` need `i ≥ 1`.
+well_defined_iff (i : ℕ) : S i if 1 ≤ i := by
+  intro i
+  wd_unfold
+  constructor <;> intro h <;> omega
 
 /-- Smallest index $k > n$ such that $S(n) \mid S(k)$. -/
 @[well_defined for body]
 noncomputable def a (n : ℕ) : ℕ :=
   if n = 0 then 0
   else sInf { k : ℕ | k > n ∧ S n ∣ S k }
+
+-- `S n` and `S k` are defined for `k > n ≥ 1`; whether some `S k` is a multiple is open.
+well_defined_iff (n : ℕ) : a n if n ≠ 0 → { k : ℕ | k > n ∧ S n ∣ S k }.Nonempty := by
+  intro n
+  wd_unfold
+  simp
+  exact ⟨fun h => h.2.2, fun h => ⟨fun _ _ _ => by omega, fun _ _ _ => by omega, h⟩⟩
 
 /-- Value of the sequence `a` at 0. -/
 @[category test, AMS 11]
@@ -215,6 +234,9 @@ theorem conjecture1 (M : ℕ) :
     ∃ n : ℕ, n ≥ M ∧ n > 0 ∧ S (a n) = 2 * S n := by
   sorry
 
+-- junk, self-refuting: whether some `k > n` has `S n ∣ S k` is open; if not, `a n = sInf ∅ = 0` and
+-- `S 0 = P 0 + P 1 = 2 + 2 = 4` (junk `0 - 1 = 0` in `P`) is `< 2 S n`, so the conjunct
+-- `S (a n) = 2 S n` fails, as the docstring says.
 #well_defined_obligations conjecture1
 prove_well_defined conjecture1
 
@@ -229,6 +251,9 @@ theorem conjecture2 (ha : ∀ n > 0, a n ≠ 0) :
     ∃ C : ℕ, ∀ n : ℕ, n > 0 → S (a n) / S n ≤ C := by
   sorry
 
+-- junk, self-refuting: the hypothesis `ha` uses the junk `a n = sInf ∅ = 0` as the sentinel for "no
+-- `k > n` with `S n ∣ S k`" (elements are `> n > 0`), so where `a n` is junk `ha` is false. Under
+-- `ha` the remaining obligations hold (`a n ∈` its set, so `S n ∣ S (a n)`; `S n ≥ 5`).
 #well_defined_obligations conjecture2
 prove_well_defined conjecture2
 

@@ -94,6 +94,8 @@ theorem conjecture :
     Tendsto (fun n ↦ (4 : ℚ) * (padicValInt 2 (a n) : ℚ) / (n : ℚ)) atTop (nhds 1) := by
   sorry
 
+-- junk, benign: the division by `n` is junk only at `n = 0`, which `Tendsto … atTop` ignores.
+-- (Untagged: `padicValInt 2 (a n)` is the junk `0` where `a n = 0`, at `n = 0, 3`; also ignored.)
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 
@@ -109,6 +111,7 @@ theorem conjecture.variants.moll_p_mod_4_eq_1 {p : ℕ} (hp : p.Prime) (h_mod : 
     Tendsto (fun n ↦ ((p - 1 : ℚ) * (padicValInt p (a n) : ℚ)) / (n : ℚ)) atTop (nhds 1) := by
   sorry
 
+-- junk, benign: the division by `n` is junk only at `n = 0`, which `Tendsto … atTop` ignores.
 #well_defined_obligations conjecture.variants.moll_p_mod_4_eq_1
 prove_well_defined conjecture.variants.moll_p_mod_4_eq_1
 

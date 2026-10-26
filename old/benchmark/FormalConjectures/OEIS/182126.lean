@@ -41,11 +41,29 @@ namespace OeisA182126
 @[well_defined for body]
 noncomputable def prime (k : ℕ) : ℕ := Nat.nth Nat.Prime (k - 1)
 
+-- There are infinitely many primes; `prime 0` would be the junk `prime 1`.
+well_defined_iff (k : ℕ) : prime k if 1 ≤ k := by
+  intro k
+  wd_unfold
+  rw [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]
+  exact ⟨fun h => h.1, fun h => ⟨h, ENat.coe_lt_top _⟩⟩
+
 /-- $a(n) = \mathrm{prime}(n) \cdot \mathrm{prime}(n+1) \bmod \mathrm{prime}(n+2)$. -/
 @[well_defined for body]
 noncomputable def a (n : ℕ) : ℕ :=
   if n = 0 then 0
   else (prime n * prime (n + 1)) % prime (n + 2)
+
+-- Guarded by `n ≠ 0`.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  wd_split
+  all_goals first
+    | omega
+    | (rw [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]; exact ENat.coe_lt_top _)
+    | exact (Nat.prime_nth_prime _).pos
 
 @[category test, AMS 11]
 theorem a_1 : a 1 = 1 := by
@@ -113,7 +131,11 @@ theorem conjecture2 (n : ℕ) (hn : 61 < n) :
   sorry
 
 #well_defined_obligations conjecture2
-prove_well_defined conjecture2
+-- The primes are enumerated increasingly.
+prove_well_defined conjecture2 by
+  all_goals
+    unfold prime
+    exact (Nat.nth_strictMono Nat.infinite_setOfPred_prime).monotone (by omega)
 
 /--
 Are 2, 7, 11, 13, 29 the only primes in this sequence?

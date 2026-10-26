@@ -47,6 +47,17 @@ noncomputable def a (n : ℕ) : ℕ :=
     let pn1 := Nat.nth Nat.Prime n
     ((Ioo pn pn1).filter IsPrimePow).card
 
+-- There are infinitely many primes.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  wd_split
+  all_goals first
+    | omega
+    | trivial
+    | (rw [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]; exact ENat.natCast_lt_top _)
+
 /-- Value of the sequence `a` at 1. -/
 @[category test, AMS 11]
 theorem a_1 : a 1 = 0 := by

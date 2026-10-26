@@ -49,7 +49,8 @@ def concatenate (x y : ℕ) : ℕ :=
   x * 10 ^ (numDigitsBase10 y) + y
 
 /-- The sequence $a(1)=0, a(2)=1, a(n+2)=|\text{concat}(a(n+1),a(n))-\text{concat}(a(n),a(n+1))|$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℕ
   | 0 => 0
   | 1 => 0
@@ -58,6 +59,9 @@ def a : ℕ → ℕ
     let cat1 := concatenate (a (n + 2)) (a (n + 1))
     let cat2 := concatenate (a (n + 1)) (a (n + 2))
     ((cat1 : ℤ) - (cat2 : ℤ)).natAbs
+
+#well_defined_obligations a
+prove_well_defined a
 
 /-- Value of the sequence `a` at 1. -/
 @[category test, AMS 11]

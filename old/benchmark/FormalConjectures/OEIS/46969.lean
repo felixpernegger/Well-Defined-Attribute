@@ -45,6 +45,13 @@ def a (n : ℕ) : ℕ :=
     let k := m * (m - 1)
     (bernoulli m / (k : ℚ)).den
 
+-- For `n ≠ 0`, `2 n (2 n - 1) ≠ 0`.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  exact ⟨fun _ => by omega, fun h => Nat.cast_ne_zero.2 (Nat.mul_ne_zero (by omega) (by omega))⟩
+
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := by rfl
 
@@ -134,7 +141,11 @@ theorem conjecture1 (p : ℕ) (hp : p.Prime) (hp' : (2 * p - 1).Prime) (h3 : 3 <
   sorry
 
 #well_defined_obligations conjecture1
-prove_well_defined conjecture1
+prove_well_defined conjecture1 by
+  all_goals try (have := hp.pos; omega)
+  -- sorry: `12 ∣ a n` for `n ≥ 1` by von Staudt–Clausen (`2, 3 ∣ den B_{2n}`, numerator coprime,
+  -- and `4 ∣ den` since `2 n` is even); deriving it from `Bernoulli.vonStaudt_clausen` is long.
+  sorry
 
 /--
 Conjecture II: if $\frac{a(n)}{12}$ is prime, then $\frac{a(n-1)}{12} - (n-1)$,

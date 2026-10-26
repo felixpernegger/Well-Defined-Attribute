@@ -68,6 +68,9 @@ Conjecture: $a(n) > 0$ for $n > 3$.
 theorem conjecture : ∀ n > 3, a n > 0 := by
   sorry
 
+-- junk, benign: `k` ranges over `1 … n / 2`, which truncates for odd `n`; `k (n - k)` is symmetric,
+-- so the floor is the intended range. The rest holds (`1 ≤ k (n - k)` for `1 ≤ k ≤ n / 2`), and the
+-- `sup` of no primes is the documented `0`.
 #well_defined_obligations conjecture
 prove_well_defined conjecture
 

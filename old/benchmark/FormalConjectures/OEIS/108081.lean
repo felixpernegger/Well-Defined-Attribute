@@ -47,6 +47,17 @@ $a(n) = \sum_{k=0}^n \binom{n+k-1}{k} F(n-k+1)$, where $F(m)$ is the $m$-th Fibo
 def a (n : ℕ) : ℕ :=
   ∑ k ∈ Finset.range (n + 1), (n + k - 1).choose k * fib (n - k + 1)
 
+-- Only `n + k - 1` at `n = k = 0` truncates (`C(-1, 0) = 1 = C(0, 0)`, the same value).
+well_defined_iff (n : ℕ) : a n if 1 ≤ n := by
+  intro n
+  wd_unfold
+  constructor
+  · intro h
+    simpa using (h 0 (by simp)).1
+  · intro h x hx
+    simp only [Finset.mem_range] at hx
+    omega
+
 /-- Term theorems verifying the first few values of the sequence against the official OEIS b-file -/
 @[category test, AMS 5]
 theorem a_0 : a 0 = 1 := by decide
@@ -101,6 +112,10 @@ theorem count_words_in_x_is_a_shifted (n : ℕ) :
     n ≥ 1 → Set.ncard (xN n) = a (n - 1) := by
   sorry
 
+-- junk, benign: `a (n - 1)` at `n = 1` is `a 0`, whose term `(0 + 0 - 1).choose 0` truncates
+-- `C(-1, 0)` to `C(0, 0)`; both are `1`, so the junk coincides with the intended value. The other
+-- obligation, finiteness of `xN n` (`ncard`), holds: by induction, the entries of an `XWord` of
+-- length `n` lie in `[-n, n]`.
 #well_defined_obligations count_words_in_x_is_a_shifted
 prove_well_defined count_words_in_x_is_a_shifted
 

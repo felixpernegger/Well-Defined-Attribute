@@ -43,6 +43,14 @@ $1/\operatorname{lcm}(i+1, j+1)$ over $\mathbb{Q}$. -/
 def lcmMatrix (n : ℕ) : Matrix (Fin n) (Fin n) ℚ :=
   Matrix.of fun i j : Fin n ↦ 1 / ((Nat.lcm (i.val + 1) (j.val + 1) : ℚ))
 
+-- The lcm of two positive numbers is positive.
+well_defined_iff (n : ℕ) : lcmMatrix n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  intros
+  exact Nat.cast_ne_zero.2 (Nat.lcm_ne_zero (Nat.succ_ne_zero _) (Nat.succ_ne_zero _))
+
 /-- Numerator of $1/\det(M)$ where $M$ is the $n \times n$ matrix with
 $M[i,j] = 1/\operatorname{lcm}(i+1,j+1)$. -/
 @[well_defined for body]
@@ -84,6 +92,9 @@ theorem conjecture :
   sorry
 
 #well_defined_obligations conjecture
-prove_well_defined conjecture
+prove_well_defined conjecture by
+  -- sorry: Smith's determinant: `lcmMatrix n = D⁻¹ G D⁻¹` with `D = diag(1, …, n)` and the gcd
+  -- matrix `G`, so its determinant is `∏ k ≤ n, φ k / (n !) ^ 2 ≠ 0`.
+  all_goals sorry
 
 end OeisA60841

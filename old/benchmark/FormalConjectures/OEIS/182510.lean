@@ -38,11 +38,15 @@ where $\mathrm{XOR}$ is the bitwise exclusive-or operator on integers.
 namespace OeisA182510
 
 /-- Defining recurrence for $a(n)$. -/
-@[well_defined for body]
+-- ported: recursive, so explicit conditions instead of `for body`, certified below.
+@[well_defined]
 def a : ℕ → ℤ
   | 0 => 0
   | 1 => 1
   | n + 2 => Int.xor (a (n + 1)) (n + 2 : ℤ) - a n
+
+#well_defined_obligations a
+prove_well_defined a
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := by rfl
@@ -71,6 +75,8 @@ Conjecture: the sequence contains 8 zeros.-/
 theorem conjecture1 : Set.ncard {n : ℕ | a n = 0} = 8 := by
   sorry
 
+-- junk, self-refuting: `Set.ncard` of an infinite set is the junk `0`; if `a` had infinitely many
+-- zeros, `ncard … = 0 ≠ 8` would make the statement false, as intended.
 #well_defined_obligations conjecture1
 prove_well_defined conjecture1
 

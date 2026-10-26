@@ -67,6 +67,15 @@ noncomputable def periodOfPowerMod (p n : ℕ) : ℕ :=
   else
     sInf { T : ℕ | 0 < T ∧ ∀ k : ℕ, (k + T) ^ p % n = k ^ p % n }
 
+-- For `n ≠ 0`, `T = n` is a period.
+well_defined_iff (p n : ℕ) : periodOfPowerMod p n if [] := by
+  intro p n
+  wd_unfold
+  simp only [iff_true]
+  refine ⟨fun hn _ _ _ => Nat.pos_of_ne_zero hn,
+    fun hn => ⟨n, Nat.pos_of_ne_zero hn, fun k => ?_⟩, fun _ => OrderBot.bddBelow _⟩
+  rw [Nat.pow_mod, Nat.add_mod_right, ← Nat.pow_mod]
+
 
 
 /--
@@ -82,7 +91,10 @@ theorem periodOfPowerMod_eq (p n : ℕ) (hp : Nat.Prime p) (hn : n > 0) :
     sorry
 
 #well_defined_obligations periodOfPowerMod_eq
-prove_well_defined periodOfPowerMod_eq
+prove_well_defined periodOfPowerMod_eq by
+  all_goals first
+    | exact hp.ne_zero
+    | exact (dvd_pow_self p two_ne_zero).trans ‹p ^ 2 ∣ n›
 
 
 @[category test, AMS 11]

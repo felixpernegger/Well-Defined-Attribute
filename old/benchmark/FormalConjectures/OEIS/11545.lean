@@ -41,6 +41,13 @@ open Real Int
 noncomputable def a (n : ℕ) : ℕ :=
   (floor (Real.pi * (10 : ℝ) ^ n.cast)).toNat
 
+-- `π 10 ^ n` is positive.
+well_defined_iff (n : ℕ) : a n if [] := by
+  intro n
+  wd_unfold
+  simp only [iff_true]
+  exact Int.floor_nonneg.2 (by positivity)
+
 @[category test, AMS 11]
 theorem a_0 : a 0 = 3 := by
   delta a
@@ -99,6 +106,9 @@ theorem conjecture2 :
   sorry
 
 #well_defined_obligations conjecture2
-prove_well_defined conjecture2
+prove_well_defined conjecture2 by
+  all_goals first
+    | positivity
+    | exact (Real.arctan_pos.2 (by positivity)).ne'
 
 end OeisA11545
