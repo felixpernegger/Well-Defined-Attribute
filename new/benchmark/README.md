@@ -4,8 +4,8 @@ The benchmarks of `old/benchmark/` (miniF2F, LeanTriathlon, and the collections 
 formal-conjectures), ported to the attribute of the new design (`new/WellDefined`). Each file
 `new/benchmark/<path>.lean` is the port of `old/benchmark/<path>.lean`: the same statements, the
 same triage comments, sorries and `-- ported:` edits, with the old commands replaced.
-`PORTING.md` is the procedure (and agent brief) for re-proving and re-triaging a ported file. Sources,
-markers and the meaning of the triage buckets are as in `old/benchmark/README.md`; each
+`PORTING.md` is the procedure (and agent brief) for re-proving and re-triaging a ported file.
+Sources, markers and the meaning of the triage buckets are as in `old/benchmark/README.md`; each
 collection's `RESULTS.md` here states its counts and every verdict that differs from the old one.
 
 ## Setup
