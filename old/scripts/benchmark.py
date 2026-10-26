@@ -691,6 +691,58 @@ def port(suite, args):
         print(f"{n}.lean")
 
 
+TRIAGE_RE = re.compile(r"-- ([^:]+):")
+
+
+def triage_comment(lines, i):
+    """The bucket of the comment block ending right above line `i` (skipping a docstring and
+    attribute lines in between), or `None`."""
+    j = i - 1
+    while j >= 0 and (lines[j].startswith("@[") or lines[j].strip() == "noncomputable"):
+        j -= 1
+    if j >= 0 and lines[j].rstrip().endswith("-/"):  # a docstring: skip it
+        while j >= 0 and not lines[j].lstrip().startswith("/--"):
+            j -= 1
+        j -= 1
+    k = j
+    while k >= 0 and lines[k].startswith("--"):
+        k -= 1
+    m = TRIAGE_RE.match(" ".join(lines[k + 1:j + 1]))
+    return m.group(1) if m and not m.group(1).startswith(("tool", "port", "ported")) else None
+
+
+def triaged(suite, args):
+    """`triaged SUITE [--new]`: every failing check of the last run and the bucket of its triage
+    comment (above `#well_defined_obligations X`, or above the definition `X`); lists the
+    untriaged ones."""
+    logs = REPO / ".lake" / suite.name
+    buckets_, missing = {}, []
+    for log in sorted(logs.rglob("*.log")):
+        n = str(log.relative_to(logs).with_suffix(""))
+        src = suite.out / f"{n}.lean"
+        if not src.exists():
+            continue
+        lines = src.read_text(encoding="utf-8").splitlines()
+        for x in dict.fromkeys(re.findall(r"could not prove that '(.+?)' is well defined",
+                                          log.read_text(encoding="utf-8"))):
+            short = x.split(".")[-1]
+            i = next((i for i, l in enumerate(lines)
+                      if l.strip() == f"#well_defined_obligations {x}"
+                      or l.strip() == f"#well_defined_obligations {short}"), None)
+            if i is None:
+                i = next((i for i, l in enumerate(lines) if (m := DECL_RE.match(l))
+                          and m.group("name") in (x, short)), None)
+            b = triage_comment(lines, i) if i is not None else None
+            if b is None:
+                missing.append(f"{n}: {x}")
+            buckets_[b] = buckets_.get(b, 0) + 1
+    print(sum(buckets_.values()), "failing checks:",
+          ", ".join(f"{k}: {v}" for k, v in sorted(buckets_.items(), key=lambda kv: -kv[1])
+                    if k))
+    for m in missing:
+        print("UNTRIAGED", m)
+
+
 DUMP_SOURCE = REPO / "old" / "scripts" / "DumpConditions.lean"
 DUMP_RE = re.compile(r"WD_CONDS (\{.*\})$", re.M)
 
@@ -739,7 +791,7 @@ def main():
         args = [a for a in args if a != "--new"]
         suite = NewDesign(suite)
     {"gen": gen, "run": run, "refute": refute, "buckets": buckets, "dump": dump,
-     "port": port}[sys.argv[1]](suite, args)
+     "port": port, "triaged": triaged}[sys.argv[1]](suite, args)
 
 
 if __name__ == "__main__":

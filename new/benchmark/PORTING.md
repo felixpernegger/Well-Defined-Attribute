@@ -1,0 +1,79 @@
+# Re-proving and re-triaging ported benchmark files in the new design
+
+Repo: /home/batixx/Desktop/WellDefined/WellDefined (Lean 4). Read CLAUDE.md first ("Running Lean
+(hard rules)", "Conventions"), then `new/benchmark/README.md` (how the port works, differences,
+markers), then `old/benchmark/README.md` (markers and buckets) and the old collection's
+`RESULTS.md`. `new/Playground.lean` §3–§6 explains the new attribute; `new/WellDefinedBenchmarkNew.lean` has the named tactics (`wd_arith`, `wd_lt_tactics`, `wd_free_bot`, `wd_erdos`,
+`wd_split`, `wd_leaves`, `wd_conds`).
+
+Each file `new/benchmark/<path>.lean` was generated from the hand-maintained old file
+`old/benchmark/<path>.lean` (compare with it). The old file is fully triaged: every failing check
+there has a bucket comment, every hand proof and sorry is there. Your job is to make the new file
+equally complete in the new design.
+
+## The new design in brief
+
+- A definition `@[well_defined if [c₁, …] by tac] def f …` is checked when it is declared: each
+  `cᵢ` must be well defined assuming the earlier ones, and the body must be well defined assuming
+  all of them. On failure the error is `could not prove that 'f' is well defined assuming its
+  conditions, unsolved obligations: …`, and `f` counts as a failing check. Its conditions are
+  still registered, so uses of `f` must establish them.
+- `h_wd` (or `h_wd_1`, `h_wd_2`, …) name the conditions inside the `by` block. Obligations arrive
+  with binders introduced. `all_goals try wd_conds` is what the generator put on ported
+  definitions: it closes obligations that follow from the conditions themselves.
+- Statements: `attribute [well_defined by tac] X` checks the theorem `X` of this file.
+  `#well_defined_obligations X` lists obligations (✓/✗).
+- `well_defined% (bar as)` in a condition elaborates to the explicit conditions of `bar` at `as`.
+- No `for body`, `well_defined_iff`, `wd_unfold`, `X.WellDefinedAt`, `X.wellDefinedAt_iff` in new.
+
+## What to do, per file
+
+1. Make it compile (errors other than `could not prove`). Typical causes: a condition printed by
+   the dump that does not elaborate (add type ascriptions, fix binder names; mark `-- port:`),
+   leftover old syntax in tactic blocks (`wd_unfold`, `unfold X.WellDefinedAt`,
+   `X.wellDefinedAt_iff`), a `by` block whose goals changed shape.
+2. **Failing definitions.** Where old had `well_defined_iff … if [] := proof` (now commented out
+   below the definition with `-- port:`), the definition got the simplified conditions (often
+   none) and its body check needs that proof: move/adapt it into the definition's `by` block
+   (`@[well_defined if [...] by …]`), e.g. `all_goals first | wd_conds | <old proof steps>`. If
+   the old iff was sorried with a reason, use `sorry` with the same `-- sorry:` reason. Remove
+   the commented-out iff once its content is used (or keep it if still informative).
+   If a definition contains genuine junk that old reported at its uses (typically a constant
+   like `gamma := limsup (… / n ^ 2)`, or a condition independent of the arguments), the
+   definition now fails itself: triage it with a bucket comment directly above its
+   `@[well_defined …]` attribute (or docstring), carrying over the old verdict of the affected
+   statements, and note in your report which statements now pass because of this.
+3. **Failing statements.** If old certified it (with or without a `by` proof), make it pass
+   again: adapt the proof (obligations now mention explicit conditions instead of
+   `f.WellDefinedAt`, so `wd_unfold` steps are gone; named tactics still apply). If old triaged
+   it as failing, keep the triage comment (above `#well_defined_obligations X`) if the reason
+   still applies; update it if the obligation changed.
+4. **New failures** that old did not have: find out why (design difference, a bug fixed since
+   the old run, e.g. the pattern-matching fix of 2026-10-26 that exposes formerly dropped
+   obligations, or a checker bug in new) and prove or triage them. Report each.
+5. Sorries only with a real reason (`-- sorry: …`); unclear truth → `-- UNRESOLVED: …` and leave
+   it failing.
+
+## How to check
+
+`python3 old/scripts/benchmark.py run <suite> --new <Name>` from the repo root (one file at a
+time; log in `.lake/new-<suite>/<Name>.log`). `python3 old/scripts/benchmark.py triaged <suite>
+--new` lists every failing check of the last runs and whether it has a triage comment. HARD
+RULES: at most ONE Lean process at a time; no lean-lsp MCP tools; experiments in a scratch copy
+under /tmp/claude-1000/<your-subdir>/ with `lake env lean -Dpp.unicode.fun=true
+-DautoImplicit=false -DrelaxedAutoImplicit=false <file>` (miniF2F: only
+`-Dpp.unicode.fun=true`). Never `lake build`, `lake test`, `-j`. No background shells or wait
+loops left running when you finish.
+
+Do not edit anything outside your files: not `new/WellDefinedBenchmarkNew.lean`, not the mirrors,
+not `old/`, not `benchmark.py`, not README/CLAUDE.md, not other agents' files, not
+`status.tsv`/`RESULTS.md` unless your brief says you own the collection. Never extend
+`wd_discharger` (miniF2F's existing local extensions stay as they are). Do not commit. Missing or
+wrong tags, reusable tactics and checker bugs go into the report.
+
+## Final report (your last message; keep it compact)
+
+(a) per collection: checks, certified (discharger alone / named tactics / hand proof / sorry),
+failing by bucket; (b) every verdict that differs from old (old → new, with the reason); (c) every
+new sorry and UNRESOLVED; (d) every `-- port:` edit beyond the generated ones; (e) checker/tag
+findings, especially bugs or behaviour differences of the new design.
