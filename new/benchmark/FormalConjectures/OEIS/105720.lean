@@ -1,0 +1,127 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+import FormalConjecturesUtil
+import WellDefinedBenchmarkNew
+
+-- port: ported from `old/benchmark/FormalConjectures/OEIS/105720.lean` by `old/scripts/benchmark.py port`; see `new/benchmark/README.md`.
+
+-- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.
+set_option well_defined.pruneContext false
+
+/-!
+# Triangular matchstick numbers in the class of prime numbers
+
+$a(n) = \sum_{k = n}^{2n} p_k$, where $p_k$ is the $k$-th prime.
+
+*References:*
+- [A105720](https://oeis.org/A105720)
+-/
+
+/-! Mirrored from `FormalConjectures/OEIS/105720.lean` (formal-conjectures) by
+`old/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`old/benchmark/README.md` for the source and the markers, and
+`old/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+
+namespace OeisA105720
+
+open Nat Finset
+
+/--
+The primary defining sequence `a`.
+$a(n)$ is the sum of primes from the $n$-th prime to the $2n$-th prime, with $p_1=2$.
+For $n=0$, we define $a(0) = 0$.
+-/
+-- There are infinitely many primes; `n - 1` is guarded by `n ≠ 0`.
+@[well_defined by
+  intro x _
+  rw [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]
+  exact ENat.natCast_lt_top _]
+noncomputable def a (n : ℕ) : ℕ :=
+  if n = 0 then 0
+  else ∑ i ∈ Ico (n - 1) (2 * n), Nat.nth Nat.Prime i
+
+@[category API, AMS 11]
+lemma nth_prime_five : Nat.nth Nat.Prime 5 = 13 := by
+  have h1 : Nat.count Nat.Prime 13 = 5 := by decide
+  have h2 : (13).Prime := by decide
+  have h3 := Nat.nth_count h2
+  rwa [h1] at h3
+
+@[category API, AMS 11]
+lemma nth_prime_six : Nat.nth Nat.Prime 6 = 17 := by
+  have h1 : Nat.count Nat.Prime 17 = 6 := by decide
+  have h2 : (17).Prime := by decide
+  have h3 := Nat.nth_count h2
+  rwa [h1] at h3
+
+@[category API, AMS 11]
+lemma nth_prime_seven : Nat.nth Nat.Prime 7 = 19 := by
+  have h1 : Nat.count Nat.Prime 19 = 7 := by decide
+  have h2 : (19).Prime := by decide
+  have h3 := Nat.nth_count h2
+  rwa [h1] at h3
+
+macro "eval_a" : tactic => `(tactic| (
+  repeat rw [Finset.sum_Ico_succ_top (by decide)]
+  simp only [Finset.Ico_self, Finset.sum_empty, zero_add, add_zero]
+  simp only [Nat.nth_prime_zero_eq_two, Nat.nth_prime_one_eq_three,
+    Nat.nth_prime_two_eq_five, Nat.nth_prime_three_eq_seven,
+    Nat.nth_prime_four_eq_eleven, nth_prime_five, nth_prime_six, nth_prime_seven]
+  try rfl
+))
+
+/-- Value of the sequence `a` at 0. -/
+@[category test, AMS 11]
+theorem a_0 : a 0 = 0 := by
+  rw [a, ite_eq_left rfl]
+
+/-- Value of the sequence `a` at 1. -/
+@[category test, AMS 11]
+theorem a_1 : a 1 = 5 := by
+  rw [a, ite_eq_right (by decide)]
+  eval_a
+
+/-- Value of the sequence `a` at 2. -/
+@[category test, AMS 11]
+theorem a_2 : a 2 = 15 := by
+  rw [a, ite_eq_right (by decide)]
+  eval_a
+
+/-- Value of the sequence `a` at 3. -/
+@[category test, AMS 11]
+theorem a_3 : a 3 = 36 := by
+  rw [a, ite_eq_right (by decide)]
+  eval_a
+
+/-- Value of the sequence `a` at 4. -/
+@[category test, AMS 11]
+theorem a_4 : a 4 = 67 := by
+  rw [a, ite_eq_right (by decide)]
+  eval_a
+
+/--
+Terms are squares at only(?) three values of $n = 3, 6, 4072$:
+corresponding terms are 6^2, 13^2, and 15735^2.
+-/
+@[category research open, AMS 11]
+theorem conjecture :
+    ∀ n : ℕ, 0 < n → (IsSquare (a n) ↔ (n = 3 ∨ n = 6 ∨ n = 4072)) := by
+  sorry
+
+#well_defined_obligations conjecture
+attribute [well_defined] conjecture
+
+end OeisA105720

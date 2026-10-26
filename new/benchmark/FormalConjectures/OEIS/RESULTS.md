@@ -1,0 +1,55 @@
+# OEIS in the new design: results
+
+The 225 files of `old/benchmark/FormalConjectures/OEIS/`, ported to the new design
+(`new/benchmark/README.md`): the 385 checks of old (332 statements and 53 recursive definitions),
+and every local definition checked against its explicit conditions where it is declared.
+`status.tsv` is the last run, `triage.tsv` lists every unsolved obligation.
+
+**306 of the 385 checks are certified, 79 fail; 5 definitions fail their own check; every
+failure is triaged.** Old: 302 certified, 83 failing. The old verdicts of the table in the old
+`RESULTS.md` are unchanged: `OeisA153330.conjecture4` is false because of junk (`JUNK, stronger
+than intended`), and `OeisA112521.conjecture`, `OeisA340737.a`, `.b` and `OeisA289411.a_symm` are
+UNRESOLVED.
+
+## Differences from the old design
+
+| Check | old → new | Why |
+|---|---|---|
+| `OeisA110854.conjecture` | fail → certified | The local `p k = prime (k - 1)` asks `1 ≤ k` at every `k`, although `a n` only uses it at `k ≥ 1`; this junk is now reported at `a`. |
+| `OeisA110854.a` (definition) | – → `junk, benign` | the same junk, at the definition |
+| `OeisA317940.f_nonnegative` | fail → certified | `a005187 e` sums `e / 2 ^ k` (intended floor); the condition `∀ e, well_defined% (a005187 e)` does not depend on the argument and is false, so it was dropped and the junk is reported at `a046644`. |
+| `OeisA317940.a046644` (definition) | – → `junk, benign` | the same junk, at the definition |
+| `OeisA325046.odd_a_implies_pronic` | fail → certified | `a N` binds `R := N - n (k + 1)` before its guard; the obligation `n (k + 1) ≤ N` for every `k ≤ n ≤ N` is false for every `N ≥ 1`, so it is not a condition of `a`, and the junk is reported at `a`. |
+| `OeisA325046.a` (definition) | – → `junk, benign` | the same junk, at the definition |
+| `OeisA87455.conjecture` | fail → certified | The frequencies in `SatisfiesBenford` divide by `N` (junk only at `N = 0`, ignored by `Tendsto … atTop`); reported at the definition. |
+| `OeisA87455.SatisfiesBenford` (definition) | – → `junk, benign` | the same junk, at the definition |
+| `OeisA300997.a` (definition) | – → `junk, benign` | `half_floor m = m / 2` and `half_ceil m = (m + 1) / 2` are intended truncations; their `let`s come before the `if`. Old never checked `a` on its own; `a_succ_eq` still fails for the same reason, as in old. |
+
+No other verdict changed. The sorries are the old ones (same reasons); some moved from
+statement checks into the definitions whose conditions they prove.
+
+## Summary
+
+| Outcome | Checks |
+|---|---|
+| certified | 306 |
+| `junk, benign` | 66 |
+| `junk, self-refuting` | 7 |
+| `junk, benign (excluding)` | 1 |
+| `JUNK, stronger than intended` (`OeisA153330.conjecture4`) | 1 |
+| `UNRESOLVED` (as in old) | 4 |
+| **failing** | **79** |
+| failing definitions (above), all `junk, benign` | 5 |
+
+## Findings about the port and the new design
+
+1. **Junk in conditions independent of the arguments, and junk of local functions used only at
+   guarded arguments, is reported at the definition** (110854, 317940, 87455), so the statements
+   using them pass.
+2. **A `let` before a guard gives a condition false for almost every argument** (325046, 300997):
+   new requires the `let` value's obligations at the `let`, as old did, so such a definition can
+   only fail its own check. Its dumped conditions were thousands of lines long (each use of the
+   `let` repeats them) and timed out; they were replaced by `@[well_defined]`.
+3. Generated conditions that hold for every argument (110854) are dropped, as in Wikipedia; a
+   definition's `by` block often needs `done` after each alternative of `first`, since an
+   alternative that makes progress without closing the goal stops `first` (287616).

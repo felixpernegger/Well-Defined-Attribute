@@ -752,9 +752,9 @@ def triage_comment(lines, i):
 
 
 def triaged(suite, args):
-    """`triaged SUITE [--new]`: every failing check of the last run and the bucket of its triage
-    comment (above `#well_defined_obligations X`, or above the definition `X`); lists the
-    untriaged ones."""
+    """`triaged SUITE [--new] [--list]`: every failing check of the last run and the bucket of its
+    triage comment (above `#well_defined_obligations X`, or above the definition `X`); lists the
+    untriaged ones, and with `--list` every failing check and its bucket."""
     logs = REPO / ".lake" / suite.name
     buckets_, missing = {}, []
     for log in sorted(logs.rglob("*.log")):
@@ -775,6 +775,8 @@ def triaged(suite, args):
             b = triage_comment(lines, i) if i is not None else None
             if b is None:
                 missing.append(f"{n}: {x}")
+            if "--list" in args:
+                print(f"{n}\t{x}\t{b}")
             buckets_[b] = buckets_.get(b, 0) + 1
     print(sum(buckets_.values()), "failing checks:",
           ", ".join(f"{k}: {v}" for k, v in sorted(buckets_.items(), key=lambda kv: -kv[1])
