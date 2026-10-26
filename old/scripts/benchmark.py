@@ -20,8 +20,11 @@
 Suites: `leantriathlon` (`LiveLeanTriathlonSorry/<Name>/All.lean` → `LeanTriathlon/<Name>.lean`),
 and the collections of formal-conjectures, in `FormalConjectures/`: `erdos`
 (`FormalConjectures/ErdosProblems/<N>.lean` → `FormalConjectures/ErdosProblems/<N>.lean`),
-`wikipedia` (`FormalConjectures/Wikipedia/<Name>.lean` → `FormalConjectures/Wikipedia/<Name>.lean`)
-and `green` (`FormalConjectures/GreensOpenProblems/<N>.lean` → the same path).
+`wikipedia` (`FormalConjectures/Wikipedia/<Name>.lean` → `FormalConjectures/Wikipedia/<Name>.lean`),
+`green` (`FormalConjectures/GreensOpenProblems/<N>.lean` → the same path), and likewise `arxiv`,
+`books`, `hilbert`, `kourovka`, `litt`, `mathoverflow`, `millennium`, `quantum`, `optimization`,
+`other`, `paper` and `wotw` (`WrittenOnTheWallII`). Problems in subfolders (`Arxiv/<id>/<Name>.lean`)
+keep their relative path, which is also their name for `run`.
 
 Each file keeps the upstream text up to these mechanical changes: no `module` system (`public
 import` becomes `import`, `@[expose] public section` is dropped), `import WellDefinedBenchmark`
@@ -222,12 +225,18 @@ class Collection:
         self.collection = f"FormalConjectures/{dir}"
 
     def names(self, src):
-        return sorted((p.stem.strip("«»") for p in (src / self.collection).glob("*.lean")),
-                      key=lambda n: (len(n), n) if n.isdigit() else (0, n))
+        """The problems, as paths relative to the collection without `.lean` (`Foo`, or
+        `0911.2077/Conjecture6_3` in a subfolder)."""
+        root = src / self.collection
+        names = ("/".join(c.strip("«»") for c in p.relative_to(root).with_suffix("").parts)
+                 for p in root.rglob("*.lean"))
+        return sorted(names, key=lambda n: (len(n), n) if n.isdigit() else (0, n))
 
     def path(self, src, module):
-        """The source file of a module `FormalConjectures.…` (names may be written `«28»`)."""
-        return src / (module.replace("«", "").replace("»", "").replace(".", "/") + ".lean")
+        """The source file of a module `FormalConjectures.…`. Components may be written `«28»`
+        or `«0912.2382»`, so dots inside `«…»` do not separate components."""
+        parts = re.findall(r"«([^»]*)»|([^.]+)", module)
+        return src / ("/".join(a or b for a, b in parts) + ".lean")
 
     def lines_of(self, path):
         return path.read_text(encoding="utf-8").splitlines()
@@ -253,7 +262,7 @@ class Collection:
     def render(self, src, name):
         path = src / self.collection / f"{name}.lean"
         if not path.exists():
-            path = src / self.collection / f"«{name}».lean"
+            path = path.with_name(f"«{path.stem}».lean")
         header, imports, middle, body = split_file(self.lines_of(path))
         plain, inlined = self.inline(src, imports, set())
         mains = [(i, n) for i, _, n, a in decls(body) if self.main_attr_re.search(a)]
@@ -261,7 +270,7 @@ class Collection:
         out += ["", *PRUNE_OFF]
         out += middle
         out += [
-            f"/-! Mirrored from `{self.collection}/{path.name}` (formal-conjectures) by",
+            f"/-! Mirrored from `{path.relative_to(src)}` (formal-conjectures) by",
             "`old/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See",
             "`old/benchmark/README.md` for the source and the markers, and",
             f"`old/benchmark/{self.collection}/RESULTS.md` for the triage. -/",
@@ -276,7 +285,14 @@ class Collection:
 
 SUITES = {s.name: s for s in (LeanTriathlon(), Collection("erdos", "ErdosProblems"),
                                Collection("wikipedia", "Wikipedia"),
-                               Collection("green", "GreensOpenProblems"))}
+                               Collection("green", "GreensOpenProblems"),
+                               *(Collection(n, d) for n, d in [
+                                   ("arxiv", "Arxiv"), ("books", "Books"),
+                                   ("hilbert", "HilbertProblems"), ("kourovka", "Kourovka"),
+                                   ("litt", "LittProblems"), ("mathoverflow", "Mathoverflow"),
+                                   ("millennium", "Millennium"), ("quantum", "OpenQuantumProblems"),
+                                   ("optimization", "OptimizationConstants"), ("other", "Other"),
+                                   ("paper", "Paper"), ("wotw", "WrittenOnTheWallII")]))}
 
 
 def gen(suite, args):
@@ -285,12 +301,13 @@ def gen(suite, args):
     out.mkdir(parents=True, exist_ok=True)
     for n in suite.names(src):
         path = out / f"{n}.lean"
+        path.parent.mkdir(parents=True, exist_ok=True)
         if path.exists() and not force:
-            print(f"{path.name} exists (hand-maintained), skipped; pass --force to overwrite")
+            print(f"{n}.lean exists (hand-maintained), skipped; pass --force to overwrite")
             continue
         text, mains = suite.render(src, n)
         path.write_text(text, encoding="utf-8")
-        print(path.name, ", ".join(mains))
+        print(f"{n}.lean", ", ".join(mains))
 
 
 def check(suite, n):
@@ -302,6 +319,7 @@ def check(suite, n):
         log = r.stdout + r.stderr
     except subprocess.TimeoutExpired:
         log = "timeout"
+    (logs / f"{n}.log").parent.mkdir(parents=True, exist_ok=True)
     (logs / f"{n}.log").write_text(log, encoding="utf-8")
     errors = re.findall(r"^\S+:\d+:\d+: error(?:\([^)]*\))?: (.*)$", log, re.M)
     wd = [e for e in errors if e.startswith("could not prove that")]
@@ -324,7 +342,8 @@ def run(suite, args):
         i = args.index("-j")
         jobs, args = int(args[i + 1]), args[:i] + args[i + 2:]
     status_file = suite.out / "status.tsv"
-    names = args or sorted(p.stem for p in suite.out.glob("*.lean"))
+    names = args or sorted(str(p.relative_to(suite.out).with_suffix(""))
+                           for p in suite.out.rglob("*.lean"))
     (REPO / ".lake" / suite.name).mkdir(parents=True, exist_ok=True)
     status = {}
     if status_file.exists():
@@ -431,6 +450,7 @@ def refute(suite, args):
                 for l in lines[last_import + 1:]]
         text = "\n".join(lines[:last_import + 1]) + "\n" + REFUTE_TACTIC + "\n".join(body) + "\n"
         copy = logs / f"{n}.lean"
+        copy.parent.mkdir(parents=True, exist_ok=True)
         copy.write_text(text, encoding="utf-8")
         try:
             r = subprocess.run(["lake", "env", "lean", *LEAN_OPTS, str(copy)], cwd=REPO,
