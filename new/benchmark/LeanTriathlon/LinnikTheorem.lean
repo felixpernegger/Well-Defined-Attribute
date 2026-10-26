@@ -37,13 +37,13 @@ theorem linnik : ∃ c L : ℝ, ∀ ⦃a d : ℕ⦄,
 attribute [well_defined by
   · -- Dirichlet: a prime `q > a` with `q ≡ a [MOD d]`, so `q = a + k * d`.
     rename_i ha had hcop
-    refine ⟨?_, OrderBot.bddBelow _⟩
     haveI : NeZero d := ⟨by omega⟩
     have hu : IsUnit (a : ZMod d) := (ZMod.isUnit_iff_coprime a d).mpr hcop
     obtain ⟨q, hqa, hq, hqmod⟩ := Nat.forall_exists_prime_gt_and_eq_mod hu a
     have hmod : a ≡ q [MOD d] := ((ZMod.natCast_eq_natCast_iff' q a d).mp hqmod).symm
     have hdvd : d ∣ q - a := (Nat.modEq_iff_dvd' hqa.le).mp hmod
     exact ⟨q, ⟨(q - a) / d, by rw [Nat.div_mul_cancel hdvd]; omega⟩, hq⟩
+  · exact OrderBot.bddBelow _
   · rename_i had _
     intro hd
     exact absurd (Nat.cast_eq_zero.mp hd) (by omega)

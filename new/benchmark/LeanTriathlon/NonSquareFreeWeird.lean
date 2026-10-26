@@ -28,14 +28,10 @@ open Nat ArithmeticFunction.sigma
 
 section Definitions
 
+-- port: the body's divisibility obligation is proved as in old's `well_defined_iff`.
 @[well_defined if [n ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+  by exact Nat.ordProj_dvd n 2]
 def Nat.oddPart (n : ℕ) : ℕ := ordCompl[2] n
-
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (n : ℕ) : n.oddPart if n ≠ 0 := by
--- |   intro n; wd_unfold
--- |   exact ⟨fun h => h.1, fun h => ⟨h, Nat.ordProj_dvd n 2, by positivity⟩⟩
 
 end Definitions
 

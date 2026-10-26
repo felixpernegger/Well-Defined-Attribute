@@ -26,12 +26,9 @@ open ENNReal NNReal Set
 noncomputable def IrrationalityMeasure (x : ℝ) : ℝ≥0∞ :=
   sSup (ENNReal.ofNNReal '' {r : ℝ≥0 | LiouvilleWith r.toReal x})
 
--- `ℝ≥0∞` is a complete lattice, and every `x` is Liouville with exponent `1`.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (x : ℝ) : IrrationalityMeasure x if [] := by
--- |   intro x; wd_unfold
--- |   simp only [iff_true]
--- |   exact ⟨⟨_, 1, by simpa using liouvilleWith_one x, rfl⟩, OrderTop.bddAbove _⟩
+-- port: old needed a `well_defined_iff … if []` here (the set is nonempty, as every `x` is Liouville
+-- with exponent `1`, and bounded in the complete lattice `ℝ≥0∞`); with the current tags `sSup` in
+-- `ℝ≥0∞` is total, so the definition passes without it.
 
 theorem irrationalityMeasure_of_liouville {x : ℝ} (hx : Liouville x) :
       IrrationalityMeasure x = ⊤ := by sorry

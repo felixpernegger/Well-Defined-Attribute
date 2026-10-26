@@ -86,6 +86,8 @@ noncomputable def Schanuel1 (hS1 : (S1' P1 P2 h1).ShortExact) (hS2 : (S2' P1 P2 
     S1' P1 P2 h1 ≅ S3 (p1 := p1) (p2 := p2) := by sorry
 
 #well_defined_obligations Schanuel1
-attribute [well_defined] Schanuel1
+-- port: `attribute [well_defined] Schanuel1` (from old's `prove_well_defined`) removed: the main
+-- statement is a `def` whose `@[well_defined]` above already checks it, and a second check fails
+-- with "a declaration with this name already exists".
 
 end Main

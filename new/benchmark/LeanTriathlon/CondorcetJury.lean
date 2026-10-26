@@ -32,13 +32,10 @@ end Finset
 
 section Binomial
 
-@[well_defined]
+-- port: the proof of old's `well_defined_iff … if []`.
+@[well_defined by exact PMF.apply_ne_top _ _]
 def PMF.apply_NNReal {α : Type} (p : PMF α) (a : α) : NNReal :=
   ENNReal.toNNReal (p a)
-
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff {α : Type} (p : PMF α) (a : α) : p.apply_NNReal a if [] := by
--- |   intros; wd_unfold; simpa using PMF.apply_ne_top _ _
 
 end Binomial
 

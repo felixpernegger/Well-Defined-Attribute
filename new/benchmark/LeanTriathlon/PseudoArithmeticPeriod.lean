@@ -19,19 +19,15 @@ and the markers, and `old/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 
 section Main
 
-@[well_defined]
+-- The multiplicative order of `2` modulo the odd `2 * n + 1` exists (Euler).
+-- port: the proof of old's `well_defined_iff … if []`.
+@[well_defined by
+  · have hcop : Nat.Coprime 2 (2 * n + 1) := Nat.coprime_two_left.mpr (odd_two_mul_add_one n)
+    refine ⟨Nat.totient (2 * n + 1), Nat.totient_pos.mpr (by omega), ?_⟩
+    exact (Nat.modEq_iff_dvd' Nat.one_le_two_pow).mp (Nat.ModEq.pow_totient hcop).symm
+  · exact OrderBot.bddBelow _]
 noncomputable def A002326 (n : ℕ) : ℕ :=
   sInf {m : ℕ | 0 < m ∧ (2 * n + 1) ∣ 2 ^ m - 1}
-
--- The multiplicative order of `2` modulo the odd `2 * n + 1` exists (Euler).
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (n : ℕ) : A002326 n if [] := by
--- |   intro n; wd_unfold
--- |   simp only [iff_true]
--- |   refine ⟨fun m _ => Nat.one_le_two_pow, ?_, OrderBot.bddBelow _⟩
--- |   have hcop : Nat.Coprime 2 (2 * n + 1) := Nat.coprime_two_left.mpr (odd_two_mul_add_one n)
--- |   refine ⟨Nat.totient (2 * n + 1), Nat.totient_pos.mpr (by omega), ?_⟩
--- |   exact (Nat.modEq_iff_dvd' Nat.one_le_two_pow).mp (Nat.ModEq.pow_totient hcop).symm
 
 @[well_defined]
 noncomputable abbrev a := A002326

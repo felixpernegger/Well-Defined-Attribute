@@ -39,20 +39,26 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] {n} [NormedAddCommGroup E]
     [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
     (α : NNReal) (l : E →ₗ[𝕜] F)
 
+-- order: the type of `hn : Module.finrank 𝕜 E = n` needs `Module.rank 𝕜 E < ℵ₀`, but upstream's
+-- `variable` line binds `[FiniteDimensional 𝕜 E]` only after `hn`, and a parameter's type may only
+-- assume the earlier ones. Harmless: every instantiation has the instance (old did not check the
+-- parameters of definitions; the uses in `upperBound` are finite-dimensional).
 @[well_defined if [Module.rank 𝕜 E < Cardinal.aleph0]
   by all_goals try wd_conds]
 noncomputable def EssRankAux :=
   Finset.univ.filter (fun i ↦ (α : ℝ) < l.singularValuesFin' hn i)
 
+-- order: as `EssRankAux` (`hn` is bound before `[FiniteDimensional 𝕜 E]`).
 @[well_defined if [Module.rank 𝕜 E < Cardinal.aleph0,
     well_defined% (LinearMap.EssRankAux hn α l)]
   by all_goals try wd_conds]
 noncomputable def EssentialRank : ℕ := Finset.card <| l.EssRankAux hn α
 
--- port: some conditions below did not re-elaborate in the old design; check them.
+-- port: some conditions below did not re-elaborate in the old design; checked.
+-- port: the type of `hm` needs `Module.rank 𝕜 W < ℵ₀` (a submodule of a finite-dimensional space).
 @[well_defined if [Module.rank 𝕜 ↥W < Cardinal.aleph0,
     well_defined% (LinearMap.EssentialRank.{u_1, u_2, u_3} (𝕜 := 𝕜) (E := ↥W) (F := F) (n := m) hm α (l.domRestrict W))]
-  by all_goals try wd_conds]
+  by all_goals first | wd_conds | exact Module.rank_lt_aleph0 _ _]
 noncomputable def EssentialRankRestrict {m} (W : Submodule 𝕜 E)
     (hm : Module.finrank 𝕜 W = m) : ℕ :=
   (l.domRestrict W).EssentialRank hm α
@@ -70,7 +76,8 @@ structure Datum {J : Type*} [Fintype J]
 
 @[well_defined if [Module.rank ℝ ↥W < Cardinal.aleph0,
     ∀ (x : J), Membership.mem (γ := Finset J) Finset.univ x → well_defined% (LinearMap.EssentialRankRestrict (α x) (D.map (F := F) x) W hm)]
-  by all_goals try wd_conds]
+  -- port: the type of `hm` needs `Module.rank ℝ W < ℵ₀` (a submodule of a finite-dimensional space).
+  by all_goals first | wd_conds | exact Module.rank_lt_aleph0 _ _]
 noncomputable def Datum.AcuityWithin {J : Type*} [Fintype J] {E : Type*} {F : J → Type*} {m}
     [NormedAddCommGroup E] [(i : J) → NormedAddCommGroup (F i)]
     [InnerProductSpace ℝ E] [(i : J) → InnerProductSpace ℝ (F i)]
@@ -86,7 +93,7 @@ noncomputable abbrev Datum.Acuity {J : Type*} [Fintype J]
     (D : Datum E F) : NNReal :=
   ∑ j, D.weight j * Module.finrank ℝ (F j)
 
--- port: some conditions below did not re-elaborate in the old design; check them.
+-- port: some conditions below did not re-elaborate in the old design; checked.
 @[well_defined if [∀ (W : Submodule ℝ E), Module.rank ℝ ↥W < Cardinal.aleph0,
     ∀ {m : ℕ} (W : Submodule ℝ E), Module.finrank.{0, u_2} ℝ ↥W = m → Module.rank ℝ ↥W < Cardinal.aleph0,
     ∀ {m : ℕ} (W : Submodule ℝ E) (hm : Module.finrank.{0, u_2} ℝ ↥W = m), well_defined% (D.AcuityWithin (F := F) α W hm)]
@@ -121,12 +128,14 @@ lemma loc_c_PosDef {J : Type*} [Fintype J]
     (hA : (j : J) → LinearMap.IsPosDef (A j)) :
     (D.loc + ∑ j, (D.weight j : ℝ) • ((D.map j).adjoint ∘ₗ A j ∘ₗ D.map j)).IsPosDef := sorry
 
--- port: some conditions below did not re-elaborate in the old design; check them.
+-- port: some conditions below did not re-elaborate in the old design; checked.
 @[well_defined if [∀ (j : J), (A j).IsPositive → FiniteDimensional.{0, u_3} ℝ (F j),
     ∀ (x : J), Membership.mem (γ := Finset J) Finset.univ x → Module.Free.{0, u_3} ℝ (F x) ∧ Module.Finite.{0, u_3} ℝ (F x),
     Module.Free ℝ E,
     Module.Finite ℝ E,
-    ⟨(LinearMap.det : (E →ₗ[ℝ] E) → ℝ) (D.loc (F := F) + ∑ j : J, HSMul.hSMul (β := E →ₗ[ℝ] E) (↑(D.toDatum (F := F).weight (F := F) j) : ℝ) ((LinearMap.adjoint : (E →ₗ[ℝ] F j) → F j →ₗ[ℝ] E) (D.toDatum (F := F).map (F := F) j) ∘ₗ A j ∘ₗ D.toDatum (F := F).map (F := F) j)), ⋯⟩ ≠ (0 : NNReal)]
+    -- port: the elided proof `⋯` of the dumped condition written out (as in the body).
+    (⟨LinearMap.det (D.loc + ∑ j, (D.weight j : ℝ) • ((D.map j).adjoint ∘ₗ A j ∘ₗ D.map j)),
+      (loc_c_PosDef D A hA).det_pos.le⟩ : NNReal) ≠ (0 : NNReal)]
   by all_goals try wd_conds]
 noncomputable abbrev loc_constant_g_of {J : Type*} [Fintype J]
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -138,10 +147,18 @@ noncomputable abbrev loc_constant_g_of {J : Type*} [Fintype J]
     ⟨LinearMap.det <| D.loc + ∑ j, (D.weight j : ℝ) • ((D.map j).adjoint ∘ₗ A j ∘ₗ D.map j),
     (loc_c_PosDef D A hA).det_pos.le⟩)
 
--- port: some conditions below did not re-elaborate in the old design; check them.
+-- port: some conditions below did not re-elaborate in the old design; checked.
 @[well_defined if [∀ (A : (j : J) → F j →ₗ[ℝ] F j) (j : J), (A j).IsPositive → FiniteDimensional.{0, u_3} ℝ (F j),
-    ∀ (A : { A : (j : J) → F j →ₗ[ℝ] F j // ∀ (j : J), (A j).IsPosDef ∧ A j ≤ D.reg (F := F) j }), well_defined% (BrascampLieb.loc_constant_g_of (F := F) (D.tolocDatum (F := F)) (↑A : (j : J) → F j →ₗ[ℝ] F j) ⋯)]
-  by all_goals try wd_conds]
+    ∀ (A : { A : (j : J) → F j →ₗ[ℝ] F j // ∀ (j : J), (A j).IsPosDef ∧ A j ≤ D.reg (F := F) j }), well_defined% (BrascampLieb.loc_constant_g_of (F := F) (D.tolocDatum (F := F)) (↑A : (j : J) → F j →ₗ[ℝ] F j) (fun j ↦ (A.prop j).1))]
+  -- port: instances, and the positivity of the determinant (`loc_c_PosDef`).
+  by
+    all_goals repeat' first
+      | infer_instance
+      | (show (_ : NNReal) ≠ 0
+         intro h
+         exact (loc_c_PosDef _ _ fun j => (A.prop j).1).det_pos.ne' (congrArg Subtype.val h))
+      | refine ⟨?_, ?_⟩
+      | intro _]
 noncomputable abbrev loc_reg_constant_g {J : Type*} [Fintype J] {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {F : J → Type*}
     [(j : J) → NormedAddCommGroup (F j)] [(j : J) → InnerProductSpace ℝ (F j)]
@@ -209,16 +226,20 @@ theorem upperBound {J E : Type*} [Fintype J] [NormedAddCommGroup E] [InnerProduc
 -- tool: context pruning drops the `FiniteDimensional` instances, which the obligations need.
 set_option well_defined.pruneContext false in
 attribute [well_defined by
-  all_goals try wd_lt_tactics
-  all_goals first
-    | (intro x _; exact ⟨Module.rank_lt_aleph0 _ _, two_ne_zero⟩)
-    | -- Everything is finite-dimensional. (The `iSup` in `ℝ≥0∞` is total since the complete-lattice
-      -- tags, so its nonemptiness and boundedness are no longer obligations.)
-      (exact ⟨fun _ _ _ => inferInstance, fun A => ⟨fun _ _ => inferInstance,
-        fun _ _ => ⟨inferInstance, inferInstance⟩, fun _ _ => trivial, inferInstance,
-        -- The determinant in the denominator of `loc_constant_g_of` is positive (`loc_c_PosDef`).
-        ⟨inferInstance, fun h => (loc_c_PosDef _ _ fun j => (A.prop j).1).det_pos.ne'
-          (congrArg Subtype.val h)⟩⟩⟩)
+  -- Everything is finite-dimensional. (The `iSup` in `ℝ≥0∞` is total since the complete-lattice
+  -- tags, so its nonemptiness and boundedness are no longer obligations.)
+  all_goals repeat' first
+    | exact Module.rank_lt_aleph0 _ _
+    | infer_instance
+    | trivial
+    | exact two_ne_zero
+    | -- The determinant in the denominator of `loc_constant_g_of` is positive (`loc_c_PosDef`).
+      (show (_ : NNReal) ≠ 0
+       intro h
+       rename_i A
+       exact (loc_c_PosDef _ _ fun j => (A.prop j).1).det_pos.ne' (congrArg Subtype.val h))
+    | refine ⟨?_, ?_⟩
+    | intro _
   ] upperBound
 
 end BrascampLieb

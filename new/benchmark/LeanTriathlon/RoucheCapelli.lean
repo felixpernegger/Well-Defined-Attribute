@@ -41,15 +41,10 @@ def ColumnSpace {K : Type*} [Field K] {m n : ℕ} (A : Matrix (Fin m) (Fin n) K)
     Submodule K (Fin m → K) :=
   Submodule.span K (Set.range (fun j : Fin n => A.transpose j))
 
-@[well_defined]
+-- port: the proof of old's `well_defined_iff … if []`.
+@[well_defined by exact Module.rank_lt_aleph0 _ _]
 noncomputable def MatrixRank {K : Type*} [Field K] {m n : ℕ} (A : Matrix (Fin m) (Fin n) K) : ℕ :=
   Module.finrank K (ColumnSpace A)
-
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff {K : Type*} [Field K] {m n : ℕ} (A : Matrix (Fin m) (Fin n) K) :
--- |     MatrixRank A if [] := by
--- |   intros; wd_unfold
--- |   simpa using Module.rank_lt_aleph0 _ _
 
 @[AMS 15]
 theorem rouche_capelli {K : Type*} [Field K] {m n : ℕ}

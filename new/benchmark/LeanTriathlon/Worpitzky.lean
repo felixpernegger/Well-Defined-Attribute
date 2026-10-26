@@ -49,8 +49,10 @@ theorem worpitzky (n : ℕ) (x : R) :
 
 #well_defined_obligations worpitzky
 attribute [well_defined by
-  intro k _
-  exact ⟨fun _ _ _ => Set.toFinite _, Set.toFinite _⟩
+  all_goals intros
+  all_goals first
+    | exact Set.toFinite _
+    | exact ⟨fun _ _ _ => Set.toFinite _, Set.toFinite _⟩
   ] worpitzky
 
 end

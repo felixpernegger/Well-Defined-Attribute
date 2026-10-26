@@ -41,7 +41,8 @@ abbrev PL_dim1_cond (t : ℝ) (f g h : EuclideanSpace ℝ (Fin 1) → ℝ) :=
     (0 : ℝ) ≤ t,
     t = (0 : ℝ) → (0 : ℝ) ≤ t,
     @Integrable ℝ _ _ _ MeasureSpace.toMeasurableSpace (fun (x : EuclideanSpace ℝ (Fin (1 : ℕ))) ↦ h x) volume]
-  by all_goals try wd_conds]
+  -- port: the dump dropped the closed condition `CompleteSpace ℝ` of `∫`.
+  by all_goals first | infer_instance | wd_conds]
 abbrev PL_dim1_conclusion (t : ℝ) (f g h : EuclideanSpace ℝ (Fin 1) → ℝ) :=
   (∫ x, f x) ^ (1 - t) * (∫ y, g y) ^ t ≤ (1 - t) ^ (1 - t) * t ^ t * (∫ x, h x)
 
@@ -54,8 +55,10 @@ lemma prekopa_leindler_dim1
 
 #well_defined_obligations prekopa_leindler_dim1
 attribute [well_defined by
-    exact ⟨hf_nonneg, fun _ _ => by linarith, hg_nonneg, fun _ _ => h0t.le⟩
-    exact ⟨inferInstance, hf_integrable, integral_nonneg hf_nonneg, fun _ => by linarith,
-      hg_integrable, integral_nonneg hg_nonneg, fun _ => h0t.le, by linarith, fun _ => by linarith,
-      h0t.le, fun _ => h0t.le, hh_integrable⟩
+  all_goals intros
+  all_goals first
+    | infer_instance
+    | exact ‹0 ≤ f› _
+    | exact integral_nonneg ‹0 ≤ f›
+    | exact integral_nonneg ‹0 ≤ g›
   ] prekopa_leindler_dim1

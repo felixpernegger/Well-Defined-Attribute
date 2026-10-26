@@ -40,7 +40,8 @@ theorem zsigmondy_theorem
 
 #well_defined_obligations zsigmondy_theorem
 attribute [well_defined by
-  exact ⟨Nat.pow_le_pow_left ha_gt_b.le _, fun _ _ k _ _ => Nat.pow_le_pow_left ha_gt_b.le k⟩
+  all_goals intros
+  all_goals exact Nat.pow_le_pow_left ha_gt_b.le _
   ] zsigmondy_theorem
 
 end Main

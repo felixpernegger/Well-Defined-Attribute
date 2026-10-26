@@ -21,6 +21,8 @@ section Main
 
 open Rat Set Filter
 
+-- junk, benign: `n / d` is junk at `d = 0` (`d` ranges over `0, …, k`), but `n / 0 = 0` is in
+-- the set anyway (as `0 / 1`). Reported at `farey_riemann_abs` in old.
 @[well_defined]
 def FareySet (k : ℕ) : Finset ℚ :=
   (Finset.range (k + 1)).biUnion
@@ -54,9 +56,9 @@ theorem farey_riemann_abs :
 
 -- not refactored: needs explicit default values (`n / d` at `d = 0` in `FareySet`, `i / (m - 1)`
 -- at `m = 1` in `FareyDifference`); postponed.
--- junk, benign: `FareySet` divides by `d = 0` (but `n / 0 = 0` is in the set anyway), and
--- `FareyDifference` divides by `FareyCard k - 1`, which is `0` for `k = 0` (`FareySet 0 = {0}`).
--- Neither matters for `=O[atTop]`.
+-- junk, benign: `FareyDifference` divides by `FareyCard k - 1`, which is `0` for `k = 0`
+-- (`FareySet 0 = {0}`); this does not matter for `=O[atTop]`. (The junk of `FareySet`, `n / 0`,
+-- is reported at its definition.) The `tsum` over `Fin (FareyCard n)` is summable (finite).
 #well_defined_obligations farey_riemann_abs
 attribute [well_defined] farey_riemann_abs
 

@@ -51,9 +51,9 @@ def stringsOfLength (n : ℕ) :
     Finset (List σ) :=
   Finset.univ.image (fun f : Fin n → σ => List.ofFn f)
 
--- port: some conditions below did not re-elaborate in the old design; check them.
-@[well_defined if [WellDefinedDump.wdOf.{u_1 + 1} (α := Finset (List σ)) (Kraft.stringsOfLength n)]
-  by all_goals try wd_conds]
+-- port: the dumped condition was `stringsOfLength n` being well defined, which has no
+-- conditions (`@[well_defined]`), so there is none.
+@[well_defined]
 def extensions (w : List σ) (n : ℕ) : Finset (List σ) :=
   (stringsOfLength n).filter (fun v => w.IsPrefix v)
 

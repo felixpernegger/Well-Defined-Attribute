@@ -21,7 +21,9 @@ section Main
 
 open scoped Classical ArithmeticFunction.omega
 
-@[well_defined]
+-- port: the instance `IsProbabilityMeasure (gaussianReal 0 1)` of `cdf` (a closed condition, dropped
+-- by the dump; old left `stdNormalCDF.WellDefinedAt` unproved at `erdos_kac`).
+@[well_defined by infer_instance]
 noncomputable def stdNormalCDF (z : ℝ) : ℝ :=
   ProbabilityTheory.cdf (ProbabilityTheory.gaussianReal 0 1) z
 
