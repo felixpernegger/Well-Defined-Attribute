@@ -40,9 +40,11 @@ For every declaration, `checkWellDefined` checks
   are verified to cover the body. `set_option well_defined.checkValues false` skips the value.
 
 Every obligation is a goal in the local context in which it arises, pruned to the binders and
-hypotheses related to it through shared variables (hypotheses mentioning no binder are kept);
-`set_option well_defined.pruneContext false` keeps the whole context. Identical obligations are
-merged.
+hypotheses related to it through shared variables (hypotheses mentioning no binder are kept). An
+obligation mentioning no binder (e.g. `False` for `panic!`) keeps the conditions of the branches
+of `if`, `cond`, `dite` and `match` it lies in: it can only hold if they are contradictory, i.e. if
+the branch is unreachable. `set_option well_defined.pruneContext false` keeps the whole context.
+Identical obligations are merged.
 
 `wd_discharger` is tried on each obligation; `@[well_defined … by tac]` then runs `tac` on the
 remaining goals. With `set_option well_defined.autoDischarge false`, `wd_discharger` is not run
@@ -99,6 +101,9 @@ structure Obligation where
 structure CollectContext where
   /-- The local context introduced so far (binders and assumptions, outermost first). -/
   fvars : Array Expr := #[]
+  /-- The hypotheses among `fvars` that are conditions of the branches of `if`, `cond`, `dite` and
+  `match` (see `withGuard`). -/
+  guards : Array Expr := #[]
   /-- How deeply nested in the well-definedness check of conditions we are. -/
   condDepth : Nat := 0
   /-- The conditions whose well-definedness is being checked (to detect cycles). -/
@@ -139,14 +144,24 @@ def withBinder {α : Type} (n : Name) (bi : BinderInfo) (t : Expr) (k : Expr →
     CollectM α :=
   withLocalDecl n bi t fun x => withReader (fun c => { c with fvars := c.fvars.push x }) (k x)
 
+/-- Run `k` with the branch condition `t` (of an `if`, `cond`, `dite` or `match`) added to the
+context of the obligations, as a guard (see `relevantContext`). -/
+def withGuard {α : Type} (t : Expr) (k : Expr → CollectM α) : CollectM α :=
+  withBinder `h .default t fun h => withReader (fun c => { c with guards := c.guards.push h }) (k h)
+
 /-- The elements of `ctx` relevant for `cond`: the variables occurring in `cond`, the hypotheses
 sharing a variable with a relevant element (or mentioning none of `ctx`), and everything the
-types of relevant elements depend on. -/
-def relevantContext (ctx : Array Expr) (cond : Expr) : MetaM (Array Expr) := do
+types of relevant elements depend on. If `cond` mentions none of `ctx` (e.g. `False`), sharing
+variables says nothing: it can only be proven from a contradiction, so the `guards` (the
+conditions of the branches it lies in) are relevant. -/
+def relevantContext (ctx : Array Expr) (cond : Expr) (guards : Array Expr := #[]) :
+    MetaM (Array Expr) := do
   let ctxIds : FVarIdSet := ctx.foldl (fun s x => s.insert x.fvarId!) {}
   let fvarsOf (e : Expr) : FVarIdSet :=
     (collectFVars {} e).fvarSet.foldl (fun s x => if ctxIds.contains x then s.insert x else s) {}
   let mut keep := fvarsOf cond
+  if keep.isEmpty then
+    keep := guards.foldl (fun s g => if ctxIds.contains g.fvarId! then s.insert g.fvarId! else s) {}
   let mut changed := true
   while changed do
     changed := false
@@ -167,7 +182,7 @@ context is pruned to the relevant part (see `relevantContext`). -/
 def addObligation (cond : Expr) : CollectM Unit := do
   let ctx := (← read).fvars
   let kept ← if well_defined.pruneContext.get (← getOptions) then
-      relevantContext ctx cond
+      relevantContext ctx cond (← read).guards
     else pure ctx
   let type ← mkForallFVars kept cond
   if (← get).obligations.any (·.type == type) then return
@@ -180,12 +195,14 @@ def addObligation (cond : Expr) : CollectM Unit := do
   let proof ← mkLambdaFVars kept goal
   modify fun s => { s with obligations := s.obligations.push { goal := goal.mvarId!, type, proof } }
 
-/-- The definition `info` (with universe levels `us`) applied to `args`, unfolded. The unfolding
-equation `eq_def` is used if possible, so that recursive calls stay visible. Returns `none` if
-there are not enough arguments to use the unfolding equation. -/
+/-- The definition `info` (with universe levels `us`) applied to `args`, unfolded. For a recursive
+definition the unfolding equation `eq_def` is used, so that recursive calls stay visible; it
+returns `none` if there are not enough arguments to use it. A non-recursive definition is unfolded
+by its value: generating its `eq_def` would make `unfold` rewrite with it, which fails on unapplied
+occurrences (`unfold f` in `List.map f l`). -/
 def unfoldDefinitionApp? (info : ConstantInfo) (us : List Level) (args : Array Expr) :
     MetaM (Option Expr) := do
-  if let some eqDef ← getUnfoldEqnFor? info.name (nonRec := true) then
+  if let some eqDef ← getUnfoldEqnFor? info.name (nonRec := false) then
     let eqType ← instantiateTypeLevelParams (← getConstInfo eqDef).toConstantVal us
     let n ← forallTelescope eqType fun xs _ => pure xs.size
     unless n ≤ args.size do return none
@@ -270,12 +287,16 @@ partial def collectApp (e : Expr) : CollectM Unit := do
     withBinder `h .default (mkNot a) fun _ => collect b
   | some ``ite, #[_, c, _, t, f] =>
     collect c
-    withBinder `h .default c fun _ => collect t
-    withBinder `h .default (mkNot c) fun _ => collect f
+    withGuard c fun _ => collect t
+    withGuard (mkNot c) fun _ => collect f
+  | some ``dite, #[_, c, _, t, f] =>
+    collect c
+    withGuard c fun h => collect (t.beta #[h])
+    withGuard (mkNot c) fun h => collect (f.beta #[h])
   | some ``cond, #[_, c, t, f] =>
     collect c
-    withBinder `h .default (← mkEq c (mkConst ``Bool.true)) fun _ => collect t
-    withBinder `h .default (← mkEq c (mkConst ``Bool.false)) fun _ => collect f
+    withGuard (← mkEq c (mkConst ``Bool.true)) fun _ => collect t
+    withGuard (← mkEq c (mkConst ``Bool.false)) fun _ => collect f
   | some ``DefinedAt, #[_, _, _, x] =>
     -- The function does not have to be well defined anywhere, that is the point.
     collect x
@@ -333,7 +354,7 @@ partial def collectMatcher (m : MatcherApp) : CollectM Unit := do
           let d := m.discrs[j]!
           let p := pats[j].beta ys
           if ← isDefEq (← inferType d) (← inferType p) then
-            withBinder `h .default (← mkEq d p) fun _ => assume (j + 1)
+            withGuard (← mkEq d p) fun _ => assume (j + 1)
           else
             assume (j + 1)
         else
@@ -434,17 +455,19 @@ def elabWellDefinedTerm : TermElab := fun stx _ => do
   return p
 
 /-- Try to close `goal` with `wd_discharger`, leaving it untouched on failure. A proof using `sorry`
-counts as a failure. -/
+counts as a failure, and so does a runtime exception (`maxRecDepth`, `maxHeartbeats`), which
+`try … catch` would not catch. -/
 def discharge (goal : MVarId) : TermElabM Bool := do
   let s ← saveState
-  try
-    let gs ← Tactic.run goal do Tactic.evalTactic (← `(tactic| wd_discharger))
-    if gs.isEmpty && !(← instantiateMVars (.mvar goal)).hasSorry then return true
-    s.restore
-    return false
-  catch _ =>
-    s.restore
-    return false
+  tryCatchRuntimeEx
+    (do
+      let gs ← Tactic.run goal do Tactic.evalTactic (← `(tactic| wd_discharger))
+      if gs.isEmpty && !(← instantiateMVars (.mvar goal)).hasSorry then return true
+      s.restore
+      return false)
+    fun _ => do
+      s.restore
+      return false
 
 /-- Name of the certificate generated for `decl` (a declaration of the current module). -/
 def certificateName (decl : Name) : Name :=

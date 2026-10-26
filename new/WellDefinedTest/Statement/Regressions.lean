@@ -333,3 +333,186 @@ info: well-definedness obligations of 'markerLater':
 -- The obligation is a goal in the context in which it arises (here `n` and `a n ≠ 0`).
 @[well_defined by exact Nat.mul_ne_zero ‹_› ‹_›]
 def sqDivProp (a : Nat → Nat) : Prop := ∀ n, a n ≠ 0 → 10 / (a n * a n) = 0
+
+/-! ## An argument whose type matches the parameter type only up to unfolding
+
+Pattern arguments are matched up to reducible-and-instances transparency, and Lean then also
+checked the type of each assigned pattern variable at that transparency. An argument
+`v : Fin 3 → Nat` for a parameter of type `MyZMod 3 → Nat` (accepted by the elaborator, which
+unfolds `MyZMod 3` to `Fin 3`) failed that check, so the pattern did not match and the obligation
+was silently dropped (found in the old design, Green's problem 57: `![…] : Fin 3 → ℂ` at
+`ZMod 3 → ℂ`). -/
+
+section
+
+set_option linter.unusedVariables false
+
+/-- A type family defined by pattern matching, like `ZMod`. -/
+def MyZMod : Nat → Type
+  | 0 => Int
+  | n + 1 => Fin (n + 1)
+
+/-- A function whose second parameter has a type depending on the first. -/
+def tyArg (G : Type) (a : G → Nat) (n : Nat) : Nat := n
+
+declare_well_defined (G : Type) (a : G → Nat) (n : Nat) : tyArg G a n if [n ≠ 0]
+
+/-- A vector of the unfolded type `Fin 3 → Nat`. -/
+def vec3 : Fin 3 → Nat := fun _ => 0
+
+/--
+info: tyArg (MyZMod 3) vec3 0 is well defined if
+  0 ≠ 0
+by the pattern
+  fun G a n ↦ tyArg G a n
+-/
+#guard_msgs in
+#well_defined_at tyArg (MyZMod 3) vec3 0
+
+theorem tyArgUnfolded (n : Nat) : tyArg (MyZMod 3) vec3 n = n := rfl
+
+/--
+info: well-definedness obligations of 'tyArgUnfolded':
+  ✗ ∀ (n : Nat), n ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations tyArgUnfolded
+
+end
+
+/-! ## `@[well_defined]` does not break `unfold` of an unapplied constant
+
+Checking a definition unfolded it with its equation `eq_def`, which was created for non-recursive
+definitions as well. With `eq_def` present, `unfold f` rewrites with it, so it failed on an
+unapplied `f` (`List.map f l`; found in the old design, Arxiv benchmark `ArithmeticSumS`). -/
+
+section
+
+/-- A non-recursive definition with a condition. -/
+@[well_defined if k ≠ 0]
+def halfOf (k : Nat) : Nat := 10 / k
+
+example : List.map halfOf [5] = [2] := by unfold halfOf; rfl
+
+end
+
+/-! ## A runtime exception of the discharger is a failed attempt, not an error
+
+`maxRecDepth` and `maxHeartbeats` are runtime exceptions, which `try … catch` does not catch; they
+used to abort `#well_defined_obligations` and `@[well_defined]` (found in the old design, miniF2F
+`amc12a_2003_p1`). -/
+
+section
+
+/-- A tactic that loops by macro expansion, hitting `maxRecDepth`. -/
+syntax "wd_loop" : tactic
+macro_rules | `(tactic| wd_loop) => `(tactic| wd_loop)
+local macro_rules | `(tactic| wd_discharger) => `(tactic| wd_loop)
+
+set_option linter.unusedVariables false in
+theorem loopDiv (a b : Nat) (hb : b ≠ 0) : a / b ≤ a := Nat.div_le_self a b
+
+/--
+info: well-definedness obligations of 'loopDiv':
+  ✗ ∀ (b : Nat), b ≠ 0 → b ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations loopDiv
+
+/--
+error: could not prove that 'loopDiv' is well defined assuming its conditions, unsolved obligations:
+b : Nat
+hb : b ≠ 0
+⊢ b ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations loopDiv` lists all obligations)
+-/
+#guard_msgs in
+attribute [well_defined] loopDiv
+
+set_option linter.unusedVariables false in
+theorem loopDiv' (a b : Nat) (hb : b ≠ 0) : a / b ≤ a := Nat.div_le_self a b
+
+attribute [well_defined by exact hb] loopDiv'
+
+end
+
+/-! ## An obligation mentioning no variable keeps the branch conditions it lies in
+
+Pruning keeps the hypotheses sharing a variable with an obligation. An obligation like `False`
+(the condition of `panic!`) shares none, so all branch conditions used to be dropped, leaving the
+unprovable `False` even in an unreachable branch (found in the old design, tagging `panic` in the
+mirror of core). -/
+
+section
+
+set_option linter.unusedVariables false
+
+/-- Always junk, like `panic!`. -/
+def unreachable (n : Nat) : Nat := n
+
+declare_well_defined (n : Nat) : unreachable n if False
+
+-- The guard `n < 0` is contradictory, so the obligation holds.
+theorem unreachableIf (n : Nat) : (if n < 0 then unreachable 0 else n) = n := by simp
+
+/--
+info: well-definedness obligations of 'unreachableIf':
+  ✓ ∀ (n : Nat), n < 0 → False
+-/
+#guard_msgs in
+#well_defined_obligations unreachableIf
+
+attribute [well_defined] unreachableIf
+
+-- The same for `dite`, `cond` and `match`.
+theorem unreachableDite (n : Nat) : (if h : n < 0 then unreachable 0 else n) = n := by simp
+
+/--
+info: well-definedness obligations of 'unreachableDite':
+  ✓ ∀ (n : Nat), n < 0 → False
+-/
+#guard_msgs in
+#well_defined_obligations unreachableDite
+
+theorem unreachableCond (n : Nat) : cond (decide (n < 0)) (unreachable 0) n = n := by simp
+
+/--
+info: well-definedness obligations of 'unreachableCond':
+  ✓ ∀ (n : Nat), decide (n < 0) = true → False
+-/
+#guard_msgs in
+#well_defined_obligations unreachableCond
+
+theorem unreachableMatch (n : Nat) :
+    (match n, n + 1 with | _, 0 => unreachable 0 | m, _ + 1 => m) = n := by
+  split <;> simp_all
+
+/--
+info: well-definedness obligations of 'unreachableMatch':
+  ✓ ∀ (n x : Nat), n = x → n + 1 = 0 → False
+-/
+#guard_msgs in
+#well_defined_obligations unreachableMatch
+
+-- A reachable branch is still flagged.
+theorem reachableIf (n : Nat) : (if n = 0 then unreachable 0 else n) ≤ n := by
+  split <;> simp [unreachable]
+
+/--
+info: well-definedness obligations of 'reachableIf':
+  ✗ ∀ (n : Nat), n = 0 → False
+-/
+#guard_msgs in
+#well_defined_obligations reachableIf
+
+-- Outside of branches, an obligation mentioning no variable stays as it is.
+theorem closedDiv (n : Nat) (h : 0 < n) : n / 2 ≤ n := Nat.div_le_self n 2
+
+/--
+info: well-definedness obligations of 'closedDiv':
+  ✓ 2 ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations closedDiv
+
+end
