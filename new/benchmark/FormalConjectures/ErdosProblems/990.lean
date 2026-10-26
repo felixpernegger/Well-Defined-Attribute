@@ -47,6 +47,9 @@ open scoped Real
 namespace Erdos990
 
 open scoped Classical in
+-- junk, benign: the root-argument predicate is checked for all `z`, and `Complex.arg` is junk at
+-- `z = 0` only, which is a root only if `f.coeff 0 = 0` (excluded in `erdos_990` and its variants;
+-- old verdict of these statements).
 /--
 The number of roots of `f`, counted with multiplicity, whose argument lies in `I`. The argument
 is normalised to `[0, 2π)`.

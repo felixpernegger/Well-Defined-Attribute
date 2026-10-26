@@ -42,11 +42,11 @@ open scoped Topology
 @[well_defined]
 def sievedSet (A : Set ℕ) : Set ℕ := {n : ℕ | 0 < n ∧ ∀ a ∈ A, ¬(a ∣ n)}
 
+-- port: `open scoped Classical in` for the `DecidablePred` of `Nat.count` in the condition.
+open scoped Classical in
 /-- The squared-gap sum `∑_{b_i < x} (b_{i+1} - b_i)²`, where `b_i` enumerates the positive
 integers not divisible by any element of `A`. -/
--- port: some conditions below did not re-elaborate in the old design; check them.
-@[well_defined if [∀ x_1 ∈ Finset.Iio (Nat.count (fun (x : ℕ) ↦ x ∈ Erdos489.sievedSet A) x), (↑(x_1 + (1 : ℕ)) : ℕ∞) < Set.encard (α := ℕ) {x : ℕ | x ∈ Erdos489.sievedSet A} ∧ (↑x_1 : ℕ∞) < Set.encard (α := ℕ) {x : ℕ | x ∈ Erdos489.sievedSet A}]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x_1 ∈ Finset.Iio (Nat.count (fun (x : ℕ) ↦ x ∈ Erdos489.sievedSet A) x), (↑(x_1 + (1 : ℕ)) : ℕ∞) < Set.encard (α := ℕ) {x : ℕ | x ∈ Erdos489.sievedSet A} ∧ (↑x_1 : ℕ∞) < Set.encard (α := ℕ) {x : ℕ | x ∈ Erdos489.sievedSet A}]]
 noncomputable def GapSumSq (A : Set ℕ) (x : ℕ) : ℝ :=
   open scoped Classical in
   letI B := sievedSet A

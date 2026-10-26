@@ -81,8 +81,11 @@ theorem erdos_459.variants.upper_tight {p : ℕ} (hp : p.Prime) : f p = p ^ 2 :=
 
 #well_defined_obligations erdos_459.variants.upper_tight
 attribute [well_defined by
-  -- sorry: `v = p ^ 2` is a candidate (`p ^ 2 > p`, same prime factors) and `p ≠ 0`.
-  sorry
+  all_goals first
+    | exact OrderBot.bddBelow _
+    | exact fun _ _ => hp.ne_zero
+    | exact fun _ h => by omega
+    | exact ⟨p ^ 2, by nlinarith [hp.two_le], by rw [Nat.primeFactors_pow _ two_ne_zero]⟩
   ] erdos_459.variants.upper_tight
 
 end Erdos459

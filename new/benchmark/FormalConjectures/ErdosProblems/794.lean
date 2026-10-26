@@ -42,6 +42,9 @@ open Filter
 
 namespace Erdos794
 
+-- intended truncation: `(v : ℕ) / 3` is the index of the part (`{0, 1, 2}`, `{3, 4, 5}`,
+-- `{6, 7, 8}`) containing `v`, floor division by design (old verdict of
+-- `erdos_794.variants.harris`).
 /-- The `3`-uniform hypergraph on `Fin 9` given by Harris: the `27` triples containing exactly
 one vertex from each of the three parts `{0, 1, 2}`, `{3, 4, 5}`, `{6, 7, 8}`, together with the
 triple `{0, 1, 2}`. A triple is a transversal of the three parts exactly when the three values

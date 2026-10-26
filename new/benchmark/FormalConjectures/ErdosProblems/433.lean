@@ -53,10 +53,11 @@ noncomputable def frobeniusNumber (A : Finset ℕ) : ℕ :=
 
 /-- The largest Frobenius number of a $k$-element subset of $\{1,\ldots,n\}$ whose
 elements have greatest common divisor one. -/
-@[well_defined if [∀ (m : ℕ), ∀ A ⊆ Finset.Icc (1 : ℕ) n, A.card = k → A.gcd id = (1 : ℕ) → well_defined% (Erdos433.frobeniusNumber A),
+-- port: dropped the dummy binder `∀ (m : ℕ)` of the first condition, which kept the discharger
+-- and `wd_conds` from applying it.
+@[well_defined if [∀ A ⊆ Finset.Icc (1 : ℕ) n, A.card = k → A.gcd id = (1 : ℕ) → well_defined% (Erdos433.frobeniusNumber A),
     Set.Nonempty (α := ℕ) {m : ℕ | ∃ A ⊆ Finset.Icc (1 : ℕ) n, A.card = k ∧ A.gcd id = (1 : ℕ) ∧ m = Erdos433.frobeniusNumber A},
-    BddAbove (α := ℕ) {m : ℕ | ∃ A ⊆ Finset.Icc (1 : ℕ) n, A.card = k ∧ A.gcd id = (1 : ℕ) ∧ m = Erdos433.frobeniusNumber A}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {m : ℕ | ∃ A ⊆ Finset.Icc (1 : ℕ) n, A.card = k ∧ A.gcd id = (1 : ℕ) ∧ m = Erdos433.frobeniusNumber A}]]
 noncomputable def g (k n : ℕ) : ℕ :=
   sSup {m | ∃ A : Finset ℕ, A ⊆ Finset.Icc 1 n ∧ A.card = k ∧ A.gcd id = 1 ∧
     m = frobeniusNumber A}

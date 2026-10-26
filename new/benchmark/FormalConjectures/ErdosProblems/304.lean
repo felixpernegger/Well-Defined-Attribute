@@ -39,8 +39,11 @@ namespace Erdos304
 /--
 The set of `k` for which `a / b` can be expressed as a sum of `k` distinct unit fractions.
 -/
-@[well_defined if [∀ (k : ℕ) (s : Finset ℕ), s.card = k → (∀ n ∈ s, n > (1 : ℕ)) → (↑b : ℚ) ≠ (0 : ℚ)]
-  by all_goals try wd_conds]
+-- port: the dumped condition `∀ k s, … → (b : ℚ) ≠ 0` is `b ≠ 0`; `n⁻¹` is guarded by `n > 1`.
+@[well_defined if [b ≠ 0]
+  by all_goals first
+    | exact_mod_cast h_wd
+    | exact fun n hn => by have := h n hn; positivity]
 def unitFractionExpressible (a b : ℕ) : Set ℕ :=
   {k | ∃ s : Finset ℕ, s.card = k ∧ (∀ n ∈ s, n > 1) ∧ (a / b : ℚ) = ∑ n ∈ s, (n : ℚ)⁻¹}
 
@@ -99,10 +102,10 @@ lemma dvd_of_one_mem_unitFractionExpressible {a b : ℕ}
 /-- Let $$N(a, b)$$, denoted here by `smallestCollection a b` be the minimal k such that there
 exist integers $1 < n_1 < n_2 < \dots < n_k$ with
 $$\frac{a}{b} = \sum_{i=1}^k \frac{1}{n_i}$$ -/
+-- port: `BddBelow` (on `ℕ`) is proved instead of being a condition.
 @[well_defined if [well_defined% (Erdos304.unitFractionExpressible a b),
-    (Erdos304.unitFractionExpressible a b).Nonempty,
-    BddBelow (Erdos304.unitFractionExpressible a b)]
-  by all_goals try wd_conds]
+    (Erdos304.unitFractionExpressible a b).Nonempty]
+  by all_goals first | wd_conds | exact OrderBot.bddBelow _]
 noncomputable def smallestCollection (a b : ℕ) : ℕ := sInf (unitFractionExpressible a b)
 
 -- in fact `(unitFractionExpressible a b).Nonempty` should always be true, but we do not prove it
@@ -150,10 +153,17 @@ lemma smallestCollection_two_fifteen : smallestCollection 2 15 = 2 := by
   omega
 
 /-- Write $$N(b) = max_{1 \leq a < b} N(a, b)$$. -/
-@[well_defined if [∀ (x a : ℕ), a ∈ Finset.Ico (1 : ℕ) b → well_defined% (Erdos304.smallestCollection a b),
-    Set.Nonempty (α := ℕ) {x : ℕ | ∃ a ∈ Finset.Ico (1 : ℕ) b, Erdos304.smallestCollection a b = x},
-    BddAbove (α := ℕ) {x : ℕ | ∃ a ∈ Finset.Ico (1 : ℕ) b, Erdos304.smallestCollection a b = x}]
-  by all_goals try wd_conds]
+-- port: the dumped conditions are replaced by `2 ≤ b` (the range `[1, b)` is nonempty); the
+-- conditions of `smallestCollection a b` for `1 ≤ a < b` and `BddAbove` (a finite set) are proved.
+@[well_defined if [2 ≤ b]
+  by all_goals first
+    | (have := (Finset.mem_Ico.1 h).2; omega)
+    -- sorry: every `a / b` with `0 < a < b` is a sum of distinct unit fractions `1 / n`, `n > 1`
+    -- (Fibonacci's greedy algorithm terminates).
+    | (show (unitFractionExpressible _ _).Nonempty; sorry)
+    | exact ⟨_, 1, Finset.mem_Ico.2 ⟨le_rfl, h_wd⟩, rfl⟩
+    | exact BddAbove.mono (by rintro _ ⟨a, ha, h⟩; exact ⟨a, ha, h⟩)
+        ((Finset.Ico 1 b).finite_toSet.image (fun a => smallestCollection a b)).bddAbove]
 noncomputable def smallestCollectionTo (b : ℕ) : ℕ :=
   sSup {smallestCollection a b | a ∈ Finset.Ico 1 b}
 

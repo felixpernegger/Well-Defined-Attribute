@@ -61,7 +61,11 @@ noncomputable def equiTriangle : Finset ℝ² := {!₂[0, 0], !₂[1, 0], !₂[1
 noncomputable def unitSquare : Finset ℝ² := {!₂[0, 0], !₂[0, 1], !₂[1, 0], !₂[1, 1]}
 
 /-- Regular 7-gon with unit side length, touching both axes in the first quadrant. -/
-@[well_defined]
+@[well_defined by
+  all_goals
+    have hs : Real.sin (Real.pi / 7) ≠ 0 :=
+      (Real.sin_pos_of_pos_of_lt_pi (by positivity) (by linarith [Real.pi_pos])).ne'
+    simp [hs]]
 noncomputable def circleSeven : Finset ℝ² :=
   let r := 1 / (2 * Real.sin (Real.pi / 7))
   let cx := r * Real.cos (Real.pi / 7)

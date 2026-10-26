@@ -37,7 +37,11 @@ open Real
 
 namespace Erdos4
 
-@[well_defined]
+-- junk, benign: `log`s of numbers `≤ 0` and the division by `(log log log n) ^ 2 = 0` only occur
+-- for the finitely many `n ≤ 15` (`log log log n > 0` iff `n > e ^ e`), which cannot change
+-- whether the set of `n` is infinite (old: reported at `erdos_4` and `erdos_4.variants.rankin`,
+-- which pass now). The `Nat.nth Nat.Prime` obligations are proved (`wd_erdos`).
+@[well_defined by all_goals try wd_erdos]
 def Erdos4For (C : ℝ) : Prop :=
   {n : ℕ | (n + 1).nth Nat.Prime - n.nth Nat.Prime >
     C * log (log n) * log (log (log (log n))) / (log (log (log n))) ^ 2 * log n}.Infinite
@@ -52,9 +56,8 @@ $$
 theorem erdos_4 : answer(True) ↔ (∀ C > 0, Erdos4For C) := by
   sorry
 
--- junk, benign: `log`s of numbers `≤ 0` and the division by `(log log log n) ^ 2 = 0` only occur
--- for the finitely many `n ≤ 15` (`log log log n > 0` iff `n > e ^ e`), which cannot change
--- whether the set of `n` is infinite.
+-- port: passes in new; old: `junk, benign` through `Erdos4For`, whose junk is now reported (and
+-- triaged) at `Erdos4For` itself.
 #well_defined_obligations erdos_4
 attribute [well_defined] erdos_4
 
@@ -64,7 +67,8 @@ theorem erdos_4.variants.rankin :
     ∃ C > 0, Erdos4For C := by
   sorry
 
--- junk, benign: as `erdos_4`, junk only for the finitely many `n ≤ 15`, invisible to `Infinite`.
+-- port: passes in new; old: `junk, benign` through `Erdos4For`, whose junk is now reported (and
+-- triaged) at `Erdos4For` itself.
 #well_defined_obligations erdos_4.variants.rankin
 attribute [well_defined] erdos_4.variants.rankin
 

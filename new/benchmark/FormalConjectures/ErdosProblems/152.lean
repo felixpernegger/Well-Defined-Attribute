@@ -45,16 +45,35 @@ open Filter
 
 namespace Erdos152
 
+-- port: added, to prove the `Nonempty` obligation of `f` below.
+/-- There are Sidon sets of every finite size (add `2 * max + 1` repeatedly). -/
+theorem exists_finset_isSidon (n : ℕ) : ∃ A : Finset ℕ, A.card = n ∧ IsSidon (A : Set ℕ) := by
+  induction n with
+  | zero => exact ⟨∅, rfl, by simp [IsSidon]⟩
+  | succ k ih =>
+    obtain ⟨A, hA, hS⟩ := ih
+    rcases A.eq_empty_or_nonempty with rfl | hne
+    · refine ⟨{0}, by simp at hA ⊢; omega, ?_⟩
+      intro a ha b hb c hc d hd _
+      simp_all
+    · obtain ⟨m, hm, hS'⟩ := Finset.IsSidon.exists_insert hne hS
+      refine ⟨A ∪ {m}, ?_, by simpa using hS'⟩
+      rw [Finset.card_union_of_disjoint (by simpa using hm)]
+      simp [hA]
+
 /-- Define `f n` to be the minimum of `|{s | s - 1 ∉ A + A, s ∈ A + A, s + 1 ∉ A + A}|` as `A`
 ranges over all Sidon sets of size `n`. -/
-@[well_defined if [∀ (A : (↑{A : Set ℕ | A.ncard = n ∧ IsSidon A} : Type)) (s : ℕ) (x A : Set ℕ), A.Finite,
-    ∀ (A : (↑{A : Set ℕ | A.ncard = n ∧ IsSidon A} : Type)) (s : ℕ), (1 : ℕ) ≤ s,
-    ∀ (A : (↑{A : Set ℕ | A.ncard = n ∧ IsSidon A} : Type)) (s : ℕ), s - (1 : ℕ) ∉ (↑A : Set ℕ) + (↑A : Set ℕ) → ∀ (x A : Set ℕ), A.Finite,
-    ∀ (A : (↑{A : Set ℕ | A.ncard = n ∧ IsSidon A} : Type)) (s : ℕ), s - (1 : ℕ) ∉ (↑A : Set ℕ) + (↑A : Set ℕ) → s ∈ (↑A : Set ℕ) + (↑A : Set ℕ) → ∀ (x A : Set ℕ), A.Finite,
-    ∀ (A : (↑{A : Set ℕ | A.ncard = n ∧ IsSidon A} : Type)), Set.Finite (α := ℕ) {s : ℕ | s - (1 : ℕ) ∉ (↑A : Set ℕ) + (↑A : Set ℕ) ∧ s ∈ (↑A : Set ℕ) + (↑A : Set ℕ) ∧ s + (1 : ℕ) ∉ (↑A : Set ℕ) + (↑A : Set ℕ)},
-    Nonempty (↑{A : Set ℕ | A.ncard = n ∧ IsSidon A} : Type),
-    BddBelow (α := ℕ) (Set.range fun (A : (↑{A : Set ℕ | A.ncard = n ∧ IsSidon A} : Type)) ↦ Set.ncard (α := ℕ) {s : ℕ | s - (1 : ℕ) ∉ (↑A : Set ℕ) + (↑A : Set ℕ) ∧ s ∈ (↑A : Set ℕ) + (↑A : Set ℕ) ∧ s + (1 : ℕ) ∉ (↑A : Set ℕ) + (↑A : Set ℕ)})]
-  by all_goals try wd_conds]
+-- junk, benign: `A.ncard = n` admits infinite Sidon sets `A` at `n = 0` (whose set of isolated
+-- sums may be infinite, `ncard = 0`), but `A = ∅` gives `0` there anyway; `s - 1` at `s = 0` is
+-- `0`, so `s = 0` is not counted when `0 ∈ A`: this changes `f n` by at most `1`, which does not
+-- matter for `f → ∞` or `f ≫ n ^ 2` (old: untriaged, asymptotic statements).
+-- port: dropped the dumped conditions (`∀ A : Set ℕ, A.Finite` and `∀ s, 1 ≤ s` are false); the
+-- index type is nonempty (`exists_finset_isSidon`) and `ℕ` is bounded below.
+@[well_defined by
+  all_goals try first
+    | exact OrderBot.bddBelow _
+    | (obtain ⟨A, hA, hS⟩ := exists_finset_isSidon n
+       exact ⟨⟨↑A, by simp [Set.ncard_coe_finset, hA], hS⟩⟩)]
 noncomputable def f (n : ℕ) : ℕ :=
   ⨅ A : {A : Set ℕ | A.ncard = n ∧ IsSidon A},
   {s : ℕ | s - 1 ∉ A.1 + A.1 ∧ s ∈ A.1 + A.1 ∧ s + 1 ∉ A.1 + A.1}.ncard

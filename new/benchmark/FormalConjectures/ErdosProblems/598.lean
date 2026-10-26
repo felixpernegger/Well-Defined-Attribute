@@ -40,7 +40,8 @@ open Cardinal
 /--
 Let $\kappa = (2^{\aleph_0})^+$. This is the successor cardinal of the continuum.
 -/
-@[well_defined]
+-- port: `¬IsMax (2 ^ ℵ₀)` (`Cardinal` has no maximum), proved here; old proved it at `erdos_598`.
+@[well_defined by exact not_isMax _]
 noncomputable def κ : Cardinal := Order.succ (2 ^ ℵ₀)
 
 /--
@@ -58,8 +59,6 @@ theorem erdos_598 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_598
-attribute [well_defined by
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
-  ] erdos_598
+attribute [well_defined] erdos_598
 
 end Erdos598

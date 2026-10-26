@@ -41,12 +41,16 @@ namespace Erdos85
 Let $f(n)$ be the smallest integer for which every graph on $n$ vertices with minimal degree $\geq
 f(n)$ contains a $C_4$.
 -/
--- port: some conditions below did not re-elaborate in the old design; check them.
-@[well_defined if [∀ (k : ℕ) (G : SimpleGraph (Fin n)), Nonempty (Fin n),
-    ∀ (k : ℕ) (G : SimpleGraph (Fin n)), G.minDegree ≥ k → (3 : ℕ) ≤ (4 : ℕ),
-    Set.Nonempty (α := ℕ) {k : ℕ | ∀ (G : SimpleGraph (Fin n)), G.minDegree ≥ k → cycleGraph (4 : ℕ) ⊑ G},
-    BddBelow (α := ℕ) {k : ℕ | ∀ (G : SimpleGraph (Fin n)), G.minDegree ≥ k → cycleGraph (4 : ℕ) ⊑ G}]
-  by all_goals try wd_conds]
+-- port: the dumped conditions did not elaborate (`G.minDegree` needs the classical
+-- `DecidableRel`). Kept `Nonempty (Fin n)` (for `minDegree`); dropped the trivial `3 ≤ 4`; the set
+-- is nonempty (`k = n`: no graph on `n` vertices has minimum degree `≥ n`) and bounded below.
+@[well_defined if [Nonempty (Fin n)]
+  by all_goals first
+    | wd_conds
+    | exact OrderBot.bddBelow _
+    | (classical
+       exact ⟨n, fun G hG => absurd hG (not_le.2 (((G.minDegree_le_degree h_wd.some).trans_lt
+         (G.degree_lt_card_verts _)).trans_eq (Fintype.card_fin n)))⟩)]
 noncomputable def f (n : ℕ) : ℕ :=
   open scoped Classical in
   sInf {k : ℕ | ∀ (G : SimpleGraph (Fin n)), G.minDegree ≥ k → (cycleGraph 4) ⊑ G}
@@ -59,7 +63,7 @@ theorem erdos_85 : answer(sorry) ↔ ∀ᶠ n in atTop, f n ≤ f (n + 1) := by
   sorry
 
 #well_defined_obligations erdos_85
-attribute [well_defined] erdos_85
+attribute [well_defined by all_goals try infer_instance] erdos_85
 
 -- TODO: add connection to Ramsey number, weaker version and implied bounds from additional material.
 

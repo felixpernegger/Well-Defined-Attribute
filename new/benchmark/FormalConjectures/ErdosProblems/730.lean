@@ -38,14 +38,10 @@ set_option well_defined.pruneContext false
 
 namespace Erdos730
 
-@[well_defined]
+-- Central binomial coefficients are positive (old `well_defined_iff`).
+@[well_defined by all_goals exact Nat.centralBinom_ne_zero _]
 abbrev S :=
   {(n, m) : ℕ × ℕ | n < m ∧ n.centralBinom.primeFactors = m.centralBinom.primeFactors}
-
--- Central binomial coefficients are positive.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff : S if [] := by
--- |   wd_unfold; simp [Nat.centralBinom_ne_zero]
 
 
 /--

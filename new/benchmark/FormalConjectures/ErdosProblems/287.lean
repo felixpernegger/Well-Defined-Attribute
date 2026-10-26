@@ -36,10 +36,10 @@ namespace Erdos287
 
 /-- The maximum gap between consecutive terms of a finite sequence `s : Fin k → ℕ`,
 i.e., $\max_{0 \le i < k-1} (s(i+1) - s(i))$. -/
--- port: some conditions below did not re-elaborate in the old design; check them.
+-- port: the dumped conditions had elided proofs `⋯` (written out) and a duplicate `1 ≤ k` under a
+-- dummy binder (dropped).
 @[well_defined if [(1 : ℕ) ≤ k,
-    ∀ (i : Fin (k - (1 : ℕ))), (1 : ℕ) ≤ k,
-    ∀ (i : Fin (k - (1 : ℕ))), s (⟨(↑i : ℕ), ⋯⟩ : Fin k) ≤ s ⟨(↑i : ℕ) + (1 : ℕ), ⋯⟩]
+    ∀ (i : Fin (k - 1)), s ⟨i.val, by omega⟩ ≤ s ⟨i.val + 1, by omega⟩]
   by all_goals try wd_conds]
 def max_gap (k : ℕ) (s : Fin k → ℕ ) : ℕ  :=
    Finset.sup Finset.univ (fun i : Fin (k - 1) =>

@@ -50,11 +50,21 @@ noncomputable def linesWithPointsFor (k : ℕ) (S : Set ℝ²) : Set (AffineSubs
 The maximum number of lines containing exactly $4$ points among all sets $S$ of $n$
 points in $\mathbb{R}^2$ satisfying the condition that no five points are collinear.
 -/
-@[well_defined if [∀ (x : ℕ) (S : Set (EuclideanSpace ℝ (Fin (2 : ℕ)))), S.ncard = n → S.Finite → EuclideanGeometry.NonCollinearFor (5 : ℕ) S → well_defined% (Erdos101.linesWithPointsFor (4 : ℕ) S),
-    ∀ (x : ℕ) (S : Set (EuclideanSpace ℝ (Fin (2 : ℕ)))), S.ncard = n → S.Finite → EuclideanGeometry.NonCollinearFor (5 : ℕ) S → (Erdos101.linesWithPointsFor (4 : ℕ) S).Finite,
-    Set.Nonempty (α := ℕ) {x : ℕ | ∃ (S : Set (EuclideanSpace ℝ (Fin (2 : ℕ)))) (_ : S.ncard = n) (_ : S.Finite) (_ : EuclideanGeometry.NonCollinearFor (5 : ℕ) S), (Erdos101.linesWithPointsFor (4 : ℕ) S).ncard = x},
+-- self-guarding: `S.ncard = n` comes before the guard `S.Finite`; an infinite `S` (`ncard = 0`) is
+-- excluded by that guard anyway.
+-- port: dropped the dumped conditions `∀ x S, S.ncard = n → S.Finite → … → (linesWithPointsFor 4
+-- S).Finite` and the conditions of `linesWithPointsFor` (true, proved below).
+@[well_defined if [Set.Nonempty (α := ℕ) {x : ℕ | ∃ (S : Set (EuclideanSpace ℝ (Fin (2 : ℕ)))) (_ : S.ncard = n) (_ : S.Finite) (_ : EuclideanGeometry.NonCollinearFor (5 : ℕ) S), (Erdos101.linesWithPointsFor (4 : ℕ) S).ncard = x},
     BddAbove (α := ℕ) {x : ℕ | ∃ (S : Set (EuclideanSpace ℝ (Fin (2 : ℕ)))) (_ : S.ncard = n) (_ : S.Finite) (_ : EuclideanGeometry.NonCollinearFor (5 : ℕ) S), (Erdos101.linesWithPointsFor (4 : ℕ) S).ncard = x}]
-  by all_goals try wd_conds]
+  by all_goals try first
+    | wd_conds
+    | exact fun L _ => Set.Finite.inter_of_right ‹S.Finite› _
+    | (intros
+       apply Set.Finite.subset
+         ((Set.Finite.prod ‹S.Finite› ‹S.Finite›).image fun pq : ℝ² × ℝ² => line[ℝ, pq.1, pq.2])
+       intro L hL
+       obtain ⟨⟨p, hp, q, hq, -, rfl⟩, -⟩ := hL
+       exact ⟨(p, q), ⟨hp, hq⟩, rfl⟩)]
 noncomputable def numLinesWithFourPointMax (n : ℕ) : ℕ :=
   sSup {((linesWithPointsFor 4 S).ncard)| (S : Set ℝ²)
     (_ : S.ncard = n) (_ : S.Finite) (_ : NonCollinearFor 5 S)}

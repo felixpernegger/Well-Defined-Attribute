@@ -63,7 +63,7 @@ theorem fairCoin_isProbabilityMeasure : IsProbabilityMeasure fairCoin := by
 
 /-- The law of an infinite sequence of independent fair coins `(ε_k)_{k ≥ 0}`,
 each uniform on `{-1, +1}`. -/
-@[well_defined]
+@[well_defined by exact fun _ => fairCoin_isProbabilityMeasure]
 noncomputable def rademacherMeasure : Measure (ℕ → Bool) :=
   Measure.infinitePi (fun _ : ℕ ↦ fairCoin)
 
@@ -80,8 +80,18 @@ noncomputable def littlewoodPolynomial (ω : ℕ → Bool) (n : ℕ) : ℝ[X] :=
 noncomputable def realRootCount (ω : ℕ → Bool) (n : ℕ) : ℕ :=
   Set.ncard ((littlewoodPolynomial ω n).rootSet ℝ)
 
+-- junk, benign: `realRootCount ω n / log n` is junk only at `n = 0, 1`, inside `Tendsto … atTop`
+-- (old verdict of `erdos_521`). The conditions of `realRootCount` and `π ≠ 0` are proved.
 /-- The assertion asked about in Problem 521: almost surely `R_n / log n → 2/π`. -/
-@[well_defined]
+@[well_defined by
+  all_goals try first
+    | exact Real.pi_ne_zero
+    | exact Polynomial.rootSet_finite _ _
+    | (rw [Algebra.algebraMap_self, Polynomial.map_id]
+       intro h
+       have := congrArg (Polynomial.coeff · 0) h
+       simp [littlewoodPolynomial, Polynomial.coeff_monomial, sign] at this
+       split_ifs at this <;> norm_num at this)]
 def Claim : Prop :=
   ∀ᵐ ω ∂rademacherMeasure,
     Tendsto (fun n : ℕ ↦ (realRootCount ω n : ℝ) / Real.log (n : ℝ))
@@ -103,18 +113,7 @@ theorem erdos_521 : answer(False) ↔ Claim := by
 
 -- junk, benign: `realRootCount ω n / log n` is junk only at `n = 0, 1`, inside `Tendsto … atTop`.
 #well_defined_obligations erdos_521
-attribute [well_defined by
-  all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
-  all_goals try
-    rw [Algebra.algebraMap_self, Polynomial.map_id]
-    intro h
-    have := congrArg (Polynomial.coeff · 0) h
-    simp [littlewoodPolynomial, Polynomial.coeff_monomial, sign] at this
-    split_ifs at this <;> norm_num at this
-  all_goals try
-    constructor
-    simp [fairCoin, ENNReal.inv_two_add_inv_two]
-  ] erdos_521
+-- port: the junk is now reported at `Claim`; the old hand proof moved there.
+attribute [well_defined] erdos_521
 
 end Erdos521

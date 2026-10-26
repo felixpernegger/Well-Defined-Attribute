@@ -48,19 +48,13 @@ namespace Erdos318
 /-- A set `A : Set ℕ` is said to have property `P₁` if for any nonconstant sequence
 `f : A → {-1, 1}`, one can always select a finite, nonempty subset `S ⊆ A \ {0}` such that
 `∑ n ∈ S, fₙ / n = 0`. This is defined in [Sa82b]. -/
-@[well_defined]
+-- port: the proof of old's `well_defined_iff … if []` (the `n` in the sum lie in `A \ {0}`).
+@[well_defined by all_goals try (intro x hx h0; exact (h hx).2 (by exact_mod_cast h0))]
 def P₁ (A : Set ℕ) : Prop := ∀ (f : ℕ → ℝ),
   f ∘ (Subtype.val : (A \ {0} : Set ℕ) → ℕ) ≠ (fun _ => 1) →
   f ∘ (Subtype.val : (A \ {0} : Set ℕ) → ℕ) ≠ (fun _ => - 1) →
   Set.range f ⊆ {1, -1} →
   ∃ S : Finset ℕ, S.Nonempty ∧ ↑S ⊆ A \ {0} ∧ ∑ n ∈ S, f n / n = 0
-
--- The `n` in the sum lie in `A \ {0}`.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (A : Set ℕ) : P₁ A if [] := by
--- |   intro A; wd_unfold; simp only [iff_true]
--- |   intro f _ _ _ S _ hS x hx h0
--- |   exact (hS hx).2 (by exact_mod_cast h0)
 
 /-- `ℕ` has property `P₁`. This is proved in [ErSt75]. -/
 @[category research solved, AMS 11, formal_proof using lean4 at

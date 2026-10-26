@@ -39,9 +39,12 @@ open Filter Asymptotics
 
 /-- Let $f(n)$ be the minimal integer $m$ such that $n$ is the sum of the $k$ smallest
 divisors of $m$ for some $k\geq 1$. -/
-@[well_defined if [(∃ (m : ℕ), ∃ k ≥ (1 : ℕ), n = ∑ i < k, Nat.nth (fun (x : ℕ) ↦ x ∈ m.divisors) i) → ∀ (n k : ℕ), k ≥ (1 : ℕ) → ∀ x ∈ Finset.Iio k, (∀ (x : ℕ), n ≠ (0 : ℕ)) → ∀ (x : ℕ), n ≠ (0 : ℕ),
-    (∃ (m : ℕ), ∃ k ≥ (1 : ℕ), n = ∑ i < k, Nat.nth (fun (x : ℕ) ↦ x ∈ m.divisors) i) → ∀ (n k : ℕ), k ≥ (1 : ℕ) → ∀ x ∈ Finset.Iio k, (∀ (x : ℕ), n ≠ (0 : ℕ)) ∧ (↑x : ℕ∞) < Set.encard (α := ℕ) {x : ℕ | x ∈ n.divisors}]
-  by all_goals try wd_conds]
+-- junk, benign: `Nat.nth (· ∈ m.divisors) i` is junk `0` for `m = 0` or `i ≥ τ(m)`, so such sums
+-- are `0` (`m = 0`) or `σ m`, which is also the sum of all `τ(m)` divisors; junk thus only adds the
+-- representation `n = 0` (with `m = 0`), where `f 0 = 0` is the junk `else` value anyway (old: at
+-- `f_undefined_at_2` and `f_undefined_at_3`).
+-- port: dropped the dumped conditions (`∀ n, n ≠ 0` and `x < encard` for every `m`, false).
+@[well_defined]
 noncomputable def f (n : ℕ) : ℕ :=
   open scoped Classical in
   if h : ∃ᵉ (m) (k ≥ 1), n = ∑ i < k, Nat.nth (· ∈ m.divisors) i then
@@ -96,9 +99,8 @@ theorem f_undefined_at_2 : f 2 = 0 := by
     have := h2.trans (Finset.single_le_sum (fun j _ => Nat.zero_le _) hi_mem)
     omega
 
--- junk, benign: the statement deliberately pins down the junk value `f 2 = 0` (the `else` branch:
--- no `m` works), as the docstring says. `Nat.nth (· ∈ m.divisors) i` is junk `0` for `m = 0` or
--- `i ≥ τ(m)`, so such sums are `0` or `σ m`, never `2` (`σ m ≥ m + 1 ≥ 3` for `m ≥ 2`).
+-- port: the junk of `f` is reported at its definition (old: `junk, benign` here: the statement
+-- pins down the junk value `f 2 = 0`; the junk sums of `Nat.nth` are `0` or `σ m`, never `2`).
 #well_defined_obligations f_undefined_at_2
 attribute [well_defined] f_undefined_at_2
 
@@ -178,9 +180,8 @@ theorem f_undefined_at_3 : f 5 = 0 := by
           Finset.sum_range_one, hg0] at hsub
         lia
 
--- junk, benign: the statement deliberately pins down the junk value `f 5 = 0` (the `else` branch:
--- no `m` works), as the docstring says. `Nat.nth (· ∈ m.divisors) i` is junk `0` for `m = 0` or
--- `i ≥ τ(m)`, so such sums are `0` or `σ m`, and `σ m ≠ 5` for all `m`.
+-- port: the junk of `f` is reported at its definition (old: `junk, benign` here: the statement
+-- pins down the junk value `f 5 = 0`; the junk sums of `Nat.nth` are `0` or `σ m`, never `5`).
 #well_defined_obligations f_undefined_at_3
 attribute [well_defined] f_undefined_at_3
 

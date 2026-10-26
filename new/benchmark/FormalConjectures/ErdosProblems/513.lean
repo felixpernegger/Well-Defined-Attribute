@@ -41,15 +41,14 @@ open Filter Polynomial
 
 namespace Erdos513
 
+-- port: the trivial dumped conditions `0 ≤ normSq …` (from `‖·‖ = √(normSq ·)`) dropped and
+-- proved, with `(n ! : ℝ) ≠ 0`.
 @[well_defined if [∀ (n : ℕ), ContDiffAt ℂ (↑n : WithTop ℕ∞) f (0 : ℂ),
-    ∀ (n : ℕ), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (iteratedDeriv n f (0 : ℂ) * (↑(↑n ! : ℝ)⁻¹ : ℂ) * (↑r : ℂ) ^ n),
     BddAbove (α := ℝ) (Set.range fun (n : ℕ) ↦ ‖iteratedDeriv n f (0 : ℂ) * (↑(↑n ! : ℝ)⁻¹ : ℂ) * (↑r : ℂ) ^ n‖),
-    ∀ (z : { z : ℂ // ‖z‖ = r }) (z : ℂ), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) z,
-    ∀ (z : { z : ℂ // ‖z‖ = r }), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (f (↑z : ℂ)),
     Nonempty { z : ℂ // ‖z‖ = r },
     BddAbove (α := ℝ) (Set.range fun (z : { z : ℂ // ‖z‖ = r }) ↦ ‖f (↑z : ℂ)‖),
     ⨆ (z : { z : ℂ // ‖z‖ = r }), ‖f (↑z : ℂ)‖ ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+  by all_goals try first | exact Complex.normSq_nonneg _ | positivity | wd_conds]
 noncomputable def ratio (r : ℝ) (f : ℂ → ℂ) : ℝ :=
   (⨆ n, ‖iteratedDeriv n f 0 * (n ! : ℝ)⁻¹ * r ^ n‖) / (⨆ z : {z : ℂ // ‖z‖ = r}, ‖f z‖)
 

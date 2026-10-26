@@ -39,6 +39,9 @@ namespace Erdos859
 `DivisorSumSet t` is the set of natural numbers `n` such that `t` can be represented as
 a sum of distinct divisors of `n`.
 -/
+-- junk, benign: `Nat.divisors 0 = ∅`, so `0 ∈ DivisorSumSet t` only for `t = 0` (via `s = ∅`),
+-- where every `n` is in the set anyway; a single point does not change densities (old: at
+-- `erdos_859.variants.trivial_case`).
 @[well_defined]
 def DivisorSumSet (t : ℕ) := { n : ℕ | ∃ s ⊆ Nat.divisors n, t = ∑ i ∈ s, i }
 
@@ -80,8 +83,8 @@ A case where we can easily calculate the density of `DivisorSumSet t` is that of
 lemma erdos_859.variants.trivial_case : DivisorSumSet 0 = Set.univ := by
   simp [DivisorSumSet, Exists.intro ∅]
 
--- junk, benign: `Nat.divisors 0 = ∅`, so `0 ∈ DivisorSumSet 0` (via `s = ∅`) by junk; for `t = 0`
--- every `n` is in the set anyway, so the statement is as intended.
+-- port: the junk of `DivisorSumSet` is reported at its definition (old: `junk, benign` here:
+-- `Nat.divisors 0 = ∅`, so `0 ∈ DivisorSumSet 0` by junk, as intended).
 #well_defined_obligations erdos_859.variants.trivial_case
 attribute [well_defined] erdos_859.variants.trivial_case
 

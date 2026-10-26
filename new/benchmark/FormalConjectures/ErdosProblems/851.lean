@@ -41,6 +41,9 @@ namespace Erdos851
 `TwoPowAddSet r` is the set of integers of the form `2^k+n`, where `k ≥ 0` and `n` has at most `r`
 prime divisors.
 -/
+-- junk, benign: `n.primeFactors` at `n = 0` (`∅`, so `0` counts as having at most `r` prime
+-- divisors): this only adds the powers of two `2 ^ k + 0`, a set of density zero, which does not
+-- change the lower density in `erdos_851` (old: untriaged there, a density statement).
 @[well_defined]
 def TwoPowAddSet (r : ℕ) := {(2 ^ k + n) | (k : ℕ) (n : ℕ) (_ : n.primeFactors.card ≤ r)}
 
@@ -73,6 +76,8 @@ theorem erdos_851 (ε : ℝ) (hε : ε ∈ Set.Ioo 0 1) : ∃ r,
   sorry
 
 #well_defined_obligations erdos_851
-attribute [well_defined] erdos_851
+attribute [well_defined by
+  all_goals first | wd_lt_tactics | wd_erdos
+  ] erdos_851
 
 end Erdos851

@@ -44,11 +44,15 @@ namespace Erdos20
 Let $f(n,k)$ be minimal such that every $F$ family of $n$-uniform sets with $|F| \ge f(n,k)$
 contains a $k$-sunflower.
 -/
-@[well_defined if [∀ (m : ℕ) {α : Type} (F : Set (Set α)), (∀ f ∈ F, f.ncard = n) → F.Finite,
-    ∀ (m : ℕ) {α : Type} (F : Set (Set α)), (∀ f ∈ F, f.ncard = n) ∧ m ≤ F.ncard → ∀ S ⊆ F, S.Finite,
-    Set.Nonempty (α := ℕ) {m : ℕ | ∀ {α : Type} (F : Set (Set α)), (∀ f ∈ F, f.ncard = n) ∧ m ≤ F.ncard → ∃ S ⊆ F, S.ncard = k ∧ IsSunflower S},
-    BddBelow (α := ℕ) {m : ℕ | ∀ {α : Type} (F : Set (Set α)), (∀ f ∈ F, f.ncard = n) ∧ m ≤ F.ncard → ∃ S ⊆ F, S.ncard = k ∧ IsSunflower S}]
-  by all_goals try wd_conds]
+-- junk, benign: the `ncard`s of infinite sets are `0`: an infinite `f ∈ F` fails `f.ncard = n`
+-- (`n > 0`), an infinite `S` fails `S.ncard = k` (`k ≥ 1`; `k = 0` is witnessed by `∅` anyway),
+-- an infinite `F` fails `m ≤ F.ncard` for `m ≥ 1`, harmless since it contains finite subfamilies
+-- of every size (old verdict of `erdos_20` and `erdos_20.variants.erdos_rado_bound`).
+-- port: dropped the dumped conditions `∀ m α F, (∀ f ∈ F, f.ncard = n) → F.Finite` (false: they
+-- are the junk above, independent of the arguments) and `∀ S ⊆ F, S.Finite`; `BddBelow` on `ℕ`
+-- is proved. The `sInf` set is nonempty by the Erdős–Rado bound.
+@[well_defined if [Set.Nonempty (α := ℕ) {m : ℕ | ∀ {α : Type} (F : Set (Set α)), (∀ f ∈ F, f.ncard = n) ∧ m ≤ F.ncard → ∃ S ⊆ F, S.ncard = k ∧ IsSunflower S}]
+  by all_goals try first | wd_conds | exact OrderBot.bddBelow _]
 noncomputable def f (n k : ℕ) : ℕ :=
   sInf {m | ∀ {α : Type}, ∀ (F : Set (Set α)),
     ((∀ f ∈ F, f.ncard = n) ∧ m ≤ F.ncard) → ∃ S ⊆ F, S.ncard = k ∧ IsSunflower S}

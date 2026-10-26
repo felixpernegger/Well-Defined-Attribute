@@ -47,8 +47,7 @@ abbrev CongruenceClass := ℕ × ℕ
 def ValidClass (c : CongruenceClass) : Prop := 2 ≤ c.1 ∧ c.2 < c.1
 
 /-- `z` lies in the class `(n, a)`. -/
-@[well_defined if [(↑c.1 : ℤ) ≠ (0 : ℤ)]
-  by all_goals try wd_conds]
+@[well_defined if [(↑c.1 : ℤ) ≠ (0 : ℤ)]]
 def Satisfies (z : ℤ) (c : CongruenceClass) : Prop := z % (c.1 : ℤ) = (c.2 : ℤ)
 
 /-- Every integer satisfies some congruence of `S`. -/
@@ -63,9 +62,17 @@ def HasDistinctModuli (S : Finset CongruenceClass) : Prop :=
 
 /-- A minimal distinct covering system: valid classes with distinct moduli that
 cover `ℤ`, with no proper subset already covering. -/
-@[well_defined if [(∀ c ∈ S, Erdos1188.ValidClass c) → Erdos1188.HasDistinctModuli S → well_defined% (Erdos1188.Covers S),
-    (∀ c ∈ S, Erdos1188.ValidClass c) → Erdos1188.HasDistinctModuli S → Erdos1188.Covers S → ∀ T ⊂ S, well_defined% (Erdos1188.Covers T)]
-  by all_goals try wd_conds]
+-- port: the dumped conditions (`Covers S`, `Covers T` well defined under the guards) dropped:
+-- the guard `∀ c ∈ S, ValidClass c` gives the moduli `≥ 2` of `S` and of every `T ⊂ S`.
+@[well_defined by
+  all_goals try (
+    intro _ c hc
+    have hv : ValidClass c := by
+      first
+        | exact ‹∀ c ∈ S, ValidClass c› c hc
+        | exact ‹∀ c ∈ S, ValidClass c› c ((Finset.ssubset_iff_subset_ne.1 ‹T ⊂ S›).1 hc)
+    have := (show 2 ≤ c.1 ∧ c.2 < c.1 from hv).1
+    omega)]
 def IsMinimalDistinctCoveringSystem (S : Finset CongruenceClass) : Prop :=
   (∀ c ∈ S, ValidClass c) ∧ HasDistinctModuli S ∧ Covers S ∧
     ∀ T : Finset CongruenceClass, T ⊂ S → ¬ Covers T
@@ -78,10 +85,9 @@ def ClassesUpTo (x : ℕ) : Finset CongruenceClass :=
 open scoped Classical in
 /-- `F(x)`: the number of minimal distinct covering systems all of whose moduli
 lie in `[1, x]`. -/
-@[well_defined if [well_defined% (Erdos1188.ClassesUpTo x),
-    ∀ (x_1 : Finset Erdos1188.CongruenceClass), well_defined% (Erdos1188.ClassesUpTo x),
-    ∀ x_1 ∈ (Erdos1188.ClassesUpTo x).powerset, well_defined% (Erdos1188.IsMinimalDistinctCoveringSystem x_1)]
-  by all_goals try wd_conds]
+-- port: the dumped conditions (`well_defined%` of `ClassesUpTo` and of
+-- `IsMinimalDistinctCoveringSystem`, both without conditions now) dropped.
+@[well_defined]
 noncomputable def coveringCount (x : ℕ) : ℕ :=
   ((ClassesUpTo x).powerset.filter IsMinimalDistinctCoveringSystem).card
 

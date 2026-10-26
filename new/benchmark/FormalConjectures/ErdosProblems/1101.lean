@@ -70,7 +70,7 @@ noncomputable def t (u : ℕ → ℕ) (x : ℕ) : ℕ :=
     StrictMono u → (∀ (i j : ℕ), i ≠ j → (u i).Coprime (u j)) → (Summable (α := ℝ) fun (n : ℕ) ↦ (1 : ℝ) / (↑(u n) : ℝ)) → ∀ ε > (0 : ℝ), ∀ (x k : ℕ), Erdos1101.A u k < x → ∀ (i : ℕ), (↑(u i) : ℝ) ≠ (0 : ℝ),
     StrictMono u → (∀ (i j : ℕ), i ≠ j → (u i).Coprime (u j)) → (Summable (α := ℝ) fun (n : ℕ) ↦ (1 : ℝ) / (↑(u n) : ℝ)) → ∀ ε > (0 : ℝ), ∀ (x k : ℕ), Erdos1101.A u k < x → Multipliable (α := ℝ) fun (i : ℕ) ↦ (1 : ℝ) - (1 : ℝ) / (↑(u i) : ℝ),
     StrictMono u → (∀ (i j : ℕ), i ≠ j → (u i).Coprime (u j)) → (Summable (α := ℝ) fun (n : ℕ) ↦ (1 : ℝ) / (↑(u n) : ℝ)) → ∀ ε > (0 : ℝ), ∀ (x k : ℕ), Erdos1101.A u k < x → ∏' (i : ℕ), ((1 : ℝ) - (1 : ℝ) / (↑(u i) : ℝ)) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+  by all_goals try first | wd_conds | exact h_wd_2 ‹_› ‹_› ‹_› ε ‹_› x k]
 def IsGood (u : ℕ → ℕ) : Prop :=
   StrictMono u ∧
   (∀ i j, i ≠ j → Coprime (u i) (u j)) ∧

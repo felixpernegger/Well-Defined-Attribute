@@ -60,6 +60,10 @@ open Set Filter Pointwise Topology AdditiveCombinatorics
 
 namespace Erdos1145
 
+-- junk, benign: `a n / b n` is junk only where `Nat.nth (· ∈ B) n = 0`, i.e. at `n = 0` when
+-- `0 ∈ B`, a single value inside `Tendsto … atTop` (old: reported at `erdos_1145`, which passes
+-- now).
+-- port: the `Nat.nth` obligations (`n < encard` of the infinite `A`, `B`) are proved.
 /--
 Let $A=\{1\leq a_1 < a_2 < \cdots\}$ and $B=\{1\leq b_1 < b_2 < \cdots\}$ be sets of integers with
 $a_n/b_n\to 1$.
@@ -74,7 +78,12 @@ would imply that $0$ would need to exist in $A$ or $B$ to include $1$ in $A + B$
 made more general and rewritten as "sufficiently large positive integers". The formalization below
 is the version that includes $0$.
 -/
-@[well_defined]
+@[well_defined by
+  all_goals try first
+    | (rw [Set.Infinite.encard_eq (show Set.Infinite {x | x ∈ A} from ‹A.Infinite›)]
+       exact ENat.natCast_lt_top _)
+    | (rw [Set.Infinite.encard_eq (show Set.Infinite {x | x ∈ B} from ‹B.Infinite›)]
+       exact ENat.natCast_lt_top _)]
 def Erdos1145Prop : Prop :=
   ∀ ⦃A B : Set ℕ⦄ (_ : A.Infinite) (_ : B.Infinite),
     Tendsto (fun n ↦ (Nat.nth (· ∈ A) n : ℝ) / (Nat.nth (· ∈ B) n : ℝ)) atTop (𝓝 1) →
@@ -94,8 +103,8 @@ A conjecture of Erdős and Sárközy.
 theorem erdos_1145 : answer(sorry) ↔ Erdos1145Prop := by
   sorry
 
--- junk, benign: `a n / b n` is junk only where `Nat.nth (· ∈ B) n = 0`, i.e. at `n = 0` when
--- `0 ∈ B`, a single value inside `Tendsto … atTop`.
+-- port: passes in new; old: `junk, benign` through `Erdos1145Prop`, whose junk is now reported
+-- (and triaged) at `Erdos1145Prop` itself.
 #well_defined_obligations erdos_1145
 attribute [well_defined] erdos_1145
 

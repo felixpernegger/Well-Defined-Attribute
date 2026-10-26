@@ -48,12 +48,12 @@ namespace Erdos1051
 A sequence of integers `a` satisfies the growth condition if
 $\liminf a_n^{\frac{1}{2^n}} > 1$.
 -/
+-- port: dropped the dumped conditions `(a n : ℝ) = 0 → 2 ^ n ≠ 0` and `… → 0 ≤ 1 / 2 ^ n`
+-- (always true, proved below).
 @[well_defined if [∀ (n : ℕ), (0 : ℝ) ≤ (↑(a n) : ℝ),
-    ∀ (n : ℕ), (↑(a n) : ℝ) = (0 : ℝ) → (2 : ℝ) ^ n ≠ (0 : ℝ),
-    ∀ (n : ℕ), (↑(a n) : ℝ) = (0 : ℝ) → (0 : ℝ) ≤ (1 : ℝ) / (2 : ℝ) ^ n,
     Filter.IsBoundedUnder (fun (x1 x2 : ℝ) ↦ x1 ≥ x2) Filter.atTop fun (n : ℕ) ↦ HPow.hPow (α := ℝ) (↑(a n) : ℝ) ((1 : ℝ) / (2 : ℝ) ^ n),
     Filter.IsCoboundedUnder (fun (x1 x2 : ℝ) ↦ x1 ≥ x2) Filter.atTop fun (n : ℕ) ↦ HPow.hPow (α := ℝ) (↑(a n) : ℝ) ((1 : ℝ) / (2 : ℝ) ^ n)]
-  by all_goals try wd_conds]
+  by all_goals try first | wd_conds | positivity | (intros; positivity)]
 def GrowthCondition (a : ℕ → ℤ) : Prop :=
   Filter.liminf (fun n => ((a n : ℝ) ^ (1 / 2 ^ n : ℝ))) Filter.atTop > 1
 

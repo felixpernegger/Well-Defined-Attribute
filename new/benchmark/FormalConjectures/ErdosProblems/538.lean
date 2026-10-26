@@ -55,10 +55,25 @@ def Admissible (r N : ℕ) (A : Finset ℕ) : Prop :=
 def reciprocalMass (A : Finset ℕ) : ℚ := ∑ a ∈ A, (1 : ℚ) / a
 
 /-- The largest reciprocal sum `∑_{n ∈ A} 1/n` over admissible `A ⊆ {1, …, N}`. -/
-@[well_defined if [∀ (A : Finset ℕ), well_defined% (Erdos538.Admissible r N A),
-    Set.Nonempty (α := ℝ) ((fun (A : Finset ℕ) ↦ (↑(Erdos538.reciprocalMass A) : ℝ)) '' {A : Finset ℕ | Erdos538.Admissible r N A}),
-    BddAbove (α := ℝ) ((fun (A : Finset ℕ) ↦ (↑(Erdos538.reciprocalMass A) : ℝ)) '' {A : Finset ℕ | Erdos538.Admissible r N A})]
-  by all_goals try wd_conds]
+-- junk, benign: the lambda `A ↦ reciprocalMass A` is checked for every `A`, but only applied to
+-- admissible `A ⊆ [1, N]`, where `a ≠ 0` (old: at `erdos_538`).
+-- port: dropped the trivial condition (`Admissible` has none); `Nonempty` (`A = ∅`) and
+-- `BddAbove` (by `N`) are proved instead of being conditions (old proof of `erdos_538`).
+@[well_defined by
+  all_goals try exact ⟨_, ∅, ⟨by simp, fun m => by simp [representations]⟩, rfl⟩
+  all_goals try
+    refine ⟨N, ?_⟩
+    rintro _ ⟨A, ⟨hA, -⟩, rfl⟩
+    have hsub : A ⊆ Finset.Icc 1 N := fun a ha => Finset.mem_Icc.2 (hA a ha)
+    calc ((reciprocalMass A : ℚ) : ℝ) ≤ ∑ a ∈ A, (1 : ℝ) := by
+          unfold reciprocalMass
+          push_cast
+          exact Finset.sum_le_sum fun a ha => by
+            have h1 : (1 : ℝ) ≤ a := by exact_mod_cast (hA a ha).1
+            rw [div_le_one (by linarith)]
+            exact h1
+      _ = A.card := by simp
+      _ ≤ N := by exact_mod_cast (Finset.card_le_card hsub).trans (by simp)]
 noncomputable def maxMass (r N : ℕ) : ℝ :=
   sSup ((fun A => (reciprocalMass A : ℝ)) '' {A : Finset ℕ | Admissible r N A})
 
@@ -78,27 +93,10 @@ theorem erdos_538 :
     ∀ r : ℕ, 2 ≤ r → maxMass r ~[atTop] f r := by
   sorry
 
--- junk, benign: `maxMass`'s lambda `A ↦ reciprocalMass A` is checked for every `A`, but only
--- applied to admissible `A ⊆ [1, N]`, where `a ≠ 0`.
+-- port: the junk of `maxMass` is reported at its definition (old: `junk, benign` here: its lambda
+-- `A ↦ reciprocalMass A` is checked for every `A`); its `Nonempty` and `BddAbove` are proved there.
 #well_defined_obligations erdos_538
-attribute [well_defined by
-  all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
-  all_goals try exact ⟨_, ∅, ⟨by simp, fun m => by simp [representations]⟩, rfl⟩
-  all_goals try
-    refine ⟨N, ?_⟩
-    rintro _ ⟨A, ⟨hA, -⟩, rfl⟩
-    have hsub : A ⊆ Finset.Icc 1 N := fun a ha => Finset.mem_Icc.2 (hA a ha)
-    calc ((reciprocalMass A : ℚ) : ℝ) ≤ ∑ a ∈ A, (1 : ℝ) := by
-          unfold reciprocalMass
-          push_cast
-          exact Finset.sum_le_sum fun a ha => by
-            have h1 : (1 : ℝ) ≤ a := by exact_mod_cast (hA a ha).1
-            rw [div_le_one (by linarith)]
-            exact h1
-      _ = A.card := by simp
-      _ ≤ N := by exact_mod_cast (Finset.card_le_card hsub).trans (by simp)
-  ] erdos_538
+attribute [well_defined] erdos_538
 
 /--
 The reciprocal sum has matching order `Θ_r(log N / loglog N)`: an explicit

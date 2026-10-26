@@ -41,6 +41,9 @@ open Filter
 
 namespace Erdos1148
 
+-- junk, benign: `n = x ^ 2 + y ^ 2 - z ^ 2` truncates in `ℕ`, which only adds witnesses for
+-- `n = 0` (already `0 ^ 2 + 0 ^ 2 - 0 ^ 2`); the truncated value `0` is never `n = 6563` (old
+-- verdict of `erdos_1148.variants.lower_bound`).
 /--
 A natural number $n$ which can be written as $n$ if $n = x^2 + y^2 - z^2$ with $\max(x^2, y^2, z^2)
 \leq n$.
@@ -98,10 +101,11 @@ attribute [well_defined] erdos_1148.variants.lower_bound
 /--
 The weaker property: $n = x^2 + y^2 - z^2$ such that $\max(x^2, y^2, z^2) \leq n + 2\sqrt{n}$.
 -/
-@[well_defined if [∀ (x y z : ℕ), n = x ^ (2 : ℕ) + y ^ (2 : ℕ) - z ^ (2 : ℕ) → (0 : ℝ) ≤ (↑n : ℝ),
-    ∀ (x y z : ℕ), n = x ^ (2 : ℕ) + y ^ (2 : ℕ) - z ^ (2 : ℕ) → HPow.hPow (α := ℝ) (↑x : ℝ) (2 : ℕ) ≤ (↑n : ℝ) + (2 : ℝ) * √(↑n : ℝ) → (0 : ℝ) ≤ (↑n : ℝ),
-    ∀ (x y z : ℕ), n = x ^ (2 : ℕ) + y ^ (2 : ℕ) - z ^ (2 : ℕ) → HPow.hPow (α := ℝ) (↑x : ℝ) (2 : ℕ) ≤ (↑n : ℝ) + (2 : ℝ) * √(↑n : ℝ) → HPow.hPow (α := ℝ) (↑y : ℝ) (2 : ℕ) ≤ (↑n : ℝ) + (2 : ℝ) * √(↑n : ℝ) → (0 : ℝ) ≤ (↑n : ℝ)]
-  by all_goals try wd_conds]
+-- junk, benign: `x ^ 2 + y ^ 2 - z ^ 2` truncates in `ℕ` to `0`, which only adds witnesses for
+-- `n = 0`, already written as `0 ^ 2 + 0 ^ 2 - 0 ^ 2` (old verdict of
+-- `erdos_1148.variants.weaker`).
+-- port: dropped the dumped conditions `0 ≤ (n : ℝ)` (of `√n`, always true).
+@[well_defined by all_goals try positivity]
 def erdos_1148_weaker_prop (n : ℕ) : Prop :=
   ∃ x y z : ℕ, n = x ^ 2 + y ^ 2 - z ^ 2 ∧
     (x ^ 2 : ℝ) ≤ n + 2 * Real.sqrt n ∧

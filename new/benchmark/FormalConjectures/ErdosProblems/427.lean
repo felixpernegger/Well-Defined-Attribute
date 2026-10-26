@@ -42,19 +42,14 @@ $$
 $$
 where $p_r$ denotes the $r$th prime?
 -/
-@[well_defined]
+-- port: the proof of old's `well_defined_iff : erdos427 if []` (`Nat.nth Nat.Prime` is
+-- defined everywhere: the primes are infinite), `wd_erdos`.
+@[well_defined by all_goals try wd_erdos]
 def erdos427 : Prop := ∀ (n d : ℕ),
     -- Need to allow `n = 0` since we're counting primes from `0` rather than `1`
     -- `d` needs to be `≠ 0` since the sum is never `0`!
     d ≠ 0 → ∃ k, k ≠ 0 ∧
     d ∣ ∑ i ∈ Finset.Ico n (n + k), i.nth Nat.Prime
-
--- `Nat.nth Nat.Prime` is defined everywhere: the primes are infinite.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff : erdos427 if [] := by
--- |   wd_unfold; simp only [iff_true]
--- |   intros
--- |   rw [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]; exact ENat.natCast_lt_top _
 
 /--
 The statement of Shiu's theorem:
@@ -63,16 +58,11 @@ $p_m, \dots, p_{m + k - 1}$ all of which are congruent to $a$ modulo $q$.
 
 [Sh00] Shiu, D. K. L., _Strings of congruent primes_. J. London Math. Soc. (2) (2000), 359-373.
 -/
-@[well_defined]
+-- port: the proof of old's `well_defined_iff : ShiuTheorem if []` (`Nat.nth Nat.Prime` is
+-- defined everywhere: the primes are infinite), `wd_erdos`.
+@[well_defined by all_goals try wd_erdos]
 def ShiuTheorem : Prop := ∀ (k a q : ℕ), 1 ≤ k → 1 ≤ q → a.gcd q = 1 →
     { m : ℕ | ∀ p ∈ (Finset.Ico m (m + k)).image (Nat.nth Nat.Prime), p ≡ a [MOD q]}.Infinite
-
--- `Nat.nth Nat.Prime` is defined everywhere: the primes are infinite.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff : ShiuTheorem if [] := by
--- |   wd_unfold; simp only [iff_true]
--- |   intros
--- |   rw [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]; exact ENat.natCast_lt_top _
 
 
 /--

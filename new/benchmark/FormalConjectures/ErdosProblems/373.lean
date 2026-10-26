@@ -37,6 +37,9 @@ open scoped Nat
 
 namespace Erdos373
 
+-- junk, self-refuting: `l.headI` (`0` for `l = []`) and `n - 1` (`0` for `n = 0`) occur only in
+-- `l.headI < n - 1`, which is false then: `n = 0` gives `_ < 0`, and `l = []` forces `n ! = 1`,
+-- so `n ≤ 1` and again `n - 1 = 0` (old verdict of `erdos_373` and its variants).
 /--
 Let `S` be the set of non-trivial solutions to the equation `n! = a₁! ··· aₖ!`
 such that `a₁ ≥ ... ≥ aₖ` and `n-1 > a₁`.

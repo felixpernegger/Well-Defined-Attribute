@@ -69,6 +69,9 @@ The normalised prime gap $\frac{p_{n+1}-p_n}{\log n}$, where $p_n$ denotes the $
   by all_goals try wd_conds]
 noncomputable def normalizedGap (n : ℕ) : ℝ := primeGap n / log n
 
+-- junk, benign: `normalizedGap n = primeGap n / log n` is junk only at `n = 0, 1`, and
+-- `limitPointSet` only uses cluster points along `atTop`, which do not see finitely many values
+-- (old verdict of every statement using `limitPointSet`).
 /--
 The set $S$ of limit points of $\frac{p_{n+1}-p_n}{\log n}$.
 

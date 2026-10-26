@@ -43,10 +43,9 @@ of unity, and if `n` is even then they are the vertices of two regular `(n / 2)`
 same circumscribed circle centred at the origin, that is, the `(n / 2)`th roots of `1` together
 with the `(n / 2)`th roots of some other point `c` on the unit circle.
 -/
-@[well_defined if [(Odd n → Set.range z = {ζ : ℂ | ζ ^ n = (1 : ℂ)}) → Even n → ∀ (c : ℂ), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) c,
-    (Odd n → Set.range z = {ζ : ℂ | ζ ^ n = (1 : ℂ)}) → Even n → ∀ (c : ℂ), ‖c‖ = (1 : ℝ) → c ≠ (1 : ℂ) → ∀ (ζ : ℂ), (2 : ℕ) ∣ n,
-    (Odd n → Set.range z = {ζ : ℂ | ζ ^ n = (1 : ℂ)}) → Even n → ∀ (c : ℂ), ‖c‖ = (1 : ℝ) → c ≠ (1 : ℂ) → ∀ (ζ : ℂ), (2 : ℕ) ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+-- port: the dumped conditions (`0 ≤ normSq c`, `2 ∣ n` for even `n`, `2 ≠ 0`) hold for every `z`;
+-- proved instead of being conditions.
+@[well_defined by all_goals exact Complex.normSq_nonneg _]
 def IsTuranConfiguration {n : ℕ} (z : Fin n → ℂ) : Prop :=
   (Odd n → Set.range z = {ζ : ℂ | ζ ^ n = 1}) ∧
     (Even n → ∃ c : ℂ, ‖c‖ = 1 ∧ c ≠ 1 ∧
@@ -75,10 +74,9 @@ theorem erdos_974 {n : ℕ} [NeZero n] (z : Fin n → ℂ) (hz : z 0 = 1)
   sorry
 
 #well_defined_obligations erdos_974
+-- port: the conditions of `IsTuranConfiguration` are proved at its definition now.
 attribute [well_defined by
-  all_goals try wd_erdos
-  exact ⟨fun _ _ c => Complex.normSq_nonneg c, fun _ he _ _ _ _ => even_iff_two_dvd.mp he,
-    fun _ _ _ _ _ _ => two_ne_zero⟩
+  all_goals wd_erdos
   ] erdos_974
 
 /--
@@ -99,11 +97,9 @@ theorem erdos_974.variants.two_tuples {n : ℕ} [NeZero n] (z : Fin n → ℂ) (
   sorry
 
 #well_defined_obligations erdos_974.variants.two_tuples
+-- port: `2 ∣ n` (for even `n`) is proved at the definition of `IsTuranConfiguration` now.
 attribute [well_defined by
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
-  all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
-  exact even_iff_two_dvd.mp ‹Even n›
+  all_goals wd_erdos
   ] erdos_974.variants.two_tuples
 
 end Erdos974

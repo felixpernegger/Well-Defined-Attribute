@@ -41,19 +41,38 @@ open Finset Filter
 
 namespace Erdos156
 
+-- port: added, to prove the `Nonempty` obligation of `minMaximalSidonSet` (old: `sorry`).
+open scoped Classical in
+/-- A maximal Sidon set in `[1, N]` exists: a Sidon subset of `[1, N]` of maximal size. -/
+theorem exists_maximalSidonSetIn (N : ℕ) :
+    (((Icc 1 N).powerset.filter fun (A : Finset ℕ) ↦
+      Set.IsMaximalSidonSetIn (A : Set ℕ) N).image card : Set ℕ).Nonempty := by
+  obtain ⟨A, hA, hmax⟩ := Finset.exists_max_image
+    ((Icc 1 N).powerset.filter fun A : Finset ℕ => IsSidon (A : Set ℕ)) card
+    ⟨∅, by simp [IsSidon]⟩
+  simp only [Finset.mem_filter, Finset.mem_powerset] at hA
+  refine ⟨A.card, Finset.mem_coe.2 (Finset.mem_image.2 ⟨A, Finset.mem_filter.2
+    ⟨Finset.mem_powerset.2 hA.1, ?_, ?_, ?_⟩, rfl⟩)⟩
+  · intro x hx; simpa using hA.1 hx
+  · exact hA.2
+  · intro x hx hxA hS
+    have := hmax (insert x A) (by
+      simp only [Finset.mem_filter, Finset.mem_powerset, Finset.coe_insert]
+      refine ⟨Finset.insert_subset (by simpa using hx) hA.1, ?_⟩
+      rw [Set.insert_eq, Set.union_comm]; exact hS)
+    rw [Finset.card_insert_of_notMem (by simpa using hxA)] at this
+    omega
+
 /--
 The size of the smallest maximal Sidon set in $\{1, \dots, N\}$.
 -/
-@[well_defined]
+@[well_defined by
+  · exact exists_maximalSidonSetIn N
+  · exact OrderBot.bddBelow _]
 noncomputable def minMaximalSidonSet (N : ℕ) : ℕ :=
   open scoped Classical in
   sInf (((Icc 1 N).powerset.filter fun (A : Finset ℕ) ↦
     Set.IsMaximalSidonSetIn (A : Set ℕ) N).image card : Set ℕ)
-
--- sorry: a maximal Sidon subset of the finite `[1, N]` exists (extend `∅`); `BddBelow` is trivial.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (N : ℕ) : minMaximalSidonSet N if [] := by
--- |   sorry
 
 /--
 Does there exist a maximal Sidon set $A\subset \{1,\ldots,N\}$ of size $O(N^{1/3})$?

@@ -49,7 +49,8 @@ set_option well_defined.pruneContext false
 namespace Erdos453
 
 /-- The eventual prime inequality asked in Erdős Problem 453, using Mathlib's zero-based primes. -/
-@[well_defined]
+-- port: the proof (the primes are infinite, so `nth Prime` is defined) moved here from `erdos_453`.
+@[well_defined by all_goals try wd_erdos]
 def EventuallyHasPrimeWitness : Prop :=
   ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
     ∃ i : ℕ, i < n ∧
@@ -70,12 +71,6 @@ theorem erdos_453 : answer(False) ↔ EventuallyHasPrimeWitness := by
   sorry
 
 #well_defined_obligations erdos_453
-attribute [well_defined by
-  -- The primes are infinite, so `nth Prime` is defined; `i ≤ n` for `i < n`.
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> intros <;>
-    first
-      | omega
-      | (rw [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]; exact ENat.natCast_lt_top _)
-  ] erdos_453
+attribute [well_defined] erdos_453
 
 end Erdos453

@@ -50,6 +50,7 @@ The set of odd integers not of the form $2^k+p$.
 def Erdos16Set : Set ℕ :=
   { n | Odd n ∧ ¬ ∃ k p : ℕ, p.Prime ∧ n = 2 ^ k + p }
 
+-- junk, benign: `count / x` at `x = 0`, one term of a limit along `atTop`.
 /--
 A set of natural numbers has density 0.
 -/
@@ -82,9 +83,14 @@ attribute [well_defined] erdos_16
 /--
 A set of natural numbers has positive lower density.
 -/
--- port: some conditions below did not re-elaborate in the old design; check them.
-@[well_defined if [∀ (n : ℕ), (↑(↑(count (fun (x : ℕ) ↦ x ∈ S) n) : ℝ) : EReal) = ⊤ ∨ (↑(↑(count (fun (x : ℕ) ↦ x ∈ S) n) : ℝ) : EReal) = ⊥ → (↑(↑n : ℝ) : EReal) ≠ ⊤ ∧ (↑(↑n : ℝ) : EReal) ≠ ⊥]
-  by all_goals try wd_conds]
+-- junk, benign: `count / n` at `n = 0`, one term of an asymptotic `liminf` (old verdict of
+-- `erdos_16.variant.romanoff`).
+-- port: dropped the dumped condition `(count : EReal) = ⊤ ∨ … = ⊥ → (n : EReal) ≠ ⊤ ∧ … ≠ ⊥`,
+-- always true (casts from `ℝ` are finite); proved in the body.
+@[well_defined by
+  all_goals try first
+    | wd_conds
+    | exact fun _ => ⟨EReal.coe_ne_top _, EReal.coe_ne_bot _⟩]
 def positive_lower_density (S : Set ℕ) : Prop :=
   open scoped Classical in
   0 < atTop.liminf (fun n : ℕ ↦ ((count (· ∈ S) n : ℝ) / (n : ℝ) : EReal))

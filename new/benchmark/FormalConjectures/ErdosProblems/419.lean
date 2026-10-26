@@ -52,7 +52,8 @@ noncomputable def factorialDivisorRatio (n : ℕ) : ℝ :=
   (σ 0 (n + 1).factorial : ℝ) / (σ 0 n.factorial : ℝ)
 
 /-- The set $\{1\} \cup \{1+1/k : k \geq 1\}$. -/
-@[well_defined]
+-- port: `(k : ℝ) ≠ 0` from `1 ≤ k` (old reported this at `erdos_419`).
+@[well_defined by all_goals try wd_arith]
 def limitPointSet : Set ℝ :=
   {1} ∪ {x | ∃ k : ℕ, 1 ≤ k ∧ x = 1 + 1 / (k : ℝ)}
 

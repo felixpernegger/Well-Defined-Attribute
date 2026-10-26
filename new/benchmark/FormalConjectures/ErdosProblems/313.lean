@@ -42,7 +42,9 @@ This set contains all solutions `(m, P)` to the Erdős problem 313.
 A solution is a pair where `m` is an integer `≥ 2` and `P` is a non-empty, finite set of
 distinct prime numbers, such that the sum of the reciprocals of the primes in `P` equals `1 - 1/m`.
 -/
-@[well_defined]
+-- port: the proof of `1 / p` and `1 / m` moved here from the statements using the set.
+@[well_defined by
+  all_goals first | (intro x hx; exact_mod_cast (h x hx).ne_zero) | wd_arith]
 def erdos313Solutions : Set (ℕ × Finset ℕ) :=
   {(m, P) | 2 ≤ m ∧ P.Nonempty ∧ (∀ p ∈ P, p.Prime) ∧ ∑ p ∈ P, (1 : ℚ) / p = 1 - 1 / m}
 
@@ -56,10 +58,7 @@ theorem erdos_313 : answer(sorry) ↔ erdos313Solutions.Infinite := by
   sorry
 
 #well_defined_obligations erdos_313
-attribute [well_defined by
-  all_goals try wd_split
-  all_goals first | (rename_i hP x hx; exact_mod_cast (hP x hx).ne_zero) | wd_arith
-  ] erdos_313
+attribute [well_defined] erdos_313
 
 @[category test, AMS 11]
 theorem erdos_313.variants.solution_6_2_3 : (6, {2, 3}) ∈ erdos313Solutions := by
@@ -85,10 +84,7 @@ theorem erdos_313.variants.primary_pseudoperfect_are_infinite :
   sorry
 
 #well_defined_obligations erdos_313.variants.primary_pseudoperfect_are_infinite
-attribute [well_defined by
-  all_goals try wd_split
-  all_goals first | (rename_i hP x hx; exact_mod_cast (hP x hx).ne_zero) | wd_arith
-  ] erdos_313.variants.primary_pseudoperfect_are_infinite
+attribute [well_defined] erdos_313.variants.primary_pseudoperfect_are_infinite
 
 /--
 There are at least 8 primary pseudoperfect numbers. The first eight terms of
@@ -124,9 +120,6 @@ theorem erdos_313.variants.exists_at_least_eight_primary_pseudoperfect :
     _ ≤ Set.encard {n | IsPrimaryPseudoperfect n} := Set.encard_le_encard hS
 
 #well_defined_obligations erdos_313.variants.exists_at_least_eight_primary_pseudoperfect
-attribute [well_defined by
-  all_goals try wd_split
-  all_goals first | (rename_i hP x hx; exact_mod_cast (hP x hx).ne_zero) | wd_arith
-  ] erdos_313.variants.exists_at_least_eight_primary_pseudoperfect
+attribute [well_defined] erdos_313.variants.exists_at_least_eight_primary_pseudoperfect
 
 end Erdos313

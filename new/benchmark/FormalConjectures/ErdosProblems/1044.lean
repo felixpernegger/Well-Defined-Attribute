@@ -98,7 +98,8 @@ namespace Erdos1044
 The polynomials under consideration: those of the form $f(z)=\prod_{i=1}^n(z-z_i)$, for some
 $n\geq 1$, where $\lvert z_i\rvert\leq 1$ for all $i$.
 -/
-@[well_defined]
+-- port: `0 ≤ normSq (z i)` (from `‖z i‖ = √(normSq (z i))`), new: old reported none.
+@[well_defined by all_goals try exact Complex.normSq_nonneg _]
 def IsAdmissible (f : ℂ[X]) : Prop :=
   ∃ n : ℕ, 0 < n ∧ ∃ z : Fin n → ℂ, (∀ i, ‖z i‖ ≤ 1) ∧ f = ∏ i, (X - C (z i))
 
@@ -107,9 +108,9 @@ $\Lambda(f)$, the maximum of the lengths of the boundaries of the connected comp
 $\{ z: \lvert f(z)\rvert<1\}$, where the length of a subset of $\mathbb{C}$ is its
 $1$-dimensional Hausdorff measure.
 -/
-@[well_defined if [∀ (z w : ℂ), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (eval w f),
-    ∀ (z : ℂ), Membership.mem (γ := Set ℂ) {w : ℂ | ‖eval w f‖ < (1 : ℝ)} z → ∀ (w : ℂ), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (eval w f)]
-  by all_goals try wd_conds]
+-- port: the trivial dumped conditions `0 ≤ normSq (eval w f)` (from `‖·‖ = √(normSq ·)`) dropped
+-- and proved.
+@[well_defined by all_goals try exact Complex.normSq_nonneg _]
 noncomputable def maxBoundaryLength (f : ℂ[X]) : ℝ≥0∞ :=
   ⨆ z ∈ {w : ℂ | ‖f.eval w‖ < 1},
     Erdos1041.length (frontier (connectedComponentIn {w : ℂ | ‖f.eval w‖ < 1} z))
@@ -133,10 +134,7 @@ theorem erdos_1044 :
   sorry
 
 #well_defined_obligations erdos_1044
-attribute [well_defined by
-  all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
-  ] erdos_1044
+attribute [well_defined] erdos_1044
 
 /--
 This has been resolved by Tang, who proved that the infimum of $\Lambda(f)$ over all such $f$
@@ -148,10 +146,7 @@ theorem erdos_1044.variants.infimum_eq_two :
   sorry
 
 #well_defined_obligations erdos_1044.variants.infimum_eq_two
-attribute [well_defined by
-  all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
-  ] erdos_1044.variants.infimum_eq_two
+attribute [well_defined] erdos_1044.variants.infimum_eq_two
 
 /--
 Tang also suggests that, if the degree $n$ is fixed, then the infimum over all such $f$ of
@@ -165,8 +160,6 @@ theorem erdos_1044.variants.fixed_degree (n : ℕ) (hn : 0 < n) :
 
 #well_defined_obligations erdos_1044.variants.fixed_degree
 attribute [well_defined by
-  all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
   obtain ⟨m, -, z, -, rfl⟩ := h
   exact (Polynomial.monic_prod_of_monic _ _ fun i _ => Polynomial.monic_X_sub_C (z i)).ne_zero
   ] erdos_1044.variants.fixed_degree
@@ -183,8 +176,6 @@ theorem erdos_1044.variants.fixed_degree_of_le_two (n : ℕ) (hn : n = 1 ∨ n =
 
 #well_defined_obligations erdos_1044.variants.fixed_degree_of_le_two
 attribute [well_defined by
-  all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
   obtain ⟨m, -, z, -, rfl⟩ := h
   exact (Polynomial.monic_prod_of_monic _ _ fun i _ => Polynomial.monic_X_sub_C (z i)).ne_zero
   ] erdos_1044.variants.fixed_degree_of_le_two

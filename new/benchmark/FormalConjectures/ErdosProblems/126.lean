@@ -37,7 +37,12 @@ open Filter
 
 namespace Erdos126
 
-@[well_defined]
+-- port: new obligation (`primeFactors` of `0`): `a + b ≠ 0` for `a ≠ b`.
+@[well_defined by
+  exact Finset.prod_ne_zero_iff.2 fun ⟨a, b⟩ h => by
+    simp only [Finset.mem_offDiag] at h
+    show a + b ≠ 0
+    omega]
 def IsMaximalAddFactorsCard (f : ℕ → ℕ) : Prop := ∀ n,
     IsGreatest
       { m | ∀ (A : Finset ℕ), A.card = n →

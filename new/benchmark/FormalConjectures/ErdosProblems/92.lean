@@ -47,9 +47,12 @@ For a given point `x` and a set of other points, this function finds the maximum
 that lie on a single circle centered at `x`. It does this by grouping the other points by their
 distance to `x` and finding the size of the largest group.
 -/
-@[well_defined if [(↑(Finset.image (fun (d : ℝ) ↦ {p ∈ points.erase x | dist x p = d}.card) (Finset.image (dist x) (points.erase x))) : Set ℕ).Nonempty,
-    BddAbove (↑(Finset.image (fun (d : ℝ) ↦ {p ∈ points.erase x | dist x p = d}.card) (Finset.image (dist x) (points.erase x))) : Set ℕ)]
-  by all_goals try wd_conds]
+-- port: the dumped conditions (`sSup` of a nonempty, bounded set) replaced by the equivalent
+-- `(points.erase x).Nonempty` (the set is finite, hence bounded).
+@[well_defined if (points.erase x).Nonempty by
+  all_goals try first
+    | exact Finset.bddAbove _
+    | exact Finset.coe_nonempty.2 ((h_wd.image _).image _)]
 noncomputable def maxEquidistantPointsAt (x : ℝ²) (points : Finset ℝ²) : ℕ :=
   letI otherPoints := points.erase x
   letI distances := otherPoints.image (dist x)
@@ -59,8 +62,9 @@ noncomputable def maxEquidistantPointsAt (x : ℝ²) (points : Finset ℝ²) : �
 This property holds for a set of points `A` if every point `x` in `A` has at least `k` other
 points from `A` that are equidistant from `x`.
 -/
-@[well_defined if [A.Nonempty → ∀ x ∈ A, well_defined% (Erdos92.maxEquidistantPointsAt x A)]
-  by all_goals try wd_conds]
+-- port: the dumped condition `A.Nonempty → ∀ x ∈ A, well_defined% (maxEquidistantPointsAt x A)`
+-- written out (the guard `A.Nonempty` is redundant).
+@[well_defined if ∀ x ∈ A, (A.erase x).Nonempty]
 def hasMinEquidistantProperty (k : ℕ) (A : Finset ℝ²) : Prop :=
   A.Nonempty ∧ ∀ x ∈ A, k ≤ maxEquidistantPointsAt x A
 
@@ -68,8 +72,14 @@ def hasMinEquidistantProperty (k : ℕ) (A : Finset ℝ²) : Prop :=
 The set of all possible values `k` for which there exists a set of `n` points
 satisfying the `hasMinEquidistantProperty k`. The function `f(n)` will be the supremum of this set.
 -/
-@[well_defined if [∀ (k : ℕ) (points : Finset (ℝ^(2 : ℕ))), points.card = n → well_defined% (Erdos92.hasMinEquidistantProperty k points)]
-  by all_goals try wd_conds]
+-- port: the dumped condition (`hasMinEquidistantProperty k points` well defined for all `points`
+-- of size `n`) replaced by the equivalent `n ≠ 1`.
+@[well_defined if n ≠ 1 by
+  all_goals try
+    intro x hx
+    rw [← Finset.card_pos, Finset.card_erase_of_mem hx]
+    have := Finset.card_pos.2 ⟨x, hx⟩
+    omega]
 noncomputable def possible_f_values (n : ℕ) : Set ℕ :=
   {k | ∃ (points : Finset ℝ²) (_ : points.card = n), hasMinEquidistantProperty k points}
 
@@ -96,10 +106,10 @@ theorem possible_f_values_BddAbove (n : ℕ) : BddAbove (possible_f_values n) :=
 Let $f(n)$ be maximal such that there exists a set $A$ of $n$ points in $\mathbb^2$
 in which every $x \in A$ has at least $f(n)$ points in $A$ equidistant from $x$.
 -/
-@[well_defined if [well_defined% (Erdos92.possible_f_values n),
-    (Erdos92.possible_f_values n).Nonempty,
-    BddAbove (Erdos92.possible_f_values n)]
-  by all_goals try wd_conds]
+-- port: the dumped condition `BddAbove (possible_f_values n)` dropped: it is
+-- `possible_f_values_BddAbove`.
+@[well_defined if [n ≠ 1, (possible_f_values n).Nonempty] by
+  all_goals try exact possible_f_values_BddAbove n]
 noncomputable def f (n : ℕ) : ℕ := sSup <| possible_f_values n
 
 /--

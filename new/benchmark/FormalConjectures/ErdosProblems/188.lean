@@ -44,7 +44,8 @@ namespace Erdos188
 The set of numbers $k$ such that $\mathbb{R}^2$ can be red/blue coloured with no pair of red
 points unit distance apart, and no $k$-term arithmetic progression of blue points with distance 1.
 -/
-@[well_defined]
+-- port: the proof of `‖d‖` (`0 ≤ normSq d`) moved here from the statements using `s`.
+@[well_defined by all_goals wd_lt_tactics]
 def s := { k : ℕ | ∃ blue : Set ℂ,
   (Set.univ \ blue).Pairwise (fun c₁ c₂ => dist c₁ c₂ ≠ 1) ∧
     ¬ (∃ᵉ (bs ⊆ blue) (z) (d), ‖d‖ = 1 ∧ bs.IsAPOfLengthWith k z d) }
@@ -58,9 +59,7 @@ theorem erdos_188 : IsLeast s answer(sorry) := by
   sorry
 
 #well_defined_obligations erdos_188
-attribute [well_defined by
-  all_goals wd_lt_tactics
-  ] erdos_188
+attribute [well_defined] erdos_188
 
 /--
 Old and new problems and results in combinatorial number theory by Erdős & Graham (Page 14, 15):
@@ -74,9 +73,7 @@ theorem erdos_188.variants.nonempty : s.Nonempty := by
   sorry
 
 #well_defined_obligations erdos_188.variants.nonempty
-attribute [well_defined by
-  all_goals wd_lt_tactics
-  ] erdos_188.variants.nonempty
+attribute [well_defined] erdos_188.variants.nonempty
 
 /--
 Old and new problems and results in combinatorial number theory by Erdős & Graham (Page 15):
@@ -89,8 +86,6 @@ theorem erdos_188.variants.estimate : (∀ k, k ∈ s → 5 ≤ k) ∧ (∃ k �
   sorry
 
 #well_defined_obligations erdos_188.variants.estimate
-attribute [well_defined by
-  all_goals wd_lt_tactics
-  ] erdos_188.variants.estimate
+attribute [well_defined] erdos_188.variants.estimate
 
 end Erdos188

@@ -63,7 +63,7 @@ For an infinite sequence $x_1, x_2, \ldots \in (0, 1)$, define
 $$A_k = \limsup_{n \to \infty} \left\lvert \sum_{j \le n} e(k x_j) \right\rvert,$$
 where $e(x) = e^{2\pi i x}$.
 -/
-@[well_defined]
+@[well_defined by exact Complex.normSq_nonneg _]
 noncomputable def A (x : ℕ → ℝ) (k : ℕ) : EReal :=
   atTop.limsup fun n : ℕ => (‖∑ j ∈ range n, e (k * x j)‖ : EReal)
 
@@ -139,10 +139,8 @@ theorem erdos_987.variants.linear_upper_bound_weak :
   sorry
 
 #well_defined_obligations erdos_987.variants.linear_upper_bound_weak
-attribute [well_defined by
-  all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
-  ] erdos_987.variants.linear_upper_bound_weak
+-- port: the old proof (`0 ≤ normSq _` inside `A`) is now done at `A`.
+attribute [well_defined] erdos_987.variants.linear_upper_bound_weak
 
 /-- **Linear upper bound (tight via Clunie phase tracking).** Tighter than
 `linear_upper_bound_weak`: there exists a sequence $x \in (0,1)$ with $A_k \le k + 1$ for all
@@ -180,10 +178,8 @@ theorem erdos_987.variants.linear_upper_bound :
   sorry
 
 #well_defined_obligations erdos_987.variants.linear_upper_bound
-attribute [well_defined by
-  all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
-  ] erdos_987.variants.linear_upper_bound
+-- port: the old proof (`0 ≤ normSq _` inside `A`) is now done at `A`.
+attribute [well_defined] erdos_987.variants.linear_upper_bound
 
 /-- An internal OpenAI model (see [APSSV26b, §3]) proved that there exists an infinite sequence
 $x_1, x_2, \ldots \in (0, 1)$ such that

@@ -45,8 +45,9 @@ namespace Erdos1043
 open MeasureTheory Polynomial
 
 /-- The set $\{ z \in \mathbb{C} : \lvert f(z)\rvert\leq 1\}$ -/
-@[well_defined if [∀ (z : ℂ), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (Polynomial.eval z f)]
-  by all_goals try wd_conds]
+-- port: the trivial dumped condition `0 ≤ normSq (eval z f)` (from `‖·‖ = √(normSq ·)`) dropped
+-- and proved.
+@[well_defined by all_goals try exact Complex.normSq_nonneg _]
 def levelSet (f : Polynomial ℂ) : Set ℂ :=
   {z : ℂ | ‖f.eval z‖ ≤ 1}
 
@@ -91,8 +92,9 @@ namespace Erdos1048
 open Polynomial Erdos1043
 
 /-- The set $\{ z \in \mathbb{C} : \lvert f(z)\rvert < 1\}$ -/
-@[well_defined if [∀ (z : ℂ), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (Polynomial.eval z f)]
-  by all_goals try wd_conds]
+-- port: the trivial dumped condition `0 ≤ normSq (eval z f)` (from `‖·‖ = √(normSq ·)`) dropped
+-- and proved.
+@[well_defined by all_goals try exact Complex.normSq_nonneg _]
 def openLevelSet (f : Polynomial ℂ) : Set ℂ :=
   {z : ℂ | ‖f.eval z‖ < 1}
 
@@ -133,7 +135,6 @@ theorem erdos_1048.variants.pommerenke_ncard_components (r : ℝ) (hr : 1 < r) (
 
 #well_defined_obligations erdos_1048.variants.pommerenke_ncard_components
 attribute [well_defined by
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   -- sorry: the sublevel set of a nonzero polynomial has at most `deg f` components.
   sorry
   ] erdos_1048.variants.pommerenke_ncard_components
@@ -152,9 +153,8 @@ theorem erdos_1048.variants.pommerenke_diam_tendsto_zero (r : ℝ) (hr : 1 < r) 
   sorry
 
 #well_defined_obligations erdos_1048.variants.pommerenke_diam_tendsto_zero
-attribute [well_defined by
-  all_goals wd_lt_tactics
-  ] erdos_1048.variants.pommerenke_diam_tendsto_zero
+-- port: the `normSq` obligations old proved here are proved at `levelSet` now.
+attribute [well_defined] erdos_1048.variants.pommerenke_diam_tendsto_zero
 
 /--
 On the other hand, if $0<r\leq 1$, then the answer is yes, as also shown by Pommerenke [Po61].
@@ -196,9 +196,8 @@ theorem erdos_1048.variants.diam_ge_two_is_best (n : ℕ) (hn : 1 ≤ n) :
   sorry
 
 #well_defined_obligations erdos_1048.variants.diam_ge_two_is_best
-attribute [well_defined by
-  all_goals wd_lt_tactics
-  ] erdos_1048.variants.diam_ge_two_is_best
+-- port: the `normSq` obligations old proved here are proved at `levelSet` now.
+attribute [well_defined] erdos_1048.variants.diam_ge_two_is_best
 
 /--
 If $1/2<r\leq \frac{\sqrt{5}-1}{2}$ then the component which contains $0$ must have
@@ -238,7 +237,6 @@ attribute [well_defined by
   · exact Complex.normSq_nonneg _
   · have := Real.le_sqrt_of_sq_le (show (1 : ℝ) ^ 2 ≤ 5 by norm_num)
     nlinarith
-    exact fun z => Complex.normSq_nonneg _
   ] erdos_1048.variants.diam_gt_two_sub_sq
 
 end Erdos1048

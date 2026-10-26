@@ -48,8 +48,9 @@ variable {V : Type u}
 For a given subgraph `A`, this is the set of all numbers `k` such that `A` can be made
 bipartite by deleting `k` edges.
 -/
-@[well_defined if [∀ (x : ℕ), ∀ E ⊆ A.edgeSet, (A.deleteEdges E).coe.IsBipartite → E.Finite]
-  by all_goals try wd_conds]
+-- port: dropped the dummy binder `∀ (x : ℕ)` of the dumped condition.
+@[well_defined if [∀ E ⊆ A.edgeSet, (A.deleteEdges E).coe.IsBipartite → E.Finite]
+]
 def SimpleGraph.edgeDistancesToBipartite {G : SimpleGraph V} (A : G.Subgraph) : Set ℕ :=
   { (E.ncard) | (E : Set (Sym2 V)) (_ : E ⊆ A.edgeSet) (_ : IsBipartite (A.deleteEdges E).coe)}
 
@@ -69,10 +70,13 @@ theorem SimpleGraph.edgeDistancesToBipartite_nonempty {G : SimpleGraph V} (A : G
 /--
 The minimum number of edges that must be deleted from a subgraph `A` to make it bipartite.
 -/
-@[well_defined if [well_defined% (Erdos74.SimpleGraph.edgeDistancesToBipartite A),
-    (Erdos74.SimpleGraph.edgeDistancesToBipartite A).Nonempty,
-    BddBelow (Erdos74.SimpleGraph.edgeDistancesToBipartite A)]
-  by all_goals try wd_conds]
+-- port: `Nonempty` (`edgeDistancesToBipartite_nonempty`) and `BddBelow` (on `ℕ`) are proved
+-- instead of being conditions.
+@[well_defined if [well_defined% (Erdos74.SimpleGraph.edgeDistancesToBipartite A)]
+  by all_goals first
+    | wd_conds
+    | exact SimpleGraph.edgeDistancesToBipartite_nonempty A
+    | exact OrderBot.bddBelow _]
 noncomputable def SimpleGraph.minEdgeDistToBipartite {G : SimpleGraph V} (A : G.Subgraph) : ℕ :=
   sInf <| SimpleGraph.edgeDistancesToBipartite A
 
@@ -80,9 +84,18 @@ noncomputable def SimpleGraph.minEdgeDistToBipartite {G : SimpleGraph V} (A : G.
 For a graph `G` and a number `n`, this is the set of `minEdgeDistToBipartite A` for all
 induced subgraphs `A` of `G` on `n` vertices.
 -/
-@[well_defined if [∀ (x : ℕ) (A : G.Subgraph), A.verts.Finite,
-    ∀ (x : ℕ) (A : G.Subgraph), A.verts.ncard = n → A.verts.Finite → well_defined% (Erdos74.SimpleGraph.minEdgeDistToBipartite A)]
-  by all_goals try wd_conds]
+-- junk, benign: `A.verts.ncard` is checked before the guard `A.verts.Finite` that follows it
+-- (old: at `erdos_74.variants.sqrt`). The other obligation holds: `E ⊆ A.edgeSet` is finite when
+-- `A.verts` is.
+-- port: dropped the dumped conditions (`∀ A, A.verts.Finite` is false for infinite `V`); the
+-- conditions of `minEdgeDistToBipartite` are proved.
+@[well_defined by
+  all_goals try
+    rename_i hA
+    intro E hE _
+    have := hA.to_subtype
+    exact ((Set.toFinite A.coe.edgeSet).image _).subset
+      (by rwa [Subgraph.image_coe_edgeSet_coe])]
 def SimpleGraph.subgraphEdgeDistsToBipartite (G : SimpleGraph V) (n : ℕ) : Set ℕ :=
   { (SimpleGraph.minEdgeDistToBipartite A) |
     (A : Subgraph G) (_ : A.verts.ncard = n) (_ : A.verts.Finite) }
@@ -132,10 +145,12 @@ This is Definition 3.1 in [EHS82].
 [EHS82] Erdős, P. and Hajnal, A. and Szemerédi, E.,
   *On almost bipartite large chromatic graphs* Theory and practice of combinatorics (1982), 117-123.
 -/
-@[well_defined if [well_defined% (Erdos74.SimpleGraph.subgraphEdgeDistsToBipartite G n),
-    (Erdos74.SimpleGraph.subgraphEdgeDistsToBipartite G n).Nonempty,
-    BddAbove (Erdos74.SimpleGraph.subgraphEdgeDistsToBipartite G n)]
-  by all_goals try wd_conds]
+-- port: `BddAbove` (`subgraphEdgeDistsToBipartite_bddAbove`) is proved instead of being a
+-- condition.
+@[well_defined if [(Erdos74.SimpleGraph.subgraphEdgeDistsToBipartite G n).Nonempty]
+  by all_goals first
+    | wd_conds
+    | exact SimpleGraph.subgraphEdgeDistsToBipartite_bddAbove G n]
 noncomputable def SimpleGraph.maxSubgraphEdgeDistToBipartite
     (G : SimpleGraph V) (n : ℕ) : ℕ := sSup <| SimpleGraph.subgraphEdgeDistsToBipartite G n
 
@@ -155,7 +170,16 @@ theorem erdos_74 : answer(False) ↔ ∀ f : ℕ → ℕ, Tendsto f atTop atTop 
   sorry
 
 #well_defined_obligations erdos_74
-attribute [well_defined] erdos_74
+attribute [well_defined by
+  -- `χ(G) = ⊤` makes `V` infinite, so it has an induced subgraph on `n` vertices.
+  have : Infinite V := by
+    by_contra hfin
+    rw [not_infinite_iff_finite] at hfin
+    have := Fintype.ofFinite V
+    exact G.chromaticNumber_ne_top_iff_exists.2 ⟨_, G.colorable_of_fintype⟩ ‹_›
+  obtain ⟨s, hs⟩ := Infinite.exists_subset_card_eq V n
+  exact ⟨_, (⊤ : G.Subgraph).induce s, by simp [hs], s.finite_toSet, rfl⟩
+  ] erdos_74
 
 /--
 Is there a graph of infinite chromatic number such that every finite subgraph on $n$
@@ -167,11 +191,19 @@ theorem erdos_74.variants.sqrt : answer(sorry) ↔
     ∀ n, G.maxSubgraphEdgeDistToBipartite n ≤ (n : ℝ).sqrt := by
   sorry
 
--- junk, benign: `A.verts.ncard` is checked before the guard `A.verts.Finite` that follows it. The
--- other conditions hold: `E ⊆ A.edgeSet` is finite, deleting all edges is bipartite, `χ(G) = ⊤`
--- makes `V` infinite (so `n`-vertex subgraphs exist), and these have `≤ n²` edges (bounded).
+-- port: the junk of `subgraphEdgeDistsToBipartite` is reported at its definition (old: `junk,
+-- benign` here: `A.verts.ncard` before the guard `A.verts.Finite`).
 #well_defined_obligations erdos_74.variants.sqrt
-attribute [well_defined] erdos_74.variants.sqrt
+attribute [well_defined by
+  -- `χ(G) = ⊤` makes `V` infinite, so it has an induced subgraph on `n` vertices.
+  have : Infinite V := by
+    by_contra hfin
+    rw [not_infinite_iff_finite] at hfin
+    have := Fintype.ofFinite V
+    exact G.chromaticNumber_ne_top_iff_exists.2 ⟨_, G.colorable_of_fintype⟩ ‹_›
+  obtain ⟨s, hs⟩ := Infinite.exists_subset_card_eq V n
+  exact ⟨_, (⊤ : G.Subgraph).induce s, by simp [hs], s.finite_toSet, rfl⟩
+  ] erdos_74.variants.sqrt
 
 -- TODO(firsching): add the remaining statements/comments
 

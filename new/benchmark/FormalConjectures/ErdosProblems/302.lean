@@ -60,8 +60,15 @@ def NoUnitFractionTriple (A : Finset ℕ) : Prop :=
 $f N$ is the size of the largest $A ⊆ \{1, …, N\}$ containing no solution to
 $\frac{1}{a} = \frac{1}{b} + \frac{1}{c}$ with distinct $a, b, c ∈ A$.
 -/
-@[well_defined if [∀ (k : ℕ), ∀ A ⊆ Icc (1 : ℕ) N, well_defined% (Erdos302.NoUnitFractionTriple A)]
-  by all_goals try wd_conds]
+-- port: the dumped condition (the elements of `A ⊆ [1, N]` are nonzero) is proved.
+@[well_defined by
+  all_goals
+    intro a ha b hb c hc _ _ _
+    have := Finset.mem_Icc.1 (h ha)
+    have := Finset.mem_Icc.1 (h hb)
+    have := Finset.mem_Icc.1 (h hc)
+    norm_cast
+    omega]
 def IsMaxNoTripleCard (N m : ℕ) : Prop :=
   IsGreatest {k | ∃ A ⊆ Finset.Icc 1 N, NoUnitFractionTriple A ∧ A.card = k} m
 

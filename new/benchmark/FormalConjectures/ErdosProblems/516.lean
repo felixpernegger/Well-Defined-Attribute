@@ -49,15 +49,14 @@ def OfFiniteOrder {E F: Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [NormedAddCommGroup F] [NormedSpace ℂ F] (f : E → F) : Prop :=
   Differentiable ℂ f ∧ ∃ c ≥ 0, ∃ a ≥ 0, ∀ z, ‖f z‖ ≤ c * rexp (‖z‖ ^ a)
 
-@[well_defined if [∀ (z : { z : ℂ // ‖z‖ = r }) (z : ℂ), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) z,
-    ∀ (z : { z : ℂ // ‖z‖ = r }), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (f (↑z : ℂ)),
-    Nonempty { z : ℂ // ‖z‖ = r },
+-- port: dropped the dumped conditions `0 ≤ normSq _` (always true, proved below).
+@[well_defined if [Nonempty { z : ℂ // ‖z‖ = r },
     BddBelow (α := ℝ) (range fun (z : { z : ℂ // ‖z‖ = r }) ↦ ‖f (↑z : ℂ)‖),
     (0 : ℝ) < ⨅ (z : { z : ℂ // ‖z‖ = r }), ‖f (↑z : ℂ)‖,
     BddAbove (α := ℝ) (range fun (z : { z : ℂ // ‖z‖ = r }) ↦ ‖f (↑z : ℂ)‖),
     (0 : ℝ) < ⨆ (z : { z : ℂ // ‖z‖ = r }), ‖f (↑z : ℂ)‖,
     log (⨆ (z : { z : ℂ // ‖z‖ = r }), ‖f (↑z : ℂ)‖) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+  by all_goals try first | wd_conds | exact Complex.normSq_nonneg _]
 noncomputable def ratio (r : ℝ) (f : ℂ → ℂ) : ℝ :=
   (⨅ z : {z : ℂ // ‖z‖ = r}, ‖f z‖).log / (⨆ z : {z : ℂ // ‖z‖ = r}, ‖f z‖).log
 

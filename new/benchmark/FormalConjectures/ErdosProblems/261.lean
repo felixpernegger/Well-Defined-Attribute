@@ -47,25 +47,24 @@ namespace Erdos261
 /-- A natural number $n$ is said to have property `Erdos261Prop` if there exist $t \ge 2$
 pairwise distinct positive integers $a_1, \ldots, a_t$ such that
 $n / 2^n = \sum_{1 \le k \le t} a_k / 2^{a_k}$. -/
-@[well_defined if [∀ t ≥ (2 : ℕ), ∀ (a : Fin t → ℕ), Function.Injective a → (1 : Fin t → ℕ) ≤ a → (2 : ℚ) ^ n ≠ (0 : ℚ)]
-  by all_goals try wd_conds]
+-- port: the dumped condition `2 ^ n ≠ 0` (under the binders of the body) dropped: it is true.
+@[well_defined by
+  all_goals try first
+    | exact pow_ne_zero _ two_ne_zero
+    | exact fun _ _ => pow_ne_zero _ two_ne_zero]
 def Erdos261Prop (n : ℕ) : Prop := ∃ᵉ (t ≥ 2) (a : Fin t → ℕ), a.Injective ∧
   (1 ≤ a) ∧ n / (2 ^ n : ℚ) = ∑ k, (a k) / (2 ^ (a k) : ℚ)
 
 /-- A canonical infinite representation of a rational number $x$ by positive integers. The
 denominators are strictly increasing so that reorderings are not counted as different
 representations. -/
-@[well_defined]
+@[well_defined by all_goals try exact pow_ne_zero _ two_ne_zero]
 def Erdos261InfiniteRepresentation (x : ℚ) (a : ℕ → ℕ) : Prop :=
   StrictMono a ∧ (1 ≤ a) ∧ Summable (fun k => (a k) / (2 ^ (a k) : ℚ)) ∧
     x = ∑' k, (a k) / (2 ^ (a k) : ℚ)
 
--- `2 ^ a k ≠ 0`, and the `tsum` is guarded by the `Summable` conjunct.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (x : ℚ) (a : ℕ → ℕ) : Erdos261InfiniteRepresentation x a if [] := by
--- |   intro x a; wd_unfold; simp only [iff_true]
--- |   exact ⟨fun _ _ _ => pow_ne_zero _ two_ne_zero, fun _ _ _ _ => pow_ne_zero _ two_ne_zero,
--- |     fun _ _ h => h⟩
+-- port: the proof of old's `well_defined_iff … if []` (`2 ^ a k ≠ 0`; the `tsum` is guarded by
+-- the `Summable` conjunct) moved into the attribute.
 
 /-- For every positive integer $m$, if $n = 2^{m+1} - m - 2$, then
 $$\frac{n}{2^n} = \sum_{n < k \le n + m} \frac{k}{2^k}.$$
@@ -96,8 +95,6 @@ theorem erdos_261.variants.borwein_loring_property (m : ℕ) (hm : 2 ≤ m) :
 
 #well_defined_obligations erdos_261.variants.borwein_loring_property
 attribute [well_defined by
-  all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals
     have := Nat.lt_two_pow_self (n := m)
     rw [pow_succ]
@@ -114,10 +111,7 @@ theorem erdos_261.parts.i : answer(True) ↔ {n : ℕ | 0 < n ∧ Erdos261Prop n
   sorry
 
 #well_defined_obligations erdos_261.parts.i
-attribute [well_defined by
-  all_goals wd_split
-  all_goals wd_arith
-  ] erdos_261.parts.i
+attribute [well_defined] erdos_261.parts.i
 
 /-- Tengely, Ulas, and Zygadlo [TUZ20] verified that every positive integer $n \le 10000$ has
 the required property. -/
@@ -127,10 +121,7 @@ theorem erdos_261.variants.le_10000 {n : ℕ} (hn_pos : 0 < n) (hn : n ≤ 10000
   sorry
 
 #well_defined_obligations erdos_261.variants.le_10000
-attribute [well_defined by
-  all_goals wd_split
-  all_goals wd_arith
-  ] erdos_261.variants.le_10000
+attribute [well_defined] erdos_261.variants.le_10000
 
 /-- Do all positive integers $n$ have the required property? -/
 @[category research open, AMS 11]
@@ -138,10 +129,7 @@ theorem erdos_261.parts.ii : answer(sorry) ↔ ∀ n > 0, Erdos261Prop n := by
   sorry
 
 #well_defined_obligations erdos_261.parts.ii
-attribute [well_defined by
-  all_goals wd_split
-  all_goals wd_arith
-  ] erdos_261.parts.ii
+attribute [well_defined] erdos_261.parts.ii
 
 /-- Is there a rational number $x$ such that
 $$x = \sum_{k=1}^{\infty} \frac{a_k}{2^{a_k}}$$

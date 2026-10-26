@@ -50,9 +50,12 @@ def Overlap (A B : Finset ℤ) (k : ℤ) : ℕ := ((A.product B).filter <| fun (
 The maximum overlap for a given pair of sets $A$ and $B$,
 taken over all possible integer differences $k$.
 -/
-@[well_defined if [∀ (k : ℤ), well_defined% (Erdos36.Overlap A B k),
-    BddAbove (Set.range (Erdos36.Overlap A B))]
-  by all_goals try wd_conds]
+-- port: the dumped conditions (`well_defined%` of the total `Overlap`, and `BddAbove` of its
+-- range) dropped: the range is bounded by `(A ×ˢ B).card`, proved here (and `Nonempty ℤ`).
+@[well_defined by
+  all_goals try first
+    | infer_instance
+    | exact ⟨(A.product B).card, by rintro _ ⟨k, rfl⟩; exact Finset.card_filter_le _ _⟩]
 noncomputable def MaxOverlap (A B : Finset ℤ) : ℕ := iSup <| Overlap A B
 
 /--
@@ -61,10 +64,14 @@ such that both have the same cardinality $n$.
 Define $M(n)$ to be the minimum `MaxOverlap` that can be achieved,
 ranging over all such partitions $(A, B)$.
 -/
-@[well_defined if [∀ (x : ℕ) (A B : Finset ℤ), Disjoint A B → A ∪ B = Finset.Icc (1 : ℤ) ((2 : ℤ) * (↑n : ℤ)) → A.card = B.card → well_defined% (Erdos36.MaxOverlap A B),
-    Set.Nonempty (α := ℕ) {x : ℕ | ∃ (A : Finset ℤ) (B : Finset ℤ) (_ : Disjoint A B) (_ : A ∪ B = Finset.Icc (1 : ℤ) ((2 : ℤ) * (↑n : ℤ))) (_ : A.card = B.card), Erdos36.MaxOverlap A B = x},
-    BddBelow (α := ℕ) {x : ℕ | ∃ (A : Finset ℤ) (B : Finset ℤ) (_ : Disjoint A B) (_ : A ∪ B = Finset.Icc (1 : ℤ) ((2 : ℤ) * (↑n : ℤ))) (_ : A.card = B.card), Erdos36.MaxOverlap A B = x}]
-  by all_goals try wd_conds]
+-- port: the dumped conditions (`MaxOverlap` well defined, nonemptiness and `BddBelow` of the set)
+-- dropped: they hold for every `n` and are proved here (`A = [1, n]`, `B = (n, 2n]`).
+@[well_defined by
+  all_goals try first
+    | exact OrderBot.bddBelow _
+    | exact ⟨_, Finset.Icc 1 (n : ℤ), Finset.Ioc (n : ℤ) (2 * n),
+        Finset.disjoint_left.2 fun x hx hy => by simp at hx hy; omega,
+        by ext x; simp; omega, by simp; omega, rfl⟩]
 noncomputable def M (n : ℕ) : ℕ :=
   sInf {MaxOverlap A B | (A : Finset ℤ) (B : Finset ℤ)
     (_disjoint : Disjoint A B)

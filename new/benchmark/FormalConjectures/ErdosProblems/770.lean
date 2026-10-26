@@ -43,10 +43,14 @@ open Set ENat Filter
 namespace Erdos770
 
 
+-- junk, benign: `m.toNat` is junk at `m = ⊤`, but `⊤` is never in the set defining `h n` (the
+-- `gcd` over `Icc 2 0 = ∅` is `0 ≠ 1`) (old: reported at every statement using `h`).
+-- port: the dumped condition `1 ≤ x ^ n` for `x ∈ Icc 2 m.toNat` dropped: it is true (`x ≥ 2`),
+-- proved here.
 /-- Let $h n$ be the minimal number such that $2 ^ n - 1, \dots, h(n) ^ n - 1$
 are collectively coprime. -/
-@[well_defined if [∀ (m : ℕ∞), (2 : ℕ∞) < m → ∀ x ∈ Finset.Icc (2 : ℕ) m.toNat, (1 : ℕ) ≤ x ^ n]
-  by all_goals try wd_conds]
+@[well_defined by
+  all_goals try (intro x hx; apply Nat.one_le_pow; simp at hx; omega)]
 noncomputable def h (n : ℕ) : ℕ∞ := sInf {m | 2 < m ∧
   ((Finset.Icc 2 m.toNat).image fun i => (i ^ n - 1)).gcd id = 1}
 
@@ -55,8 +59,8 @@ noncomputable def h (n : ℕ) : ℕ∞ := sInf {m | 2 < m ∧
 theorem Nat.Prime.h_eq_add_one {n : ℕ} (hn : 2 < n) : h n = n + 1 ↔ (n + 1).Prime := by
   sorry
 
--- junk, benign: as `erdos_770.variants.odd_h_unbounded`, `m.toNat` is junk at `m = ⊤`, but `⊤` is
--- never in the set defining `h n` (the `gcd` over `Icc 2 0 = ∅` is `0 ≠ 1`).
+-- port: passes in new; old: `junk, benign` through `h`, whose junk is now reported (and triaged)
+-- at `h` itself.
 #well_defined_obligations Nat.Prime.h_eq_add_one
 attribute [well_defined] Nat.Prime.h_eq_add_one
 
@@ -66,9 +70,8 @@ This is described as 'easy to see' in [Er74b]. -/
 theorem erdos_770.variants.odd_h_unbounded : Unbounded (· ≤ ·) (ENat.toNat '' (h '' Odd)):= by
   sorry
 
--- junk, benign: in `h n = sInf {m : ℕ∞ | 2 < m ∧ …}`, `m.toNat` is junk at `m = ⊤`, but there the
--- `gcd` over `Icc 2 0 = ∅` is `0 ≠ 1`, so `⊤` is never in the set. `ENat.toNat (h n)` is junk `0`
--- for `h n = ⊤`, which does not change whether the image is unbounded.
+-- junk, benign: `ENat.toNat (h n)` is junk `0` for `h n = ⊤`, which does not change whether the
+-- image is unbounded. (port: the junk of `m.toNat` inside `h` is reported at `h`.)
 #well_defined_obligations erdos_770.variants.odd_h_unbounded
 attribute [well_defined] erdos_770.variants.odd_h_unbounded
 
@@ -78,6 +81,8 @@ attribute [well_defined] erdos_770.variants.odd_h_unbounded
 theorem erdos_770.parts.i : answer(sorry) ↔ ∀ p : ℕ, p.Prime → ∃ a, HasDensity {n | h n = p} a := by
   sorry
 
+-- port: passes in new; old failed (untriaged, asymptotic) only through the junk of `h`, now
+-- reported at `h` itself.
 #well_defined_obligations erdos_770.parts.i
 attribute [well_defined] erdos_770.parts.i
 
@@ -86,6 +91,8 @@ attribute [well_defined] erdos_770.parts.i
 theorem erdos_770.parts.ii : answer(sorry) ↔ liminf h atTop = ⊤ := by
   sorry
 
+-- port: passes in new; old failed (untriaged, asymptotic) only through the junk of `h`, now
+-- reported at `h` itself.
 #well_defined_obligations erdos_770.parts.ii
 attribute [well_defined] erdos_770.parts.ii
 
@@ -98,7 +105,7 @@ theorem erdos_770.parts.iii : answer(sorry) ↔ ∀ ε > 0, ∀ᶠ n in atTop,
   sorry
 
 -- junk, benign: `sSup {m | m.Prime ∧ m - 1 ∣ n}` is unbounded (junk) only at `n = 0`, excluded by
--- `∀ᶠ n in atTop`; `h n` as `erdos_770.variants.odd_h_unbounded`.
+-- `∀ᶠ n in atTop`. (port: the junk of `h n` is reported at `h`.)
 #well_defined_obligations erdos_770.parts.iii
 attribute [well_defined] erdos_770.parts.iii
 
@@ -107,7 +114,8 @@ attribute [well_defined] erdos_770.parts.iii
 theorem erdos_770.variants.three : {n | h n = 3}.Infinite := by
   sorry
 
--- junk, benign: as `erdos_770.variants.odd_h_unbounded`, `⊤` is never in the set defining `h n`.
+-- port: passes in new; old: `junk, benign` through `h`, whose junk is now reported (and triaged)
+-- at `h` itself.
 #well_defined_obligations erdos_770.variants.three
 attribute [well_defined] erdos_770.variants.three
 

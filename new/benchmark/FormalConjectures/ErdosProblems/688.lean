@@ -43,16 +43,20 @@ Define $\epsilon_n$ to be maximal such that there exists some choice of congruen
 for all primes $n^{\epsilon_n} < p \leq n$ such that every integer in $[1,n]$ satisfies at least
 one of the congruences $\equiv a_p \pmod p$.
 -/
-@[well_defined if [∀ (a : ℕ → ℕ) (m : ℕ), (1 : ℕ) ≤ m → m ≤ n → ∀ (p : ℕ), Nat.Prime p → (0 : ℝ) ≤ (↑n : ℝ),
-    ∀ (a : ℕ → ℕ) (m : ℕ), (1 : ℕ) ≤ m → m ≤ n → ∀ (p : ℕ), Nat.Prime p → (↑n : ℝ) = (0 : ℝ) → (0 : ℝ) ≤ ε]
-  by all_goals try wd_conds]
+-- port: dropped the dumped conditions `0 ≤ (n : ℝ)` and `(n : ℝ) = 0 → 0 ≤ ε` (of `n ^ ε`): true
+-- under the guard `1 ≤ m ≤ n`, proved below.
+@[well_defined by
+  all_goals try first
+    | positivity
+    | (intro h
+       have : n = 0 := by exact_mod_cast h
+       omega)]
 def Erdos688Prop (n : ℕ) (ε : ℝ) : Prop :=
   ∃ (a : ℕ → ℕ), ∀ (m : ℕ), 1 ≤ m → m ≤ n →
     ∃ (p : ℕ), p.Prime ∧ (n : ℝ)^ε < p ∧ p ≤ n ∧
       a p ≡ m [MOD p]
 
-@[well_defined if [∀ (ε : ℝ), well_defined% (Erdos688.Erdos688Prop n ε),
-    Set.Nonempty (α := ℝ) {ε : ℝ | Erdos688.Erdos688Prop n ε},
+@[well_defined if [Set.Nonempty (α := ℝ) {ε : ℝ | Erdos688.Erdos688Prop n ε},
     BddAbove (α := ℝ) {ε : ℝ | Erdos688.Erdos688Prop n ε}]
   by all_goals try wd_conds]
 noncomputable def epsilonFunction (n : ℕ) : ℝ := sSup {ε : ℝ | Erdos688Prop n ε}

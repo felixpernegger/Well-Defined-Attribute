@@ -43,6 +43,10 @@ namespace Erdos1203
 If $\omega(n)$ counts the number of distinct prime divisors of $n$ then let
 $F(n)=\max_k \omega(n+k)\frac{\log\log k}{\log k}.$
 -/
+-- junk, benign: `log k` and `log (log k)` at `k = 0, 1` inside `⨆ k`: the terms are junk `0` there,
+-- while (for `n ≥ 1`, which the condition `n + k ≠ 0` requires) some `k ≥ 3` with `n + k` prime
+-- gives a positive term, so the supremum is unchanged (old: the statements using `F` are
+-- asymptotic and untriaged).
 @[well_defined if [∀ (k : ℕ), n + k ≠ (0 : ℕ),
     BddAbove (α := ℝ) (Set.range fun (k : ℕ) ↦ (↑((ω : ℕ → ℕ) (n + k)) : ℝ) * (log (log (↑k : ℝ)) / log (↑k : ℝ)))]
   by all_goals try wd_conds]

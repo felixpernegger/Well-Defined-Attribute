@@ -78,7 +78,8 @@ def IsBehrend {ι : Type*} (A : ι → ℕ) : Prop := (MultiplesOf A).HasDensity
 
 /-- A sequence of naturals $(a_i)$ is _weakly Behrend_ with respect to $\varepsilon \in \mathbb{R}$
 if at least $1 - \varepsilon$ density of all numbers are a multiple of $A$. -/
-@[well_defined]
+-- port: the obligations of `lowerDensity` (relative to `univ`) are proved; old reported none.
+@[well_defined by all_goals try first | infer_instance | wd_erdos]
 def IsWeaklyBehrend {ι : Type*} (A : ι → ℕ) (ε : ℝ) : Prop := 1 - ε ≤ (MultiplesOf A).lowerDensity
 
 @[category test, AMS 11]

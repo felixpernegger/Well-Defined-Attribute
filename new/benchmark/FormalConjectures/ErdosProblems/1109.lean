@@ -51,18 +51,15 @@ namespace Erdos1109
 `f N` is the largest size of a subset `A ⊆ {1, ..., N}` such that every element
 of `A + A` is squarefree.
 -/
-@[well_defined]
+-- port: the proof of old's `well_defined_iff (N : ℕ) : f N if []` (`A = ∅` is a candidate and the
+-- sizes are at most `N`).
+@[well_defined by
+  all_goals first
+    | exact ⟨0, ∅, Finset.empty_subset _, by simp, rfl⟩
+    | exact ⟨N, by rintro k ⟨A, hA, -, rfl⟩; simpa using Finset.card_le_card hA⟩]
 noncomputable def f (N : ℕ) : ℕ :=
   sSup {k : ℕ | ∃ A : Finset ℕ,
     A ⊆ Finset.Icc 1 N ∧ (∀ n ∈ A + A, Squarefree n) ∧ A.card = k}
-
--- `A = ∅` is a candidate and the sizes are at most `N`.
--- port: old `well_defined_iff` (its conditions are those of the definition above now; the proof may help to prove them):
--- | well_defined_iff (N : ℕ) : f N if [] := by
--- |   intro N; wd_unfold; simp only [iff_true]
--- |   refine ⟨⟨0, ∅, Finset.empty_subset _, by simp, rfl⟩, ⟨N, ?_⟩⟩
--- |   rintro k ⟨A, hA, -, rfl⟩
--- |   simpa using Finset.card_le_card hA
 
 /--
 Let $f(N)$ be the size of the largest subset $A\subseteq \{1,\ldots,N\}$ such that

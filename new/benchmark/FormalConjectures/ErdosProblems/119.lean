@@ -70,11 +70,19 @@ noncomputable def p (z : ℕ → ℂ) (n : ℕ) : ℂ → ℂ :=
     fun w => ∏ i ∈ range n, (w - z i)
 
 /-- Let $M_n = \max_{|z| = 1} |p_n(z)|$. -/
-@[well_defined if [∀ (x : ℝ) (w : ℂ), ‖w‖ = (1 : ℝ) → well_defined% (Erdos119.p z n w),
-    ∀ (x : ℝ) (w : ℂ), ‖w‖ = (1 : ℝ) → (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (Erdos119.p z n w),
-    Set.Nonempty (α := ℝ) {x : ℝ | ∃ (w : ℂ) (_ : ‖w‖ = (1 : ℝ)), ‖Erdos119.p z n w‖ = x},
-    BddAbove (α := ℝ) {x : ℝ | ∃ (w : ℂ) (_ : ‖w‖ = (1 : ℝ)), ‖Erdos119.p z n w‖ = x}]
-  by all_goals try wd_conds]
+-- port: the dumped conditions (`0 ≤ normSq`, `Nonempty` at `w = 1`, `BddAbove` by
+-- `∏ (1 + ‖z i‖)`) hold for every `z` and `n`; they are proved instead (the bound is the proof of
+-- old's `erdos_119.parts.ii`).
+@[well_defined by
+  all_goals first
+    | exact Complex.normSq_nonneg _
+    | exact ⟨_, 1, by simp, rfl⟩
+    | (refine ⟨∏ i ∈ Finset.range n, (1 + ‖z i‖), ?_⟩
+       rintro _ ⟨w, hw, rfl⟩
+       calc ‖p z n w‖ ≤ ∏ i ∈ Finset.range n, ‖w - z i‖ := Finset.norm_prod_le _ _
+         _ ≤ ∏ i ∈ Finset.range n, (1 + ‖z i‖) :=
+             Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)
+               (fun i _ => (norm_sub_le _ _).trans (by rw [hw])))]
 noncomputable def M (z : ℕ → ℂ) (n : ℕ) : ℝ :=
     sSup { (‖p z n w‖) | (w : ℂ) (_ : ‖w‖ = 1) }
 
@@ -93,7 +101,7 @@ theorem erdos_119.parts.i :
   sorry
 
 #well_defined_obligations erdos_119.parts.i
-attribute [well_defined] erdos_119.parts.i
+attribute [well_defined by all_goals wd_lt_tactics] erdos_119.parts.i
 
 /--
 Is it true that there exists $c > 0$ such that for infinitely many $n$ we have $M_n > n^c$?
@@ -108,18 +116,8 @@ theorem erdos_119.parts.ii :
   sorry
 
 #well_defined_obligations erdos_119.parts.ii
-attribute [well_defined by
-  all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
-  · exact ⟨_, 1, by simp, rfl⟩
-  · refine ⟨2 ^ n, ?_⟩
-    rintro _ ⟨w, hw, rfl⟩
-    calc ‖p z n w‖ ≤ ∏ i ∈ Finset.range n, ‖w - z i‖ := Finset.norm_prod_le _ _
-      _ ≤ ∏ i ∈ Finset.range n, (2 : ℝ) :=
-          Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)
-            (fun i _ => (norm_sub_le _ _).trans (by rw [hw, hz]; norm_num))
-      _ = 2 ^ n := by simp
-  ] erdos_119.parts.ii
+-- port: `Nonempty` and `BddAbove` are proved at the definition of `M` now.
+attribute [well_defined by all_goals wd_lt_tactics] erdos_119.parts.ii
 
 /--
 Is it true that there exists $c > 0$ such that, for all large $n$, $\sum_{k \leq n} M_k > n^{1 + c}$?
@@ -136,6 +134,6 @@ theorem erdos_119.parts.iii :
   sorry
 
 #well_defined_obligations erdos_119.parts.iii
-attribute [well_defined] erdos_119.parts.iii
+attribute [well_defined by all_goals wd_lt_tactics] erdos_119.parts.iii
 
 end Erdos119

@@ -39,8 +39,10 @@ open Filter
 open scoped Topology
 
 /-- Let $s_1 < s_2 < \cdots$ be the sequence of squarefree numbers. -/
-@[well_defined if [(↑n : ℕ∞) < Set.encard (α := ℕ) (Set.ofPred Squarefree)]
-  by all_goals try wd_conds]
+-- port: the dumped condition `n < encard` holds (infinitely many squarefree numbers); proved.
+@[well_defined by
+  rw [Set.Infinite.encard_eq Nat.squarefree_infinite]
+  exact ENat.natCast_lt_top _]
 noncomputable abbrev s (n : ℕ) : ℕ := Nat.nth Squarefree n
 
 /-- Let $A(x)$ denote the set of indices $n$ for which $s_n \leq x$. -/

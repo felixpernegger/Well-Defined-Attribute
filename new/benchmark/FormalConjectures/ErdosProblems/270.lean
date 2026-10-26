@@ -112,9 +112,11 @@ theorem erdos_270.variants.linear : answer(sorry) ↔ Irrational (series id) := 
 attribute [well_defined by
   all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
-  · exact Finset.prod_ne_zero_iff.mpr fun i hi => by
-      simp only [Finset.mem_Icc] at hi
-      exact_mod_cast (by omega : i ≠ 0)
+  -- port: the product obligation comes twice now.
+  all_goals try
+    refine Finset.prod_ne_zero_iff.mpr fun i hi => ?_
+    simp only [Finset.mem_Icc] at hi
+    exact_mod_cast (by omega : i ≠ 0)
   -- sorry: the product has `n + 1` factors `≥ 2`, so the terms are at most `1 / 2 ^ (n + 1)`.
   · sorry
   ] erdos_270.variants.linear

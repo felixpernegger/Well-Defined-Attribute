@@ -58,7 +58,13 @@ attribute [well_defined] u
 /-- The Vardi constant $c_0=\lim u_n^{1/2^n}=1.264085\cdots$. With the `0`-indexing of `u`, the
 $n$-th term $u_n^{1/2^n}$ of the defining sequence is `(u i : ℝ) ^ ((1 / 2 : ℝ) ^ (i + 1))` at
 `i = n - 1`. -/
-@[well_defined]
+@[well_defined by
+  all_goals try first
+    | infer_instance
+    | (intros; positivity)
+    -- sorry: `u i ^ (1 / 2 ^ (i + 1))` converges (to Vardi's constant `1.264…`): it is
+    -- eventually monotone and bounded, as `u (i + 1) = u i * (u i + 1)`.
+    | (show ∃ _, _; sorry)]
 noncomputable def c₀ : ℝ := limUnder atTop fun i => (u i : ℝ) ^ ((1 / 2 : ℝ) ^ (i + 1))
 
 /--

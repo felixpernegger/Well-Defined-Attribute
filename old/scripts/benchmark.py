@@ -736,18 +736,19 @@ def triage_comment(lines, i):
     if k >= 0 and lines[k].startswith("@[") and "\n".join(lines[k:j + 1]).count("[") \
             == "\n".join(lines[k:j + 1]).count("]"):
         j = k - 1
-    if j >= 0 and lines[j].rstrip().endswith("-/"):  # a docstring: skip it
-        while j >= 0 and not lines[j].lstrip().startswith("/--"):
-            j -= 1
+    # The bucket may be anywhere in the block of comments (`-- ported: …`), a docstring and
+    # `open … in` lines above the declaration.
+    while j >= 0:
+        line = lines[j]
+        if line.rstrip().endswith("-/") and not line.startswith("--"):  # a docstring: skip it
+            while j >= 0 and not lines[j].lstrip().startswith("/--"):
+                j -= 1
+        elif line.startswith("--"):
+            if m := BUCKET_RE.match(line):
+                return m.group(1)
+        elif not re.match(r"(open|set_option) .* in$", line.rstrip()):
+            return None
         j -= 1
-    k = j
-    while k >= 0 and lines[k].startswith("--"):
-        k -= 1
-    # The bucket may follow other comments (`-- ported: …`) in the same block.
-    for line in lines[k + 1:j + 1]:
-        m = BUCKET_RE.match(line)
-        if m:
-            return m.group(1)
     return None
 
 

@@ -62,12 +62,18 @@ noncomputable def minTriangleArea (S : Finset ℝ²) : ℝ :=
   sInf {abs (EuclideanGeometry.triangle_area (p 0) (p 1) (p 2)) |
     (p : Fin 3 → ℝ²) (_ : Function.Injective p) (_ : ∀ i, p i ∈ S)}
 
+-- junk, benign: `minTriangleArea S` is junk (`sInf ∅ = 0`) for `#S < 3`, but the image only
+-- applies it to non-collinear `S`, which have at least `3` points; the checker does not see the
+-- membership guard of `''` (old verdict of `erdos_507.lower`, `erdos_507.upper`: junk only at single
+-- values, invisible to `=o[atTop]` and `≪`). `BddBelow` (areas are `≥ 0`) is proved.
 /--
 $\alpha(n)$ is the supremum of `minTriangleArea S` over all sets `S` of $n$ points in the unit disk.
 -/
 @[well_defined if [(Erdos507.minTriangleArea '' {S : Finset (ℝ^(2 : ℕ)) | S.card = n ∧ (↑S : Set (ℝ^(2 : ℕ))) ⊆ Metric.closedBall (0 : ℝ^(2 : ℕ)) (1 : ℝ) ∧ ¬Collinear ℝ (↑S : Set (ℝ^(2 : ℕ)))}).Nonempty,
     BddAbove (Erdos507.minTriangleArea '' {S : Finset (ℝ^(2 : ℕ)) | S.card = n ∧ (↑S : Set (ℝ^(2 : ℕ))) ⊆ Metric.closedBall (0 : ℝ^(2 : ℕ)) (1 : ℝ) ∧ ¬Collinear ℝ (↑S : Set (ℝ^(2 : ℕ)))})]
-  by all_goals try wd_conds]
+  by all_goals try first
+    | wd_conds
+    | exact ⟨0, by rintro _ ⟨p, -, -, rfl⟩; exact abs_nonneg _⟩]
 noncomputable def α (n : ℕ) : ℝ :=
   sSup (minTriangleArea '' { S : Finset ℝ² |
     S.card = n ∧ ↑S ⊆ Metric.closedBall (0 : ℝ²) 1 ∧ ¬ Collinear ℝ (S : Set ℝ²) })

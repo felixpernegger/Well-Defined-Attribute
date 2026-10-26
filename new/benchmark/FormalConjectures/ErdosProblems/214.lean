@@ -60,9 +60,13 @@ def HasRedCopies (n : ℕ) : Prop :=
   ∀ S : Set ℝ², UnitDistanceAvoiding S → ∀ K : Fin n → ℝ², Function.Injective K →
     ∃ p : Fin n → ℝ², (∀ i, p i ∈ Sᶜ) ∧ (p ≅ K)
 
+-- junk, self-refuting: `k = sSup {n | HasRedCopies n}` is junk `0` if the set is unbounded, and
+-- then `3 ≤ k` (`erdos_214.variants.egmrss`) and `4 ≤ k` (`erdos_214.variants.bounds`) fail; so junk
+-- cannot make a statement true. (It is bounded by [EGMRSS75]; nonemptiness is proved.)
 /-- The largest integer `k` such that any unit-distance-avoiding colouring contains a congruent
 red copy of every set of `k` points. -/
-@[well_defined]
+@[well_defined by
+  all_goals try exact ⟨0, fun _ _ K _ => ⟨K, fun i => i.elim0, Congruent.refl K⟩⟩]
 noncomputable def k : ℕ := sSup {n | HasRedCopies n}
 
 /--

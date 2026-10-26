@@ -68,8 +68,14 @@ namespace Erdos252
 
 
 /-- The series `∑ σ k n / n!`. -/
-@[well_defined if [Summable (α := ℝ) fun (n : ℕ) ↦ HDiv.hDiv (α := ℝ) (↑((σ k : ℕ → ℕ) n) : ℝ) (↑n ! : ℝ)]
-  by all_goals try wd_conds]
+-- junk, benign: `σ k 0 = 0` is junk, so the `n = 0` term is `0 / 0! = 0`, while the informal sum
+-- starts at `n = 1` (old verdict of `erdos_252` and its variants).
+-- port: dropped the dumped condition `Summable fun n ↦ σ k n / n!`, true for every `k`.
+@[well_defined by
+  all_goals try first
+    | positivity
+    -- sorry: the series converges for every `k` (`σ k n ≤ n ^ (k + 1)` against `n!`).
+    | (show Summable _; sorry)]
 noncomputable def erdos_252_sum (k : ℕ) : ℝ := ∑' n, σ k n / (n ! : ℝ)
 
 /-- Erdős Problem 252: irrationality of the sum for a given $k$. -/

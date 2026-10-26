@@ -45,7 +45,12 @@ namespace Erdos757
 subset `B` determines at least five positive differences, there exists a Sidon subset `S`
 of size at least `c * A.ncard`. The difference condition is equivalent to
 `11 ≤ (B - B).ncard`. -/
-@[well_defined]
+-- port: the finiteness obligations of `ncard` (subsets of the finite `A`) moved here from the
+-- statements using `IsAdmissible`.
+@[well_defined by
+  all_goals first
+    | exact Set.Finite.subset (by assumption) (by assumption)
+    | (have hB := Set.Finite.subset (by assumption) (by assumption); exact hB.sub hB)]
 def IsAdmissible (c : ℝ) : Prop := ∀ {A : Set ℝ}, A.Finite → (∀ B ⊆ A,
   B.ncard = 4 → 11 ≤ (B - B).ncard) → ∃ S ⊆ A, IsSidon S ∧ c * A.ncard ≤ (S.ncard : ℝ)
 
@@ -57,10 +62,6 @@ theorem erdos_757 {A : Set ℝ} :
 
 #well_defined_obligations erdos_757
 attribute [well_defined by
-  all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
-  all_goals try exact Set.Finite.subset (by assumption) (by assumption)
-  all_goals try (have hB := Set.Finite.subset (by assumption) (by assumption); exact hB.sub hB)
   · exact ⟨0, fun _ _ => ⟨∅, Set.empty_subset _, fun _ h => h.elim, by simp⟩⟩
   · refine ⟨1, fun c hc => ?_⟩
     have hc' : IsAdmissible c := hc
@@ -79,10 +80,6 @@ theorem erdos_757.variants.lowerBound {A : Set ℝ} : 1 / (2 : ℝ) < sSup {c | 
 
 #well_defined_obligations erdos_757.variants.lowerBound
 attribute [well_defined by
-  all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
-  all_goals try exact Set.Finite.subset (by assumption) (by assumption)
-  all_goals try (have hB := Set.Finite.subset (by assumption) (by assumption); exact hB.sub hB)
   · exact ⟨0, fun _ _ => ⟨∅, Set.empty_subset _, fun _ h => h.elim, by simp⟩⟩
   · refine ⟨1, fun c hc => ?_⟩
     have hc' : IsAdmissible c := hc
@@ -101,10 +98,6 @@ theorem erdos_757.variants.upperBound {A : Set ℝ} : sSup {c | IsAdmissible c} 
 
 #well_defined_obligations erdos_757.variants.upperBound
 attribute [well_defined by
-  all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
-  all_goals try exact Set.Finite.subset (by assumption) (by assumption)
-  all_goals try (have hB := Set.Finite.subset (by assumption) (by assumption); exact hB.sub hB)
   · exact ⟨0, fun _ _ => ⟨∅, Set.empty_subset _, fun _ h => h.elim, by simp⟩⟩
   · refine ⟨1, fun c hc => ?_⟩
     have hc' : IsAdmissible c := hc

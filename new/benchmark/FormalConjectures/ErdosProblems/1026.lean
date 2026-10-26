@@ -68,6 +68,8 @@ The source reduces to positive sequences. With signed sequences the condition is
 error term: for $\varepsilon > |c|$ and $x_i = -i$ the right-hand side is positive while every
 subsequence sum is nonpositive, so no constant would be admissible.
 -/
+-- junk, benign: `(c - ε) / √n` is junk only at `n = 0`, inside `∀ᶠ n in atTop` (old: at
+-- `erdos_1026`, `erdos_1026.variants.upper_bound` and `erdos_1026.variants.lower_bound`).
 @[well_defined]
 def admissibleConstants : Set ℝ :=
   {c : ℝ | ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∀ x : Fin n → ℝ, Function.Injective x →
@@ -104,7 +106,8 @@ $c=1$.
 theorem erdos_1026 : IsGreatest admissibleConstants 1 := by
   sorry
 
--- junk, benign: `(c - ε) / √n` is junk only at `n = 0`, inside `∀ᶠ n in atTop`.
+-- port: the junk of `admissibleConstants` is reported at its definition (old: `junk, benign` here:
+-- `(c - ε) / √n` is junk only at `n = 0`, inside `∀ᶠ n in atTop`).
 #well_defined_obligations erdos_1026
 attribute [well_defined] erdos_1026
 
@@ -115,7 +118,8 @@ A construction of Cambie in the comments shows that $c\leq 1$.
 theorem erdos_1026.variants.upper_bound : 1 ∈ upperBounds admissibleConstants := by
   sorry
 
--- junk, benign: `(c - ε) / √n` is junk only at `n = 0`, inside `∀ᶠ n in atTop`.
+-- port: the junk of `admissibleConstants` is reported at its definition (old: `junk, benign` here:
+-- `(c - ε) / √n` is junk only at `n = 0`, inside `∀ᶠ n in atTop`).
 #well_defined_obligations erdos_1026.variants.upper_bound
 attribute [well_defined] erdos_1026.variants.upper_bound
 
@@ -127,7 +131,8 @@ $(\sqrt{2}+o(1))\sqrt{n}$ many monotonic subsequences, whence $c\geq 1/\sqrt{2}$
 theorem erdos_1026.variants.lower_bound : 1 / Real.sqrt 2 ∈ admissibleConstants := by
   sorry
 
--- junk, benign: `(c - ε) / √n` is junk only at `n = 0`, inside `∀ᶠ n in atTop`.
+-- port: the junk of `admissibleConstants` is reported at its definition (old: `junk, benign` here:
+-- `(c - ε) / √n` is junk only at `n = 0`, inside `∀ᶠ n in atTop`).
 #well_defined_obligations erdos_1026.variants.lower_bound
 attribute [well_defined] erdos_1026.variants.lower_bound
 

@@ -46,12 +46,15 @@ namespace Erdos153
 /-- Define $f(n)$ to be the minimum of
 $\frac{1}{t}\sum_{1\leq i<t}(s_{i+1}-s_i)^2$ as $A$ ranges over all Sidon sets of size $n$, where
 $A+A=\{s_1<\cdots<s_t\}$. -/
--- port: some conditions below did not re-elaborate in the old design; check them.
-@[well_defined if [∀ (A : (↑{A : Finset ℕ | #A = n ∧ IsSidon (↑A : Set ℕ)} : Type)) (x : (↑(Set.Ico (1 : ℕ) #((↑A : Finset ℕ) + (↑A : Finset ℕ))) : Type)), Membership.mem (γ := Finset (↑(Set.Ico (1 : ℕ) #((↑A : Finset ℕ) + (↑A : Finset ℕ))) : Type)) univ x → (1 : ℕ) ≤ (↑x : ℕ),
-    ∀ (A : (↑{A : Finset ℕ | #A = n ∧ IsSidon (↑A : Set ℕ)} : Type)), (↑(#((↑A : Finset ℕ) + (↑A : Finset ℕ))) : ℝ) ≠ (0 : ℝ),
-    Nonempty (↑{A : Finset ℕ | #A = n ∧ IsSidon (↑A : Set ℕ)} : Type),
-    BddBelow (α := ℝ) (Set.range fun (A : (↑{A : Finset ℕ | #A = n ∧ IsSidon (↑A : Set ℕ)} : Type)) ↦ have s : Fin #((↑A : Finset ℕ) + (↑A : Finset ℕ)) ≃o ↥((↑A : Finset ℕ) + (↑A : Finset ℕ)) := ((↑A : Finset ℕ) + (↑A : Finset ℕ)).orderIsoOfFin ⋯; HDiv.hDiv (α := ℝ) (∑ i : (↑(Set.Ico (1 : ℕ) #((↑A : Finset ℕ) + (↑A : Finset ℕ))) : Type), HSub.hSub (α := ℝ) (↑(↑((s : Fin #((↑A : Finset ℕ) + (↑A : Finset ℕ)) → ↥((↑A : Finset ℕ) + (↑A : Finset ℕ))) (⟨(↑i : ℕ), ⋯⟩ : Fin #((↑A : Finset ℕ) + (↑A : Finset ℕ)))) : ℕ) : ℝ) (↑(↑((s : Fin #((↑A : Finset ℕ) + (↑A : Finset ℕ)) → ↥((↑A : Finset ℕ) + (↑A : Finset ℕ))) (⟨(↑i : ℕ) - (1 : ℕ), ⋯⟩ : Fin #((↑A : Finset ℕ) + (↑A : Finset ℕ)))) : ℕ) : ℝ) ^ (2 : ℕ)) (↑(#((↑A : Finset ℕ) + (↑A : Finset ℕ))) : ℝ))]
-  by all_goals try wd_conds]
+-- port: the dumped conditions did not elaborate (elided proofs `⋯`); replaced by `n ≠ 0` (for
+-- `n = 0`, `A = ∅` and the division is by `#(∅ + ∅) = 0`) and the nonemptiness of the index
+-- type; `BddBelow` (the values are `≥ 0`) and the `Fin` bounds are proved below.
+@[well_defined if [n ≠ 0, Nonempty (↑{A : Finset ℕ | #A = n ∧ IsSidon (↑A : Set ℕ)} : Type)]
+  by all_goals try first
+    | wd_conds
+    | (have hA : (A.1).Nonempty := Finset.card_ne_zero.1 (A.2.1.symm ▸ h_wd_1)
+       exact_mod_cast (hA.add hA).card_pos.ne')
+    | exact ⟨0, by rintro _ ⟨A, rfl⟩; dsimp only; positivity⟩]
 noncomputable def f (n : ℕ) : ℝ := ⨅ A : {A : Finset ℕ | A.card = n ∧ IsSidon (A : Set ℕ)},
   let s := (A.1 + A).orderIsoOfFin rfl
   (∑ i : Set.Ico 1 ((A.1 + A).card), (s ⟨i, i.2.2⟩ - s ⟨i - 1, by grind⟩) ^ 2 : ℝ) / ((A.1 + A).card : ℝ)
