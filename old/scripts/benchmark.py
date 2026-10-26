@@ -767,7 +767,7 @@ def triaged(suite, args):
                       or l.strip() == f"#well_defined_obligations {short}"), None)
             if i is None:
                 i = next((i for i, l in enumerate(lines) if (m := DECL_RE.match(l))
-                          and m.group("name") in (x, short)), None)
+                          and m.group("name").split(".")[-1] == short), None)
             b = triage_comment(lines, i) if i is not None else None
             if b is None:
                 missing.append(f"{n}: {x}")
