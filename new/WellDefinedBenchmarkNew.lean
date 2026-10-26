@@ -99,6 +99,8 @@ macro "wd_leaves" : tactic => `(tactic| (
 (which are the obligations of its body there): a condition itself, or an instance of a
 `∀`-condition (the well-definedness of a later condition from an earlier one). -/
 macro "wd_conds" : tactic => `(tactic| first
+  -- Instance obligations (`CompleteSpace ℝ`, `IsProbabilityMeasure …`), which `grind` misses.
+  | infer_instance
   | (intros
      first
        | assumption

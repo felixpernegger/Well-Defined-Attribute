@@ -577,6 +577,10 @@ def conds_attr(entry):
     # A marker the unexpander missed (`WellDefinedDump.wdOf x`) is `well_defined% x`.
     conds = [re.sub(r"(?:@)?WellDefinedDump\.wdOf\b", "well_defined%", " ".join(c["cond"].split()))
              for c in entry["conds"]]
+    # Duplicate conditions (repeated subterms of the body) only slow the checks down.
+    keep = [i for i, c in enumerate(conds) if c not in conds[:i]]
+    entry = dict(entry, conds=[entry["conds"][i] for i in keep])
+    conds = [conds[i] for i in keep]
     head = "well_defined" + "".join(" " + n for n in names)
     if conds:
         # The conditions are the obligations of the body in the old design, so the body's
