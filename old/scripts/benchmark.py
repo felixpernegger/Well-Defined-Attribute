@@ -23,7 +23,7 @@ and the collections of formal-conjectures, in `FormalConjectures/`: `erdos`
 `wikipedia` (`FormalConjectures/Wikipedia/<Name>.lean` → `FormalConjectures/Wikipedia/<Name>.lean`),
 `green` (`FormalConjectures/GreensOpenProblems/<N>.lean` → the same path), and likewise `arxiv`,
 `books`, `hilbert`, `kourovka`, `litt`, `mathoverflow`, `millennium`, `quantum`, `optimization`,
-`other`, `paper` and `wotw` (`WrittenOnTheWallII`). Problems in subfolders (`Arxiv/<id>/<Name>.lean`)
+`other`, `paper`, `wotw` (`WrittenOnTheWallII`) and `oeis`. Problems in subfolders (`Arxiv/<id>/<Name>.lean`)
 keep their relative path, which is also their name for `run`.
 
 Each file keeps the upstream text up to these mechanical changes: no `module` system (`public
@@ -292,7 +292,8 @@ SUITES = {s.name: s for s in (LeanTriathlon(), Collection("erdos", "ErdosProblem
                                    ("litt", "LittProblems"), ("mathoverflow", "Mathoverflow"),
                                    ("millennium", "Millennium"), ("quantum", "OpenQuantumProblems"),
                                    ("optimization", "OptimizationConstants"), ("other", "Other"),
-                                   ("paper", "Paper"), ("wotw", "WrittenOnTheWallII")]))}
+                                   ("paper", "Paper"), ("wotw", "WrittenOnTheWallII"),
+                                   ("oeis", "OEIS")]))}
 
 
 def gen(suite, args):
