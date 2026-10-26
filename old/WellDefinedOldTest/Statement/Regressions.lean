@@ -742,3 +742,28 @@ info: well-definedness obligations of 'tyArgUnfolded':
 #well_defined_obligations tyArgUnfolded
 
 end
+
+/-! ## `@[well_defined for body]` does not break `unfold` of an unapplied constant
+
+Generating the predicate unfolded the definition with its equation `eq_def`, which was created
+for non-recursive definitions as well. With `eq_def` present, `unfold f` rewrites with it, so it
+failed on an unapplied `f` (`List.map f l`; found in the Arxiv benchmark, `ArithmeticSumS`). -/
+
+section
+
+/-- A non-recursive definition with a condition. -/
+@[well_defined for body]
+def halfOf (k : Nat) : Nat := 10 / k
+
+example : List.map halfOf [5] = [2] := by unfold halfOf; rfl
+
+/--
+info: halfOf k is well defined if
+  halfOf.WellDefinedAt k
+where halfOf.WellDefinedAt k unfolds to
+  k ≠ 0
+-/
+#guard_msgs in
+#well_defined halfOf
+
+end

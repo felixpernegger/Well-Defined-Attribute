@@ -64,17 +64,18 @@ the cast `ℝ → ℂ`), `maximalLength` (`if []`, via `bddAbove_maximalLength`:
   `p.coeff m` instead); recursive definitions refused by `for body` get explicit conditions as in
   Wikipedia's Gilbreath/Pell: `S` (CurlingNumberConjecture), `firstKindTerm`, `secondKindTerm`
   (`if 1 ≤ p`, with `one_le_secondKindTerm`), `t`, `Formula.subst` (BoxdotConjecture).
-- `-- tool:` `unfold S` (ArithmeticSumS) and `unfold tripleProduct lt₂` (sIncreasingrTuples) fail
+- `-- tool:` `unfold S` (ArithmeticSumS) and `unfold tripleProduct lt₂` (sIncreasingrTuples) failed
   on unapplied constants that carry `@[well_defined for body]` (finding 1); dropped, or replaced by
   `delta`. In FirstProof4 the `let c := fun k => …` of `finiteAdditiveConvolution` is inlined
   (finding 2).
 
 ## Findings about the checker and the tags
 
-1. **`@[well_defined for body]` breaks `unfold f` for an unapplied `f`.** Repro (with
-   `import WellDefinedBenchmark`): `@[well_defined for body] def f (k : ℕ) : ℕ := k + 1` then
-   `example : List.map f [1] = [2] := by unfold f; rfl` fails with "failed to unfold `f`"; without
-   the attribute, or with plain `@[well_defined]`, it works. Applied occurrences unfold fine.
+1. **`@[well_defined for body]` broke `unfold f` for an unapplied `f`** (fixed): generating the
+   predicate created `f.eq_def` also for non-recursive `f`, and `unfold` then rewrites with it,
+   which fails on `List.map f l`. Non-recursive definitions are now unfolded by their value
+   (`unfoldDefinitionApp?`, regression in `Regressions.lean`). The two `-- tool:` workarounds
+   are no longer needed; the files were not re-run since the fix, so they are kept.
 2. **A `let`-bound lambda in a `for body` definition is checked at every argument**, not at its
    uses: `let c := fun k => ∑ ij ∈ antidiagonal k, … (n - ij.2)! …` produced `∀ k, ∀ ij ∈
    antidiagonal k, ij.2 ≤ n ∧ k ≤ n`, which is false, although `c` is only applied to

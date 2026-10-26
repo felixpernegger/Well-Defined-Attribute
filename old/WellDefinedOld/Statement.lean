@@ -256,12 +256,14 @@ def addObligation (cond : Expr) : CollectM Unit := do
   let proof ← mkLambdaFVars kept goal
   modify fun s => { s with obligations := s.obligations.push { goal := goal.mvarId!, type, proof } }
 
-/-- The definition `info` (with universe levels `us`) applied to `args`, unfolded. The unfolding
-equation `eq_def` is used if possible, so that recursive calls stay visible. Returns `none` if
-there are not enough arguments to use the unfolding equation. -/
+/-- The definition `info` (with universe levels `us`) applied to `args`, unfolded. For a recursive
+definition the unfolding equation `eq_def` is used, so that recursive calls stay visible; it
+returns `none` if there are not enough arguments to use it. A non-recursive definition is unfolded
+by its value: generating its `eq_def` would make `unfold` rewrite with it, which fails on unapplied
+occurrences (`unfold f` in `List.map f l`). -/
 def unfoldDefinitionApp? (info : ConstantInfo) (us : List Level) (args : Array Expr) :
     MetaM (Option Expr) := do
-  if let some eqDef ← getUnfoldEqnFor? info.name (nonRec := true) then
+  if let some eqDef ← getUnfoldEqnFor? info.name (nonRec := false) then
     let eqType ← instantiateTypeLevelParams (← getConstInfo eqDef).toConstantVal us
     let n ← forallTelescope eqType fun xs _ => pure xs.size
     unless n ≤ args.size do return none
