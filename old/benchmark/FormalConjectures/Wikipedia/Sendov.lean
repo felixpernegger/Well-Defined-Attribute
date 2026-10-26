@@ -70,11 +70,12 @@ distance no more than $1$ from at least one critical point. -/
 theorem sendov_conjecture (n : ℕ) (hn : 2 ≤ n) : n.SatisfiesSendovConjecture := by
   sorry
 
+-- junk, self-refuting: `IsSendov.WellDefinedAt f` contains `f ≠ 0` (from `natDegree`), so the
+-- obligation includes the false `∀ f, f ≠ 0`; but `natDegree 0 = 0` falsifies `2 ≤ f.natDegree`
+-- in `IsSendov`, which excludes `f = 0` as intended. The other conjuncts hold (`f'` has a root
+-- over `ℂ`). The old `all_goals sorry` here closed the false conjunct too.
 #well_defined_obligations sendov_conjecture
-prove_well_defined sendov_conjecture by
-  -- sorry: `IsSendov f` gives `2 ≤ natDegree f`, so `f ≠ 0` and `f'` has degree `≥ 1`, hence a root
-  -- over `ℂ`.
-  all_goals sorry
+prove_well_defined sendov_conjecture
 
 /-- **Sendov's conjecture** states that for a polynomial
 $$f(z)=(z-r_{1})\cdots (z-r_{n}),\qquad (n\geq 2)$$
@@ -88,11 +89,12 @@ theorem sendov_conjecture.variants.le_eight (n : ℕ) (hn : n ∈ Set.Icc 2 8) :
     n.SatisfiesSendovConjecture := by
   sorry
 
+-- junk, self-refuting: `IsSendov.WellDefinedAt f` contains `f ≠ 0` (from `natDegree`), so the
+-- obligation includes the false `∀ f, f ≠ 0`; but `natDegree 0 = 0` falsifies `2 ≤ f.natDegree`
+-- in `IsSendov`, which excludes `f = 0` as intended. The other conjuncts hold (`f'` has a root
+-- over `ℂ`). The old `all_goals sorry` here closed the false conjunct too.
 #well_defined_obligations sendov_conjecture.variants.le_eight
-prove_well_defined sendov_conjecture.variants.le_eight by
-  -- sorry: `IsSendov f` gives `2 ≤ natDegree f`, so `f ≠ 0` and `f'` has degree `≥ 1`, hence a root
-  -- over `ℂ`.
-  all_goals sorry
+prove_well_defined sendov_conjecture.variants.le_eight
 
 /-- **Sendov's conjecture** states that for a polynomial
 $$f(z)=(z-r_{1})\cdots (z-r_{n}),\qquad (n\geq 2)$$
@@ -106,10 +108,11 @@ theorem sendov_conjecture.variants.eventually_true :
     ∀ᶠ (n : ℕ) in Filter.atTop, n.SatisfiesSendovConjecture := by
   sorry
 
+-- junk, self-refuting: `IsSendov.WellDefinedAt f` contains `f ≠ 0` (from `natDegree`), so the
+-- obligation includes the false `∀ f, f ≠ 0`; but `natDegree 0 = 0` falsifies `2 ≤ f.natDegree`
+-- in `IsSendov`, which excludes `f = 0` as intended. The other conjuncts hold (`f'` has a root
+-- over `ℂ`). The old `all_goals sorry` here closed the false conjunct too.
 #well_defined_obligations sendov_conjecture.variants.eventually_true
-prove_well_defined sendov_conjecture.variants.eventually_true by
-  -- sorry: `IsSendov f` gives `2 ≤ natDegree f`, so `f ≠ 0` and `f'` has degree `≥ 1`, hence a root
-  -- over `ℂ`.
-  all_goals sorry
+prove_well_defined sendov_conjecture.variants.eventually_true
 
 end Sendov

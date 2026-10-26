@@ -713,7 +713,8 @@ def port(suite, args):
         print(f"{n}.lean")
 
 
-TRIAGE_RE = re.compile(r"-- ([^:]+):")
+BUCKET_RE = re.compile(r"-- ((?:junk|JUNK|MISFORMALIZATION|UNRESOLVED|self-guarding|order|intended "
+                       r"truncation|refactored|not refactored|tool)\b[^:]*):")
 
 
 def triage_comment(lines, i):
@@ -738,8 +739,12 @@ def triage_comment(lines, i):
     k = j
     while k >= 0 and lines[k].startswith("--"):
         k -= 1
-    m = TRIAGE_RE.match(" ".join(lines[k + 1:j + 1]))
-    return m.group(1) if m and not m.group(1).startswith(("tool", "port", "ported")) else None
+    # The bucket may follow other comments (`-- ported: …`) in the same block.
+    for line in lines[k + 1:j + 1]:
+        m = BUCKET_RE.match(line)
+        if m:
+            return m.group(1)
+    return None
 
 
 def triaged(suite, args):

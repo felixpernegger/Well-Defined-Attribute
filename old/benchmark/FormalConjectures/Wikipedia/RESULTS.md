@@ -8,8 +8,8 @@ plus 3 recursive local definitions certified on their own: 508 checks. `wd_disch
 `old/benchmark/README.md` for the setup; `status.tsv` is the last run, `triage.tsv` lists every
 unsolved obligation.
 
-**446 of the 508 checks succeed** (66 of them with a `sorry` for an evidently true side
-condition), **62 fail**, and **every failure is triaged** (a comment above its check).
+**443 of the 508 checks succeed** (63 of them with a `sorry` for an evidently true side
+condition), **65 fail**, and **every failure is triaged** (a comment above its check).
 
 **No statement is false or vacuous because of junk.** One statement is weaker than intended:
 
@@ -24,13 +24,19 @@ condition), **62 fail**, and **every failure is triaged** (a comment above its c
 | certified by `wd_discharger` alone | 294 |
 | certified with the named tactics of `old/WellDefinedBenchmark.lean` (`wd_leaves`, `wd_arith`, `wd_lt_tactics`, `wd_erdos`) | 59 |
 | certified with a hand proof | 27 |
-| certified with a `sorry` (evidently true side condition, reason in the file) | 66 |
-| **certified in total** | **446** |
+| certified with a `sorry` (evidently true side condition, reason in the file) | 63 |
+| **certified in total** | **443** |
 | `junk, benign`: junk only at degenerate values, in limits, or coinciding with the intended value | 51 |
-| `junk, self-refuting`: the junk value falsifies the hypothesis containing it | 8 |
+| `junk, self-refuting`: the junk value falsifies the hypothesis containing it | 11 |
 | `junk, benign (excluding)`: the junk value excludes a degenerate case the problem excludes too | 2 |
 | `JUNK, weaker than intended` (table above) | 1 |
-| **failing in total** | **62** |
+| **failing in total** | **65** |
+
+**Correction (2026-10-26, found while porting to the new design):** the three Sendov statements
+were "certified with a `sorry`", but the sorry also closed a false conjunct: the generated
+`IsSendov.WellDefinedAt f` contains `f ≠ 0` (from `natDegree`), so the obligation included
+`∀ f, f ≠ 0`. They now fail as `junk, self-refuting`: `natDegree 0 = 0` falsifies
+`2 ≤ f.natDegree` in `IsSendov`, which excludes `f = 0` as intended.
 
 ## Typical failures
 
@@ -59,7 +65,7 @@ bounded by `1`), finitely many Turing machines with `n` states (`BB n`), lattice
 (Gauss circle), integer points of positive definite forms (Tunnell), finiteness of Cayley balls
 (gap conjecture) and of linear extensions (1/3–2/3 conjecture), diameters of Cayley graphs of
 finite groups, integrability on bounded domains (Pompeiu) and of Gerver's piecewise polynomial
-`r`, analyticity of `p`-valent functions (Goodman), roots of derivatives (Sendov), pebbling numbers
+`r`, analyticity of `p`-valent functions (Goodman), pebbling numbers
 of connected graphs, iterates of `σ` (superperfect numbers), Dirichlet's approximation theorem
 (Littlewood), convergence of the `Δ` product (`multipliable`, sorried upstream). Each has its
 reason next to it.

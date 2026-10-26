@@ -172,6 +172,9 @@ RiemannZetaValues	exists_irrational_of_five_seven_nine_eleven	other	true	false	?
 SatoTateConjecture	satoTate_conjecture	def	true	true	?	primeCountInInterval.WellDefinedAt E a b N
 SatoTateConjecture	satoTate_conjecture	ne_zero	true	true	?	↑N.primesBelow.card ≠ 0
 SatoTateConjecture	satoTate_conjecture	def	true	true	?	satoTateMeasure.WellDefinedAt a b
+Sendov	sendov_conjecture	def	true	false	?	Nat.SatisfiesSendovConjecture.WellDefinedAt n
+Sendov	sendov_conjecture.variants.le_eight	def	true	false	?	Nat.SatisfiesSendovConjecture.WellDefinedAt n
+Sendov	sendov_conjecture.variants.eventually_true	def	false	true	?	Nat.SatisfiesSendovConjecture.WellDefinedAt n
 SidorenkoConjecture	sidorenko_even_cycle_graphon	le	true	true	?	3 ≤ 2 * k
 SidorenkoConjecture	sidorenko_K2	nonempty	true	true	?	Nonempty (Fin 2) → Nonempty W well-definedness obligations of 'sidorenko_K22': ✗ ∀ {W : Type} [Fintype W] [DecidableEq W] (G : SimpleGraph W) [DecidableRel G.Adj], Nonempty (Fin 2) → Nonempty W ✗ ∀ {W
 SidorenkoConjecture	sidorenko_K22	nonempty	true	true	?	Nonempty (Fin 2) → Nonempty W
