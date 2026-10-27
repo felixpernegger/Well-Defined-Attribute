@@ -81,9 +81,9 @@ equally complete in the new design.
 
 ## How to check
 
-`python3 old/scripts/benchmark.py run <suite> --new <Name>` from the repo root (one file at a
-time; log in `.lake/new-<suite>/<Name>.log`). `python3 old/scripts/benchmark.py triaged <suite>
---new` lists every failing check of the last runs and whether it has a triage comment. HARD
+`python3 old/scripts/benchmark.py run <suite> <Name>` from the repo root (one file at a
+time; log in `.lake/new-<suite>/<Name>.log`). `python3 old/scripts/benchmark.py triaged <suite>`
+lists every failing check of the last runs and whether it has a triage comment. HARD
 RULES: at most ONE Lean process at a time; no lean-lsp MCP tools; experiments in a scratch copy
 under /tmp/claude-1000/<your-subdir>/ with `lake env lean -Dpp.unicode.fun=true
 -DautoImplicit=false -DrelaxedAutoImplicit=false <file>` (miniF2F: only

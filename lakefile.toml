@@ -1,9 +1,9 @@
 name = "WellDefined"
 version = "0.1.0"
 keywords = ["math"]
-# `old/` is the design being worked on; `new/` (the redesign) is kept for reference.
-defaultTargets = ["WellDefinedOld", "WellDefined"]
-testDriver = "WellDefinedOldTest"   # `lake build WellDefinedTest` runs the tests of `new/`
+# `new/` is the design being worked on; `old/` (the design before it) is frozen, for reference.
+defaultTargets = ["WellDefined", "WellDefinedOld"]
+testDriver = "WellDefinedTest"   # `lake build WellDefinedOldTest` runs the tests of `old/`
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -32,7 +32,7 @@ srcDir = "new"
 globs = ["WellDefinedConjectures.+"]
 leanOptions = { weak.linter.style.header = false }
 
-# Frozen snapshot of the attribute before the redesign (`old/`); the current library is in `new/`.
+# Frozen: the attribute before the redesign (`old/`), for reference; the current library is `new/`.
 [[lean_lib]]
 name = "WellDefinedOld"
 srcDir = "old"
@@ -43,7 +43,8 @@ srcDir = "old"
 globs = ["WellDefinedOldTest.+"]
 leanOptions = { weak.linter.style.header = false }
 
-# Well-definedness tags for Mathlib, one module per Mathlib module (`old/scripts/mirror.py`).
+# Frozen: well-definedness tags for Mathlib in the old design (`old/scripts/mirror.py`); the tags
+# are maintained in `WellDefinedMathlibNew`.
 [[lean_lib]]
 name = "WellDefinedMathlib"
 srcDir = "old"
@@ -61,7 +62,7 @@ name = "LiveLeanTriathlonSorry"
 srcDir = "vendor"
 leanOptions = { autoImplicit = false, weak.linter.mathlibStandardSet = false }
 
-# Shared setup of the benchmarks in `old/benchmark/` (tags and discharger extensions).
+# Frozen: shared setup of the benchmarks in `old/benchmark/` (tags and named tactics).
 [[lean_lib]]
 name = "WellDefinedBenchmark"
 srcDir = "old"
@@ -73,7 +74,8 @@ name = "FormalConjecturesUtil"
 srcDir = "vendor"
 leanOptions = { autoImplicit = false, weak.linter.mathlibStandardSet = false }
 
-# The tag mirror and the benchmark setup ported to the new design (`new/benchmark/`).
+# Well-definedness tags for Mathlib, one module per Mathlib module, and the setup of the
+# benchmarks in `new/benchmark/`.
 [[lean_lib]]
 name = "WellDefinedMathlibNew"
 srcDir = "new"

@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Generate and run the benchmark files of `old/benchmark/` (see `old/benchmark/README.md`).
+"""Run the benchmark files of `new/benchmark/` (see `new/benchmark/README.md`), and generate the
+files of `old/benchmark/` (see `old/benchmark/README.md`) and their port to the new design.
+
+`run`, `buckets` and `triaged` act on `new/benchmark/` (logs in `.lake/new-<suite>/`), or with
+`--old` on `old/benchmark/` (logs in `.lake/<suite>/`). `gen`, `refute`, `dump` and `port` are
+tools of the old design and always act on `old/benchmark/`.
 
   gen SUITE SRC [--force]   write one file per problem from the upstream tree `SRC` (a checkout at
                             the commit pinned in `old/benchmark/README.md`). The files are then
@@ -753,7 +758,7 @@ def triage_comment(lines, i):
 
 
 def triaged(suite, args):
-    """`triaged SUITE [--new] [--list]`: every failing check of the last run and the bucket of its
+    """`triaged SUITE [--old] [--list]`: every failing check of the last run and the bucket of its
     triage comment (above `#well_defined_obligations X`, or above the definition `X`); lists the
     untriaged ones, and with `--list` every failing check and its bucket."""
     logs = REPO / ".lake" / suite.name
@@ -827,14 +832,20 @@ def dump(suite, args):
             print(line, flush=True)
 
 
+OLD_ONLY = {"gen", "refute", "dump", "port"}
+
+
 def main():
-    args = sys.argv[3:]
+    cmd, args = sys.argv[1], sys.argv[3:]
     suite = SUITES[sys.argv[2]]
-    if "--new" in args:
-        args = [a for a in args if a != "--new"]
+    # `run`, `buckets` and `triaged` act on the new design (`new/benchmark/`) unless `--old` is
+    # given; `--new` is accepted for compatibility. The other commands act on `old/benchmark/`.
+    old = "--old" in args or cmd in OLD_ONLY
+    args = [a for a in args if a not in ("--new", "--old")]
+    if not old:
         suite = NewDesign(suite)
     {"gen": gen, "run": run, "refute": refute, "buckets": buckets, "dump": dump,
-     "port": port, "triaged": triaged}[sys.argv[1]](suite, args)
+     "port": port, "triaged": triaged}[cmd](suite, args)
 
 
 if __name__ == "__main__":

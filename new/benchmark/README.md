@@ -14,10 +14,10 @@ collection's `RESULTS.md` here states its counts and every verdict that differs 
   the tags of `WellDefinedMathlibNew`, and the named tactics of `old/WellDefinedBenchmark.lean`
   (without `wd_unfold`), plus `wd_conds`. miniF2F imports `WellDefined` and
   `WellDefinedMathlibNew` directly and keeps its local `wd_discharger` extensions, as in old.
-- `WellDefinedMathlibNew` (`new/WellDefinedMathlibNew/`) is a copy of the mirror
-  `old/WellDefinedMathlib/` importing `WellDefined`; build it with
-  `python3 old/scripts/mirror.py build --new`. Tags are maintained in the old mirror and copied;
-  the `for body` tags of `LiveLeanTriathlonSorry` are explicit conditions here (`-- port:`).
+- `WellDefinedMathlibNew` (`new/WellDefinedMathlibNew/`) started as a copy of the mirror
+  `old/WellDefinedMathlib/` importing `WellDefined`, and is now where tags are maintained (the old
+  mirror is frozen); build it with `python3 old/scripts/mirror.py build --new`. The `for body`
+  tags of `LiveLeanTriathlonSorry` are explicit conditions here (`-- port:`).
 - `wd_discharger` is plain `grind`; what it misses is proved explicitly.
 
 ## How the old commands were ported
@@ -58,6 +58,7 @@ its docstring), with the usual bucket prefix; a failing statement above its
 
 ## Running
 
-`python3 old/scripts/benchmark.py run SUITE --new [-j 3] [NAME…]` (logs in
-`.lake/new-<suite>/`, `status.tsv` next to the files), `buckets SUITE --new` (`triage.tsv`),
-`triaged SUITE --new` (every failing check and its bucket; lists the untriaged ones).
+`python3 old/scripts/benchmark.py run SUITE [-j 3] [NAME…]` (logs in `.lake/new-<suite>/`,
+`status.tsv` next to the files), `buckets SUITE` (`triage.tsv`), `triaged SUITE [--list]` (every
+failing check and its bucket; lists the untriaged ones). These act on `new/benchmark/`; `--old`
+runs the frozen old files instead.
