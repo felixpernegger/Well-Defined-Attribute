@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Init.Data.Rat.Basic
 /-!
 # Well-definedness tags for `Init.Data.Rat.Lemmas`
 
-Mirror of `Init.Data.Rat.Lemmas` (see `old/scripts/mirror.py`). The imports and the `--|` lines (a
+Mirror of `Init.Data.Rat.Lemmas` (see `new/scripts/mirror.py`). The imports and the `--|` lines (a
 checklist of the declarations of `Init.Data.Rat.Lemmas`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/

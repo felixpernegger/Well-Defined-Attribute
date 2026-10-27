@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Init.Data.Nat.Gcd
 /-!
 # Well-definedness tags for `Init.Data.Range.Basic`
 
-Mirror of `Init.Data.Range.Basic` (see `old/scripts/mirror.py`). The imports and the `--|` lines (a
+Mirror of `Init.Data.Range.Basic` (see `new/scripts/mirror.py`). The imports and the `--|` lines (a
 checklist of the declarations of `Init.Data.Range.Basic`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/

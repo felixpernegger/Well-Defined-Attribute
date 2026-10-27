@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.HahnSeries.Summable`
 
-Mirror of `Mathlib.RingTheory.HahnSeries.Summable` (see `old/scripts/mirror.py`). The imports and
+Mirror of `Mathlib.RingTheory.HahnSeries.Summable` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `Mathlib.RingTheory.HahnSeries.Summable`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

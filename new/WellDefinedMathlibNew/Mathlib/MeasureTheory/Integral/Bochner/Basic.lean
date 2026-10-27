@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.MeasureTheory.Integral.SetToL1.Function
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Integral.Bochner.Basic`
 
-Mirror of `Mathlib.MeasureTheory.Integral.Bochner.Basic` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.MeasureTheory.Integral.Bochner.Basic` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.Integral.Bochner.Basic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

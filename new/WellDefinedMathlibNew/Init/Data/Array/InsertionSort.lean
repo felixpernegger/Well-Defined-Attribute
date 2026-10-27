@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Init.Data.Array.Basic
 /-!
 # Well-definedness tags for `Init.Data.Array.InsertionSort`
 
-Mirror of `Init.Data.Array.InsertionSort` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Init.Data.Array.InsertionSort` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Init.Data.Array.InsertionSort`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

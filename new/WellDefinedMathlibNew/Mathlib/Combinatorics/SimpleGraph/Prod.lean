@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Combinatorics.SimpleGraph.Metric
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Prod`
 
-Mirror of `Mathlib.Combinatorics.SimpleGraph.Prod` (see `old/scripts/mirror.py`). The imports and
+Mirror of `Mathlib.Combinatorics.SimpleGraph.Prod` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `Mathlib.Combinatorics.SimpleGraph.Prod`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

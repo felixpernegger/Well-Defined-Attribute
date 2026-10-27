@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.FormalConjecturesForMathlib.Data.Set.Triplewise
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree`
 
 Mirror of `FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree` (see
-`old/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
+`new/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

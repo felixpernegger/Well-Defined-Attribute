@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Order.Interval.Finset.Defs
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset`
 
-Mirror of `FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset` (see `old/scripts/mirror.py`). The
+Mirror of `FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

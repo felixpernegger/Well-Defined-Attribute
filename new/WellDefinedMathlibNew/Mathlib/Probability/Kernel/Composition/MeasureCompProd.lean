@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Probability.Kernel.Composition.CompProd
 /-!
 # Well-definedness tags for `Mathlib.Probability.Kernel.Composition.MeasureCompProd`
 
-Mirror of `Mathlib.Probability.Kernel.Composition.MeasureCompProd` (see `old/scripts/mirror.py`).
+Mirror of `Mathlib.Probability.Kernel.Composition.MeasureCompProd` (see `new/scripts/mirror.py`).
 The imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Probability.Kernel.Composition.MeasureCompProd`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.

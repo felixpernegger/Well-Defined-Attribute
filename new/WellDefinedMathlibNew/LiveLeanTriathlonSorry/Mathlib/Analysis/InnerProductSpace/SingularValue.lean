@@ -16,7 +16,7 @@ import WellDefinedMathlibNew.Mathlib.RingTheory.Polynomial.Bernstein
 # Well-definedness tags for `LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.SingularValue`
 
 Mirror of `LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.SingularValue` (see
-`old/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
+`new/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
 `LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.SingularValue`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

@@ -10,7 +10,7 @@ import WellDefinedMathlibNew.Mathlib.Data.PNat.Basic
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet`
 
-Mirror of `Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet` (see `old/scripts/mirror.py`).
+Mirror of `Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet` (see `new/scripts/mirror.py`).
 The imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.

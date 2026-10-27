@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Analysis.SpecialFunctions.Pow.Real
 # Well-definedness tags for `FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot`
 
 Mirror of `FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot` (see
-`old/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
+`new/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.FormalConjecturesForMathlib.Data.Nat.Prime.Composit
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber`
 
-Mirror of `FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber` (see `old/scripts/mirror.py`).
+Mirror of `FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber` (see `new/scripts/mirror.py`).
 The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.

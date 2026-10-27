@@ -8,7 +8,7 @@ import WellDefinedMathlibNew.Mathlib.NumberTheory.Divisors
 /-!
 # Well-definedness tags for `Mathlib.GroupTheory.OrderOfElement`
 
-Mirror of `Mathlib.GroupTheory.OrderOfElement` (see `old/scripts/mirror.py`). The imports and the
+Mirror of `Mathlib.GroupTheory.OrderOfElement` (see `new/scripts/mirror.py`). The imports and the
 `--|` lines (a checklist of the declarations of `Mathlib.GroupTheory.OrderOfElement`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

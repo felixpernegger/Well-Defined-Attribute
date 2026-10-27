@@ -11,7 +11,7 @@ import WellDefinedMathlibNew.Mathlib.Data.PNat.Notation
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Data.Nat.Full`
 
-Mirror of `FormalConjecturesForMathlib.Data.Nat.Full` (see `old/scripts/mirror.py`). The imports and
+Mirror of `FormalConjecturesForMathlib.Data.Nat.Full` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `FormalConjecturesForMathlib.Data.Nat.Full`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

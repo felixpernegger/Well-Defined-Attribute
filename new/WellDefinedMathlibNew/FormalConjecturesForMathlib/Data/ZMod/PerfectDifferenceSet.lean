@@ -9,7 +9,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Fintype.Card
 # Well-definedness tags for `FormalConjecturesForMathlib.Data.ZMod.PerfectDifferenceSet`
 
 Mirror of `FormalConjecturesForMathlib.Data.ZMod.PerfectDifferenceSet` (see
-`old/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
+`new/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Data.ZMod.PerfectDifferenceSet`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

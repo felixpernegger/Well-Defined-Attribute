@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.MeasureTheory.Measure.Sum
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.Restrict`
 
-Mirror of `Mathlib.MeasureTheory.Measure.Restrict` (see `old/scripts/mirror.py`). The imports and
+Mirror of `Mathlib.MeasureTheory.Measure.Restrict` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `Mathlib.MeasureTheory.Measure.Restrict`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Init.Data.Option.Attach
 /-!
 # Well-definedness tags for `Init.Data.List.MapIdx`
 
-Mirror of `Init.Data.List.MapIdx` (see `old/scripts/mirror.py`). The imports and the `--|` lines (a
+Mirror of `Init.Data.List.MapIdx` (see `new/scripts/mirror.py`). The imports and the `--|` lines (a
 checklist of the declarations of `Init.Data.List.MapIdx`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/

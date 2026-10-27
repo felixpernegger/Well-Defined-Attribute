@@ -8,7 +8,7 @@ import WellDefinedMathlibNew.Mathlib.Order.TypeTags
 /-!
 # Well-definedness tags for `Mathlib.CategoryTheory.Limits.Shapes.Products`
 
-Mirror of `Mathlib.CategoryTheory.Limits.Shapes.Products` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.CategoryTheory.Limits.Shapes.Products` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.CategoryTheory.Limits.Shapes.Products`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

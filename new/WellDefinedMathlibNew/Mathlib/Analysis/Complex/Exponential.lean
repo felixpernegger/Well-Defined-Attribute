@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Nat.Prime.Defs
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Complex.Exponential`
 
-Mirror of `Mathlib.Analysis.Complex.Exponential` (see `old/scripts/mirror.py`). The imports and the
+Mirror of `Mathlib.Analysis.Complex.Exponential` (see `new/scripts/mirror.py`). The imports and the
 `--|` lines (a checklist of the declarations of `Mathlib.Analysis.Complex.Exponential`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

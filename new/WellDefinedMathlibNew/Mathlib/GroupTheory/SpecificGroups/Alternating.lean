@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.GroupTheory.Perm.Fin
 /-!
 # Well-definedness tags for `Mathlib.GroupTheory.SpecificGroups.Alternating`
 
-Mirror of `Mathlib.GroupTheory.SpecificGroups.Alternating` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.GroupTheory.SpecificGroups.Alternating` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.GroupTheory.SpecificGroups.Alternating`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.

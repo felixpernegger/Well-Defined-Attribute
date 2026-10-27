@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Logic.Function.Basic
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Factorial.Basic`
 
-Mirror of `Mathlib.Data.Nat.Factorial.Basic` (see `old/scripts/mirror.py`). The imports and the
+Mirror of `Mathlib.Data.Nat.Factorial.Basic` (see `new/scripts/mirror.py`). The imports and the
 `--|` lines (a checklist of the declarations of `Mathlib.Data.Nat.Factorial.Basic`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

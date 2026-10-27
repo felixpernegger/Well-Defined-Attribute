@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Combinatorics.SimpleGraph.Basic
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy`
 
 Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy` (see
-`old/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
+`new/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy`) are generated; everything else
 is edited by hand. A tag goes below the checklist entry of its head.
 -/

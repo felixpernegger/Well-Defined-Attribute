@@ -9,7 +9,7 @@ import WellDefinedMathlibNew.Mathlib.RingTheory.Multiplicity
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Polynomial.Div`
 
-Mirror of `Mathlib.Algebra.Polynomial.Div` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Mathlib.Algebra.Polynomial.Div` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Mathlib.Algebra.Polynomial.Div`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

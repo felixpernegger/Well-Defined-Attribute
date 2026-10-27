@@ -4,7 +4,7 @@ import WellDefined
 /-!
 # Well-definedness tags for `Init.Prelude`
 
-Mirror of `Init.Prelude` (see `old/scripts/mirror.py`). The imports and the `--|` lines (a checklist
+Mirror of `Init.Prelude` (see `new/scripts/mirror.py`). The imports and the `--|` lines (a checklist
 of the declarations of `Init.Prelude`) are generated; everything else is edited by hand. A tag goes
 below the checklist entry of its head.
 -/
@@ -532,7 +532,7 @@ declare_well_defined (a b : Nat) : Nat.sub a b if b ≤ a
 --|   This function is overridden at runtime with an efficient implementation. This definition is
 --|   the logical model.
 --|   …
--- Tagged in `WellDefinedMathlib.Init.Data.Nat.Div.Basic`, where `∣` is declared.
+-- Tagged in `WellDefinedMathlibNew.Init.Data.Nat.Div.Basic`, where `∣` is declared.
 
 --| def Nat.div.go (y : Nat) (hy : 0 < y) (fuel x : Nat) (hfuel : x < fuel) : Nat
 -- total

@@ -11,7 +11,7 @@ import WellDefinedMathlibNew.Mathlib.SetTheory.Cardinal.Aleph
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching`
 
 Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching` (see
-`old/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
+`new/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

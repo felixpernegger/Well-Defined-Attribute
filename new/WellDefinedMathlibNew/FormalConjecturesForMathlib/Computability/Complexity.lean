@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.SetTheory.Cardinal.Defs
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Computability.Complexity`
 
-Mirror of `FormalConjecturesForMathlib.Computability.Complexity` (see `old/scripts/mirror.py`). The
+Mirror of `FormalConjecturesForMathlib.Computability.Complexity` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Computability.Complexity`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

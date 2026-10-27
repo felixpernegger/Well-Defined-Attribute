@@ -11,7 +11,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.MetricSpace.HausdorffDistance
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Normed.Algebra.Logarithm`
 
-Mirror of `Mathlib.Analysis.Normed.Algebra.Logarithm` (see `old/scripts/mirror.py`). The imports and
+Mirror of `Mathlib.Analysis.Normed.Algebra.Logarithm` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `Mathlib.Analysis.Normed.Algebra.Logarithm`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

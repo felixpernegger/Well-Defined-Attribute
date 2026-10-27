@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Logic.Function.Iterate
 /-!
 # Well-definedness tags for `Mathlib.Data.Multiset.Defs`
 
-Mirror of `Mathlib.Data.Multiset.Defs` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Mathlib.Data.Multiset.Defs` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Mathlib.Data.Multiset.Defs`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

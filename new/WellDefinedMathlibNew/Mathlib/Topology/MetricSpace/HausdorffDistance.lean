@@ -9,7 +9,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.Instances.EReal.Lemmas
 /-!
 # Well-definedness tags for `Mathlib.Topology.MetricSpace.HausdorffDistance`
 
-Mirror of `Mathlib.Topology.MetricSpace.HausdorffDistance` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.Topology.MetricSpace.HausdorffDistance` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Topology.MetricSpace.HausdorffDistance`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.

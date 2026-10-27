@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Probability.Moments.CovarianceBilinDual
 /-!
 # Well-definedness tags for `Mathlib.Probability.Moments.CovarianceBilin`
 
-Mirror of `Mathlib.Probability.Moments.CovarianceBilin` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.Probability.Moments.CovarianceBilin` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.Probability.Moments.CovarianceBilin`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

@@ -13,7 +13,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.Defs.Filter
 /-!
 # Well-definedness tags for `Mathlib.CategoryTheory.Sites.Spaces`
 
-Mirror of `Mathlib.CategoryTheory.Sites.Spaces` (see `old/scripts/mirror.py`). The imports and the
+Mirror of `Mathlib.CategoryTheory.Sites.Spaces` (see `new/scripts/mirror.py`). The imports and the
 `--|` lines (a checklist of the declarations of `Mathlib.CategoryTheory.Sites.Spaces`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

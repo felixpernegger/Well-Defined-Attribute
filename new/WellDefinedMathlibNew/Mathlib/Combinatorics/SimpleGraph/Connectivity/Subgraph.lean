@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph`
 
-Mirror of `Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph` (see `old/scripts/mirror.py`).
+Mirror of `Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph` (see `new/scripts/mirror.py`).
 The imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.

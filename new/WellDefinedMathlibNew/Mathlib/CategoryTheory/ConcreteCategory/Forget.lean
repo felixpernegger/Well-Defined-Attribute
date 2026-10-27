@@ -8,7 +8,7 @@ import WellDefinedMathlibNew.Mathlib.Order.TypeTags
 /-!
 # Well-definedness tags for `Mathlib.CategoryTheory.ConcreteCategory.Forget`
 
-Mirror of `Mathlib.CategoryTheory.ConcreteCategory.Forget` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.CategoryTheory.ConcreteCategory.Forget` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.CategoryTheory.ConcreteCategory.Forget`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.

@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Int.Log
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Log.Base`
 
-Mirror of `Mathlib.Analysis.SpecialFunctions.Log.Base` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.Analysis.SpecialFunctions.Log.Base` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.SpecialFunctions.Log.Base`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

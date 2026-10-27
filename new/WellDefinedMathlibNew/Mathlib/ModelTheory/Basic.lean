@@ -10,7 +10,7 @@ import WellDefinedMathlibNew.Mathlib.SetTheory.Cardinal.Defs
 /-!
 # Well-definedness tags for `Mathlib.ModelTheory.Basic`
 
-Mirror of `Mathlib.ModelTheory.Basic` (see `old/scripts/mirror.py`). The imports and the `--|` lines
+Mirror of `Mathlib.ModelTheory.Basic` (see `new/scripts/mirror.py`). The imports and the `--|` lines
 (a checklist of the declarations of `Mathlib.ModelTheory.Basic`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

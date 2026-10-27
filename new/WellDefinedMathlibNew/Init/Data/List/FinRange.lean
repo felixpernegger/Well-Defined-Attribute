@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Init.Data.List.OfFn
 /-!
 # Well-definedness tags for `Init.Data.List.FinRange`
 
-Mirror of `Init.Data.List.FinRange` (see `old/scripts/mirror.py`). The imports and the `--|` lines
+Mirror of `Init.Data.List.FinRange` (see `new/scripts/mirror.py`). The imports and the `--|` lines
 (a checklist of the declarations of `Init.Data.List.FinRange`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Order.Filter.ENNReal
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Function.LpSeminorm.Defs`
 
-Mirror of `Mathlib.MeasureTheory.Function.LpSeminorm.Defs` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.MeasureTheory.Function.LpSeminorm.Defs` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.Function.LpSeminorm.Defs`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.

@@ -12,7 +12,7 @@ import WellDefinedMathlibNew.Mathlib.Probability.Kernel.WithDensity
 /-!
 # Well-definedness tags for `Mathlib.InformationTheory.KullbackLeibler.Basic`
 
-Mirror of `Mathlib.InformationTheory.KullbackLeibler.Basic` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.InformationTheory.KullbackLeibler.Basic` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.InformationTheory.KullbackLeibler.Basic`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.

@@ -8,7 +8,7 @@ import WellDefinedMathlibNew.Mathlib.Order.Interval.Multiset
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.NumberTheory.AdditionChain`
 
-Mirror of `FormalConjecturesForMathlib.NumberTheory.AdditionChain` (see `old/scripts/mirror.py`).
+Mirror of `FormalConjecturesForMathlib.NumberTheory.AdditionChain` (see `new/scripts/mirror.py`).
 The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.NumberTheory.AdditionChain`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.

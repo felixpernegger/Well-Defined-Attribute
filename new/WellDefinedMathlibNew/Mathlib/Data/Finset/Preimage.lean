@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Fintype.Card
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Preimage`
 
-Mirror of `Mathlib.Data.Finset.Preimage` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Mathlib.Data.Finset.Preimage` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Mathlib.Data.Finset.Preimage`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

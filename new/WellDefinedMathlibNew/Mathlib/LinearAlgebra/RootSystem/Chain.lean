@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.LinearAlgebra.RootSystem.IsValuedIn
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.RootSystem.Chain`
 
-Mirror of `Mathlib.LinearAlgebra.RootSystem.Chain` (see `old/scripts/mirror.py`). The imports and
+Mirror of `Mathlib.LinearAlgebra.RootSystem.Chain` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `Mathlib.LinearAlgebra.RootSystem.Chain`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Fintype.Card
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Sort`
 
-Mirror of `Mathlib.Data.Finset.Sort` (see `old/scripts/mirror.py`). The imports and the `--|` lines
+Mirror of `Mathlib.Data.Finset.Sort` (see `new/scripts/mirror.py`). The imports and the `--|` lines
 (a checklist of the declarations of `Mathlib.Data.Finset.Sort`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

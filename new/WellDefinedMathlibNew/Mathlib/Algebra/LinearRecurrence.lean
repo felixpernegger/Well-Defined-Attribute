@@ -14,7 +14,7 @@ import WellDefinedMathlibNew.Mathlib.SetTheory.Cardinal.Aleph
 /-!
 # Well-definedness tags for `Mathlib.Algebra.LinearRecurrence`
 
-Mirror of `Mathlib.Algebra.LinearRecurrence` (see `old/scripts/mirror.py`). The imports and the
+Mirror of `Mathlib.Algebra.LinearRecurrence` (see `new/scripts/mirror.py`). The imports and the
 `--|` lines (a checklist of the declarations of `Mathlib.Algebra.LinearRecurrence`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

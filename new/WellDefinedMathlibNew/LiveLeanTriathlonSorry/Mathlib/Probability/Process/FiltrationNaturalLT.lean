@@ -8,7 +8,7 @@ import WellDefinedMathlibNew.Mathlib.MeasureTheory.VectorMeasure.Operations
 # Well-definedness tags for `LiveLeanTriathlonSorry.Mathlib.Probability.Process.FiltrationNaturalLT`
 
 Mirror of `LiveLeanTriathlonSorry.Mathlib.Probability.Process.FiltrationNaturalLT` (see
-`old/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
+`new/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
 `LiveLeanTriathlonSorry.Mathlib.Probability.Process.FiltrationNaturalLT`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.GroupTheory.Perm.Sign
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Matrix.SemiringInverse`
 
-Mirror of `Mathlib.LinearAlgebra.Matrix.SemiringInverse` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.LinearAlgebra.Matrix.SemiringInverse` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.LinearAlgebra.Matrix.SemiringInverse`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

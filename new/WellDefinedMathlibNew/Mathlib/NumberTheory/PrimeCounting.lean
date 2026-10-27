@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Order.Filter.AtTopBot.Defs
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.PrimeCounting`
 
-Mirror of `Mathlib.NumberTheory.PrimeCounting` (see `old/scripts/mirror.py`). The imports and the
+Mirror of `Mathlib.NumberTheory.PrimeCounting` (see `new/scripts/mirror.py`). The imports and the
 `--|` lines (a checklist of the declarations of `Mathlib.NumberTheory.PrimeCounting`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

@@ -15,7 +15,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.MetricSpace.Bounded
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Real.Sqrt`
 
-Mirror of `Mathlib.Analysis.Real.Sqrt` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Mathlib.Analysis.Real.Sqrt` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Mathlib.Analysis.Real.Sqrt`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

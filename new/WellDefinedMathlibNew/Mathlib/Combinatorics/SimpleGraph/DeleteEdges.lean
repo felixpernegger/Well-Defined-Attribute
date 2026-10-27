@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.Combinatorics.SimpleGraph.Finite
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.DeleteEdges`
 
-Mirror of `Mathlib.Combinatorics.SimpleGraph.DeleteEdges` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.Combinatorics.SimpleGraph.DeleteEdges` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.Combinatorics.SimpleGraph.DeleteEdges`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.Logic.Equiv.Defs
 /-!
 # Well-definedness tags for `Mathlib.Order.Lex`
 
-Mirror of `Mathlib.Order.Lex` (see `old/scripts/mirror.py`). The imports and the `--|` lines (a
+Mirror of `Mathlib.Order.Lex` (see `new/scripts/mirror.py`). The imports and the `--|` lines (a
 checklist of the declarations of `Mathlib.Order.Lex`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/

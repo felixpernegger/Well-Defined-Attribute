@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.SetTheory.Ordinal.Family
 /-!
 # Well-definedness tags for `Mathlib.SetTheory.Ordinal.FixedPoint`
 
-Mirror of `Mathlib.SetTheory.Ordinal.FixedPoint` (see `old/scripts/mirror.py`). The imports and the
+Mirror of `Mathlib.SetTheory.Ordinal.FixedPoint` (see `new/scripts/mirror.py`). The imports and the
 `--|` lines (a checklist of the declarations of `Mathlib.SetTheory.Ordinal.FixedPoint`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

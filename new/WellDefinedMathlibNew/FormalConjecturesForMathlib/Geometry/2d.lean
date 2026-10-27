@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Geometry.Euclidean.Angle.Oriented.Affine
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Geometry.2d`
 
-Mirror of `FormalConjecturesForMathlib.Geometry.2d` (see `old/scripts/mirror.py`). The imports and
+Mirror of `FormalConjecturesForMathlib.Geometry.2d` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `FormalConjecturesForMathlib.Geometry.2d`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgu
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Function.ConditionalLExpectation`
 
-Mirror of `Mathlib.MeasureTheory.Function.ConditionalLExpectation` (see `old/scripts/mirror.py`).
+Mirror of `Mathlib.MeasureTheory.Function.ConditionalLExpectation` (see `new/scripts/mirror.py`).
 The imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.Function.ConditionalLExpectation`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.

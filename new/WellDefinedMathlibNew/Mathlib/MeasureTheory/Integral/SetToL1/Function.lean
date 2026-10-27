@@ -8,7 +8,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.Algebra.Module.ContinuousLinearMap
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Integral.SetToL1.Function`
 
-Mirror of `Mathlib.MeasureTheory.Integral.SetToL1.Function` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.MeasureTheory.Integral.SetToL1.Function` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.Integral.SetToL1.Function`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.

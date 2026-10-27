@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.Logic.Function.Basic
 /-!
 # Well-definedness tags for `Mathlib.Logic.Function.Iterate`
 
-Mirror of `Mathlib.Logic.Function.Iterate` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Mathlib.Logic.Function.Iterate` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Mathlib.Logic.Function.Iterate`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

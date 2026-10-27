@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Algebra.Ring.Hom.Defs
 /-!
 # Well-definedness tags for `Mathlib.Data.Int.Cast.Lemmas`
 
-Mirror of `Mathlib.Data.Int.Cast.Lemmas` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Mathlib.Data.Int.Cast.Lemmas` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Mathlib.Data.Int.Cast.Lemmas`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

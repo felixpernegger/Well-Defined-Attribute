@@ -15,7 +15,7 @@ import WellDefinedMathlibNew.Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.RamificationInertia.Ramification`
 
-Mirror of `Mathlib.NumberTheory.RamificationInertia.Ramification` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.NumberTheory.RamificationInertia.Ramification` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.NumberTheory.RamificationInertia.Ramification`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.GroupTheory.Perm.Sign
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Triangle.Removal`
 
-Mirror of `Mathlib.Combinatorics.SimpleGraph.Triangle.Removal` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.Combinatorics.SimpleGraph.Triangle.Removal` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Combinatorics.SimpleGraph.Triangle.Removal`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

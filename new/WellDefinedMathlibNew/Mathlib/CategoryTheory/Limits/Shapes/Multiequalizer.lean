@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.CategoryTheory.Limits.Shapes.Products
 /-!
 # Well-definedness tags for `Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer`
 
-Mirror of `Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

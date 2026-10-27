@@ -11,7 +11,7 @@ import WellDefinedMathlibNew.Mathlib.LinearAlgebra.Basis.Fin
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic`
 
-Mirror of `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

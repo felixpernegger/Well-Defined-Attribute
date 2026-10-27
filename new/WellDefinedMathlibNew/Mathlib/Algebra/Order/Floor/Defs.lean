@@ -11,7 +11,7 @@ import WellDefinedMathlibNew.Mathlib.Order.TypeTags
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Order.Floor.Defs`
 
-Mirror of `Mathlib.Algebra.Order.Floor.Defs` (see `old/scripts/mirror.py`). The imports and the
+Mirror of `Mathlib.Algebra.Order.Floor.Defs` (see `new/scripts/mirror.py`). The imports and the
 `--|` lines (a checklist of the declarations of `Mathlib.Algebra.Order.Floor.Defs`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

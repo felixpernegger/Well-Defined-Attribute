@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Logic.Function.Iterate
 /-!
 # Well-definedness tags for `Mathlib.Order.SymmDiff`
 
-Mirror of `Mathlib.Order.SymmDiff` (see `old/scripts/mirror.py`). The imports and the `--|` lines (a
+Mirror of `Mathlib.Order.SymmDiff` (see `new/scripts/mirror.py`). The imports and the `--|` lines (a
 checklist of the declarations of `Mathlib.Order.SymmDiff`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/

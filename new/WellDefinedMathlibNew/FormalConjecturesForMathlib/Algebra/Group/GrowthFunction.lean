@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Algebra.Group.GrowthFunction`
 
-Mirror of `FormalConjecturesForMathlib.Algebra.Group.GrowthFunction` (see `old/scripts/mirror.py`).
+Mirror of `FormalConjecturesForMathlib.Algebra.Group.GrowthFunction` (see `new/scripts/mirror.py`).
 The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Algebra.Group.GrowthFunction`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.

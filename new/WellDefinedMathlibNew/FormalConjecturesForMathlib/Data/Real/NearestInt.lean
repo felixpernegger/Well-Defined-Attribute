@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.Algebra.Order.Archimedean.Real.Basic
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Data.Real.NearestInt`
 
-Mirror of `FormalConjecturesForMathlib.Data.Real.NearestInt` (see `old/scripts/mirror.py`). The
+Mirror of `FormalConjecturesForMathlib.Data.Real.NearestInt` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Data.Real.NearestInt`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

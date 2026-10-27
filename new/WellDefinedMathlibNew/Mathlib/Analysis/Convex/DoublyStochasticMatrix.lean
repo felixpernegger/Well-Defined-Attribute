@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Analysis.InnerProductSpace.PiL2
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Convex.DoublyStochasticMatrix`
 
-Mirror of `Mathlib.Analysis.Convex.DoublyStochasticMatrix` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.Analysis.Convex.DoublyStochasticMatrix` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.Convex.DoublyStochasticMatrix`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.

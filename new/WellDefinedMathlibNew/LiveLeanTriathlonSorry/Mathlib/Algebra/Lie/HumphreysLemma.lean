@@ -12,7 +12,7 @@ import WellDefinedMathlibNew.Mathlib.LinearAlgebra.Trace
 /-!
 # Well-definedness tags for `LiveLeanTriathlonSorry.Mathlib.Algebra.Lie.HumphreysLemma`
 
-Mirror of `LiveLeanTriathlonSorry.Mathlib.Algebra.Lie.HumphreysLemma` (see `old/scripts/mirror.py`).
+Mirror of `LiveLeanTriathlonSorry.Mathlib.Algebra.Lie.HumphreysLemma` (see `new/scripts/mirror.py`).
 The imports and the `--|` lines (a checklist of the declarations of
 `LiveLeanTriathlonSorry.Mathlib.Algebra.Lie.HumphreysLemma`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.

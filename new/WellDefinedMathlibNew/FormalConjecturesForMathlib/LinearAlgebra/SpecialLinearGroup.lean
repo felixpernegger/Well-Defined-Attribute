@@ -11,7 +11,7 @@ import WellDefinedMathlibNew.Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 # Well-definedness tags for `FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup`
 
 Mirror of `FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup` (see
-`old/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
+`new/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

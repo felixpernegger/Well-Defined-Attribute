@@ -12,7 +12,7 @@ import WellDefinedMathlibNew.Mathlib.NumberTheory.Divisors
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.FactorisationProperties`
 
-Mirror of `Mathlib.NumberTheory.FactorisationProperties` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.NumberTheory.FactorisationProperties` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.NumberTheory.FactorisationProperties`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

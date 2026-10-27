@@ -8,7 +8,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Fin.VecNotation
 # Well-definedness tags for `FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket`
 
 Mirror of `FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket` (see
-`old/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
+`new/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

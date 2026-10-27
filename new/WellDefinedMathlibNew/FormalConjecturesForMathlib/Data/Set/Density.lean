@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Data.Set.Density`
 
-Mirror of `FormalConjecturesForMathlib.Data.Set.Density` (see `old/scripts/mirror.py`). The imports
+Mirror of `FormalConjecturesForMathlib.Data.Set.Density` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Data.Set.Density`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Nat.Log
 /-!
 # Well-definedness tags for `Mathlib.Data.Int.Log`
 
-Mirror of `Mathlib.Data.Int.Log` (see `old/scripts/mirror.py`). The imports and the `--|` lines (a
+Mirror of `Mathlib.Data.Int.Log` (see `new/scripts/mirror.py`). The imports and the `--|` lines (a
 checklist of the declarations of `Mathlib.Data.Int.Log`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/

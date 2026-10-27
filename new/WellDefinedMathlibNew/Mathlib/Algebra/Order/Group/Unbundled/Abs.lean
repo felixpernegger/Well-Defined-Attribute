@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Logic.Embedding.Basic
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Order.Group.Unbundled.Abs`
 
-Mirror of `Mathlib.Algebra.Order.Group.Unbundled.Abs` (see `old/scripts/mirror.py`). The imports and
+Mirror of `Mathlib.Algebra.Order.Group.Unbundled.Abs` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `Mathlib.Algebra.Order.Group.Unbundled.Abs`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

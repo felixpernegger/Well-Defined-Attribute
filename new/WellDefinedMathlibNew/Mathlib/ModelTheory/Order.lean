@@ -11,7 +11,7 @@ import WellDefinedMathlibNew.Mathlib.SetTheory.Cardinal.Aleph
 /-!
 # Well-definedness tags for `Mathlib.ModelTheory.Order`
 
-Mirror of `Mathlib.ModelTheory.Order` (see `old/scripts/mirror.py`). The imports and the `--|` lines
+Mirror of `Mathlib.ModelTheory.Order` (see `new/scripts/mirror.py`). The imports and the `--|` lines
 (a checklist of the declarations of `Mathlib.ModelTheory.Order`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity`
 
 Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity` (see
-`old/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
+`new/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity`) are generated; everything else
 is edited by hand. A tag goes below the checklist entry of its head.
 -/

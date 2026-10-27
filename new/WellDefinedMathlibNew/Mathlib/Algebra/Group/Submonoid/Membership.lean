@@ -9,7 +9,7 @@ import WellDefinedMathlibNew.Mathlib.Order.TypeTags
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Group.Submonoid.Membership`
 
-Mirror of `Mathlib.Algebra.Group.Submonoid.Membership` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.Algebra.Group.Submonoid.Membership` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.Algebra.Group.Submonoid.Membership`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

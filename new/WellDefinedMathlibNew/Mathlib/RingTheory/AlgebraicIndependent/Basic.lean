@@ -14,7 +14,7 @@ import WellDefinedMathlibNew.Mathlib.SetTheory.Cardinal.Finite
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.AlgebraicIndependent.Basic`
 
-Mirror of `Mathlib.RingTheory.AlgebraicIndependent.Basic` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.RingTheory.AlgebraicIndependent.Basic` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.RingTheory.AlgebraicIndependent.Basic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

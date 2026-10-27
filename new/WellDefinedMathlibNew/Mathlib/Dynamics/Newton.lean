@@ -15,7 +15,7 @@ import WellDefinedMathlibNew.Mathlib.RingTheory.UniqueFactorizationDomain.Factor
 /-!
 # Well-definedness tags for `Mathlib.Dynamics.Newton`
 
-Mirror of `Mathlib.Dynamics.Newton` (see `old/scripts/mirror.py`). The imports and the `--|` lines
+Mirror of `Mathlib.Dynamics.Newton` (see `new/scripts/mirror.py`). The imports and the `--|` lines
 (a checklist of the declarations of `Mathlib.Dynamics.Newton`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

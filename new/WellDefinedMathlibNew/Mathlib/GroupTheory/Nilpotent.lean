@@ -13,7 +13,7 @@ import WellDefinedMathlibNew.Mathlib.RingTheory.Ideal.Maps
 /-!
 # Well-definedness tags for `Mathlib.GroupTheory.Nilpotent`
 
-Mirror of `Mathlib.GroupTheory.Nilpotent` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Mathlib.GroupTheory.Nilpotent` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Mathlib.GroupTheory.Nilpotent`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

@@ -15,7 +15,7 @@ import WellDefinedMathlibNew.Mathlib.SetTheory.Cardinal.Aleph
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.KrullDimension.Basic`
 
-Mirror of `Mathlib.RingTheory.KrullDimension.Basic` (see `old/scripts/mirror.py`). The imports and
+Mirror of `Mathlib.RingTheory.KrullDimension.Basic` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `Mathlib.RingTheory.KrullDimension.Basic`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

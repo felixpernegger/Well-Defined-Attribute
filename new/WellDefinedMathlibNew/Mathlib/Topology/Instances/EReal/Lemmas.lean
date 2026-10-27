@@ -16,7 +16,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.MetricSpace.Bounded
 /-!
 # Well-definedness tags for `Mathlib.Topology.Instances.EReal.Lemmas`
 
-Mirror of `Mathlib.Topology.Instances.EReal.Lemmas` (see `old/scripts/mirror.py`). The imports and
+Mirror of `Mathlib.Topology.Instances.EReal.Lemmas` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `Mathlib.Topology.Instances.EReal.Lemmas`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

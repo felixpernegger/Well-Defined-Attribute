@@ -12,7 +12,7 @@ import WellDefinedMathlibNew.Mathlib.LinearAlgebra.Basis.Fin
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Log.Basic`
 
-Mirror of `Mathlib.Analysis.SpecialFunctions.Log.Basic` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.Analysis.SpecialFunctions.Log.Basic` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.SpecialFunctions.Log.Basic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

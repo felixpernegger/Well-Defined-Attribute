@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.Algebra.InfiniteSum.Defs
 /-!
 # Well-definedness tags for `Mathlib.AlgebraicGeometry.IdealSheaf.Basic`
 
-Mirror of `Mathlib.AlgebraicGeometry.IdealSheaf.Basic` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.AlgebraicGeometry.IdealSheaf.Basic` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.AlgebraicGeometry.IdealSheaf.Basic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

@@ -8,7 +8,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Finset.Density
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Polynomial.HasseDeriv`
 
-Mirror of `Mathlib.Algebra.Polynomial.HasseDeriv` (see `old/scripts/mirror.py`). The imports and the
+Mirror of `Mathlib.Algebra.Polynomial.HasseDeriv` (see `new/scripts/mirror.py`). The imports and the
 `--|` lines (a checklist of the declarations of `Mathlib.Algebra.Polynomial.HasseDeriv`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

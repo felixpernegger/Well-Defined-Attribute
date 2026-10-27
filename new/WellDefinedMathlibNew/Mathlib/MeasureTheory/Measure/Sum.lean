@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.Sum`
 
-Mirror of `Mathlib.MeasureTheory.Measure.Sum` (see `old/scripts/mirror.py`). The imports and the
+Mirror of `Mathlib.MeasureTheory.Measure.Sum` (see `new/scripts/mirror.py`). The imports and the
 `--|` lines (a checklist of the declarations of `Mathlib.MeasureTheory.Measure.Sum`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

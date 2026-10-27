@@ -10,7 +10,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.Instances.EReal.Lemmas
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.MeasureSpaceDef`
 
-Mirror of `Mathlib.MeasureTheory.Measure.MeasureSpaceDef` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.MeasureTheory.Measure.MeasureSpaceDef` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.Measure.MeasureSpaceDef`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

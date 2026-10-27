@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Nat.Factors
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.PrimeFin`
 
-Mirror of `Mathlib.Data.Nat.PrimeFin` (see `old/scripts/mirror.py`). The imports and the `--|` lines
+Mirror of `Mathlib.Data.Nat.PrimeFin` (see `new/scripts/mirror.py`). The imports and the `--|` lines
 (a checklist of the declarations of `Mathlib.Data.Nat.PrimeFin`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

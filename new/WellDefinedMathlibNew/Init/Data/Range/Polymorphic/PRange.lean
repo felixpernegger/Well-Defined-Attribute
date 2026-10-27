@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Init.Data.Option.Lemmas
 /-!
 # Well-definedness tags for `Init.Data.Range.Polymorphic.PRange`
 
-Mirror of `Init.Data.Range.Polymorphic.PRange` (see `old/scripts/mirror.py`). The imports and the
+Mirror of `Init.Data.Range.Polymorphic.PRange` (see `new/scripts/mirror.py`). The imports and the
 `--|` lines (a checklist of the declarations of `Init.Data.Range.Polymorphic.PRange`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

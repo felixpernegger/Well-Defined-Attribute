@@ -11,7 +11,7 @@ import WellDefinedMathlibNew.Mathlib.ModelTheory.Basic
 /-!
 # Well-definedness tags for `Mathlib.ModelTheory.Algebra.Ring.Basic`
 
-Mirror of `Mathlib.ModelTheory.Algebra.Ring.Basic` (see `old/scripts/mirror.py`). The imports and
+Mirror of `Mathlib.ModelTheory.Algebra.Ring.Basic` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `Mathlib.ModelTheory.Algebra.Ring.Basic`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

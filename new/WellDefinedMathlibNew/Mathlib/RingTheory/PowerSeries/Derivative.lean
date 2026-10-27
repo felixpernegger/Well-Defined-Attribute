@@ -10,7 +10,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.UniformSpace.Completion
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.PowerSeries.Derivative`
 
-Mirror of `Mathlib.RingTheory.PowerSeries.Derivative` (see `old/scripts/mirror.py`). The imports and
+Mirror of `Mathlib.RingTheory.PowerSeries.Derivative` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `Mathlib.RingTheory.PowerSeries.Derivative`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

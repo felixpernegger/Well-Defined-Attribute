@@ -18,7 +18,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.Defs.Filter
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.KrullDimension.Module`
 
-Mirror of `Mathlib.RingTheory.KrullDimension.Module` (see `old/scripts/mirror.py`). The imports and
+Mirror of `Mathlib.RingTheory.KrullDimension.Module` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `Mathlib.RingTheory.KrullDimension.Module`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

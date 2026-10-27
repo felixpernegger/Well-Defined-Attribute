@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Init.Data.Fin.Basic
 /-!
 # Well-definedness tags for `Init.Data.Char.Basic`
 
-Mirror of `Init.Data.Char.Basic` (see `old/scripts/mirror.py`). The imports and the `--|` lines (a
+Mirror of `Init.Data.Char.Basic` (see `new/scripts/mirror.py`). The imports and the `--|` lines (a
 checklist of the declarations of `Init.Data.Char.Basic`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/

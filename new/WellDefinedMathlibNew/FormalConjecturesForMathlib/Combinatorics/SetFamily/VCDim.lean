@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Set.Card
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim`
 
-Mirror of `FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim` (see `old/scripts/mirror.py`).
+Mirror of `FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim` (see `new/scripts/mirror.py`).
 The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.

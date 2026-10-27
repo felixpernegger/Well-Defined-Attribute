@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.GroupTheory.OrderOfElement
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.GroupTheory.Torsion`
 
-Mirror of `FormalConjecturesForMathlib.GroupTheory.Torsion` (see `old/scripts/mirror.py`). The
+Mirror of `FormalConjecturesForMathlib.GroupTheory.Torsion` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.GroupTheory.Torsion`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.

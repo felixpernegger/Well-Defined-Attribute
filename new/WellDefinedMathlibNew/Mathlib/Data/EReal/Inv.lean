@@ -9,7 +9,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Fintype.Card
 /-!
 # Well-definedness tags for `Mathlib.Data.EReal.Inv`
 
-Mirror of `Mathlib.Data.EReal.Inv` (see `old/scripts/mirror.py`). The imports and the `--|` lines (a
+Mirror of `Mathlib.Data.EReal.Inv` (see `new/scripts/mirror.py`). The imports and the `--|` lines (a
 checklist of the declarations of `Mathlib.Data.EReal.Inv`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/

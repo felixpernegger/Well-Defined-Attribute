@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Order.Interval.Multiset
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.Schnirelmann`
 
-Mirror of `Mathlib.Combinatorics.Schnirelmann` (see `old/scripts/mirror.py`). The imports and the
+Mirror of `Mathlib.Combinatorics.Schnirelmann` (see `new/scripts/mirror.py`). The imports and the
 `--|` lines (a checklist of the declarations of `Mathlib.Combinatorics.Schnirelmann`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

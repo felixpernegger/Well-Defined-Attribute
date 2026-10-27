@@ -8,7 +8,7 @@ import WellDefinedMathlibNew.Mathlib.Order.TypeTags
 /-!
 # Well-definedness tags for `Mathlib.Order.Filter.AtTopBot.Defs`
 
-Mirror of `Mathlib.Order.Filter.AtTopBot.Defs` (see `old/scripts/mirror.py`). The imports and the
+Mirror of `Mathlib.Order.Filter.AtTopBot.Defs` (see `new/scripts/mirror.py`). The imports and the
 `--|` lines (a checklist of the declarations of `Mathlib.Order.Filter.AtTopBot.Defs`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

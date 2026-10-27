@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Init.Data.String.Bootstrap
 /-!
 # Well-definedness tags for `Init.Util`
 
-Mirror of `Init.Util` (see `old/scripts/mirror.py`). The imports and the `--|` lines (a checklist of
+Mirror of `Init.Util` (see `new/scripts/mirror.py`). The imports and the `--|` lines (a checklist of
 the declarations of `Init.Util`) are generated; everything else is edited by hand. A tag goes below
 the checklist entry of its head.
 -/

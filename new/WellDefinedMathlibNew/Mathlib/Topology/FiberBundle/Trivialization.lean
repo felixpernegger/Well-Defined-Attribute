@@ -8,7 +8,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.OpenPartialHomeomorph.Defs
 /-!
 # Well-definedness tags for `Mathlib.Topology.FiberBundle.Trivialization`
 
-Mirror of `Mathlib.Topology.FiberBundle.Trivialization` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.Topology.FiberBundle.Trivialization` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.Topology.FiberBundle.Trivialization`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

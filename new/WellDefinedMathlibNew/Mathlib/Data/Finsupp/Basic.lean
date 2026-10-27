@@ -9,7 +9,7 @@ import WellDefinedMathlibNew.Mathlib.Data.PNat.Notation
 /-!
 # Well-definedness tags for `Mathlib.Data.Finsupp.Basic`
 
-Mirror of `Mathlib.Data.Finsupp.Basic` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Mathlib.Data.Finsupp.Basic` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Mathlib.Data.Finsupp.Basic`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

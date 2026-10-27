@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Set.Card
 /-!
 # Well-definedness tags for `Mathlib.Order.Height`
 
-Mirror of `Mathlib.Order.Height` (see `old/scripts/mirror.py`). The imports and the `--|` lines (a
+Mirror of `Mathlib.Order.Height` (see `new/scripts/mirror.py`). The imports and the `--|` lines (a
 checklist of the declarations of `Mathlib.Order.Height`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/

@@ -8,7 +8,7 @@ import WellDefinedMathlibNew.Mathlib.Order.SuccPred.Basic
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Nth`
 
-Mirror of `Mathlib.Data.Nat.Nth` (see `old/scripts/mirror.py`). The imports and the `--|` lines (a
+Mirror of `Mathlib.Data.Nat.Nth` (see `new/scripts/mirror.py`). The imports and the `--|` lines (a
 checklist of the declarations of `Mathlib.Data.Nat.Nth`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/

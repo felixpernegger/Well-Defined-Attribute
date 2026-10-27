@@ -13,7 +13,7 @@ import WellDefinedMathlibNew.Mathlib.Order.TypeTags
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Data.Finset.ReciprocalSum`
 
-Mirror of `FormalConjecturesForMathlib.Data.Finset.ReciprocalSum` (see `old/scripts/mirror.py`). The
+Mirror of `FormalConjecturesForMathlib.Data.Finset.ReciprocalSum` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Data.Finset.ReciprocalSum`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

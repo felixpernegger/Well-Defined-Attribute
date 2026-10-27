@@ -9,7 +9,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.Defs.Filter
 # Well-definedness tags for `FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated`
 
 Mirror of `FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated` (see
-`old/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
+`new/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated`) are generated; everything else
 is edited by hand. A tag goes below the checklist entry of its head.
 -/

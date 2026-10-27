@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Analytic.Order`
 
-Mirror of `Mathlib.Analysis.Analytic.Order` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Mathlib.Analysis.Analytic.Order` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Mathlib.Analysis.Analytic.Order`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

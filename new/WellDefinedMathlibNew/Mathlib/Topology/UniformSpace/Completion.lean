@@ -10,7 +10,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.Defs.Filter
 /-!
 # Well-definedness tags for `Mathlib.Topology.UniformSpace.Completion`
 
-Mirror of `Mathlib.Topology.UniformSpace.Completion` (see `old/scripts/mirror.py`). The imports and
+Mirror of `Mathlib.Topology.UniformSpace.Completion` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `Mathlib.Topology.UniformSpace.Completion`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Analysis.SpecialFunctions.Trigonometric.Inv
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Complex.Arg`
 
-Mirror of `Mathlib.Analysis.SpecialFunctions.Complex.Arg` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.Analysis.SpecialFunctions.Complex.Arg` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.SpecialFunctions.Complex.Arg`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

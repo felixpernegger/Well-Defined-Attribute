@@ -10,7 +10,7 @@ import WellDefinedMathlibNew.Mathlib.Data.PNat.Basic
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex`
 
 Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex` (see
-`old/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
+`new/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

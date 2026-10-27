@@ -16,7 +16,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.OpenPartialHomeomorph.Defs
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.RootSystem.IsValuedIn`
 
-Mirror of `Mathlib.LinearAlgebra.RootSystem.IsValuedIn` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.LinearAlgebra.RootSystem.IsValuedIn` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.LinearAlgebra.RootSystem.IsValuedIn`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

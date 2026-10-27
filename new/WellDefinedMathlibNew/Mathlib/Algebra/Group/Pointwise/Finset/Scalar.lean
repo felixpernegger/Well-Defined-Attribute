@@ -9,7 +9,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Fintype.Card
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Group.Pointwise.Finset.Scalar`
 
-Mirror of `Mathlib.Algebra.Group.Pointwise.Finset.Scalar` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.Algebra.Group.Pointwise.Finset.Scalar` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.Algebra.Group.Pointwise.Finset.Scalar`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.MeasureTheory.Measure.Dirac.Def
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.Map`
 
-Mirror of `Mathlib.MeasureTheory.Measure.Map` (see `old/scripts/mirror.py`). The imports and the
+Mirror of `Mathlib.MeasureTheory.Measure.Map` (see `new/scripts/mirror.py`). The imports and the
 `--|` lines (a checklist of the declarations of `Mathlib.MeasureTheory.Measure.Map`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

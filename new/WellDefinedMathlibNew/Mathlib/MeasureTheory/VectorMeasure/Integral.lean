@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.MeasureTheory.VectorMeasure.Operations
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.VectorMeasure.Integral`
 
-Mirror of `Mathlib.MeasureTheory.VectorMeasure.Integral` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.MeasureTheory.VectorMeasure.Integral` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.VectorMeasure.Integral`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

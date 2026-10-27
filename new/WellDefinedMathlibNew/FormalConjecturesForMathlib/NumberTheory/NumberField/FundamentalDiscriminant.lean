@@ -11,7 +11,7 @@ import WellDefinedMathlibNew.Mathlib.RingTheory.UniqueFactorizationDomain.Factor
 # Well-definedness tags for `FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant`
 
 Mirror of `FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant` (see
-`old/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
+`new/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

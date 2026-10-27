@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalC
 # Well-definedness tags for `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital`
 
 Mirror of `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital` (see
-`old/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
+`new/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

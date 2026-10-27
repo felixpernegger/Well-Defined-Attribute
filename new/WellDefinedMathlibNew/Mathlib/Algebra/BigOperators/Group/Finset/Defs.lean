@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Fintype.Sets
 /-!
 # Well-definedness tags for `Mathlib.Algebra.BigOperators.Group.Finset.Defs`
 
-Mirror of `Mathlib.Algebra.BigOperators.Group.Finset.Defs` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.Algebra.BigOperators.Group.Finset.Defs` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Algebra.BigOperators.Group.Finset.Defs`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.

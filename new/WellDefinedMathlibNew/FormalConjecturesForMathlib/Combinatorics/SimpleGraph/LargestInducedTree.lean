@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Data.ZMod.Basic
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree`
 
 Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree` (see
-`old/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
+`new/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

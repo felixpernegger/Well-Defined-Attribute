@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.MeasureTheory.Integral.Bochner.Basic
 /-!
 # Well-definedness tags for `Mathlib.Probability.Kernel.WithDensity`
 
-Mirror of `Mathlib.Probability.Kernel.WithDensity` (see `old/scripts/mirror.py`). The imports and
+Mirror of `Mathlib.Probability.Kernel.WithDensity` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `Mathlib.Probability.Kernel.WithDensity`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

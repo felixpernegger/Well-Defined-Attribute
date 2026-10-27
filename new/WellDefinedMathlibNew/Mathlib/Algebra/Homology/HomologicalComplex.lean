@@ -11,7 +11,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Int.Cast.Lemmas
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Homology.HomologicalComplex`
 
-Mirror of `Mathlib.Algebra.Homology.HomologicalComplex` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.Algebra.Homology.HomologicalComplex` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.Algebra.Homology.HomologicalComplex`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Probability.Moments.Variance
 /-!
 # Well-definedness tags for `Mathlib.Probability.CondVar`
 
-Mirror of `Mathlib.Probability.CondVar` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Mathlib.Probability.CondVar` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Mathlib.Probability.CondVar`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

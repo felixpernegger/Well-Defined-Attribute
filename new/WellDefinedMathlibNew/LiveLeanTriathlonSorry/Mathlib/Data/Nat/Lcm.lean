@@ -18,7 +18,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.UniformSpace.Completion
 /-!
 # Well-definedness tags for `LiveLeanTriathlonSorry.Mathlib.Data.Nat.Lcm`
 
-Mirror of `LiveLeanTriathlonSorry.Mathlib.Data.Nat.Lcm` (see `old/scripts/mirror.py`). The imports
+Mirror of `LiveLeanTriathlonSorry.Mathlib.Data.Nat.Lcm` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `LiveLeanTriathlonSorry.Mathlib.Data.Nat.Lcm`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

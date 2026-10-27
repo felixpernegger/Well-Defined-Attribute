@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Order.OrderIsoNat
 /-!
 # Well-definedness tags for `Mathlib.Order.KrullDimension`
 
-Mirror of `Mathlib.Order.KrullDimension` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Mathlib.Order.KrullDimension` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Mathlib.Order.KrullDimension`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

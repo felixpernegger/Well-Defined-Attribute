@@ -9,7 +9,7 @@ import WellDefinedMathlibNew.Mathlib.Order.SymmDiff
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Ring.CharZero`
 
-Mirror of `Mathlib.Algebra.Ring.CharZero` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Mathlib.Algebra.Ring.CharZero` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Mathlib.Algebra.Ring.CharZero`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

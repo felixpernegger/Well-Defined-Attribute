@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.Analysis.SpecialFunctions.Trigonometric.Bas
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse`
 
-Mirror of `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse` (see `old/scripts/mirror.py`).
+Mirror of `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse` (see `new/scripts/mirror.py`).
 The imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.

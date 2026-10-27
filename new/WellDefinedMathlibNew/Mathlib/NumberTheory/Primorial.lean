@@ -9,7 +9,7 @@ import WellDefinedMathlibNew.Mathlib.RingTheory.UniqueFactorizationDomain.Factor
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.Primorial`
 
-Mirror of `Mathlib.NumberTheory.Primorial` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Mathlib.NumberTheory.Primorial` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Mathlib.NumberTheory.Primorial`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

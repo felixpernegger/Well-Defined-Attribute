@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Logic.Function.Basic
 /-!
 # Well-definedness tags for `Mathlib.Logic.Equiv.Defs`
 
-Mirror of `Mathlib.Logic.Equiv.Defs` (see `old/scripts/mirror.py`). The imports and the `--|` lines
+Mirror of `Mathlib.Logic.Equiv.Defs` (see `new/scripts/mirror.py`). The imports and the `--|` lines
 (a checklist of the declarations of `Mathlib.Logic.Equiv.Defs`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

@@ -10,7 +10,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.Defs.Filter
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Geometry.Metric`
 
-Mirror of `FormalConjecturesForMathlib.Geometry.Metric` (see `old/scripts/mirror.py`). The imports
+Mirror of `FormalConjecturesForMathlib.Geometry.Metric` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Geometry.Metric`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.RingTheory.Multiplicity
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.PadicValNat`
 
-Mirror of `Mathlib.Data.Nat.PadicValNat` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Mathlib.Data.Nat.PadicValNat` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Mathlib.Data.Nat.PadicValNat`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

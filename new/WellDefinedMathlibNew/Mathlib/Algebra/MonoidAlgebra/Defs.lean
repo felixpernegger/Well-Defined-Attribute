@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Finsupp.Basic
 /-!
 # Well-definedness tags for `Mathlib.Algebra.MonoidAlgebra.Defs`
 
-Mirror of `Mathlib.Algebra.MonoidAlgebra.Defs` (see `old/scripts/mirror.py`). The imports and the
+Mirror of `Mathlib.Algebra.MonoidAlgebra.Defs` (see `new/scripts/mirror.py`). The imports and the
 `--|` lines (a checklist of the declarations of `Mathlib.Algebra.MonoidAlgebra.Defs`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Init.Util
 /-!
 # Well-definedness tags for `Init.GetElem`
 
-Mirror of `Init.GetElem` (see `old/scripts/mirror.py`). The imports and the `--|` lines (a checklist
+Mirror of `Init.GetElem` (see `new/scripts/mirror.py`). The imports and the `--|` lines (a checklist
 of the declarations of `Init.GetElem`) are generated; everything else is edited by hand. A tag goes
 below the checklist entry of its head.
 -/

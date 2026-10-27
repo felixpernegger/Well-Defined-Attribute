@@ -12,7 +12,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.UniformSpace.Completion
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecificLimits.Normed`
 
-Mirror of `Mathlib.Analysis.SpecificLimits.Normed` (see `old/scripts/mirror.py`). The imports and
+Mirror of `Mathlib.Analysis.SpecificLimits.Normed` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `Mathlib.Analysis.SpecificLimits.Normed`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

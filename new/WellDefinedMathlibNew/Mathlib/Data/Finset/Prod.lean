@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Nat.Choose.Basic
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Prod`
 
-Mirror of `Mathlib.Data.Finset.Prod` (see `old/scripts/mirror.py`). The imports and the `--|` lines
+Mirror of `Mathlib.Data.Finset.Prod` (see `new/scripts/mirror.py`). The imports and the `--|` lines
 (a checklist of the declarations of `Mathlib.Data.Finset.Prod`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

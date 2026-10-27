@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Data.ZMod.Basic
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Girth`
 
-Mirror of `Mathlib.Combinatorics.SimpleGraph.Girth` (see `old/scripts/mirror.py`). The imports and
+Mirror of `Mathlib.Combinatorics.SimpleGraph.Girth` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `Mathlib.Combinatorics.SimpleGraph.Girth`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

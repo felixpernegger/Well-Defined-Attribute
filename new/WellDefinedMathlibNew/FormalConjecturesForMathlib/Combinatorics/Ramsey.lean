@@ -8,7 +8,7 @@ import WellDefinedMathlibNew.Mathlib.Order.Interval.Multiset
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.Ramsey`
 
-Mirror of `FormalConjecturesForMathlib.Combinatorics.Ramsey` (see `old/scripts/mirror.py`). The
+Mirror of `FormalConjecturesForMathlib.Combinatorics.Ramsey` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Combinatorics.Ramsey`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

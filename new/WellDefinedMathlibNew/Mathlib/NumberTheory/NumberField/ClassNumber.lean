@@ -12,7 +12,7 @@ import WellDefinedMathlibNew.Mathlib.SetTheory.Cardinal.Continuum
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.NumberField.ClassNumber`
 
-Mirror of `Mathlib.NumberTheory.NumberField.ClassNumber` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.NumberTheory.NumberField.ClassNumber` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.NumberTheory.NumberField.ClassNumber`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

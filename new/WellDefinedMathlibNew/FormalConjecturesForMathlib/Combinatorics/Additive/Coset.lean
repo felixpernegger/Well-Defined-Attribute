@@ -83,7 +83,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.MetricSpace.HausdorffDimension
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.Additive.Coset`
 
-Mirror of `FormalConjecturesForMathlib.Combinatorics.Additive.Coset` (see `old/scripts/mirror.py`).
+Mirror of `FormalConjecturesForMathlib.Combinatorics.Additive.Coset` (see `new/scripts/mirror.py`).
 The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Combinatorics.Additive.Coset`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.

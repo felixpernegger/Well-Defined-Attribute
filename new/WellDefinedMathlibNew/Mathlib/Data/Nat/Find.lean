@@ -4,7 +4,7 @@ import WellDefinedMathlibNew.Core
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Find`
 
-Mirror of `Mathlib.Data.Nat.Find` (see `old/scripts/mirror.py`). The imports and the `--|` lines (a
+Mirror of `Mathlib.Data.Nat.Find` (see `new/scripts/mirror.py`). The imports and the `--|` lines (a
 checklist of the declarations of `Mathlib.Data.Nat.Find`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/

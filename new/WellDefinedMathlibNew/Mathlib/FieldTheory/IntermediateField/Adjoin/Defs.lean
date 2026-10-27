@@ -9,7 +9,7 @@ import WellDefinedMathlibNew.Mathlib.RingTheory.Ideal.Span
 /-!
 # Well-definedness tags for `Mathlib.FieldTheory.IntermediateField.Adjoin.Defs`
 
-Mirror of `Mathlib.FieldTheory.IntermediateField.Adjoin.Defs` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.FieldTheory.IntermediateField.Adjoin.Defs` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.FieldTheory.IntermediateField.Adjoin.Defs`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

@@ -12,7 +12,7 @@ import WellDefinedMathlibNew.Mathlib.Order.SuccPred.Basic
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.Ideal.Span`
 
-Mirror of `Mathlib.RingTheory.Ideal.Span` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Mathlib.RingTheory.Ideal.Span` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Mathlib.RingTheory.Ideal.Span`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

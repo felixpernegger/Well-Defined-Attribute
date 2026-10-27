@@ -11,7 +11,7 @@ import WellDefinedMathlibNew.Mathlib.NumberTheory.LSeries.Basic
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.LSeries.RiemannZeta`
 
-Mirror of `Mathlib.NumberTheory.LSeries.RiemannZeta` (see `old/scripts/mirror.py`). The imports and
+Mirror of `Mathlib.NumberTheory.LSeries.RiemannZeta` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `Mathlib.NumberTheory.LSeries.RiemannZeta`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

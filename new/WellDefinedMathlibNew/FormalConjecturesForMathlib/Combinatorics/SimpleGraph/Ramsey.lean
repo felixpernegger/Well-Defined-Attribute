@@ -9,7 +9,7 @@ import WellDefinedMathlibNew.Mathlib.Data.NNRat.Defs
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey`
 
 Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey` (see
-`old/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
+`new/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

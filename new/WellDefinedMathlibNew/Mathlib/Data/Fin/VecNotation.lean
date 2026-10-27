@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Order.SymmDiff
 /-!
 # Well-definedness tags for `Mathlib.Data.Fin.VecNotation`
 
-Mirror of `Mathlib.Data.Fin.VecNotation` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Mathlib.Data.Fin.VecNotation` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Mathlib.Data.Fin.VecNotation`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

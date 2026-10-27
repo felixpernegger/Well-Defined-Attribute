@@ -14,7 +14,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.Defs.Filter
 /-!
 # Well-definedness tags for `Mathlib.CategoryTheory.Sites.Over`
 
-Mirror of `Mathlib.CategoryTheory.Sites.Over` (see `old/scripts/mirror.py`). The imports and the
+Mirror of `Mathlib.CategoryTheory.Sites.Over` (see `new/scripts/mirror.py`). The imports and the
 `--|` lines (a checklist of the declarations of `Mathlib.CategoryTheory.Sites.Over`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

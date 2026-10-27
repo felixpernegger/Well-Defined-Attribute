@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Init.Data.Ord.Basic
 /-!
 # Well-definedness tags for `Init.Data.Order.Ord`
 
-Mirror of `Init.Data.Order.Ord` (see `old/scripts/mirror.py`). The imports and the `--|` lines (a
+Mirror of `Init.Data.Order.Ord` (see `new/scripts/mirror.py`). The imports and the `--|` lines (a
 checklist of the declarations of `Init.Data.Order.Ord`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/

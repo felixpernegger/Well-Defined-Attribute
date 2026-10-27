@@ -11,7 +11,7 @@ import WellDefinedMathlibNew.Mathlib.Order.Interval.Multiset
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover`
 
 Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover` (see
-`old/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
+`new/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

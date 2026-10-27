@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.MeasureTheory.Integral.Bochner.Basic
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.ProbabilityMeasure`
 
-Mirror of `Mathlib.MeasureTheory.Measure.ProbabilityMeasure` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.MeasureTheory.Measure.ProbabilityMeasure` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.Measure.ProbabilityMeasure`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

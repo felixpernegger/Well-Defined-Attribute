@@ -12,7 +12,7 @@ import WellDefinedMathlibNew.Mathlib.RingTheory.Ideal.Span
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.RingTheory.Noetherian.Defs`
 
-Mirror of `FormalConjecturesForMathlib.RingTheory.Noetherian.Defs` (see `old/scripts/mirror.py`).
+Mirror of `FormalConjecturesForMathlib.RingTheory.Noetherian.Defs` (see `new/scripts/mirror.py`).
 The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.RingTheory.Noetherian.Defs`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.

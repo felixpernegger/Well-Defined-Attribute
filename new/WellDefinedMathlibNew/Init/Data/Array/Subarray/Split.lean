@@ -8,7 +8,7 @@ import WellDefinedMathlibNew.Init.Data.Nat.Gcd
 /-!
 # Well-definedness tags for `Init.Data.Array.Subarray.Split`
 
-Mirror of `Init.Data.Array.Subarray.Split` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Init.Data.Array.Subarray.Split` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Init.Data.Array.Subarray.Split`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

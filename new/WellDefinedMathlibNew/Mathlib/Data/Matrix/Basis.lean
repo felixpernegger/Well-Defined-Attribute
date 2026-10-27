@@ -12,7 +12,7 @@ import WellDefinedMathlibNew.Mathlib.Order.SuccPred.Basic
 /-!
 # Well-definedness tags for `Mathlib.Data.Matrix.Basis`
 
-Mirror of `Mathlib.Data.Matrix.Basis` (see `old/scripts/mirror.py`). The imports and the `--|` lines
+Mirror of `Mathlib.Data.Matrix.Basis` (see `new/scripts/mirror.py`). The imports and the `--|` lines
 (a checklist of the declarations of `Mathlib.Data.Matrix.Basis`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

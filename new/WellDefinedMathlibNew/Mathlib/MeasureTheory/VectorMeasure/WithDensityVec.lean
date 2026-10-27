@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.MeasureTheory.VectorMeasure.Integral
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.VectorMeasure.WithDensityVec`
 
-Mirror of `Mathlib.MeasureTheory.VectorMeasure.WithDensityVec` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.MeasureTheory.VectorMeasure.WithDensityVec` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.VectorMeasure.WithDensityVec`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

@@ -8,7 +8,7 @@ import WellDefinedMathlibNew.Mathlib.Order.Filter.AtTopBot.Defs
 # Well-definedness tags for `FormalConjecturesForMathlib.NumberTheory.AdditiveComplement`
 
 Mirror of `FormalConjecturesForMathlib.NumberTheory.AdditiveComplement` (see
-`old/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
+`new/scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.NumberTheory.AdditiveComplement`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

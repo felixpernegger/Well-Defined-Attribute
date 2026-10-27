@@ -11,7 +11,7 @@ import WellDefinedMathlibNew.Mathlib.RingTheory.UniqueFactorizationDomain.Factor
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.ArithmeticFunction.Misc`
 
-Mirror of `Mathlib.NumberTheory.ArithmeticFunction.Misc` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.NumberTheory.ArithmeticFunction.Misc` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.NumberTheory.ArithmeticFunction.Misc`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

@@ -10,7 +10,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.Defs.Filter
 /-!
 # Well-definedness tags for `LiveLeanTriathlonSorry.Mathlib.Topology.Connected.Basic`
 
-Mirror of `LiveLeanTriathlonSorry.Mathlib.Topology.Connected.Basic` (see `old/scripts/mirror.py`).
+Mirror of `LiveLeanTriathlonSorry.Mathlib.Topology.Connected.Basic` (see `new/scripts/mirror.py`).
 The imports and the `--|` lines (a checklist of the declarations of
 `LiveLeanTriathlonSorry.Mathlib.Topology.Connected.Basic`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.

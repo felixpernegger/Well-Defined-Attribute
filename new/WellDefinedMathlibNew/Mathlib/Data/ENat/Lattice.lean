@@ -11,7 +11,7 @@ import WellDefinedMathlibNew.Mathlib.Order.SuccPred.Basic
 /-!
 # Well-definedness tags for `Mathlib.Data.ENat.Lattice`
 
-Mirror of `Mathlib.Data.ENat.Lattice` (see `old/scripts/mirror.py`). The imports and the `--|` lines
+Mirror of `Mathlib.Data.ENat.Lattice` (see `new/scripts/mirror.py`). The imports and the `--|` lines
 (a checklist of the declarations of `Mathlib.Data.ENat.Lattice`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

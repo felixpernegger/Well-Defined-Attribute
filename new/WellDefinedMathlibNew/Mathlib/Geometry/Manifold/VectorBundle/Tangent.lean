@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.VectorBundle.Basic
 /-!
 # Well-definedness tags for `Mathlib.Geometry.Manifold.VectorBundle.Tangent`
 
-Mirror of `Mathlib.Geometry.Manifold.VectorBundle.Tangent` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.Geometry.Manifold.VectorBundle.Tangent` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Geometry.Manifold.VectorBundle.Tangent`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.

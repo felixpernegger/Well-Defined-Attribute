@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.RingTheory.KrullDimension.Basic
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.NumberField.Discriminant.Defs`
 
-Mirror of `Mathlib.NumberTheory.NumberField.Discriminant.Defs` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.NumberTheory.NumberField.Discriminant.Defs` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.NumberTheory.NumberField.Discriminant.Defs`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

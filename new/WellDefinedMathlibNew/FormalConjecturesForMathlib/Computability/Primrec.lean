@@ -11,7 +11,7 @@ import WellDefinedMathlibNew.Mathlib.Order.TypeTags
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Computability.Primrec`
 
-Mirror of `FormalConjecturesForMathlib.Computability.Primrec` (see `old/scripts/mirror.py`). The
+Mirror of `FormalConjecturesForMathlib.Computability.Primrec` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Computability.Primrec`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

@@ -13,7 +13,7 @@ import WellDefinedMathlibNew.Mathlib.Order.OrderIsoNat
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Dimension.Basic`
 
-Mirror of `Mathlib.LinearAlgebra.Dimension.Basic` (see `old/scripts/mirror.py`). The imports and the
+Mirror of `Mathlib.LinearAlgebra.Dimension.Basic` (see `new/scripts/mirror.py`). The imports and the
 `--|` lines (a checklist of the declarations of `Mathlib.LinearAlgebra.Dimension.Basic`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

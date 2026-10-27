@@ -16,7 +16,7 @@ collection's `RESULTS.md` here states its counts and every verdict that differs 
   `WellDefinedMathlibNew` directly and keeps its local `wd_discharger` extensions, as in old.
 - `WellDefinedMathlibNew` (`new/WellDefinedMathlibNew/`) started as a copy of the mirror
   `old/WellDefinedMathlib/` importing `WellDefined`, and is now where tags are maintained (the old
-  mirror is frozen); build it with `python3 old/scripts/mirror.py build --new`. The `for body`
+  mirror is frozen); build it with `python3 new/scripts/mirror.py build`. The `for body`
   tags of `LiveLeanTriathlonSorry` are explicit conditions here (`-- port:`).
 - `wd_discharger` is plain `grind`; what it misses is proved explicitly.
 

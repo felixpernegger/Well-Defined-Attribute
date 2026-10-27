@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.Algebra.Order.Archimedean.Real.Basic
 /-!
 # Well-definedness tags for `Mathlib.Basic.NNReal.Defs`
 
-Mirror of `Mathlib.Basic.NNReal.Defs` (see `old/scripts/mirror.py`). The imports and the `--|` lines
+Mirror of `Mathlib.Basic.NNReal.Defs` (see `new/scripts/mirror.py`). The imports and the `--|` lines
 (a checklist of the declarations of `Mathlib.Basic.NNReal.Defs`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

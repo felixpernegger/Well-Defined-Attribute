@@ -11,7 +11,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.FiberBundle.Trivialization
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Fourier.AddCircle`
 
-Mirror of `Mathlib.Analysis.Fourier.AddCircle` (see `old/scripts/mirror.py`). The imports and the
+Mirror of `Mathlib.Analysis.Fourier.AddCircle` (see `new/scripts/mirror.py`). The imports and the
 `--|` lines (a checklist of the declarations of `Mathlib.Analysis.Fourier.AddCircle`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

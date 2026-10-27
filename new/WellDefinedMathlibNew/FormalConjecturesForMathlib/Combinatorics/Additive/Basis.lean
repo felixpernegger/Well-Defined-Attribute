@@ -10,7 +10,7 @@ import WellDefinedMathlibNew.Mathlib.Order.SuccPred.Basic
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.Additive.Basis`
 
-Mirror of `FormalConjecturesForMathlib.Combinatorics.Additive.Basis` (see `old/scripts/mirror.py`).
+Mirror of `FormalConjecturesForMathlib.Combinatorics.Additive.Basis` (see `new/scripts/mirror.py`).
 The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Combinatorics.Additive.Basis`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.

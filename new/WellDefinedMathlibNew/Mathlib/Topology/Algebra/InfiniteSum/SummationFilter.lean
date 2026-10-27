@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Order.LiminfLimsup
 /-!
 # Well-definedness tags for `Mathlib.Topology.Algebra.InfiniteSum.SummationFilter`
 
-Mirror of `Mathlib.Topology.Algebra.InfiniteSum.SummationFilter` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.Topology.Algebra.InfiniteSum.SummationFilter` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Topology.Algebra.InfiniteSum.SummationFilter`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

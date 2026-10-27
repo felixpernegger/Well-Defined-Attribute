@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.Basic.ENNReal.Basic
 /-!
 # Well-definedness tags for `Mathlib.Data.EReal.Basic`
 
-Mirror of `Mathlib.Data.EReal.Basic` (see `old/scripts/mirror.py`). The imports and the `--|` lines
+Mirror of `Mathlib.Data.EReal.Basic` (see `new/scripts/mirror.py`). The imports and the `--|` lines
 (a checklist of the declarations of `Mathlib.Data.EReal.Basic`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

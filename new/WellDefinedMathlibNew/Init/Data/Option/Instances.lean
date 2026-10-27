@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Init.Data.Option.Basic
 /-!
 # Well-definedness tags for `Init.Data.Option.Instances`
 
-Mirror of `Init.Data.Option.Instances` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Init.Data.Option.Instances` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Init.Data.Option.Instances`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

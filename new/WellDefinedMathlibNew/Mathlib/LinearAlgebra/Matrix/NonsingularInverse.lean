@@ -13,7 +13,7 @@ import WellDefinedMathlibNew.Mathlib.SetTheory.Cardinal.Aleph
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Matrix.NonsingularInverse`
 
-Mirror of `Mathlib.LinearAlgebra.Matrix.NonsingularInverse` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.LinearAlgebra.Matrix.NonsingularInverse` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.LinearAlgebra.Matrix.NonsingularInverse`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.

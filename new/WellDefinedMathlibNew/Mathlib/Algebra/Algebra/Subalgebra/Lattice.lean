@@ -13,7 +13,7 @@ import WellDefinedMathlibNew.Mathlib.Order.SuccPred.Basic
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Algebra.Subalgebra.Lattice`
 
-Mirror of `Mathlib.Algebra.Algebra.Subalgebra.Lattice` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.Algebra.Algebra.Subalgebra.Lattice` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.Algebra.Algebra.Subalgebra.Lattice`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

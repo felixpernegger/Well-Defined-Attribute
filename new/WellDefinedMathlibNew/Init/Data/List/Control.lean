@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Init.Data.Array.GetLit
 /-!
 # Well-definedness tags for `Init.Data.List.Control`
 
-Mirror of `Init.Data.List.Control` (see `old/scripts/mirror.py`). The imports and the `--|` lines (a
+Mirror of `Init.Data.List.Control` (see `new/scripts/mirror.py`). The imports and the `--|` lines (a
 checklist of the declarations of `Init.Data.List.Control`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/

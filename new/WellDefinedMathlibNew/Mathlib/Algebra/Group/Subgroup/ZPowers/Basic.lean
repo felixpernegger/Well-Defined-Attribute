@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.Algebra.Group.Subgroup.Lattice
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Group.Subgroup.ZPowers.Basic`
 
-Mirror of `Mathlib.Algebra.Group.Subgroup.ZPowers.Basic` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.Algebra.Group.Subgroup.ZPowers.Basic` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.Algebra.Group.Subgroup.ZPowers.Basic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

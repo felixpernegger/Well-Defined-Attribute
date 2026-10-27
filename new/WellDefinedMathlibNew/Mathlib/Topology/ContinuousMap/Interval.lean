@@ -10,7 +10,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.Defs.Filter
 /-!
 # Well-definedness tags for `Mathlib.Topology.ContinuousMap.Interval`
 
-Mirror of `Mathlib.Topology.ContinuousMap.Interval` (see `old/scripts/mirror.py`). The imports and
+Mirror of `Mathlib.Topology.ContinuousMap.Interval` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `Mathlib.Topology.ContinuousMap.Interval`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.Analysis.Meromorphic.Order
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Meromorphic.TrailingCoefficient`
 
-Mirror of `Mathlib.Analysis.Meromorphic.TrailingCoefficient` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.Analysis.Meromorphic.TrailingCoefficient` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.Meromorphic.TrailingCoefficient`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

@@ -10,7 +10,7 @@ import WellDefinedMathlibNew.Mathlib.Order.SymmDiff
 /-!
 # Well-definedness tags for `Mathlib.Data.NNRat.Defs`
 
-Mirror of `Mathlib.Data.NNRat.Defs` (see `old/scripts/mirror.py`). The imports and the `--|` lines
+Mirror of `Mathlib.Data.NNRat.Defs` (see `new/scripts/mirror.py`). The imports and the `--|` lines
 (a checklist of the declarations of `Mathlib.Data.NNRat.Defs`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

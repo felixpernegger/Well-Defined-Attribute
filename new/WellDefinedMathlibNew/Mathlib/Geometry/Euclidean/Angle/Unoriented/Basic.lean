@@ -11,7 +11,7 @@ import WellDefinedMathlibNew.Mathlib.Topology.Algebra.Module.ContinuousLinearMap
 /-!
 # Well-definedness tags for `Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic`
 
-Mirror of `Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

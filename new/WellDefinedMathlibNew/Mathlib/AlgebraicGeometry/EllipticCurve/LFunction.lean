@@ -12,7 +12,7 @@ import WellDefinedMathlibNew.Mathlib.RingTheory.Trace.Defs
 /-!
 # Well-definedness tags for `Mathlib.AlgebraicGeometry.EllipticCurve.LFunction`
 
-Mirror of `Mathlib.AlgebraicGeometry.EllipticCurve.LFunction` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.AlgebraicGeometry.EllipticCurve.LFunction` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.AlgebraicGeometry.EllipticCurve.LFunction`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

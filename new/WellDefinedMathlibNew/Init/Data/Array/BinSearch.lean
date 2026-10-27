@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Init.Data.Nat.Gcd
 /-!
 # Well-definedness tags for `Init.Data.Array.BinSearch`
 
-Mirror of `Init.Data.Array.BinSearch` (see `old/scripts/mirror.py`). The imports and the `--|` lines
+Mirror of `Init.Data.Array.BinSearch` (see `new/scripts/mirror.py`). The imports and the `--|` lines
 (a checklist of the declarations of `Init.Data.Array.BinSearch`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

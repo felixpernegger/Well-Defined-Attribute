@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Multiset.Filter
 /-!
 # Well-definedness tags for `Mathlib.Algebra.BigOperators.Group.Multiset.Defs`
 
-Mirror of `Mathlib.Algebra.BigOperators.Group.Multiset.Defs` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.Algebra.BigOperators.Group.Multiset.Defs` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Algebra.BigOperators.Group.Multiset.Defs`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

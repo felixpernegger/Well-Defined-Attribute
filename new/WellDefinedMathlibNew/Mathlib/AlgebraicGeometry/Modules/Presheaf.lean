@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.AlgebraicGeometry.Scheme
 /-!
 # Well-definedness tags for `Mathlib.AlgebraicGeometry.Modules.Presheaf`
 
-Mirror of `Mathlib.AlgebraicGeometry.Modules.Presheaf` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.AlgebraicGeometry.Modules.Presheaf` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.AlgebraicGeometry.Modules.Presheaf`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

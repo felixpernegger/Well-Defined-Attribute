@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Nat.Find
 /-!
 # Well-definedness tags for `Mathlib.Data.Fintype.Card`
 
-Mirror of `Mathlib.Data.Fintype.Card` (see `old/scripts/mirror.py`). The imports and the `--|` lines
+Mirror of `Mathlib.Data.Fintype.Card` (see `new/scripts/mirror.py`). The imports and the `--|` lines
 (a checklist of the declarations of `Mathlib.Data.Fintype.Card`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/

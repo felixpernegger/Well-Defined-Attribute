@@ -8,7 +8,7 @@ import WellDefinedMathlibNew.Mathlib.Order.Filter.Cofinite
 /-!
 # Well-definedness tags for `Mathlib.Order.LiminfLimsup`
 
-Mirror of `Mathlib.Order.LiminfLimsup` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Mathlib.Order.LiminfLimsup` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Mathlib.Order.LiminfLimsup`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.Geometry.Manifold.VectorField.Pullback
 /-!
 # Well-definedness tags for `Mathlib.Geometry.Manifold.VectorField.LieBracket`
 
-Mirror of `Mathlib.Geometry.Manifold.VectorField.LieBracket` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.Geometry.Manifold.VectorField.LieBracket` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Geometry.Manifold.VectorField.LieBracket`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

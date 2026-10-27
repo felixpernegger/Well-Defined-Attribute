@@ -8,7 +8,7 @@ import WellDefinedMathlibNew.Mathlib.Order.TypeTags
 /-!
 # Well-definedness tags for `Mathlib.Order.UpperLower.Closure`
 
-Mirror of `Mathlib.Order.UpperLower.Closure` (see `old/scripts/mirror.py`). The imports and the
+Mirror of `Mathlib.Order.UpperLower.Closure` (see `new/scripts/mirror.py`). The imports and the
 `--|` lines (a checklist of the declarations of `Mathlib.Order.UpperLower.Closure`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

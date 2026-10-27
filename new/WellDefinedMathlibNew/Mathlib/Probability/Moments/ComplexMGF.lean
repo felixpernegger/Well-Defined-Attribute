@@ -9,7 +9,7 @@ import WellDefinedMathlibNew.Mathlib.SetTheory.Cardinal.Continuum
 /-!
 # Well-definedness tags for `Mathlib.Probability.Moments.ComplexMGF`
 
-Mirror of `Mathlib.Probability.Moments.ComplexMGF` (see `old/scripts/mirror.py`). The imports and
+Mirror of `Mathlib.Probability.Moments.ComplexMGF` (see `new/scripts/mirror.py`). The imports and
 the `--|` lines (a checklist of the declarations of `Mathlib.Probability.Moments.ComplexMGF`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/

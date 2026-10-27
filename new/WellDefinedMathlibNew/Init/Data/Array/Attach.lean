@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Init.Data.Array.Lemmas
 /-!
 # Well-definedness tags for `Init.Data.Array.Attach`
 
-Mirror of `Init.Data.Array.Attach` (see `old/scripts/mirror.py`). The imports and the `--|` lines (a
+Mirror of `Init.Data.Array.Attach` (see `new/scripts/mirror.py`). The imports and the `--|` lines (a
 checklist of the declarations of `Init.Data.Array.Attach`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/

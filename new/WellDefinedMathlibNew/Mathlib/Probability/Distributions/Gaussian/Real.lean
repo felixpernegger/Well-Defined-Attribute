@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Probability.Moments.ComplexMGF
 /-!
 # Well-definedness tags for `Mathlib.Probability.Distributions.Gaussian.Real`
 
-Mirror of `Mathlib.Probability.Distributions.Gaussian.Real` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.Probability.Distributions.Gaussian.Real` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Probability.Distributions.Gaussian.Real`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.

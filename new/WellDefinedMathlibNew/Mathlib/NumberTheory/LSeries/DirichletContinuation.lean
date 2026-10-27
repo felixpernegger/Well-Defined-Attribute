@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.NumberTheory.PrimeCounting
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.LSeries.DirichletContinuation`
 
-Mirror of `Mathlib.NumberTheory.LSeries.DirichletContinuation` (see `old/scripts/mirror.py`). The
+Mirror of `Mathlib.NumberTheory.LSeries.DirichletContinuation` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.NumberTheory.LSeries.DirichletContinuation`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

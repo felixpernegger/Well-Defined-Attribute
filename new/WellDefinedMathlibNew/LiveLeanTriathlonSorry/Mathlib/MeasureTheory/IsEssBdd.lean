@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.MeasureTheory.Integral.IntervalIntegral.Bas
 /-!
 # Well-definedness tags for `LiveLeanTriathlonSorry.Mathlib.MeasureTheory.IsEssBdd`
 
-Mirror of `LiveLeanTriathlonSorry.Mathlib.MeasureTheory.IsEssBdd` (see `old/scripts/mirror.py`). The
+Mirror of `LiveLeanTriathlonSorry.Mathlib.MeasureTheory.IsEssBdd` (see `new/scripts/mirror.py`). The
 imports and the `--|` lines (a checklist of the declarations of
 `LiveLeanTriathlonSorry.Mathlib.MeasureTheory.IsEssBdd`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.

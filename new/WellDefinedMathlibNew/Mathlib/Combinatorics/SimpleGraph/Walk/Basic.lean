@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Data.Finset.Lattice.Fold
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Walk.Basic`
 
-Mirror of `Mathlib.Combinatorics.SimpleGraph.Walk.Basic` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.Combinatorics.SimpleGraph.Walk.Basic` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.Combinatorics.SimpleGraph.Walk.Basic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

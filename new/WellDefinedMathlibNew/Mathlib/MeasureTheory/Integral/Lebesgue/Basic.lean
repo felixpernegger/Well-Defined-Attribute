@@ -5,7 +5,7 @@ import WellDefinedMathlibNew.Mathlib.MeasureTheory.Function.SimpleFunc
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Integral.Lebesgue.Basic`
 
-Mirror of `Mathlib.MeasureTheory.Integral.Lebesgue.Basic` (see `old/scripts/mirror.py`). The imports
+Mirror of `Mathlib.MeasureTheory.Integral.Lebesgue.Basic` (see `new/scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.Integral.Lebesgue.Basic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.

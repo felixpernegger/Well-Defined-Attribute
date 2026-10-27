@@ -4,7 +4,7 @@ import WellDefinedMathlibNew.Core
 /-!
 # Well-definedness tags for `Mathlib.Data.Rat.Init`
 
-Mirror of `Mathlib.Data.Rat.Init` (see `old/scripts/mirror.py`). The imports and the `--|` lines (a
+Mirror of `Mathlib.Data.Rat.Init` (see `new/scripts/mirror.py`). The imports and the `--|` lines (a
 checklist of the declarations of `Mathlib.Data.Rat.Init`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/

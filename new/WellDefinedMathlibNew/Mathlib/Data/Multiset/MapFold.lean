@@ -6,7 +6,7 @@ import WellDefinedMathlibNew.Mathlib.Order.SymmDiff
 /-!
 # Well-definedness tags for `Mathlib.Data.Multiset.MapFold`
 
-Mirror of `Mathlib.Data.Multiset.MapFold` (see `old/scripts/mirror.py`). The imports and the `--|`
+Mirror of `Mathlib.Data.Multiset.MapFold` (see `new/scripts/mirror.py`). The imports and the `--|`
 lines (a checklist of the declarations of `Mathlib.Data.Multiset.MapFold`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/

@@ -7,7 +7,7 @@ import WellDefinedMathlibNew.Mathlib.Order.TypeTags
 /-!
 # Well-definedness tags for `Mathlib.Data.ENat.Basic`
 
-Mirror of `Mathlib.Data.ENat.Basic` (see `old/scripts/mirror.py`). The imports and the `--|` lines
+Mirror of `Mathlib.Data.ENat.Basic` (see `new/scripts/mirror.py`). The imports and the `--|` lines
 (a checklist of the declarations of `Mathlib.Data.ENat.Basic`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
