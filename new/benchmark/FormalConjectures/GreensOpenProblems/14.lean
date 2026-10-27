@@ -129,7 +129,7 @@ theorem green_14_lower_bound_green :
 -- exponent of `0`), invisible to `=O[atTop]`; `W 3 r` exists by van der Waerden (sorry in
 -- `W`'s check, port).
 #well_defined_obligations green_14_lower_bound_green
-attribute [well_defined] green_14_lower_bound_green
+attribute [well_defined by all_goals try wd_eventually] green_14_lower_bound_green
 
 /-- [Hu22] improved this to $W(3, r) \gg \exp(c(\log r)^{2-o(1)})$. -/
 @[category research solved, AMS 5 11]
@@ -142,7 +142,7 @@ theorem green_14_lower_bound_hunter :
 -- exponent of `0`), invisible to `=O[atTop]`; `W 3 r` exists by van der Waerden (sorry in
 -- `W`'s check, port).
 #well_defined_obligations green_14_lower_bound_hunter
-attribute [well_defined] green_14_lower_bound_hunter
+attribute [well_defined by all_goals try wd_eventually] green_14_lower_bound_hunter
 
 /-- [BLR08] proved $W(3, r) \gg r^{2 - 1/\log \log r}$. -/
 @[category research solved, AMS 5 11]

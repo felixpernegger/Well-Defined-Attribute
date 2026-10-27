@@ -67,7 +67,7 @@ theorem erdos_82 : Tendsto (fun n => F n / Real.log n) atTop atTop := by
   sorry
 
 #well_defined_obligations erdos_82
-attribute [well_defined] erdos_82
+attribute [well_defined by all_goals try wd_eventually] erdos_82
 
 /--
 $F(n) \le O(n^{1/2} \ln ^ {3/4} n)$

@@ -105,7 +105,7 @@ theorem erdos_1005 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_1005
-attribute [well_defined] erdos_1005
+attribute [well_defined by all_goals try wd_eventually] erdos_1005
 
 /-- The constant in Problem 1005 is $c = 1/4$: $f(n) = (1/4 + o(1)) n$ (Cipollini and GPT-5.5;
 formalised by Cipollini, van Doorn and Aristotle). -/
@@ -116,6 +116,6 @@ theorem erdos_1005.variants.constant :
   sorry
 
 #well_defined_obligations erdos_1005.variants.constant
-attribute [well_defined] erdos_1005.variants.constant
+attribute [well_defined by all_goals try wd_eventually] erdos_1005.variants.constant
 
 end Erdos1005

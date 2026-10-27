@@ -71,7 +71,7 @@ theorem erdos_1022 : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_1022
-attribute [well_defined] erdos_1022
+attribute [well_defined by all_goals try wd_eventually] erdos_1022
 
 /--
 This is false, and $c_t<2$ for all $t$: a counterexample is provided by Wood [Wo13b], who

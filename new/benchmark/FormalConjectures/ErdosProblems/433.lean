@@ -71,6 +71,6 @@ theorem erdos_433 : answer(True) ↔ ∀ k, 2 ≤ k →
   sorry
 
 #well_defined_obligations erdos_433
-attribute [well_defined] erdos_433
+attribute [well_defined by all_goals try wd_eventually] erdos_433
 
 end Erdos433

@@ -50,7 +50,7 @@ theorem erdos_260 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_260
-attribute [well_defined] erdos_260
+attribute [well_defined by all_goals try wd_eventually] erdos_260
 
 -- TODO: Add a proof of the theorem under the strong assumption $a_{n+1}-a_n → \infty$
 -- TODO: Add a proof of the theorem under the strong assumption $a_n \gg n\sqrt{\log{n}\log{\log{n}}}$

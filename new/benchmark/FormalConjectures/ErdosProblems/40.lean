@@ -82,7 +82,7 @@ theorem erdos_40 :
   sorry
 
 #well_defined_obligations erdos_40
-attribute [well_defined] erdos_40
+attribute [well_defined by all_goals try wd_eventually] erdos_40
 
 /--
 Is there any function $g(N) → \infty$ such that
@@ -100,7 +100,7 @@ theorem erdos_40.variants.weaker :
   sorry
 
 #well_defined_obligations erdos_40.variants.weaker
-attribute [well_defined] erdos_40.variants.weaker
+attribute [well_defined by all_goals try wd_eventually] erdos_40.variants.weaker
 
 /--
 Establishing the property in Erdős Problem 40 for any one function $g(N) → \infty$
@@ -155,6 +155,6 @@ theorem erdos_40.variants.implies_erdos_28 (g : ℕ → ℝ) (hg : Tendsto g atT
   exact (div_le_self (sqrt_nonneg _) hgN).trans hsqrt
 
 #well_defined_obligations erdos_40.variants.implies_erdos_28
-attribute [well_defined] erdos_40.variants.implies_erdos_28
+attribute [well_defined by all_goals try wd_eventually] erdos_40.variants.implies_erdos_28
 
 end Erdos40

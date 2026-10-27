@@ -78,6 +78,6 @@ theorem conjecture :
 -- junk, benign: `π'(10 ^ n)` (primes `< 10 ^ n`, the same as `≤` for `n ≥ 1`) is `0` only at
 -- `n = 0`, where the quotient is junk; `Tendsto … atTop` ignores it.
 #well_defined_obligations conjecture
-attribute [well_defined] conjecture
+attribute [well_defined by all_goals try wd_eventually] conjecture
 
 end OeisA115366

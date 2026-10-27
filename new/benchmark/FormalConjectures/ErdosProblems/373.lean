@@ -75,7 +75,7 @@ theorem erdos_373.variants.of_limit
   sorry
 
 #well_defined_obligations erdos_373.variants.of_limit
-attribute [well_defined] erdos_373.variants.of_limit
+attribute [well_defined by all_goals try wd_eventually] erdos_373.variants.of_limit
 
 -- Formalisation note: at the time of writing, the website states "Erdős proved that this problem
 -- would also follow from showing that $P(n(n - 1)) > 4\log n$". This is slightly unclear

@@ -190,6 +190,6 @@ theorem erdos_1063.variants.exp_upper_bound :
   sorry
 
 #well_defined_obligations erdos_1063.variants.exp_upper_bound
-attribute [well_defined] erdos_1063.variants.exp_upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_1063.variants.exp_upper_bound
 
 end Erdos1063

@@ -59,7 +59,7 @@ theorem erdos_1002 :
   sorry
 
 #well_defined_obligations erdos_1002
-attribute [well_defined] erdos_1002
+attribute [well_defined by all_goals try wd_eventually] erdos_1002
 
 /--
 Kesten [Ke60] proved that if $f(\alpha,\beta,n)=\frac{1}{\log n}\sum_{1\leq k\leq n}(\tfrac{1}{2}-
@@ -80,6 +80,6 @@ theorem erdos_1002.variants.kesten :
 -- junk, benign: `1 / log n` is junk only for `n ≤ 1`, inside `Tendsto … atTop`. The rest holds:
 -- `1 / (1 + t ^ 2)` is integrable on `ℝ`, and the set lies in `[0, 1]²`, of finite measure.
 #well_defined_obligations erdos_1002.variants.kesten
-attribute [well_defined] erdos_1002.variants.kesten
+attribute [well_defined by all_goals try wd_eventually] erdos_1002.variants.kesten
 
 end Erdos1002

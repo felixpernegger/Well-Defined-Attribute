@@ -51,7 +51,7 @@ theorem erdos_51 : answer(sorry) ↔ ∃ A : Set ℕ, ∃ n : A → ℕ,
   sorry
 
 #well_defined_obligations erdos_51
-attribute [well_defined] erdos_51
+attribute [well_defined by all_goals try wd_eventually] erdos_51
 
 /-
 The remarks from the erdosproblems site are the same as those in

@@ -73,7 +73,7 @@ theorem erdos_270 : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_270
-attribute [well_defined] erdos_270
+attribute [well_defined by all_goals try wd_eventually] erdos_270
 
 /--
 Crmarić and Kovač [CrKo25]: for any $\alpha \in (0,\infty)$ there exists a function
@@ -88,7 +88,7 @@ theorem erdos_270.variants.every_value (α : ℝ) (hα : 0 < α) :
   sorry
 
 #well_defined_obligations erdos_270.variants.every_value
-attribute [well_defined] erdos_270.variants.every_value
+attribute [well_defined by all_goals try wd_eventually] erdos_270.variants.every_value
 
 /--
 It is still possible that this sum is always irrational if $f$ is assumed to be non-decreasing;
@@ -101,7 +101,7 @@ theorem erdos_270.variants.monotone : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_270.variants.monotone
-attribute [well_defined] erdos_270.variants.monotone
+attribute [well_defined by all_goals try wd_eventually] erdos_270.variants.monotone
 
 /-- Even the case $f(n)=n$ is unknown. -/
 @[category research open, AMS 11]

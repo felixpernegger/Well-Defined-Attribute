@@ -110,7 +110,7 @@ theorem erdos_1085.variants.upper_d4_erdos (hd : 4 ≤ d) :
   sorry
 
 #well_defined_obligations erdos_1085.variants.upper_d4_erdos
-attribute [well_defined] erdos_1085.variants.upper_d4_erdos
+attribute [well_defined by all_goals try wd_eventually] erdos_1085.variants.upper_d4_erdos
 
 /-- Erdős and Pach showed that, for $d \ge 5$ odd, there exist constants $c_1(d), c_2(d) > 0$
 such that $\frac{p - 1}{2p} n^2 + c_1 n^{4/3} \le f_d(n) \le \frac{p - 1}{2p} n^2 + c_2 n^{4/3}$ where

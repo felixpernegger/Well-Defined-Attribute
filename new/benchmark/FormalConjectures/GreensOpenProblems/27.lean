@@ -129,7 +129,7 @@ theorem green_27.variants.lower_be23 :
 -- unique sum `1`); `primesAtTop` ignores non-primes and finitely many primes.
 -- `log p` at `p = 0`, not a prime.
 #well_defined_obligations green_27.variants.lower_be23
-attribute [well_defined] green_27.variants.lower_be23
+attribute [well_defined by all_goals try wd_eventually] green_27.variants.lower_be23
 
 /-- Upper bound: $m(p) \ll (\log p)^2$ [Be23, Theorem 5]. -/
 @[category research solved, AMS 5 11,

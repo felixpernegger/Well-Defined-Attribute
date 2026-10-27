@@ -105,7 +105,7 @@ theorem boshernitzan (r : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hunb : ¬ BddAbove
   sorry
 
 #well_defined_obligations boshernitzan
-attribute [well_defined] boshernitzan
+attribute [well_defined by all_goals try wd_eventually] boshernitzan
 
 /-- The sequence defined by $m_0 = 2$ and $m_{n+1} = \lceil m_n (1 + 1/\log n) \rceil$. -/
 -- ported: recursive, so explicit conditions instead of `for body`, certified below.

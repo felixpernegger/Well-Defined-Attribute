@@ -112,3 +112,38 @@ macro "wd_conds" : tactic => `(tactic| first
        | assumption
        | solve_by_elim (maxDepth := 6)
        | grind))
+
+/-- Eventual side conditions `∀ᶠ x in l, p x` (the conditions of `Filter.Tendsto`): pointwise
+when `p` holds everywhere, otherwise for `x ≥ 16` along `atTop` on `ℕ` or `ℝ`, where
+`0 < log x`, `1 < log x`, `0 < log (log x)` and `0 < √(log x)` are available. Each conjunct of
+`p` is closed separately. -/
+macro "wd_eventually" : tactic => `(tactic| (
+  intros
+  first
+    | exact Filter.Eventually.of_forall (by intros; grind)
+    -- `show` fails cleanly on other filters; errors in `filter_upwards` would only be logged.
+    | (show ∀ᶠ (_ : ℕ) in Filter.atTop, _
+       filter_upwards [Filter.eventually_ge_atTop (16 : ℕ)] with n hn
+       have h16 : (16 : ℝ) ≤ n := by exact_mod_cast hn
+       have h1 : (1 : ℝ) < n := by linarith
+       have l1 : 1 < Real.log n := by
+         rw [Real.lt_log_iff_exp_lt (by linarith)]; linarith [Real.exp_one_lt_d9]
+       have l0 : 0 < Real.log n := by linarith
+       have l2 : 0 < Real.log (Real.log n) := Real.log_pos l1
+       have s0 : 0 < √(Real.log n) := Real.sqrt_pos.2 l0
+       and_intros <;> first
+         | positivity | linarith | (norm_cast; omega) | (apply ne_of_gt; assumption)
+         | (apply ne_of_gt; positivity) | (apply ne_of_gt; apply Real.rpow_pos_of_pos; assumption)
+         | grind)
+    | (show ∀ᶠ (_ : ℝ) in Filter.atTop, _
+       filter_upwards [Filter.eventually_ge_atTop (16 : ℝ)] with n h16
+       have h1 : (1 : ℝ) < n := by linarith
+       have l1 : 1 < Real.log n := by
+         rw [Real.lt_log_iff_exp_lt (by linarith)]; linarith [Real.exp_one_lt_d9]
+       have l0 : 0 < Real.log n := by linarith
+       have l2 : 0 < Real.log (Real.log n) := Real.log_pos l1
+       have s0 : 0 < √(Real.log n) := Real.sqrt_pos.2 l0
+       and_intros <;> first
+         | positivity | linarith | (apply ne_of_gt; assumption)
+         | (apply ne_of_gt; positivity) | (apply ne_of_gt; apply Real.rpow_pos_of_pos; assumption)
+         | grind)))

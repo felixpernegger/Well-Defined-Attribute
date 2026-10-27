@@ -53,7 +53,7 @@ theorem erdos_258 : answer(True) ↔ ∀ (a : ℕ → ℕ), (∀ n, 2 ≤ a n) �
   sorry
 
 #well_defined_obligations erdos_258
-attribute [well_defined] erdos_258
+attribute [well_defined by all_goals try wd_eventually] erdos_258
 
 
 /--
@@ -70,7 +70,7 @@ theorem erdos_258.variants.monotone : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_258.variants.monotone
-attribute [well_defined] erdos_258.variants.monotone
+attribute [well_defined by all_goals try wd_eventually] erdos_258.variants.monotone
 
 
 /--

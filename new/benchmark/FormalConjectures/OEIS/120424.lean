@@ -84,9 +84,8 @@ theorem conjecture1 :
       Filter.atTop (nhds (1 / 2 : ℝ)) := by
   sorry
 
--- junk, benign: the density quotient divides by `n = 0` at `n = 0`, invisible to the limit.
 #well_defined_obligations conjecture1
-attribute [well_defined] conjecture1
+attribute [well_defined by all_goals try wd_eventually] conjecture1
 
 /--
 Conjecture (2): There are infinitely many consecutive pairs that differ by 1.-/

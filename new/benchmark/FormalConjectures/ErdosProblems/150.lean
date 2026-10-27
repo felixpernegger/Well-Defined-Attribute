@@ -88,7 +88,7 @@ theorem erdos_150 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_150
-attribute [well_defined] erdos_150
+attribute [well_defined by all_goals try wd_eventually] erdos_150
 
 /--
 Asked by Erdős and Nešetřil, who also ask whether $c(3m+2)=3^m$.
@@ -137,7 +137,7 @@ theorem erdos_150.variants.lower_bound (α : ℝ)
   sorry
 
 #well_defined_obligations erdos_150.variants.lower_bound
-attribute [well_defined] erdos_150.variants.lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_150.variants.lower_bound
 
 /--
 The current best-known bounds on $\alpha$ are
@@ -151,6 +151,6 @@ theorem erdos_150.variants.upper_bound (α : ℝ)
   sorry
 
 #well_defined_obligations erdos_150.variants.upper_bound
-attribute [well_defined] erdos_150.variants.upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_150.variants.upper_bound
 
 end Erdos150

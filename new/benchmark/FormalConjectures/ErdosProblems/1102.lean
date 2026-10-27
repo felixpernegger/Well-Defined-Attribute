@@ -67,7 +67,7 @@ theorem erdos_1102.density_zero_of_P
   sorry
 
 #well_defined_obligations erdos_1102.density_zero_of_P
-attribute [well_defined] erdos_1102.density_zero_of_P
+attribute [well_defined by all_goals try wd_eventually] erdos_1102.density_zero_of_P
 
 /--
 Conversely, for any function `f : ℕ → ℕ` that goes to infinity,
@@ -85,7 +85,7 @@ theorem erdos_1102.exists_sequence_with_P
   sorry
 
 #well_defined_obligations erdos_1102.exists_sequence_with_P
-attribute [well_defined] erdos_1102.exists_sequence_with_P
+attribute [well_defined by all_goals try wd_eventually] erdos_1102.exists_sequence_with_P
 
 /--
 Every sequence with property Q has upper density at most `6 / π^2`.
@@ -117,6 +117,6 @@ theorem erdos_1102.lower_density_Q_exists :
   sorry
 
 #well_defined_obligations erdos_1102.lower_density_Q_exists
-attribute [well_defined] erdos_1102.lower_density_Q_exists
+attribute [well_defined by all_goals try wd_eventually] erdos_1102.lower_density_Q_exists
 
 end Erdos1102

@@ -91,7 +91,7 @@ theorem erdos_377.variants.limit.i (γ₀ : ℝ)
   sorry
 
 #well_defined_obligations erdos_377.variants.limit.i
-attribute [well_defined] erdos_377.variants.limit.i
+attribute [well_defined by all_goals try wd_eventually] erdos_377.variants.limit.i
 
 /--
 Erdos, Graham, Ruzsa, and Straus proved that if
@@ -118,7 +118,7 @@ theorem erdos_377.variants.limit.ii (γ₀ : ℝ)
   sorry
 
 #well_defined_obligations erdos_377.variants.limit.ii
-attribute [well_defined] erdos_377.variants.limit.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_377.variants.limit.ii
 
 /--
 Erdos, Graham, Ruzsa, and Straus proved that if

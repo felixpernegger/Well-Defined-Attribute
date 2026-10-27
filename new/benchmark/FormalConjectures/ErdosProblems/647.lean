@@ -71,7 +71,7 @@ theorem erdos_647.variants.lim :
   sorry
 
 #well_defined_obligations erdos_647.variants.lim
-attribute [well_defined] erdos_647.variants.lim
+attribute [well_defined by all_goals try wd_eventually] erdos_647.variants.lim
 
 /-- Erdős says it 'seems certain' that for every $k$ there are infinitely many $n$
 for which

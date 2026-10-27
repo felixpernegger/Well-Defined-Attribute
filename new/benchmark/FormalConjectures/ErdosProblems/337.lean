@@ -77,7 +77,7 @@ theorem erdos_337 : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_337
-attribute [well_defined] erdos_337
+attribute [well_defined by all_goals try wd_eventually] erdos_337
 
 /--
 This was generalised (to the replacement of $A+A$ by the $h$-fold sumset $hA$ for any $h\geq 2$)
@@ -93,7 +93,7 @@ theorem erdos_337.variants.h_fold : ∀ h : ℕ, 2 ≤ h →
   sorry
 
 #well_defined_obligations erdos_337.variants.h_fold
-attribute [well_defined] erdos_337.variants.h_fold
+attribute [well_defined by all_goals try wd_eventually] erdos_337.variants.h_fold
 
 /--
 Ruzsa and Turjányi do prove (under the same hypotheses) that
@@ -119,7 +119,7 @@ theorem erdos_337.variants.ruzsa_turjanyi :
   sorry
 
 #well_defined_obligations erdos_337.variants.ruzsa_turjanyi
-attribute [well_defined] erdos_337.variants.ruzsa_turjanyi
+attribute [well_defined by all_goals try wd_eventually] erdos_337.variants.ruzsa_turjanyi
 
 /--
 Ruzsa and Turjányi do prove (under the same hypotheses) that
@@ -143,6 +143,6 @@ theorem erdos_337.variants.three_fold :
   sorry
 
 #well_defined_obligations erdos_337.variants.three_fold
-attribute [well_defined] erdos_337.variants.three_fold
+attribute [well_defined by all_goals try wd_eventually] erdos_337.variants.three_fold
 
 end Erdos337

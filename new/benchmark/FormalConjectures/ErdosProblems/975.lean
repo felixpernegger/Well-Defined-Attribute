@@ -74,7 +74,7 @@ theorem erdos_975 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_975
-attribute [well_defined] erdos_975
+attribute [well_defined by all_goals try wd_eventually] erdos_975
 
 /--
 The correctness of the growth rate is shown in [Va39] (lower bound) and [Er52b] (upper bound).
@@ -85,7 +85,7 @@ theorem erdos_975.variants.upper_bound (f : ℤ[X]) (hf : Irreducible f)
   sorry
 
 #well_defined_obligations erdos_975.variants.upper_bound
-attribute [well_defined] erdos_975.variants.upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_975.variants.upper_bound
 
 /-- Lower bound for the growth rate of `Erdos975Sum`, shown in [Va39]. -/
 @[category research solved, AMS 11]
@@ -95,7 +95,7 @@ theorem erdos_975.variants.lower_bound (f : ℤ[X]) (hf : Irreducible f) (hfdeg 
   sorry
 
 #well_defined_obligations erdos_975.variants.lower_bound
-attribute [well_defined] erdos_975.variants.lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_975.variants.lower_bound
 
 -- The constant is only known in terms of Hurwitz class numbers, which are not yet formalized
 -- (see the `TODO` below), so the answer stays a placeholder.
@@ -114,7 +114,7 @@ theorem erdos_975.variants.quadratic (f : ℤ[X]) (hf : Irreducible f)
   sorry
 
 #well_defined_obligations erdos_975.variants.quadratic
-attribute [well_defined] erdos_975.variants.quadratic
+attribute [well_defined by all_goals try wd_eventually] erdos_975.variants.quadratic
 
 /--
 More concrete example for $f(n) = n^2 + 1$, where the asymptote is
@@ -135,6 +135,6 @@ theorem erdos_975.variants.n2_plus_1 :
   sorry
 
 #well_defined_obligations erdos_975.variants.n2_plus_1
-attribute [well_defined] erdos_975.variants.n2_plus_1
+attribute [well_defined by all_goals try wd_eventually] erdos_975.variants.n2_plus_1
 
 end Erdos975

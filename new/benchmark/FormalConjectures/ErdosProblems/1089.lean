@@ -74,7 +74,7 @@ theorem erdos_1089 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_1089
-attribute [well_defined] erdos_1089
+attribute [well_defined by all_goals try wd_eventually] erdos_1089
 
 /--
 For $n \ge 2$ one has $\binom{d+1}{n-1} + 1 \le g_d(n) \le \binom{d+n-1}{n-1} + 1$ for all
@@ -89,6 +89,6 @@ theorem erdos_1089.variants.bounds_and_limit (n : ℕ) (hn : 2 ≤ n) :
   sorry
 
 #well_defined_obligations erdos_1089.variants.bounds_and_limit
-attribute [well_defined] erdos_1089.variants.bounds_and_limit
+attribute [well_defined by all_goals try wd_eventually] erdos_1089.variants.bounds_and_limit
 
 end Erdos1089

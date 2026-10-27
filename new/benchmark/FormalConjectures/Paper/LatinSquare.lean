@@ -230,7 +230,7 @@ theorem growthRateZn : answer(sorry) ↔
 -- the addition in `Fin n` wraps around (`↑i + ↑j < n` fails): the intended group law.
 -- `log (z n / n!)` also needs `z n > 0`, true for odd `n` (`σ = id`: `i ↦ 2 i` is a bijection).
 #well_defined_obligations growthRateZn
-attribute [well_defined] growthRateZn
+attribute [well_defined by all_goals try wd_eventually] growthRateZn
 
 /-- The maximum number of transversals over all latin squares of order `n`. -/
 @[well_defined]

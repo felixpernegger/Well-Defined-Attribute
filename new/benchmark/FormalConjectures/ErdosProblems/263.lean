@@ -54,7 +54,11 @@ FormalConjectures/ErdosProblems/264.lean for another possible definition.
 @[well_defined if [(∀ (n : ℕ), a n > (0 : ℕ)) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > (0 : ℕ)) → ∀ (n : ℕ), (↑(b n) : ℝ) ≠ (0 : ℝ),
     (∀ (n : ℕ), a n > (0 : ℕ)) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > (0 : ℕ)) ∧ Tendsto (fun (n : ℕ) ↦ HDiv.hDiv (α := ℝ) (↑(a n) : ℝ) (↑(b n) : ℝ)) atTop (𝓝 (1 : ℝ)) → ∀ (n : ℕ), (↑(b n) : ℝ) ≠ (0 : ℝ),
     (∀ (n : ℕ), a n > (0 : ℕ)) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > (0 : ℕ)) ∧ Tendsto (fun (n : ℕ) ↦ HDiv.hDiv (α := ℝ) (↑(a n) : ℝ) (↑(b n) : ℝ)) atTop (𝓝 (1 : ℝ)) → Summable (α := ℝ) fun (n : ℕ) ↦ (1 : ℝ) / (↑(b n) : ℝ)]
-  by all_goals try wd_conds]
+  by
+    all_goals try wd_eventually
+    -- `b n > 0` for all `n` (the `Tendsto` condition only needs it eventually).
+    all_goals try exact Filter.Eventually.of_forall fun n => Nat.cast_ne_zero.2 (h n).ne'
+    all_goals try wd_conds]
 def IsIrrationalitySequence (a : ℕ → ℕ) : Prop :=
   (∀ n : ℕ, a n > 0) ∧
     StrictMono a ∧
@@ -68,7 +72,11 @@ reciprocal sum. -/
 @[well_defined if [(∀ (n : ℕ), a n > (0 : ℕ)) → Monotone a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > (0 : ℕ)) → ∀ (n : ℕ), (↑(b n) : ℝ) ≠ (0 : ℝ),
     (∀ (n : ℕ), a n > (0 : ℕ)) → Monotone a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > (0 : ℕ)) ∧ Tendsto (fun (n : ℕ) ↦ HDiv.hDiv (α := ℝ) (↑(a n) : ℝ) (↑(b n) : ℝ)) atTop (𝓝 (1 : ℝ)) → ∀ (n : ℕ), (↑(b n) : ℝ) ≠ (0 : ℝ),
     (∀ (n : ℕ), a n > (0 : ℕ)) → Monotone a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > (0 : ℕ)) ∧ Tendsto (fun (n : ℕ) ↦ HDiv.hDiv (α := ℝ) (↑(a n) : ℝ) (↑(b n) : ℝ)) atTop (𝓝 (1 : ℝ)) → Summable (α := ℝ) fun (n : ℕ) ↦ (1 : ℝ) / (↑(b n) : ℝ)]
-  by all_goals try wd_conds]
+  by
+    all_goals try wd_eventually
+    -- `b n > 0` for all `n` (the `Tendsto` condition only needs it eventually).
+    all_goals try exact Filter.Eventually.of_forall fun n => Nat.cast_ne_zero.2 (h n).ne'
+    all_goals try wd_conds]
 def IsWeakIrrationalitySequence (a : ℕ → ℕ) : Prop :=
   (∀ n : ℕ, a n > 0) ∧
     Monotone a ∧
@@ -113,7 +121,7 @@ theorem erdos_263.parts.ii : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_263.parts.ii
-attribute [well_defined] erdos_263.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_263.parts.ii
 
 /--
 A folklore result states that any $a_n$ satisfying $\lim_{n \to \infty} a_n^{\frac{1}{2^n}} = \infty$
@@ -126,7 +134,7 @@ theorem erdos_263.variants.folklore (a : ℕ -> ℕ)
   sorry
 
 #well_defined_obligations erdos_263.variants.folklore
-attribute [well_defined] erdos_263.variants.folklore
+attribute [well_defined by all_goals try wd_eventually] erdos_263.variants.folklore
 
 /--
 Kovač and Tao [KoTa24] proved that any strictly increasing sequence $a_n$ such that
@@ -145,7 +153,7 @@ theorem erdos_263.variants.sub_doubly_exponential (a: ℕ -> ℕ)
   sorry
 
 #well_defined_obligations erdos_263.variants.sub_doubly_exponential
-attribute [well_defined] erdos_263.variants.sub_doubly_exponential
+attribute [well_defined by all_goals try wd_eventually] erdos_263.variants.sub_doubly_exponential
 
 /--
 On the other hand, if there exists some $\varepsilon > 0$ such that $a_n$ satisfies
@@ -163,7 +171,7 @@ theorem erdos_263.variants.super_doubly_exponential (a: ℕ -> ℕ)
   sorry
 
 #well_defined_obligations erdos_263.variants.super_doubly_exponential
-attribute [well_defined] erdos_263.variants.super_doubly_exponential
+attribute [well_defined by all_goals try wd_eventually] erdos_263.variants.super_doubly_exponential
 
 /--
 The same folklore result with the growth hypothesis stated as an eventual lower bound
@@ -182,7 +190,7 @@ theorem erdos_263.variants.super_doubly_exponential_eventual (a : ℕ → ℕ)
   sorry
 
 #well_defined_obligations erdos_263.variants.super_doubly_exponential_eventual
-attribute [well_defined] erdos_263.variants.super_doubly_exponential_eventual
+attribute [well_defined by all_goals try wd_eventually] erdos_263.variants.super_doubly_exponential_eventual
 
 /--
 Koizumi [Ko25] showed that $a_n = \lfloor \alpha^{2^n} \rfloor$ is an irrationality sequence
@@ -200,6 +208,6 @@ theorem erdos_263.variants.doubly_exponential_all_but_countable :
   sorry
 
 #well_defined_obligations erdos_263.variants.doubly_exponential_all_but_countable
-attribute [well_defined] erdos_263.variants.doubly_exponential_all_but_countable
+attribute [well_defined by all_goals try wd_eventually] erdos_263.variants.doubly_exponential_all_but_countable
 
 end Erdos263

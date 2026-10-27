@@ -67,6 +67,6 @@ theorem erdos_153 : answer(sorry) ↔ Tendsto f atTop atTop := by
   sorry
 
 #well_defined_obligations erdos_153
-attribute [well_defined] erdos_153
+attribute [well_defined by all_goals try wd_eventually] erdos_153
 
 end Erdos153

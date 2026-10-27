@@ -53,7 +53,7 @@ theorem erdos_544.parts.i :
   sorry
 
 #well_defined_obligations erdos_544.parts.i
-attribute [well_defined] erdos_544.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_544.parts.i
 
 /--
 Similarly, prove or disprove that

@@ -90,7 +90,7 @@ theorem erdos_1000 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_1000
-attribute [well_defined] erdos_1000
+attribute [well_defined by all_goals try wd_eventually] erdos_1000
 
 /--
 It is trivial that $\phi_A(k)\geq \phi(n_k)$, where $\phi$ is the Euler totient function.
@@ -167,7 +167,7 @@ theorem erdos_1000.variants.not_tendsto_zero (n : ℕ → ℕ) (hn : StrictMono 
   sorry
 
 #well_defined_obligations erdos_1000.variants.not_tendsto_zero
-attribute [well_defined] erdos_1000.variants.not_tendsto_zero
+attribute [well_defined by all_goals try wd_eventually] erdos_1000.variants.not_tendsto_zero
 
 /--
 In fact he proved that if $\liminf \frac{\phi_A(k)}{n_k}=0$ then

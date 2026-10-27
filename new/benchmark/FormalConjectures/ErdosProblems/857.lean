@@ -66,6 +66,6 @@ theorem erdos_857 :
 -- enters through `Tendsto … atTop`, so finitely many values do not matter. `m n k` is well defined:
 -- `2 ^ 2 ^ n + 1` exceeds every `F.ncard`, so the `sInf` is over a nonempty set.
 #well_defined_obligations erdos_857
-attribute [well_defined] erdos_857
+attribute [well_defined by all_goals try wd_eventually] erdos_857
 
 end Erdos857

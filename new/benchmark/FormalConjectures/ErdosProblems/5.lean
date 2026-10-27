@@ -101,7 +101,7 @@ theorem erdos_5 : answer(sorry) ↔ ∀ C : ℝ, 0 ≤ C →
   sorry
 
 #well_defined_obligations erdos_5
-attribute [well_defined] erdos_5
+attribute [well_defined by all_goals try wd_eventually] erdos_5
 
 /--
 Let $S$ be the set of limit points of $(p_{n+1}-p_n)/\log n$. This problem asks whether
@@ -128,7 +128,7 @@ theorem erdos_5.variants.westzynthius :
   sorry
 
 #well_defined_obligations erdos_5.variants.westzynthius
-attribute [well_defined] erdos_5.variants.westzynthius
+attribute [well_defined by all_goals try wd_eventually] erdos_5.variants.westzynthius
 
 /--
 $0\in S$ by the work of Goldston, Pintz, and Yildirim [GPY09] on small prime gaps.

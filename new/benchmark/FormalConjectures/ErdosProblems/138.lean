@@ -105,7 +105,7 @@ theorem erdos_138 : answer(sorry) ↔ atTop.Tendsto (fun k => (W k : ℝ)^(1/(k 
   sorry
 
 #well_defined_obligations erdos_138
-attribute [well_defined] erdos_138
+attribute [well_defined by all_goals try wd_eventually] erdos_138
 
 
 /--
@@ -143,7 +143,7 @@ theorem erdos_138.variants.quotient :
   sorry
 
 #well_defined_obligations erdos_138.variants.quotient
-attribute [well_defined] erdos_138.variants.quotient
+attribute [well_defined by all_goals try wd_eventually] erdos_138.variants.quotient
 
 /--
 In [Er81] Erdős asks whether $W(k+1) - W(k) \to \infty$.
@@ -157,7 +157,7 @@ theorem erdos_138.variants.difference :
   sorry
 
 #well_defined_obligations erdos_138.variants.difference
-attribute [well_defined] erdos_138.variants.difference
+attribute [well_defined by all_goals try wd_eventually] erdos_138.variants.difference
 
 /--
 In [Er80] Erdős asks whether $W(k)/2^k\to \infty$.
@@ -168,4 +168,4 @@ theorem erdos_138.variants.dvd_two_pow :
   sorry
 
 #well_defined_obligations erdos_138.variants.dvd_two_pow
-attribute [well_defined] erdos_138.variants.dvd_two_pow
+attribute [well_defined by all_goals try wd_eventually] erdos_138.variants.dvd_two_pow

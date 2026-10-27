@@ -430,7 +430,7 @@ theorem erdos_36.variants.exists : ∃ c, atTop.Tendsto MinOverlapQuotient (𝓝
   sorry
 
 #well_defined_obligations erdos_36.variants.exists
-attribute [well_defined] erdos_36.variants.exists
+attribute [well_defined by all_goals try wd_eventually] erdos_36.variants.exists
 
 /--
 Find the value of the limit of `MinOverlapQuotient`!
@@ -440,6 +440,6 @@ theorem erdos_36 : atTop.Tendsto MinOverlapQuotient (𝓝 answer(sorry)) := by
   sorry
 
 #well_defined_obligations erdos_36
-attribute [well_defined] erdos_36
+attribute [well_defined by all_goals try wd_eventually] erdos_36
 
 end Erdos36

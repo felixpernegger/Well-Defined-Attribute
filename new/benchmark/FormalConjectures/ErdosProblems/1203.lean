@@ -62,7 +62,7 @@ theorem erdos_1203 :
   sorry
 
 #well_defined_obligations erdos_1203
-attribute [well_defined] erdos_1203
+attribute [well_defined by all_goals try wd_eventually] erdos_1203
 
 /--
 It is easy to prove that $F(n)\geq 1-o(1)$.

@@ -47,7 +47,7 @@ theorem erdos_455: answer(sorry) ↔ ∀ q : ℕ → ℕ, StrictMono q →
   sorry
 
 #well_defined_obligations erdos_455
-attribute [well_defined] erdos_455
+attribute [well_defined by all_goals try wd_eventually] erdos_455
 
 /--  Let `q : ℕ → ℕ` be a strictly increasing sequence of primes such that
 `q (n + 2) - q (n + 1) ≥ q (n + 1) - q n`. Then `liminf q n / (n ^ 2) > 0.352`, and this is proved in

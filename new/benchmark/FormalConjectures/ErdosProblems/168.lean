@@ -107,7 +107,7 @@ theorem erdos_168.parts.i :
   sorry
 
 #well_defined_obligations erdos_168.parts.i
-attribute [well_defined] erdos_168.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_168.parts.i
 
 /-- Is the limit $F(N)/N$ as $N \to \infty$ irrational? -/
 @[category research open, AMS 5 11]
@@ -125,6 +125,6 @@ theorem erdos_168.variants.limit_exists :
   sorry
 
 #well_defined_obligations erdos_168.variants.limit_exists
-attribute [well_defined] erdos_168.variants.limit_exists
+attribute [well_defined by all_goals try wd_eventually] erdos_168.variants.limit_exists
 
 end Erdos168

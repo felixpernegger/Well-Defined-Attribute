@@ -172,6 +172,6 @@ theorem erdos_539.variants.limit :
   sorry
 
 #well_defined_obligations erdos_539.variants.limit
-attribute [well_defined] erdos_539.variants.limit
+attribute [well_defined by all_goals try wd_eventually] erdos_539.variants.limit
 
 end Erdos539

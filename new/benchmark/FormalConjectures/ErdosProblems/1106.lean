@@ -52,7 +52,7 @@ theorem erdos_1106.parts.i :
   sorry
 
 #well_defined_obligations erdos_1106.parts.i
-attribute [well_defined] erdos_1106.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_1106.parts.i
 
 /--
 Let $p(n)$ be the partition number of $n$ and $F(n)$ be the number of distinct prime factors of

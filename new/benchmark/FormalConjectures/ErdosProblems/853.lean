@@ -58,7 +58,7 @@ theorem erdos_853.parts.i : atTop.Tendsto r atTop := by
   sorry
 
 #well_defined_obligations erdos_853.parts.i
-attribute [well_defined] erdos_853.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_853.parts.i
 
 /--
 Let $d_n = p_{n+1} - p_n$, where $p_n$ is the $n$th prime. Let $r(x)$ be the smallest even
@@ -71,6 +71,6 @@ theorem erdos_853.parts.ii :
   sorry
 
 #well_defined_obligations erdos_853.parts.ii
-attribute [well_defined] erdos_853.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_853.parts.ii
 
 end Erdos853

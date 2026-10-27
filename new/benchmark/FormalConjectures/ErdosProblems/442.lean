@@ -104,7 +104,7 @@ theorem erdos_442 : answer(False) ↔ ∀ (A : Set ℕ),
   sorry
 
 #well_defined_obligations erdos_442
-attribute [well_defined] erdos_442
+attribute [well_defined by all_goals try wd_eventually] erdos_442
 
 /--
 Tao resolved erdos_442 in the negative in Theorem 1 of https://arxiv.org/pdf/2407.04226.

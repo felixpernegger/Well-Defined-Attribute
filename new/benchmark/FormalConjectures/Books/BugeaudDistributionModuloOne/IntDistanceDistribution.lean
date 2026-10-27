@@ -63,7 +63,7 @@ theorem problem_10_1 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations problem_10_1
-attribute [well_defined] problem_10_1
+attribute [well_defined by all_goals try wd_eventually] problem_10_1
 
 /--
 Problem 10.2. To prove that $\lVert e^n \rVert$ does not tend to 0 as n tends to
@@ -75,7 +75,7 @@ theorem problem_10_2 :
   sorry
 
 #well_defined_obligations problem_10_2
-attribute [well_defined] problem_10_2
+attribute [well_defined by all_goals try wd_eventually] problem_10_2
 
 /--
 Problem 10.3. To prove that there exists a positive real number~$c$ such

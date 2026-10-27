@@ -69,7 +69,7 @@ theorem erdos_456.parts.i :
   sorry
 
 #well_defined_obligations erdos_456.parts.i
-attribute [well_defined] erdos_456.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_456.parts.i
 
 open scoped Classical in
 /--
@@ -83,7 +83,7 @@ theorem erdos_456.parts.ii :
   sorry
 
 #well_defined_obligations erdos_456.parts.ii
-attribute [well_defined] erdos_456.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_456.parts.ii
 
 /--
 Are there infinitely many primes $p$ such that $p-1$ is the only $n$ for which $m_n=p$?
@@ -212,6 +212,6 @@ theorem erdos_456.variants.m_div_n :
   sorry
 
 #well_defined_obligations erdos_456.variants.m_div_n
-attribute [well_defined] erdos_456.variants.m_div_n
+attribute [well_defined by all_goals try wd_eventually] erdos_456.variants.m_div_n
 
 end Erdos456

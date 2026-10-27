@@ -164,6 +164,6 @@ theorem tendsto_exp_one :
 -- junk, benign: `a 0 / b 0` divides by `b 0 = 0` (the sequences start at `n = 1`), invisible to
 -- the limit; `b n > 0` for `n ≥ 1`.
 #well_defined_obligations tendsto_exp_one
-attribute [well_defined] tendsto_exp_one
+attribute [well_defined by all_goals try wd_eventually] tendsto_exp_one
 
 end OeisA340737

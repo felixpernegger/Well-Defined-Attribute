@@ -56,7 +56,7 @@ theorem erdos_346 : answer(False) ↔ ∀ {A : ℕ → ℕ}, IsLacunary A → Is
   sorry
 
 #well_defined_obligations erdos_346
-attribute [well_defined] erdos_346
+attribute [well_defined by all_goals try wd_eventually] erdos_346
 
 /-- We define a sequence `f` by the formula `f n = n.fib - (- 1) ^ n`. -/
 @[well_defined if [Even n → (1 : ℕ) ≤ Nat.fib n]

@@ -109,7 +109,7 @@ theorem green_39 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations green_39
-attribute [well_defined] green_39
+attribute [well_defined by all_goals try wd_eventually] green_39
 
 /--
 "I do not know how to answer this even with 100 replaced by 1.01." [Gr24]"
@@ -125,7 +125,7 @@ theorem green_39.variant_101 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations green_39.variant_101
-attribute [well_defined] green_39.variant_101
+attribute [well_defined by all_goals try wd_eventually] green_39.variant_101
 
 /--
 Similar questions are interesting with $\sqrt{p}$ replaced by $p^\theta$ for any $\theta \le 1/2$. [Gr24]
@@ -149,7 +149,10 @@ theorem green_39.variant_theta : answer(sorry) ↔
 
 #well_defined_obligations green_39.variant_theta
 attribute [well_defined by
-  all_goals positivity
+  all_goals first
+    | positivity
+    | (refine Filter.Eventually.of_forall fun _ => ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
+        first | positivity | (intro; linarith) | exact mul_nonneg (by linarith) (by positivity))
   ] green_39.variant_theta
 
 end Green39

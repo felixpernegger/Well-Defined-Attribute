@@ -63,7 +63,7 @@ theorem erdos_326 : answer(sorry) ↔ ∃ (a : ℕ → ℕ), StrictMono a ∧
   sorry
 
 #well_defined_obligations erdos_326
-attribute [well_defined] erdos_326
+attribute [well_defined by all_goals try wd_eventually] erdos_326
 
 /--
 Erdős originally asked this for any basis (not necessarily minimal); such a basis was constructed
@@ -78,6 +78,6 @@ theorem erdos_326.variants.eq :
   sorry
 
 #well_defined_obligations erdos_326.variants.eq
-attribute [well_defined] erdos_326.variants.eq
+attribute [well_defined by all_goals try wd_eventually] erdos_326.variants.eq
 
 end Erdos326

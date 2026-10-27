@@ -53,7 +53,7 @@ theorem erdos_695 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_695
-attribute [well_defined] erdos_695
+attribute [well_defined by all_goals try wd_eventually] erdos_695
 
 /--
 Is there a sequence of primes $q_1 < q_2 < \cdots$ such that $q_{i + 1} \equiv 1 \pmod{q_i}$ and

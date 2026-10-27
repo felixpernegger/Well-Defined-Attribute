@@ -5,7 +5,7 @@ The 225 files of `old/benchmark/FormalConjectures/OEIS/`, ported to the new desi
 and every local definition checked against its explicit conditions where it is declared.
 `status.tsv` is the last run, `triage.tsv` lists every unsolved obligation.
 
-**306 of the 385 checks are certified, 79 fail; 5 definitions fail their own check; every
+**310 of the 385 checks are certified, 75 fail; 4 definitions fail their own check; every
 failure is triaged.** Old: 302 certified, 83 failing. The old verdicts of the table in the old
 `RESULTS.md` are unchanged: `OeisA153330.conjecture4` is false because of junk (`JUNK, stronger
 than intended`), and `OeisA112521.conjecture`, `OeisA340737.a`, `.b` and `OeisA289411.a_symm` are
@@ -22,7 +22,7 @@ UNRESOLVED.
 | `OeisA325046.odd_a_implies_pronic` | fail → certified | `a N` binds `R := N - n (k + 1)` before its guard; the obligation `n (k + 1) ≤ N` for every `k ≤ n ≤ N` is false for every `N ≥ 1`, so it is not a condition of `a`, and the junk is reported at `a`. |
 | `OeisA325046.a` (definition) | – → `junk, benign` | the same junk, at the definition |
 | `OeisA87455.conjecture` | fail → certified | The frequencies in `SatisfiesBenford` divide by `N` (junk only at `N = 0`, ignored by `Tendsto … atTop`); reported at the definition. |
-| `OeisA87455.SatisfiesBenford` (definition) | – → `junk, benign` | the same junk, at the definition |
+| `OeisA87455.SatisfiesBenford` (definition) | – → certified | the same junk, at the definition; certified since `Tendsto` is tagged (below) |
 | `OeisA300997.a` (definition) | – → `junk, benign` | `half_floor m = m / 2` and `half_ceil m = (m + 1) / 2` are intended truncations; their `let`s come before the `if`. Old never checked `a` on its own; `a_succ_eq` still fails for the same reason, as in old. |
 
 No other verdict changed. The sorries are the old ones (same reasons); some moved from
@@ -53,3 +53,11 @@ statement checks into the definitions whose conditions they prove.
 3. Generated conditions that hold for every argument (110854) are dropped, as in Wikipedia; a
    definition's `by` block often needs `done` after each alternative of `first`, since an
    alternative that makes progress without closing the goal stops `first` (287616).
+
+## Tagging `Filter.Tendsto` (2026-10-27)
+
+With `Filter.Tendsto` tagged `if [∀ᶠ x in l₁, DefinedAt f x]` and the checks using
+`wd_eventually`, the divisions by `n` at `n = 0` inside `Tendsto … atTop` are no longer
+obligations: `OeisA105751.conjecture`, `.variants.moll_p_mod_4_eq_1`, `OeisA120424.conjecture1`,
+`OeisA51293.tendsto_aReal_asymptotic` (all `junk, benign` before) and the definition
+`OeisA87455.SatisfiesBenford` are certified.

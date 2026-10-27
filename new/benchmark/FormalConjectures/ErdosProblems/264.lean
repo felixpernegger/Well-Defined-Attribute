@@ -132,7 +132,7 @@ theorem erdos_264.variants.ko_tao_neg {a : ℕ → ℕ} (h₁ : StrictMono a) (h
   sorry
 
 #well_defined_obligations erdos_264.variants.ko_tao_neg
-attribute [well_defined] erdos_264.variants.ko_tao_neg
+attribute [well_defined by all_goals try wd_eventually] erdos_264.variants.ko_tao_neg
 
 /--
 On the other hand, Kovač and Tao [KoTa24] do prove that for any function $F$ with
@@ -147,6 +147,6 @@ theorem erdos_264.variants.ko_tao_pos {F : ℕ → ℕ}
   sorry
 
 #well_defined_obligations erdos_264.variants.ko_tao_pos
-attribute [well_defined] erdos_264.variants.ko_tao_pos
+attribute [well_defined by all_goals try wd_eventually] erdos_264.variants.ko_tao_pos
 
 end Erdos264

@@ -68,7 +68,7 @@ theorem erdos_600.parts.i :
   sorry
 
 #well_defined_obligations erdos_600.parts.i
-attribute [well_defined] erdos_600.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_600.parts.i
 
 /--
 Let $r \geq 2$. Is it true that $\frac{e(n,r+1)}{e(n,r)} \to 1$ as $n \to \infty$?
@@ -80,7 +80,7 @@ theorem erdos_600.parts.ii :
   sorry
 
 #well_defined_obligations erdos_600.parts.ii
-attribute [well_defined] erdos_600.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_600.parts.ii
 
 /--
 Ruzsa and Szemerédi [RuSz78] proved that $e(n,r)=o(n^2)$ for any fixed $r$.

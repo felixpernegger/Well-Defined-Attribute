@@ -109,6 +109,6 @@ theorem conjecture3 :
 -- junk, benign: the ratio divides by the dummy `a 0 = 0` only at `n = 0`, which `Tendsto … atTop`
 -- ignores; `a n ≥ 1` for `n ≥ 1` (`one_le_a`).
 #well_defined_obligations conjecture3
-attribute [well_defined] conjecture3
+attribute [well_defined by all_goals try wd_eventually] conjecture3
 
 end OeisA114831

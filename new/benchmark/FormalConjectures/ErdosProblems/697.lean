@@ -83,7 +83,7 @@ theorem erdos_697.parts.i {α : ℝ} (hα : α < 1 / log (2 : ℝ)) : Tendsto (�
   sorry
 
 #well_defined_obligations erdos_697.parts.i
-attribute [well_defined] erdos_697.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_697.parts.i
 
 /-- $lim_{m\rightarrow\infty} \delta (m, \alpha) = 1$ if $\beta < \alpha$.
 This is proved in [Ha92]. -/
@@ -92,6 +92,6 @@ theorem erdos_697.parts.ii {α : ℝ} (hα : 1 / log (2 : ℝ) < α) : Tendsto (
   sorry
 
 #well_defined_obligations erdos_697.parts.ii
-attribute [well_defined] erdos_697.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_697.parts.ii
 
 end Erdos697

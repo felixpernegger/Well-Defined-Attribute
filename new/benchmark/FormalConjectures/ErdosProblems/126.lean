@@ -63,7 +63,7 @@ theorem erdos_126 : answer(True) ↔ ∀ (f : ℕ → ℕ), IsMaximalAddFactorsC
   sorry
 
 #well_defined_obligations erdos_126
-attribute [well_defined] erdos_126
+attribute [well_defined by all_goals try wd_eventually] erdos_126
 
 /--
 Erdős and Turán proved [ErTu34] in their first joint paper that

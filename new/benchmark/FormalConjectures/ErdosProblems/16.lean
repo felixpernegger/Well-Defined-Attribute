@@ -50,11 +50,10 @@ The set of odd integers not of the form $2^k+p$.
 def Erdos16Set : Set ℕ :=
   { n | Odd n ∧ ¬ ∃ k p : ℕ, p.Prime ∧ n = 2 ^ k + p }
 
--- junk, benign: `count / x` at `x = 0`, one term of a limit along `atTop`.
 /--
 A set of natural numbers has density 0.
 -/
-@[well_defined]
+@[well_defined by all_goals try wd_eventually]
 def density_zero (S : Set ℕ) : Prop :=
   open scoped Classical in
   Tendsto (fun x : ℕ ↦ (count (· ∈ S) x : ℝ) / (x : ℝ)) atTop (𝓝 0)

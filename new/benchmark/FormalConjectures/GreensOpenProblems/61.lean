@@ -57,6 +57,7 @@ theorem green_61 :
 
 #well_defined_obligations green_61
 attribute [well_defined by
+  all_goals try wd_eventually
   intro h0
   exact absurd (Nat.cast_eq_zero.1 h0) (by omega)
   ] green_61

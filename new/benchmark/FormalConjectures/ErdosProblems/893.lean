@@ -61,7 +61,7 @@ theorem erdos_893 :
 
 -- junk, benign: `f 0 = 0` only at `n = 0`, irrelevant for the limit.
 #well_defined_obligations erdos_893
-attribute [well_defined] erdos_893
+attribute [well_defined by all_goals try wd_eventually] erdos_893
 
 
 /--

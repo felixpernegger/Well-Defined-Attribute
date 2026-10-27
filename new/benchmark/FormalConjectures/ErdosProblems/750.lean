@@ -158,7 +158,7 @@ theorem erdos_750 :
   sorry
 
 #well_defined_obligations erdos_750
-attribute [well_defined] erdos_750
+attribute [well_defined by all_goals try wd_eventually] erdos_750
 
 /--
 In [Er69b] Erdős conjectures this for $f(m)=\epsilon m$ for any fixed $\epsilon>0$. This follows

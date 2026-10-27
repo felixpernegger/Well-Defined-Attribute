@@ -220,6 +220,6 @@ theorem conjecture4 (m : ℤ) (hm : m ≠ 1 ∧ m ≠ 3 ∧ m ≠ 6 ∧ m ≠ 16
 -- `0 / (count of m) → 0`. So the formal statement is (conjecturally) false, while the intended
 -- conjecture is about values `m` that occur; it should assume that `-m` occurs (infinitely often).
 #well_defined_obligations conjecture4
-attribute [well_defined] conjecture4
+attribute [well_defined by all_goals try wd_eventually] conjecture4
 
 end OeisA153330

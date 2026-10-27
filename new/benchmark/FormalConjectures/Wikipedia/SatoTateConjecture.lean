@@ -291,6 +291,6 @@ theorem satoTate_conjecture
 -- coefficients, and `π(N) = 0` for `N ≤ 2`; a limit over primes sees neither. `1 - a², 1 - b² ≥ 0`
 -- hold by `ha`, `hb`.
 #well_defined_obligations satoTate_conjecture
-attribute [well_defined] satoTate_conjecture
+attribute [well_defined by all_goals try wd_eventually] satoTate_conjecture
 
 end SatoTateConjecture

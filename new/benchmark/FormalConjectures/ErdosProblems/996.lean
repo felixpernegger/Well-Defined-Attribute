@@ -66,7 +66,7 @@ theorem erdos_996 : answer(sorry) ↔
 -- inside `Tendsto … atTop`. Measurability, `eLpNorm … ≠ ⊤` and integrability hold (`f ∈ L²` on a
 -- probability space, `fourierPartial f k` is a trigonometric polynomial).
 #well_defined_obligations erdos_996
-attribute [well_defined] erdos_996
+attribute [well_defined by all_goals try wd_eventually] erdos_996
 
 /-- The following theorem is proved in [Ma66]. -/
 @[category research solved, AMS 42]
@@ -84,6 +84,6 @@ theorem erdos_996.variants.log2 : ∀ (C : ℝ), 0.5 < C →
 -- `Tendsto … atTop`. Measurability, `eLpNorm … ≠ ⊤` and integrability hold (`f ∈ L²` on a
 -- probability space, `fourierPartial f k` is a trigonometric polynomial).
 #well_defined_obligations erdos_996.variants.log2
-attribute [well_defined] erdos_996.variants.log2
+attribute [well_defined by all_goals try wd_eventually] erdos_996.variants.log2
 
 end Erdos996

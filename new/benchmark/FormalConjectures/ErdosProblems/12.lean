@@ -136,7 +136,7 @@ theorem erdos_12.variants.erdos_sarkozy (f : ℕ → ℕ) (hf : atTop.Tendsto f 
   sorry
 
 #well_defined_obligations erdos_12.variants.erdos_sarkozy
-attribute [well_defined] erdos_12.variants.erdos_sarkozy
+attribute [well_defined by all_goals try wd_eventually] erdos_12.variants.erdos_sarkozy
 
 /--
 An example of an $A$ with the property that there are no distinct $a,b,c \in A$ such that

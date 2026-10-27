@@ -170,6 +170,6 @@ theorem green_77 :
 -- fewer than three points; the image only uses non-collinear `S`, where it is defined. For `n ≥ 3`,
 -- `α n` is a `sSup` of a nonempty set bounded by the area of the disc.
 #well_defined_obligations green_77
-attribute [well_defined] green_77
+attribute [well_defined by all_goals try wd_eventually] green_77
 
 end Green77

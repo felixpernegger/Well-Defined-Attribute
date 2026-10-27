@@ -53,6 +53,6 @@ theorem erdos_410 : answer(sorry) ↔ ∀ n > 1,
   sorry
 
 #well_defined_obligations erdos_410
-attribute [well_defined] erdos_410
+attribute [well_defined by all_goals try wd_eventually] erdos_410
 
 end Erdos410

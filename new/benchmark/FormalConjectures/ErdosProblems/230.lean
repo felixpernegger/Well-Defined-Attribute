@@ -110,6 +110,6 @@ theorem erdos_230.variants.ultraflat : ∃ a : (n : ℕ) → Fin n → ℂ, (∀
   sorry
 
 #well_defined_obligations erdos_230.variants.ultraflat
-attribute [well_defined] erdos_230.variants.ultraflat
+attribute [well_defined by all_goals try wd_eventually] erdos_230.variants.ultraflat
 
 end Erdos230

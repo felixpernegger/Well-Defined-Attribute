@@ -119,7 +119,7 @@ theorem error_isBigO : ∃ (o : ℝ → ℝ) (_ : Tendsto o atTop (𝓝 0)),
 -- junk, benign: `√r`, `log r`, `r ^ e` at `r ≤ 1`, invisible to `=o[atTop]`/`=O[atTop]`; `N r`
 -- (lattice points of a ball) is finite.
 #well_defined_obligations error_isBigO
-attribute [well_defined] error_isBigO
+attribute [well_defined by all_goals try wd_eventually] error_isBigO
 
 /--
 The value of $N(r)$ can be expressed as

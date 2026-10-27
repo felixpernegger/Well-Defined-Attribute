@@ -66,7 +66,7 @@ theorem erdos_145 :
   sorry
 
 #well_defined_obligations erdos_145
-attribute [well_defined] erdos_145
+attribute [well_defined by all_goals try wd_eventually] erdos_145
 
 /--
 Erdős [Er51] proved this for all $0\leq \alpha\leq 2$.
@@ -81,7 +81,7 @@ theorem erdos_145.variants.le_two {α : ℝ} (hα : α ∈ Set.Icc 0 2) :
   sorry
 
 #well_defined_obligations erdos_145.variants.le_two
-attribute [well_defined] erdos_145.variants.le_two
+attribute [well_defined by all_goals try wd_eventually] erdos_145.variants.le_two
 
 /--
 Hooley [Ho73] extended this to all $0 \leq \alpha\leq 3$.
@@ -95,7 +95,7 @@ theorem erdos_145.variants.le_three {α : ℝ} (hα : α ∈ Set.Icc 0 3) :
   sorry
 
 #well_defined_obligations erdos_145.variants.le_three
-attribute [well_defined] erdos_145.variants.le_three
+attribute [well_defined by all_goals try wd_eventually] erdos_145.variants.le_three
 
 /--
 Greaves, Harman, and Huxley showed (in Chapter 11 of [GHH97]) that this is true for
@@ -111,6 +111,6 @@ theorem erdos_145.variants.lt_eleven_thirds {α : ℝ} (hα : α ∈ Set.Ico 0 (
   sorry
 
 #well_defined_obligations erdos_145.variants.lt_eleven_thirds
-attribute [well_defined] erdos_145.variants.lt_eleven_thirds
+attribute [well_defined by all_goals try wd_eventually] erdos_145.variants.lt_eleven_thirds
 
 end Erdos145

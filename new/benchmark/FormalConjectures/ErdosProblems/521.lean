@@ -84,6 +84,7 @@ noncomputable def realRootCount (ω : ℕ → Bool) (n : ℕ) : ℕ :=
 -- (old verdict of `erdos_521`). The conditions of `realRootCount` and `π ≠ 0` are proved.
 /-- The assertion asked about in Problem 521: almost surely `R_n / log n → 2/π`. -/
 @[well_defined by
+  all_goals try wd_eventually
   all_goals try first
     | exact Real.pi_ne_zero
     | exact Polynomial.rootSet_finite _ _

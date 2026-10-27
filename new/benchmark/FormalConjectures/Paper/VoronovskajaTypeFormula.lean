@@ -327,7 +327,7 @@ theorem voronovskaja_theorem.bernstein_operators
 -- (`B₀` is meaningless), invisible to the limit `atTop`. The other side conditions hold: Bernstein tails are
 -- nonnegative on `I`, `α > 0`, `I` is uniquely differentiable, `f` is `C²` on `I`, `x (1 - x) ≥ 0`.
 #well_defined_obligations voronovskaja_theorem.bernstein_operators
-attribute [well_defined] voronovskaja_theorem.bernstein_operators
+attribute [well_defined by all_goals try wd_eventually] voronovskaja_theorem.bernstein_operators
 
 /--
 Conjecture: Voronovskaja-type formula for Bézier--Bernstein operators
@@ -385,7 +385,7 @@ theorem voronovskaja_theorem.bezier_bernstein_operators
 -- nonnegative on `I`, `α > 0`, `I` is uniquely differentiable, `f` is `C²` on `I`, `x (1 - x) ≥ 0`,
 -- and the Gaussian tail integrand of `bezierBias α` is integrable.
 #well_defined_obligations voronovskaja_theorem.bezier_bernstein_operators
-attribute [well_defined] voronovskaja_theorem.bezier_bernstein_operators
+attribute [well_defined by all_goals try wd_eventually] voronovskaja_theorem.bezier_bernstein_operators
 
 /--
 Conjecture: the limit for sufficiently smooth functions is
@@ -407,7 +407,7 @@ theorem voronovskaja_theorem.bezier_bernstein_operators.variants.proposed_formul
 -- nonnegative on `I`, `α > 0`, `I` is uniquely differentiable, `f` is `C²` on `I`, `x (1 - x) ≥ 0`,
 -- and the Gaussian tail integrand of `bezierBias α` is integrable.
 #well_defined_obligations voronovskaja_theorem.bezier_bernstein_operators.variants.proposed_formula
-attribute [well_defined] voronovskaja_theorem.bezier_bernstein_operators.variants.proposed_formula
+attribute [well_defined by all_goals try wd_eventually] voronovskaja_theorem.bezier_bernstein_operators.variants.proposed_formula
 
 /--
 The proposed asymptotic formula holds unconditionally at the two endpoints of the unit interval.
@@ -450,7 +450,7 @@ theorem voronovskaja_theorem.bezier_bernstein_operators.variants.eventually_smoo
 -- (`B₀` is meaningless), invisible to the limit `atTop`. The other side conditions hold: Bernstein tails are
 -- nonnegative on `I`, `α > 0`, `I` is uniquely differentiable, `f` is `C²` on `I`, `x (1 - x) ≥ 0`.
 #well_defined_obligations voronovskaja_theorem.bezier_bernstein_operators.variants.eventually_smooth
-attribute [well_defined] voronovskaja_theorem.bezier_bernstein_operators.variants.eventually_smooth
+attribute [well_defined by all_goals try wd_eventually] voronovskaja_theorem.bezier_bernstein_operators.variants.eventually_smooth
 
 /--
 Existence-only version of the eventual-smoothness variant. This separates the first part of the
@@ -471,7 +471,7 @@ theorem voronovskaja_theorem.bezier_bernstein_operators.variants.eventually_smoo
 -- (`B₀` is meaningless), invisible to the limit `atTop`. The other side conditions hold: Bernstein tails are
 -- nonnegative on `I`, `α > 0`, `I` is uniquely differentiable, `f` is `C²` on `I`, `x (1 - x) ≥ 0`.
 #well_defined_obligations voronovskaja_theorem.bezier_bernstein_operators.variants.eventually_smooth.limit_exists
-attribute [well_defined] voronovskaja_theorem.bezier_bernstein_operators.variants.eventually_smooth.limit_exists
+attribute [well_defined by all_goals try wd_eventually] voronovskaja_theorem.bezier_bernstein_operators.variants.eventually_smooth.limit_exists
 
 /--
 Variant of the Bézier-Bernstein Voronovskaja problem with the required smoothness order itself
@@ -493,6 +493,6 @@ theorem voronovskaja_theorem.bezier_bernstein_operators.variants.answer_smoothne
 -- (`B₀` is meaningless), invisible to the limit `atTop`. The other side conditions hold: Bernstein tails are
 -- nonnegative on `I`, `α > 0`, `I` is uniquely differentiable, `f` is `C²` on `I`, `x (1 - x) ≥ 0`.
 #well_defined_obligations voronovskaja_theorem.bezier_bernstein_operators.variants.answer_smoothness
-attribute [well_defined] voronovskaja_theorem.bezier_bernstein_operators.variants.answer_smoothness
+attribute [well_defined by all_goals try wd_eventually] voronovskaja_theorem.bezier_bernstein_operators.variants.answer_smoothness
 
 end VoronovskajaTypeFormula

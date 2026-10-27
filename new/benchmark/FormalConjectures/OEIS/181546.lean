@@ -100,6 +100,6 @@ theorem conjecture (L : ℕ) :
 -- junk, benign: `n / 2` in `F` asks `2 ∣ n`; the floor is the intended `⌊n / 2⌋` of the docstring
 -- (intended truncation). The quotient's denominator `F n L ≥ 1` (the term `k = 0`).
 #well_defined_obligations conjecture
-attribute [well_defined] conjecture
+attribute [well_defined by all_goals try wd_eventually] conjecture
 
 end OeisA181546

@@ -64,7 +64,7 @@ theorem erdos_1014 : ∀ k : ℕ, 3 ≤ k →
   sorry
 
 #well_defined_obligations erdos_1014
-attribute [well_defined] erdos_1014
+attribute [well_defined by all_goals try wd_eventually] erdos_1014
 
 /--
 That proof in fact shows that

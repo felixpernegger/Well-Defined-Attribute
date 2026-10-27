@@ -49,7 +49,7 @@ theorem erdos_66 : answer(sorry) ↔ ∃ (A : Set ℕ) (c : ℝ), c ≠ 0 ∧
   sorry
 
 #well_defined_obligations erdos_66
-attribute [well_defined] erdos_66
+attribute [well_defined by all_goals try wd_eventually] erdos_66
 
 -- TODO(firsching): add the theorems/conjectures for the comments on the page
 

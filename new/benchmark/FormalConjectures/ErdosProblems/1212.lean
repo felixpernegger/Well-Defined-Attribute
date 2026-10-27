@@ -81,7 +81,7 @@ theorem erdos_1212 :
   sorry
 
 #well_defined_obligations erdos_1212
-attribute [well_defined] erdos_1212
+attribute [well_defined by all_goals try wd_eventually] erdos_1212
 
 /- ### Verified partial results (2026): machine-checked cores -/
 

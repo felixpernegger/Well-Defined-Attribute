@@ -77,7 +77,7 @@ theorem erdos_793 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_793
-attribute [well_defined] erdos_793
+attribute [well_defined by all_goals try wd_eventually] erdos_793
 
 /--
 The constant in Problem 793 is $c = 27/2$, i.e.
@@ -92,6 +92,6 @@ theorem erdos_793.variants.constant :
   sorry
 
 #well_defined_obligations erdos_793.variants.constant
-attribute [well_defined] erdos_793.variants.constant
+attribute [well_defined by all_goals try wd_eventually] erdos_793.variants.constant
 
 end Erdos793

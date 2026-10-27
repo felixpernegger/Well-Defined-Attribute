@@ -79,6 +79,7 @@ made more general and rewritten as "sufficiently large positive integers". The f
 is the version that includes $0$.
 -/
 @[well_defined by
+  all_goals try wd_eventually
   all_goals try first
     | (rw [Set.Infinite.encard_eq (show Set.Infinite {x | x ∈ A} from ‹A.Infinite›)]
        exact ENat.natCast_lt_top _)

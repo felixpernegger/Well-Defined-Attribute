@@ -76,7 +76,7 @@ theorem erdos_400.parts.ii :
   sorry
 
 #well_defined_obligations erdos_400.parts.ii
-attribute [well_defined] erdos_400.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_400.parts.ii
 
 /--
 Erdős and Graham write that it is easy to show that $g_k(n) \ll_k \log n$ always, but the best

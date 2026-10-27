@@ -120,7 +120,7 @@ theorem erdos_522 :
   sorry
 
 #well_defined_obligations erdos_522
-attribute [well_defined] erdos_522
+attribute [well_defined by all_goals try wd_eventually] erdos_522
 
 /--
 Let $f(z)=\sum_{0\leq k\leq n} \epsilon_k z^k$ be a random polynomial, where
@@ -141,7 +141,7 @@ theorem erdos_522.variants.zero_one :
   sorry
 
 #well_defined_obligations erdos_522.variants.zero_one
-attribute [well_defined] erdos_522.variants.zero_one
+attribute [well_defined by all_goals try wd_eventually] erdos_522.variants.zero_one
 
 /--
 Erdős and Offord showed that the number of real roots of a random degree `n` polynomial with `±1`
@@ -156,7 +156,7 @@ theorem erdos_522.variants.number_real_roots : ∃ p o : ℕ → ℝ,
   sorry
 
 #well_defined_obligations erdos_522.variants.number_real_roots
-attribute [well_defined] erdos_522.variants.number_real_roots
+attribute [well_defined by all_goals try wd_eventually] erdos_522.variants.number_real_roots
 
 open scoped Classical in
 /--
@@ -172,6 +172,6 @@ theorem erdos_522.variants.yakir_solution :
   sorry
 
 #well_defined_obligations erdos_522.variants.yakir_solution
-attribute [well_defined] erdos_522.variants.yakir_solution
+attribute [well_defined by all_goals try wd_eventually] erdos_522.variants.yakir_solution
 
 end Erdos522

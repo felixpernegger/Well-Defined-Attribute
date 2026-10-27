@@ -97,9 +97,7 @@ theorem tendsto_aReal_asymptotic :
       (2 ^ (n + 1) / (n : ℝ) ^ 6)) atTop (nhds 0) := by
     sorry
 
--- junk, benign: the divisions by `n ^ k` (and by `2 ^ (n + 1) / n ^ 6`) are junk only at `n = 0`,
--- which `Tendsto … atTop` ignores.
 #well_defined_obligations tendsto_aReal_asymptotic
-attribute [well_defined] tendsto_aReal_asymptotic
+attribute [well_defined by all_goals try wd_eventually] tendsto_aReal_asymptotic
 
 end OeisA51293

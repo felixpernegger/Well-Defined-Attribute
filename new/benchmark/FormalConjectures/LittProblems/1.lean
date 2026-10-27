@@ -115,7 +115,7 @@ tends to infinity, i.e. $\lim_{p \to \infty} \omega(p) / p = \infty$. Here the s
 coercion `Nat.Primes → ℕ`.
 -/
 -- A prime is nonzero, so `ω p / p` never divides by zero.
-@[well_defined by exact_mod_cast p.2.ne_zero]
+@[well_defined by exact Filter.Eventually.of_forall fun p => by exact_mod_cast p.2.ne_zero]
 def omegaSuperlinear (ω : Nat.Primes → ℤ) : Prop :=
   Filter.Tendsto (fun p : Nat.Primes ↦ (ω p : ℝ) / p)
     (Filter.comap (fun p : Nat.Primes ↦ (p : ℕ)) Filter.atTop) Filter.atTop

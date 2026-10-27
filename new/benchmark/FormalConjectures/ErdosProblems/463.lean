@@ -53,6 +53,6 @@ theorem erdos_463 : answer(sorry) ↔ ∃ (f : ℕ → ℕ) (_ : Tendsto f atTop
   sorry
 
 #well_defined_obligations erdos_463
-attribute [well_defined] erdos_463
+attribute [well_defined by all_goals try wd_eventually] erdos_463
 
 end Erdos463

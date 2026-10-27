@@ -63,7 +63,7 @@ theorem erdos_868.parts.i :
   sorry
 
 #well_defined_obligations erdos_868.parts.i
-attribute [well_defined] erdos_868.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_868.parts.i
 
 /-- Let $A$ be an additive basis of order $2$, let $f(n)$ denote the number of ways in which
 $n$ can be written as the sum of two elements from $A$. If $f(n) > \epsilon \log n$ for large $n$

@@ -71,7 +71,7 @@ theorem homogeneousSpace_exists_inj_tendsto :
   sorry
 
 #well_defined_obligations homogeneousSpace_exists_inj_tendsto
-attribute [well_defined] homogeneousSpace_exists_inj_tendsto
+attribute [well_defined by all_goals try wd_eventually] homogeneousSpace_exists_inj_tendsto
 
 /-- Problem 14 in [Ar2013]:
 Is it possible to represent an arbitrary compact hausdorff space as an image

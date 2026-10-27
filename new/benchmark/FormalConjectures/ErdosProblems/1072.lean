@@ -70,7 +70,7 @@ theorem erdos_1072.parts.ii :
   sorry
 
 #well_defined_obligations erdos_1072.parts.ii
-attribute [well_defined] erdos_1072.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_1072.parts.ii
 /--
 Erdős, Hardy, and Subbarao [HaSu02], believed that the number of $p \le x$ for which $f(p)=p−1$
 is $o(x/\log x)$.

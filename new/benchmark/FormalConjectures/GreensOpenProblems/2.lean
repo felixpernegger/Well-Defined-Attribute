@@ -117,7 +117,7 @@ theorem green_2_upper_bound_choi :
 -- junk, benign: `A.card ^ (2 / 5 + o A.card)` at `A.card = 0` (a possibly negative exponent of
 -- `0`), invisible to `∀ᶠ n in atTop`.
 #well_defined_obligations green_2_upper_bound_choi
-attribute [well_defined] green_2_upper_bound_choi
+attribute [well_defined by all_goals try wd_eventually] green_2_upper_bound_choi
 
 /--
 From [Ru05] the best-known upper bound is $|S| \lt e^{C \sqrt{\log |A|}}$.

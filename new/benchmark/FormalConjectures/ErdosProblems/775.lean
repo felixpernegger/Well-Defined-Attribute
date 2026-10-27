@@ -71,7 +71,7 @@ theorem erdos_775.variants.gao :
   sorry
 
 #well_defined_obligations erdos_775.variants.gao
-attribute [well_defined] erdos_775.variants.gao
+attribute [well_defined by all_goals try wd_eventually] erdos_775.variants.gao
 
 /--
 For graphs, Spencer [Sp71] constructed a graph which contains cliques of at least

@@ -75,7 +75,7 @@ theorem erdos_254 :
   sorry
 
 #well_defined_obligations erdos_254
-attribute [well_defined] erdos_254
+attribute [well_defined by all_goals try wd_eventually] erdos_254
 
 /--
 Cassels [Ca60] proved this under the alternative hypotheses $\lim \frac{\lvert A\cap [1,2x]\rvert
@@ -92,6 +92,6 @@ theorem erdos_254.variants.cassels :
   sorry
 
 #well_defined_obligations erdos_254.variants.cassels
-attribute [well_defined] erdos_254.variants.cassels
+attribute [well_defined by all_goals try wd_eventually] erdos_254.variants.cassels
 
 end Erdos254

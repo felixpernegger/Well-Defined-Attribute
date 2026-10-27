@@ -56,6 +56,6 @@ theorem erdos_253 : ¬ ∀ a : ℕ → ℕ, 0 < a 0 →
   sorry
 
 #well_defined_obligations erdos_253
-attribute [well_defined] erdos_253
+attribute [well_defined by all_goals try wd_eventually] erdos_253
 
 end Erdos253

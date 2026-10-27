@@ -76,7 +76,7 @@ theorem erdos_489 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_489
-attribute [well_defined] erdos_489
+attribute [well_defined by all_goals try wd_eventually] erdos_489
 
 /-- When $A = \{p^2 : p \textrm{ prime}\}$, $B$ is the set of squarefree numbers, and the
 existence of this limit was proved by Erdős. This is the $\alpha = 2$ case of Erdős Problem 145. -/
@@ -88,6 +88,6 @@ theorem erdos_489.variants.squarefree :
   sorry
 
 #well_defined_obligations erdos_489.variants.squarefree
-attribute [well_defined] erdos_489.variants.squarefree
+attribute [well_defined by all_goals try wd_eventually] erdos_489.variants.squarefree
 
 end Erdos489

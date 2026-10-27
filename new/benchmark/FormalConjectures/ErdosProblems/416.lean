@@ -55,7 +55,7 @@ theorem erdos_416.parts.i :
   sorry
 
 #well_defined_obligations erdos_416.parts.i
-attribute [well_defined] erdos_416.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_416.parts.i
 
 /--
 Let `V(x)` count the number of `n≤x` such that `ϕ(m)=n` is solvable.
@@ -70,7 +70,7 @@ theorem erdos_416.parts.ii :
 -- junk, benign: asymptotic; `V x` is junk only for `x < 0`, and the answer `f` has to be eventually
 -- nonzero for the statement to be meaningful.
 #well_defined_obligations erdos_416.parts.ii
-attribute [well_defined] erdos_416.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_416.parts.ii
 
 /--
 Let `V(x)` count the number of `n≤x` such that `ϕ(m)=n` is solvable.

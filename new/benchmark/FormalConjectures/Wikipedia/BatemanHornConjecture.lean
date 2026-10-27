@@ -110,6 +110,6 @@ theorem bateman_horn_conjecture
 -- the other obligations hold under the Bunyakovsky condition (nonzero polynomials, nonzero
 -- reductions mod `p`, `1 - 1 / p ≠ 0`).
 #well_defined_obligations bateman_horn_conjecture
-attribute [well_defined] bateman_horn_conjecture
+attribute [well_defined by all_goals try wd_eventually] bateman_horn_conjecture
 
 end BatemanHornConjecture

@@ -52,7 +52,7 @@ theorem erdos_139 (k : ℕ) (hk : 1 < k) :
   sorry
 
 #well_defined_obligations erdos_139
-attribute [well_defined] erdos_139
+attribute [well_defined by all_goals try wd_eventually] erdos_139
 
 /-
 TODO(lezeau): add the various known bounds as variants.

@@ -23,8 +23,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 105020	conjecture	le	true	false	?	k - triangularNumber (antidiagonalIndex k) ≤ antidiagonalIndex k
 105020	conjecture	le	true	false	?	(antidiagonalIndex k - (k - triangularNumber (antidiagonalIndex k))) ^ 2 ≤ (antidiagonalIndex k + 1) ^ 2
 105210	sequenceStartingAt	ne_zero	true	false	?	sequenceStartingAt k n ≠ 0
-105751	conjecture	ne_zero	false	true	?	↑n ≠ 0
-105751	conjecture.variants.moll_p_mod_4_eq_1	ne_zero	true	true	?	↑n ≠ 0
 107247	conjecture	nonempty	false	false	?	{n | 8 < n ∧ Nat.Prime (a n)}.Nonempty
 107247	conjecture	bdd	false	false	?	BddBelow {n | 8 < n ∧ Nat.Prime (a n)}
 108081	count_words_in_x_is_a_shifted	finite	true	false	?	(xN n).Finite
@@ -71,10 +69,9 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 114362	conjecture2	ne_zero	false	true	?	(riemannZeta ↑n).re ^ 2 ≠ 0
 114362	conjecture2	ne_zero	false	true	?	1 + t n ≠ 0
 1146	conjecture	le	false	false	?	1 ≤ k ^ 4
-114831	conjecture3	ne_zero	false	true	?	↑(a n) ≠ 0
-115366	conjecture	ne_zero	false	true	?	↑(10 ^ n).primeCounting' ≠ 0
+114831	conjecture3	ne_zero	false	true	?	∀ᶠ (x : ℕ) in atTop, ↑(a x) ≠ 0
+115366	conjecture	ne_zero	false	true	?	∀ᶠ (x : ℕ) in atTop, ↑(10 ^ x).primeCounting' ≠ 0
 116150	conjecture	nonempty	false	false	?	{n | 431 < n ∧ Nat.Prime (a n)}.Nonempty
-120424	conjecture1	ne_zero	false	true	?	↑n ≠ 0
 129365	conjecture1	ne_zero	true	false	?	∀ x ∈ Finset.Icc 1 n, x ∣ n ∧ x ≠ 0
 129365	conjecture2	ne_zero	true	false	?	∀ x ∈ Finset.Icc 1 n, x ∣ n ∧ x ≠ 0
 129365	conjecture2	ne_zero	true	false	?	∏ k ∈ Finset.Icc 1 n, ↑(n / k).factorial ^ k ≠ 0
@@ -91,7 +88,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 153330	conjecture1	ne_zero	false	true	?	↑n ≠ 0
 153330	conjecture1	limsup	false	true	?	Filter.IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) Filter.atTop fun n ↦ ↑{i ∈ Finset.Icc 1 n | a i = some 0}.card / ↑n
 153330	conjecture1	limsup	false	true	?	Filter.IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) Filter.atTop fun n ↦ ↑{i ∈ Finset.Icc 1 n | a i = some 0}.card / ↑n
-153330	conjecture4	ne_zero	true	true	?	↑{i ∈ Finset.Icc 1 n | a i = some (-m)}.card ≠ 0
+153330	conjecture4	ne_zero	true	true	?	∀ᶠ (x : ℕ) in Filter.atTop, (∀ x_1 ∈ Finset.Icc 1 x, True) ∧ ↑{i ∈ Finset.Icc 1 x | a i = some (-m)}.card ≠ 0
 160324	conjecture1	le	false	false	?	∀ x ∈ Finset.range (n.sqrt + 2), ∀ x ∈ Finset.range (n.sqrt + 2), ∀ x_1 ∈ Finset.range (n.sqrt + 2), ((2 ≤ 5 → 1 ≤ x → 1 ≤ x) ∧ 2 ≤ 5 ∧ 1 ≤ x ∧ 2 ∣ x * (x - 1)) ∧ (2 ≤ 6 → 1 ≤ x_1 → 1 ≤ x_1) ∧ 2 ≤ 6 ∧
 160324	conjecture2	le	true	false	?	∀ x_1 ∈ Finset.univ, 2 ≤ m + ↑x_1 + 1 ∧ 1 ≤ x x_1 ∧ 2 ∣ x x_1 * (x x_1 - 1)
 160324	conjecture3	le	true	false	?	∀ x ∈ Finset.range (n.sqrt + 2), ∀ x ∈ Finset.range (n.sqrt + 2), ∀ x_1 ∈ Finset.range (n.sqrt + 2), ((2 ≤ 5 → 1 ≤ x → 1 ≤ x) ∧ 2 ≤ 5 ∧ 1 ≤ x ∧ 2 ∣ x * (x - 1)) ∧ (2 ≤ 6 → 1 ≤ x_1 → 1 ≤ x_1) ∧ 2 ≤ 6 ∧
@@ -113,11 +110,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 167918	conjecture2	nonempty	true	false	?	n ≠ 0 → {k | k > n ∧ S n ∣ S k}.Nonempty
 167918	conjecture2	other	true	false	?	S n ∣ S (a n)
 167918	conjecture2	ne_zero	true	false	?	S n ≠ 0
-181546	conjecture	other	false	true	?	2 ∣ n + 1
-181546	conjecture	other	false	true	?	2 ∣ n + 1
-181546	conjecture	other	false	true	?	2 ∣ n
-181546	conjecture	other	false	true	?	2 ∣ n
-181546	conjecture	ne_zero	false	true	?	↑(F n L) ≠ 0
+181546	conjecture	ne_zero	false	true	?	∀ᶠ (x : ℕ) in atTop, 2 ∣ x + 1 ∧ (∀ (x_1 : ℕ), 2 ∣ x + 1) ∧ (∀ (x : ℕ), 2 ≠ 0) ∧ (∀ x_1 ∈ Finset.range ((x + 1) / 2 + 1), x_1 ≤ x + 1) ∧ 2 ∣ x ∧ (∀ (x_1 : ℕ), 2 ∣ x) ∧ (∀ x_1 ∈ Finset.range (x / 2 + 1
 182510	conjecture1	finite	false	false	?	{n | a n = 0}.Finite
 22030	a	le	true	false	?	1 ≤ a (n + 1) ^ 2 + a n
 22030	a	other	true	false	?	a n ∣ a (n + 1) ^ 2 + a n - 1
@@ -170,7 +163,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 325046	a	ne_zero	false	false	?	∀ x ∈ range (N + 1), (∀ x_1 ∈ range (x + 1), x * (x_1 + 1) ≤ N → (x * (x_1 + 1) ≤ N → x * (x_1 + 1) ≤ N) → (x * (x_1 + 1) ≤ N → 0 < x + 1) → x * (x_1 + 1) ≤ N → x * (x_1 + 1) ≤ N) ∧ (∀ x_1 ∈ range (x 
 340737	a	pos	true	false	?	0 ≤ Int.ofNat ((n' + 3 + 2) / 2) * Int.ofNat (a (n' + 3 - 1)) - Int.ofNat (a (n' + 3 - 2)) - Int.ofNat ((n' + 3 - 2) / 2) * Int.ofNat (a (n' + 3 - 3))
 340737	b	pos	true	false	?	0 ≤ Int.ofNat ((n' + 3 + 2) / 2) * Int.ofNat (b (n' + 3 - 1)) - Int.ofNat (b (n' + 3 - 2)) - Int.ofNat ((n' + 3 - 2) / 2) * Int.ofNat (b (n' + 3 - 3))
-340737	tendsto_exp_one	ne_zero	false	true	?	↑(b n) ≠ 0
+340737	tendsto_exp_one	ne_zero	false	true	?	∀ᶠ (x : ℕ) in Filter.atTop, ↑(b x) ≠ 0
 34693	a_isBigO	ne_zero	false	true	?	n ≠ 0
 34693	a_isBigO	pos	false	true	?	0 < ↑n
 34693	a_isBigO	pos	false	true	?	0 < Real.log ↑n
@@ -186,13 +179,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 38771	conjecture1	limsup	true	true	?	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun n ↦ ↑(a n) / (fun n ↦ ↑(Nat.nth Nat.Prime n) ^ 2) n
 4290	conjecture	ne_zero	true	false	?	n ≠ 0
 48153	conjecture	other	true	false	?	2 ∣ n ^ 2 - 1
-51293	tendsto_aReal_asymptotic	ne_zero	false	true	?	↑n ≠ 0
-51293	tendsto_aReal_asymptotic	ne_zero	false	true	?	↑n ^ 2 ≠ 0
-51293	tendsto_aReal_asymptotic	ne_zero	false	true	?	↑n ^ 3 ≠ 0
-51293	tendsto_aReal_asymptotic	ne_zero	false	true	?	↑n ^ 4 ≠ 0
-51293	tendsto_aReal_asymptotic	ne_zero	false	true	?	↑n ^ 5 ≠ 0
-51293	tendsto_aReal_asymptotic	ne_zero	false	true	?	↑n ^ 6 ≠ 0
-51293	tendsto_aReal_asymptotic	ne_zero	false	true	?	2 ^ (n + 1) / ↑n ^ 6 ≠ 0
 55487	conjecture	nonempty	true	false	?	{p | Nat.Prime p ∧ n.factorial.sqrt < p ∧ p - 1 ∣ n.factorial ∧ Nat.Prime (n.factorial / (p - 1) + 1)}.Nonempty
 71532	conjecture1	other	true	false	?	n = 0
 71532	conjecture2	other	true	false	?	n = 0
@@ -211,7 +197,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 86766	conjecture2	nonempty	true	false	?	¬n = 0 → {r | 0 < r ∧ Nat.Prime ((fun r ↦ (fun r ↦ n * ∑ i ∈ Finset.range r, (10 ^ (Nat.digits 10 n).length) ^ i) r * 10 + 1) r)}.Nonempty
 86766	conjecture2	bdd	true	false	?	¬n = 0 → BddBelow {r | 0 < r ∧ Nat.Prime ((fun r ↦ (fun r ↦ n * ∑ i ∈ Finset.range r, (10 ^ (Nat.digits 10 n).length) ^ i) r * 10 + 1) r)}
 87207	conjecture	ne_zero	false	false	?	∀ i < k, (∀ y ∈ ∅, y ≠ 0) ∧ WellDefined.rawIterate OeisA87207.a i n ≠ 0
-87455	SatisfiesBenford	ne_zero	true	false	?	↑N ≠ 0
 87571	conjecture	le	true	false	?	∀ (k i : ℕ), i ≤ n
 87719	a_exists	other	false	false	?	∀ x ∈ Finset.Icc 1 m, x ≠ 1
 87719	a_formula	other	true	false	?	∀ (n_1 x : ℕ), x ∈ Finset.Icc 1 n_1 → x ≠ 1

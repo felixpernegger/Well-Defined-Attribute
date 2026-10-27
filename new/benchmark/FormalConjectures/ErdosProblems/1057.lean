@@ -71,7 +71,7 @@ theorem erdos_1057 :
   sorry
 
 #well_defined_obligations erdos_1057
-attribute [well_defined] erdos_1057
+attribute [well_defined by all_goals try wd_eventually] erdos_1057
 
 /--
 Erdős [Er56c] proved $C(x) < x \exp\left(-c \frac{\log x\log\log\log x}{\log\log x}\right)$
@@ -99,7 +99,7 @@ theorem erdos_1057.variants.pomerance :
   sorry
 
 #well_defined_obligations erdos_1057.variants.pomerance
-attribute [well_defined] erdos_1057.variants.pomerance
+attribute [well_defined by all_goals try wd_eventually] erdos_1057.variants.pomerance
 
 /--
 Alford, Granville, and Pomerance [AGP94] proved that $C(x)\to \infty$.
@@ -110,7 +110,7 @@ theorem erdos_1057.variants.agp_infinite :
   sorry
 
 #well_defined_obligations erdos_1057.variants.agp_infinite
-attribute [well_defined] erdos_1057.variants.agp_infinite
+attribute [well_defined by all_goals try wd_eventually] erdos_1057.variants.agp_infinite
 
 /--
 Alford, Granville, and Pomerance [AGP94] proved that $C(x)>x^{2/7}$ for large $x$.

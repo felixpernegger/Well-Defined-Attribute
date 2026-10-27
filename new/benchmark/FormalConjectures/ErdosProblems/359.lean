@@ -53,7 +53,7 @@ theorem erdos_359.parts.i (A : ℕ → ℕ) (hA : IsGoodFor A 1) :
   sorry
 
 #well_defined_obligations erdos_359.parts.i
-attribute [well_defined] erdos_359.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_359.parts.i
 
 /-- Let $a_1< a_2 < ⋯ $ be an infinite sequence of integers such that $a_1=1$ and $a_{i+1}$ is the
 least integer which is not a sum of consecutive earlier $a_j$s. Show that $a_k / k ^ {1 + c} \to 0$
@@ -64,7 +64,7 @@ theorem erdos_359.parts.ii (A : ℕ → ℕ) (hA : IsGoodFor A 1) (c : ℝ) (hc 
   sorry
 
 #well_defined_obligations erdos_359.parts.ii
-attribute [well_defined] erdos_359.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_359.parts.ii
 
 /-- Suppose monotone sequence $A$ satisfies the following: `A 0 = 1` and for all `j`, `A (j + 1)` is the
 smallest natural number that cannot be written as a sum of consecutive terms of `A 0, ..., A j`.

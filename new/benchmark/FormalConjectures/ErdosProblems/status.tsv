@@ -18,7 +18,7 @@ problem	status	wd_failures	sorries	first_other_error
 1023	fail	3	0	
 1026	fail	1	0	
 1028	fail	4	0	
-1029	fail	1	0	
+1029	pass	0	0	
 1030	fail	1	0	
 1034	pass	0	0	
 1035	pass	0	0	
@@ -75,7 +75,7 @@ problem	status	wd_failures	sorries	first_other_error
 1098	pass	0	0	
 11	pass	0	0	
 1101	fail	2	0	
-1102	fail	4	0	
+1102	fail	3	0	
 1104	fail	2	0	
 1105	fail	2	0	
 1106	fail	2	0	
@@ -128,7 +128,7 @@ problem	status	wd_failures	sorries	first_other_error
 123	pass	0	0	
 124	fail	4	0	
 125	pass	0	0	
-126	fail	3	0	
+126	fail	2	0	
 128	pass	0	0	
 13	pass	0	0	
 130	pass	0	0	
@@ -136,7 +136,7 @@ problem	status	wd_failures	sorries	first_other_error
 136	fail	1	0	
 137	pass	0	0	
 138	fail	4	0	
-139	fail	1	0	
+139	pass	0	0	
 14	fail	1	0	
 141	pass	0	0	
 142	fail	1	0	
@@ -152,14 +152,14 @@ problem	status	wd_failures	sorries	first_other_error
 156	fail	1	0	
 158	fail	3	0	
 159	pass	0	0	
-16	fail	2	0	
+16	fail	1	0	
 160	fail	3	2	
 163	pass	0	0	
 164	sorry	0	1	
 166	fail	1	0	
 168	fail	3	0	
 17	fail	2	0	
-170	fail	3	0	
+170	fail	1	0	
 172	pass	0	0	
 175	pass	0	0	
 178	pass	0	0	
@@ -207,7 +207,7 @@ problem	status	wd_failures	sorries	first_other_error
 234	fail	1	0	
 236	fail	1	0	
 238	fail	2	0	
-239	fail	1	0	
+239	pass	0	0	
 24	pass	0	0	
 241	pass	0	0	
 242	fail	1	0	
@@ -262,7 +262,7 @@ problem	status	wd_failures	sorries	first_other_error
 299	fail	2	0	
 3	fail	1	0	
 30	pass	0	0	
-302	fail	2	0	
+302	pass	0	0	
 303	pass	0	0	
 304	fail	4	1	
 306	fail	2	0	
@@ -282,7 +282,7 @@ problem	status	wd_failures	sorries	first_other_error
 323	fail	4	0	
 324	pass	0	0	
 325	fail	2	0	
-326	fail	2	0	
+326	pass	0	0	
 328	pass	0	0	
 329	fail	6	0	
 33	fail	3	0	
@@ -308,8 +308,8 @@ problem	status	wd_failures	sorries	first_other_error
 355	fail	1	0	
 357	fail	14	0	
 358	sorry	0	5	
-359	fail	3	0	
-36	fail	13	0	
+359	fail	1	0	
+36	fail	11	0	
 361	fail	1	0	
 363	pass	0	0	
 364	pass	0	0	
@@ -319,7 +319,7 @@ problem	status	wd_failures	sorries	first_other_error
 370	fail	1	0	
 371	fail	1	0	
 372	fail	1	0	
-373	fail	3	0	
+373	fail	2	0	
 375	fail	2	0	
 376	pass	0	0	
 377	fail	4	0	
@@ -371,7 +371,7 @@ problem	status	wd_failures	sorries	first_other_error
 433	fail	1	0	
 434	sorry	0	2	
 435	pass	0	0	
-438	fail	1	0	
+438	pass	0	0	
 44	fail	1	0	
 442	fail	2	0	
 443	fail	2	0	
@@ -510,7 +510,7 @@ problem	status	wd_failures	sorries	first_other_error
 653	pass	0	0	
 655	pass	0	0	
 659	fail	1	0	
-66	fail	1	0	
+66	pass	0	0	
 660	fail	1	0	
 666	fail	1	0	
 67	pass	0	0	
@@ -574,9 +574,9 @@ problem	status	wd_failures	sorries	first_other_error
 786	fail	2	0	
 789	fail	7	0	
 79	pass	0	0	
-793	fail	2	0	
+793	pass	0	0	
 794	fail	1	0	
-796	fail	1	0	
+796	pass	0	0	
 798	fail	3	0	
 80	fail	2	0	
 800	pass	0	0	
@@ -624,7 +624,7 @@ problem	status	wd_failures	sorries	first_other_error
 886	fail	3	0	
 887	pass	0	0	
 888	fail	4	0	
-889	fail	2	0	
+889	pass	0	0	
 89	fail	3	0	
 890	fail	4	0	
 891	fail	4	0	

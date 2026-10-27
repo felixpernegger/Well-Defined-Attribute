@@ -74,7 +74,7 @@ theorem erdos_295 :
   sorry
 
 #well_defined_obligations erdos_295
-attribute [well_defined] erdos_295
+attribute [well_defined by all_goals try wd_eventually] erdos_295
 
 /--
 Erdős and Straus have proved the existence of some constant $c>0$

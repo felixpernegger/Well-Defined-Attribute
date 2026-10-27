@@ -184,6 +184,6 @@ theorem erdos_507.variants.upper_cpz24 :
   sorry
 
 #well_defined_obligations erdos_507.variants.upper_cpz24
-attribute [well_defined] erdos_507.variants.upper_cpz24
+attribute [well_defined by all_goals try wd_eventually] erdos_507.variants.upper_cpz24
 
 end Erdos507

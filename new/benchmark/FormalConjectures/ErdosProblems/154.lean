@@ -74,7 +74,7 @@ theorem erdos_154 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_154
-attribute [well_defined] erdos_154
+attribute [well_defined by all_goals try wd_eventually] erdos_154
 
 /--
 Lindström's result for $A$ itself [Li98], later strengthened by Kolountzakis [Ko99]: for any
@@ -98,6 +98,6 @@ theorem erdos_154.variants.lindstrom :
   sorry
 
 #well_defined_obligations erdos_154.variants.lindstrom
-attribute [well_defined] erdos_154.variants.lindstrom
+attribute [well_defined by all_goals try wd_eventually] erdos_154.variants.lindstrom
 
 end Erdos154

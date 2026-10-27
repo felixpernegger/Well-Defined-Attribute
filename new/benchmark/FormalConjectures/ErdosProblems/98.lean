@@ -83,7 +83,7 @@ theorem erdos_98 :
   sorry
 
 #well_defined_obligations erdos_98
-attribute [well_defined] erdos_98
+attribute [well_defined by all_goals try wd_eventually] erdos_98
 
 /--
 Erdős could not even prove $h(n)\geq n$. Pach has shown $h(n) < n^{\log_2 3}$.

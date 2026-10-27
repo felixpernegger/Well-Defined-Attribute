@@ -61,6 +61,6 @@ theorem erdos_899 : answer(True) ↔ ∀ (A : Set ℕ), A.Infinite →
   sorry
 
 #well_defined_obligations erdos_899
-attribute [well_defined] erdos_899
+attribute [well_defined by all_goals try wd_eventually] erdos_899
 
 end Erdos899

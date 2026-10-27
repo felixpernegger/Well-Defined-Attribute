@@ -48,7 +48,7 @@ namespace Mandelbrot
 
 /-- The Multibrot set of power `n` is the set of all parameters `c : ℂ` for which `0` does not
 escape to infinity under repeated application of `z ↦ z ^ n + c`. -/
-@[well_defined]
+@[well_defined by all_goals try wd_eventually]
 def multibrotSet (n : ℕ) : Set ℂ :=
   {c | ¬ Tendsto (fun k ↦ (fun z ↦ z ^ n + c)^[k] 0) atTop (cobounded ℂ)}
 

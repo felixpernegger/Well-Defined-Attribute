@@ -89,7 +89,7 @@ theorem erdos_152 : answer(True) ↔ Tendsto f atTop atTop := by
   sorry
 
 #well_defined_obligations erdos_152
-attribute [well_defined] erdos_152
+attribute [well_defined by all_goals try wd_eventually] erdos_152
 
 /--
 Must `f n ≫ n ^ 2`?

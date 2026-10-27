@@ -60,11 +60,11 @@ noncomputable def significand (x : ℤ) : ℝ :=
 /-- A sequence of integers satisfies Benford's law if, for every $t \in [1, 10)$, the asymptotic
 relative frequency of terms whose decimal significand is at most $t$ equals $\log_{10} t$
 (Berger-Hill). This is strictly stronger than the law for the leading digit alone. -/
--- junk, benign: the frequencies divide by `N`, junk only at `N = 0`, which `Tendsto … atTop`
--- ignores (reported at `conjecture` in old).
 @[well_defined if [∀ t ∈ Set.Ico (1 : ℝ) (10 : ℝ), ∀ (N x : ℕ), x ∈ Finset.range N →
     well_defined% (OeisA87455.significand (s x))]
-  by all_goals try wd_conds]
+  by
+    all_goals try wd_eventually
+    all_goals try wd_conds]
 def SatisfiesBenford (s : ℕ → ℤ) : Prop :=
   ∀ t ∈ Set.Ico (1 : ℝ) 10,
     Filter.Tendsto

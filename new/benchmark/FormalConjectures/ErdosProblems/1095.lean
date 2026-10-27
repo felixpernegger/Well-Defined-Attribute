@@ -79,7 +79,7 @@ theorem erdos_1095.variants.upper_conjecture :
   sorry
 
 #well_defined_obligations erdos_1095.variants.upper_conjecture
-attribute [well_defined] erdos_1095.variants.upper_conjecture
+attribute [well_defined by all_goals try wd_eventually] erdos_1095.variants.upper_conjecture
 
 /--
 Erdős, Lacampagne, and Selfridge [ELS93] write 'it is clear to every right-thinking person' that

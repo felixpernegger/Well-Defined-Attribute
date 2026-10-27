@@ -63,7 +63,7 @@ theorem erdos_698 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_698
-attribute [well_defined] erdos_698
+attribute [well_defined by all_goals try wd_eventually] erdos_698
 
 /--
 A problem of Erdős and Szekeres, who observed that

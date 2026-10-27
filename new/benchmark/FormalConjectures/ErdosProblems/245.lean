@@ -60,7 +60,7 @@ theorem erdos_245 :
   sorry
 
 #well_defined_obligations erdos_245
-attribute [well_defined] erdos_245
+attribute [well_defined by all_goals try wd_eventually] erdos_245
 
 /--
 Let $A\subseteq\mathbb{N}$ be an infinite set such that $|A\cap \{1, ..., N\}| = o(N)$.
@@ -78,6 +78,6 @@ theorem erdos_245.variants.two (A : Set ℕ) (h_inf : A.Infinite)
   sorry
 
 #well_defined_obligations erdos_245.variants.two
-attribute [well_defined] erdos_245.variants.two
+attribute [well_defined by all_goals try wd_eventually] erdos_245.variants.two
 
 end Erdos245

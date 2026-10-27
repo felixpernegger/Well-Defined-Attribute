@@ -59,7 +59,7 @@ theorem erdos_1030 :
   sorry
 
 #well_defined_obligations erdos_1030
-attribute [well_defined] erdos_1030
+attribute [well_defined by all_goals try wd_eventually] erdos_1030
 
 -- TODO: Add variants of the problem.
 

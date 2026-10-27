@@ -154,6 +154,6 @@ theorem erdos_967.variants.tauberian (a : ℕ → ℕ) (ha : StrictMono a) (ha�
   sorry
 
 #well_defined_obligations erdos_967.variants.tauberian
-attribute [well_defined] erdos_967.variants.tauberian
+attribute [well_defined by all_goals try wd_eventually] erdos_967.variants.tauberian
 
 end Erdos967

@@ -119,6 +119,6 @@ theorem erdos_769.variants.growth_rate :
   sorry
 
 #well_defined_obligations erdos_769.variants.growth_rate
-attribute [well_defined] erdos_769.variants.growth_rate
+attribute [well_defined by all_goals try wd_eventually] erdos_769.variants.growth_rate
 
 end Erdos769

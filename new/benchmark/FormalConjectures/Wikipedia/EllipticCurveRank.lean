@@ -114,7 +114,7 @@ theorem card_heightLE_div_pow_five_div_six_tensto :
 -- junk, benign: `H ^ (5 / 6) = 0` at `H = 0`, invisible to the limit; `heightLE H` is finite
 -- (`|A|, |B| ≤ H`) and `ζ 10 ≠ 0`.
 #well_defined_obligations card_heightLE_div_pow_five_div_six_tensto
-attribute [well_defined] card_heightLE_div_pow_five_div_six_tensto
+attribute [well_defined by all_goals try wd_eventually] card_heightLE_div_pow_five_div_six_tensto
 
 /-- Conjecture by Goldfeld and Katz–Sarnak: if elliptic curves over ℚ are ordered by their
 heights, then 50% of the curves have rank 0 and 50% have rank 1.
@@ -128,7 +128,7 @@ theorem half_rank_zero_and_half_rank_one (r : ℕ) (hr : r = 0 ∨ r = 1) :
 -- junk, benign: the ratios are `0 / 0` for small `H` (`heightLE H = ∅`), invisible to the limit;
 -- the ranks are finite (Mordell–Weil), `heightLE H` is finite, and the ratios lie in `[0, 1]`.
 #well_defined_obligations half_rank_zero_and_half_rank_one
-attribute [well_defined] half_rank_zero_and_half_rank_one
+attribute [well_defined by all_goals try wd_eventually] half_rank_zero_and_half_rank_one
 
 /-- Theorem 3 of [BS2013]:
 when elliptic curves over ℚ are ordered by height, their average rank is < .885. -/
@@ -240,7 +240,7 @@ theorem goldfeld_conjecture (E : RatEllipticCurve) (r : ℕ) (hr : r = 0 ∨ r =
 -- with `d ≠ 0` are elliptic, so their ranks are finite (Mordell–Weil), and `twistIndexLE H` is
 -- finite.
 #well_defined_obligations goldfeld_conjecture
-attribute [well_defined] goldfeld_conjecture
+attribute [well_defined by all_goals try wd_eventually] goldfeld_conjecture
 
 /-- **Goldfeld's conjecture** ([Goldfeld1979], Conjecture B), in the form stated in the
 introduction of [Smith2025], in the case $2 \leq r$: a density $0$ of the quadratic twists $E^d$
@@ -262,7 +262,7 @@ theorem goldfeld_conjecture.variants.two_le (E : RatEllipticCurve) (r : ℕ) (hr
 -- with `d ≠ 0` are elliptic, so their ranks are finite (Mordell–Weil), and `twistIndexLE H` is
 -- finite.
 #well_defined_obligations goldfeld_conjecture.variants.two_le
-attribute [well_defined] goldfeld_conjecture.variants.two_le
+attribute [well_defined by all_goals try wd_eventually] goldfeld_conjecture.variants.two_le
 
 /-- Goldfeld's conjecture with $d$ restricted to squarefree integers, which is how it is usually
 stated informally: 50% of the quadratic twists of $E$ have rank $0$ and 50% have rank $1$. The
@@ -282,7 +282,7 @@ theorem goldfeld_conjecture.variants.squarefree (E : RatEllipticCurve) (r : ℕ)
 -- with `d ≠ 0` are elliptic, so their ranks are finite (Mordell–Weil), and `twistIndexLE H` is
 -- finite.
 #well_defined_obligations goldfeld_conjecture.variants.squarefree
-attribute [well_defined] goldfeld_conjecture.variants.squarefree
+attribute [well_defined by all_goals try wd_eventually] goldfeld_conjecture.variants.squarefree
 
 /-- From [PPVW2016], Section 3.1: "from the mid-1960s to the present,
 it seems that most experts conjectured unboundedness." -/
@@ -332,7 +332,7 @@ theorem rank_height_count_asymptotic (r : ℕ) (h₁ : 1 ≤ r) (h₂ : r ≤ 20
 -- junk, benign: `H ^ e` at `H = 0` (negative exponent possible), excluded by `∀ᶠ H in atTop`; the
 -- ranks are finite (Mordell–Weil) and `heightLE H` is finite.
 #well_defined_obligations rank_height_count_asymptotic
-attribute [well_defined] rank_height_count_asymptotic
+attribute [well_defined by all_goals try wd_eventually] rank_height_count_asymptotic
 
 /-- [PPVW2016] 8.2(c): the number of elliptic curves over ℚ with rank ≥ 21 and naïve height
 at most `H` is asymptotically at most `H ^ o(1)`. -/

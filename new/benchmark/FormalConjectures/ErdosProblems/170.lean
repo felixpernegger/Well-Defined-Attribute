@@ -76,7 +76,7 @@ def F (N : ℕ) : ℕ :=
 lemma erdos170 : Filter.Tendsto (fun N => F N / √N) Filter.atTop (𝓝 answer(sorry)) := by sorry
 
 #well_defined_obligations erdos170
-attribute [well_defined] erdos170
+attribute [well_defined by all_goals try wd_eventually] erdos170
 
 -- port: a bound for the obligations of `lower_bound` (`sSup` of a nonempty bounded set, `√` of a
 -- nonnegative number), which old left to the statement using it.
@@ -109,6 +109,6 @@ lemma erdos170.existing_bounds :
     Filter.Tendsto (fun N => F N / √N) Filter.atTop (𝓝 x) := by sorry
 
 #well_defined_obligations erdos170.existing_bounds
-attribute [well_defined] erdos170.existing_bounds
+attribute [well_defined by all_goals try wd_eventually] erdos170.existing_bounds
 
 end Erdos170

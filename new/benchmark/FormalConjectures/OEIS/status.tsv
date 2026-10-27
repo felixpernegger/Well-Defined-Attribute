@@ -18,7 +18,7 @@ problem	status	wd_failures	sorries	first_other_error
 105210	fail	1	0	
 105565	pass	0	0	
 105720	fail	1	0	
-105751	fail	2	0	
+105751	pass	0	0	
 105801	pass	0	0	
 107247	fail	1	0	
 108	pass	0	0	
@@ -66,12 +66,12 @@ problem	status	wd_failures	sorries	first_other_error
 11545	pass	0	0	
 1157	pass	0	0	
 116150	fail	1	0	
-117027	fail	2	0	
+117027	pass	0	0	
 117531	fail	1	0	
 117545	pass	0	0	
 119563	pass	0	0	
 119591	pass	0	0	
-120424	fail	1	0	
+120424	pass	0	0	
 1223	pass	0	0	
 129365	fail	4	0	
 130911	fail	1	0	
@@ -79,7 +79,7 @@ problem	status	wd_failures	sorries	first_other_error
 1359	pass	0	0	
 141057	pass	0	0	
 145355	sorry	0	1	
-153330	fail	3	0	
+153330	fail	2	0	
 157225	fail	1	0	
 157237	pass	0	0	
 159829	pass	0	0	
@@ -167,7 +167,7 @@ problem	status	wd_failures	sorries	first_other_error
 46969	sorry	0	1	
 48153	fail	1	0	
 49473	pass	0	0	
-51293	fail	1	0	
+51293	pass	0	0	
 5153	pass	0	0	
 51903	pass	0	0	
 5258	pass	0	0	
@@ -214,7 +214,7 @@ problem	status	wd_failures	sorries	first_other_error
 84046	fail	1	0	
 86766	fail	2	0	
 87207	fail	2	0	
-87455	fail	2	0	
+87455	pass	0	0	
 87571	fail	1	0	
 87719	fail	2	0	
 91591	pass	0	0	

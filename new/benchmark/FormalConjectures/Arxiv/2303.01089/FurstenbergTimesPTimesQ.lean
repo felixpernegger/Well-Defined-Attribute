@@ -124,7 +124,7 @@ theorem conjecture_1_4 :
 
 #well_defined_obligations conjecture_1_4
 attribute [well_defined by
-  all_goals exact (Tn_continuous _).measurable.aemeasurable
+  all_goals exact Filter.Eventually.of_forall fun _ => (Tn_continuous _).measurable.aemeasurable
   ] conjecture_1_4
 
 end Arxiv.id2303_01089

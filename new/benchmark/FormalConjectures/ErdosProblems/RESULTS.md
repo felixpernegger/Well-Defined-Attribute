@@ -5,9 +5,9 @@ The 702 files of `old/benchmark/FormalConjectures/ErdosProblems/`, ported to the
 definitions), and every local definition checked against its explicit conditions where it is
 declared. `status.tsv` is the last run, `triage.tsv` lists every unsolved obligation.
 
-**1077 of the 1898 checks are certified, 821 fail; 31 definitions fail their own check.** Old:
+**1100 of the 1898 checks are certified, 798 fail; 30 definitions fail their own check.** Old:
 1008 certified, 890 failing. As in old, every failing check is triaged except the asymptotic ones
-(616 here, 647 in old), and every old triage verdict of a still-failing check is unchanged (no
+(593 here, 647 in old), and every old triage verdict of a still-failing check is unchanged (no
 bucket changed, none lost). The statements old found false, weaker or stronger than intended, or
 missing a hypothesis (the table in the old `RESULTS.md`) keep their verdicts.
 
@@ -27,7 +27,7 @@ its statements; those statements now pass.
 |---|---|
 | 4 `Erdos4For` (`log` for `n ≤ 15`) | `erdos_4`, `variants.rankin` (junk, benign) |
 | 5 `limitPointSet` | 10 variants: `banks_freiberg_maynard`, `dense`, `erdos_ricci`, `goldston_pintz_yildirim`, `hildebrand_maier`, `limit_point_set`, `merikoski`, `merikoski_bounded_gaps`, `merikoski_measure`, `pintz` (junk, benign) |
-| 16 `density_zero`, `positive_lower_density` | `erdos_16` (untriaged), `variant.romanoff` (junk, benign) |
+| 16 `positive_lower_density` (and `density_zero` before `Tendsto` was tagged) | `erdos_16` (untriaged), `variant.romanoff` (junk, benign) |
 | 214 `k` | `variants.bounds`, `variants.egmrss` (junk, self-refuting) |
 | 252 `erdos_252_sum` | `erdos_252` and 8 variants (junk, benign) |
 | 373 `S` | `erdos_373`, `variants.maximal_solution` (junk, self-refuting) |
@@ -68,11 +68,11 @@ in all (old: 75).
 
 | Outcome | Checks |
 |---|---|
-| certified | 1077 |
+| certified | 1100 |
 | triaged failing statements (old verdicts) | 205 |
-| untriaged asymptotic statements (as in old) | 616 |
-| **failing** | **821** |
-| failing definitions (above), all triaged | 31 |
+| untriaged asymptotic statements (as in old) | 593 |
+| **failing** | **798** |
+| failing definitions (above), all triaged | 30 |
 
 ## Findings about the port and the new design
 
@@ -93,3 +93,14 @@ in all (old: 75).
 6. `attribute [well_defined by sorry]` closes only the first goal (`all_goals sorry`); inside
    `first | exact foo (by …) | …` an error of the nested `by` is reported although a later
    alternative exists.
+
+## Tagging `Filter.Tendsto` (2026-10-27)
+
+`Filter.Tendsto f l₁ l₂` is tagged `if [∀ᶠ x in l₁, DefinedAt f x]` (it only depends on `f`
+eventually), so the obligations of the function become `∀ᶠ x in atTop, …` instead of `∀ x, …`.
+`grind` does not prove `∀ᶠ` goals, so the checks of `Tendsto` statements use the named tactic
+`wd_eventually` (pointwise, or past `x ≥ 16` along `atTop` on `ℕ`/`ℝ`). Certified by this: 23
+untriaged asymptotic statements (36 ×2, 66, 126, 139, 170 ×2, 239, 302 ×2, 326 ×2, 359 ×2, 373
+`of_limit`, 438, 793 ×2, 796, 889 ×2, 1029, 1102 `density_zero_of_P`) and the definition 16
+`density_zero`. The other `Tendsto` checks keep failing on obligations that are not eventual
+(`Finite`, `BddAbove`, `Nonempty` side conditions, values of sequences such as `↑(a n) ≠ 0`).

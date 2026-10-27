@@ -96,7 +96,7 @@ theorem erdos_615.variants.fox_loh_zhao (f : ℕ → ℝ) (hf : ∀ n, 0 ≤ f n
   sorry
 
 #well_defined_obligations erdos_615.variants.fox_loh_zhao
-attribute [well_defined] erdos_615.variants.fox_loh_zhao
+attribute [well_defined by all_goals try wd_eventually] erdos_615.variants.fox_loh_zhao
 
 open scoped Classical in
 /--
@@ -116,7 +116,7 @@ theorem erdos_615.variants.sudakov (f : ℕ → ℝ)
   sorry
 
 #well_defined_obligations erdos_615.variants.sudakov
-attribute [well_defined] erdos_615.variants.sudakov
+attribute [well_defined by all_goals try wd_eventually] erdos_615.variants.sudakov
 
 /--
 A sanity check for `erdos_615`: the empty graph on $n \geq 3$ vertices contains an independent

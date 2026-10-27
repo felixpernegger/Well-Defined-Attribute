@@ -86,7 +86,7 @@ theorem erdos_302.parts.i (f : ℕ → ℕ) (hf : ∀ N, IsMaxNoTripleCard N (f 
   sorry
 
 #well_defined_obligations erdos_302.parts.i
-attribute [well_defined] erdos_302.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_302.parts.i
 
 /--
 In particular, is $f(N)=(\tfrac{1}{2}+o(1))N$?
@@ -100,7 +100,7 @@ theorem erdos_302.parts.ii (f : ℕ → ℕ) (hf : ∀ N, IsMaxNoTripleCard N (f
   sorry
 
 #well_defined_obligations erdos_302.parts.ii
-attribute [well_defined] erdos_302.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_302.parts.ii
 
 /--
 One can take either $A$ to be all odd integers in $[1,N]$ or all integers in $[N/2,N]$ to show

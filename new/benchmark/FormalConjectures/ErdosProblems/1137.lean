@@ -51,6 +51,6 @@ theorem erdos_1137 :
   sorry
 
 #well_defined_obligations erdos_1137
-attribute [well_defined] erdos_1137
+attribute [well_defined by all_goals try wd_eventually] erdos_1137
 
 end Erdos1137

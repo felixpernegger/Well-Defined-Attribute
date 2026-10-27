@@ -103,7 +103,7 @@ theorem erdos_1190.variants.tendsto_zero : Tendsto eps atTop (𝓝 0) := by
   sorry
 
 #well_defined_obligations erdos_1190.variants.tendsto_zero
-attribute [well_defined] erdos_1190.variants.tendsto_zero
+attribute [well_defined by all_goals try wd_eventually] erdos_1190.variants.tendsto_zero
 
 /--
 The work of de la Bretèche, Ford, and Vandehey [BFV13] implies

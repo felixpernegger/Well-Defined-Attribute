@@ -112,7 +112,10 @@ open WellDefined
 --|    (l₂ : Filter β) : Prop
 --|   `Filter.Tendsto` is the generic "limit of a function" predicate. `Tendsto f l₁ l₂` asserts
 --|   that for every `l₂` neighborhood `a`, the `f`-preimage of `a` is an `l₁` neighborhood.
--- total
+-- Only depends on `f` eventually along `l₁` (`Filter.tendsto_congr'`): junk values outside a set
+-- of `l₁` (e.g. at finitely many `n` for `atTop`) cannot change the truth value.
+declare_well_defined {α β : Type*} (f : α → β) (l₁ : Filter α) (l₂ : Filter β) :
+  Filter.Tendsto f l₁ l₂ if [∀ᶠ x in l₁, DefinedAt f x]
 
 --| def Filter.comap.{u_1, u_2} {α : Type u_1} {β : Type u_2} (m : α → β) (f : Filter β) :
 --|    Filter α

@@ -73,7 +73,7 @@ theorem erdos_183 :
   sorry
 
 #well_defined_obligations erdos_183
-attribute [well_defined] erdos_183
+attribute [well_defined by all_goals try wd_eventually] erdos_183
 
 /--
 The explicit bound behind `erdos_183`: for every $k\geq 2$,

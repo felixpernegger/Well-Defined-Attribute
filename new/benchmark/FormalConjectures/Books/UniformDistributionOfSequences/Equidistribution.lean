@@ -84,7 +84,7 @@ theorem isAccumulationPoint_exists_subsequence_tendsto
   · exact hcon n hn hyU
 
 #well_defined_obligations isAccumulationPoint_exists_subsequence_tendsto
-attribute [well_defined] isAccumulationPoint_exists_subsequence_tendsto
+attribute [well_defined by all_goals try wd_eventually] isAccumulationPoint_exists_subsequence_tendsto
 
 /--
 The sequence `(3/2)^n` is equidistributed modulo `1`.

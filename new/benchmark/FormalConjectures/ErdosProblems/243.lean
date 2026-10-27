@@ -53,6 +53,6 @@ theorem erdos_243 (a : ℕ → ℕ) (ha₀ : StrictMono a)
   sorry
 
 #well_defined_obligations erdos_243
-attribute [well_defined] erdos_243
+attribute [well_defined by all_goals try wd_eventually] erdos_243
 
 end Erdos243

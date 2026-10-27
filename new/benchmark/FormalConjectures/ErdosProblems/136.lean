@@ -81,6 +81,6 @@ theorem erdos_136 : Tendsto (fun n : ℕ ↦ (f n : ℝ) / (n : ℝ)) atTop (�
   sorry
 
 #well_defined_obligations erdos_136
-attribute [well_defined] erdos_136
+attribute [well_defined by all_goals try wd_eventually] erdos_136
 
 end Erdos136

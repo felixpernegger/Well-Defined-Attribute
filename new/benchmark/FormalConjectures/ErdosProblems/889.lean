@@ -66,7 +66,7 @@ theorem erdos_889 : Tendsto v₀ atTop (𝓝 ⊤) := by
   sorry
 
 #well_defined_obligations erdos_889
-attribute [well_defined] erdos_889
+attribute [well_defined by all_goals try wd_eventually] erdos_889
 
 /--
 $v_0(n) > 1$ for all $n$ except $n$ = 0, 1, 2, 3, 4, 7, 8, 16
@@ -101,7 +101,7 @@ theorem erdos_889.variants.general :
   sorry
 
 #well_defined_obligations erdos_889.variants.general
-attribute [well_defined] erdos_889.variants.general
+attribute [well_defined by all_goals try wd_eventually] erdos_889.variants.general
 
 /--
 Does $v_1(n) = 1$ have finite solutions?

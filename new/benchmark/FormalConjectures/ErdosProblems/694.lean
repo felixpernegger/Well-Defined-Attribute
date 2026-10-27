@@ -69,7 +69,7 @@ theorem erdos_694 : ∀ᵉ (fmax : ℕ → ℕ) (fmin : ℕ → ℕ),
   sorry
 
 #well_defined_obligations erdos_694
-attribute [well_defined] erdos_694
+attribute [well_defined by all_goals try wd_eventually] erdos_694
 
 /--
 Carmichael has asked whether there is an integer $n$ for which $\phi(m) = n$ has

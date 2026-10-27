@@ -64,7 +64,7 @@ theorem erdos_1062.parts.ii :
   sorry
 
 #well_defined_obligations erdos_1062.parts.ii
-attribute [well_defined] erdos_1062.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_1062.parts.ii
 
 /-- The interval `[⌊n/3⌋, n]` is fork-free, and therefore `f n` is at least `⌈2n / 3⌉`. -/
 @[category research solved, AMS 11]

@@ -80,7 +80,7 @@ theorem erdos_385.parts.ii : answer(sorry) ↔ atTop.Tendsto (fun n ↦ F n - n)
   sorry
 
 #well_defined_obligations erdos_385.parts.ii
-attribute [well_defined] erdos_385.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_385.parts.ii
 
 /-- A question of Erdős, Eggleton, and Selfridge, who write that in fact it is possible that
 this quantity is always at least $n+(1-o(1))\sqrt{n}$ -/

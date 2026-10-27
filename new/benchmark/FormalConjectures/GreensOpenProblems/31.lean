@@ -70,7 +70,7 @@ theorem green_31.lower :
   sorry
 
 #well_defined_obligations green_31.lower
-attribute [well_defined] green_31.lower
+attribute [well_defined by all_goals try wd_eventually] green_31.lower
 
 /-- Can we improve the lower bound $N^{1/2} + O(1)$, for all sufficiently large $N$? -/
 @[category research open, AMS 5 11]
@@ -81,7 +81,7 @@ theorem green_31.variants.lower_eventually :
   sorry
 
 #well_defined_obligations green_31.variants.lower_eventually
-attribute [well_defined] green_31.variants.lower_eventually
+attribute [well_defined by all_goals try wd_eventually] green_31.variants.lower_eventually
 
 /--
 Can we improve the upper bound $N^{1/2} + 0.98183 N^{1/4} + O(1)$ [CHO25], at least for infinitely

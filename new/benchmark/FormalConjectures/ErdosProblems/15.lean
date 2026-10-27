@@ -55,7 +55,7 @@ theorem erdos_15 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_15
-attribute [well_defined] erdos_15
+attribute [well_defined by all_goals try wd_eventually] erdos_15
 
 
 -- TODO: add the other statements from the additional material

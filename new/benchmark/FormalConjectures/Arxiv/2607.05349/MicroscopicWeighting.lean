@@ -67,7 +67,9 @@ noncomputable def weighting (X : Type*) [Fintype X] [DecidableEq X] [MetricSpace
 
 /-- `X` admits a *microscopic weighting* when $\vec{w}(t)$ converges as $t \to 0^+$. -/
 @[well_defined if [∀ (w : X → ℝ) (t : ℝ) (a : X), well_defined% (Arxiv.«2607.05349».weighting X t a)]
-  by all_goals try wd_conds]
+  by
+    all_goals try wd_eventually
+    all_goals try wd_conds]
 def HasMicroscopicWeighting (X : Type*) [Fintype X] [DecidableEq X] [MetricSpace X] : Prop :=
   ∃ w : X → ℝ, Tendsto (weighting X) (𝓝[>] 0) (𝓝 w)
 

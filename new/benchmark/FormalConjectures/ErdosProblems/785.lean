@@ -76,7 +76,9 @@ large integers and $A(x)B(x)\sim x$. -/
 @[well_defined if [IsAdditiveComplement A B → ∀ (x : ℕ), well_defined% (Erdos785.counting A x),
     IsAdditiveComplement A B → ∀ (x : ℕ), well_defined% (Erdos785.counting B x),
     IsAdditiveComplement A B → ∀ (x : ℕ), (↑x : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+  by
+    all_goals try wd_eventually
+    all_goals try wd_conds]
 def IsExactAdditiveComplement (A B : Set ℕ) : Prop :=
   IsAdditiveComplement A B ∧
     Tendsto (fun x : ℕ => (counting A x * counting B x : ℝ) / (x : ℝ)) atTop (𝓝 1)
@@ -102,7 +104,7 @@ theorem erdos_785 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_785
-attribute [well_defined] erdos_785
+attribute [well_defined by all_goals try wd_eventually] erdos_785
 
 /--
 Danzer [Da64] proved that exact additive complements exist (Hanani had earlier conjectured they
@@ -161,7 +163,7 @@ theorem erdos_785.variants.narkiewicz (A B : Set ℕ) (hA : A.Infinite) (hB : B.
   sorry
 
 #well_defined_obligations erdos_785.variants.narkiewicz
-attribute [well_defined] erdos_785.variants.narkiewicz
+attribute [well_defined by all_goals try wd_eventually] erdos_785.variants.narkiewicz
 
 /--
 Ruzsa [Ru17] has constructed, for any function $w(x)\to \infty$, such a pair of sets with
@@ -175,7 +177,7 @@ theorem erdos_785.variants.ruzsa_upper_bound (w : ℕ → ℝ) (hw : Tendsto w a
   sorry
 
 #well_defined_obligations erdos_785.variants.ruzsa_upper_bound
-attribute [well_defined] erdos_785.variants.ruzsa_upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_785.variants.ruzsa_upper_bound
 
 /--
 Ruzsa [Ru17] proves that, if $a^*(x)=\max A \cap [1,x]$ and $A$ and $B$ satisfy the conditions
@@ -194,7 +196,7 @@ theorem erdos_785.variants.ruzsa_lower_bound (A B : Set ℕ) (hA : A.Infinite) (
   sorry
 
 #well_defined_obligations erdos_785.variants.ruzsa_lower_bound
-attribute [well_defined] erdos_785.variants.ruzsa_lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_785.variants.ruzsa_lower_bound
 
 /--
 Chen and Fang [ChFa10] proved the stronger statement that $A(x)B(x)-x\to \infty$ if $A$ and $B$
@@ -211,7 +213,7 @@ theorem erdos_785.variants.chen_fang_limsup (A B : Set ℕ) (hA : A.Infinite) (h
   sorry
 
 #well_defined_obligations erdos_785.variants.chen_fang_limsup
-attribute [well_defined] erdos_785.variants.chen_fang_limsup
+attribute [well_defined by all_goals try wd_eventually] erdos_785.variants.chen_fang_limsup
 
 /--
 Chen conjectures that this should be true with $3/2$.
@@ -225,7 +227,7 @@ theorem erdos_785.variants.chen_conjecture : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_785.variants.chen_conjecture
-attribute [well_defined] erdos_785.variants.chen_conjecture
+attribute [well_defined by all_goals try wd_eventually] erdos_785.variants.chen_conjecture
 
 /--
 This is sharp, as Chen and Fang [ChFa11] also proved that there exist such $A$ and $B$ with

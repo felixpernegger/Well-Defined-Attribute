@@ -46,9 +46,10 @@ theorem kolmogorov_three_series_sufficiency
 
 #well_defined_obligations kolmogorov_three_series_sufficiency
 attribute [well_defined by
+  all_goals try wd_eventually
   all_goals try first | wd_arith | wd_lt_tactics
   -- The truncations are measurable and bounded by `b`, hence integrable.
-  · intro n _
+  · refine Filter.Eventually.of_forall fun _ n _ => ?_
     refine ⟨inferInstance, ?_⟩
     have hm : MeasurableSet {ω | |X n ω| ≤ b} :=
       measurableSet_le (continuous_abs.measurable.comp (X_mble n)) measurable_const
