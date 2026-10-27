@@ -50,13 +50,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * r ^ 2
 16	green_16_upper_bound	pos	true	true	?	0 < ↑N
 16	green_16_upper_bound	pos	true	true	?	0 ≤ log ↑N
-16	zhao_question	pos	true	true	?	↑N = 0 → 0 ≤ 1 / 3 - h✝ N
-2	green_2	pos	true	true	?	0 < ↑n
-2	green_2_lower_bound_sanders	pos	true	true	?	0 < ↑n
-2	green_2_lower_bound_sanders	pos	true	true	?	0 ≤ Real.log ↑n
-2	green_2_upper_bound_choi	pos	true	true	?	↑A.card = 0 → 0 ≤ 2 / 5 + o A.card
-2	green_2_upper_bound_ruzsa	pos	true	true	?	0 < ↑A.card
-2	green_2_upper_bound_ruzsa	pos	true	true	?	0 ≤ Real.log ↑A.card
 21	green_21	nonempty	true	false	?	{r | ∃ col, ∀ (x : Fin k → ℕ), (∀ (i : Fin k), 0 < x i) → (∀ (i j : Fin k), col (x i) = col (x j)) → ∑ i, a i * ↑(x i) ≠ 0}.Nonempty
 24	gamma	ne_zero	false	false	?	↑n ^ 2 ≠ 0
 25	green_25.upper	pos	true	true	?	0 < ↑N
@@ -83,9 +76,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 27	green_27.upper	pos	false	true	?	0 < ↑p
 27	green_27.upper	nonempty	true	true	?	{x | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x}.Nonempty
 27	green_27.upper	bdd	true	true	?	BddBelow {x | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x}
-27	green_27.variants.lower_be23	pos	true	true	?	0 < ↑p
-27	green_27.variants.lower_be23	nonempty	true	true	?	{x | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x}.Nonempty
-27	green_27.variants.lower_be23	bdd	true	true	?	BddBelow {x | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x}
+27	green_27.variants.lower_be23	bdd	true	true	?	∀ᶠ (x : ℕ) in primesAtTop, 0 < ↑x ∧ {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x_1}.Nonempty ∧ BddBelow {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A
 27	green_27.variants.upper_be23	nonempty	false	true	?	{x | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x}.Nonempty
 27	green_27.variants.upper_be23	bdd	false	true	?	BddBelow {x | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x}
 27	green_27.variants.upper_be23	pos	false	true	?	0 < ↑p
@@ -94,7 +85,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 27	green_27.variants.previous_lower	bdd	false	true	?	BddBelow {x | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x}
 27	green_27.variants.previous_upper	nonempty	false	true	?	{x | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x}.Nonempty
 27	green_27.variants.previous_upper	bdd	false	true	?	BddBelow {x | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x}
-32	green_32.variants.dirichlet_regime	pos	true	true	?	0 < ↑p
 32	green_32.variants.log_regime	pos	true	true	?	0 < ↑p
 35	c	other	true	false	?	ConvolutionExistsAt f f a✝ (ContinuousLinearMap.lsmul ℝ ℝ) volume
 36	green_36	pos	true	true	?	↑n = 0 → 0 ≤ 2 - ε
@@ -112,33 +102,15 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 46	green_46.variants.lower	pos	false	true	?	0 < Real.log ↑x
 46	green_46.variants.lower	pos	false	true	?	0 < Real.log (Real.log ↑x)
 46	green_46.variants.lower	ne_zero	false	true	?	Real.log (Real.log ↑x) ≠ 0
-47	green_47	finite	true	true	?	((fun a ↦ ↑a) '' A).Finite
-47	green_47	other	true	true	?	2 ∣ p + 1
+47	green_47	finite	true	true	?	∀ᶠ (x : ℕ) in atTop, (Nat.Prime x → ((fun a ↦ ↑a) '' A).Finite) ∧ (Nat.Prime x → 2 ∣ x + 1) ∧ (Nat.Prime x → 2 ≠ 0)
 47	green_47	finite	true	true	?	(A ∩ Set.Iic X).Finite
 47	green_47	pos	true	true	?	0 < ↑X
 47	green_47	ne_zero	true	true	?	Real.log ↑X ^ 100 ≠ 0
 51	green_51	le	false	false	?	α ≤ 1
-51	green_51.one_half	ne_zero	true	true	?	√↑n ≠ 0
-51	green_51.lower_ap	pos	true	true	?	0 < ↑N
-51	green_51.lower_ap	pos	true	true	?	0 ≤ log ↑N
-51	green_51.lower_ap	nonempty	true	true	?	∀ A ⊆ Finset.Icc 1 N, α * ↑N ≤ ↑A.card → {l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength ↑l}.Nonempty
-51	green_51.lower_ap	bdd	true	true	?	∀ A ⊆ Finset.Icc 1 N, α * ↑N ≤ ↑A.card → BddAbove {l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength ↑l}
-51	green_51.lower_ap	nonempty	true	true	?	{l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength ↑l}.Nonempty
-51	green_51.lower_ap	bdd	true	true	?	BddAbove {l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength ↑l}
-51	green_51.lower_ap	nonempty	true	true	?	{x | ∃ A, ∃ (_ : A ⊆ Finset.Icc 1 N) (_ : α * ↑N ≤ ↑A.card), sSup {l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength ↑l} = x}.Nonempty
-51	green_51.lower_ap	bdd	true	true	?	BddBelow {x | ∃ A, ∃ (_ : A ⊆ Finset.Icc 1 N) (_ : α * ↑N ≤ ↑A.card), sSup {l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength ↑l} = x}
-51	green_51.upper_ap	nonempty	true	true	?	∀ A ⊆ Finset.Icc 1 N, α * ↑N ≤ ↑A.card → {l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength ↑l}.Nonempty
-51	green_51.upper_ap	bdd	true	true	?	∀ A ⊆ Finset.Icc 1 N, α * ↑N ≤ ↑A.card → BddAbove {l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength ↑l}
-51	green_51.upper_ap	nonempty	true	true	?	{l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength ↑l}.Nonempty
-51	green_51.upper_ap	bdd	true	true	?	BddAbove {l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength ↑l}
-51	green_51.upper_ap	nonempty	true	true	?	{x | ∃ A, ∃ (_ : A ⊆ Finset.Icc 1 N) (_ : α * ↑N ≤ ↑A.card), sSup {l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength ↑l} = x}.Nonempty
-51	green_51.upper_ap	bdd	true	true	?	BddBelow {x | ∃ A, ∃ (_ : A ⊆ Finset.Icc 1 N) (_ : α * ↑N ≤ ↑A.card), sSup {l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength ↑l} = x}
-51	green_51.upper_ap	pos	true	true	?	0 < ↑N
-51	green_51.upper_ap	pos	true	true	?	0 ≤ log ↑N
+51	green_51.lower_ap	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, 0 < ↑x ∧ 2 ≠ 0 ∧ 0 ≤ log ↑x ∧ (log ↑x = 0 → 2 ≠ 0) ∧ (log ↑x = 0 → 0 ≤ 1 / 2) ∧ (∀ A ⊆ Finset.Icc 1 x, α * ↑x ≤ ↑A.card → {l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength ↑l}.Nonempty) ∧ (∀ A ⊆
+51	green_51.upper_ap	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ A ⊆ Finset.Icc 1 x, α * ↑x ≤ ↑A.card → {l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength ↑l}.Nonempty) ∧ (∀ A ⊆ Finset.Icc 1 x, α * ↑x ≤ ↑A.card → BddAbove {l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength 
 64	green_64	le	true	false	?	2 ≤ p
 64	green_64	ne_zero	true	false	?	p - 2 ≠ 0
-66	green_66	pos	true	true	?	0 ≤ X
-66	green_66.variants.trivial_bound	pos	true	true	?	0 ≤ X
 72	allowedSetSize_le	le	false	false	?	1 ≤ k
 77	α	nonempty	true	false	?	{x | ∃ p, ∃ (_ : Function.Injective p) (_ : ∀ (i : Fin 3), p i ∈ S), |EuclideanGeometry.triangle_area (p 0) (p 1) (p 2)| = x}.Nonempty
 77	α	nonempty	true	false	?	{x | ∃ p, ∃ (_ : Function.Injective p) (_ : ∀ (i : Fin 3), p i ∈ S), |EuclideanGeometry.triangle_area (p 0) (p 1) (p 2)| = x}.Nonempty
@@ -148,17 +120,8 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 77	green_77	nonempty	true	true	?	(minTriangleArea '' {S | S.card = n ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}).Nonempty
 77	green_77	bdd	true	true	?	BddAbove (minTriangleArea '' {S | S.card = n ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S})
 77	green_77	pos	true	true	?	↑n = 0 → 0 ≤ -2 + o n
-82	green_82_lower_bound	pos	true	true	?	0 < ↑n
-82	green_82_lower_bound	pos	true	true	?	0 < log ↑n
-82	green_82_lower_bound	pos	true	true	?	0 ≤ log (log ↑n)
-82	green_82_lower_bound	pos	true	true	?	log (log ↑n) = 0 → 0 ≤ 1 - |o n|
-82	green_82_lower_bound	pos	true	true	?	0 ≤ log (log ↑n) ^ (1 - |o n|)
-82	green_82_lower_bound	finite	true	true	?	{θ | θ ∈ Ico 0 1 ∧ ∑ a ∈ A, cos (2 * π * ↑a * θ) = 0}.Finite
-85	green_85_loose	other	true	true	?	SFinite volume
-85	green_85_loose	other	true	true	?	volume A ≠ ⊤
-85	green_85_loose	ne_zero	true	true	?	α ≠ 0
-85	green_85_loose	pos	true	true	?	0 < 1 / α
-85	green_85_loose	ne_zero	true	true	?	Real.log (1 / α) ≠ 0
+82	green_82_lower_bound	finite	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (A : Finset ℤ), #A = x → 0 < ↑x) ∧ (∀ (A : Finset ℤ), #A = x → 0 < log ↑x) ∧ (∀ (A : Finset ℤ), #A = x → 0 ≤ log (log ↑x)) ∧ (∀ (A : Finset ℤ), #A = x → log (log ↑x) = 0 → 0 ≤ 
+85	green_85_loose	nonempty	true	true	?	∀ᶠ (x : ℝ) in 𝓝[>] 0, (∀ (A : Set (ℝ × ℝ)), IsOpen A → A ⊆ Icc 0 1 ×ˢ Icc 0 1 → A.Nonempty → SFinite volume) ∧ (∀ (A : Set (ℝ × ℝ)), IsOpen A → A ⊆ Icc 0 1 ×ˢ Icc 0 1 → A.Nonempty → volume A ≠ ⊤) ∧ (∀
 9	green_9_i	pos	false	true	?	0 < ↑N
 9	green_9_i	pos	false	true	?	0 ≤ Real.log ↑N
 9	green_9_i	pos	false	true	?	Real.log ↑N = 0 → 0 ≤ -10

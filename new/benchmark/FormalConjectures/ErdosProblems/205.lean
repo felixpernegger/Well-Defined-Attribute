@@ -70,7 +70,7 @@ theorem erdos_205.parts.i : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_205.parts.i
-attribute [well_defined] erdos_205.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_205.parts.i
 
 /--
 Is it true that all sufficiently large $n$ can be written as $2^k+m$ for some $k\geq 0$, where
@@ -87,7 +87,7 @@ theorem erdos_205.parts.ii : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_205.parts.ii
-attribute [well_defined] erdos_205.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_205.parts.ii
 
 /--
 Is it true that all sufficiently large $n$ can be written as $2^k+m$ for some $k\geq 0$, where
@@ -104,7 +104,7 @@ theorem erdos_205.parts.iii : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_205.parts.iii
-attribute [well_defined] erdos_205.parts.iii
+attribute [well_defined by all_goals try wd_eventually] erdos_205.parts.iii
 
 /--
 In fact there are infinitely many $n$ such that, for all $k$ with $2^k<n$, $n-2^k$ has at least

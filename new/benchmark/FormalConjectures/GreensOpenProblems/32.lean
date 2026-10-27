@@ -83,6 +83,8 @@ $\lfloor 100p/\omega(p) \rfloor$?
 -/
 -- `100 < ω p` is assumed before `⌊ω p⌋₊` and `100 * p / ω p` are used.
 @[well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals exact div_nonneg (by positivity) (by linarith)]
 def HasLargeGapDilate (ω : ℕ → ℝ) : Prop :=
   ∀ᶠ p in atTop, p.Prime →
@@ -136,11 +138,14 @@ theorem green_32.variants.sh20_sqrt :
 
 #well_defined_obligations green_32.variants.sh20_sqrt
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals first
     | positivity
     | (rename_i hp _
        apply Nat.le_floor
-       have : (1 : ℝ) ≤ √p := Real.one_le_sqrt.2 (by exact_mod_cast hp.one_lt.le)
+       -- `x` is the prime (the variable of `∀ᶠ`).
+       have : (1 : ℝ) ≤ √x := Real.one_le_sqrt.2 (by exact_mod_cast hp.one_lt.le)
        push_cast; linarith)
   ] green_32.variants.sh20_sqrt
 
@@ -168,10 +173,8 @@ theorem green_32.variants.dirichlet_regime :
       HasLargeGapDilate ω := by
   sorry
 
--- junk, benign: `Real.log p` at `p = 0`, inside `∀ᶠ p in atTop` (there it is even self-refuting:
--- `101 ≤ ω 0 ≤ c * log 0 = 0` fails).
 #well_defined_obligations green_32.variants.dirichlet_regime
-attribute [well_defined] green_32.variants.dirichlet_regime
+attribute [well_defined by all_goals try wd_eventually] green_32.variants.dirichlet_regime
 
 /-- Even what happens in the regime $\omega(p) \sim 10 \log p$ is unclear [Gr24]. -/
 @[category research open, AMS 5 11]
@@ -215,6 +218,8 @@ theorem green_32.variants.finite_field :
 
 #well_defined_obligations green_32.variants.finite_field
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals positivity
   ] green_32.variants.finite_field
 

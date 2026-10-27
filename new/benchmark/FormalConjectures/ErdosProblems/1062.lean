@@ -108,6 +108,6 @@ theorem erdos_1062.variants.lebensold_bounds :
   sorry
 
 #well_defined_obligations erdos_1062.variants.lebensold_bounds
-attribute [well_defined] erdos_1062.variants.lebensold_bounds
+attribute [well_defined by all_goals try wd_eventually] erdos_1062.variants.lebensold_bounds
 
 end Erdos1062

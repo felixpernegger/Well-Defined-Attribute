@@ -58,10 +58,7 @@ noncomputable def F (x : ℝ) : ℕ :=
 -- Implementation note: we define a Prop here and below to be able to easily formulate
 -- the equivalence between the two variants. Because the theorems require `answer(sorry)` we
 -- can't handle this with `type_of%`.
--- junk, benign: all junk is under `∀ᶠ x in atTop`: `log x ^ O x` is junk only for `x ≤ 1` and
--- `F x = sSup ∅ = 0` only for `x < 0`; `τ` is only applied to `Ioc n (n + k)`, never at `0` (old
--- verdict of `erdos_945` and `erdos_945.variants.equivalence`).
-@[well_defined]
+@[well_defined by all_goals try wd_eventually]
 def Erdos945Prop : Prop := ∃ O : ℝ → ℝ, O =O[atTop] (1 : ℝ → ℝ) ∧ ∀ᶠ x in atTop, F x ≤ log x ^ O x
 
 /--
@@ -79,7 +76,7 @@ attribute [well_defined] erdos_945
 -- junk, benign: all junk is under `∀ᶠ x in atTop`: `log x ^ C` is junk only for `x ≤ 1`, and
 -- `τ a`, `τ b` are junk only at `0`, while `a, b ≥ x` are positive for large `x` (old verdict of
 -- `erdos_945.variants.constant` and `erdos_945.variants.equivalence`).
-@[well_defined]
+@[well_defined by all_goals try wd_eventually]
 def Erdos945Constant : Prop :=
   ∃ C > (0 : ℝ),  ∀ᶠ x : ℝ in atTop,
     ∃ a b : ℕ, a ≠ b ∧

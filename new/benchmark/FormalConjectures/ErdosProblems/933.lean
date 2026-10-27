@@ -75,7 +75,7 @@ theorem erdos_933.variants.mahler :
   sorry
 
 #well_defined_obligations erdos_933.variants.mahler
-attribute [well_defined] erdos_933.variants.mahler
+attribute [well_defined by all_goals try wd_eventually] erdos_933.variants.mahler
 
 /--
 Erdős [Er76d] wrote 'it is easy to see' that for infinitely many $n$, $2^k 3^l > n\log n$.

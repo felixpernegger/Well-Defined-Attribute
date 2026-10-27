@@ -162,6 +162,6 @@ theorem erdos_1097.variants.lower_bound : ∃ c > (0 : ℝ), ∀ᶠ n in Filter.
         exact_mod_cast Set.ncard_le_ncard hD_sub h_finite
 
 #well_defined_obligations erdos_1097.variants.lower_bound
-attribute [well_defined] erdos_1097.variants.lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_1097.variants.lower_bound
 
 end Erdos1097

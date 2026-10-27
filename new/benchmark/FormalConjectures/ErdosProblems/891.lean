@@ -118,7 +118,7 @@ theorem erdos_891 :
   sorry
 
 #well_defined_obligations erdos_891
-attribute [well_defined] erdos_891
+attribute [well_defined by all_goals try wd_eventually] erdos_891
 
 /--
 Schinzel deduced from Pólya's theorem [Po18] (that the sequence of $k$-smooth integers has unbounded
@@ -132,7 +132,7 @@ theorem erdos_891.variants.schinzel :
   sorry
 
 #well_defined_obligations erdos_891.variants.schinzel
-attribute [well_defined] erdos_891.variants.schinzel
+attribute [well_defined by all_goals try wd_eventually] erdos_891.variants.schinzel
 
 /--
 This is unknown even for $k=2$ - that is, is it true that in every interval of $6$
@@ -145,7 +145,7 @@ theorem erdos_891.variants.case_k_2 :
   sorry
 
 #well_defined_obligations erdos_891.variants.case_k_2
-attribute [well_defined] erdos_891.variants.case_k_2
+attribute [well_defined by all_goals try wd_eventually] erdos_891.variants.case_k_2
 
 /--
 Weisenberg has observed that Dickson's conjecture implies the answer is no if we replace

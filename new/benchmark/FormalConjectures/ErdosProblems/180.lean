@@ -67,7 +67,10 @@ def IsCyclicFamily (family : Finset FiniteGraph) : Prop :=
 /-- The family is *compact*: some single member already controls the family extremal number. -/
 @[well_defined if [∀ forbidden ∈ family, ∀ (C : ℝ), (0 : ℝ) < C → ∀ (n : ℕ), forbidden.graph.Free (V := Fin n) ⊥,
     ∀ forbidden ∈ family, ∀ (C : ℝ), (0 : ℝ) < C → ∀ (n : ℕ), well_defined% (Erdos180.familyExtremal family n)]
-  by all_goals try wd_conds]
+  by
+    all_goals try wd_eventually
+    wd_pointwise
+    all_goals try wd_conds]
 def IsCompactFamily (family : Finset FiniteGraph) : Prop :=
   ∃ forbidden ∈ family, ∃ C : ℝ, 0 < C ∧
     ∀ᶠ n : ℕ in atTop,

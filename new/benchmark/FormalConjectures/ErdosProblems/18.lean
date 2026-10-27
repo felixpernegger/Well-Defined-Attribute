@@ -252,7 +252,7 @@ theorem erdos_18b : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_18b
-attribute [well_defined] erdos_18b
+attribute [well_defined by all_goals try wd_eventually] erdos_18b
 
 /--
 **Conjecture 3.**
@@ -266,7 +266,7 @@ theorem erdos_18c : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_18c
-attribute [well_defined] erdos_18c
+attribute [well_defined by all_goals try wd_eventually] erdos_18c
 
 /--
 **Erdős's Theorem.**
@@ -278,7 +278,7 @@ theorem erdos_18_upper_bound :
   sorry
 
 #well_defined_obligations erdos_18_upper_bound
-attribute [well_defined] erdos_18_upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_18_upper_bound
 
 /--
 **Vose's Theorem.**

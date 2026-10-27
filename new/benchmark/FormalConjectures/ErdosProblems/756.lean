@@ -101,6 +101,6 @@ theorem erdos_756.variants.bhowmick_general (m : ℕ) (hm : 1 ≤ m) :
   sorry
 
 #well_defined_obligations erdos_756.variants.bhowmick_general
-attribute [well_defined] erdos_756.variants.bhowmick_general
+attribute [well_defined by all_goals try wd_eventually] erdos_756.variants.bhowmick_general
 
 end Erdos756

@@ -104,7 +104,7 @@ theorem erdos_375.variants.bounded_gap : Erdos375Prop →
   sorry
 
 #well_defined_obligations erdos_375.variants.bounded_gap
-attribute [well_defined] erdos_375.variants.bounded_gap
+attribute [well_defined by all_goals try wd_eventually] erdos_375.variants.bounded_gap
 
 /-- In particular, if `Erdos375Prop` is true, then Legendre's conjecture is asymptotically true. -/
 @[category research solved, AMS 11]

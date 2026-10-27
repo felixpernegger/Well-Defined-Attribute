@@ -67,6 +67,6 @@ theorem green_47 :
 -- (division junk), invisible to `≪`. The other obligations hold: the image of `A` in `ZMod p` is
 -- finite, and so is `A ∩ Iic X`.
 #well_defined_obligations green_47
-attribute [well_defined] green_47
+attribute [well_defined by all_goals try wd_eventually] green_47
 
 end Green47

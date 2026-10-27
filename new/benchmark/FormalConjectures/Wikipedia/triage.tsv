@@ -33,7 +33,7 @@ ArtinPrimitiveRootsConjecture	conditional_artin_primitive_roots.variants.part_ii
 BalancedPrimes	balanced_primes	le	false	false	?	↑n < (Set.ofPred Prime).encard
 BalancedPrimes	balanced_primes	le	false	false	?	↑(n + 2) < (Set.ofPred Prime).encard
 BalancedPrimes	balanced_primes	other	false	false	?	2 ∣ Nat.nth Prime n + Nat.nth Prime (n + 2)
-BatemanHornConjecture	bateman_horn_conjecture	finite	true	true	?	∀ x ∈ N.primesBelow, ↑x ≠ 0 ∧ (1 - 1 / ↑x = 0 → 0 ≤ -↑polys.card) ∧ {n | ∃ f ∈ polys, eval n (Polynomial.map (Int.castRingHom (ZMod x)) f) = 0}.Finite
+BatemanHornConjecture	bateman_horn_conjecture	finite	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ x.primesBelow, ↑x_1 ≠ 0 → ↑x_1 ≠ 0) ∧ (∀ x_1 ∈ x.primesBelow, ↑x_1 ≠ 0 → ↑x_1 ≠ 0) ∧ ∀ x_1 ∈ x.primesBelow, ↑x_1 ≠ 0 ∧ (1 - 1 / ↑x_1 = 0 → 0 ≤ -↑polys.card) ∧ {n | ∃ f ∈ 
 BatemanHornConjecture	bateman_horn_conjecture	pos	true	true	?	0 ≤ x
 BatemanHornConjecture	bateman_horn_conjecture	ne_zero	true	true	?	∀ x ∈ polys, x ≠ 0
 BatemanHornConjecture	bateman_horn_conjecture	ne_zero	true	true	?	↑(DegreesProduct polys) ≠ 0
@@ -96,13 +96,9 @@ Brennanconjecture	brennan_universalSpectrumBounded	bdd	false	false	?	BddAbove {�
 Catalan	catalans_conjecture	le	true	false	?	y ^ b ≤ x ^ a
 Catalan	pillais_conjecture	le	true	false	?	b * y ^ m ≤ a * x ^ n
 DedekindNumber	kisielewiczFormula	ne_zero	false	false	?	∀ x ∈ range (2 ^ 2 ^ n), (∀ x ∈ Icc 1 (2 ^ n), (∀ x_1 ∈ range x, x_1 ≠ 0 → (∀ (x : ℕ), x_1 ≠ 0) → ∀ (x : ℕ), x_1 ≠ 0) → ∀ x_1 ∈ range x, x_1 ≠ 0 → (∀ (x : ℕ), x_1 ≠ 0) → ∀ (x : ℕ), x_1 ≠ 0) ∧ (∀ x ∈ I
-EllipticCurveRank	card_heightLE_div_pow_five_div_six_tensto	finite	false	true	?	(heightLE H).Finite
-EllipticCurveRank	card_heightLE_div_pow_five_div_six_tensto	ne_zero	false	true	?	↑H ^ (5 / 6) ≠ 0
 EllipticCurveRank	card_heightLE_div_pow_five_div_six_tensto	ne_zero	false	true	?	(riemannZeta 10).re ≠ 0
-EllipticCurveRank	half_rank_zero_and_half_rank_one	le	true	true	?	Module.rank ℤ E.toWeierstrass.Point < Cardinal.aleph0
-EllipticCurveRank	half_rank_zero_and_half_rank_one	finite	true	true	?	{E | E ∈ heightLE H ∧ E.rank = r}.Finite
-EllipticCurveRank	half_rank_zero_and_half_rank_one	finite	true	true	?	(heightLE H).Finite
-EllipticCurveRank	half_rank_zero_and_half_rank_one	ne_zero	true	true	?	↑(heightLE H).ncard ≠ 0
+EllipticCurveRank	card_heightLE_div_pow_five_div_six_tensto	finite	false	true	?	∀ᶠ (x : ℕ) in atTop, (heightLE x).Finite ∧ 6 ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → 6 ≠ 0) ∧ (↑x = 0 → 0 ≤ 5 / 6) ∧ ↑x ^ (5 / 6) ≠ 0
+EllipticCurveRank	half_rank_zero_and_half_rank_one	finite	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ E ∈ heightLE x, Module.rank ℤ E.toWeierstrass.Point < Cardinal.aleph0) ∧ {E | E ∈ heightLE x ∧ E.rank = r}.Finite ∧ (heightLE x).Finite ∧ ↑(heightLE x).ncard ≠ 0
 EllipticCurveRank	avg_rank_lt_0885	le	false	true	?	Module.rank ℤ (↑E).toWeierstrass.Point < Cardinal.aleph0
 EllipticCurveRank	avg_rank_lt_0885	le	true	true	?	Module.rank ℤ (↑a✝.down).toWeierstrass.Point < Cardinal.aleph0
 EllipticCurveRank	avg_rank_lt_0885	other	false	true	?	Function.HasFiniteSupport ((fun E ↦ (↑E).rank) ∘ PLift.down)
@@ -123,21 +119,10 @@ EllipticCurveRank	_02062_le_density_rank_zero	finite	false	true	?	(heightLE H).F
 EllipticCurveRank	_02062_le_density_rank_zero	ne_zero	false	true	?	↑(heightLE H).ncard ≠ 0
 EllipticCurveRank	_02062_le_density_rank_zero	limsup	false	true	?	Filter.IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun H ↦ ↑{E | E ∈ heightLE H ∧ E.rank = 0}.ncard / ↑(heightLE H).ncard
 EllipticCurveRank	_02062_le_density_rank_zero	limsup	false	true	?	Filter.IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun H ↦ ↑{E | E ∈ heightLE H ∧ E.rank = 0}.ncard / ↑(heightLE H).ncard
-EllipticCurveRank	goldfeld_conjecture	le	true	true	?	Module.rank ℤ (E.quadraticTwist d).Point < Cardinal.aleph0
-EllipticCurveRank	goldfeld_conjecture	finite	true	true	?	{d | d ∈ twistIndexLE H ∧ E.twistRank d = r}.Finite
-EllipticCurveRank	goldfeld_conjecture	finite	true	true	?	(twistIndexLE H).Finite
-EllipticCurveRank	goldfeld_conjecture	ne_zero	true	true	?	↑(twistIndexLE H).ncard ≠ 0
-EllipticCurveRank	goldfeld_conjecture.variants.two_le	le	true	true	?	Module.rank ℤ (E.quadraticTwist d).Point < Cardinal.aleph0
-EllipticCurveRank	goldfeld_conjecture.variants.two_le	finite	true	true	?	{d | d ∈ twistIndexLE H ∧ E.twistRank d = r}.Finite
-EllipticCurveRank	goldfeld_conjecture.variants.two_le	finite	true	true	?	(twistIndexLE H).Finite
-EllipticCurveRank	goldfeld_conjecture.variants.two_le	ne_zero	true	true	?	↑(twistIndexLE H).ncard ≠ 0
-EllipticCurveRank	goldfeld_conjecture.variants.squarefree	le	true	true	?	Module.rank ℤ (E.quadraticTwist d).Point < Cardinal.aleph0
-EllipticCurveRank	goldfeld_conjecture.variants.squarefree	finite	true	true	?	{d | d ∈ twistIndexLE H ∧ Squarefree d ∧ E.twistRank d = r}.Finite
-EllipticCurveRank	goldfeld_conjecture.variants.squarefree	finite	true	true	?	{d | d ∈ twistIndexLE H ∧ Squarefree d}.Finite
-EllipticCurveRank	goldfeld_conjecture.variants.squarefree	ne_zero	true	true	?	↑{d | d ∈ twistIndexLE H ∧ Squarefree d}.ncard ≠ 0
-EllipticCurveRank	rank_height_count_asymptotic	le	true	true	?	Module.rank ℤ E.toWeierstrass.Point < Cardinal.aleph0
-EllipticCurveRank	rank_height_count_asymptotic	finite	true	true	?	{E | E ∈ heightLE H ∧ r ≤ E.rank}.Finite
-EllipticCurveRank	rank_height_count_asymptotic	pos	true	true	?	↑H = 0 → 0 ≤ (21 - ↑r) / 24 + f H
+EllipticCurveRank	goldfeld_conjecture	finite	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ d ∈ twistIndexLE x, Module.rank ℤ (E.quadraticTwist d).Point < Cardinal.aleph0) ∧ {d | d ∈ twistIndexLE x ∧ E.twistRank d = r}.Finite ∧ (twistIndexLE x).Finite ∧ ↑(twistIndexLE
+EllipticCurveRank	goldfeld_conjecture.variants.two_le	finite	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ d ∈ twistIndexLE x, Module.rank ℤ (E.quadraticTwist d).Point < Cardinal.aleph0) ∧ {d | d ∈ twistIndexLE x ∧ E.twistRank d = r}.Finite ∧ (twistIndexLE x).Finite ∧ ↑(twistIndexLE
+EllipticCurveRank	goldfeld_conjecture.variants.squarefree	finite	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ d ∈ twistIndexLE x, Squarefree d → Module.rank ℤ (E.quadraticTwist d).Point < Cardinal.aleph0) ∧ {d | d ∈ twistIndexLE x ∧ Squarefree d ∧ E.twistRank d = r}.Finite ∧ {d | d ∈ t
+EllipticCurveRank	rank_height_count_asymptotic	finite	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ E ∈ heightLE x, Module.rank ℤ E.toWeierstrass.Point < Cardinal.aleph0) ∧ {E | E ∈ heightLE x ∧ r ≤ E.rank}.Finite ∧ 24 ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → 24 ≠ 0) ∧ (↑x = 0 → 0 ≤ (21 - ↑r
 ErdosRadoSunflowerConjecture	f	finite	true	false	?	f.Finite
 ErdosRadoSunflowerConjecture	f	finite	true	false	?	f.Finite
 ErdosRadoSunflowerConjecture	f	finite	true	false	?	f.Finite
@@ -188,15 +173,7 @@ LehmerMahlerMeasureProblem	lehmer_mahler_measure_problem.variants.odd	ne_zero	fa
 LehmerMahlerMeasureProblem	lehmer_mahler_measure_problem.variants.odd	ne_zero	true	false	?	∀ (i : ℕ), f ≠ 0
 LehmerMahlerMeasureProblem	lehmer_mahler_measure_problem.variants.odd	ne_zero	true	false	?	map (algebraMap ℤ ℂ) f ≠ 0 ∧ 0 ≤ Complex.normSq (map (algebraMap ℤ ℂ) f).leadingCoeff
 LehmerMahlerMeasureProblem	lehmer_mahler_measure_problem.variants.odd	ne_zero	true	false	?	map (algebraMap ℤ ℂ) (X ^ 2 - X - 1) ≠ 0 ∧ 0 ≤ Complex.normSq (map (algebraMap ℤ ℂ) (X ^ 2 - X - 1)).leadingCoeff
-LonelyRunnerConjecture	lonely_runner_conjecture.variants.tao_2017	bdd	true	true	?	∀ (d : ℝ) (v : Fin n ↪ ℤ), (∀ (i : Fin n), v i ≠ 0) → {δ | ∃ t, ∀ (i : Fin n), δ ≤ dist (v i • t) 0}.Nonempty ∧ BddAbove {δ | ∃ t, ∀ (i : Fin n), δ ≤ dist (v i • t) 0}
-LonelyRunnerConjecture	lonely_runner_conjecture.variants.tao_2017	nonempty	true	true	?	{δ | ∃ t, ∀ (i : Fin n), δ ≤ dist (v i • t) 0}.Nonempty
-LonelyRunnerConjecture	lonely_runner_conjecture.variants.tao_2017	bdd	true	true	?	BddAbove {δ | ∃ t, ∀ (i : Fin n), δ ≤ dist (v i • t) 0}
-LonelyRunnerConjecture	lonely_runner_conjecture.variants.tao_2017	nonempty	true	true	?	{d | ∃ v, (∀ (i : Fin n), v i ≠ 0) ∧ d = deltaTuple ⇑v}.Nonempty
-LonelyRunnerConjecture	lonely_runner_conjecture.variants.tao_2017	bdd	true	true	?	BddBelow {d | ∃ v, (∀ (i : Fin n), v i ≠ 0) ∧ d = deltaTuple ⇑v}
-LonelyRunnerConjecture	lonely_runner_conjecture.variants.tao_2017	ne_zero	true	true	?	2 * ↑n ≠ 0
-LonelyRunnerConjecture	lonely_runner_conjecture.variants.tao_2017	pos	true	true	?	0 < ↑n
-LonelyRunnerConjecture	lonely_runner_conjecture.variants.tao_2017	pos	true	true	?	0 < Real.log ↑n
-LonelyRunnerConjecture	lonely_runner_conjecture.variants.tao_2017	ne_zero	true	true	?	↑n ^ 2 * Real.log (Real.log ↑n) ^ 2 ≠ 0
+LonelyRunnerConjecture	lonely_runner_conjecture.variants.tao_2017	bdd	true	true	?	∀ᶠ (x : ℕ) in Filter.atTop, (∀ (d : ℝ) (v : Fin x ↪ ℤ), (∀ (i : Fin x), v i ≠ 0) → {δ | ∃ t, ∀ (i : Fin x), δ ≤ dist (v i • t) 0}.Nonempty ∧ BddAbove {δ | ∃ t, ∀ (i : Fin x), δ ≤ dist (v i • t) 0}) ∧ 
 MeanValueProblem	mean_value_problem	pos	true	false	?	0 ≤ Complex.normSq (Polynomial.eval z p - Polynomial.eval c p)
 MeanValueProblem	mean_value_problem	pos	true	false	?	0 ≤ Complex.normSq (z - c)
 MeanValueProblem	mean_value_problem	ne_zero	true	false	?	‖z - c‖ ≠ 0
@@ -264,7 +241,6 @@ Mersenne	new_mersenne_conjecture.variants.prime	ne_zero	true	false	?	(Nat.Prime 
 Mersenne	new_mersenne_conjecture.variants.prime	other	true	false	?	Odd p → 3 ∣ 2 ^ p + 1
 Mersenne	new_mersenne_conjecture.variants.prime	le	true	false	?	(Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → Nat.IsSpecialForm p) → (Nat.Prime (mersenne p) ∧ Nat.IsSpecialForm p → Nat.GivesWagstaffPrime p) → Nat.GivesWagstaffPrime p → (∀ (k : ℕ), ¬p = 2 ^ 
 ModularityConjecture	modularity_conjecture	ne_zero	true	false	?	∀ (N : ℕ+) (f : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (Gamma0 ↑N)) 2), IsNormalisedEigenform f → ∀ (p : ℕ), Nat.Prime p → ↑↑N ≠ 0 → (∀ (P : ZMod p × ZMod p) (x y : ZMod p), P = (x
-Oppermann	oppermann_conjecture.ferreira_large_x	le	false	true	?	1 ≤ x
 PierceBirkhoff	pierce_birkhoff_conjecture	nonempty	true	false	?	Nonempty κ
 PierceBirkhoff	pierce_birkhoff_conjecture	bdd	true	false	?	BddBelow (Set.range fun j ↦ (MvPolynomial.eval x) (g i j))
 PierceBirkhoff	pierce_birkhoff_conjecture	nonempty	true	false	?	Nonempty ι
@@ -292,10 +268,9 @@ RiemannZetaValues	infinite_irrational_at_odd	other	true	false	?	2 * ↑n + 1 ≠
 RiemannZetaValues	exists_irrational_of_five_seven_nine_eleven	other	true	false	?	a ≠ 1
 SatoTateConjecture	satoTateIntegral	pos	false	false	?	0 ≤ 1 - x ^ 2
 SatoTateConjecture	satoTateIntegral	pos	true	false	?	0 ≤ 1 - x ^ 2
-SatoTateConjecture	satoTate_conjecture	ne_zero	true	true	?	∀ x ∈ N.primesBelow, (((∀ (P : ZMod x × ZMod x) (x_1 y : ZMod x), P = (x_1, y) → IsUnit ↑E.a₁.den) ∧ (∀ (P : ZMod x × ZMod x) (x_1 y : ZMod x), P = (x_1, y) → IsUnit ↑E.a₃.den) ∧ (∀ (P : ZMod x × ZMod
-SatoTateConjecture	satoTate_conjecture	ne_zero	true	true	?	↑N.primesBelow.card ≠ 0
 SatoTateConjecture	satoTate_conjecture	pos	true	true	?	0 ≤ 1 - b ^ 2 ∧ -1 ≤ b ∧ b ≤ 1
 SatoTateConjecture	satoTate_conjecture	pos	true	true	?	0 ≤ 1 - a ^ 2 ∧ -1 ≤ a ∧ a ≤ 1
+SatoTateConjecture	satoTate_conjecture	ne_zero	true	true	?	∀ᶠ (x : ℕ) in Filter.atTop, (∀ x_1 ∈ x.primesBelow, ((∀ (P : ZMod x_1 × ZMod x_1) (x y : ZMod x_1), P = (x, y) → IsUnit ↑E.a₁.den) ∧ (∀ (P : ZMod x_1 × ZMod x_1) (x y : ZMod x_1), P = (x, y) → IsUnit 
 Sendov	IsSendov	ne_zero	false	false	?	f ≠ 0 well-definedness obligations of 'IsSendov': ✗ ∀ (f : ℂ[X]), f ≠ 0 ✗ ∀ (f : ℂ[X]), 2 ≤ f.natDegree → map (algebraMap ℂ ℂ) f ≠ 0
 SidorenkoConjecture	sidorenko_even_cycle_graphon	le	true	true	?	3 ≤ 2 * k
 SidorenkoConjecture	sidorenko_K2	nonempty	true	true	?	Nonempty (Fin 2) → Nonempty W

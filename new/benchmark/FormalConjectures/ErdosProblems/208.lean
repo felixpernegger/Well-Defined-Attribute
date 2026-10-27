@@ -64,7 +64,7 @@ theorem erdos_208.parts.ii : answer(sorry) ↔ ∃ (c : ℕ → ℝ), (c =o[atTo
   sorry
 
 #well_defined_obligations erdos_208.parts.ii
-attribute [well_defined] erdos_208.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_208.parts.ii
 
 /--
 In [Er79] Erdős says perhaps $s_{n+1} - s_n \ll \log s_n$, but he is 'very doubtful'.

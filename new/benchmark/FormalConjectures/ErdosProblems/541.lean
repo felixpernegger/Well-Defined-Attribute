@@ -84,6 +84,8 @@ theorem erdos_541.variants.large_primes : ∀ᶠ p in atTop, p.Prime → ∀ a :
 
 #well_defined_obligations erdos_541.variants.large_primes
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_lt_tactics
   ] erdos_541.variants.large_primes
 

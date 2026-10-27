@@ -153,6 +153,6 @@ theorem conjecture5 (m : ℕ) (hm : 2 < m) :
 -- junk, benign: `polygonalNumber k 0` truncates `0 - 1` to `0`, giving the intended `p_k(0) = 0`;
 -- `2 ≤ m + 1` holds.
 #well_defined_obligations conjecture5
-attribute [well_defined] conjecture5
+attribute [well_defined by all_goals try wd_eventually] conjecture5
 
 end OeisA160324

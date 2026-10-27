@@ -98,6 +98,6 @@ theorem erdos_402.variants.szegedy_zaharescu_weak : ∀ᶠ n in atTop,
   sorry
 
 #well_defined_obligations erdos_402.variants.szegedy_zaharescu_weak
-attribute [well_defined] erdos_402.variants.szegedy_zaharescu_weak
+attribute [well_defined by all_goals try wd_eventually] erdos_402.variants.szegedy_zaharescu_weak
 
 end Erdos402

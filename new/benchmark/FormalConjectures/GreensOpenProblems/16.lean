@@ -120,8 +120,6 @@ theorem zhao_question :
       ∀ᶠ N in atTop, (g N : ℝ) ≥ (N : ℝ) ^ (1 / 3 - h N) := by
   sorry
 
--- junk, benign: `N ^ (1 / 3 - h N)` at `N = 0` with a possibly negative exponent (`0 ^ e = 0`
--- instead of `∞`), invisible to `∀ᶠ N in atTop`.
 #well_defined_obligations zhao_question
 attribute [well_defined by all_goals try wd_eventually] zhao_question
 

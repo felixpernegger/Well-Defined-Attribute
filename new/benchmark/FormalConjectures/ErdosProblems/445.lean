@@ -69,7 +69,7 @@ theorem erdos_445 :
   sorry
 
 #well_defined_obligations erdos_445
-attribute [well_defined] erdos_445
+attribute [well_defined by all_goals try wd_eventually] erdos_445
 
 /--
 Heilbronn (unpublished) proved this for $c$ sufficiently close to $1$.
@@ -81,7 +81,7 @@ theorem erdos_445.variants.heilbronn :
   sorry
 
 #well_defined_obligations erdos_445.variants.heilbronn
-attribute [well_defined] erdos_445.variants.heilbronn
+attribute [well_defined by all_goals try wd_eventually] erdos_445.variants.heilbronn
 
 /--
 Heath-Brown [He00] used Kloosterman sums to prove this for all $c>3/4$.
@@ -93,7 +93,7 @@ theorem erdos_445.variants.heath_brown :
   sorry
 
 #well_defined_obligations erdos_445.variants.heath_brown
-attribute [well_defined] erdos_445.variants.heath_brown
+attribute [well_defined by all_goals try wd_eventually] erdos_445.variants.heath_brown
 
 /-- Small example: for $p=5$, $c=1$, $n=0$, the pair $(2,3) \in (0,5)$ satisfies
 $2 \cdot 3 = 6 \equiv 1 \pmod{5}$. -/

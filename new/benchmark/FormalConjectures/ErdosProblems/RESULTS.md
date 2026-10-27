@@ -5,9 +5,9 @@ The 702 files of `old/benchmark/FormalConjectures/ErdosProblems/`, ported to the
 definitions), and every local definition checked against its explicit conditions where it is
 declared. `status.tsv` is the last run, `triage.tsv` lists every unsolved obligation.
 
-**1100 of the 1898 checks are certified, 798 fail; 30 definitions fail their own check.** Old:
+**1130 of the 1898 checks are certified, 768 fail; 28 definitions fail their own check.** Old:
 1008 certified, 890 failing. As in old, every failing check is triaged except the asymptotic ones
-(593 here, 647 in old), and every old triage verdict of a still-failing check is unchanged (no
+(574 here, 647 in old), and every old triage verdict of a still-failing check is unchanged (no
 bucket changed, none lost). The statements old found false, weaker or stronger than intended, or
 missing a hypothesis (the table in the old `RESULTS.md`) keep their verdicts.
 
@@ -38,9 +38,9 @@ its statements; those statements now pass.
 | 851 `TwoPowAddSet` (`primeFactors 0`) | `erdos_851` (untriaged) |
 | 859 `DivisorSumSet` (`divisors 0`) | `variants.trivial_case` (junk, benign), `variants.positive_density` (untriaged) |
 | 884 `Erdos884Prop` (`divisors 0`) | `erdos_884`, `erdos_884_false_of_hardy_littlewood` (junk, benign) |
-| 945 `F`, `Erdos945Prop`, `Erdos945Constant` | `erdos_945`, `variants.constant`, `variants.equivalence` (junk, benign) |
+| 945 `F`, `Erdos945Constant` (and `Erdos945Prop` before `Eventually` was tagged) | `erdos_945`, `variants.constant`, `variants.equivalence` (junk, benign) |
 | 990 `rootArgCount` | `variants.hayman` (junk, benign) |
-| 1026 `admissibleConstants` (`/ √n` at `n = 0` inside `∀ᶠ`) | `erdos_1026`, `variants.lower_bound`, `variants.upper_bound` (junk, benign) |
+| 1026 `admissibleConstants` (`/ √n` at `n = 0` inside `∀ᶠ`; certified since `Eventually` is tagged) | `erdos_1026`, `variants.lower_bound`, `variants.upper_bound` (junk, benign) |
 | 1054 `f` | `parts.i`, `parts.ii` (untriaged), `f_undefined_at_2`, `f_undefined_at_3` (junk, benign) |
 | 1145 `Erdos1145Prop` (`nth B 0`) | `erdos_1145` (junk, benign) |
 | 1148 `Erdos1148Prop`, `erdos_1148_weaker_prop` | `erdos_1148` (untriaged), `variants.lower_bound`, `variants.weaker` (junk, benign) |
@@ -68,11 +68,11 @@ in all (old: 75).
 
 | Outcome | Checks |
 |---|---|
-| certified | 1100 |
-| triaged failing statements (old verdicts) | 205 |
-| untriaged asymptotic statements (as in old) | 593 |
-| **failing** | **798** |
-| failing definitions (above), all triaged | 30 |
+| certified | 1130 |
+| triaged failing statements (old verdicts) | 194 |
+| untriaged asymptotic statements (as in old) | 574 |
+| **failing** | **768** |
+| failing definitions (above), all triaged | 28 |
 
 ## Findings about the port and the new design
 
@@ -104,3 +104,17 @@ untriaged asymptotic statements (36 ×2, 66, 126, 139, 170 ×2, 239, 302 ×2, 32
 `of_limit`, 438, 793 ×2, 796, 889 ×2, 1029, 1102 `density_zero_of_P`) and the definition 16
 `density_zero`. The other `Tendsto` checks keep failing on obligations that are not eventual
 (`Finite`, `BddAbove`, `Nonempty` side conditions, values of sequences such as `↑(a n) ≠ 0`).
+
+## Tagging `Filter.Eventually` (2026-10-28)
+
+`Filter.Eventually p f` is tagged `if [∀ᶠ x in f, DefinedAt p x]`, so the obligations of a
+`∀ᶠ x in atTop, P x` concern large `x` only. The checks use `wd_eventually` and, before hand
+proofs written for the pointwise obligations, `wd_pointwise`. Certified by this: 29
+untriaged asymptotic statements (166, 242 `schinzel_generalization`, 367 `parts.i`, 416 `Erdos`,
+445 `heilbronn`, 457 `one_sub`, 47, 5 `hildebrand_maier_measure`, 510 `ruzsa`, 547 and 551
+`sufficiently_large`, 587 `nguyen_vu`, 680 ×2, 773, 830 ×3, 867
+`coppersmith_phillips_upper_bound`, 886 ×2, 891 `case_k_2`, 933 `mahler`, 94 `regular_ngon`,
+943, 961 ×2, 986, 1014 `upper_bound`), 416 `Maier_Pomerance` (`junk, benign` before), and the
+definitions 945 `Erdos945Prop` and 1026 `admissibleConstants`. The split of the failing
+statements into triaged and untriaged ones is now taken from `benchmark.py triaged erdos`; the
+earlier figures counted 10 untriaged asymptotic statements as triaged.

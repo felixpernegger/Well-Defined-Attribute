@@ -110,7 +110,7 @@ lemma erdos124.converse {D : Finset ℕ} (hD₃ : ∀ d ∈ D, 3 ≤ d)
   sorry
 
 #well_defined_obligations erdos124.converse
-attribute [well_defined] erdos124.converse
+attribute [well_defined by all_goals try wd_eventually] erdos124.converse
 
 /--
 For any $\varepsilon > 0$, there exists an infinite sequence $2 \le d_0 < d_1 < \dots$ such

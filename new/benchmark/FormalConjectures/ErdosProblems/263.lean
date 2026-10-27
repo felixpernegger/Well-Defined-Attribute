@@ -190,7 +190,9 @@ theorem erdos_263.variants.super_doubly_exponential_eventual (a : ℕ → ℕ)
   sorry
 
 #well_defined_obligations erdos_263.variants.super_doubly_exponential_eventual
-attribute [well_defined by all_goals try wd_eventually] erdos_263.variants.super_doubly_exponential_eventual
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_263.variants.super_doubly_exponential_eventual
 
 /--
 Koizumi [Ko25] showed that $a_n = \lfloor \alpha^{2^n} \rfloor$ is an irrationality sequence
@@ -208,6 +210,8 @@ theorem erdos_263.variants.doubly_exponential_all_but_countable :
   sorry
 
 #well_defined_obligations erdos_263.variants.doubly_exponential_all_but_countable
-attribute [well_defined by all_goals try wd_eventually] erdos_263.variants.doubly_exponential_all_but_countable
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_263.variants.doubly_exponential_all_but_countable
 
 end Erdos263

@@ -68,7 +68,7 @@ theorem erdos_865 :
   sorry
 
 #well_defined_obligations erdos_865
-attribute [well_defined] erdos_865
+attribute [well_defined by all_goals try wd_eventually] erdos_865
 
 /--
 It is a classical folklore fact that if $A\subseteq \{1,\ldots,2N\}$ has size $\geq N+2$ then
@@ -116,6 +116,6 @@ theorem erdos_865.variants.upper_bound (k : ℕ) (hk : 3 ≤ k) :
   sorry
 
 #well_defined_obligations erdos_865.variants.upper_bound
-attribute [well_defined] erdos_865.variants.upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_865.variants.upper_bound
 
 end Erdos865

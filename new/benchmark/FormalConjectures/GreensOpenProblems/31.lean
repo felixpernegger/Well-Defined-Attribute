@@ -95,7 +95,7 @@ theorem green_31.upper :
   sorry
 
 #well_defined_obligations green_31.upper
-attribute [well_defined] green_31.upper
+attribute [well_defined by all_goals try wd_eventually] green_31.upper
 
 /--
 Can we improve the upper bound $N^{1/2} + 0.98183 N^{1/4} + O(1)$ [CHO25], for all sufficiently
@@ -109,7 +109,7 @@ theorem green_31.variants.upper_eventually :
   sorry
 
 #well_defined_obligations green_31.variants.upper_eventually
-attribute [well_defined] green_31.variants.upper_eventually
+attribute [well_defined by all_goals try wd_eventually] green_31.variants.upper_eventually
 
 /-- [Li69] proved $F(n) \le n^{1/2} + n^{1/4} + O(1)$. -/
 @[category research solved, AMS 5 11]
@@ -118,7 +118,7 @@ theorem green_31.variants.upper_li69 :
   sorry
 
 #well_defined_obligations green_31.variants.upper_li69
-attribute [well_defined] green_31.variants.upper_li69
+attribute [well_defined by all_goals try wd_eventually] green_31.variants.upper_li69
 
 /--
 [BFR23] obtained a small improvement, getting an upper bound of $F(N) \le N^{1/2} + 0.998 N^{1/4}$
@@ -130,7 +130,7 @@ theorem green_31.variants.upper_bfr23 :
   sorry
 
 #well_defined_obligations green_31.variants.upper_bfr23
-attribute [well_defined] green_31.variants.upper_bfr23
+attribute [well_defined by all_goals try wd_eventually] green_31.variants.upper_bfr23
 
 /-- The upper bound was further improved to $N^{1/2} + 0.98183 N^{1/4} + O(1)$ [CHO25]. -/
 @[category research solved, AMS 5 11]
@@ -139,7 +139,7 @@ theorem green_31.variants.upper_cho25 :
   sorry
 
 #well_defined_obligations green_31.variants.upper_cho25
-attribute [well_defined] green_31.variants.upper_cho25
+attribute [well_defined by all_goals try wd_eventually] green_31.variants.upper_cho25
 
 /--
 It is not known whether or not there exists a Sidon subset of $\mathbb{Z}/p\mathbb{Z}$ of size
@@ -194,6 +194,8 @@ theorem green_31.variants.sidon_01n : answer(sorry) ↔
 
 #well_defined_obligations green_31.variants.sidon_01n
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals positivity
   ] green_31.variants.sidon_01n
 

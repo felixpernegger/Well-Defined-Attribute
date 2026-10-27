@@ -64,6 +64,6 @@ theorem erdos_1106.parts.ii :
   sorry
 
 #well_defined_obligations erdos_1106.parts.ii
-attribute [well_defined] erdos_1106.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_1106.parts.ii
 
 end Erdos1106

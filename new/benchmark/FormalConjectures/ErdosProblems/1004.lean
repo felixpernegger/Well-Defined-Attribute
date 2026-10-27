@@ -54,7 +54,7 @@ theorem erdos_1004 :
   sorry
 
 #well_defined_obligations erdos_1004
-attribute [well_defined] erdos_1004
+attribute [well_defined by all_goals try wd_eventually] erdos_1004
 
 /--
 Erdős, Pomerance, and Sárközy [EPS87] proved that if φ(n+k) are all distinct for 1 ≤ k ≤ K then
@@ -69,6 +69,8 @@ theorem erdos_1004.variants.le_of_isDistinctTotientRun :
   sorry
 
 #well_defined_obligations erdos_1004.variants.le_of_isDistinctTotientRun
-attribute [well_defined] erdos_1004.variants.le_of_isDistinctTotientRun
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_1004.variants.le_of_isDistinctTotientRun
 
 end Erdos1004

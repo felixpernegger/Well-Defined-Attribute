@@ -54,6 +54,6 @@ theorem erdos_587.variants.nguyen_vu : ∃ᵉ (O > 0) (O' > 0),
   sorry
 
 #well_defined_obligations erdos_587.variants.nguyen_vu
-attribute [well_defined] erdos_587.variants.nguyen_vu
+attribute [well_defined by all_goals try wd_eventually] erdos_587.variants.nguyen_vu
 
 end Erdos587

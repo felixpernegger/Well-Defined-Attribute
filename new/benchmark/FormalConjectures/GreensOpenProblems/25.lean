@@ -88,7 +88,7 @@ theorem green_25.upper :
 -- junk, benign: `bestUpper N = N / log N` divides by `log N = 0` at `N ≤ 1` (and `log 0`),
 -- invisible to `=o[atTop]`/`=Θ[atTop]`/`≫`.
 #well_defined_obligations green_25.upper
-attribute [well_defined] green_25.upper
+attribute [well_defined by all_goals try wd_eventually] green_25.upper
 
 /-- We conjecture that the best-known lower bound can be raised. -/
 @[category research open, AMS 5 11]
@@ -124,7 +124,7 @@ theorem green_25.variants.lower_ess89 :
 -- junk, benign: `bestLower N = log (log N)` needs `log N > 0`, i.e. `N ≥ 2`; junk at `N ≤ 1` is
 -- invisible to `=o[atTop]`.
 #well_defined_obligations green_25.variants.lower_ess89
-attribute [well_defined] green_25.variants.lower_ess89
+attribute [well_defined by all_goals try wd_eventually] green_25.variants.lower_ess89
 
 /--
 For $k \gg N / \log N$, it need not be true [Gr24].
@@ -143,7 +143,7 @@ theorem green_25.variants.upper_ess89 :
 -- junk, benign: `bestUpper N = N / log N` divides by `log N = 0` at `N ≤ 1` (and `log 0`),
 -- invisible to `=o[atTop]`/`=Θ[atTop]`/`≫`.
 #well_defined_obligations green_25.variants.upper_ess89
-attribute [well_defined] green_25.variants.upper_ess89
+attribute [well_defined by all_goals try wd_eventually] green_25.variants.upper_ess89
 
 /--
 For $k \gg N / \log N$, it need not be true [Gr24].
@@ -161,6 +161,6 @@ theorem green_25.variants.upper_ess89_trivial :
 -- junk, benign: `bestUpper N = N / log N` divides by `log N = 0` at `N ≤ 1` (and `log 0`),
 -- invisible to `=o[atTop]`/`=Θ[atTop]`/`≫`.
 #well_defined_obligations green_25.variants.upper_ess89_trivial
-attribute [well_defined] green_25.variants.upper_ess89_trivial
+attribute [well_defined by all_goals try wd_eventually] green_25.variants.upper_ess89_trivial
 
 end Green25

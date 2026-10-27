@@ -77,7 +77,7 @@ theorem green_82_lower_bound :
 -- zero set of the empty sum is all of `[0, 1)`, infinite, so its `ncard` is `0`. All small `n`,
 -- invisible to `atTop`.
 #well_defined_obligations green_82_lower_bound
-attribute [well_defined] green_82_lower_bound
+attribute [well_defined by all_goals try wd_eventually] green_82_lower_bound
 
 /-- Upper bound: there exists $A$ with at most $C(n \log n)^{2/3}$ zeros. -/
 @[category research solved, AMS 11 42]

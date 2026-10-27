@@ -154,4 +154,4 @@ theorem erdos_944.variants.large_k_for_any_r (r : ℕ) (hr : 1 ≤ r) : ∀ᶠ k
   sorry
 
 #well_defined_obligations erdos_944.variants.large_k_for_any_r
-attribute [well_defined] erdos_944.variants.large_k_for_any_r
+attribute [well_defined by all_goals try wd_eventually] erdos_944.variants.large_k_for_any_r

@@ -100,6 +100,6 @@ theorem erdos_457.variants.one_sub : answer(sorry) ↔ ∃ ε > (0 : ℝ),
   sorry
 
 #well_defined_obligations erdos_457.variants.one_sub
-attribute [well_defined] erdos_457.variants.one_sub
+attribute [well_defined by all_goals try wd_eventually] erdos_457.variants.one_sub
 
 end Erdos457

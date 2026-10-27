@@ -5,7 +5,7 @@ The 158 files of `old/benchmark/FormalConjectures/Wikipedia/`, ported to the new
 and every local definition checked against its explicit conditions where it is declared.
 `status.tsv` is the last run, `triage.tsv` lists every unsolved obligation.
 
-**447 of the 508 checks are certified, 61 fail; 7 definitions fail their own check; every
+**448 of the 508 checks are certified, 60 fail; 7 definitions fail their own check; every
 failure is triaged.** Old (after the Sendov correction of 2026-10-26): 443 certified, 65 failing.
 As in old, one statement is weaker than intended (`EllipticCurveRank.avg_rank_lt_0885`, see the
 old `RESULTS.md`); no statement is false or vacuous because of junk.
@@ -55,3 +55,10 @@ MoserWorm, FermatCatalan, Mills, Pollock and SparseRuler moved their proofs into
    `∀ f, f ≠ 0` (corrected in old's `RESULTS.md`).
 5. `grind` closes no instance obligations (`CompleteSpace ℝ`, `Module.Free ℝ ℝ²`); `wd_conds`
    misses instances of `∀`-conditions with an unused bound variable.
+
+## Tagging `Filter.Eventually` (2026-10-28)
+
+`Filter.Eventually p f` is tagged `if [∀ᶠ x in f, DefinedAt p x]`, so the obligations of a
+`∀ᶠ x in atTop, P x` concern large `x` only. The checks use `wd_eventually` and, before hand
+proofs written for the pointwise obligations, `wd_pointwise`. Certified by this:
+`oppermann_conjecture.ferreira_large_x` (`junk, benign` before: `x - 1` at `x = 0`).

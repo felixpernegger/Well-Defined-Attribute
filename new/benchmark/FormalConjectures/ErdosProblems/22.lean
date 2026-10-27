@@ -73,6 +73,8 @@ theorem erdos_22 : answer(True) ↔
 
 #well_defined_obligations erdos_22
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_erdos
   ] erdos_22
 
@@ -94,6 +96,8 @@ theorem erdos_22.variants.szemeredi_upper (ε : ℝ) (hε : 0 < ε) :
 
 #well_defined_obligations erdos_22.variants.szemeredi_upper
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_erdos
   ] erdos_22.variants.szemeredi_upper
 
@@ -113,6 +117,8 @@ theorem erdos_22.variants.bollobas_erdos_lower (ε δ : ℝ) (hε : 0 < ε) (hδ
 
 #well_defined_obligations erdos_22.variants.bollobas_erdos_lower
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_erdos
   ] erdos_22.variants.bollobas_erdos_lower
 
@@ -133,7 +139,7 @@ theorem erdos_22.variants.fox_loh_zhao :
   sorry
 
 #well_defined_obligations erdos_22.variants.fox_loh_zhao
-attribute [well_defined] erdos_22.variants.fox_loh_zhao
+attribute [well_defined by all_goals try wd_eventually] erdos_22.variants.fox_loh_zhao
 
 /--
 A sanity check for `erdos_22.variants.szemeredi_upper`: the empty graph is $K_4$-free and

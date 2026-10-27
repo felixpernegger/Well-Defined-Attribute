@@ -76,6 +76,6 @@ theorem erdos_1003.variants.eps87 :  ∀ᶠ x in atTop,
   sorry
 
 #well_defined_obligations erdos_1003.variants.eps87
-attribute [well_defined] erdos_1003.variants.eps87
+attribute [well_defined by all_goals try wd_eventually] erdos_1003.variants.eps87
 
 end Erdos1003

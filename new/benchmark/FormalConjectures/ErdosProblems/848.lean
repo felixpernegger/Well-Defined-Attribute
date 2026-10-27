@@ -96,6 +96,6 @@ theorem erdos_848.variants.asymptotic : ∀ᶠ N in Filter.atTop, Erdos848For N 
   sorry
 
 #well_defined_obligations erdos_848.variants.asymptotic
-attribute [well_defined] erdos_848.variants.asymptotic
+attribute [well_defined by all_goals try wd_eventually] erdos_848.variants.asymptotic
 
 end Erdos848

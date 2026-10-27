@@ -54,7 +54,7 @@ theorem erdos_942 : answer(sorry) ↔ ∃ c > 0, ∃ (o : ℕ → ℝ), o =o[atT
   sorry
 
 #well_defined_obligations erdos_942
-attribute [well_defined] erdos_942
+attribute [well_defined by all_goals try wd_eventually] erdos_942
 
 /--
 It is not hard to prove that $\limsup h(n) = \infty$.

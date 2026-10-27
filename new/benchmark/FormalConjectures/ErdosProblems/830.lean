@@ -70,7 +70,7 @@ theorem erdos_830.parts.ii : answer(sorry) ↔ ∃ o : ℝ → ℝ, o =o[atTop] 
   sorry
 
 #well_defined_obligations erdos_830.parts.ii
-attribute [well_defined] erdos_830.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_830.parts.ii
 
 /--
 We say that $a,b\in \mathbb{N}$ are an amicable pair if $\sigma(a)=\sigma(b)=a+b$.
@@ -93,7 +93,7 @@ theorem erdos_830.variants.pomerance : ∀ᶠ x in atTop, A x ≤ x * rexp (- Re
   sorry
 
 #well_defined_obligations erdos_830.variants.pomerance
-attribute [well_defined] erdos_830.variants.pomerance
+attribute [well_defined by all_goals try wd_eventually] erdos_830.variants.pomerance
 
 /--
 We say that $a,b\in \mathbb{N}$ are an amicable pair if $\sigma(a)=\sigma(b)=a+b$.
@@ -107,6 +107,6 @@ theorem erdos_830.variants.pomerance_stronger :
   sorry
 
 #well_defined_obligations erdos_830.variants.pomerance_stronger
-attribute [well_defined] erdos_830.variants.pomerance_stronger
+attribute [well_defined by all_goals try wd_eventually] erdos_830.variants.pomerance_stronger
 
 end Erdos830

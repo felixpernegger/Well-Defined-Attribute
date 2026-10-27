@@ -106,6 +106,6 @@ theorem lonely_runner_conjecture.variants.tao_2017 :
 -- `sSup`/`sInf` in `deltaGap` are of nonempty bounded sets (`δ ≤ 1/2`) for `n ≥ 1` (port: they
 -- are the explicit conditions of `deltaGap` now; at `n = 0` `deltaTuple` is an unbounded `sSup`).
 #well_defined_obligations lonely_runner_conjecture.variants.tao_2017
-attribute [well_defined] lonely_runner_conjecture.variants.tao_2017
+attribute [well_defined by all_goals try wd_eventually] lonely_runner_conjecture.variants.tao_2017
 
 end LonelyRunnerConjecture

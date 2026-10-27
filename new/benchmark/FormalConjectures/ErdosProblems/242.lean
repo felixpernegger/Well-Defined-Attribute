@@ -69,6 +69,6 @@ theorem erdos_242.variants.schinzel_generalization
   sorry
 
 #well_defined_obligations erdos_242.variants.schinzel_generalization
-attribute [well_defined] erdos_242.variants.schinzel_generalization
+attribute [well_defined by all_goals try wd_eventually] erdos_242.variants.schinzel_generalization
 
 end Erdos242

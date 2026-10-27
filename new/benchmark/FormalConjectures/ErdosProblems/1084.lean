@@ -112,6 +112,6 @@ theorem erdos_1084.variants.upper_lower_d3 :
   sorry
 
 #well_defined_obligations erdos_1084.variants.upper_lower_d3
-attribute [well_defined] erdos_1084.variants.upper_lower_d3
+attribute [well_defined by all_goals try wd_eventually] erdos_1084.variants.upper_lower_d3
 
 end Erdos1084

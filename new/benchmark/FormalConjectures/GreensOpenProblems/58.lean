@@ -50,6 +50,6 @@ theorem green_58 :
   sorry
 
 #well_defined_obligations green_58
-attribute [well_defined] green_58
+attribute [well_defined by all_goals try wd_eventually] green_58
 
 end Green58

@@ -60,7 +60,7 @@ theorem erdos_1085.variants.lower_d2 :
   sorry
 
 #well_defined_obligations erdos_1085.variants.lower_d2
-attribute [well_defined] erdos_1085.variants.lower_d2
+attribute [well_defined by all_goals try wd_eventually] erdos_1085.variants.lower_d2
 
 /-- Spencer, Szemerédi, and Trotter showed $f_2(n) = O(n^{4/3})$. -/
 @[category research solved, AMS 52]
@@ -123,6 +123,6 @@ theorem erdos_1085.variants.upper_lower_d5_odd (hd : 5 ≤ d) (hd_odd : Odd d) :
   sorry
 
 #well_defined_obligations erdos_1085.variants.upper_lower_d5_odd
-attribute [well_defined] erdos_1085.variants.upper_lower_d5_odd
+attribute [well_defined by all_goals try wd_eventually] erdos_1085.variants.upper_lower_d5_odd
 
 end Erdos1085

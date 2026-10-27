@@ -69,7 +69,7 @@ theorem erdos_1037 : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_1037
-attribute [well_defined] erdos_1037
+attribute [well_defined by all_goals try wd_eventually] erdos_1037
 
 /--
 Cambie, Chan, and Hunter have in the comment section given a simple construction of a graph on
@@ -86,6 +86,6 @@ theorem erdos_1037.variants.cambie_chan_hunter :
   sorry
 
 #well_defined_obligations erdos_1037.variants.cambie_chan_hunter
-attribute [well_defined] erdos_1037.variants.cambie_chan_hunter
+attribute [well_defined by all_goals try wd_eventually] erdos_1037.variants.cambie_chan_hunter
 
 end Erdos1037

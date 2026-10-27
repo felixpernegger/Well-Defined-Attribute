@@ -63,6 +63,8 @@ theorem erdos_115 : answer(True) ↔
 
 #well_defined_obligations erdos_115
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals first | wd_lt_tactics | wd_erdos
   ] erdos_115
 

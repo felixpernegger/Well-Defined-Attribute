@@ -78,6 +78,6 @@ theorem erdos_1014.variants.upper_bound :
   sorry
 
 #well_defined_obligations erdos_1014.variants.upper_bound
-attribute [well_defined] erdos_1014.variants.upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_1014.variants.upper_bound
 
 end Erdos1014

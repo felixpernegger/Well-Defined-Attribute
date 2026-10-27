@@ -26,6 +26,6 @@ theorem chen : ∀ᶠ n in atTop, ∃ a b : ℕ,
     2 * n = a + b ∧ a.Prime ∧ 1 < b ∧ b.primeFactorsList.length ≤ 2 := by sorry
 
 #well_defined_obligations chen
-attribute [well_defined] chen
+attribute [well_defined by all_goals try wd_eventually] chen
 
 end Main

@@ -76,7 +76,7 @@ theorem erdos_1190 : ∀ ε : ℝ, 0 < ε → ∀ᶠ m : ℕ in atTop,
   sorry
 
 #well_defined_obligations erdos_1190
-attribute [well_defined] erdos_1190
+attribute [well_defined by all_goals try wd_eventually] erdos_1190
 
 /--
 Erdős [Er80] seems to credit Mirsky and Newman with the result that $\epsilon_m<1$, but gives no
@@ -116,7 +116,7 @@ theorem erdos_1190.variants.lower_bound : ∀ ε : ℝ, 0 < ε → ∀ᶠ m : �
   sorry
 
 #well_defined_obligations erdos_1190.variants.lower_bound
-attribute [well_defined] erdos_1190.variants.lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_1190.variants.lower_bound
 
 /--
 The work of de la Bretèche, Ford, and Vandehey [BFV13] implies
@@ -130,6 +130,6 @@ theorem erdos_1190.variants.upper_bound : ∀ ε : ℝ, 0 < ε → ∀ᶠ m : �
   sorry
 
 #well_defined_obligations erdos_1190.variants.upper_bound
-attribute [well_defined] erdos_1190.variants.upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_1190.variants.upper_bound
 
 end Erdos1190

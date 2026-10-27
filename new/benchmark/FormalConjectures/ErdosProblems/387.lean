@@ -75,7 +75,7 @@ theorem erdos_387.variants.schinzel : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_387.variants.schinzel
-attribute [well_defined] erdos_387.variants.schinzel
+attribute [well_defined by all_goals try wd_eventually] erdos_387.variants.schinzel
 
 /-- It is easy to see that `n.choose k` has a divisor in `[n / k, n]`. -/
 @[category research solved, AMS 11]

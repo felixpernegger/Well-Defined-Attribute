@@ -54,9 +54,8 @@ theorem green_66 :
           (n : ℝ) ∈ Set.Icc (X - (1 / 10 : ℝ) * X ^ (1 / 4 : ℝ)) X := by
   sorry
 
--- junk, benign: `X ^ (1 / 4 : ℝ)` is junk for `X < 0`, invisible to `∀ᶠ X in atTop`.
 #well_defined_obligations green_66
-attribute [well_defined] green_66
+attribute [well_defined by all_goals try wd_eventually] green_66
 
 /--
 Green notes that a well-known, almost trivial argument gives an $O(X^{1/4})$ bound on the left.
@@ -70,8 +69,7 @@ theorem green_66.variants.trivial_bound :
   -- below `X - u ^ 2`.
   sorry
 
--- junk, benign: `X ^ (1 / 4 : ℝ)` is junk for `X < 0`, invisible to `∀ᶠ X in atTop`.
 #well_defined_obligations green_66.variants.trivial_bound
-attribute [well_defined] green_66.variants.trivial_bound
+attribute [well_defined by all_goals try wd_eventually] green_66.variants.trivial_bound
 
 end Green66

@@ -69,7 +69,7 @@ theorem erdos_728 :
   sorry
 
 #well_defined_obligations erdos_728
-attribute [well_defined] erdos_728
+attribute [well_defined by all_goals try wd_eventually] erdos_728
 
 -- TODO(firsching): Use Legendre's formula to test divisibility in terms of p-adic valuations.
 

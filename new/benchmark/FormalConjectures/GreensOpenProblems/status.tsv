@@ -3,10 +3,10 @@ problem	status	wd_failures	sorries	first_other_error
 12	fail	1	0	
 14	fail	7	1	
 15	pass	0	0	
-16	fail	2	0	
+16	fail	1	0	
 18	pass	0	0	
 19	sorry	0	1	
-2	fail	4	0	
+2	pass	0	0	
 21	fail	1	2	
 22	sorry	0	1	
 23	pass	0	0	
@@ -18,7 +18,7 @@ problem	status	wd_failures	sorries	first_other_error
 29	pass	0	0	
 3	pass	0	0	
 31	pass	0	0	
-32	fail	2	0	
+32	fail	1	0	
 33	pass	0	0	
 35	fail	1	0	
 36	fail	2	0	
@@ -36,7 +36,7 @@ problem	status	wd_failures	sorries	first_other_error
 49	pass	0	0	
 5	pass	0	0	
 50	pass	0	0	
-51	fail	4	0	
+51	fail	3	0	
 52	pass	0	0	
 53	pass	0	0	
 54	pass	0	0	
@@ -46,7 +46,7 @@ problem	status	wd_failures	sorries	first_other_error
 61	pass	0	0	
 62	pass	0	0	
 64	fail	1	0	
-66	fail	2	0	
+66	pass	0	0	
 7	pass	0	0	
 72	fail	1	0	
 77	fail	2	0	

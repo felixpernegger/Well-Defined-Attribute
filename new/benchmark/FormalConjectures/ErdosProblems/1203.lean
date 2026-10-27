@@ -73,6 +73,6 @@ theorem erdos_1203.variants.lower_bound :
   sorry
 
 #well_defined_obligations erdos_1203.variants.lower_bound
-attribute [well_defined] erdos_1203.variants.lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_1203.variants.lower_bound
 
 end Erdos1203

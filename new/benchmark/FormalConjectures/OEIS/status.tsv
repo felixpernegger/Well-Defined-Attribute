@@ -42,7 +42,7 @@ problem	status	wd_failures	sorries	first_other_error
 110835	fail	1	0	
 110854	fail	2	0	
 111114	fail	1	0	
-111291	fail	1	0	
+111291	pass	0	0	
 112521	fail	2	0	
 112970	fail	1	0	
 113010	pass	0	0	

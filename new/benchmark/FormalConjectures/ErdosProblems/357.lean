@@ -136,7 +136,7 @@ theorem erdos_357.variants.weisenberg : ∃ o : ℕ → ℝ, o =o[atTop] (1 : �
   sorry
 
 #well_defined_obligations erdos_357.variants.weisenberg
-attribute [well_defined] erdos_357.variants.weisenberg
+attribute [well_defined by all_goals try wd_eventually] erdos_357.variants.weisenberg
 
 /-- Suppose $A$ is an infinite set such that all finite sums of consecutive terms of $A$ are distinct.
 Then $A$ has lower density 0. -/
@@ -200,7 +200,7 @@ theorem erdos_357.variants.hegyvari : ∃ (o o' : ℕ → ℝ), o =o[atTop] (1 :
   sorry
 
 #well_defined_obligations erdos_357.variants.hegyvari
-attribute [well_defined] erdos_357.variants.hegyvari
+attribute [well_defined by all_goals try wd_eventually] erdos_357.variants.hegyvari
 
 /-- Let $h(n)$ be the maximal $k$ such that there exist integers $1 \le a_1 \leq \dotsc \leq a_k \le n$
 such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct. -/

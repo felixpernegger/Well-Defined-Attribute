@@ -114,7 +114,7 @@ theorem erdos_44.variants.empty_start : answer(sorry) ↔ ∀ᵉ (ε > (0 : ℝ)
   sorry
 
 #well_defined_obligations erdos_44.variants.empty_start
-attribute [well_defined] erdos_44.variants.empty_start
+attribute [well_defined by all_goals try wd_eventually] erdos_44.variants.empty_start
 
 /-  ## Related results and examples -/
 

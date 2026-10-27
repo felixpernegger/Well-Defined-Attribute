@@ -85,7 +85,7 @@ theorem erdos_1057.variants.upper_bound :
   sorry
 
 #well_defined_obligations erdos_1057.variants.upper_bound
-attribute [well_defined] erdos_1057.variants.upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_1057.variants.upper_bound
 
 /--
 Pomerance [Po89] gave a heuristic suggesting that this is the true order of growth, and in fact
@@ -121,7 +121,7 @@ theorem erdos_1057.variants.agp_lower_bound :
   sorry
 
 #well_defined_obligations erdos_1057.variants.agp_lower_bound
-attribute [well_defined] erdos_1057.variants.agp_lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_1057.variants.agp_lower_bound
 
 /--
 The lower bound $C(x)> x^{0.33336704}$ was proved by Harman [Ha08].
@@ -132,7 +132,7 @@ theorem erdos_1057.variants.harman_lower_bound :
   sorry
 
 #well_defined_obligations erdos_1057.variants.harman_lower_bound
-attribute [well_defined] erdos_1057.variants.harman_lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_1057.variants.harman_lower_bound
 
 /--
 This exponent was improved to $0.3389$ by Lichtman [Li22].
@@ -143,6 +143,6 @@ theorem erdos_1057.variants.lichtman_lower_bound :
   sorry
 
 #well_defined_obligations erdos_1057.variants.lichtman_lower_bound
-attribute [well_defined] erdos_1057.variants.lichtman_lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_1057.variants.lichtman_lower_bound
 
 end Erdos1057

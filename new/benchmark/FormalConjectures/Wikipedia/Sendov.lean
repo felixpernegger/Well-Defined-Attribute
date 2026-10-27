@@ -155,6 +155,8 @@ theorem sendov_conjecture.variants.eventually_true :
 -- port: proved (old: `sorry`): `IsSendov f` gives `2 ≤ natDegree f`, so `f ≠ 0` and `f'` has
 -- degree `≥ 1`, hence a root over `ℂ`.
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals
     intros
     have h := natDegree_two_le_wd _ ‹Polynomial.IsSendov _›.1

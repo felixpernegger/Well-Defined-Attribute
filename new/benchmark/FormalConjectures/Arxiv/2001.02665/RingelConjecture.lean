@@ -67,6 +67,8 @@ theorem ringel_conjecture_large :
 
 #well_defined_obligations ringel_conjecture_large
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals exact Set.toFinite _
   ] ringel_conjecture_large
 
@@ -96,6 +98,8 @@ theorem kotzig_conjecture_large :
 -- which is the intended cyclic shift ("adding `i` mod `2n + 1`").
 #well_defined_obligations kotzig_conjecture_large
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals try exact Set.toFinite _
   ] kotzig_conjecture_large
 

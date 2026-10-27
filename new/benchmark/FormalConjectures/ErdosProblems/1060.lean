@@ -50,7 +50,7 @@ theorem erdos_1060.parts.i :
       h =o[atTop] (fun n ↦ 1 / log (log n)) ∧ ∀ᶠ n in atTop, #{k ≤ n | k * σ 1 k = n} ≤ (n : ℝ) ^ h n := by sorry
 
 #well_defined_obligations erdos_1060.parts.i
-attribute [well_defined] erdos_1060.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_1060.parts.i
 
 /-- Part (ii) of Erdős Problem 1060: bound on the number of $k \le n$ with $k \sigma_1(k) = n$. -/
 @[category research open, AMS 11]

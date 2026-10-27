@@ -167,7 +167,7 @@ theorem erdos_494.variants.gordon_fraenkel_straus :
   sorry
 
 #well_defined_obligations erdos_494.variants.gordon_fraenkel_straus
-attribute [well_defined] erdos_494.variants.gordon_fraenkel_straus
+attribute [well_defined by all_goals try wd_eventually] erdos_494.variants.gordon_fraenkel_straus
 
 /--
 A version in [Er61] by Erdős is product instead of sum, which is false.

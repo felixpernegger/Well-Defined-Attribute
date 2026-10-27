@@ -119,7 +119,7 @@ theorem erdos_755 :
   sorry
 
 #well_defined_obligations erdos_755
-attribute [well_defined] erdos_755
+attribute [well_defined by all_goals try wd_eventually] erdos_755
 
 /--
 Clemen, Dumitrescu, and Liu [CDL25b] proved the stronger version where

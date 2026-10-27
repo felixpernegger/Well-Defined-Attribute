@@ -77,6 +77,8 @@ theorem erdos_146.variants.two_degenerate_counterexample :
   sorry
 
 #well_defined_obligations erdos_146.variants.two_degenerate_counterexample
-attribute [well_defined] erdos_146.variants.two_degenerate_counterexample
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_146.variants.two_degenerate_counterexample
 
 end Erdos146

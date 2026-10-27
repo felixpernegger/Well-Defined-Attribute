@@ -71,7 +71,7 @@ theorem erdos_385.parts.i : answer(sorry) ↔ ∀ᶠ n in atTop, n < F n := by
   sorry
 
 #well_defined_obligations erdos_385.parts.i
-attribute [well_defined] erdos_385.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_385.parts.i
 
 /-- Let $F(n) := \max\{m + p(m) \mid  \textrm{$m < n$ composite}\}\}$ where $p(m)$ is the least
 prime divisor of $m$. Does $F(n) - n \to \infty$ as $n\to\infty$? -/

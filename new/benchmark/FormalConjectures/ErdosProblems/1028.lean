@@ -88,7 +88,7 @@ theorem erdos_1028.variants.lower_bound :
   sorry
 
 #well_defined_obligations erdos_1028.variants.lower_bound
-attribute [well_defined] erdos_1028.variants.lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_1028.variants.lower_bound
 
 /-- Erdős [Er63d] proved
 $$\frac{n}{4}\leq H(n) \ll n^{3/2}.$$

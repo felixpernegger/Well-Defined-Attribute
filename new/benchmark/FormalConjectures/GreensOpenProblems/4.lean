@@ -73,6 +73,8 @@ theorem large_green_4 : ∀ᶠ n in .atTop,
 
 #well_defined_obligations large_green_4
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_lt_tactics
   ] large_green_4
 

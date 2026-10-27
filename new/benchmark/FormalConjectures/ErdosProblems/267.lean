@@ -68,7 +68,9 @@ theorem erdos_267.variants.generalisation_ratio_limit_to_infinity : answer(sorry
 -- junk, benign: if `n 0 = 0`, the first term `1 / fib 0` is the junk `0` (the informal sequence is
 -- positive); the other terms are meaningful and summable.
 #well_defined_obligations erdos_267.variants.generalisation_ratio_limit_to_infinity
-attribute [well_defined by all_goals try wd_eventually] erdos_267.variants.generalisation_ratio_limit_to_infinity
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_267.variants.generalisation_ratio_limit_to_infinity
 
 /--
 Good [Go74] and Bicknell and Hoggatt [BiHo76] have shown that $\sum_n \frac 1 {F_{2^n}}$ is irrational.

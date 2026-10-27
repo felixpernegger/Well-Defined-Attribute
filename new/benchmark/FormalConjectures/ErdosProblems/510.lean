@@ -57,7 +57,7 @@ theorem erdos_510 :
   sorry
 
 #well_defined_obligations erdos_510
-attribute [well_defined] erdos_510
+attribute [well_defined by all_goals try wd_eventually] erdos_510
 
 /--
 Ruzsa [Ru04] proved an upper bound of $-\exp(O(\sqrt{\log N})$.
@@ -70,7 +70,7 @@ theorem erdos_510.variants.ruzsa :
   sorry
 
 #well_defined_obligations erdos_510.variants.ruzsa
-attribute [well_defined] erdos_510.variants.ruzsa
+attribute [well_defined by all_goals try wd_eventually] erdos_510.variants.ruzsa
 
 /--
 Bedert [Be25c] proved an upper bound of $-c N^{1/7}$.
@@ -83,7 +83,7 @@ theorem erdos_510.variants.bedert :
   sorry
 
 #well_defined_obligations erdos_510.variants.bedert
-attribute [well_defined] erdos_510.variants.bedert
+attribute [well_defined by all_goals try wd_eventually] erdos_510.variants.bedert
 
 -- TODO(firsching): add the additional material
 

@@ -110,6 +110,6 @@ theorem erdos_319.variants.lb : ∃ (o : ℕ → ℝ), (o =o[atTop] (1 : ℕ →
   sorry
 
 #well_defined_obligations erdos_319.variants.lb
-attribute [well_defined] erdos_319.variants.lb
+attribute [well_defined by all_goals try wd_eventually] erdos_319.variants.lb
 
 end Erdos319

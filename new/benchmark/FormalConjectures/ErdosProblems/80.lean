@@ -98,7 +98,7 @@ theorem erdos_80 :
   sorry
 
 #well_defined_obligations erdos_80
-attribute [well_defined] erdos_80
+attribute [well_defined by all_goals try wd_eventually] erdos_80
 
 /--
 The weaker question from the same problem: is $f_c(n) \gg \log n$?

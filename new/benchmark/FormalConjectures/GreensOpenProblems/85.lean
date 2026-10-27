@@ -90,6 +90,6 @@ theorem green_85_loose :
 -- becomes trivial; `∀ᶠ α in 𝓝[>] 0` only concerns small `α`. The other obligations hold: `volume`
 -- is s-finite, `volume A ≤ volume ([0, 1]²) < ⊤`, and `α > 0` (`A` is open and nonempty).
 #well_defined_obligations green_85_loose
-attribute [well_defined] green_85_loose
+attribute [well_defined by all_goals try wd_eventually] green_85_loose
 
 end Green85

@@ -147,3 +147,36 @@ macro "wd_eventually" : tactic => `(tactic| (
          | positivity | linarith | (apply ne_of_gt; assumption)
          | (apply ne_of_gt; positivity) | (apply ne_of_gt; apply Real.rpow_pos_of_pos; assumption)
          | grind)))
+
+open Lean Meta Elab Tactic in
+/-- The goals left after opening the `∀ᶠ` goal `g` pointwise (`Filter.Eventually.of_forall`, also
+nested ones), splitting `∧` and introducing `∀`/`→` binders (syntactically, so `≠` and `¬` stay):
+variables keep their names, hypotheses are inaccessible. -/
+partial def wdOpenPointwise (g : MVarId) : MetaM (List MVarId) := g.withContext do
+  let t := (← instantiateMVars (← g.getType)).headBeta
+  if t.isAppOfArity ``Filter.Eventually 3 then
+    let n := match t.getArg! 1 with | .lam n .. => n | _ => `x
+    let [g'] ← g.apply (← mkConstWithFreshMVarLevels ``Filter.Eventually.of_forall) | return [g]
+    let (_, g') ← g'.intro n
+    return ← wdOpenPointwise g'
+  if t.isAppOfArity ``And 2 then
+    return (← (← g.apply (mkConst ``And.intro)).mapM wdOpenPointwise).flatten
+  if let .forallE n d _ _ := t then
+    let (_, g') ← if ← isProp d then g.intro1 else g.intro n
+    return ← wdOpenPointwise g'
+  return [g]
+
+open Lean Meta Elab Tactic in
+/-- Opens the `∀ᶠ` goals pointwise (see `wdOpenPointwise`), so that proofs written for the
+pointwise obligations (before `Filter.Eventually` was tagged) apply, and tries `grind` on the
+pieces, as the discharger did. Other goals are left as they are. -/
+elab "wd_pointwise" : tactic => do
+  let mut out := []
+  for g in ← getGoals do
+    let t := (← instantiateMVars (← g.getType)).headBeta
+    unless t.isAppOfArity ``Filter.Eventually 3 do out := out ++ [g]; continue
+    for g' in ← (try wdOpenPointwise g catch _ => pure [g]) do
+      setGoals [g']
+      evalTactic (← `(tactic| try grind))
+      out := out ++ (← getGoals)
+  setGoals out

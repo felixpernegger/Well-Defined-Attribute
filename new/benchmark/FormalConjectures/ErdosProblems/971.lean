@@ -57,7 +57,7 @@ theorem erdos_971 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_971
-attribute [well_defined] erdos_971
+attribute [well_defined by all_goals try wd_eventually] erdos_971
 
 /--
 Erdős [Er49c] proved that the statement in `erdos_971` holds for infinitely many values of `d`.
@@ -95,6 +95,6 @@ theorem erdos_971.variants.many_small :
   sorry
 
 #well_defined_obligations erdos_971.variants.many_small
-attribute [well_defined] erdos_971.variants.many_small
+attribute [well_defined by all_goals try wd_eventually] erdos_971.variants.many_small
 
 end Erdos971

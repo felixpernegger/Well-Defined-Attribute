@@ -197,7 +197,7 @@ theorem erdos_872.parts.ii : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_872.parts.ii
-attribute [well_defined] erdos_872.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_872.parts.ii
 
 /-- A trivial upper bound: a play can claim at most the $n - 1$ elements of $\{2, \dots, n\}$, so
 $L(n) \leq n - 1$. -/

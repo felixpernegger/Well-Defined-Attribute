@@ -95,7 +95,7 @@ theorem erdos_373.variants.of_lower_bound
   sorry
 
 #well_defined_obligations erdos_373.variants.of_lower_bound
-attribute [well_defined] erdos_373.variants.of_lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_373.variants.of_lower_bound
 
 /--
 Hickerson conjectured the largest solution the equation `n!=a_1!a_2!···a_k!`, with

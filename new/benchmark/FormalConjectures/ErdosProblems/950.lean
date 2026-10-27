@@ -110,7 +110,7 @@ theorem erdos_950.variants.weaker_pi :
   sorry
 
 #well_defined_obligations erdos_950.variants.weaker_pi
-attribute [well_defined] erdos_950.variants.weaker_pi
+attribute [well_defined by all_goals try wd_eventually] erdos_950.variants.weaker_pi
 
 /--
 He notes that if $\pi(x)< \pi(y)+O\left(\frac{x-y}{\log x}\right)$ for all $y<x-(\log x)^C$ for
@@ -125,7 +125,7 @@ theorem erdos_950.variants.weaker_pi_implies_f
   sorry
 
 #well_defined_obligations erdos_950.variants.weaker_pi_implies_f
-attribute [well_defined] erdos_950.variants.weaker_pi_implies_f
+attribute [well_defined by all_goals try wd_eventually] erdos_950.variants.weaker_pi_implies_f
 
 /--
 The study of $f(p)$ is even harder, and Erdős could not prove that

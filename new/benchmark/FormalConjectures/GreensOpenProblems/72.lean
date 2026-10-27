@@ -136,7 +136,7 @@ theorem green_72 : answer(sorry) ↔ ∀ᶠ N in Filter.atTop, ¬ NoKInLineFor 3
   sorry
 
 #well_defined_obligations green_72
-attribute [well_defined] green_72
+attribute [well_defined by all_goals try wd_eventually] green_72
 
 alias no_three_in_line := green_72
 
@@ -150,7 +150,7 @@ theorem green_72.variants.eventually : answer(sorry) ↔ ∀ᶠ N in Filter.atTo
   sorry
 
 #well_defined_obligations green_72.variants.eventually
-attribute [well_defined] green_72.variants.eventually
+attribute [well_defined by all_goals try wd_eventually] green_72.variants.eventually
 
 /-- For $N \leq 60$, this has been verified with computers. -/
 @[category research solved, AMS 5 52]

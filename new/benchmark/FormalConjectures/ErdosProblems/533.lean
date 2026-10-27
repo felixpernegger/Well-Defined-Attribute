@@ -98,7 +98,7 @@ theorem erdos_533.variants.ehsss_upper (ε : ℝ) (hε : 0 < ε) :
   sorry
 
 #well_defined_obligations erdos_533.variants.ehsss_upper
-attribute [well_defined] erdos_533.variants.ehsss_upper
+attribute [well_defined by all_goals try wd_eventually] erdos_533.variants.ehsss_upper
 
 open scoped Classical in
 /--
@@ -119,7 +119,7 @@ theorem erdos_533.variants.lrss_lower (ε δ : ℝ) (hε : 0 < ε) (hδ : 0 < δ
   sorry
 
 #well_defined_obligations erdos_533.variants.lrss_lower
-attribute [well_defined] erdos_533.variants.lrss_lower
+attribute [well_defined by all_goals try wd_eventually] erdos_533.variants.lrss_lower
 
 open scoped Classical in
 /--
@@ -159,7 +159,7 @@ theorem erdos_533.variants.delta_seven_ge_quarter (ε δ : ℝ) (hε : 0 < ε) (
   sorry
 
 #well_defined_obligations erdos_533.variants.delta_seven_ge_quarter
-attribute [well_defined] erdos_533.variants.delta_seven_ge_quarter
+attribute [well_defined by all_goals try wd_eventually] erdos_533.variants.delta_seven_ge_quarter
 
 /--
 Sanity check for the triangle-free-set condition: in the empty graph every vertex set spans

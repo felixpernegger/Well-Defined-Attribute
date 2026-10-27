@@ -176,7 +176,7 @@ theorem erdos_5.variants.hildebrand_maier_measure : ∃ c > (0 : ℝ), ∀ᶠ T 
   sorry
 
 #well_defined_obligations erdos_5.variants.hildebrand_maier_measure
-attribute [well_defined] erdos_5.variants.hildebrand_maier_measure
+attribute [well_defined by all_goals try wd_eventually] erdos_5.variants.hildebrand_maier_measure
 
 /--
 Pintz [Pi16] showed that there exists some small constant $c>0$ such that $[0,c]\subset S$.
@@ -221,7 +221,9 @@ theorem erdos_5.variants.banks_freiberg_maynard_measure : ∀ ε > (0 : ℝ), �
   sorry
 
 #well_defined_obligations erdos_5.variants.banks_freiberg_maynard_measure
-attribute [well_defined] erdos_5.variants.banks_freiberg_maynard_measure
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_5.variants.banks_freiberg_maynard_measure
 
 /--
 Merikoski [Me20] showed that at least $1/3$ of $[0,\infty)$ belongs to $S$.

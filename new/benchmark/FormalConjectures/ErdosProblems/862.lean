@@ -87,7 +87,7 @@ theorem erdos_862.parts.ii : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_862.parts.ii
-attribute [well_defined] erdos_862.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_862.parts.ii
 
 /--
 This is resolved as a consequence of results of Saxton and Thomason [SaTh15] - they prove that
@@ -103,6 +103,6 @@ theorem erdos_862.variants.lower_bound (ε : ℝ) (hε : 0 < ε) :
   sorry
 
 #well_defined_obligations erdos_862.variants.lower_bound
-attribute [well_defined] erdos_862.variants.lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_862.variants.lower_bound
 
 end Erdos862

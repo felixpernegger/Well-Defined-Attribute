@@ -110,6 +110,6 @@ theorem erdos_888.variants.semiprimes :
   sorry
 
 #well_defined_obligations erdos_888.variants.semiprimes
-attribute [well_defined] erdos_888.variants.semiprimes
+attribute [well_defined by all_goals try wd_eventually] erdos_888.variants.semiprimes
 
 end Erdos888

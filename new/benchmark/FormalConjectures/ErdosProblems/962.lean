@@ -77,7 +77,7 @@ theorem erdos_962 :
   sorry
 
 #well_defined_obligations erdos_962
-attribute [well_defined] erdos_962
+attribute [well_defined by all_goals try wd_eventually] erdos_962
 
 /--
 Tang's lower bound [Tang]:
@@ -95,7 +95,7 @@ theorem erdos_962.variants.tang_lower_bound :
   sorry
 
 #well_defined_obligations erdos_962.variants.tang_lower_bound
-attribute [well_defined] erdos_962.variants.tang_lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_962.variants.tang_lower_bound
 
 /--
 Tao's upper bound [Tao]:
@@ -111,6 +111,6 @@ theorem erdos_962.variants.tao_upper_bound :
   sorry
 
 #well_defined_obligations erdos_962.variants.tao_upper_bound
-attribute [well_defined] erdos_962.variants.tao_upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_962.variants.tao_upper_bound
 
 end Erdos962

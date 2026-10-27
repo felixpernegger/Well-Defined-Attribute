@@ -62,6 +62,8 @@ theorem andrica_conjecture.ferreira_large_n :
 
 #well_defined_obligations andrica_conjecture.ferreira_large_n
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_erdos
   ] andrica_conjecture.ferreira_large_n
 

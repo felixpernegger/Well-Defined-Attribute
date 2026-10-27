@@ -160,6 +160,6 @@ theorem erdos_377.variants.ub : ∃ c < (1 : ℝ),
   sorry
 
 #well_defined_obligations erdos_377.variants.ub
-attribute [well_defined] erdos_377.variants.ub
+attribute [well_defined by all_goals try wd_eventually] erdos_377.variants.ub
 
 end Erdos377

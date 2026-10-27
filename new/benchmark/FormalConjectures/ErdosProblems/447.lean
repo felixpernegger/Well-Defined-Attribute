@@ -80,6 +80,6 @@ theorem erdos_447.parts.ii : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_447.parts.ii
-attribute [well_defined] erdos_447.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_447.parts.ii
 
 end Erdos447

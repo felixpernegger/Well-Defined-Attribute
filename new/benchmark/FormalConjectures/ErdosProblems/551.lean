@@ -77,6 +77,6 @@ theorem erdos_551.variants.sufficiently_large :
   sorry
 
 #well_defined_obligations erdos_551.variants.sufficiently_large
-attribute [well_defined] erdos_551.variants.sufficiently_large
+attribute [well_defined by all_goals try wd_eventually] erdos_551.variants.sufficiently_large
 
 end Erdos551

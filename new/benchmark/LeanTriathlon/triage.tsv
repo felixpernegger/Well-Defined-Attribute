@@ -7,8 +7,7 @@ BauerFike	bauer_fike	pos	true	false	?	0 ≤ Complex.normSq (Λ i i - μ)
 BrascampLieb	EssRankAux	le	true	false	?	Module.rank 𝕜 E < Cardinal.aleph0
 BrascampLieb	EssentialRank	le	true	false	?	Module.rank 𝕜 E < Cardinal.aleph0
 CriticalLineTheorem	critical_line	other	false	false	?	s ≠ 1
-ErdosKacTheorem	erdos_kac	ne_zero	true	true	?	∀ x ∈ Finset.Icc 1 N, 0 < ↑x ∧ 0 < Real.log ↑x ∧ x ≠ 0 ∧ 0 ≤ Real.log (Real.log ↑x) ∧ √(Real.log (Real.log ↑x)) ≠ 0 ∧ (a ≤ normalizedOmega x → 0 < ↑x) ∧ (a ≤ normalizedOmega x → 0 < Real.log ↑x) ∧ (a 
-ErdosKacTheorem	erdos_kac	ne_zero	false	true	?	↑N ≠ 0
+ErdosKacTheorem	erdos_kac	ne_zero	true	true	?	∀ᶠ (x : ℕ) in Filter.atTop, (∀ x_1 ∈ Finset.Icc 1 x, 0 < ↑x_1 ∧ 0 < Real.log ↑x_1 ∧ x_1 ≠ 0 ∧ 0 ≤ Real.log (Real.log ↑x_1) ∧ √(Real.log (Real.log ↑x_1)) ≠ 0 ∧ (a ≤ normalizedOmega x_1 → 0 < ↑x_1) ∧ (a
 FareySequence	FareySet	ne_zero	false	false	?	∀ x ∈ Finset.range (d + 1), ↑d ≠ 0
 FareySequence	farey_riemann_abs	ne_zero	false	true	?	↑(FareyCard n) - 1 ≠ 0
 FareySequence	farey_riemann_abs	tsum	false	true	?	Summable fun i ↦ |FareyDifference n i|

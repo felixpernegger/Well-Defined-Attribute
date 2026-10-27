@@ -144,8 +144,7 @@ theorem oppermann_conjecture.ferreira_large_x : ∀ᶠ x in atTop,
     (∃ p ∈ Ioo (x^2) (x * (x + 1)), p.Prime) := by
   sorry
 
--- junk, benign: `x - 1` truncates at `x = 0`, excluded by `∀ᶠ x in atTop`.
 #well_defined_obligations oppermann_conjecture.ferreira_large_x
-attribute [well_defined] oppermann_conjecture.ferreira_large_x
+attribute [well_defined by all_goals try wd_eventually] oppermann_conjecture.ferreira_large_x
 
 end Oppermann

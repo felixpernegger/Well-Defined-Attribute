@@ -67,6 +67,6 @@ theorem erdos_1207 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_1207
-attribute [well_defined] erdos_1207
+attribute [well_defined by all_goals try wd_eventually] erdos_1207
 
 end Erdos1207

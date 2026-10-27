@@ -134,6 +134,6 @@ theorem erdos_442.variants.tao :
   sorry
 
 #well_defined_obligations erdos_442.variants.tao
-attribute [well_defined] erdos_442.variants.tao
+attribute [well_defined by all_goals try wd_eventually] erdos_442.variants.tao
 
 end Erdos442

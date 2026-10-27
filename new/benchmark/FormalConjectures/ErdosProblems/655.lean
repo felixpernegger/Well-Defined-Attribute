@@ -66,6 +66,8 @@ theorem erdos_655 :
 
 #well_defined_obligations erdos_655
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_lt_tactics
   ] erdos_655
 
@@ -85,6 +87,8 @@ theorem erdos_655.variants.general_position :
 
 #well_defined_obligations erdos_655.variants.general_position
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_lt_tactics
   ] erdos_655.variants.general_position
 

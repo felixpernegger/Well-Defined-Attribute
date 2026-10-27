@@ -50,7 +50,7 @@ theorem erdos_680.parts.i :
   sorry
 
 #well_defined_obligations erdos_680.parts.i
-attribute [well_defined] erdos_680.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_680.parts.i
 
 /--
 Can one prove this is false if we replace $k^2+1$ by $e^{(1+\epsilon)\sqrt{k}}+C_\epsilon$, for all
@@ -63,6 +63,6 @@ theorem erdos_680.parts.ii : answer(sorry) ↔ ∀ ε > 0, ∃ C > 0,
   sorry
 
 #well_defined_obligations erdos_680.parts.ii
-attribute [well_defined] erdos_680.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_680.parts.ii
 
 end Erdos680

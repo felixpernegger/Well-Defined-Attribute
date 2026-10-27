@@ -83,6 +83,6 @@ theorem conjecture :
 -- checker also asks `m ≤ 2 ^ n` for every `m`, not only for `m ∈ List.range (2 ^ n + 1)`, where it
 -- holds: the `List.filter` predicate gets no membership hypothesis (tool limitation).
 #well_defined_obligations conjecture
-attribute [well_defined] conjecture
+attribute [well_defined by all_goals try wd_eventually] conjecture
 
 end OeisA113213

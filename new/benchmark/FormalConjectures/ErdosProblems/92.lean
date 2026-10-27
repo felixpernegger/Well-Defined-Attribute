@@ -141,7 +141,7 @@ theorem erdos_92.variants.strong : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_92.variants.strong
-attribute [well_defined] erdos_92.variants.strong
+attribute [well_defined by all_goals try wd_eventually] erdos_92.variants.strong
 
 -- TODO(firsching): formalize the rest of the remarks
 

@@ -99,10 +99,8 @@ theorem conjecture : ∀ᶠ x in Filter.atTop,
     (countRefactorable x : ℝ) ≥ x / (2 * Real.log x) := by
   sorry
 
--- junk, benign: `log x` needs `0 < x`, and `x / (2 log x)` divides by `0` at `x = 1`; both only for
--- small `x`, invisible to `∀ᶠ x in atTop`.
 #well_defined_obligations conjecture
-attribute [well_defined] conjecture
+attribute [well_defined by all_goals try wd_eventually] conjecture
 
 /--
 Colton's conjecture [Co99] as stated by Zelinsky [Ze02]: for every $n$, the number of

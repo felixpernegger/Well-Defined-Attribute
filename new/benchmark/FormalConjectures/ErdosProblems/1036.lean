@@ -81,7 +81,7 @@ theorem erdos_1036 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_1036
-attribute [well_defined] erdos_1036
+attribute [well_defined by all_goals try wd_eventually] erdos_1036
 
 /--
 Alon and Hajnal [AlHa91] proved that $G$ must contain at least
@@ -97,7 +97,7 @@ theorem erdos_1036.variants.alon_hajnal :
   sorry
 
 #well_defined_obligations erdos_1036.variants.alon_hajnal
-attribute [well_defined] erdos_1036.variants.alon_hajnal
+attribute [well_defined by all_goals try wd_eventually] erdos_1036.variants.alon_hajnal
 
 /--
 Erdős and Hajnal [ErHa89b] proved that if neither $G$ nor its complement contains a balanced
@@ -112,6 +112,6 @@ theorem erdos_1036.variants.erdos_hajnal :
   sorry
 
 #well_defined_obligations erdos_1036.variants.erdos_hajnal
-attribute [well_defined] erdos_1036.variants.erdos_hajnal
+attribute [well_defined by all_goals try wd_eventually] erdos_1036.variants.erdos_hajnal
 
 end Erdos1036

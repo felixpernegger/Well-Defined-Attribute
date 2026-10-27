@@ -93,7 +93,7 @@ theorem erdos_535 : ∀ r ≥ 3, ∃ c > (0 : ℝ),
   sorry
 
 #well_defined_obligations erdos_535
-attribute [well_defined] erdos_535
+attribute [well_defined by all_goals try wd_eventually] erdos_535
 
 /--
 The first open case of Erdős Problem 535 is $r = 3$: there should exist $c > 0$ such that
@@ -106,7 +106,7 @@ theorem erdos_535.variants.first_open_case : ∃ c > (0 : ℝ),
   sorry
 
 #well_defined_obligations erdos_535.variants.first_open_case
-attribute [well_defined] erdos_535.variants.first_open_case
+attribute [well_defined by all_goals try wd_eventually] erdos_535.variants.first_open_case
 
 /-- Erdős [Er64] proved that $f_r(N) \leq N^{3/4+o(1)}$ for all $r \geq 3$. -/
 @[category research solved, AMS 5 11]
@@ -116,7 +116,7 @@ theorem erdos_535.variants.erdos_upper_bound {r : ℕ} (hr : 3 ≤ r) :
   sorry
 
 #well_defined_obligations erdos_535.variants.erdos_upper_bound
-attribute [well_defined] erdos_535.variants.erdos_upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_535.variants.erdos_upper_bound
 
 /-- Erdős [Er64] proved that $f_3(N) > N^{c/\log\log N}$ for some constant $c > 0$. -/
 @[category research solved, AMS 5 11]
@@ -126,7 +126,7 @@ theorem erdos_535.variants.lower_bound : ∃ c > (0 : ℝ),
   sorry
 
 #well_defined_obligations erdos_535.variants.lower_bound
-attribute [well_defined] erdos_535.variants.lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_535.variants.lower_bound
 
 /-- Abbott and Hanson [AbHa70] improved Erdős's upper bound to $f_r(N) \leq N^{1/2+o(1)}$
 for all $r \geq 3$. -/
@@ -137,7 +137,7 @@ theorem erdos_535.variants.abbott_hanson {r : ℕ} (hr : 3 ≤ r) :
   sorry
 
 #well_defined_obligations erdos_535.variants.abbott_hanson
-attribute [well_defined] erdos_535.variants.abbott_hanson
+attribute [well_defined by all_goals try wd_eventually] erdos_535.variants.abbott_hanson
 
 /--
 Erdős [Er73] records that Abbott pointed out the ordinary sunflower conjecture

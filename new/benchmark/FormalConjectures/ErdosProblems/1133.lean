@@ -61,7 +61,7 @@ theorem erdos_1133 :
   sorry
 
 #well_defined_obligations erdos_1133
-attribute [well_defined] erdos_1133
+attribute [well_defined by all_goals try wd_eventually] erdos_1133
 
 /--
 Erdős proved that, for any $C>0$, there exists $\epsilon>0$ such that if $n$ is sufficiently
@@ -82,6 +82,6 @@ theorem erdos_1133.variants.weaker :
   sorry
 
 #well_defined_obligations erdos_1133.variants.weaker
-attribute [well_defined] erdos_1133.variants.weaker
+attribute [well_defined by all_goals try wd_eventually] erdos_1133.variants.weaker
 
 end Erdos1133

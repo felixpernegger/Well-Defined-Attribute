@@ -106,7 +106,7 @@ NoThreeInLineProblem	pass	0	0
 NoetherProblem	pass	0	0	
 NormalityOfPi	pass	0	0	
 OddWeirdNumber	pass	0	0	
-Oppermann	fail	1	0	
+Oppermann	pass	0	0	
 PebblingNumberConjecture	sorry	0	1	
 Pell	pass	0	0	
 PerfectNumbers	pass	0	0	

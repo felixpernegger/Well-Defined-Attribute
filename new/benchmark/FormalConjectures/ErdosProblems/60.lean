@@ -56,6 +56,8 @@ theorem erdos_60 :
 
 #well_defined_obligations erdos_60
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals first | wd_lt_tactics | wd_free_bot
   ] erdos_60
 
@@ -94,6 +96,8 @@ theorem erdos_60.variants.two_copies :
 
 #well_defined_obligations erdos_60.variants.two_copies
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals first | wd_lt_tactics | wd_free_bot
   ] erdos_60.variants.two_copies
 

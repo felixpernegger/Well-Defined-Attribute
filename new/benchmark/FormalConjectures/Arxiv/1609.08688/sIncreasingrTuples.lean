@@ -294,6 +294,8 @@ theorem maximalLength_le_isBigO : ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
 
 #well_defined_obligations maximalLength_le_isBigO
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals positivity
   ] maximalLength_le_isBigO
 
@@ -361,10 +363,10 @@ theorem maximalLength_pow_eventually {n : ℕ} {e : ℝ} (hn : 1 < n) (h : F n =
     ∀ᶠ m : ℕ in Filter.atTop, (m : ℝ) ^ b ≤ F m := by
   sorry
 
--- junk, benign: `m ^ b` at `m = 0` with a possibly negative `b < e` (`0 ^ b = 0`), invisible to
--- `∀ᶠ m in atTop`.
 #well_defined_obligations maximalLength_pow_eventually
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals intro h0
   all_goals try first
     | exact absurd (by exact_mod_cast h0 : n = 0) (by omega)

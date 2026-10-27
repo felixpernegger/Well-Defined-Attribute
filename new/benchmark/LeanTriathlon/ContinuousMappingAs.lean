@@ -36,6 +36,8 @@ theorem ae_tendsto_comp_of_ae_tendsto_of_forall_continuousAt {ι : Type*} {F : F
     ∀ᵐ ω ∂P, Tendsto (fun i ↦ g (rvs i ω)) F (𝓝 (g (rv ω))) := by sorry
 
 #well_defined_obligations ae_tendsto_comp_of_ae_tendsto_of_forall_continuousAt
-attribute [well_defined by all_goals try wd_eventually] ae_tendsto_comp_of_ae_tendsto_of_forall_continuousAt
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] ae_tendsto_comp_of_ae_tendsto_of_forall_continuousAt
 
 end Main

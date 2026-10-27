@@ -43,14 +43,12 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 111114	conjecture	le	false	true	?	↑(n + 1 - 1) < (Set.ofPred Nat.Prime).encard
 111114	conjecture	other	false	true	?	(n + 1).primeCounting ∣ nth Nat.Prime (n + 1 - 1)
 111114	conjecture	ne_zero	false	true	?	(n + 1).primeCounting ≠ 0
-111291	conjecture	pos	false	true	?	0 < x
-111291	conjecture	ne_zero	false	true	?	2 * Real.log x ≠ 0
 112521	T	le	true	false	?	2 ≤ k
 112521	T	le	true	false	?	2 ≤ n
 112521	conjecture	pos	true	false	?	0 ≤ ∑ j ∈ Finset.range n, have c1 := (2 * j).choose j; have c2Top := 2 * n - (j + 2); have c2Bot := n - (j + 1); have c2 := c2Top.choose c2Bot; have termMagnitude := ↑c1 * ↑c2; if j % 2 = 0 then termM
 112970	a	other	true	false	?	2 ∣ n
 112970	a	other	true	false	?	2 ∣ n
-113213	conjecture	le	false	true	?	m ≤ 2 ^ n
+113213	conjecture	le	false	true	?	∀ᶠ (x : ℕ) in Filter.atTop, ∀ (m : ℕ), m ≤ 2 ^ x
 113213	conjecture	le	true	true	?	∀ (m : ℕ), m ≤ 2 ^ n
 113257	conjecture1	nonempty	false	false	?	{n | 2 < n ∧ Nat.Prime (a n)}.Nonempty
 113257	conjecture1	nonempty	false	false	?	{n | 2 < n ∧ Nat.Prime (a n)}.Nonempty
@@ -88,7 +86,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 153330	conjecture1	ne_zero	false	true	?	↑n ≠ 0
 153330	conjecture1	limsup	false	true	?	Filter.IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) Filter.atTop fun n ↦ ↑{i ∈ Finset.Icc 1 n | a i = some 0}.card / ↑n
 153330	conjecture1	limsup	false	true	?	Filter.IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) Filter.atTop fun n ↦ ↑{i ∈ Finset.Icc 1 n | a i = some 0}.card / ↑n
-153330	conjecture4	ne_zero	true	true	?	∀ᶠ (x : ℕ) in Filter.atTop, (∀ x_1 ∈ Finset.Icc 1 x, True) ∧ ↑{i ∈ Finset.Icc 1 x | a i = some (-m)}.card ≠ 0
+153330	conjecture4	ne_zero	true	true	?	∀ᶠ (x : ℕ) in Filter.atTop, ↑{i ∈ Finset.Icc 1 x | a i = some (-m)}.card ≠ 0
 160324	conjecture1	le	false	false	?	∀ x ∈ Finset.range (n.sqrt + 2), ∀ x ∈ Finset.range (n.sqrt + 2), ∀ x_1 ∈ Finset.range (n.sqrt + 2), ((2 ≤ 5 → 1 ≤ x → 1 ≤ x) ∧ 2 ≤ 5 ∧ 1 ≤ x ∧ 2 ∣ x * (x - 1)) ∧ (2 ≤ 6 → 1 ≤ x_1 → 1 ≤ x_1) ∧ 2 ≤ 6 ∧
 160324	conjecture2	le	true	false	?	∀ x_1 ∈ Finset.univ, 2 ≤ m + ↑x_1 + 1 ∧ 1 ≤ x x_1 ∧ 2 ∣ x x_1 * (x x_1 - 1)
 160324	conjecture3	le	true	false	?	∀ x ∈ Finset.range (n.sqrt + 2), ∀ x ∈ Finset.range (n.sqrt + 2), ∀ x_1 ∈ Finset.range (n.sqrt + 2), ((2 ≤ 5 → 1 ≤ x → 1 ≤ x) ∧ 2 ≤ 5 ∧ 1 ≤ x ∧ 2 ∣ x * (x - 1)) ∧ (2 ≤ 6 → 1 ≤ x_1 → 1 ≤ x_1) ∧ 2 ≤ 6 ∧
@@ -98,12 +96,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 160324	conjecture4	other	true	false	?	2 ∣ x2 * (x2 - 1)
 160324	conjecture4	le	true	false	?	1 ≤ x3
 160324	conjecture4	other	true	false	?	2 ∣ x3 * (x3 - 1)
-160324	conjecture5	le	true	true	?	1 ≤ x1
-160324	conjecture5	other	true	true	?	2 ∣ x1 * (x1 - 1)
-160324	conjecture5	le	true	true	?	1 ≤ x2
-160324	conjecture5	other	true	true	?	2 ∣ x2 * (x2 - 1)
-160324	conjecture5	le	true	true	?	1 ≤ x3
-160324	conjecture5	other	true	true	?	2 ∣ x3 * (x3 - 1)
+160324	conjecture5	le	true	true	?	∀ᶠ (x : ℕ) in Filter.atTop, (∀ (x1 x2 x3 : ℕ), 2 ≤ m + 1) ∧ (∀ (x1 x2 x3 : ℕ), 1 ≤ x1) ∧ (∀ (x1 x2 x3 : ℕ), 2 ∣ x1 * (x1 - 1)) ∧ (∀ (x1 x2 x3 : ℕ), 2 ≤ m + 2) ∧ (∀ (x1 x2 x3 : ℕ), 1 ≤ x2) ∧ (∀ (x1 x2 
 167918	conjecture1	nonempty	true	false	?	n ≠ 0 → {k | k > n ∧ S n ∣ S k}.Nonempty
 167918	conjecture1	le	true	false	?	1 ≤ a n
 167918	conjecture2	nonempty	true	false	?	n ≠ 0 → {k | k > n ∧ S n ∣ S k}.Nonempty

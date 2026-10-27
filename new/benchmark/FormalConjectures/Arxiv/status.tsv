@@ -5,7 +5,7 @@ problem	status	wd_failures	sorries	first_other_error
 1104.1579/CunninghamChain	fail	1	0	
 1308.0994/BoxdotConjecture	pass	0	0	
 1601.03081/UniqueCrystalComponents	pass	0	0	
-1609.08688/sIncreasingrTuples	fail	1	0	
+1609.08688/sIncreasingrTuples	pass	0	0	
 2001.02665/RingelConjecture	fail	1	0	
 2104.00502/BarkerSequence	pass	0	0	
 2107.00295/IndependentDomination	fail	2	0	

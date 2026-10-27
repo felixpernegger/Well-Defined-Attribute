@@ -53,7 +53,7 @@ theorem erdos_812.parts.i :
   sorry
 
 #well_defined_obligations erdos_812.parts.i
-attribute [well_defined] erdos_812.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_812.parts.i
 
 /--
 Is it true that $R(n+1)-R(n) \gg n^2$?

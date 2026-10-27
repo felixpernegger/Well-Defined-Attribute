@@ -101,6 +101,6 @@ theorem erdos_94.variants.regular_ngon : ∀ᶠ n : ℕ in atTop, ∀ P : Finset
   sorry
 
 #well_defined_obligations erdos_94.variants.regular_ngon
-attribute [well_defined] erdos_94.variants.regular_ngon
+attribute [well_defined by all_goals try wd_eventually] erdos_94.variants.regular_ngon
 
 end Erdos94

@@ -213,6 +213,6 @@ theorem erdos_786.parts.i.selfridge (ε : ℝ) (hε : 0 < ε ∧ ε < 1 / rexp 1
   sorry
 
 #well_defined_obligations erdos_786.parts.i.selfridge
-attribute [well_defined] erdos_786.parts.i.selfridge
+attribute [well_defined by all_goals try wd_eventually] erdos_786.parts.i.selfridge
 
 end Erdos786

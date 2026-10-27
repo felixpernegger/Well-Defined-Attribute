@@ -119,11 +119,11 @@ noncomputable def mSeq : ℕ → ℕ
 attribute [well_defined] mSeq
 
 /-- The sequence $m$ eventually grows at least geometrically with a logarithmic correction. -/
--- junk, benign: `c / log n` at `n = 0, 1` (`log 0 = log 1 = 0`, and `log` needs `0 < n`) under
--- `∀ᶠ n in atTop`, which only sees large `n`; independent of the arguments, so it is reported
--- here (old: at `problem_10_6_variant_1`).
 @[well_defined if [∀ c > (0 : ℝ), ∀ (n : ℕ), (↑(m n) : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+  by
+    all_goals try wd_eventually
+    wd_pointwise
+    all_goals try wd_conds]
 def IsGenuinelySublacunary (m : ℕ → ℕ) : Prop :=
   ∃ c > 0, ∀ᶠ (n : ℕ) in atTop, (1 + c / Real.log n) ≤ (m (n+1) : ℝ) / m n
 
@@ -150,7 +150,10 @@ lemma example_isGenuineSublacunary : IsGenuinelySublacunary mSeq := by
 /-- The sequence $m$ eventually grows at least as fast as $\exp(n^{\alpha})$, i.e., super-exponential
 growth when $\alpha > 1$, and stretched-exponential when $0 < \alpha < 1$. -/
 @[well_defined if [∀ (n : ℕ), (↑n : ℝ) = (0 : ℝ) → (0 : ℝ) ≤ α]
-  by all_goals try wd_conds]
+  by
+    all_goals try wd_eventually
+    wd_pointwise
+    all_goals try wd_conds]
 def HasIntermediateGrowth (α : ℝ) (m : ℕ → ℕ) : Prop :=
   ∀ᶠ (n : ℕ) in atTop, Real.exp ((n : ℝ) ^ α) ≤ m n
 

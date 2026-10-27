@@ -71,6 +71,8 @@ theorem erdos_1034 : answer(False) ↔
 
 #well_defined_obligations erdos_1034
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_lt_tactics
   ] erdos_1034
 
@@ -91,6 +93,8 @@ theorem erdos_1034.variants.lower_bound (ε : ℝ) (hε : 0 < ε) :
 
 #well_defined_obligations erdos_1034.variants.lower_bound
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_lt_tactics
   ] erdos_1034.variants.lower_bound
 
@@ -110,6 +114,8 @@ theorem erdos_1034.variants.upper_bound (ε : ℝ) (hε : 0 < ε) :
 
 #well_defined_obligations erdos_1034.variants.upper_bound
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_lt_tactics
   ] erdos_1034.variants.upper_bound
 
@@ -130,6 +136,8 @@ theorem erdos_1034.variants.k4_free (ε : ℝ) (hε : 0 < ε) :
 
 #well_defined_obligations erdos_1034.variants.k4_free
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_lt_tactics
   ] erdos_1034.variants.k4_free
 

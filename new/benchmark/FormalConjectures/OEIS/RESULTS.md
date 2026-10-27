@@ -5,7 +5,7 @@ The 225 files of `old/benchmark/FormalConjectures/OEIS/`, ported to the new desi
 and every local definition checked against its explicit conditions where it is declared.
 `status.tsv` is the last run, `triage.tsv` lists every unsolved obligation.
 
-**310 of the 385 checks are certified, 75 fail; 4 definitions fail their own check; every
+**311 of the 385 checks are certified, 74 fail; 4 definitions fail their own check; every
 failure is triaged.** Old: 302 certified, 83 failing. The old verdicts of the table in the old
 `RESULTS.md` are unchanged: `OeisA153330.conjecture4` is false because of junk (`JUNK, stronger
 than intended`), and `OeisA112521.conjecture`, `OeisA340737.a`, `.b` and `OeisA289411.a_symm` are
@@ -61,3 +61,10 @@ With `Filter.Tendsto` tagged `if [∀ᶠ x in l₁, DefinedAt f x]` and the chec
 obligations: `OeisA105751.conjecture`, `.variants.moll_p_mod_4_eq_1`, `OeisA120424.conjecture1`,
 `OeisA51293.tendsto_aReal_asymptotic` (all `junk, benign` before) and the definition
 `OeisA87455.SatisfiesBenford` are certified.
+
+## Tagging `Filter.Eventually` (2026-10-28)
+
+`Filter.Eventually p f` is tagged `if [∀ᶠ x in f, DefinedAt p x]`, so the obligations of a
+`∀ᶠ x in atTop, P x` concern large `x` only. The checks use `wd_eventually` and, before hand
+proofs written for the pointwise obligations, `wd_pointwise`. Certified by this:
+`OeisA111291.conjecture` (`junk, benign` before: `log x` and `x / (2 log x)` for small `x`).

@@ -113,7 +113,7 @@ theorem erdos_302.variants.lower_half (f : ℕ → ℕ) (hf : ∀ N, IsMaxNoTrip
   sorry
 
 #well_defined_obligations erdos_302.variants.lower_half
-attribute [well_defined] erdos_302.variants.lower_half
+attribute [well_defined by all_goals try wd_eventually] erdos_302.variants.lower_half
 
 /--
 Stijn Cambie has observed that
@@ -127,7 +127,7 @@ theorem erdos_302.variants.lower_five_eighths (f : ℕ → ℕ) (hf : ∀ N, IsM
   sorry
 
 #well_defined_obligations erdos_302.variants.lower_five_eighths
-attribute [well_defined] erdos_302.variants.lower_five_eighths
+attribute [well_defined by all_goals try wd_eventually] erdos_302.variants.lower_five_eighths
 
 /--
 Wouter van Doorn has proved [va25] that
@@ -140,6 +140,6 @@ theorem erdos_302.variants.upper_nine_tenths (f : ℕ → ℕ) (hf : ∀ N, IsMa
   sorry
 
 #well_defined_obligations erdos_302.variants.upper_nine_tenths
-attribute [well_defined] erdos_302.variants.upper_nine_tenths
+attribute [well_defined by all_goals try wd_eventually] erdos_302.variants.upper_nine_tenths
 
 end Erdos302

@@ -49,7 +49,7 @@ theorem erdos_238 : answer(sorry) ↔ ∀ᵉ (c₁ > 0) (c₂ > 0), ∀ᶠ (x : 
   sorry
 
 #well_defined_obligations erdos_238
-attribute [well_defined] erdos_238
+attribute [well_defined by all_goals try wd_eventually] erdos_238
 
 /--
 It is well-known that the conjecture above is true when `c₁` is sufficiently small.
@@ -61,7 +61,7 @@ theorem erdos_238.variants.small_c1 : ∀ c₂ > 0, ∀ᶠ c₁ in 𝓝[>] 0, �
   sorry
 
 #well_defined_obligations erdos_238.variants.small_c1
-attribute [well_defined] erdos_238.variants.small_c1
+attribute [well_defined by all_goals try wd_eventually] erdos_238.variants.small_c1
 
 
 end Erdos238

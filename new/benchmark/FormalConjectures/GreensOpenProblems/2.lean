@@ -69,10 +69,8 @@ theorem green_2 : answer(sorry) ↔
       (maxRestrictedSumAvoidingSubsetSize A : ℝ) ≥ (Real.log n) ^ 100 := by
   sorry
 
--- junk, benign: `Real.log n` at `n = 0` (`0 < n`), invisible to `∀ᶠ n in atTop`; there
--- `(log 0) ^ 100 = 0` would make the bound trivial anyway.
 #well_defined_obligations green_2
-attribute [well_defined] green_2
+attribute [well_defined by all_goals try wd_eventually] green_2
 
 /--
 From [Sa21] it is known that there is always such an S with $|S| \gt (\log |A|)^{1+c}$.
@@ -83,10 +81,8 @@ theorem green_2_lower_bound_sanders :
       maxRestrictedSumAvoidingSubsetSize A ≥ Real.log n ^ (1 + c) := by
   sorry
 
--- junk, benign: `Real.log n` at `n = 0` (`0 < n`), invisible to `∀ᶠ n in atTop`; the base
--- condition `0 ≤ log n` of `log n ^ (1 + c)` holds for natural `n`.
 #well_defined_obligations green_2_lower_bound_sanders
-attribute [well_defined] green_2_lower_bound_sanders
+attribute [well_defined by all_goals try wd_eventually] green_2_lower_bound_sanders
 
 /--
 From [Er65] it is known that $M(A) \le \frac{1}{3}|A| + O(1)$.
@@ -98,7 +94,7 @@ theorem green_2_upper_bound_erdos :
   sorry
 
 #well_defined_obligations green_2_upper_bound_erdos
-attribute [well_defined] green_2_upper_bound_erdos
+attribute [well_defined by all_goals try wd_eventually] green_2_upper_bound_erdos
 
 /-
 TODO(jeangud): Add additional bounds on non-negative integers from Selfridge [Er65, p187], and
@@ -114,8 +110,6 @@ theorem green_2_upper_bound_choi :
       (maxRestrictedSumAvoidingSubsetSize A : ℝ) ≤ A.card ^ (2 / 5 + o A.card) := by
   sorry
 
--- junk, benign: `A.card ^ (2 / 5 + o A.card)` at `A.card = 0` (a possibly negative exponent of
--- `0`), invisible to `∀ᶠ n in atTop`.
 #well_defined_obligations green_2_upper_bound_choi
 attribute [well_defined by all_goals try wd_eventually] green_2_upper_bound_choi
 
@@ -128,9 +122,7 @@ theorem green_2_upper_bound_ruzsa :
       (maxRestrictedSumAvoidingSubsetSize A : ℝ) < Real.exp (C * Real.sqrt (Real.log A.card)) := by
   sorry
 
--- junk, benign: `Real.log A.card` at `A.card = 0` (`0 < A.card`), invisible to `∀ᶠ n in atTop`;
--- `0 ≤ log A.card` (for `√`) holds for natural arguments.
 #well_defined_obligations green_2_upper_bound_ruzsa
-attribute [well_defined] green_2_upper_bound_ruzsa
+attribute [well_defined by all_goals try wd_eventually] green_2_upper_bound_ruzsa
 
 end Green2

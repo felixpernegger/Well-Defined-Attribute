@@ -88,7 +88,7 @@ theorem erdos_241.variants.lower_bound :
   sorry
 
 #well_defined_obligations erdos_241.variants.lower_bound
-attribute [well_defined] erdos_241.variants.lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_241.variants.lower_bound
 
 /--
 Green [Gr01] proved the upper bound $f(N) \leq ((7/2)^{1/3}+o(1))N^{1/3}$
@@ -101,7 +101,7 @@ theorem erdos_241.variants.upper_bound :
   sorry
 
 #well_defined_obligations erdos_241.variants.upper_bound
-attribute [well_defined] erdos_241.variants.upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_241.variants.upper_bound
 
 /--
 Green's argument gives $f(N) \leq ((2/\mu_2^2)^{1/3}+o(1))N^{1/3}$, where
@@ -118,7 +118,7 @@ theorem erdos_241.variants.upper_bound_white :
   sorry
 
 #well_defined_obligations erdos_241.variants.upper_bound_white
-attribute [well_defined] erdos_241.variants.upper_bound_white
+attribute [well_defined by all_goals try wd_eventually] erdos_241.variants.upper_bound_white
 
 /--
 The conjecture that the size of the set $A\subseteq \{1,\ldots,N\}$ is asymptotically $N^{1/r}$.

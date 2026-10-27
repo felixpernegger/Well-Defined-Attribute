@@ -116,7 +116,7 @@ theorem erdos_867.variants.adenwalla (ε : ℝ) (hε : 0 < ε) :
   sorry
 
 #well_defined_obligations erdos_867.variants.adenwalla
-attribute [well_defined] erdos_867.variants.adenwalla
+attribute [well_defined by all_goals try wd_eventually] erdos_867.variants.adenwalla
 
 /--
 Freud [Fr93] constructed a sequence with density $\geq 19/36$.
@@ -128,7 +128,7 @@ theorem erdos_867.variants.freud :
   sorry
 
 #well_defined_obligations erdos_867.variants.freud
-attribute [well_defined] erdos_867.variants.freud
+attribute [well_defined by all_goals try wd_eventually] erdos_867.variants.freud
 
 /--
 The current best bounds are due to Coppersmith and Phillips [CoPh96], who prove that the
@@ -156,6 +156,8 @@ theorem erdos_867.variants.coppersmith_phillips_upper_bound :
   sorry
 
 #well_defined_obligations erdos_867.variants.coppersmith_phillips_upper_bound
-attribute [well_defined] erdos_867.variants.coppersmith_phillips_upper_bound
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_867.variants.coppersmith_phillips_upper_bound
 
 end Erdos867

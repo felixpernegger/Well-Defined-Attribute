@@ -107,7 +107,7 @@ theorem erdos_770.parts.iii : answer(sorry) ↔ ∀ ε > 0, ∀ᶠ n in atTop,
 -- junk, benign: `sSup {m | m.Prime ∧ m - 1 ∣ n}` is unbounded (junk) only at `n = 0`, excluded by
 -- `∀ᶠ n in atTop`. (port: the junk of `h n` is reported at `h`.)
 #well_defined_obligations erdos_770.parts.iii
-attribute [well_defined] erdos_770.parts.iii
+attribute [well_defined by all_goals try wd_eventually] erdos_770.parts.iii
 
 /-- It is probably true that `h n = 3` for infinitely many `n`. -/
 @[category research open, AMS 11]

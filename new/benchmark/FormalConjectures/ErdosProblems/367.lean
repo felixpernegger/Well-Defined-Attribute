@@ -66,7 +66,7 @@ theorem erdos_367.parts.i : answer(sorry) ↔ ∀ k : ℕ, 1 ≤ k →
   sorry
 
 #well_defined_obligations erdos_367.parts.i
-attribute [well_defined] erdos_367.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_367.parts.i
 
 /--
 Or perhaps even $\prod_{n \leq m < n+k} B_2(m) \ll_k n^2$?

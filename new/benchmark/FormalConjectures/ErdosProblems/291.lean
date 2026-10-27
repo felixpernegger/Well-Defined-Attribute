@@ -156,7 +156,9 @@ theorem erdos_291.variants.shiu_heuristic_density_zero :
   sorry
 
 #well_defined_obligations erdos_291.variants.shiu_heuristic_density_zero
-attribute [well_defined by all_goals try wd_eventually] erdos_291.variants.shiu_heuristic_density_zero
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_291.variants.shiu_heuristic_density_zero
 
 /--
 Wu and Yan [WuYa22] have proved, conditional on $\frac{1}{\log p}$ being linearly independent

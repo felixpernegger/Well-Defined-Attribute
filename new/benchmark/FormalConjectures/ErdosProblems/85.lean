@@ -63,7 +63,10 @@ theorem erdos_85 : answer(sorry) ↔ ∀ᶠ n in atTop, f n ≤ f (n + 1) := by
   sorry
 
 #well_defined_obligations erdos_85
-attribute [well_defined by all_goals try infer_instance] erdos_85
+attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
+  all_goals try infer_instance] erdos_85
 
 -- TODO: add connection to Ramsey number, weaker version and implied bounds from additional material.
 

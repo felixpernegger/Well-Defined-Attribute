@@ -148,7 +148,9 @@ theorem erdos_470.variants.prime_gap_imp_inf_prim_weird :
   sorry
 
 #well_defined_obligations erdos_470.variants.prime_gap_imp_inf_prim_weird
-attribute [well_defined] erdos_470.variants.prime_gap_imp_inf_prim_weird
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_470.variants.prime_gap_imp_inf_prim_weird
 
 /--
 Fang [Fa22](https://arxiv.org/abs/2207.12906) has shown there are no odd weird numbers below $10^{21}$.

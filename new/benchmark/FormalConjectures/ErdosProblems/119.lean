@@ -134,6 +134,10 @@ theorem erdos_119.parts.iii :
   sorry
 
 #well_defined_obligations erdos_119.parts.iii
-attribute [well_defined by all_goals wd_lt_tactics] erdos_119.parts.iii
+attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
+  all_goals wd_lt_tactics
+  ] erdos_119.parts.iii
 
 end Erdos119

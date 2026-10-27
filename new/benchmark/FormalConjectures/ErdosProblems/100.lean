@@ -58,7 +58,7 @@ theorem erdos_100 :
   sorry
 
 #well_defined_obligations erdos_100
-attribute [well_defined] erdos_100
+attribute [well_defined by all_goals try wd_eventually] erdos_100
 
 /-- Stronger conjecture: diameter $\geq n - 1$ for sufficiently large $n$. -/
 @[category research open, AMS 52]
@@ -70,7 +70,7 @@ theorem erdos_100.variants.strong :
   sorry
 
 #well_defined_obligations erdos_100.variants.strong
-attribute [well_defined] erdos_100.variants.strong
+attribute [well_defined by all_goals try wd_eventually] erdos_100.variants.strong
 
 /-- From [Kanold]: diameter $\geq n^{3/4}$.
 TODO: find reference -/
@@ -83,7 +83,7 @@ theorem erdos_100.variants.kanold :
   sorry
 
 #well_defined_obligations erdos_100.variants.kanold
-attribute [well_defined] erdos_100.variants.kanold
+attribute [well_defined by all_goals try wd_eventually] erdos_100.variants.kanold
 
 /-- From [GuKa15]: diameter $\gg n / \log n$. -/
 @[category research solved, AMS 52]
@@ -95,7 +95,7 @@ theorem erdos_100.variants.guth_katz :
   sorry
 
 #well_defined_obligations erdos_100.variants.guth_katz
-attribute [well_defined] erdos_100.variants.guth_katz
+attribute [well_defined by all_goals try wd_eventually] erdos_100.variants.guth_katz
 
 /-- From [Piepmeyer]: 9 points with diameter $< 5$.
 TODO: find reference -/

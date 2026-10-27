@@ -154,7 +154,9 @@ theorem erdos_1048.variants.pommerenke_diam_tendsto_zero (r : ℝ) (hr : 1 < r) 
 
 #well_defined_obligations erdos_1048.variants.pommerenke_diam_tendsto_zero
 -- port: the `normSq` obligations old proved here are proved at `levelSet` now.
-attribute [well_defined] erdos_1048.variants.pommerenke_diam_tendsto_zero
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_1048.variants.pommerenke_diam_tendsto_zero
 
 /--
 On the other hand, if $0<r\leq 1$, then the answer is yes, as also shown by Pommerenke [Po61].

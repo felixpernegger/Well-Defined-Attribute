@@ -69,7 +69,10 @@ open WellDefined
 --| def Filter.Eventually.{u_1} {α : Type u_1} (p : α → Prop) (f : Filter α) : Prop
 --|   `f.Eventually p` or `∀ᶠ x in f, p x` mean that `{x | p x} ∈ f`. E.g., `∀ᶠ x in atTop, p x`
 --|   means that `p` holds true for sufficiently large `x`.
--- total
+-- Only depends on `p` eventually along `f` (`Filter.eventually_congr`): junk values outside a set
+-- of `f` (e.g. at finitely many `n` for `atTop`) cannot change the truth value.
+declare_well_defined {α : Type*} (p : α → Prop) (f : Filter α) :
+  Filter.Eventually p f if [∀ᶠ x in f, DefinedAt p x]
 
 --| def Filter.Frequently.{u_1} {α : Type u_1} (p : α → Prop) (f : Filter α) : Prop
 --|   `f.Frequently p` or `∃ᶠ x in f, p x` mean that `{x | ¬p x} ∉ f`. E.g., `∃ᶠ x in atTop, p x`

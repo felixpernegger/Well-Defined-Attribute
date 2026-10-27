@@ -165,6 +165,8 @@ theorem erdos_955.variants.pollack_pomerance_thompson_bound :
   sorry
 
 #well_defined_obligations erdos_955.variants.pollack_pomerance_thompson_bound
-attribute [well_defined by all_goals try wd_eventually] erdos_955.variants.pollack_pomerance_thompson_bound
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_955.variants.pollack_pomerance_thompson_bound
 
 end Erdos955

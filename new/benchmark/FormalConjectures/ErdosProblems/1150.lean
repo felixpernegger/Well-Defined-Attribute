@@ -53,7 +53,7 @@ theorem erdos_1150 :
 -- hypothesis `∀ i ≤ P.natDegree, P.coeff i = ±1` at `i = 0`. `BddAbove` of `‖P z‖` on the circle
 -- holds (compact).
 #well_defined_obligations erdos_1150
-attribute [well_defined] erdos_1150
+attribute [well_defined by all_goals try wd_eventually] erdos_1150
 
 /--
 The trivial lower bound from Parseval's identity: for any polynomial $P$ of degree $n$ with

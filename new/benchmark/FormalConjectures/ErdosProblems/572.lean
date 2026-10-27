@@ -58,7 +58,7 @@ theorem erdos_572 (k : ℕ) (hk : 3 ≤ k) :
   sorry
 
 #well_defined_obligations erdos_572
-attribute [well_defined] erdos_572
+attribute [well_defined by all_goals try wd_eventually] erdos_572
 
 -- TODO: Add variants of the problem.
 

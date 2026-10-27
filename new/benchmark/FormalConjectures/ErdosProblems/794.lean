@@ -148,6 +148,6 @@ theorem erdos_794.variants.frankl_furedi (ε : ℝ) (hε : 0 < ε) :
   sorry
 
 #well_defined_obligations erdos_794.variants.frankl_furedi
-attribute [well_defined] erdos_794.variants.frankl_furedi
+attribute [well_defined by all_goals try wd_eventually] erdos_794.variants.frankl_furedi
 
 end Erdos794

@@ -93,7 +93,7 @@ theorem erdos_961 : answer(sorry) ↔ ∃ C : ℕ, ∀ᶠ k : ℕ in atTop, f k 
   sorry
 
 #well_defined_obligations erdos_961
-attribute [well_defined] erdos_961
+attribute [well_defined by all_goals try wd_eventually] erdos_961
 
 /--
 Erdos [Er55d] proved $f(k) < 3 \frac{k}{\log k}$ for sufficiently large $k$.
@@ -104,7 +104,7 @@ theorem erdos_961.variants.erdos_upper_bound :
   sorry
 
 #well_defined_obligations erdos_961.variants.erdos_upper_bound
-attribute [well_defined] erdos_961.variants.erdos_upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_961.variants.erdos_upper_bound
 
 /--
 Jutila [Ju74], and Ramachandra--Shorey [RaSh73] proved a stronger upper bound

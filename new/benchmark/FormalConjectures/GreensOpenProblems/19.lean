@@ -70,7 +70,10 @@ end GroupDefs
 True if the given exponent satisfies Green's conditions [Gr26].
 -/
 @[well_defined if [∀ K > (0 : ℝ), ∀ (α : ℝ), (0 : ℝ) < α → α < (1 : ℝ) → ∀ (n : ℕ) (A : Finset (𝔽₂ n × 𝔽₂ n)), (↑(#A) : ℝ) ≥ α * HPow.hPow (α := ℝ) (↑(Fintype.card (𝔽₂ n)) : ℝ) (2 : ℕ) → ∀ (d : 𝔽₂ n), d ≠ (0 : 𝔽₂ n) → α = (0 : ℝ) → (0 : ℝ) ≤ c]
-  by all_goals try wd_conds]
+  by
+    all_goals try wd_eventually
+    wd_pointwise
+    all_goals try wd_conds]
 def ValidExponent (c : ℝ) : Prop :=
   ∃ K > 0,
     ∀ α, 0 < α → α < 1 →

@@ -76,7 +76,7 @@ theorem erdos_202 : ∃ o : ℕ → ℝ, o =o[atTop] (1 : ℕ → ℝ) ∧
   sorry
 
 #well_defined_obligations erdos_202
-attribute [well_defined] erdos_202
+attribute [well_defined by all_goals try wd_eventually] erdos_202
 
 /--
 Erdős and Stein conjectured that $f(N)=o(N)$, which was proved by Erdős and Szemerédi [ErSz68].

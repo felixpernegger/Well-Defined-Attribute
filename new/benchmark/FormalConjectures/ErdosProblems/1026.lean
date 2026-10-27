@@ -68,9 +68,7 @@ The source reduces to positive sequences. With signed sequences the condition is
 error term: for $\varepsilon > |c|$ and $x_i = -i$ the right-hand side is positive while every
 subsequence sum is nonpositive, so no constant would be admissible.
 -/
--- junk, benign: `(c - ε) / √n` is junk only at `n = 0`, inside `∀ᶠ n in atTop` (old: at
--- `erdos_1026`, `erdos_1026.variants.upper_bound` and `erdos_1026.variants.lower_bound`).
-@[well_defined]
+@[well_defined by all_goals try wd_eventually]
 def admissibleConstants : Set ℝ :=
   {c : ℝ | ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∀ x : Fin n → ℝ, Function.Injective x →
     (∀ i, 0 < x i) →
@@ -151,7 +149,7 @@ theorem erdos_1026.variants.hanani (ε : ℝ) (hε : 0 < ε) :
   sorry
 
 #well_defined_obligations erdos_1026.variants.hanani
-attribute [well_defined] erdos_1026.variants.hanani
+attribute [well_defined by all_goals try wd_eventually] erdos_1026.variants.hanani
 
 /--
 Cambie makes the stronger conjecture that if $x_1,\ldots,x_{k^2}$ are distinct positive real

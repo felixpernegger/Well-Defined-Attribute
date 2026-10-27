@@ -56,7 +56,7 @@ theorem erdos_42 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_42
-attribute [well_defined] erdos_42
+attribute [well_defined by all_goals try wd_eventually] erdos_42
 
 /--
 A variant asking for explicit bounds on how large N needs to be in terms of M.

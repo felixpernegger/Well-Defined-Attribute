@@ -74,7 +74,7 @@ theorem erdos_951 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_951
-attribute [well_defined] erdos_951
+attribute [well_defined by all_goals try wd_eventually] erdos_951
 
 /-- Beurling conjectured that if `1 < a 0 < a 1 < ⋯` has property `Erdos951Prop` and the number
 of reals in $[1, x]$ of the form $\prod_i a_i^{k_i}$ is $x + o(\log x)$, then `a` must be the

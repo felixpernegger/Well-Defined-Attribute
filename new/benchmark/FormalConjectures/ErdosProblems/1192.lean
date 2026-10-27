@@ -113,7 +113,7 @@ theorem erdos_1192 :
   sorry
 
 #well_defined_obligations erdos_1192
-attribute [well_defined] erdos_1192
+attribute [well_defined by all_goals try wd_eventually] erdos_1192
 
 open scoped Classical in
 /--
@@ -144,6 +144,6 @@ theorem erdos_1192.variants.ruzsa :
   sorry
 
 #well_defined_obligations erdos_1192.variants.ruzsa
-attribute [well_defined] erdos_1192.variants.ruzsa
+attribute [well_defined by all_goals try wd_eventually] erdos_1192.variants.ruzsa
 
 end Erdos1192

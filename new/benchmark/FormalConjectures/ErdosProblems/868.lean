@@ -80,7 +80,7 @@ theorem erdos_868.parts.ii :
   sorry
 
 #well_defined_obligations erdos_868.parts.ii
-attribute [well_defined] erdos_868.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_868.parts.ii
 
 /-- Erdős and Nathanson proved that this is true if $f(n) > (\log \frac{4}{3})^{-1} \log n$ for
 all large $n$. -/
@@ -92,7 +92,7 @@ theorem erdos_868.variants.fixed_ε :
   sorry
 
 #well_defined_obligations erdos_868.variants.fixed_ε
-attribute [well_defined] erdos_868.variants.fixed_ε
+attribute [well_defined by all_goals try wd_eventually] erdos_868.variants.fixed_ε
 
 /-- Härtter and Nathanson proved that there exist additive bases which do not contain
 any minimal additive bases. -/

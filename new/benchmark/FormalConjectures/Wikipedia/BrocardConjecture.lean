@@ -68,6 +68,8 @@ theorem brocard_conjecture.ferreira_large_n : ∀ᶠ n in atTop,
 
 #well_defined_obligations brocard_conjecture.ferreira_large_n
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_erdos
   ] brocard_conjecture.ferreira_large_n
 

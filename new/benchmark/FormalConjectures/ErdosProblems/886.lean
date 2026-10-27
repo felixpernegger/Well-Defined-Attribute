@@ -66,7 +66,7 @@ theorem erdos_886 :
   sorry
 
 #well_defined_obligations erdos_886
-attribute [well_defined] erdos_886
+attribute [well_defined by all_goals try wd_eventually] erdos_886
 
 /--
 Erdős and Rosenfeld [ErRo97] proved that there are infinitely many $n$ such that there are
@@ -95,6 +95,6 @@ theorem erdos_886.variants.rosenfeld_bound :
   sorry
 
 #well_defined_obligations erdos_886.variants.rosenfeld_bound
-attribute [well_defined] erdos_886.variants.rosenfeld_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_886.variants.rosenfeld_bound
 
 end Erdos886

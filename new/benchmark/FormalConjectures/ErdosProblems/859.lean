@@ -58,7 +58,7 @@ theorem erdos_859.variants.erdos_upper_lower_bounds : ∃ᵉ (c₃ > (0 : ℝ)) 
   sorry
 
 #well_defined_obligations erdos_859.variants.erdos_upper_lower_bounds
-attribute [well_defined] erdos_859.variants.erdos_upper_lower_bounds
+attribute [well_defined by all_goals try wd_eventually] erdos_859.variants.erdos_upper_lower_bounds
 
 
 /-

@@ -63,7 +63,7 @@ theorem erdos_1104.variants.lower :
   sorry
 
 #well_defined_obligations erdos_1104.variants.lower
-attribute [well_defined] erdos_1104.variants.lower
+attribute [well_defined by all_goals try wd_eventually] erdos_1104.variants.lower
 
 /--
 Upper bound (Davies–Illingworth 2022).
@@ -81,6 +81,6 @@ theorem erdos_1104.variants.upper :
   sorry
 
 #well_defined_obligations erdos_1104.variants.upper
-attribute [well_defined] erdos_1104.variants.upper
+attribute [well_defined by all_goals try wd_eventually] erdos_1104.variants.upper
 
 end Erdos1104

@@ -129,7 +129,9 @@ theorem erdos_448.variants.hall_tenenbaum_upper_bound :
   sorry
 
 #well_defined_obligations erdos_448.variants.hall_tenenbaum_upper_bound
-attribute [well_defined by all_goals try wd_eventually] erdos_448.variants.hall_tenenbaum_upper_bound
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_448.variants.hall_tenenbaum_upper_bound
 
 /--
 Hall and Tenenbaum [HaTe88] further prove that $\tau^+(n)/\tau(n)$ has a distribution function:
@@ -145,7 +147,9 @@ theorem erdos_448.variants.hall_tenenbaum_distribution :
   sorry
 
 #well_defined_obligations erdos_448.variants.hall_tenenbaum_distribution
-attribute [well_defined by all_goals try wd_eventually] erdos_448.variants.hall_tenenbaum_distribution
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_448.variants.hall_tenenbaum_distribution
 
 /--
 Erdős and Graham asked whether there is a good inequality for $\sum_{n \le x} \tau^+(n)$. This was

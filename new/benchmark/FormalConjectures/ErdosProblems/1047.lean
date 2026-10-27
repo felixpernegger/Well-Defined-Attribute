@@ -109,7 +109,7 @@ theorem erdos_1047.variants.pommerenke :
 
 -- junk, benign: `1 / k` at `k = 0`, excluded by `∀ᶠ k in atTop`.
 #well_defined_obligations erdos_1047.variants.pommerenke
-attribute [well_defined] erdos_1047.variants.pommerenke
+attribute [well_defined by all_goals try wd_eventually] erdos_1047.variants.pommerenke
 
 /--
 Goodman [Go66] proved that one of the three components of

@@ -86,7 +86,7 @@ theorem green_51.lower :
   sorry
 
 #well_defined_obligations green_51.lower
-attribute [well_defined] green_51.lower
+attribute [well_defined by all_goals try wd_eventually] green_51.lower
 
 /-- It is known that $A + A$ need not contain a coset of dimension $n - \sqrt{n}$ [Gr13]. -/
 @[category research solved, AMS 5 11]
@@ -95,7 +95,7 @@ theorem green_51.upper :
   sorry
 
 #well_defined_obligations green_51.upper
-attribute [well_defined] green_51.upper
+attribute [well_defined by all_goals try wd_eventually] green_51.upper
 
 /--
 Suppose that $A \subset \mathbb{F}_2^n$ has density $\alpha > 1/2 - C/\sqrt{n}$.
@@ -109,10 +109,8 @@ theorem green_51.one_half :
           n ≤ guaranteedMaxCosetDim n α + c := by
   sorry
 
--- junk, benign: `k / √n` divides by `√0 = 0` at `n = 0`, invisible to `∀ᶠ n in atTop`;
--- `guaranteedMaxCosetDim n α` is well defined since `α ≤ 1`.
 #well_defined_obligations green_51.one_half
-attribute [well_defined] green_51.one_half
+attribute [well_defined by all_goals try wd_eventually] green_51.one_half
 
 /--
 The largest length of an arithmetic progression guaranteed to be contained in $A+A$
@@ -141,7 +139,7 @@ theorem green_51.lower_ap :
 -- `α N ≤ N` elements; the APs in the finite `A + A` include `∅` and have length `≤ #(A + A)`), and
 -- `0 ≤ log N`.
 #well_defined_obligations green_51.lower_ap
-attribute [well_defined] green_51.lower_ap
+attribute [well_defined by all_goals try wd_eventually] green_51.lower_ap
 
 /--
 It is known that $A + A$ need not contain an arithmetic progression of length
@@ -159,6 +157,6 @@ theorem green_51.upper_ap :
 -- `α N ≤ N` elements; the APs in the finite `A + A` include `∅` and have length `≤ #(A + A)`), and
 -- `0 ≤ log N`.
 #well_defined_obligations green_51.upper_ap
-attribute [well_defined] green_51.upper_ap
+attribute [well_defined by all_goals try wd_eventually] green_51.upper_ap
 
 end Green51

@@ -52,17 +52,20 @@ $$1=\frac{1}{n_1}+\cdots+\frac{1}{n_k}$$ and $$m=p(n_1)+\cdots+p(n_k)$$?
 -- port: dropped the dumped conditions after the first (`Fin` numerals need `k + 1 > 1`, and
 -- `n i ≠ 0` for `i ≥ 1` from `n 0 = 0` and `StrictMono n`): true, proved below.
 @[well_defined if [(∀ (n : ℤ), ∃ (z : ℤ), eval (↑n : ℚ) p = (↑z : ℚ)) → p ≠ (0 : ℚ[X])]
-  by all_goals try first
-    | wd_conds
-    | omega
-    | (intro x hx
-       have h1 : (0 : Fin (k + 1)) < x := by
-         have := (Finset.mem_Icc.1 hx).1
-         rw [Fin.le_def, Fin.val_one', Nat.mod_eq_of_lt (by omega)] at this
-         exact Fin.lt_def.2 (by rw [Fin.val_zero]; omega)
-       have := ‹StrictMono n› h1
-       rw [← ‹0 = n 0›] at this
-       exact_mod_cast this.ne')]
+  by
+    all_goals try wd_eventually
+    wd_pointwise
+    all_goals try first
+       | wd_conds
+       | omega
+       | (rename_i hx
+          have h1 : (0 : Fin (k + 1)) < x := by
+            have := (Finset.mem_Icc.1 hx).1
+            rw [Fin.le_def, Fin.val_one', Nat.mod_eq_of_lt (by omega)] at this
+            exact Fin.lt_def.2 (by rw [Fin.val_zero]; omega)
+          have := ‹StrictMono n› h1
+          rw [← ‹0 = n 0›] at this
+          exact_mod_cast this.ne')]
 def Condition (p : ℚ[X]) : Prop :=
   (∀ n : ℤ, ∃ z : ℤ, p.eval (n : ℚ) = z) → p.leadingCoeff > 0 →
   ¬ (∃ d : ℤ, d ≥ 2 ∧ ∀ n : ℤ, n ≥ 1 → ∃ z : ℤ, p.eval (n : ℚ) = d * z) →
@@ -129,7 +132,7 @@ theorem erdos_283.variants.graham_alpha :
   sorry
 
 #well_defined_obligations erdos_283.variants.graham_alpha
-attribute [well_defined] erdos_283.variants.graham_alpha
+attribute [well_defined by all_goals try wd_eventually] erdos_283.variants.graham_alpha
 
 /--
 Cassels [Ca60] has proved that these conditions on the polynomial imply every sufficiently large
@@ -162,7 +165,7 @@ theorem erdos_283.variants.burr :
   sorry
 
 #well_defined_obligations erdos_283.variants.burr
-attribute [well_defined] erdos_283.variants.burr
+attribute [well_defined by all_goals try wd_eventually] erdos_283.variants.burr
 
 /--
 Alekseyev [Al19] has proved this when $p(x)=x^2$, for all $m>8542$.

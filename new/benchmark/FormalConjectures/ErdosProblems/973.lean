@@ -88,6 +88,8 @@ theorem erdos_973.variants.luo_yang_zhu (lam : ℝ) (hlam : 0 < lam) :
 
 #well_defined_obligations erdos_973.variants.luo_yang_zhu
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_lt_tactics
   ] erdos_973.variants.luo_yang_zhu
 
@@ -128,6 +130,8 @@ theorem erdos_973.variants.m2_bounds :
 
 #well_defined_obligations erdos_973.variants.m2_bounds
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_lt_tactics
   ] erdos_973.variants.m2_bounds
 
@@ -148,6 +152,8 @@ theorem erdos_973.variants.tang :
 
 #well_defined_obligations erdos_973.variants.tang
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals first | wd_arith | wd_lt_tactics
   ] erdos_973.variants.tang
 

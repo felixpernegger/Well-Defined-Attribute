@@ -6,7 +6,7 @@ recursive local definitions `S`, `firstKindTerm`, `secondKindTerm`, `t`, `Formul
 old), and 73 local definitions checked against their explicit conditions where they are declared.
 `status.tsv` is the last run.
 
-**71 of the 89 statements are certified (2 through a `sorry`), 18 fail; no definition fails its
+**72 of the 89 statements are certified (2 through a `sorry`), 17 fail; no definition fails its
 own check; every failure is triaged.** Old: 71 certified, 18 failing. No statement is false,
 vacuous or weaker than intended because of junk; `TanArctanSum.x_succ` still depends on
 `A n ≠ 0` (`A_ne_zero`, sorried: Cilleruelo 2008), as in old.
@@ -59,3 +59,10 @@ certified by the discharger alone).
    as in old: `exact_mod_cast`.
 3. Lemmas a definition's check needs must precede the definition (old proved the
    `well_defined_iff` after them).
+
+## Tagging `Filter.Eventually` (2026-10-28)
+
+`Filter.Eventually p f` is tagged `if [∀ᶠ x in f, DefinedAt p x]`, so the obligations of a
+`∀ᶠ x in atTop, P x` concern large `x` only. The checks use `wd_eventually` and, before hand
+proofs written for the pointwise obligations, `wd_pointwise`. Certified by this:
+`sIncreasingrTuples.maximalLength_pow_eventually` (`junk, benign` before: `m ^ b` at `m = 0`).

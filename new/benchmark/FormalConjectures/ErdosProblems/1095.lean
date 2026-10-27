@@ -90,7 +90,7 @@ theorem erdos_1095.variants.lower_conjecture : ∃ c > 0, ∀ᶠ k in atTop, g k
   sorry
 
 #well_defined_obligations erdos_1095.variants.lower_conjecture
-attribute [well_defined] erdos_1095.variants.lower_conjecture
+attribute [well_defined by all_goals try wd_eventually] erdos_1095.variants.lower_conjecture
 
 /--
 Sorenson, Sorenson, and Webster [SSWE20] give heuristic evidence that $\log g(k) \asymp \frac{k}{\log k}$.

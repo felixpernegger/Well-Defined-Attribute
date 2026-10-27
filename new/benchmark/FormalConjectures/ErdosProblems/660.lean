@@ -70,7 +70,7 @@ theorem erdos_660 :
   sorry
 
 #well_defined_obligations erdos_660
-attribute [well_defined] erdos_660
+attribute [well_defined by all_goals try wd_eventually] erdos_660
 
 /--
 For the similar problem in $\mathbb{R}^2$ there are always at least $n/2$ distances, as proved by

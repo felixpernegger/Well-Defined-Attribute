@@ -5,7 +5,7 @@ The 55 files of `old/benchmark/FormalConjectures/GreensOpenProblems/`, ported to
 explicit conditions where it is declared. `status.tsv` is the last run, `triage.tsv` lists every
 unsolved obligation.
 
-**167 of the 218 statements are certified, 51 fail; 3 definitions fail their own check; every
+**176 of the 218 statements are certified, 42 fail; 3 definitions fail their own check; every
 failure is triaged.** Old: 156 certified, 62 failing. No statement is false, vacuous or weaker
 than intended because of junk (as in old).
 
@@ -55,3 +55,13 @@ proved, only `BddAbove` is sorried).
 4. **Generated conditions**: dummy binders and trivial conditions from the dump cause
    unused-variable warnings; `wd_conds` does not split a conjunctive condition
    (`well_defined% (baseΦ G)`), nor instantiate a `∀` whose variable is unused.
+
+## Tagging `Filter.Eventually` (2026-10-28)
+
+`Filter.Eventually p f` is tagged `if [∀ᶠ x in f, DefinedAt p x]`, so the obligations of a
+`∀ᶠ x in atTop, P x` concern large `x` only. The checks use `wd_eventually` and, before hand
+proofs written for the pointwise obligations, `wd_pointwise`. Certified by this (all `junk, benign`
+before, junk at small arguments under `∀ᶠ`): `zhao_question` (16), `green_2`,
+`green_2_lower_bound_sanders`, `green_2_upper_bound_choi`, `green_2_upper_bound_ruzsa`,
+`green_32.variants.dirichlet_regime`, `green_51.one_half`, `green_66`,
+`green_66.variants.trivial_bound`.

@@ -95,7 +95,7 @@ theorem erdos_416.variants.Erdos : ∃ f : ℝ → ℝ, f =o[atTop] (1 : ℝ →
   sorry
 
 #well_defined_obligations erdos_416.variants.Erdos
-attribute [well_defined] erdos_416.variants.Erdos
+attribute [well_defined by all_goals try wd_eventually] erdos_416.variants.Erdos
 
 -- TODO: define the constant from the paper, 0.8178146... here and add it in the statement
 -- ported: (linter not vendored) set_option linter.style.category_answer false in
@@ -111,10 +111,8 @@ theorem erdos_416.variants.Maier_Pomerance :
       ∀ᶠ x in Filter.atTop, (V x : ℝ) = x / x.log * (rexp <| (C + f x) * x.log.log.log ^ 2) := by
   sorry
 
--- junk, benign: `V x` (`⌊x⌋₊`), `x / log x` and `log (log (log x))` are junk only for small `x`
--- (`x < e ^ e`), inside `∀ᶠ x in atTop`.
 #well_defined_obligations erdos_416.variants.Maier_Pomerance
-attribute [well_defined] erdos_416.variants.Maier_Pomerance
+attribute [well_defined by all_goals try wd_eventually] erdos_416.variants.Maier_Pomerance
 
 -- TODO: add the constants `C₁, C₂, C₃` from the paper here
 -- ported: (linter not vendored) set_option linter.style.category_answer false in

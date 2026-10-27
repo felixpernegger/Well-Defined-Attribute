@@ -74,7 +74,7 @@ theorem erdos_921 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_921
-attribute [well_defined] erdos_921
+attribute [well_defined by all_goals try wd_eventually] erdos_921
 
 -- TODO: Add variants of the problem.
 

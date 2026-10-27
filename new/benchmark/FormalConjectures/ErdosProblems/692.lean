@@ -118,7 +118,7 @@ theorem erdos_692.variants.erdos_upper_bound :
   sorry
 
 #well_defined_obligations erdos_692.variants.erdos_upper_bound
-attribute [well_defined] erdos_692.variants.erdos_upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_692.variants.erdos_upper_bound
 
 /--
 Cambie has calculated that unimodularity fails even for $n=2$ and $n=3$. For example,
@@ -148,6 +148,8 @@ theorem erdos_692.variants.cambie_local_maxima (k : ℕ) :
 
 #well_defined_obligations erdos_692.variants.cambie_local_maxima
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_lt_tactics
   ] erdos_692.variants.cambie_local_maxima
 
