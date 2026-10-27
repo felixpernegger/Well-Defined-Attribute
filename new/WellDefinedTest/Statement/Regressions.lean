@@ -516,3 +516,33 @@ info: well-definedness obligations of 'closedDiv':
 #well_defined_obligations closedDiv
 
 end
+
+/-! ## A condition delegating to `DefinedAt` is not checked again
+
+The condition of a consumer may use the consumer itself (`Filter.Eventually p l` needs
+`∀ᶠ x in l, DefinedAt p x`); checking it again at a use never ended ("depends on itself"). A
+delegation whose `DefinedAt`s all become `True` is no obligation. -/
+
+section
+
+/-- A consumer like `Filter.Eventually`, whose condition uses itself. -/
+def AllOf (s : List Nat) (p : Nat → Prop) : Prop := ∀ x ∈ s, p x
+
+declare_well_defined (s : List Nat) (p : Nat → Prop) : AllOf s p if [AllOf s fun x => DefinedAt p x]
+
+theorem allOfDiv : AllOf [1, 2] fun x => 2 / x ≤ 2 := fun x _ => Nat.div_le_self 2 x
+
+/--
+info: well-definedness obligations of 'allOfDiv':
+  ✗ AllOf [1, 2] fun x ↦ x ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations allOfDiv
+
+theorem allOfTotal : AllOf [1, 2] fun x => x ≤ x := fun x _ => Nat.le_refl x
+
+/-- info: 'allOfTotal' has no well-definedness obligations -/
+#guard_msgs in
+#well_defined_obligations allOfTotal
+
+end

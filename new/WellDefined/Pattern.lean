@@ -44,7 +44,9 @@ argument* `f` is well defined at `x`, e.g.
 declare_well_defined {f : ℂ → ℂ} {s : ℂ} : DifferentiableAt ℂ f s if [∀ᶠ y in nhds s, DefinedAt f y]
 ```
 When checking a statement, it is replaced by the well-definedness conditions of `f x`, and the
-argument `f` is not required to be well defined everywhere. Outside of conditions it is just
+argument `f` is not required to be well defined everywhere. A condition built only from
+`DefinedAt`s (under binders, `∧` and operations like `∀ᶠ`) must hold when they all hold: it is
+dropped when `f` is well defined everywhere it mentions. Outside of conditions it is just
 `True` (irreducible, so that a discharger cannot prove it by unfolding). A function
 *parameter* `f` of a definition may be constrained by `DefinedAt f x` in the definition's own
 conditions; its value is then checked to apply `f` only where `DefinedAt f x` holds. -/

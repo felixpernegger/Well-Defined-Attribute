@@ -23,6 +23,11 @@ operator or the well-formedness checks of Dafny/PVS. The local context grows fro
   `riemannZeta` or `safeDiv 10`) is eta-expanded, i.e. it has to be well defined everywhere,
   unless the conditions constrain it with `DefinedAt f x` (e.g. `DifferentiableAt ℂ f s` only
   needs `∀ᶠ y in 𝓝 s, DefinedAt f y`); `DefinedAt f x` is replaced by the conditions of `f x`.
+  The conditions are checked to be well defined in turn, except those that use the function
+  arguments only through `DefinedAt` (well defined by construction; checking them could also
+  never end, e.g. for `∀ᶠ x in l, DefinedAt p x` as the condition of `Filter.Eventually`). A
+  condition built only from `DefinedAt`s (see `isDelegation`) all of which become `True` is
+  dropped: such conditions must hold when the functions are well defined everywhere.
 * `f a …` for a function parameter `f` of the checked declaration that its conditions constrain
   with `DefinedAt f x`: the obligation `DefinedAt f a`.
 * `(f ∘ g) x`: checked as `f (g x)`.
@@ -221,6 +226,36 @@ partial def definedAtFns (e : Expr) (acc : Array Expr := #[]) : Array Expr :=
   | .mdata _ b | .proj _ _ b => definedAtFns b acc
   | _ => acc
 
+/-- Whether `e` occurs in `c` outside of the functions of its `DefinedAt f x` atoms. -/
+partial def occursOutsideDefinedAt (e c : Expr) : Bool :=
+  if c == e then true else
+  if c.isAppOfArity ``DefinedAt 4 then occursOutsideDefinedAt e (c.getArg! 3) else
+  match c with
+  | .app f a => occursOutsideDefinedAt e f || occursOutsideDefinedAt e a
+  | .lam _ t b _ | .forallE _ t b _ => occursOutsideDefinedAt e t || occursOutsideDefinedAt e b
+  | .letE _ t v b _ =>
+    occursOutsideDefinedAt e t || occursOutsideDefinedAt e v || occursOutsideDefinedAt e b
+  | .mdata _ b | .proj _ _ b => occursOutsideDefinedAt e b
+  | _ => false
+
+/-- Whether the condition `c` only delegates to `DefinedAt`: it is a `DefinedAt f x`, or is built
+from such conditions with binders, implications (the hypotheses are arbitrary), `∧` and
+applications of other operations to them (`∀ᶠ x in l, DefinedAt f x`), but not with `∨`, `¬`, `∃`,
+`↔` or `=`. Such a condition is assumed to hold when all its `DefinedAt` hold. -/
+partial def isDelegation (c : Expr) : Bool :=
+  if c.isAppOfArity ``DefinedAt 4 then true else
+  match c with
+  | .forallE _ _ b _ | .lam _ _ b _ | .mdata _ b => isDelegation b
+  | .app .. =>
+    let args := c.getAppArgs
+    let mentions (a : Expr) := (a.find? (·.isConstOf ``DefinedAt)).isSome
+    match c.getAppFn.constName? with
+    | some ``And => args.all isDelegation
+    | some ``Or | some ``Not | some ``Exists | some ``Iff | some ``Eq | some ``Ne => false
+    | some _ => args.any mentions && args.all (fun a => !mentions a || isDelegation a)
+    | none => false
+  | _ => false
+
 /-- Run `k`, which checks that the condition `c` is well defined, one level deeper in the nesting
 of conditions. Fails if the check of `c` depends on itself, or if the nesting is deeper than
 `well_defined.maxConditionDepth` (instead of silently not checking the condition). -/
@@ -328,9 +363,21 @@ partial def collectGeneric (e : Expr) : CollectM Unit := do
     if delegated.contains arg then continue
     collectArg arg
   for c in conds do
-    let c ← expandDefinedAt c
-    collectCondition c
-    addObligation c
+    -- A condition that uses its function arguments only through `DefinedAt` is well defined by
+    -- construction: the check at the declaration of the tag covers the rest, and the expanded
+    -- `DefinedAt`s are conditions themselves. Checking it again would also never end for a tag
+    -- whose condition uses its own head (`∀ᶠ x in l, DefinedAt p x` for `Filter.Eventually`).
+    let fns := definedAtFns c
+    let delegatedOnly := !fns.isEmpty && fns.all (!occursOutsideDefinedAt · c)
+    let expanded ← expandDefinedAt c
+    -- A delegation whose functions are well defined at every point it mentions (each `DefinedAt`
+    -- became `True`, e.g. `∀ᶠ x in l, True`) holds: it is no obligation.
+    if isDelegation c then
+      let allTrue := c.replace fun e =>
+        if e.isAppOfArity ``DefinedAt 4 then some (mkConst ``True) else none
+      if expanded == allTrue then continue
+    unless delegatedOnly do collectCondition expanded
+    addObligation expanded
 
 /-- A `match`: each alternative may assume that the discriminants are equal to its patterns. -/
 partial def collectMatcher (m : MatcherApp) : CollectM Unit := do
