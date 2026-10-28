@@ -67,7 +67,7 @@ theorem erdos_839.parts.i : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_839.parts.i
-attribute [well_defined] erdos_839.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_839.parts.i
 
 /--
 Erdős Problem 839 (Part 2, stronger) [Er78f][Er92c]:

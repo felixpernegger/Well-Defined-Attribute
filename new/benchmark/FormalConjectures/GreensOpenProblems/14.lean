@@ -125,9 +125,6 @@ theorem green_14_lower_bound_green :
     (fun (r : ℕ) => Real.exp (c * (Real.log r)^(4/3 - o r))) =O[atTop] fun r => (W 3 r : ℝ) := by
   sorry
 
--- junk, benign: `Real.log r` at `r = 0` (`0 < r`) and `(log r) ^ e` at `r ≤ 1` (possibly negative
--- exponent of `0`), invisible to `=O[atTop]`; `W 3 r` exists by van der Waerden (sorry in
--- `W`'s check, port).
 #well_defined_obligations green_14_lower_bound_green
 attribute [well_defined by all_goals try wd_eventually] green_14_lower_bound_green
 
@@ -138,9 +135,6 @@ theorem green_14_lower_bound_hunter :
     (fun (r : ℕ) => Real.exp (c * (Real.log r)^(2 - o r))) =O[atTop] (fun r => (W 3 r : ℝ)) := by
   sorry
 
--- junk, benign: `Real.log r` at `r = 0` (`0 < r`) and `(log r) ^ e` at `r ≤ 1` (possibly negative
--- exponent of `0`), invisible to `=O[atTop]`; `W 3 r` exists by van der Waerden (sorry in
--- `W`'s check, port).
 #well_defined_obligations green_14_lower_bound_hunter
 attribute [well_defined by all_goals try wd_eventually] green_14_lower_bound_hunter
 
@@ -151,10 +145,8 @@ theorem green_14_lower_bound_brown_landman_robertson :
     (fun (r : ℕ) => (r : ℝ)^(2 - 1 / Real.log (Real.log r))) =O[atTop] (fun r => (W 3 r : ℝ)) := by
   sorry
 
--- junk, benign: `log (log r)` and `1 / log (log r)` need `r ≥ 2` (`0 < log r`), and `r ^ e` at
--- `r = 0`; junk only at `r ≤ 1`, invisible to `=O[atTop]`.
 #well_defined_obligations green_14_lower_bound_brown_landman_robertson
-attribute [well_defined] green_14_lower_bound_brown_landman_robertson
+attribute [well_defined by all_goals try wd_eventually] green_14_lower_bound_brown_landman_robertson
 
 /-- [LiSh10] proved $W(3, r) \gg (r / \log r)^2$. -/
 @[category research solved, AMS 5 11]
@@ -163,9 +155,8 @@ theorem green_14_lower_bound_li_shu :
     (fun (r : ℕ) => ((r : ℝ) / Real.log r)^2) =O[atTop] (fun r => (W 3 r : ℝ)) := by
   sorry
 
--- junk, benign: `r / log r` at `r ≤ 1` (`log r ≠ 0`, `0 < r`), invisible to `=O[atTop]`.
 #well_defined_obligations green_14_lower_bound_li_shu
-attribute [well_defined] green_14_lower_bound_li_shu
+attribute [well_defined by all_goals try wd_eventually] green_14_lower_bound_li_shu
 
 /-- [Sc20] proves the upper bound $W(3, r) < \exp(r^{1-c})$ for some $c > 0$. -/
 @[category research solved, AMS 5 11]
@@ -174,10 +165,8 @@ theorem green_14_upper_bound_schoen :
     (fun (r : ℕ) => ((W 3 r) : ℝ)) =O[atTop] (fun r => Real.exp ((r : ℝ) ^ (1 - c))) := by
   sorry
 
--- junk, benign: `r ^ (1 - c)` at `r = 0` with `1 - c < 0` (`0 ^ e = 0` instead of `∞`), invisible
--- to `=O[atTop]`.
 #well_defined_obligations green_14_upper_bound_schoen
-attribute [well_defined] green_14_upper_bound_schoen
+attribute [well_defined by all_goals try wd_eventually] green_14_upper_bound_schoen
 
 /-- [KeMe23] gives a corresponding upper bound $W(3, r) \ll \exp(C(\log r)^C)$. -/
 @[category research solved, AMS 5 11]
@@ -186,11 +175,8 @@ theorem green_14_upper_bound_kelley_meka :
     (fun (r : ℕ) => ((W 3 r) : ℝ)) =O[atTop] (fun r => Real.exp (C * (Real.log r)^C)) := by
   sorry
 
--- junk, benign: `Real.log r` at `r = 0` (`0 < r`) and `(log r) ^ e` at `r ≤ 1` (possibly negative
--- exponent of `0`), invisible to `=O[atTop]`; `W 3 r` exists by van der Waerden (sorry in
--- `W`'s check, port).
 #well_defined_obligations green_14_upper_bound_kelley_meka
-attribute [well_defined] green_14_upper_bound_kelley_meka
+attribute [well_defined by all_goals try wd_eventually] green_14_upper_bound_kelley_meka
 
 /--
 It remains an interesting open problem to actually write down a colouring showing (say)

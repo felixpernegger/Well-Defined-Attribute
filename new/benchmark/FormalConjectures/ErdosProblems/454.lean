@@ -55,7 +55,7 @@ theorem erdos_454 : answer(sorry) ↔ limsup (fun n => (f n - 2 * n.nth Prime : 
   sorry
 
 #well_defined_obligations erdos_454
-attribute [well_defined] erdos_454
+attribute [well_defined by all_goals try wd_eventually] erdos_454
 
 /-- `limsup (fun n => (f n - 2 * n.nth Prime : ℕ∞)) atTop ≥ 2`, and this is proved in [Po79]. -/
 @[category research solved, AMS 11]
@@ -63,6 +63,6 @@ theorem erdos_454.variants.two_le_limsup : 2 ≤ limsup (fun n => (f n - 2 * n.n
   sorry
 
 #well_defined_obligations erdos_454.variants.two_le_limsup
-attribute [well_defined] erdos_454.variants.two_le_limsup
+attribute [well_defined by all_goals try wd_eventually] erdos_454.variants.two_le_limsup
 
 end Erdos454

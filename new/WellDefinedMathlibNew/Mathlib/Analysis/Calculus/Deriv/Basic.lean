@@ -1,13 +1,13 @@
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import WellDefinedMathlibNew.Core
 import WellDefinedMathlibNew.Mathlib.Algebra.Polynomial.Basic
+import WellDefinedMathlibNew.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 import WellDefinedMathlibNew.Mathlib.Analysis.Calculus.FDeriv.Defs
 import WellDefinedMathlibNew.Mathlib.Analysis.Real.Sqrt
 import WellDefinedMathlibNew.Mathlib.GroupTheory.FreeGroup.Basic
 import WellDefinedMathlibNew.Mathlib.LinearAlgebra.Basis.VectorSpace
 import WellDefinedMathlibNew.Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import WellDefinedMathlibNew.Mathlib.Topology.MetricSpace.HausdorffDistance
-import WellDefinedMathlibNew.Mathlib.Topology.OpenPartialHomeomorph.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Calculus.Deriv.Basic`

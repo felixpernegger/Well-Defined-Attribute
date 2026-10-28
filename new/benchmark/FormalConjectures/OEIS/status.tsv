@@ -6,7 +6,7 @@ problem	status	wd_failures	sorries	first_other_error
 100800	pass	0	0	
 101779	pass	0	0	
 102371	sorry	0	1	
-102722	fail	1	0	
+102722	pass	0	0	
 102847	fail	1	0	
 103151	pass	0	0	
 103311	pass	0	0	
@@ -146,7 +146,7 @@ problem	status	wd_failures	sorries	first_other_error
 325046	fail	1	0	
 340737	fail	3	0	
 341254	pass	0	0	
-34693	fail	2	0	
+34693	fail	1	0	
 34694	pass	0	0	
 357513	pass	0	0	
 358684	pass	0	0	

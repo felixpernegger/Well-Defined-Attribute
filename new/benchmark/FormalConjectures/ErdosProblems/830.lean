@@ -81,7 +81,7 @@ theorem erdos_830.variants.erdos : A =o[atTop] id := by
   sorry
 
 #well_defined_obligations erdos_830.variants.erdos
-attribute [well_defined] erdos_830.variants.erdos
+attribute [well_defined by all_goals try wd_eventually] erdos_830.variants.erdos
 
 /--
 We say that $a,b\in \mathbb{N}$ are an amicable pair if $\sigma(a)=\sigma(b)=a+b$.

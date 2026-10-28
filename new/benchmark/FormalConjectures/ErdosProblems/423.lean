@@ -321,7 +321,7 @@ theorem erdos_423.variants.upper_bound :
   sorry
 
 #well_defined_obligations erdos_423.variants.upper_bound
-attribute [well_defined] erdos_423.variants.upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_423.variants.upper_bound
 
 /--
 Tang [Ta26] proved the lower bound $a_n=n+\Omega(\log\log n)$.
@@ -334,6 +334,6 @@ theorem erdos_423.variants.lower_bound :
   sorry
 
 #well_defined_obligations erdos_423.variants.lower_bound
-attribute [well_defined] erdos_423.variants.lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_423.variants.lower_bound
 
 end Erdos423

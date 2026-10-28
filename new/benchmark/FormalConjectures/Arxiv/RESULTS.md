@@ -21,12 +21,12 @@ None: every verdict is the old one, with the old triage comment (18 failures: 11
 | Outcome | Statements |
 |---|---|
 | certified by `wd_discharger` alone | 53 |
-| certified with a hand proof in `attribute [well_defined by …]` | 16 |
+| certified with a hand proof or `wd_eventually` in `attribute [well_defined by …]` | 17 |
 | certified with a `sorry` (`x_succ`, `x_eq_tan_sum_arctan`, via `A_ne_zero`) | 2 |
-| **certified** | **71** |
+| **certified** | **72** |
 | `junk, self-refuting` | 11 |
-| `junk, benign` | 7 |
-| **failing** | **18** |
+| `junk, benign` | 6 |
+| **failing** | **17** |
 
 The old hand-proved `well_defined_iff` of local definitions are now the `by` blocks of their
 `@[well_defined …]`: `k`, `directionLift`, `maximalLength`, `S'`,

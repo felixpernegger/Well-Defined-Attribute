@@ -59,6 +59,6 @@ theorem erdos_1060.parts.ii :
       (fun n ↦ log n ^ C) := by sorry
 
 #well_defined_obligations erdos_1060.parts.ii
-attribute [well_defined] erdos_1060.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_1060.parts.ii
 
 end Erdos1060

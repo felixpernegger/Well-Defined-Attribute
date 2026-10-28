@@ -91,6 +91,8 @@ theorem erdos_600.variants.ruzsa_szemeredi_upper_bound :
   sorry
 
 #well_defined_obligations erdos_600.variants.ruzsa_szemeredi_upper_bound
-attribute [well_defined] erdos_600.variants.ruzsa_szemeredi_upper_bound
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_600.variants.ruzsa_szemeredi_upper_bound
 
 end Erdos600

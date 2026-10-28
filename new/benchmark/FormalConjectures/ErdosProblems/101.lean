@@ -78,7 +78,7 @@ theorem erdos_101 : (fun n => (numLinesWithFourPointMax n : ℝ)) =o[atTop] (fun
   sorry
 
 #well_defined_obligations erdos_101
-attribute [well_defined] erdos_101
+attribute [well_defined by all_goals try wd_eventually] erdos_101
 
 -- TODO(firsching): formalize other results from the additional material
 

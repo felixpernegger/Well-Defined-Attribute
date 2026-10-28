@@ -94,7 +94,10 @@ $$
     m (0 : Fin k.succ) = (0 : ℕ) → Function.Injective m → ∀ (t : ℝ), Real.log t ^ k.succ ≠ (0 : ℝ),
     m (0 : Fin k.succ) = (0 : ℕ) → Function.Injective m → CompleteSpace ℝ,
     m (0 : Fin k.succ) = (0 : ℕ) → Function.Injective m → ∀ (n : ℕ), IntervalIntegrable (ε := ℝ) (fun (t : ℝ) ↦ (1 : ℝ) / Real.log t ^ k.succ) MeasureTheory.volume (2 : ℝ) (↑n : ℝ)]
-  by all_goals try wd_conds]
+  by
+    all_goals try wd_eventually
+    wd_pointwise
+    all_goals try wd_conds]
 def FirstHardyLittlewoodConjectureFor {k : ℕ} (m : Fin k.succ → ℕ) : Prop :=
   m 0 = 0 → Function.Injective m →
     let C : ℝ :=

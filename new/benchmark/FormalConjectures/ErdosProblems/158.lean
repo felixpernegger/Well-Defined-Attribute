@@ -71,7 +71,7 @@ theorem erdos_158 : answer(sorry) ↔ ∀ A : Set ℕ, A.Infinite → B2 2 A →
   sorry
 
 #well_defined_obligations erdos_158
-attribute [well_defined] erdos_158
+attribute [well_defined by all_goals try wd_eventually] erdos_158
 
 /-- Let `A` be an infinite Sidon set. Then
 `liminf |A ∩ {1, ..., N}| * N ^ (- 1 / 2) * (log N) ^ (1 / 2) < ∞`. This is proved in [ESS94]. -/
@@ -82,7 +82,7 @@ theorem erdos_158.variants.isSidon' {A : Set ℕ} (hAinf : A.Infinite) (hAsid : 
   sorry
 
 #well_defined_obligations erdos_158.variants.isSidon'
-attribute [well_defined] erdos_158.variants.isSidon'
+attribute [well_defined by all_goals try wd_eventually] erdos_158.variants.isSidon'
 
 /-- As a corollary of `erdos_158.isSidon'`, we can prove that
 `liminf |A ∩ {1, ..., N}| * N ^ (- 1 / 2) = 0` for any infinite Sidon set `A`. -/
@@ -109,6 +109,6 @@ theorem erdos_158.variants.isSidon {A : Set ℕ} (hAinf : A.Infinite) (hAsid : I
       (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop)
 
 #well_defined_obligations erdos_158.variants.isSidon
-attribute [well_defined] erdos_158.variants.isSidon
+attribute [well_defined by all_goals try wd_eventually] erdos_158.variants.isSidon
 
 end Erdos158

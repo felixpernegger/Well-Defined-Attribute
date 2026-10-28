@@ -76,7 +76,7 @@ theorem erdos_12.parts.i : answer(True) ↔ ∃ (A : Set ℕ), IsGood A ∧
   sorry
 
 #well_defined_obligations erdos_12.parts.i
-attribute [well_defined] erdos_12.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_12.parts.i
 
 /--
 Let $A$ be an infinite set such that there are no distinct $a,b,c \in A$
@@ -151,7 +151,7 @@ theorem erdos_12.variants.example (A : Set ℕ)
   sorry
 
 #well_defined_obligations erdos_12.variants.example
-attribute [well_defined] erdos_12.variants.example
+attribute [well_defined by all_goals try wd_eventually] erdos_12.variants.example
 
 
 /--

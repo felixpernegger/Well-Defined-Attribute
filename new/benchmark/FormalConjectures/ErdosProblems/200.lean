@@ -55,7 +55,7 @@ theorem erdos_200 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_200
-attribute [well_defined] erdos_200
+attribute [well_defined by all_goals try wd_eventually] erdos_200
 
 /--
 It follows from the prime number theorem that such a progression has length $\leq(1+o(1))\log N$.

@@ -60,7 +60,7 @@ theorem erdos_726 :
   sorry
 
 #well_defined_obligations erdos_726
-attribute [well_defined] erdos_726
+attribute [well_defined by all_goals try wd_eventually] erdos_726
 
 /--
 The classical estimate of Mertens states that $\sum_{p\leq n}\frac{1}{p}\sim \log\log n$.
@@ -72,6 +72,6 @@ theorem erdos_726.variants.mertens_estimate :
   sorry
 
 #well_defined_obligations erdos_726.variants.mertens_estimate
-attribute [well_defined] erdos_726.variants.mertens_estimate
+attribute [well_defined by all_goals try wd_eventually] erdos_726.variants.mertens_estimate
 
 end Erdos726

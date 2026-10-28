@@ -169,6 +169,6 @@ theorem a_is_equivalent_asymptoticTerm :
 -- `k + 5 - n` (the tag asks `n ≤ k + 5`); truncation at `0` is exactly the intended
 -- `max(k - n + 5, 0)`. The other side conditions of `a` hold for `n > 5`.
 #well_defined_obligations a_is_equivalent_asymptoticTerm
-attribute [well_defined] a_is_equivalent_asymptoticTerm
+attribute [well_defined by all_goals try wd_eventually] a_is_equivalent_asymptoticTerm
 
 end OeisA258667

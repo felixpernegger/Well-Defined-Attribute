@@ -187,6 +187,8 @@ import WellDefinedMathlibNew.Mathlib.AlgebraicGeometry.Scheme
 import WellDefinedMathlibNew.Mathlib.AlgebraicTopology.DoldKan.FunctorGamma
 import WellDefinedMathlibNew.Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms
 import WellDefinedMathlibNew.Mathlib.Analysis.Analytic.Order
+import WellDefinedMathlibNew.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
+import WellDefinedMathlibNew.Mathlib.Analysis.Asymptotics.Defs
 import WellDefinedMathlibNew.Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital
 import WellDefinedMathlibNew.Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
 import WellDefinedMathlibNew.Mathlib.Analysis.Calculus.Deriv.Basic

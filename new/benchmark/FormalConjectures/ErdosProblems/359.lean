@@ -83,6 +83,6 @@ theorem erdos_359.variants.isGoodFor_1_asymptotic (A : ℕ → ℕ) (hA : IsGood
   sorry
 
 #well_defined_obligations erdos_359.variants.isGoodFor_1_asymptotic
-attribute [well_defined] erdos_359.variants.isGoodFor_1_asymptotic
+attribute [well_defined by all_goals try wd_eventually] erdos_359.variants.isGoodFor_1_asymptotic
 
 end Erdos359

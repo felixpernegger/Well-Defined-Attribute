@@ -62,7 +62,7 @@ theorem erdos_897.parts.i : answer(False) ↔ ∀ (f : ℕ → ℝ),
   sorry
 
 #well_defined_obligations erdos_897.parts.i
-attribute [well_defined] erdos_897.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_897.parts.i
 
 /--
 Let $f(n)$ be an additive function (so that $f(ab)=f(a)+f(b)$
@@ -81,7 +81,7 @@ theorem erdos_897.parts.ii : answer(False) ↔ ∀ (f : ℕ → ℝ),
   sorry
 
 #well_defined_obligations erdos_897.parts.ii
-attribute [well_defined] erdos_897.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_897.parts.ii
 
 /--
 Wirsing [Wi70] proved that if $|f(n+1)−f(n)| ≤ C$ then $f(n) = c \log n + O(1)$ for some constant
@@ -120,7 +120,7 @@ theorem erdos_897.variants.parts.i : answer(sorry) ↔ ∀ (f : ℕ → ℝ),
   sorry
 
 #well_defined_obligations erdos_897.variants.parts.i
-attribute [well_defined] erdos_897.variants.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_897.variants.parts.i
 
 /--
 Let $f(n)$ be an additive function (so that $f(ab)=f(a)+f(b)$
@@ -141,6 +141,6 @@ theorem erdos_897.variants.parts.ii : answer(sorry) ↔ ∀ (f : ℕ → ℝ),
   sorry
 
 #well_defined_obligations erdos_897.variants.parts.ii
-attribute [well_defined] erdos_897.variants.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_897.variants.parts.ii
 
 end Erdos897

@@ -1,5 +1,6 @@
 import FormalConjecturesForMathlib.Algebra.Group.GrowthFunction
 import WellDefinedMathlibNew.Core
+import WellDefinedMathlibNew.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 import WellDefinedMathlibNew.Mathlib.Analysis.SpecialFunctions.Pow.Real
 import WellDefinedMathlibNew.Mathlib.Data.Nat.Fib.Basic
 import WellDefinedMathlibNew.Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol

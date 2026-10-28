@@ -1,5 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import WellDefinedMathlibNew.Core
+import WellDefinedMathlibNew.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 import WellDefinedMathlibNew.Mathlib.Analysis.Normed.Affine.Isometry
 import WellDefinedMathlibNew.Mathlib.Analysis.Normed.Operator.Mul
 import WellDefinedMathlibNew.Mathlib.Analysis.SpecialFunctions.Pow.Real

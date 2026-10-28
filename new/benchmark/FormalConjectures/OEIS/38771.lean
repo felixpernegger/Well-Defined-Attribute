@@ -185,6 +185,8 @@ theorem conjecture1 :
 -- falsifies `limsup … = 2` (`liminf … = 1`) as the intended `∞` does.
 #well_defined_obligations conjecture1
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals try first
     | wd_erdos
     | (dsimp only

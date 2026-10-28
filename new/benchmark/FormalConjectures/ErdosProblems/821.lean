@@ -79,7 +79,7 @@ theorem erdos_821.variants.pillai :
   sorry
 
 #well_defined_obligations erdos_821.variants.pillai
-attribute [well_defined] erdos_821.variants.pillai
+attribute [well_defined by all_goals try wd_eventually] erdos_821.variants.pillai
 
 /--
 Erdős [Er35b] proved that there exists some constant $c>0$ such that $g(n) > n^c$ for infinitely

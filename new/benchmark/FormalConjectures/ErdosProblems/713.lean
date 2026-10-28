@@ -63,7 +63,7 @@ theorem erdos_713.parts.i : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_713.parts.i
-attribute [well_defined] erdos_713.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_713.parts.i
 
 open scoped Classical in
 /--
@@ -83,6 +83,6 @@ theorem erdos_713.parts.ii : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_713.parts.ii
-attribute [well_defined] erdos_713.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_713.parts.ii
 
 end Erdos713

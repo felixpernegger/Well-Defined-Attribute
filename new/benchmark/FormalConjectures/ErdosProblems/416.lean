@@ -82,7 +82,7 @@ theorem erdos_416.variants.Pillai : V =o[atTop] id := by
   sorry
 
 #well_defined_obligations erdos_416.variants.Pillai
-attribute [well_defined] erdos_416.variants.Pillai
+attribute [well_defined by all_goals try wd_eventually] erdos_416.variants.Pillai
 
 /--
 Let `V(x)` count the number of `n≤x` such that `ϕ(m)=n` is solvable.
@@ -133,6 +133,6 @@ theorem erdos_416.variants.Ford :
 -- junk, benign: `V` and `G` are checked everywhere, but they are junk only for small `x`
 -- (`x < e ^ (e ^ e)`), and they are only compared by `=Θ[atTop]`.
 #well_defined_obligations erdos_416.variants.Ford
-attribute [well_defined] erdos_416.variants.Ford
+attribute [well_defined by all_goals try wd_eventually] erdos_416.variants.Ford
 
 end Erdos416

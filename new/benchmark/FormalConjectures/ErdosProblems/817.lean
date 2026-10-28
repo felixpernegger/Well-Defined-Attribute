@@ -67,7 +67,7 @@ theorem erdos_817 :
   sorry
 
 #well_defined_obligations erdos_817
-attribute [well_defined] erdos_817
+attribute [well_defined by all_goals try wd_eventually] erdos_817
 
 /-- A problem of Erdős and Sárközy who proved
 $$
@@ -79,6 +79,6 @@ theorem erdos_817.variants.bdd_power : ∃ O > (0 : ℝ),
   sorry
 
 #well_defined_obligations erdos_817.variants.bdd_power
-attribute [well_defined] erdos_817.variants.bdd_power
+attribute [well_defined by all_goals try wd_eventually] erdos_817.variants.bdd_power
 
 end Erdos817

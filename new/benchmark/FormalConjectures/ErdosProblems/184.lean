@@ -88,7 +88,7 @@ theorem erdos_184.variants.n_log_n :
   sorry
 
 #well_defined_obligations erdos_184.variants.n_log_n
-attribute [well_defined] erdos_184.variants.n_log_n
+attribute [well_defined by all_goals try wd_eventually] erdos_184.variants.n_log_n
 
 open scoped Classical in
 /--

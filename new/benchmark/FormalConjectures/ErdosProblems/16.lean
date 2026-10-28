@@ -87,6 +87,8 @@ A set of natural numbers has positive lower density.
 -- port: dropped the dumped condition `(count : EReal) = ⊤ ∨ … = ⊥ → (n : EReal) ≠ ⊤ ∧ … ≠ ⊥`,
 -- always true (casts from `ℝ` are finite); proved in the body.
 @[well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals try first
     | wd_conds
     | exact fun _ => ⟨EReal.coe_ne_top _, EReal.coe_ne_bot _⟩]

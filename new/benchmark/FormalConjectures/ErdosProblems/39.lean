@@ -49,7 +49,7 @@ theorem erdos_39 : answer(sorry) ↔ ∃ (A : Set ℕ), A.Infinite ∧ IsSidon A
   sorry
 
 #well_defined_obligations erdos_39
-attribute [well_defined] erdos_39
+attribute [well_defined by all_goals try wd_eventually] erdos_39
 
 -- TODO(firsching): add the various known bounds as variants.
 

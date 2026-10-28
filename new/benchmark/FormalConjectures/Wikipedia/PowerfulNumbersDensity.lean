@@ -85,7 +85,7 @@ theorem asymptotic_erdos_szekeres :
 -- junk, benign: `x ^ e` at `x < 0` (and `0 ^ e`), invisible to `=O[atTop]`; `Q x` counts a
 -- finite set and `ζ 3`, `ζ 2` are nonzero.
 #well_defined_obligations asymptotic_erdos_szekeres
-attribute [well_defined] asymptotic_erdos_szekeres
+attribute [well_defined by all_goals try wd_eventually] asymptotic_erdos_szekeres
 
 /--
 Bateman and Grosswald [BG58] proved the sharper asymptotic
@@ -100,7 +100,7 @@ theorem asymptotic_bateman_grosswald :
 -- junk, benign: `x ^ e` at `x < 0` (and `0 ^ e`), invisible to `=O[atTop]`; `Q x` counts a
 -- finite set and `ζ 3`, `ζ 2` are nonzero.
 #well_defined_obligations asymptotic_bateman_grosswald
-attribute [well_defined] asymptotic_bateman_grosswald
+attribute [well_defined by all_goals try wd_eventually] asymptotic_bateman_grosswald
 
 /--
 Can the exponent $1/6$ in the error term of the Bateman–Grosswald asymptotic be improved
@@ -119,6 +119,6 @@ theorem error_term_improvement :
 -- junk, benign: `x ^ e` at `x < 0` (and `0 ^ e`), invisible to `=O[atTop]`; `Q x` counts a
 -- finite set and `ζ 3`, `ζ 2` are nonzero.
 #well_defined_obligations error_term_improvement
-attribute [well_defined] error_term_improvement
+attribute [well_defined by all_goals try wd_eventually] error_term_improvement
 
 end PowerfulNumbersDensity

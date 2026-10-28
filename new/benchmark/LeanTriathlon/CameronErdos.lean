@@ -34,7 +34,10 @@ theorem cameron_erdos :
 
 #well_defined_obligations cameron_erdos
 attribute [well_defined by
-  exact (Set.Finite.finite_subsets (Finset.range n).finite_toSet).subset fun s hs ↦ hs.1
+  all_goals try wd_eventually
+  wd_pointwise
+  -- `x` is the variable of `∀ᶠ`.
+  exact (Set.Finite.finite_subsets (Finset.range x).finite_toSet).subset fun s hs ↦ hs.1
   ] cameron_erdos
 
 end Main

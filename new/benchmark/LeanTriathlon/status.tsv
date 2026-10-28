@@ -97,7 +97,7 @@ SchauderFixedPointTheorem	pass	0	0
 SchurRamsey	pass	0	0	
 SinkhornTheorem	sorry	0	1	
 StarOfDavid	fail	1	0	
-SzemerediTheorem	fail	2	0	
+SzemerediTheorem	fail	1	0	
 SzemerediTrotterTheorem	pass	0	0	
 TotientGrowthRate	pass	0	0	
 TverbergTheorem	pass	0	0	

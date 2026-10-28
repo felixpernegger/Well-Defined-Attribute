@@ -111,7 +111,7 @@ theorem erdos_456.variants.linniks_theorem :
   sorry
 
 #well_defined_obligations erdos_456.variants.linniks_theorem
-attribute [well_defined] erdos_456.variants.linniks_theorem
+attribute [well_defined by all_goals try wd_eventually] erdos_456.variants.linniks_theorem
 
 /--
 It is trivial that $m_n \leq p_n$ always.

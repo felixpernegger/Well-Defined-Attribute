@@ -80,7 +80,7 @@ theorem erdos_367.parts.ii : answer(False) ↔ ∀ k : ℕ, 1 ≤ k →
   sorry
 
 #well_defined_obligations erdos_367.parts.ii
-attribute [well_defined] erdos_367.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_367.parts.ii
 
 /--
 van Doorn notes in the comments that for $k \leq 2$ we trivially have
@@ -93,7 +93,7 @@ theorem erdos_367.variants.k_le_two : ∀ k : ℕ, k ≤ 2 →
   sorry
 
 #well_defined_obligations erdos_367.variants.k_le_two
-attribute [well_defined] erdos_367.variants.k_le_two
+attribute [well_defined by all_goals try wd_eventually] erdos_367.variants.k_le_two
 
 /--
 But this fails for all $k \geq 3$, and in fact
@@ -124,6 +124,6 @@ theorem erdos_367.variants.higher_full_parts : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_367.variants.higher_full_parts
-attribute [well_defined] erdos_367.variants.higher_full_parts
+attribute [well_defined by all_goals try wd_eventually] erdos_367.variants.higher_full_parts
 
 end Erdos367

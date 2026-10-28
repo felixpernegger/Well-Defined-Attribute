@@ -70,7 +70,7 @@ theorem erdos_688.parts.i :
   sorry
 
 #well_defined_obligations erdos_688.parts.i
-attribute [well_defined] erdos_688.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_688.parts.i
 
 /--
 In particular, is it true that $\epsilon_n = o(1)$?
@@ -81,7 +81,7 @@ theorem erdos_688.parts.ii : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_688.parts.ii
-attribute [well_defined] erdos_688.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_688.parts.ii
 
 /--
 Erdős claims in [Er80] (p. 106) that it is not difficult to prove
@@ -94,6 +94,6 @@ theorem erdos_688.variants.lglglg_over_lglg_is_big_o :
   sorry
 
 #well_defined_obligations erdos_688.variants.lglglg_over_lglg_is_big_o
-attribute [well_defined] erdos_688.variants.lglglg_over_lglg_is_big_o
+attribute [well_defined by all_goals try wd_eventually] erdos_688.variants.lglglg_over_lglg_is_big_o
 
 end Erdos688

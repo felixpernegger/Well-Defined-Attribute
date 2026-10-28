@@ -87,6 +87,6 @@ theorem erdos_202.variants.erdos_szemeredi :
   sorry
 
 #well_defined_obligations erdos_202.variants.erdos_szemeredi
-attribute [well_defined] erdos_202.variants.erdos_szemeredi
+attribute [well_defined by all_goals try wd_eventually] erdos_202.variants.erdos_szemeredi
 
 end Erdos202

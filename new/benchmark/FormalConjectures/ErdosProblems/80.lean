@@ -112,7 +112,7 @@ theorem erdos_80.variants.log :
   sorry
 
 #well_defined_obligations erdos_80.variants.log
-attribute [well_defined] erdos_80.variants.log
+attribute [well_defined by all_goals try wd_eventually] erdos_80.variants.log
 
 omit [DecidableEq α] in
 /-- A book is counted by triangles, so `bookNumber` is `0` exactly when no edge lies in one. -/

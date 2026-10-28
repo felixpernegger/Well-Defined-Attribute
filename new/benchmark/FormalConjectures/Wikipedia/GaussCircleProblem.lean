@@ -99,7 +99,7 @@ theorem error_not_isLittleO : ¬E =o[atTop] (fun r => √r * √√r.log) := by
 -- junk, benign: `√r`, `log r`, `r ^ e` at `r ≤ 1`, invisible to `=o[atTop]`/`=O[atTop]`; `N r`
 -- (lattice points of a ball) is finite.
 #well_defined_obligations error_not_isLittleO
-attribute [well_defined] error_not_isLittleO
+attribute [well_defined by all_goals try wd_eventually] error_not_isLittleO
 
 /--
 It is conjectured that the correct bound is

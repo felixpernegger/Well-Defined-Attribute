@@ -142,7 +142,7 @@ theorem erdos_291.variants.shiu_heuristic_asymptotic :
   sorry
 
 #well_defined_obligations erdos_291.variants.shiu_heuristic_asymptotic
-attribute [well_defined] erdos_291.variants.shiu_heuristic_asymptotic
+attribute [well_defined by all_goals try wd_eventually] erdos_291.variants.shiu_heuristic_asymptotic
 
 /--
 In particular, there should be infinitely many $n$, but the set of such $n$ should have
@@ -174,6 +174,6 @@ theorem erdos_291.variants.wu_yan
   sorry
 
 #well_defined_obligations erdos_291.variants.wu_yan
-attribute [well_defined] erdos_291.variants.wu_yan
+attribute [well_defined by all_goals try wd_eventually] erdos_291.variants.wu_yan
 
 end Erdos291

@@ -92,7 +92,7 @@ theorem erdos_946.variants.heathbrown_lower_bound :
   sorry
 
 #well_defined_obligations erdos_946.variants.heathbrown_lower_bound
-attribute [well_defined] erdos_946.variants.heathbrown_lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_946.variants.heathbrown_lower_bound
 
 /--
 Improved lower bound in [Hi85]: $Î©(x / (\log \log x)^3)$.
@@ -103,7 +103,7 @@ theorem erdos_946.variants.hildebrand_lower_bound :
   sorry
 
 #well_defined_obligations erdos_946.variants.hildebrand_lower_bound
-attribute [well_defined] erdos_946.variants.hildebrand_lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_946.variants.hildebrand_lower_bound
 
 /--
 Upper bound in [EPS87]: $O(x / \sqrt{\log \log x})$.
@@ -113,6 +113,6 @@ theorem erdos_946.variants.upper_bound : erdos946Count =O[atTop] (fun x => x / â
   sorry
 
 #well_defined_obligations erdos_946.variants.upper_bound
-attribute [well_defined] erdos_946.variants.upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_946.variants.upper_bound
 
 end Erdos946

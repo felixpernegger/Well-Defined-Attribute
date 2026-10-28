@@ -156,7 +156,7 @@ theorem erdos_1000.variants.liminf_eq_zero :
   sorry
 
 #well_defined_obligations erdos_1000.variants.liminf_eq_zero
-attribute [well_defined] erdos_1000.variants.liminf_eq_zero
+attribute [well_defined by all_goals try wd_eventually] erdos_1000.variants.liminf_eq_zero
 
 /--
 Erdős [Er64b] proved that the limit of $\frac{\phi_A(k)}{n_k}$ as $k\to \infty$ cannot be $0$.
@@ -180,6 +180,6 @@ theorem erdos_1000.variants.limsup_eq_one (n : ℕ → ℕ) (hn : StrictMono n) 
   sorry
 
 #well_defined_obligations erdos_1000.variants.limsup_eq_one
-attribute [well_defined] erdos_1000.variants.limsup_eq_one
+attribute [well_defined by all_goals try wd_eventually] erdos_1000.variants.limsup_eq_one
 
 end Erdos1000

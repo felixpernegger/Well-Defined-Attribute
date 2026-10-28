@@ -53,6 +53,6 @@ theorem erdos_1139 :
 -- conditions hold: `{n | 0 < n ∧ Ω n ≤ 2}` contains the primes, so `nth` is defined, and the
 -- differences of real numbers in `EReal` are never `⊤`, `⊥`.
 #well_defined_obligations erdos_1139
-attribute [well_defined] erdos_1139
+attribute [well_defined by all_goals try wd_eventually] erdos_1139
 
 end Erdos1139

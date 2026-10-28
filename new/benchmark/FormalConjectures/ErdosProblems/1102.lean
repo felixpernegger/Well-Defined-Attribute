@@ -99,7 +99,7 @@ theorem erdos_1102.upper_density_Q
   sorry
 
 #well_defined_obligations erdos_1102.upper_density_Q
-attribute [well_defined] erdos_1102.upper_density_Q
+attribute [well_defined by all_goals try wd_eventually] erdos_1102.upper_density_Q
 
 /--
 There exists an infinite sequence $A = {a₁ < a₂ < …} ⊂ \mathsf{SF}$ where

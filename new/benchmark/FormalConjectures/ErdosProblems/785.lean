@@ -132,7 +132,7 @@ theorem erdos_785.variants.sarkozy_szemeredi (A B : Set ℕ) (hA : A.Infinite) (
   sorry
 
 #well_defined_obligations erdos_785.variants.sarkozy_szemeredi
-attribute [well_defined] erdos_785.variants.sarkozy_szemeredi
+attribute [well_defined by all_goals try wd_eventually] erdos_785.variants.sarkozy_szemeredi
 
 /--
 Chen and Fang [ChFa15] proved $A(x)B(x)-x\ll \min(A(x),B(x))^c$ cannot hold for any constant
@@ -146,7 +146,7 @@ theorem erdos_785.variants.chen_fang (A B : Set ℕ) (hA : A.Infinite) (hB : B.I
   sorry
 
 #well_defined_obligations erdos_785.variants.chen_fang
-attribute [well_defined] erdos_785.variants.chen_fang
+attribute [well_defined by all_goals try wd_eventually] erdos_785.variants.chen_fang
 
 /--
 Narkiewicz [Na59] proved that, under the given assumptions (and perhaps swapping $A$ and $B$)
@@ -243,6 +243,6 @@ theorem erdos_785.variants.chen_fang_sharp :
   sorry
 
 #well_defined_obligations erdos_785.variants.chen_fang_sharp
-attribute [well_defined] erdos_785.variants.chen_fang_sharp
+attribute [well_defined by all_goals try wd_eventually] erdos_785.variants.chen_fang_sharp
 
 end Erdos785

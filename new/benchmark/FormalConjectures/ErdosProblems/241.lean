@@ -75,7 +75,7 @@ theorem erdos_241 :
   sorry
 
 #well_defined_obligations erdos_241
-attribute [well_defined] erdos_241
+attribute [well_defined by all_goals try wd_eventually] erdos_241
 
 /--
 Bose and Chowla [BoCh62] provided a construction proving one half of this, namely
@@ -127,7 +127,10 @@ The conjecture that the size of the set $A\subseteq \{1,\ldots,N\}$ is asymptoti
     ∀ (N : ℕ), (↑r : ℝ) ≠ (0 : ℝ),
     ∀ (N : ℕ), (↑N : ℝ) = (0 : ℝ) → (↑r : ℝ) ≠ (0 : ℝ),
     ∀ (N : ℕ), (↑N : ℝ) = (0 : ℝ) → (0 : ℝ) ≤ (1 : ℝ) / (↑r : ℝ)]
-  by all_goals try wd_conds]
+  by
+    all_goals try wd_eventually
+    wd_pointwise
+    all_goals try wd_conds]
 def BoseChowlaConjecture (r : ℕ) : Prop :=
   (fun N ↦ (f N r : ℝ)) ~[atTop] (fun N ↦ (N : ℝ) ^ ((1 : ℝ) / r))
 

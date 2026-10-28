@@ -1,5 +1,6 @@
 import Mathlib.Probability.Kernel.WithDensity
 import WellDefinedMathlibNew.Core
+import WellDefinedMathlibNew.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 import WellDefinedMathlibNew.Mathlib.Analysis.Convex.Gauge
 import WellDefinedMathlibNew.Mathlib.Analysis.Normed.Affine.Isometry
 import WellDefinedMathlibNew.Mathlib.MeasureTheory.Integral.Bochner.Basic

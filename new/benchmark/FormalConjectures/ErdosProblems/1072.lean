@@ -85,6 +85,6 @@ theorem erdos_1072.variants.littleo :
   sorry
 
 #well_defined_obligations erdos_1072.variants.littleo
-attribute [well_defined] erdos_1072.variants.littleo
+attribute [well_defined by all_goals try wd_eventually] erdos_1072.variants.littleo
 
 end Erdos1072

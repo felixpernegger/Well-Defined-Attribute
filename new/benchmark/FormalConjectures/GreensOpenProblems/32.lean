@@ -184,9 +184,8 @@ theorem green_32.variants.log_regime :
       HasLargeGapDilate ω) := by
   sorry
 
--- junk, benign: `Real.log p` at `p = 0`, invisible to `~[atTop]`.
 #well_defined_obligations green_32.variants.log_regime
-attribute [well_defined] green_32.variants.log_regime
+attribute [well_defined by all_goals try wd_eventually] green_32.variants.log_regime
 
 /--
 A set $A$ has a coset hole of size $L$ if there exists a subspace $W$ and a vector $v$ such that

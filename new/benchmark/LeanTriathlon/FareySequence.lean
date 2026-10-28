@@ -60,6 +60,6 @@ theorem farey_riemann_abs :
 -- (`FareySet 0 = {0}`); this does not matter for `=O[atTop]`. (The junk of `FareySet`, `n / 0`,
 -- is reported at its definition.) The `tsum` over `Fin (FareyCard n)` is summable (finite).
 #well_defined_obligations farey_riemann_abs
-attribute [well_defined] farey_riemann_abs
+attribute [well_defined by all_goals try wd_eventually] farey_riemann_abs
 
 end Main

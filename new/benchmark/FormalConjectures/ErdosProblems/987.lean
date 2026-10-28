@@ -63,7 +63,10 @@ For an infinite sequence $x_1, x_2, \ldots \in (0, 1)$, define
 $$A_k = \limsup_{n \to \infty} \left\lvert \sum_{j \le n} e(k x_j) \right\rvert,$$
 where $e(x) = e^{2\pi i x}$.
 -/
-@[well_defined by exact Complex.normSq_nonneg _]
+@[well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
+  exact Complex.normSq_nonneg _]
 noncomputable def A (x : ℕ → ℝ) (k : ℕ) : EReal :=
   atTop.limsup fun n : ℕ => (‖∑ j ∈ range n, e (k * x j)‖ : EReal)
 
@@ -100,6 +103,8 @@ theorem erdos_987.variants.sup_limsup_infty
 
 #well_defined_obligations erdos_987.variants.sup_limsup_infty
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_lt_tactics
   ] erdos_987.variants.sup_limsup_infty
 

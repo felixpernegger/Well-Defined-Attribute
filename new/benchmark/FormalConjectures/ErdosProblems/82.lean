@@ -82,6 +82,6 @@ theorem erdos_82.variants.F_upper_bound :
   sorry
 
 #well_defined_obligations erdos_82.variants.F_upper_bound
-attribute [well_defined] erdos_82.variants.F_upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_82.variants.F_upper_bound
 
 end Erdos82

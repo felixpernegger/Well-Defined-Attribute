@@ -68,7 +68,7 @@ theorem erdos_1085.variants.upper_d2 : (fun n ↦ (f 2 n : ℝ)) =O[atTop] (fun 
   sorry
 
 #well_defined_obligations erdos_1085.variants.upper_d2
-attribute [well_defined] erdos_1085.variants.upper_d2
+attribute [well_defined by all_goals try wd_eventually] erdos_1085.variants.upper_d2
 
 /-- Erdős showed $f_3(n) = Ω(n^{4/3}\log\log n)$. -/
 @[category research solved, AMS 52]
@@ -77,7 +77,7 @@ theorem erdos_1085.variants.lower_d3 :
   sorry
 
 #well_defined_obligations erdos_1085.variants.lower_d3
-attribute [well_defined] erdos_1085.variants.lower_d3
+attribute [well_defined by all_goals try wd_eventually] erdos_1085.variants.lower_d3
 
 /-- Is the $n^{4/3}\log\log n$ lower bound in 3D also an upper bound?. -/
 @[category research open, AMS 52]
@@ -86,7 +86,7 @@ theorem erdos_1085.variants.upper_d3 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_1085.variants.upper_d3
-attribute [well_defined] erdos_1085.variants.upper_d3
+attribute [well_defined by all_goals try wd_eventually] erdos_1085.variants.upper_d3
 
 /-- Lenz showed that, for $d \ge 4$, $f_d(n) \ge \frac{p - 1}{2p} n^2 - O(1)$ where
 $p = \lfloor\frac d2\rfloor$. -/

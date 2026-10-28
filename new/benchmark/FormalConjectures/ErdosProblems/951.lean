@@ -88,6 +88,6 @@ theorem erdos_951.variants.beurling :
   sorry
 
 #well_defined_obligations erdos_951.variants.beurling
-attribute [well_defined] erdos_951.variants.beurling
+attribute [well_defined by all_goals try wd_eventually] erdos_951.variants.beurling
 
 end Erdos951

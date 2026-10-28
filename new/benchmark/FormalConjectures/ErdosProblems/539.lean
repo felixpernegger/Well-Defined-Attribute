@@ -80,7 +80,7 @@ theorem erdos_539 :
   sorry
 
 #well_defined_obligations erdos_539
-attribute [well_defined] erdos_539
+attribute [well_defined by all_goals try wd_eventually] erdos_539
 
 /-- Let $h(n)$ be maximal such that, for any set $A\subseteq \mathbb{N}$ of size $n$, the
 set$$\left\{ \frac{a}{(a,b)}: a,b\in A\right\}$$has size at least $h(n)$.
@@ -94,7 +94,7 @@ theorem erdos_539.variants.sq :
   sorry
 
 #well_defined_obligations erdos_539.variants.sq
-attribute [well_defined] erdos_539.variants.sq
+attribute [well_defined by all_goals try wd_eventually] erdos_539.variants.sq
 
 /-- Erdős and Szemerédi proved that$$n^{1/2} \ll h(n)$$. -/
 @[category research solved, AMS 5 11]
@@ -103,7 +103,7 @@ theorem erdos_539.variants.sq_isBigO :
   sorry
 
 #well_defined_obligations erdos_539.variants.sq_isBigO
-attribute [well_defined] erdos_539.variants.sq_isBigO
+attribute [well_defined by all_goals try wd_eventually] erdos_539.variants.sq_isBigO
 
 /-- Is $h(n) = O(\sqrt{n})$? -/
 @[category research solved, AMS 5 11,
@@ -115,7 +115,7 @@ theorem erdos_539.variants.isBigO_sq :
   sorry
 
 #well_defined_obligations erdos_539.variants.isBigO_sq
-attribute [well_defined] erdos_539.variants.isBigO_sq
+attribute [well_defined by all_goals try wd_eventually] erdos_539.variants.isBigO_sq
 
 /-- Let $h(n)$ be maximal such that, for any set $A\subseteq \mathbb{N}$ of size $n$, the
 set$$\left\{ \frac{a}{(a,b)}: a,b\in A\right\}$$has size at least $h(n)$.
@@ -131,7 +131,7 @@ theorem erdos_539.variants.sq_cube_root :
   sorry
 
 #well_defined_obligations erdos_539.variants.sq_cube_root
-attribute [well_defined] erdos_539.variants.sq_cube_root
+attribute [well_defined by all_goals try wd_eventually] erdos_539.variants.sq_cube_root
 
 /-- Granville and Roesler [GR99] showed that $$h(n)\ll n^{2/3}$$.-/
 @[category research solved, AMS 5 11]
@@ -140,7 +140,7 @@ theorem erdos_539.variants.isBigO_sq_cube_root :
   sorry
 
 #well_defined_obligations erdos_539.variants.isBigO_sq_cube_root
-attribute [well_defined] erdos_539.variants.isBigO_sq_cube_root
+attribute [well_defined by all_goals try wd_eventually] erdos_539.variants.isBigO_sq_cube_root
 
 /-- This lower bound is false; see [Sc+26, Theorem A.1] and the linked Lean proof. -/
 @[category research solved, AMS 5 11,
@@ -153,7 +153,7 @@ theorem erdos_539.variants.sq_cube_root_isBigO :
   sorry
 
 #well_defined_obligations erdos_539.variants.sq_cube_root_isBigO
-attribute [well_defined] erdos_539.variants.sq_cube_root_isBigO
+attribute [well_defined by all_goals try wd_eventually] erdos_539.variants.sq_cube_root_isBigO
 
 /-- From [Er73]: The determination of
 $$

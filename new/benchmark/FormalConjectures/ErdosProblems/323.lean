@@ -60,7 +60,7 @@ theorem erdos_323.parts.i :
   sorry
 
 #well_defined_obligations erdos_323.parts.i
-attribute [well_defined] erdos_323.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_323.parts.i
 
 /--
 Is it true that if $m < k$ then $f_{k,m}(x) \gg x^{m/k}$ for sufficiently large $x$?
@@ -72,7 +72,7 @@ theorem erdos_323.parts.ii :
   sorry
 
 #well_defined_obligations erdos_323.parts.ii
-attribute [well_defined] erdos_323.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_323.parts.ii
 
 /--
 The case $k=2$ was resolved by Landau, who showed $f_{2,2}(x) \sim \frac{cx}{\sqrt{\log x}}$ for
@@ -85,7 +85,7 @@ theorem erdos_323.variants.k_eq_2 :
   sorry
 
 #well_defined_obligations erdos_323.variants.k_eq_2
-attribute [well_defined] erdos_323.variants.k_eq_2
+attribute [well_defined by all_goals try wd_eventually] erdos_323.variants.k_eq_2
 
 /--
 For $k>2$ it is not known if $f_{k,k}(x)=o(x)$.
@@ -96,6 +96,6 @@ theorem erdos_323.variants.k_gt_2 :
   sorry
 
 #well_defined_obligations erdos_323.variants.k_gt_2
-attribute [well_defined] erdos_323.variants.k_gt_2
+attribute [well_defined by all_goals try wd_eventually] erdos_323.variants.k_gt_2
 
 end Erdos323

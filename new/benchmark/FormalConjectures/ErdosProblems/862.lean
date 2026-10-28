@@ -67,7 +67,7 @@ theorem erdos_862.parts.i : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_862.parts.i
-attribute [well_defined] erdos_862.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_862.parts.i
 
 /--
 Let $A_1(N)$ be the number of maximal Sidon subsets of $\{1,\ldots,N\}$. Is it true that

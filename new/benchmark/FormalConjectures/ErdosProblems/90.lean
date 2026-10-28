@@ -100,7 +100,7 @@ theorem erdos_90 : answer(False) ↔ ∃ (O : ℕ → ℝ) (hO : O =O[atTop] (fu
   sorry
 
 #well_defined_obligations erdos_90
-attribute [well_defined] erdos_90
+attribute [well_defined by all_goals try wd_eventually] erdos_90
 
 /--
 **Constructive form of the disproof.** There is an absolute constant $c > 0$ such that

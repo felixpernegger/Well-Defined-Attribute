@@ -71,7 +71,7 @@ theorem erdos_14.parts.i :
     answer(sorry) ↔ ∀ A, ∀ ε > 0, nonUniqueSumCount A ≫ almostSquareRoot ε := by sorry
 
 #well_defined_obligations erdos_14.parts.i
-attribute [well_defined] erdos_14.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_14.parts.i
 
 /--
 Is it possible that $|\{1,\ldots,N\} \setminus B| = o(N^\frac{1}{2})$?
@@ -83,6 +83,8 @@ theorem erdos_14.parts.ii :
 
 #well_defined_obligations erdos_14.parts.ii
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_lt_tactics
   ] erdos_14.parts.ii
 

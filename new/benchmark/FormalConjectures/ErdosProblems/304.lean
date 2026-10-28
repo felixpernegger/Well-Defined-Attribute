@@ -178,7 +178,7 @@ theorem erdos_304.variants.upper_1950 :
   sorry
 
 #well_defined_obligations erdos_304.variants.upper_1950
-attribute [well_defined] erdos_304.variants.upper_1950
+attribute [well_defined by all_goals try wd_eventually] erdos_304.variants.upper_1950
 
 /--
 In 1950, Erdős [Er50c] proved the lower bound $$\log \log b \ll N(b)$$.
@@ -191,7 +191,7 @@ theorem erdos_304.variants.lower_1950 :
   sorry
 
 #well_defined_obligations erdos_304.variants.lower_1950
-attribute [well_defined] erdos_304.variants.lower_1950
+attribute [well_defined by all_goals try wd_eventually] erdos_304.variants.lower_1950
 
 /--
 In 1985 Vose [Vo85] proved the upper bound $$N(b) \ll \sqrt{\log b}$$.
@@ -204,7 +204,7 @@ theorem erdos_304.variants.upper_1985 :
   sorry
 
 #well_defined_obligations erdos_304.variants.upper_1985
-attribute [well_defined] erdos_304.variants.upper_1985
+attribute [well_defined by all_goals try wd_eventually] erdos_304.variants.upper_1985
 
 /--
 Is it true that $$N(b) \ll \log \log b$$?
@@ -215,6 +215,6 @@ theorem upper_bound : answer(sorry) ↔
   sorry
 
 #well_defined_obligations upper_bound
-attribute [well_defined] upper_bound
+attribute [well_defined by all_goals try wd_eventually] upper_bound
 
 end Erdos304

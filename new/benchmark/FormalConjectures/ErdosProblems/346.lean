@@ -223,6 +223,6 @@ theorem erdos_346.variants.example : ∃ A : ℕ → ℕ, StrictMono A ∧ IsAdd
   sorry
 
 #well_defined_obligations erdos_346.variants.example
-attribute [well_defined] erdos_346.variants.example
+attribute [well_defined by all_goals try wd_eventually] erdos_346.variants.example
 
 end Erdos346

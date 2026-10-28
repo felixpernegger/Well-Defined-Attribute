@@ -117,7 +117,7 @@ theorem erdos_959 :
   sorry
 
 #well_defined_obligations erdos_959
-attribute [well_defined] erdos_959
+attribute [well_defined by all_goals try wd_eventually] erdos_959
 
 /--
 A superlinear lower bound: there is a $c>0$ with

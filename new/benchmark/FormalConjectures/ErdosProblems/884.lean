@@ -126,7 +126,7 @@ This conjecture has been **disproved**:
   conjecture, see `erdos_884_false_of_hardy_littlewood` for this implication.
 - Daniel Larsen subsequently gave an unconditional disproof.
 -/
-@[well_defined]
+@[well_defined by all_goals try wd_eventually]
 def Erdos884Prop : Prop :=
     sumDivisorInvPairwiseDifference ≪ 1 + sumDivisorInvConsecutiveDifference
 

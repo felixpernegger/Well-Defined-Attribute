@@ -68,7 +68,7 @@ theorem erdos_1095.variants.lower_solved :
   sorry
 
 #well_defined_obligations erdos_1095.variants.lower_solved
-attribute [well_defined] erdos_1095.variants.lower_solved
+attribute [well_defined by all_goals try wd_eventually] erdos_1095.variants.lower_solved
 
 /--
 Ecklund, Erdős, and Selfridge [EES74] conjectured $g(k)\leq \exp((1+o(1))k)$.
@@ -101,6 +101,6 @@ theorem erdos_1095.variants.log_equivalent :
   sorry
 
 #well_defined_obligations erdos_1095.variants.log_equivalent
-attribute [well_defined] erdos_1095.variants.log_equivalent
+attribute [well_defined by all_goals try wd_eventually] erdos_1095.variants.log_equivalent
 
 end Erdos1095

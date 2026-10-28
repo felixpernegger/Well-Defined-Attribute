@@ -116,7 +116,7 @@ theorem erdos_168.parts.ii : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_168.parts.ii
-attribute [well_defined] erdos_168.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_168.parts.ii
 
 /-- The limit $F(N)/N$ as $N \to \infty$ exists. (proved by Graham, Spencer, and Witsenhausen) -/
 @[category research solved, AMS 5 11]

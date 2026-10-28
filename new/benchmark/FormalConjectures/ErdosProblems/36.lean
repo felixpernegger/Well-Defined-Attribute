@@ -295,7 +295,7 @@ theorem minimum_overlap.variants.lower.erdos_1955 :
   sorry
 
 #well_defined_obligations minimum_overlap.variants.lower.erdos_1955
-attribute [well_defined] minimum_overlap.variants.lower.erdos_1955
+attribute [well_defined by all_goals try wd_eventually] minimum_overlap.variants.lower.erdos_1955
 
 /--
 A lower bound of $1 - frac{1}{\sqrt 2}$.
@@ -309,7 +309,7 @@ theorem minimum_overlap.variants.lower.scherk_1955 :
   sorry
 
 #well_defined_obligations minimum_overlap.variants.lower.scherk_1955
-attribute [well_defined] minimum_overlap.variants.lower.scherk_1955
+attribute [well_defined by all_goals try wd_eventually] minimum_overlap.variants.lower.scherk_1955
 
 /--
 A lower bound of $\frac{4 - \sqrt{6}}{5}$.
@@ -323,7 +323,9 @@ theorem minimum_overlap.variants.lower.swierczkowski_1958 :
   sorry
 
 #well_defined_obligations minimum_overlap.variants.lower.swierczkowski_1958
-attribute [well_defined] minimum_overlap.variants.lower.swierczkowski_1958
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] minimum_overlap.variants.lower.swierczkowski_1958
 
 /--
 A lower bound of $\sqrt{4 - \sqrt{15}}$.
@@ -334,7 +336,7 @@ theorem minimum_overlap.variants.lower.haugland_1996 :
   sorry
 
 #well_defined_obligations minimum_overlap.variants.lower.haugland_1996
-attribute [well_defined] minimum_overlap.variants.lower.haugland_1996
+attribute [well_defined by all_goals try wd_eventually] minimum_overlap.variants.lower.haugland_1996
 
 /--
 A lower bound of $0.379005$: the minimum overlap constant is at least $0.379005$.
@@ -347,7 +349,7 @@ theorem minimum_overlap.variants.lower.white_2022 :
   sorry
 
 #well_defined_obligations minimum_overlap.variants.lower.white_2022
-attribute [well_defined] minimum_overlap.variants.lower.white_2022
+attribute [well_defined by all_goals try wd_eventually] minimum_overlap.variants.lower.white_2022
 
 /--
 The example (with $N$ even), $A = \{\frac N 2 + 1, \dots, \frac{3N}{2}\}$
@@ -359,7 +361,7 @@ theorem minimum_overlap.variants.upper.erdos_1955 :
   sorry
 
 #well_defined_obligations minimum_overlap.variants.upper.erdos_1955
-attribute [well_defined] minimum_overlap.variants.upper.erdos_1955
+attribute [well_defined by all_goals try wd_eventually] minimum_overlap.variants.upper.erdos_1955
 
 /--
 An upper bound of $\frac 2 5$.
@@ -373,7 +375,7 @@ theorem minimum_overlap.variants.upper.MRS_1956 :
   sorry
 
 #well_defined_obligations minimum_overlap.variants.upper.MRS_1956
-attribute [well_defined] minimum_overlap.variants.upper.MRS_1956
+attribute [well_defined by all_goals try wd_eventually] minimum_overlap.variants.upper.MRS_1956
 
 /--
 An upper bound of $0.38200298812318988$.
@@ -386,7 +388,7 @@ theorem minimum_overlap.variants.upper.haugland_1996 :
   sorry
 
 #well_defined_obligations minimum_overlap.variants.upper.haugland_1996
-attribute [well_defined] minimum_overlap.variants.upper.haugland_1996
+attribute [well_defined by all_goals try wd_eventually] minimum_overlap.variants.upper.haugland_1996
 
 /--
 An upper bound of $0.3809268534330870$.
@@ -398,7 +400,7 @@ theorem minimum_overlap.variants.upper.haugland_2022 :
     atTop.limsup MinOverlapQuotient ≤ 0.3809268534330870 := by sorry
 
 #well_defined_obligations minimum_overlap.variants.upper.haugland_2022
-attribute [well_defined] minimum_overlap.variants.upper.haugland_2022
+attribute [well_defined by all_goals try wd_eventually] minimum_overlap.variants.upper.haugland_2022
 
 /--
 Find a better lower bound!
@@ -409,7 +411,7 @@ theorem erdos_36.variants.lower:
   sorry
 
 #well_defined_obligations erdos_36.variants.lower
-attribute [well_defined] erdos_36.variants.lower
+attribute [well_defined by all_goals try wd_eventually] erdos_36.variants.lower
 
 /--
 Find a better upper bound!
@@ -420,7 +422,7 @@ theorem erdos_36.variants.upper :
   sorry
 
 #well_defined_obligations erdos_36.variants.upper
-attribute [well_defined] erdos_36.variants.upper
+attribute [well_defined by all_goals try wd_eventually] erdos_36.variants.upper
 
 /--
 The limit of `MinOverlapQuotient` exists and it is less than $0.385694$.

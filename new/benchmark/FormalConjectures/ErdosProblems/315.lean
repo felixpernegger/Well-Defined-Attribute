@@ -59,6 +59,8 @@ attribute [well_defined] u
 $n$-th term $u_n^{1/2^n}$ of the defining sequence is `(u i : ℝ) ^ ((1 / 2 : ℝ) ^ (i + 1))` at
 `i = n - 1`. -/
 @[well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals try first
     | infer_instance
     | (intros; positivity)
@@ -88,6 +90,6 @@ theorem erdos_315 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_315
-attribute [well_defined] erdos_315
+attribute [well_defined by all_goals try wd_eventually] erdos_315
 
 end Erdos315

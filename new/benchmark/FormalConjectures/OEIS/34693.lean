@@ -122,10 +122,8 @@ attribute [well_defined] exists_k_best_possible
 theorem a_isBigO : (fun n ↦ (a n : ℝ)) =O[atTop] (fun n ↦ Real.log n * Real.log (Real.log n)) := by
   sorry
 
--- junk, benign: `a 0 = 0` (no prime `k * 0 + 1`), `log 0`, `log (log 1)` and `log (log 0)` are junk
--- only at `n = 0, 1`, which `=O[atTop]` ignores.
 #well_defined_obligations a_isBigO
-attribute [well_defined] a_isBigO
+attribute [well_defined by all_goals try wd_eventually] a_isBigO
 
 /-- Counter-conjecture to `a_isBigO`: $a(n) / (\log n \log \log n)$ is unbounded. -/
 @[category research open, AMS 11]

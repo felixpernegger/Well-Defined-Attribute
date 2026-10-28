@@ -68,6 +68,6 @@ theorem erdos_29 : answer(True) ↔ ∃ A : Set ℕ, A + A = Set.univ ∧ ∀ ε
   sorry
 
 #well_defined_obligations erdos_29
-attribute [well_defined] erdos_29
+attribute [well_defined by all_goals try wd_eventually] erdos_29
 
 end Erdos29

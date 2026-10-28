@@ -192,7 +192,9 @@ declare_well_defined {α β : Type*} (f : α → β) (l₁ : Filter α) (l₂ : 
 --|    (f : Filter β) (u : β → α) : Prop
 --|   `f.IsBoundedUnder (≺) u`: the image of the filter `f` under `u` is eventually bounded w.r.t.
 --|   the relation `≺`, i.e. eventually, it is bounded by some uniform bound.
--- total
+-- Only depends on `u` eventually along `f` (it is a property of `map u f`).
+declare_well_defined {α β : Type*} (r : α → α → Prop) (f : Filter β) (u : β → α) :
+  f.IsBoundedUnder r u if [∀ᶠ x in f, DefinedAt u x]
 
 --| def Filter.IsCobounded.{u_1} {α : Type u_1} (r : α → α → Prop) (f : Filter α) : Prop
 --|   `IsCobounded (≺) f` states that the filter `f` does not tend to infinity w.r.t. `≺`. This is
@@ -210,6 +212,8 @@ declare_well_defined {α β : Type*} (f : α → β) (l₁ : Filter α) (l₂ : 
 --|   `IsCoboundedUnder (≺) f u` states that the image of the filter `f` under the map `u` does not
 --|   tend to infinity w.r.t. `≺`. This is also called frequently bounded. Will be usually
 --|   instantiated with `≤` or `≥`.
--- total
+-- Only depends on `u` eventually along `f` (it is a property of `map u f`).
+declare_well_defined {α β : Type*} (r : α → α → Prop) (f : Filter β) (u : β → α) :
+  f.IsCoboundedUnder r u if [∀ᶠ x in f, DefinedAt u x]
 
 /-! ## Tags of operations not declared in this module -/

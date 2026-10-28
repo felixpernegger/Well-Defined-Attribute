@@ -83,7 +83,7 @@ theorem erdos_798 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_798
-attribute [well_defined] erdos_798
+attribute [well_defined by all_goals try wd_eventually] erdos_798
 
 /--
 A problem of Erdős and Purdy, who proved $t(n) \gg n^{2/3}$.
@@ -94,7 +94,7 @@ theorem erdos_798.variants.lower_bound :
   sorry
 
 #well_defined_obligations erdos_798.variants.lower_bound
-attribute [well_defined] erdos_798.variants.lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_798.variants.lower_bound
 
 /--
 Resolved by Alon [Al91] who proved $t(n) \ll n^{2/3}\log n$.
@@ -106,6 +106,6 @@ theorem erdos_798.variants.upper_bound :
   sorry
 
 #well_defined_obligations erdos_798.variants.upper_bound
-attribute [well_defined] erdos_798.variants.upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_798.variants.upper_bound
 
 end Erdos798

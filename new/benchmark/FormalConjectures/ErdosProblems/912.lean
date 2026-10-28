@@ -53,7 +53,7 @@ theorem erdos_912.variants.selfridge :
   sorry
 
 #well_defined_obligations erdos_912.variants.selfridge
-attribute [well_defined] erdos_912.variants.selfridge
+attribute [well_defined by all_goals try wd_eventually] erdos_912.variants.selfridge
 
 /-- Prove that there exists some $c>0$ such that
 $$h(n) \sim c \left(\frac{n}{\log n}\right)^{1/2}$$
@@ -65,7 +65,7 @@ theorem erdos_912 : ∃ c > 0,
   sorry
 
 #well_defined_obligations erdos_912
-attribute [well_defined] erdos_912
+attribute [well_defined by all_goals try wd_eventually] erdos_912
 
 /-- A heuristic of Tao using the Cramér model for the primes suggests this is true with
 $c=\sqrt{2\pi}$. -/
@@ -75,6 +75,6 @@ theorem erdos_912.variants.tao :
   sorry
 
 #well_defined_obligations erdos_912.variants.tao
-attribute [well_defined] erdos_912.variants.tao
+attribute [well_defined by all_goals try wd_eventually] erdos_912.variants.tao
 
 end Erdos912

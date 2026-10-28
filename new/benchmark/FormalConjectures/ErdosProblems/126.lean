@@ -82,7 +82,7 @@ theorem erdos_126.variants.IsBigO
   sorry
 
 #well_defined_obligations erdos_126.variants.IsBigO
-attribute [well_defined] erdos_126.variants.IsBigO
+attribute [well_defined by all_goals try wd_eventually] erdos_126.variants.IsBigO
 
 /--
 Erdős says that $f(n) = o(\frac{n}{\log n})$ has never been proved.
@@ -95,6 +95,6 @@ theorem erdos_126.variants.isLittleO
   sorry
 
 #well_defined_obligations erdos_126.variants.isLittleO
-attribute [well_defined] erdos_126.variants.isLittleO
+attribute [well_defined by all_goals try wd_eventually] erdos_126.variants.isLittleO
 
 end Erdos126

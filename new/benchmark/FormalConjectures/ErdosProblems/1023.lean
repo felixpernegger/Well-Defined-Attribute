@@ -69,7 +69,7 @@ theorem erdos_1023 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_1023
-attribute [well_defined] erdos_1023
+attribute [well_defined by all_goals try wd_eventually] erdos_1023
 
 /--
 Erdős and Kleitman proved in unpublished work that
@@ -82,7 +82,7 @@ theorem erdos_1023.variants.erdos_kleitman :
   sorry
 
 #well_defined_obligations erdos_1023.variants.erdos_kleitman
-attribute [well_defined] erdos_1023.variants.erdos_kleitman
+attribute [well_defined by all_goals try wd_eventually] erdos_1023.variants.erdos_kleitman
 
 /--
 Hunter observes in the comments that this follows from the solution to [447], which implies
@@ -94,6 +94,6 @@ theorem erdos_1023.variants.hunter :
   sorry
 
 #well_defined_obligations erdos_1023.variants.hunter
-attribute [well_defined] erdos_1023.variants.hunter
+attribute [well_defined by all_goals try wd_eventually] erdos_1023.variants.hunter
 
 end Erdos1023

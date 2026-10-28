@@ -126,7 +126,7 @@ theorem erdos_975.variants.n2_plus_1_strong :
   sorry
 
 #well_defined_obligations erdos_975.variants.n2_plus_1_strong
-attribute [well_defined] erdos_975.variants.n2_plus_1_strong
+attribute [well_defined by all_goals try wd_eventually] erdos_975.variants.n2_plus_1_strong
 
 /-- Asymptotics for `Erdos975Sum` with $f(X) = X^2 + 1$. -/
 @[category research solved, AMS 11]

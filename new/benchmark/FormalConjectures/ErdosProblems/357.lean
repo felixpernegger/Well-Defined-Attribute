@@ -57,7 +57,7 @@ theorem erdos_357.parts.i : (fun n ↦ (f n : ℝ)) =o[atTop] (fun n ↦ (n : �
   sorry
 
 #well_defined_obligations erdos_357.parts.i
-attribute [well_defined] erdos_357.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_357.parts.i
 
 /-
 Formalisation note: the next 5 formalisations are an attempt at capturing the question "how does
@@ -79,7 +79,7 @@ theorem erdos_357.parts.ii.bigO_version :
   sorry
 
 #well_defined_obligations erdos_357.parts.ii.bigO_version
-attribute [well_defined] erdos_357.parts.ii.bigO_version
+attribute [well_defined by all_goals try wd_eventually] erdos_357.parts.ii.bigO_version
 
 /-- Let $f(n)$ be the maximal $k$ such that there exist integers $1 \le a_1 < \dotsc < a_k \le n$
 such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct.
@@ -90,7 +90,7 @@ theorem erdos_357.parts.ii.bigO_version_symm :
   sorry
 
 #well_defined_obligations erdos_357.parts.ii.bigO_version_symm
-attribute [well_defined] erdos_357.parts.ii.bigO_version_symm
+attribute [well_defined by all_goals try wd_eventually] erdos_357.parts.ii.bigO_version_symm
 
 /-- Let $f(n)$ be the maximal $k$ such that there exist integers $1 \le a_1 < \dotsc < a_k \le n$
 such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct.
@@ -101,7 +101,7 @@ theorem erdos_357.parts.ii.bigTheta_version :
   sorry
 
 #well_defined_obligations erdos_357.parts.ii.bigTheta_version
-attribute [well_defined] erdos_357.parts.ii.bigTheta_version
+attribute [well_defined by all_goals try wd_eventually] erdos_357.parts.ii.bigTheta_version
 
 /-- Let $f(n)$ be the maximal $k$ such that there exist integers $1 \le a_1 < \dotsc < a_k \le n$
 such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct.
@@ -112,7 +112,7 @@ theorem erdos_357.parts.ii.littleO_version :
   sorry
 
 #well_defined_obligations erdos_357.parts.ii.littleO_version
-attribute [well_defined] erdos_357.parts.ii.littleO_version
+attribute [well_defined by all_goals try wd_eventually] erdos_357.parts.ii.littleO_version
 
 /-- Let $f(n)$ be the maximal $k$ such that there exist integers $1 \le a_1 < \dotsc < a_k \le n$
 such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct.
@@ -123,7 +123,7 @@ theorem erdos_357.parts.ii.littleO_version_symm :
   sorry
 
 #well_defined_obligations erdos_357.parts.ii.littleO_version_symm
-attribute [well_defined] erdos_357.parts.ii.littleO_version_symm
+attribute [well_defined by all_goals try wd_eventually] erdos_357.parts.ii.littleO_version_symm
 
 /-- Let $f(n)$ be the maximal $k$ such that there exist integers $1 \le a_1 < \dotsc < a_k \le n$
 such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct.
@@ -222,7 +222,7 @@ theorem erdos_357.variants.monotone.parts.i : (fun n ↦ (h n : ℝ)) =o[atTop] 
   sorry
 
 #well_defined_obligations erdos_357.variants.monotone.parts.i
-attribute [well_defined] erdos_357.variants.monotone.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_357.variants.monotone.parts.i
 
 /-- Let $h(n)$ be the maximal $k$ such that there exist integers $1 \le a_1 \leq \dotsc \leq a_k \le n$
 such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct. How does $h(n)$ grow?
@@ -233,7 +233,9 @@ theorem erdos_357.variants.monotone.parts.ii.bigO_version :
   sorry
 
 #well_defined_obligations erdos_357.variants.monotone.parts.ii.bigO_version
-attribute [well_defined] erdos_357.variants.monotone.parts.ii.bigO_version
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_357.variants.monotone.parts.ii.bigO_version
 
 /-- Let $h(n)$ be the maximal $k$ such that there exist integers $1 \le a_1 \leq \dotsc \leq a_k \le n$
 such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct. How does $h(n)$ grow?
@@ -244,7 +246,9 @@ theorem erdos_357.variants.monotone.parts.ii.bigO_version_symm :
   sorry
 
 #well_defined_obligations erdos_357.variants.monotone.parts.ii.bigO_version_symm
-attribute [well_defined] erdos_357.variants.monotone.parts.ii.bigO_version_symm
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_357.variants.monotone.parts.ii.bigO_version_symm
 
 /-- Let $h(n)$ be the maximal $k$ such that there exist integers $1 \le a_1 \leq \dotsc \leq a_k \le n$
 such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct. How does $h(n)$ grow?
@@ -255,7 +259,9 @@ theorem erdos_357.variants.monotone.parts.ii.bigTheta_version :
   sorry
 
 #well_defined_obligations erdos_357.variants.monotone.parts.ii.bigTheta_version
-attribute [well_defined] erdos_357.variants.monotone.parts.ii.bigTheta_version
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_357.variants.monotone.parts.ii.bigTheta_version
 
 /-- Let $h(n)$ be the maximal $k$ such that there exist integers $1 \le a_1 \leq \dotsc \leq a_k \le n$
 such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct. How does $h(n)$ grow?
@@ -266,7 +272,9 @@ theorem erdos_357.variants.monotone.parts.ii.littleO_version :
   sorry
 
 #well_defined_obligations erdos_357.variants.monotone.parts.ii.littleO_version
-attribute [well_defined] erdos_357.variants.monotone.parts.ii.littleO_version
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_357.variants.monotone.parts.ii.littleO_version
 
 /-- Let $h(n)$ be the maximal $k$ such that there exist integers $1 \le a_1 \leq \dotsc \leq a_k \le n$
 such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct. How does $h(n)$ grow?
@@ -277,7 +285,9 @@ theorem erdos_357.variants.monotone.parts.ii.littleO_version_symm :
   sorry
 
 #well_defined_obligations erdos_357.variants.monotone.parts.ii.littleO_version_symm
-attribute [well_defined] erdos_357.variants.monotone.parts.ii.littleO_version_symm
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_357.variants.monotone.parts.ii.littleO_version_symm
 
 -- TODO(Paul-Lez): add results from last paragraph of the page.
 

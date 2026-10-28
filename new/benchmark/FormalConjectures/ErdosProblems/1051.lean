@@ -53,7 +53,10 @@ $\liminf a_n^{\frac{1}{2^n}} > 1$.
 @[well_defined if [∀ (n : ℕ), (0 : ℝ) ≤ (↑(a n) : ℝ),
     Filter.IsBoundedUnder (fun (x1 x2 : ℝ) ↦ x1 ≥ x2) Filter.atTop fun (n : ℕ) ↦ HPow.hPow (α := ℝ) (↑(a n) : ℝ) ((1 : ℝ) / (2 : ℝ) ^ n),
     Filter.IsCoboundedUnder (fun (x1 x2 : ℝ) ↦ x1 ≥ x2) Filter.atTop fun (n : ℕ) ↦ HPow.hPow (α := ℝ) (↑(a n) : ℝ) ((1 : ℝ) / (2 : ℝ) ^ n)]
-  by all_goals try first | wd_conds | positivity | (intros; positivity)]
+  by
+    all_goals try wd_eventually
+    wd_pointwise
+    all_goals try first | wd_conds | positivity | (intros; positivity)]
 def GrowthCondition (a : ℕ → ℤ) : Prop :=
   Filter.liminf (fun n => ((a n : ℝ) ^ (1 / 2 ^ n : ℝ))) Filter.atTop > 1
 
@@ -92,7 +95,7 @@ theorem erdos_1051 :
 -- fastest sequences fail `GrowthCondition` (checked in Lean: `a n = 2 ^ (n * 2 ^ n)`, informally
 -- `liminf = ∞ > 1`). Finitely many junk terms (`a n ≤ 0`, `1 / 0`) shift the series by a rational.
 #well_defined_obligations erdos_1051
-attribute [well_defined] erdos_1051
+attribute [well_defined by all_goals try wd_eventually] erdos_1051
 
 /--
 Erdős [Er88c] notes that if the sequence grows rapidly to infinity (specifically, if

@@ -70,7 +70,7 @@ theorem erdos_829 :
   sorry
 
 #well_defined_obligations erdos_829
-attribute [well_defined] erdos_829
+attribute [well_defined by all_goals try wd_eventually] erdos_829
 
 /-- There is exactly one ordered pair of cubes summing to $0$, namely $(0, 0)$. -/
 @[category test, AMS 11]

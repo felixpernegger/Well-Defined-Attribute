@@ -57,10 +57,8 @@ theorem green_9_i :
     (fun (N : ℕ) ↦ (r 3 N : ℝ)) ≪ fun (N : ℕ) ↦ (N : ℝ) * (Real.log N) ^ (-10 : ℝ) := by
   sorry
 
--- junk, benign: `Real.log N` at `N = 0` (`0 < N`) and `(log N) ^ (-c)` at `log N = 0` (`N ≤ 1`,
--- `0 ^ (-c) = 0` instead of `∞`), invisible to `≪` (`=O[atTop]`).
 #well_defined_obligations green_9_i
-attribute [well_defined] green_9_i
+attribute [well_defined by all_goals try wd_eventually] green_9_i
 
 /--
 Problem 9 (ii): is $r_5(N) \ll N(\log N)^{-c}$?
@@ -71,10 +69,8 @@ theorem green_9_ii : answer(sorry) ↔
       ≪ fun (N : ℕ) ↦ (N : ℝ) * (Real.log N) ^ (-c) := by
   sorry
 
--- junk, benign: `Real.log N` at `N = 0` (`0 < N`) and `(log N) ^ (-c)` at `log N = 0` (`N ≤ 1`,
--- `0 ^ (-c) = 0` instead of `∞`), invisible to `≪` (`=O[atTop]`).
 #well_defined_obligations green_9_ii
-attribute [well_defined] green_9_ii
+attribute [well_defined by all_goals try wd_eventually] green_9_ii
 
 /--
 Problem 9 (iii): is $r_4(\mathbf{F}_5^n) \ll N^{1-c}$, where $N=5^n$?

@@ -76,7 +76,7 @@ theorem green_16_lower_bound :
   sorry
 
 #well_defined_obligations green_16_lower_bound
-attribute [well_defined] green_16_lower_bound
+attribute [well_defined by all_goals try wd_eventually] green_16_lower_bound
 
 /-- From [Schoen and Sisask] $f(N) \ll N \cdot e^{-c(\log N)^{1/7}}$. -/
 @[category research solved, AMS 5 11]
@@ -84,10 +84,8 @@ theorem green_16_upper_bound :
     ∃ c > (0 : ℝ), (fun N ↦ (f N : ℝ)) ≪ fun N ↦ (N : ℝ) * exp (-c * (log N) ^ (1 / 7 : ℝ)) := by
   sorry
 
--- junk, benign: `log N` at `N = 0` (`0 < N`), invisible to `≪` (`=O[atTop]`); the base condition
--- `0 ≤ log N` of `(log N) ^ (1 / 7)` holds for natural `N`.
 #well_defined_obligations green_16_upper_bound
-attribute [well_defined] green_16_upper_bound
+attribute [well_defined by all_goals try wd_eventually] green_16_upper_bound
 
 /-- A solution $(x, y, z, x', y', z')$ of $x + 2y + 3z = x' + 2y' + 3z'$ is *trivial* if for every
 value $a$ the coefficients of the variables equal to $a$ have the same sum on both sides. -/

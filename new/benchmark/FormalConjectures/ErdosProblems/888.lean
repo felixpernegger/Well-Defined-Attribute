@@ -71,7 +71,7 @@ theorem erdos_888 :
   sorry
 
 #well_defined_obligations erdos_888
-attribute [well_defined] erdos_888
+attribute [well_defined by all_goals try wd_eventually] erdos_888
 
 open scoped Classical in
 /--
@@ -84,7 +84,7 @@ theorem erdos_888.variants.sarkozy :
   sorry
 
 #well_defined_obligations erdos_888.variants.sarkozy
-attribute [well_defined] erdos_888.variants.sarkozy
+attribute [well_defined by all_goals try wd_eventually] erdos_888.variants.sarkozy
 
 open scoped Classical in
 /--
@@ -96,7 +96,7 @@ theorem erdos_888.variants.primes :
   sorry
 
 #well_defined_obligations erdos_888.variants.primes
-attribute [well_defined] erdos_888.variants.primes
+attribute [well_defined by all_goals try wd_eventually] erdos_888.variants.primes
 
 open scoped Classical in
 /--

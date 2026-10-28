@@ -5,9 +5,9 @@ The 702 files of `old/benchmark/FormalConjectures/ErdosProblems/`, ported to the
 definitions), and every local definition checked against its explicit conditions where it is
 declared. `status.tsv` is the last run, `triage.tsv` lists every unsolved obligation.
 
-**1130 of the 1898 checks are certified, 768 fail; 28 definitions fail their own check.** Old:
+**1171 of the 1898 checks are certified, 727 fail; 28 definitions fail their own check.** Old:
 1008 certified, 890 failing. As in old, every failing check is triaged except the asymptotic ones
-(574 here, 647 in old), and every old triage verdict of a still-failing check is unchanged (no
+(536 here, 647 in old), and every old triage verdict of a still-failing check is unchanged (no
 bucket changed, none lost). The statements old found false, weaker or stronger than intended, or
 missing a hypothesis (the table in the old `RESULTS.md`) keep their verdicts.
 
@@ -68,10 +68,10 @@ in all (old: 75).
 
 | Outcome | Checks |
 |---|---|
-| certified | 1130 |
-| triaged failing statements (old verdicts) | 194 |
-| untriaged asymptotic statements (as in old) | 574 |
-| **failing** | **768** |
+| certified | 1171 |
+| triaged failing statements (old verdicts) | 191 |
+| untriaged asymptotic statements (as in old) | 536 |
+| **failing** | **727** |
 | failing definitions (above), all triaged | 28 |
 
 ## Findings about the port and the new design
@@ -118,3 +118,18 @@ untriaged asymptotic statements (166, 242 `schinzel_generalization`, 367 `parts.
 definitions 945 `Erdos945Prop` and 1026 `admissibleConstants`. The split of the failing
 statements into triaged and untriaged ones is now taken from `benchmark.py triaged erdos`; the
 earlier figures counted 10 untriaged asymptotic statements as triaged.
+
+## Tagging the asymptotic notations and `limsup` (2026-10-28)
+
+`Asymptotics.IsBigO`, `IsLittleO`, `IsTheta`, `IsBigOWith` and `IsEquivalent` (`=O[`, `=o[`,
+`=Θ[`, `~[`, and the `≪`/`≫` of formal-conjectures) are tagged with `∀ᶠ x in l, DefinedAt f x` for
+both functions, `Filter.IsBoundedUnder`/`IsCoboundedUnder` likewise, and `limsup`/`liminf` (and
+`blimsup`/`bliminf`) get the condition `∀ᶠ x in f, DefinedAt u x` before their boundedness
+conditions. The checks use `wd_eventually` (and `wd_pointwise` before hand proofs). Certified by this: 38
+untriaged asymptotic statements (32 ×3, 126 ×2, 142 `lower`, 184 `n_log_n`, 233 ×3, 304 ×4, 359
+`isGoodFor_1_asymptotic`, 367 ×3, 392 ×2, 416 `Pillai`, 423 `lower_bound`, 491, 659, 829, 830
+`erdos`, 859, 890 `parts.a`, 912 ×3, 945 `lower_bound`, 961
+`jutila_ramachandra_shorey_upper_bound`, 1061, 1109 ×4) and 3 `junk, benign` ones (156
+`ruzsa_upper_bound`, 160 `better_lower`, 392 `implication`). Most of the remaining asymptotic
+failures are side conditions that hold for every argument (`Finite`, `BddAbove`, `Nonempty`),
+the boundedness conditions of `limsup`, and values of sequences (`↑(a n) ≠ 0`).

@@ -83,7 +83,7 @@ theorem erdos_272.variants.isBigO_sq :
   sorry
 
 #well_defined_obligations erdos_272.variants.isBigO_sq
-attribute [well_defined] erdos_272.variants.isBigO_sq
+attribute [well_defined by all_goals try wd_eventually] erdos_272.variants.isBigO_sq
 
 /-- Szabo showed that the maximal $t$ is equal to
 $$
@@ -97,7 +97,7 @@ theorem erdos_272.variants.szabo :
   sorry
 
 #well_defined_obligations erdos_272.variants.szabo
-attribute [well_defined] erdos_272.variants.szabo
+attribute [well_defined by all_goals try wd_eventually] erdos_272.variants.szabo
 
 /-- Szabo asks whether the maximal $t$ is given by
 $$
@@ -110,6 +110,6 @@ theorem erdos_272.variants.szabo_strong :
   sorry
 
 #well_defined_obligations erdos_272.variants.szabo_strong
-attribute [well_defined] erdos_272.variants.szabo_strong
+attribute [well_defined by all_goals try wd_eventually] erdos_272.variants.szabo_strong
 
 end Erdos272

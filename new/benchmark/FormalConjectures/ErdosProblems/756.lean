@@ -74,7 +74,7 @@ theorem erdos_756 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_756
-attribute [well_defined] erdos_756
+attribute [well_defined by all_goals try wd_eventually] erdos_756
 
 /--
 Bhowmick [Bh24] constructs a set of $n$ points in $\mathbb{R}^2$ such that

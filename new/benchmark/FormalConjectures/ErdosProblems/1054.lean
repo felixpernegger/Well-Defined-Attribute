@@ -78,7 +78,7 @@ theorem erdos_1054.parts.iii : answer(sorry) ↔ ∃ (A : Set ℕ), A.HasDensity
   sorry
 
 #well_defined_obligations erdos_1054.parts.iii
-attribute [well_defined] erdos_1054.parts.iii
+attribute [well_defined by all_goals try wd_eventually] erdos_1054.parts.iii
 
 /-- Let $f(n)$ be the minimal integer $m$ such that $n$ is the sum of the $k$ smallest divisors
 of $m$ for some $k\geq 1$. Show that $f$ is undefined at $n=2$, i.e. we get the junk value $0$. -/

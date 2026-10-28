@@ -61,7 +61,7 @@ theorem erdos_89 :
   sorry
 
 #well_defined_obligations erdos_89
-attribute [well_defined] erdos_89
+attribute [well_defined by all_goals try wd_eventually] erdos_89
 
 /--
 Guth and Katz [GuKa15] proved that there are always $\gg \frac{n}{\log n}$
@@ -74,7 +74,7 @@ theorem erdos_89.variants.n_dvd_log_n :
   sorry
 
 #well_defined_obligations erdos_89.variants.n_dvd_log_n
-attribute [well_defined] erdos_89.variants.n_dvd_log_n
+attribute [well_defined by all_goals try wd_eventually] erdos_89.variants.n_dvd_log_n
 
 /--
 The square grid construction, going back to Erdős and Moser, shows that
@@ -89,7 +89,7 @@ theorem erdos_89.variants.grid_upper_bound :
   sorry
 
 #well_defined_obligations erdos_89.variants.grid_upper_bound
-attribute [well_defined] erdos_89.variants.grid_upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_89.variants.grid_upper_bound
 
 /--
 This theorem provides a sanity check, showing that the main conjecture (`erdos_89`) is strictly

@@ -55,7 +55,10 @@ noncomputable def sqrtPartialDensity (A : Set ℕ) (N : ℕ) : ℝ :=
 @[well_defined if [∀ (N : ℕ), well_defined% (Erdos329.sqrtPartialDensity A N),
     IsBoundedUnder (fun (x1 x2 : ℝ) ↦ x1 ≤ x2) atTop fun (N : ℕ) ↦ Erdos329.sqrtPartialDensity A N,
     IsCoboundedUnder (fun (x1 x2 : ℝ) ↦ x1 ≤ x2) atTop fun (N : ℕ) ↦ Erdos329.sqrtPartialDensity A N]
-  by all_goals try wd_conds]
+  by
+    all_goals try wd_eventually
+    wd_pointwise
+    all_goals try wd_conds]
 noncomputable def sidonUpperDensity (A : Set ℕ) : ℝ :=
   limsup (fun N => sqrtPartialDensity A N) atTop
 
@@ -71,7 +74,7 @@ theorem erdos_329 : sSup {sidonUpperDensity A | (A : Set ℕ) (_ : IsSidon A)} =
   sorry
 
 #well_defined_obligations erdos_329
-attribute [well_defined] erdos_329
+attribute [well_defined by all_goals try wd_eventually] erdos_329
 
 /--
 Erdős proved that upper density `1 / 2` can be attained; in particular,
@@ -82,7 +85,7 @@ theorem erdos_329.variants.lower_bound : ∃ (A : Set ℕ), IsSidon A ∧ sidonU
   sorry
 
 #well_defined_obligations erdos_329.variants.lower_bound
-attribute [well_defined] erdos_329.variants.lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_329.variants.lower_bound
 
 /--
 Krückeberg ([Kr61]) exhibited an infinite Sidon set `A` with
@@ -97,7 +100,7 @@ theorem erdos_329.variants.kruckeberg_1961 : ∃ (A : Set ℕ), IsSidon A ∧
   sorry
 
 #well_defined_obligations erdos_329.variants.kruckeberg_1961
-attribute [well_defined] erdos_329.variants.kruckeberg_1961
+attribute [well_defined by all_goals try wd_eventually] erdos_329.variants.kruckeberg_1961
 
 /--
 Erdős and Turán [ErTu41] proved the upper bound of 1.
@@ -109,7 +112,7 @@ theorem erdos_329.variants.turan_1941 : ∀ (A : Set ℕ), IsSidon A → sidonUp
   sorry
 
 #well_defined_obligations erdos_329.variants.turan_1941
-attribute [well_defined] erdos_329.variants.turan_1941
+attribute [well_defined by all_goals try wd_eventually] erdos_329.variants.turan_1941
 
 /--
 The converse: if the maximum density is 1, then any finite Sidon set
@@ -129,7 +132,7 @@ theorem erdos_329.variants.converse_implication :
   sorry
 
 #well_defined_obligations erdos_329.variants.converse_implication
-attribute [well_defined] erdos_329.variants.converse_implication
+attribute [well_defined by all_goals try wd_eventually] erdos_329.variants.converse_implication
 
 /-  ## Related results and examples -/
 
@@ -141,6 +144,6 @@ theorem exists_sidon_pos_density : ∃ (A : Set ℕ), IsSidon A ∧ 0 < sidonUpp
   sorry
 
 #well_defined_obligations exists_sidon_pos_density
-attribute [well_defined] exists_sidon_pos_density
+attribute [well_defined by all_goals try wd_eventually] exists_sidon_pos_density
 
 end Erdos329

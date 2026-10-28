@@ -119,7 +119,7 @@ theorem erdos_945.variants.lower_bound :
   sorry
 
 #well_defined_obligations erdos_945.variants.lower_bound
-attribute [well_defined] erdos_945.variants.lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_945.variants.lower_bound
 
 /--
 Erdős and Mirsky [ErMi52] proved that $\log F(x) \ll \frac{(\log x)^{1/2}}$.
@@ -130,7 +130,7 @@ theorem erdos_945.variants.upper_bound :
   sorry
 
 #well_defined_obligations erdos_945.variants.upper_bound
-attribute [well_defined] erdos_945.variants.upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_945.variants.upper_bound
 
 -- TODO(firsching): add observations what follows from Cramér's conjecture and if every sufficient
 -- interval contains a squarefree number.

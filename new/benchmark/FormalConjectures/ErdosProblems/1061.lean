@@ -62,6 +62,6 @@ theorem erdos_1061 : answer(sorry) ↔ ∃ c : ℝ, 0 < c ∧ S ~[atTop] (fun x 
   sorry
 
 #well_defined_obligations erdos_1061
-attribute [well_defined] erdos_1061
+attribute [well_defined by all_goals try wd_eventually] erdos_1061
 
 end Erdos1061

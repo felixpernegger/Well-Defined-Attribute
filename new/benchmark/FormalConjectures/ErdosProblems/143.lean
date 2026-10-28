@@ -59,7 +59,7 @@ theorem erdos_143.parts.i : answer(sorry) ↔ ∀ (A : Set ℝ), WellSeparatedSe
   sorry
 
 #well_defined_obligations erdos_143.parts.i
-attribute [well_defined] erdos_143.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_143.parts.i
 
 /--
 Or

@@ -101,6 +101,6 @@ theorem erdos_361.asymptotic (c : ℝ) (hc : 0 < c) :
   sorry
 
 #well_defined_obligations erdos_361.asymptotic
-attribute [well_defined] erdos_361.asymptotic
+attribute [well_defined by all_goals try wd_eventually] erdos_361.asymptotic
 
 end Erdos361

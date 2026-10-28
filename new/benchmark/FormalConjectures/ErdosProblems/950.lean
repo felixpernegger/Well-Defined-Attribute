@@ -60,7 +60,7 @@ theorem erdos_950.parts.i :
   sorry
 
 #well_defined_obligations erdos_950.parts.i
-attribute [well_defined] erdos_950.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_950.parts.i
 
 /--
 Is it true that $\limsup f(n)=\infty$?
@@ -71,7 +71,7 @@ theorem erdos_950.parts.ii :
   sorry
 
 #well_defined_obligations erdos_950.parts.ii
-attribute [well_defined] erdos_950.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_950.parts.ii
 
 /--
 Is it true that $f(n)=o(\log\log n)$ for all $n$?
@@ -82,7 +82,7 @@ theorem erdos_950.parts.iii :
   sorry
 
 #well_defined_obligations erdos_950.parts.iii
-attribute [well_defined] erdos_950.parts.iii
+attribute [well_defined by all_goals try wd_eventually] erdos_950.parts.iii
 
 /--
 This function was considered by de Bruijn, Erdős, and Turán, who showed that
@@ -96,7 +96,7 @@ theorem erdos_950.variants.debruijn_erdos_turan :
   sorry
 
 #well_defined_obligations erdos_950.variants.debruijn_erdos_turan
-attribute [well_defined] erdos_950.variants.debruijn_erdos_turan
+attribute [well_defined by all_goals try wd_eventually] erdos_950.variants.debruijn_erdos_turan
 
 /--
 Erdős writes that a 'weaker conjecture which is perhaps not quite inaccessible' is that,
@@ -139,6 +139,6 @@ theorem erdos_950.variants.sum_primes :
   sorry
 
 #well_defined_obligations erdos_950.variants.sum_primes
-attribute [well_defined] erdos_950.variants.sum_primes
+attribute [well_defined by all_goals try wd_eventually] erdos_950.variants.sum_primes
 
 end Erdos950

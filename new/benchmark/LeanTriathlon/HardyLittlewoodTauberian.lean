@@ -31,7 +31,7 @@ theorem tauberian {a : ℕ → ℝ} (ha : 0 ≤ a)
 -- `a ≥ 0`, divergence at `y₀` means divergence on `(0, y₀]`, where the junk `tsum = 0` contradicts
 -- `~ 1 / y`. `y ≠ 0` holds eventually in `𝓝[>] 0`, the only place `h` looks.
 #well_defined_obligations tauberian
-attribute [well_defined] tauberian
+attribute [well_defined by all_goals try wd_eventually] tauberian
 
 
 /-- `tauberian` without junk values: the generating function lives on `y > 0` (a function on
@@ -45,7 +45,10 @@ theorem tauberian.refactored {a : ℕ → ℝ} (ha : 0 ≤ a)
 
 #well_defined_obligations tauberian.refactored
 attribute [well_defined by
-  all_goals exact hs y
+  all_goals try wd_eventually
+  wd_pointwise
+  -- `x` is the variable of `∀ᶠ`.
+  all_goals exact hs x
   ] tauberian.refactored
 
 theorem tauberian.iff_refactored : type_of% @tauberian ↔ type_of% @tauberian.refactored := by

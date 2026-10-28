@@ -5,7 +5,7 @@ The 225 files of `old/benchmark/FormalConjectures/OEIS/`, ported to the new desi
 and every local definition checked against its explicit conditions where it is declared.
 `status.tsv` is the last run, `triage.tsv` lists every unsolved obligation.
 
-**311 of the 385 checks are certified, 74 fail; 4 definitions fail their own check; every
+**312 of the 385 checks are certified, 73 fail; 4 definitions fail their own check; every
 failure is triaged.** Old: 302 certified, 83 failing. The old verdicts of the table in the old
 `RESULTS.md` are unchanged: `OeisA153330.conjecture4` is false because of junk (`JUNK, stronger
 than intended`), and `OeisA112521.conjecture`, `OeisA340737.a`, `.b` and `OeisA289411.a_symm` are
@@ -32,14 +32,14 @@ statement checks into the definitions whose conditions they prove.
 
 | Outcome | Checks |
 |---|---|
-| certified | 306 |
-| `junk, benign` | 66 |
+| certified | 312 |
+| `junk, benign` | 60 |
 | `junk, self-refuting` | 7 |
 | `junk, benign (excluding)` | 1 |
 | `JUNK, stronger than intended` (`OeisA153330.conjecture4`) | 1 |
 | `UNRESOLVED` (as in old) | 4 |
-| **failing** | **79** |
-| failing definitions (above), all `junk, benign` | 5 |
+| **failing** | **73** |
+| failing definitions (above), all `junk, benign` | 4 |
 
 ## Findings about the port and the new design
 
@@ -68,3 +68,12 @@ obligations: `OeisA105751.conjecture`, `.variants.moll_p_mod_4_eq_1`, `OeisA1204
 `∀ᶠ x in atTop, P x` concern large `x` only. The checks use `wd_eventually` and, before hand
 proofs written for the pointwise obligations, `wd_pointwise`. Certified by this:
 `OeisA111291.conjecture` (`junk, benign` before: `log x` and `x / (2 log x)` for small `x`).
+
+## Tagging the asymptotic notations and `limsup` (2026-10-28)
+
+`Asymptotics.IsBigO`, `IsLittleO`, `IsTheta`, `IsBigOWith` and `IsEquivalent` (`=O[`, `=o[`,
+`=Θ[`, `~[`, and the `≪`/`≫` of formal-conjectures) are tagged with `∀ᶠ x in l, DefinedAt f x` for
+both functions, `Filter.IsBoundedUnder`/`IsCoboundedUnder` likewise, and `limsup`/`liminf` (and
+`blimsup`/`bliminf`) get the condition `∀ᶠ x in f, DefinedAt u x` before their boundedness
+conditions. The checks use `wd_eventually` (and `wd_pointwise` before hand proofs). Certified by this:
+`OeisA34693.a_isBigO` (`junk, benign` before: `log` and `a 0` at `n = 0, 1`).

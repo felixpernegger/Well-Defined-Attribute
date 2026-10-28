@@ -134,6 +134,8 @@ theorem conjecture2 :
 -- `t 0` uses `ζ 0`; both are invisible to `=O[atTop]`. The powers are nonzero.
 #well_defined_obligations conjecture2
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals try positivity
   ] conjecture2
 

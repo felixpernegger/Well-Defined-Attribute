@@ -55,7 +55,7 @@ theorem erdos_247 : answer(sorry) ↔ ∀ (n : ℕ → ℕ), (StrictMono n) →
   sorry
 
 #well_defined_obligations erdos_247
-attribute [well_defined] erdos_247
+attribute [well_defined by all_goals try wd_eventually] erdos_247
 
 /--
 Erdős proved the answer is yes under the stronger condition that
@@ -74,6 +74,6 @@ theorem erdos_247.variants.strong_condition (n : ℕ → ℕ)
   sorry
 
 #well_defined_obligations erdos_247.variants.strong_condition
-attribute [well_defined] erdos_247.variants.strong_condition
+attribute [well_defined by all_goals try wd_eventually] erdos_247.variants.strong_condition
 
 end Erdos247

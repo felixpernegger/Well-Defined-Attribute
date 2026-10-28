@@ -53,7 +53,7 @@ theorem erdos_30 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_30
-attribute [well_defined] erdos_30
+attribute [well_defined by all_goals try wd_eventually] erdos_30
 
 -- TODO(firsching): add the various known bounds as variants.
 end Erdos30

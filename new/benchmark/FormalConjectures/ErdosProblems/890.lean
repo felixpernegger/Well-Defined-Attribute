@@ -63,7 +63,7 @@ theorem erdos_890.parts.a :
   sorry
 
 #well_defined_obligations erdos_890.parts.a
-attribute [well_defined] erdos_890.parts.a
+attribute [well_defined by all_goals try wd_eventually] erdos_890.parts.a
 
 /--
 Is it true that
@@ -77,7 +77,7 @@ theorem erdos_890.parts.b :
   sorry
 
 #well_defined_obligations erdos_890.parts.b
-attribute [well_defined] erdos_890.parts.b
+attribute [well_defined by all_goals try wd_eventually] erdos_890.parts.b
 
 /--
 A question of Erdős and Selfridge [ErSe67], who observe that
@@ -92,7 +92,7 @@ theorem erdos_890.variants.liminf_lower_bound (k : ℕ) :
   sorry
 
 #well_defined_obligations erdos_890.variants.liminf_lower_bound
-attribute [well_defined] erdos_890.variants.liminf_lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_890.variants.liminf_lower_bound
 
 /--
 It is a classical fact that $\limsup_{n\to \infty}\omega(n)\frac{\log\log n}{\log n}=1.$
@@ -103,6 +103,6 @@ theorem erdos_890.variants.omega_limsup :
   sorry
 
 #well_defined_obligations erdos_890.variants.omega_limsup
-attribute [well_defined] erdos_890.variants.omega_limsup
+attribute [well_defined by all_goals try wd_eventually] erdos_890.variants.omega_limsup
 
 end Erdos890

@@ -64,7 +64,10 @@ structure IsUnivalentNormalized (f : ℂ → ℂ) : Prop where
     ∀ (r : ℝ), (0 : ℝ) < @MeasureTheory.integral _ _ _ _ MeasureTheory.MeasureSpace.toMeasurableSpace (MeasureTheory.Measure.restrict MeasureTheory.volume (Set.Ioc (-Real.pi) Real.pi)) fun (θ : ℝ) ↦ ‖deriv f (r • Complex.exp (Complex.I * (↑θ : ℂ)))‖ ^ τ,
     Filter.IsBoundedUnder (fun (x1 x2 : ℝ) ↦ x1 ≤ x2) (nhdsWithin (1 : ℝ) (Set.Iio (1 : ℝ))) fun (r : ℝ) ↦ Real.log (@MeasureTheory.integral _ _ _ _ MeasureTheory.MeasureSpace.toMeasurableSpace (MeasureTheory.Measure.restrict MeasureTheory.volume (Set.Ioc (-Real.pi) Real.pi)) fun (θ : ℝ) ↦ ‖deriv f (r • Complex.exp (Complex.I * (↑θ : ℂ)))‖ ^ τ) / |Real.log ((1 : ℝ) - r)|,
     Filter.IsCoboundedUnder (fun (x1 x2 : ℝ) ↦ x1 ≤ x2) (nhdsWithin (1 : ℝ) (Set.Iio (1 : ℝ))) fun (r : ℝ) ↦ Real.log (@MeasureTheory.integral _ _ _ _ MeasureTheory.MeasureSpace.toMeasurableSpace (MeasureTheory.Measure.restrict MeasureTheory.volume (Set.Ioc (-Real.pi) Real.pi)) fun (θ : ℝ) ↦ ‖deriv f (r • Complex.exp (Complex.I * (↑θ : ℂ)))‖ ^ τ) / |Real.log ((1 : ℝ) - r)|]
-  by all_goals try first | wd_conds | infer_instance]
+  by
+    all_goals try first | wd_conds | infer_instance
+    all_goals try wd_eventually
+    wd_pointwise]
 noncomputable def integralMeansSpectrum (f : ℂ → ℂ) (τ : ℝ) : ℝ :=
   limsup
     (fun r => Real.log (∫ θ in Ioc (-Real.pi) Real.pi,
@@ -75,26 +78,32 @@ noncomputable def integralMeansSpectrum (f : ℂ → ℂ) (τ : ℝ) : ℝ :=
 @[well_defined if [∀ (β : ℝ) (f : ℂ → ℂ), BrennanConjecture.IsUnivalentNormalized f → well_defined% (BrennanConjecture.integralMeansSpectrum f τ),
     Set.Nonempty (α := ℝ) {β : ℝ | ∃ (f : ℂ → ℂ), BrennanConjecture.IsUnivalentNormalized f ∧ β = BrennanConjecture.integralMeansSpectrum f τ},
     BddAbove (α := ℝ) {β : ℝ | ∃ (f : ℂ → ℂ), BrennanConjecture.IsUnivalentNormalized f ∧ β = BrennanConjecture.integralMeansSpectrum f τ}]
-  by all_goals try first
-    | wd_conds
-    | infer_instance
-    | (intros
-       have := h_wd_1 0 _ ‹IsUnivalentNormalized _›
-       casesm* _ ∧ _
-       first | assumption | solve_by_elim | infer_instance)]
+  by
+    all_goals try first
+       | wd_conds
+       | infer_instance
+       | (intros
+          have := h_wd_1 0 _ ‹IsUnivalentNormalized _›
+          casesm* _ ∧ _
+          first | assumption | solve_by_elim | infer_instance)
+    all_goals try wd_eventually
+    wd_pointwise]
 noncomputable def universalSpectrum (τ : ℝ) : ℝ :=
   sSup {β | ∃ f : ℂ → ℂ, IsUnivalentNormalized f ∧ β = integralMeansSpectrum f τ}
 
 @[well_defined if [∀ (β : ℝ) (f : ℂ → ℂ), BrennanConjecture.IsUnivalentNormalized f → Bornology.IsBounded (f '' BrennanConjecture.unitDisk) → well_defined% (BrennanConjecture.integralMeansSpectrum f τ),
     Set.Nonempty (α := ℝ) {β : ℝ | ∃ (f : ℂ → ℂ), BrennanConjecture.IsUnivalentNormalized f ∧ Bornology.IsBounded (f '' BrennanConjecture.unitDisk) ∧ β = BrennanConjecture.integralMeansSpectrum f τ},
     BddAbove (α := ℝ) {β : ℝ | ∃ (f : ℂ → ℂ), BrennanConjecture.IsUnivalentNormalized f ∧ Bornology.IsBounded (f '' BrennanConjecture.unitDisk) ∧ β = BrennanConjecture.integralMeansSpectrum f τ}]
-  by all_goals try first
-    | wd_conds
-    | infer_instance
-    | (intros
-       have := h_wd_1 0 _ ‹IsUnivalentNormalized _› ‹_›
-       casesm* _ ∧ _
-       first | assumption | solve_by_elim | infer_instance)]
+  by
+    all_goals try first
+       | wd_conds
+       | infer_instance
+       | (intros
+          have := h_wd_1 0 _ ‹IsUnivalentNormalized _› ‹_›
+          casesm* _ ∧ _
+          first | assumption | solve_by_elim | infer_instance)
+    all_goals try wd_eventually
+    wd_pointwise]
 noncomputable def universalSpectrumBounded (τ : ℝ) : ℝ :=
   sSup {β | ∃ f : ℂ → ℂ, IsUnivalentNormalized f ∧
     Bornology.IsBounded (f '' unitDisk) ∧ β = integralMeansSpectrum f τ}
@@ -122,7 +131,7 @@ theorem brennan_universalSpectrum :
 -- `f' = 0` is excluded by univalence; the universal spectrum is finite (known bounds), so the
 -- `sSup` is meaningful.
 #well_defined_obligations brennan_universalSpectrum
-attribute [well_defined] brennan_universalSpectrum
+attribute [well_defined by all_goals try wd_eventually] brennan_universalSpectrum
 
 /-- Brennan's conjecture, part 2: $B_b(-2) = 1$. -/
 @[category research open, AMS 30]
@@ -135,7 +144,7 @@ theorem brennan_universalSpectrumBounded :
 -- `f' = 0` is excluded by univalence; the universal spectrum is finite (known bounds), so the
 -- `sSup` is meaningful.
 #well_defined_obligations brennan_universalSpectrumBounded
-attribute [well_defined] brennan_universalSpectrumBounded
+attribute [well_defined by all_goals try wd_eventually] brennan_universalSpectrumBounded
 
 /-- Brennan's conjecture, part 3: $B(-2) = B_b(-2)$. -/
 @[category API, AMS 30]

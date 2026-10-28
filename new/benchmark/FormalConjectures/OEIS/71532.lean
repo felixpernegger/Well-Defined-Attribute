@@ -109,7 +109,7 @@ theorem conjecture3 :
 -- and the tag of `/` on `ℕ` asks for `2 ^ k ∣ 3 ^ k` (`a n` asks for `n = 0`). Also `log n` at
 -- `n = 0` (`0 < n`), invisible to `~[atTop]`.
 #well_defined_obligations conjecture3
-attribute [well_defined] conjecture3
+attribute [well_defined by all_goals try wd_eventually] conjecture3
 
 /--
 Conjecture: the constant $C$ in $a(n) \sim C \log(n)^2$ is approximately $1.4$.
@@ -125,6 +125,6 @@ theorem conjecture3_value :
 -- and the tag of `/` on `ℕ` asks for `2 ^ k ∣ 3 ^ k` (`a n` asks for `n = 0`). Also `log n` at
 -- `n = 0` (`0 < n`), invisible to `~[atTop]`.
 #well_defined_obligations conjecture3_value
-attribute [well_defined] conjecture3_value
+attribute [well_defined by all_goals try wd_eventually] conjecture3_value
 
 end OeisA71532

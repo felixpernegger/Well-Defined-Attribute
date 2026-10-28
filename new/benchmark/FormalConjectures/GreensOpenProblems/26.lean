@@ -96,9 +96,8 @@ theorem green_26.variants.alm91 :
           ∑ i, A i = univ := by
   sorry
 
--- junk, benign: `Real.log n` at `n = 0`, invisible to `=O[atTop]`.
 #well_defined_obligations green_26.variants.alm91
-attribute [well_defined] green_26.variants.alm91
+attribute [well_defined by all_goals try wd_eventually] green_26.variants.alm91
 
 /-- The analogous problem in $\mathbb{F}^n_p$ remains open. [Gr24] -/
 @[category research open, AMS 5 11 15]

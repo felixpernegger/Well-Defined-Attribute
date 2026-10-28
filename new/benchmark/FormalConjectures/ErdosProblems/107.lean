@@ -204,6 +204,6 @@ theorem hmpt_bound :
   sorry
 
 #well_defined_obligations hmpt_bound
-attribute [well_defined] hmpt_bound
+attribute [well_defined by all_goals try wd_eventually] hmpt_bound
 
 end Erdos107.variants

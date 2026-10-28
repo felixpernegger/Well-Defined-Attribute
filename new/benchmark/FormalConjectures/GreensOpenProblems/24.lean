@@ -109,11 +109,12 @@ theorem ratio_isCoboundedUnder :
       (fun n : ℕ => (max013AffineTranslates n : ℝ) / ((n : ℝ)^2)) :=
   isCoboundedUnder_le_of_le atTop (x := 0) fun _ => by positivity
 
--- junk, benign: `max013AffineTranslates n / n ^ 2` divides by `0` at `n = 0`, invisible to
--- `limsup … atTop` (old: reported at `upper_HL`, `lower_HL` and `conjecture`, which pass now);
--- the ratio lies in `[0, 1]`, so the `limsup` is bounded (proved).
+-- The ratio lies in `[0, 1]`, so the `limsup` is bounded (proved below).
 /-- The asymptotic constant $\gamma$ defined in [Aa19] p.579. -/
-@[well_defined by all_goals try first | exact ratio_isBoundedUnder | exact ratio_isCoboundedUnder]
+@[well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
+  all_goals try first | exact ratio_isBoundedUnder | exact ratio_isCoboundedUnder]
 noncomputable def gamma : ℝ :=
   limsup (fun n : ℕ => (max013AffineTranslates n : ℝ) / ((n : ℝ)^2)) atTop
 

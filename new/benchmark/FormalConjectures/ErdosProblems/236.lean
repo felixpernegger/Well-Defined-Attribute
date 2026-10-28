@@ -54,6 +54,6 @@ theorem erdos_236: (fun n => (f n : ℝ)) =o[atTop] (fun n => Real.log (n : ℝ)
   sorry
 
 #well_defined_obligations erdos_236
-attribute [well_defined] erdos_236
+attribute [well_defined by all_goals try wd_eventually] erdos_236
 
 end Erdos236

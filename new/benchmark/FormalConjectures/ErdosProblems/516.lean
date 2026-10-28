@@ -71,7 +71,7 @@ theorem erdos_516 {f : ℂ → ℂ} {n : ℕ → ℕ}
   sorry
 
 #well_defined_obligations erdos_516
-attribute [well_defined] erdos_516
+attribute [well_defined by all_goals try wd_eventually] erdos_516
 
 /-- Let `f = ∑ aₖzⁿₖ` be an entire function with strictly increasing exponents such that
 `nₖ > k (log k) ^ (2 + c)`. Then `limsup (fun r => ratio r f) atTop = 1`. This is proved in [Ko65].
@@ -85,7 +85,7 @@ theorem erdos_516.variants.limsup_ratio_eq_one {f : ℂ → ℂ} {n : ℕ → �
   sorry
 
 #well_defined_obligations erdos_516.variants.limsup_ratio_eq_one
-attribute [well_defined] erdos_516.variants.limsup_ratio_eq_one
+attribute [well_defined by all_goals try wd_eventually] erdos_516.variants.limsup_ratio_eq_one
 
 /-- Is it true that for all entire functions `f = ∑ aₖzⁿₖ` such that `∑' 1 / nₖ < ∞`,
 `limsup (fun r => ratio r f) atTop = 1`? -/
@@ -97,6 +97,8 @@ theorem erdos_516.variants.limsup_ratio_eq_one_of_hasFejerGaps : answer(sorry) �
   sorry
 
 #well_defined_obligations erdos_516.variants.limsup_ratio_eq_one_of_hasFejerGaps
-attribute [well_defined] erdos_516.variants.limsup_ratio_eq_one_of_hasFejerGaps
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_516.variants.limsup_ratio_eq_one_of_hasFejerGaps
 
 end Erdos516

@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Calculus.FDeriv.Defs
 import WellDefinedMathlibNew.Core
-import WellDefinedMathlibNew.Mathlib.Algebra.BigOperators.Expect
+import WellDefinedMathlibNew.Mathlib.Analysis.Asymptotics.Defs
 import WellDefinedMathlibNew.Mathlib.Analysis.Convex.Hull
 import WellDefinedMathlibNew.Mathlib.Data.EReal.Operations
 import WellDefinedMathlibNew.Mathlib.Dynamics.PeriodicPts.Defs

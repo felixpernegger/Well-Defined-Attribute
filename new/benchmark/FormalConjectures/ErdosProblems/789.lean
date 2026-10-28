@@ -83,7 +83,7 @@ theorem erdos_789 :
   sorry
 
 #well_defined_obligations erdos_789
-attribute [well_defined] erdos_789
+attribute [well_defined by all_goals try wd_eventually] erdos_789
 
 /--
 Let $h(n)$ be maximal such that if $A\subseteq \mathbb{Z}$ with $\lvert A\rvert=n$
@@ -98,7 +98,7 @@ theorem erdos_789.variants.sq :
   sorry
 
 #well_defined_obligations erdos_789.variants.sq
-attribute [well_defined] erdos_789.variants.sq
+attribute [well_defined by all_goals try wd_eventually] erdos_789.variants.sq
 
 /-- Straus [Str66] proved that $h(n) \ll \sqrt{n}$. -/
 @[category research solved, AMS 5]
@@ -107,7 +107,7 @@ theorem erdos_789.variants.isBigO_sq :
   sorry
 
 #well_defined_obligations erdos_789.variants.isBigO_sq
-attribute [well_defined] erdos_789.variants.isBigO_sq
+attribute [well_defined by all_goals try wd_eventually] erdos_789.variants.isBigO_sq
 
 /-- By the solved variant `erdos_789.variants.isBigO_sq`, in order to prove
 `erdos_789.variants.sq` it suffices to show $\sqrt{n}=O(h(n))$. -/
@@ -117,7 +117,7 @@ theorem erdos_789.variants.sq_isBigO :
   sorry
 
 #well_defined_obligations erdos_789.variants.sq_isBigO
-attribute [well_defined] erdos_789.variants.sq_isBigO
+attribute [well_defined by all_goals try wd_eventually] erdos_789.variants.sq_isBigO
 
 /--
 Let $h(n)$ be maximal such that if $A\subseteq \mathbb{Z}$ with $\lvert A\rvert=n$
@@ -133,7 +133,7 @@ theorem erdos_789.variants.cube_root_linearithmic :
   sorry
 
 #well_defined_obligations erdos_789.variants.cube_root_linearithmic
-attribute [well_defined] erdos_789.variants.cube_root_linearithmic
+attribute [well_defined by all_goals try wd_eventually] erdos_789.variants.cube_root_linearithmic
 
 /-- Erdős [Er62c] and Choi [Ch74b] proved that $(n\log(n))^{1/3}\ll h(n)$. -/
 @[category research solved, AMS 5]
@@ -143,7 +143,9 @@ theorem erdos_789.variants.cube_root_linearithmic_isBigO :
   sorry
 
 #well_defined_obligations erdos_789.variants.cube_root_linearithmic_isBigO
-attribute [well_defined] erdos_789.variants.cube_root_linearithmic_isBigO
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_789.variants.cube_root_linearithmic_isBigO
 
 /-- By the solved variant `erdos_789.variants.cube_root_linearithmic_isBigO`, in order to prove
 `erdos_789.variants.cube_root_linarithmic` it suffices to show $h(n) = O((n\log(n))^{1/3})$. -/
@@ -154,6 +156,8 @@ theorem erdos_789.variants.isBigO_cube_root_linearithmic :
   sorry
 
 #well_defined_obligations erdos_789.variants.isBigO_cube_root_linearithmic
-attribute [well_defined] erdos_789.variants.isBigO_cube_root_linearithmic
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_789.variants.isBigO_cube_root_linearithmic
 
 end Erdos789

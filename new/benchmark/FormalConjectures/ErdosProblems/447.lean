@@ -63,7 +63,7 @@ theorem erdos_447.parts.i : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_447.parts.i
-attribute [well_defined] erdos_447.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_447.parts.i
 
 /--
 How large can a union-free collection $\mathcal{F}$ of subsets of $[n]$ be? By union-free we mean

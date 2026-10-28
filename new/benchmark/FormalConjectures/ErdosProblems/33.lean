@@ -57,7 +57,7 @@ theorem erdos_33 : ⨅ A : {A : Set ℕ | AdditiveBasisCondition A}, Filter.atTo
   sorry
 
 #well_defined_obligations erdos_33
-attribute [well_defined] erdos_33
+attribute [well_defined by all_goals try wd_eventually] erdos_33
 
 /--
 Erdos observed that this value is finite and > 1. This records the lower bound `> 1`,
@@ -71,7 +71,7 @@ theorem erdos_33.variants.one_mem_lowerBounds :
   sorry
 
 #well_defined_obligations erdos_33.variants.one_mem_lowerBounds
-attribute [well_defined] erdos_33.variants.one_mem_lowerBounds
+attribute [well_defined by all_goals try wd_eventually] erdos_33.variants.one_mem_lowerBounds
 
 /--
 The smallest possible value of `lim sup n → ∞ |A ∩ {1, …, N}| / N^(1/2)`
@@ -85,6 +85,6 @@ theorem erdos_33.variants.vanDoorn :
   sorry
 
 #well_defined_obligations erdos_33.variants.vanDoorn
-attribute [well_defined] erdos_33.variants.vanDoorn
+attribute [well_defined by all_goals try wd_eventually] erdos_33.variants.vanDoorn
 
 end Erdos33

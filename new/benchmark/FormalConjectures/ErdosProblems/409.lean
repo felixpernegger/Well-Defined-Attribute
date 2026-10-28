@@ -174,7 +174,7 @@ attribute [well_defined by
     intro j _
     have h1 := key j
     have h2 := hσ _ h1
-    refine ⟨by simp, by simp, ?_, ?_⟩ <;> simp only [WellDefined.rawIterate] <;> omega
+    refine ⟨by simp, ?_, ?_⟩ <;> simp only [WellDefined.rawIterate] <;> omega
   ] erdos_409.variants.sigma
 
 /-- If $n > 1$ then the iteration $n\mapsto\sigma(n) - 1$ necessarily reaches a prime.
@@ -203,7 +203,7 @@ attribute [well_defined by
     intro j _
     have h1 := key j
     have h2 := hσ _ h1
-    refine ⟨by simp, by simp, ?_, ?_⟩ <;> simp only [WellDefined.rawIterate] <;> omega
+    refine ⟨by simp, ?_, ?_⟩ <;> simp only [WellDefined.rawIterate] <;> omega
   ] erdos_409.variants.sigma_termination
 
 -- Formalisation note: See the above formalisation note for the rationale
@@ -257,6 +257,8 @@ theorem erdos_409.variants.sigma_prime_termination :
 
 #well_defined_obligations erdos_409.variants.sigma_prime_termination
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals
     have hσ : ∀ x, 1 < x → x + 1 ≤ σ 1 x := fun x hx => by
       rw [ArithmeticFunction.sigma_one_apply, Nat.sum_divisors_eq_sum_properDivisors_add_self]
@@ -273,7 +275,7 @@ attribute [well_defined by
     intro j _
     have h1 := key j
     have h2 := hσ _ h1
-    refine ⟨by simp, by simp, ?_, ?_⟩ <;> simp only [WellDefined.rawIterate] <;> omega
+    refine ⟨by simp, ?_, ?_⟩ <;> simp only [WellDefined.rawIterate] <;> omega
   ] erdos_409.variants.sigma_prime_termination
 
 end Erdos409

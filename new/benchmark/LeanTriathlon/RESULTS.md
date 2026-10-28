@@ -10,8 +10,8 @@ with the attribute of the new design against the tags of `WellDefinedMathlibNew`
 (111 problems, `NagellLutzTheorem` has two), **99 are certified and 13 fail**, the same 13 as in
 old, each with its old triage comment; the 9 refactorings `X.refactored` are certified again and
 their equivalences `X.iff_refactored` still compile. What is new is that **definitions are checked
-where they are defined**: 4 of the 101 definition checks fail (2 `order`, 2 `junk, benign`), all
-triaged. So 17 checks fail in total (old: 13), and one problem, `BrascampLieb`, fails although its
+where they are defined**: 3 of the 101 definition checks fail (2 `order`, 1 `junk, benign`), all
+triaged. So 16 checks fail in total (old: 13), and one problem, `BrascampLieb`, fails although its
 statement is certified. No statement is made false or vacuous by a junk value.
 
 ## Summary
@@ -33,11 +33,11 @@ Per check:
 |---|---|---|---|
 | main statements | 112 | 99 | 13 (`junk, benign` 7, `junk, benign` excluding 2, `self-guarding` 3, `order` 1) |
 | refactored statements `X.refactored` | 9 | 9 | 0 |
-| definitions (`@[well_defined …]`, recursive ones by `attribute [well_defined if …]`) | 101 | 97 | 4 (`order` 2, `junk, benign` 2) |
-| **total** | **222** | **205** | **17** |
+| definitions (`@[well_defined …]`, recursive ones by `attribute [well_defined if …]`) | 101 | 98 | 3 (`order` 2, `junk, benign` 1) |
+| **total** | **222** | **206** | **16** |
 
-`triaged leantriathlon --new`: 17 failing checks (`refactored` 9, `not refactored` 4, `order` 2,
-`junk, benign` 2; the first two are the statements' leading markers), none untriaged.
+`triaged leantriathlon`: 16 failing checks (`refactored` 9, `not refactored` 4, `order` 2,
+`junk, benign` 1; the first two are the statements' leading markers), none untriaged.
 
 ## Failing checks
 
@@ -64,7 +64,6 @@ Definitions (new):
 |---|---|---|---|
 | `BrascampLieb` | `LinearMap.EssRankAux`, `LinearMap.EssentialRank` | order | the type of `hn : Module.finrank 𝕜 E = n` needs `Module.rank 𝕜 E < ℵ₀`, but upstream's `variable` line binds `[FiniteDimensional 𝕜 E]` after `hn` |
 | `FareySequence` | `FareySet` | junk, benign | `n / d` at `d = 0`; `0` is in the set anyway |
-| `SzemerediTheorem` | `upperDensity` | junk, benign | `|A ∩ [0, n]| / n` at `n = 0`, one term of a `limsup` |
 
 ## Refactoring the failing statements
 
@@ -107,9 +106,9 @@ No statement verdict differs. Differences in the checks:
 |---|---|---|---|
 | `BrascampLieb`: `EssRankAux`, `EssentialRank` | not checked (`for body` checked only the body; the uses were finite-dimensional) | fail, `order` | the new design checks a definition's parameter types left to right, and `[FiniteDimensional 𝕜 E]` comes after `hn` in upstream's `variable` line. The problem `BrascampLieb` thus fails (old: certified); its statement `upperBound` is certified |
 | `FareySequence`: `FareySet` | junk reported at `farey_riemann_abs` | fail, `junk, benign` | junk independent of the statement is reported once at the definition; `farey_riemann_abs` still fails (`FareyDifference`) |
-| `SzemerediTheorem`: `upperDensity` | junk reported at `szemeredi` | fail, `junk, benign` | the false closed condition `∀ n, (n : ℝ) ≠ 0` is reported at the definition; `szemeredi` still fails, through the boundedness conditions (`… / n` inside them) |
+| `SzemerediTheorem`: `upperDensity` | junk reported at `szemeredi` | certified (since the `limsup` tag, see the end) | the junk `… / n` at `n = 0` is inside the `limsup`, which now only needs its function eventually; `szemeredi` still fails, through the boundedness conditions |
 
-Hence 17 failing checks instead of 13, and 98 certified problems instead of 99. Edits beyond the
+Hence 16 failing checks instead of 13, and 98 certified problems instead of 99. Edits beyond the
 generated port (all marked `-- port:`):
 
 - `Kraft`: the dumped condition `WellDefinedDump.wdOf (stringsOfLength n)` (a dump artefact)
@@ -143,3 +142,13 @@ generated port (all marked `-- port:`):
    leaves before splitting (`repeat' first | leaf | refine ⟨?_, ?_⟩ | intro _`).
 7. **Context pruning** is still switched off for `upperBound` (and `BergeTheorem`), as in old.
    Switching it off for `EssRankAux` made `grind` run for minutes without finishing.
+
+## Tagging the asymptotic notations and `limsup` (2026-10-28)
+
+`Asymptotics.IsBigO`, `IsLittleO`, `IsTheta`, `IsBigOWith` and `IsEquivalent` (`=O[`, `=o[`,
+`=Θ[`, `~[`, and the `≪`/`≫` of formal-conjectures) are tagged with `∀ᶠ x in l, DefinedAt f x` for
+both functions, `Filter.IsBoundedUnder`/`IsCoboundedUnder` likewise, and `limsup`/`liminf` (and
+`blimsup`/`bliminf`) get the condition `∀ᶠ x in f, DefinedAt u x` before their boundedness
+conditions. The checks use `wd_eventually` (and `wd_pointwise` before hand proofs). Certified by this: the
+definition `SzemerediTheorem.upperDensity` (`junk, benign` before: `|A ∩ [0, n]| / n` at `n = 0`,
+one term of a `limsup`); `szemeredi` still fails on the boundedness conditions.

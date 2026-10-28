@@ -84,7 +84,7 @@ theorem erdos_394.parts.i :
   sorry
 
 #well_defined_obligations erdos_394.parts.i
-attribute [well_defined] erdos_394.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_394.parts.i
 
 /--
 Is it true that, for $k\geq 2$, $\sum_{n\leq x}t_{k+1}(n) =o\left(\sum_{n\leq x}t_k(n)\right)?$
@@ -99,7 +99,7 @@ theorem erdos_394.parts.ii :
   sorry
 
 #well_defined_obligations erdos_394.parts.ii
-attribute [well_defined] erdos_394.parts.ii
+attribute [well_defined by all_goals try wd_eventually] erdos_394.parts.ii
 
 /--
 In [ErGr80] they mention a conjecture of Erdős that the sum is $o(x^2)$. This was proved by Erdős
@@ -115,7 +115,7 @@ theorem erdos_394.variants.hall_bound :
 -- junk, benign: the logarithms are junk for small `x` in an asymptotic (`≪`) bound. `t k n` needs a
 -- witness, `m = n` (`n ≥ 1`, `k ≥ 1`): true.
 #well_defined_obligations erdos_394.variants.hall_bound
-attribute [well_defined] erdos_394.variants.hall_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_394.variants.hall_bound
 
 /--
 Erdős and Hall conjecture that the sum is $o(x^2/(\log x)^c)$ for any $c<\log 2$.
@@ -128,7 +128,7 @@ theorem erdos_394.variants.hall_conjecture :
   sorry
 
 #well_defined_obligations erdos_394.variants.hall_conjecture
-attribute [well_defined] erdos_394.variants.hall_conjecture
+attribute [well_defined by all_goals try wd_eventually] erdos_394.variants.hall_conjecture
 
 /--
 Since $t_2(p)=p-1$ for prime $p$ it is trivial that $\sum_{n\leq x}t_2(n)\gg \frac{x^2}{\log x}$.
@@ -141,7 +141,7 @@ theorem erdos_394.variants.lower_bound :
 
 -- junk, benign: `log x` at small `x` in an asymptotic (`≪`) bound; `t 2 n` is defined for `n ≥ 1`.
 #well_defined_obligations erdos_394.variants.lower_bound
-attribute [well_defined] erdos_394.variants.lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_394.variants.lower_bound
 
 /--
 They ask about the behaviour of $t_{n-3}(n!)$ and also ask whether, for infinitely many $n$,

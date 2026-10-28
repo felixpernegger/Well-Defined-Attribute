@@ -66,7 +66,7 @@ theorem erdos_41 (A : Set ℕ) (h_triple : NtupleCondition A 3) (h_infinite : A.
   sorry
 
 #well_defined_obligations erdos_41
-attribute [well_defined] erdos_41
+attribute [well_defined by all_goals try wd_eventually] erdos_41
 
 /--
 Erdős proved that if the pairwise sums $a+b$ are all distinct aside from the trivial
@@ -79,6 +79,6 @@ theorem erdos_41.variants.pairwise (A : Set ℕ) (hA₂ : NtupleCondition A 2) (
   sorry
 
 #well_defined_obligations erdos_41.variants.pairwise
-attribute [well_defined] erdos_41.variants.pairwise
+attribute [well_defined by all_goals try wd_eventually] erdos_41.variants.pairwise
 
 end Erdos41

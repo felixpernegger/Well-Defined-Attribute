@@ -166,7 +166,7 @@ theorem conjecture1 :
 -- junk, benign: the frequency divides by `n`, junk only at `n = 0`, which `liminf … atTop`
 -- ignores. The boundedness side conditions of `liminf` hold: the frequencies lie in `[0, 1]`.
 #well_defined_obligations conjecture1
-attribute [well_defined] conjecture1
+attribute [well_defined by all_goals try wd_eventually] conjecture1
 
 /--
 Conjecture 2: 1, 6 and 16 appear only once and 3 appears twice in the sequence,

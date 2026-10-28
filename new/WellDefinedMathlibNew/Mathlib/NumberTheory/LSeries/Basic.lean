@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.LSeries.Basic
 import WellDefinedMathlibNew.Core
+import WellDefinedMathlibNew.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 import WellDefinedMathlibNew.Mathlib.Analysis.Convex.Hull
 import WellDefinedMathlibNew.Mathlib.Analysis.Normed.Affine.Isometry
 import WellDefinedMathlibNew.Mathlib.Analysis.SpecialFunctions.Pow.Real

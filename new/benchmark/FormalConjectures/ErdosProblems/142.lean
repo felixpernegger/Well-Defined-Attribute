@@ -62,7 +62,7 @@ theorem erdos_142.variants.lower (k : ℕ) (hk : 1 < k) :
   sorry
 
 #well_defined_obligations erdos_142.variants.lower
-attribute [well_defined] erdos_142.variants.lower
+attribute [well_defined by all_goals try wd_eventually] erdos_142.variants.lower
 
 
 /--

@@ -86,7 +86,7 @@ theorem erdos_156 :
   sorry
 
 #well_defined_obligations erdos_156
-attribute [well_defined] erdos_156
+attribute [well_defined by all_goals try wd_eventually] erdos_156
 
 @[category test, AMS 5]
 theorem greedySidonSet_isSidon (n : ℕ) : IsSidon (Finset.greedySidonBelow n : Set ℕ) := by
@@ -104,7 +104,7 @@ theorem erdos_156.variants.greedy_lower_bound :
   sorry
 
 #well_defined_obligations erdos_156.variants.greedy_lower_bound
-attribute [well_defined] erdos_156.variants.greedy_lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_156.variants.greedy_lower_bound
 
 /--
 Ruzsa [Ru98b] constructed a maximal Sidon set of size $\ll (N\log N)^{1/3}$.
@@ -115,8 +115,7 @@ theorem erdos_156.variants.ruzsa_upper_bound :
       (fun N ↦ ((N : ℝ) * Real.log N) ^ (1 / 3 : ℝ)) := by
   sorry
 
--- junk, benign: `log N` at `N = 0` in an asymptotic (`≪`) bound.
 #well_defined_obligations erdos_156.variants.ruzsa_upper_bound
-attribute [well_defined] erdos_156.variants.ruzsa_upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_156.variants.ruzsa_upper_bound
 
 end Erdos156

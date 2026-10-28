@@ -62,7 +62,7 @@ theorem erdos_32.variants.log_squared : ∃ A : Set ℕ,
   sorry
 
 #well_defined_obligations erdos_32.variants.log_squared
-attribute [well_defined] erdos_32.variants.log_squared
+attribute [well_defined by all_goals try wd_eventually] erdos_32.variants.log_squared
 
 open scoped Classical in
 /--
@@ -77,7 +77,7 @@ theorem erdos_32.variants.liminf_gt_one : ∀ A : Set ℕ,
   sorry
 
 #well_defined_obligations erdos_32.variants.liminf_gt_one
-attribute [well_defined] erdos_32.variants.liminf_gt_one
+attribute [well_defined by all_goals try wd_eventually] erdos_32.variants.liminf_gt_one
 
 open scoped Classical in
 /--
@@ -92,7 +92,7 @@ theorem erdos_32 : answer(sorry) ↔ ∃ A : Set ℕ,
   sorry
 
 #well_defined_obligations erdos_32
-attribute [well_defined] erdos_32
+attribute [well_defined by all_goals try wd_eventually] erdos_32
 
 open scoped Classical in
 /--
@@ -107,7 +107,7 @@ theorem erdos_32.variants.log_bound : answer(sorry) ↔ ∃ A : Set ℕ,
   sorry
 
 #well_defined_obligations erdos_32.variants.log_bound
-attribute [well_defined] erdos_32.variants.log_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_32.variants.log_bound
 
 open scoped Classical in
 /--
@@ -123,6 +123,6 @@ theorem erdos_32.variants.ruzsa : ∀ A : Set ℕ,
   sorry
 
 #well_defined_obligations erdos_32.variants.ruzsa
-attribute [well_defined] erdos_32.variants.ruzsa
+attribute [well_defined by all_goals try wd_eventually] erdos_32.variants.ruzsa
 
 end Erdos32

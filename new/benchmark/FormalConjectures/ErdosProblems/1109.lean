@@ -75,7 +75,7 @@ theorem erdos_1109 :
   sorry
 
 #well_defined_obligations erdos_1109
-attribute [well_defined] erdos_1109
+attribute [well_defined by all_goals try wd_eventually] erdos_1109
 
 /--
 Is the stronger polylogarithmic bound $f(N) \leq (\log N)^{O(1)}$ true?
@@ -87,7 +87,7 @@ theorem erdos_1109.variants.polylog :
   sorry
 
 #well_defined_obligations erdos_1109.variants.polylog
-attribute [well_defined] erdos_1109.variants.polylog
+attribute [well_defined by all_goals try wd_eventually] erdos_1109.variants.polylog
 
 /--
 Erdős and Sárközy [ErSa87] proved the lower bound $\log N \ll f(N)$.
@@ -98,7 +98,7 @@ theorem erdos_1109.variants.erdos_sarkozy_lower :
   sorry
 
 #well_defined_obligations erdos_1109.variants.erdos_sarkozy_lower
-attribute [well_defined] erdos_1109.variants.erdos_sarkozy_lower
+attribute [well_defined by all_goals try wd_eventually] erdos_1109.variants.erdos_sarkozy_lower
 
 /--
 Erdős and Sárközy [ErSa87] proved the upper bound $f(N) \ll N^{3/4}\log N$.
@@ -110,7 +110,7 @@ theorem erdos_1109.variants.erdos_sarkozy_upper :
   sorry
 
 #well_defined_obligations erdos_1109.variants.erdos_sarkozy_upper
-attribute [well_defined] erdos_1109.variants.erdos_sarkozy_upper
+attribute [well_defined by all_goals try wd_eventually] erdos_1109.variants.erdos_sarkozy_upper
 
 /--
 Konyagin [Ko04] improved the lower bound to
@@ -123,7 +123,7 @@ theorem erdos_1109.variants.konyagin_lower :
   sorry
 
 #well_defined_obligations erdos_1109.variants.konyagin_lower
-attribute [well_defined] erdos_1109.variants.konyagin_lower
+attribute [well_defined by all_goals try wd_eventually] erdos_1109.variants.konyagin_lower
 
 /--
 Konyagin [Ko04] improved the upper bound to $f(N) \ll N^{11/15+o(1)}$.
@@ -135,6 +135,6 @@ theorem erdos_1109.variants.konyagin_upper :
   sorry
 
 #well_defined_obligations erdos_1109.variants.konyagin_upper
-attribute [well_defined] erdos_1109.variants.konyagin_upper
+attribute [well_defined by all_goals try wd_eventually] erdos_1109.variants.konyagin_upper
 
 end Erdos1109

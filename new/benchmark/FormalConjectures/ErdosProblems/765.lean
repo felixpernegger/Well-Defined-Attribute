@@ -71,6 +71,8 @@ theorem erdos_765 :
 
 #well_defined_obligations erdos_765
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_free_bot
   ] erdos_765
 
@@ -88,6 +90,8 @@ theorem erdos_765.variants.second_term : answer(False) ↔
 
 #well_defined_obligations erdos_765.variants.second_term
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_free_bot
   ] erdos_765.variants.second_term
 

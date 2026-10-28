@@ -65,7 +65,10 @@ $$\lvert A\cap \{1,\ldots,N\}\rvert \gg \frac{N^{1/2}}{g(N)}$$
 implies $\limsup 1_A\ast 1_A(n)=\infty$.
 -/
 @[well_defined if [∀ (A : Set ℕ) (N : ℕ), g N ≠ (0 : ℝ)]
-  by all_goals try first | wd_conds | exact (Set.finite_Icc 1 _).inter_of_right _]
+  by
+    all_goals try wd_eventually
+    wd_pointwise
+    all_goals try first | wd_conds | exact (Set.finite_Icc 1 _).inter_of_right _]
 def Erdos40For (g : ℕ → ℝ) : Prop :=
   ∀ A : Set ℕ,
     (fun N : ℕ ↦ √N / g N) =O[atTop] (fun N ↦ ((A ∩ .Icc 1 N).ncard : ℝ)) →

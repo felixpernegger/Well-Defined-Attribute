@@ -79,10 +79,8 @@ theorem green_46.improve_lower :
     (bestLower =o[atTop] ans) ∧ (ans ≪ maxY) := by
   sorry
 
--- junk, benign: `bestLower x` takes `log (log (log x))` and divides by `log (log x)`, junk for
--- `x ≤ 2` (`log (log x) ≤ 0`); `=o[atTop]` and `≪` do not see small `x`.
 #well_defined_obligations green_46.improve_lower
-attribute [well_defined] green_46.improve_lower
+attribute [well_defined by all_goals try wd_eventually] green_46.improve_lower
 
 /-- We conjecture that the best-known upper bound can be improved. -/
 @[category research open, AMS 11]
@@ -101,10 +99,8 @@ theorem green_46.improve_upper_conjectured :
       maxY ≪ fun x ↦ (x : ℝ) ^ (1 + o x) := by
   sorry
 
--- junk, benign: `(x : ℝ) ^ (1 + o x)` at `x = 0` is junk if `1 + o 0 < 0`; `≪` does not see
--- `x = 0`.
 #well_defined_obligations green_46.improve_upper_conjectured
-attribute [well_defined] green_46.improve_upper_conjectured
+attribute [well_defined by all_goals try wd_eventually] green_46.improve_upper_conjectured
 
 /-- Best known lower bound: $y \gg x \frac{\log x \log \log \log x}{\log \log x}$ [Ra38]. -/
 @[category research solved, AMS 11]
@@ -112,10 +108,8 @@ theorem green_46.variants.lower :
     bestLower ≪ maxY := by
   sorry
 
--- junk, benign: `bestLower x` takes `log (log (log x))` and divides by `log (log x)`, junk for
--- `x ≤ 2` (`log (log x) ≤ 0`); `=o[atTop]` and `≪` do not see small `x`.
 #well_defined_obligations green_46.variants.lower
-attribute [well_defined] green_46.variants.lower
+attribute [well_defined by all_goals try wd_eventually] green_46.variants.lower
 
 /-- Best known upper bound: $y \ll x^2$ [Iw78]. -/
 @[category research solved, AMS 11]

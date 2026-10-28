@@ -34,12 +34,12 @@ MoserWorm, FermatCatalan, Mills, Pollock and SparseRuler moved their proofs into
 
 | Outcome | Checks |
 |---|---|
-| certified | 447 |
-| `junk, benign` | 50 |
+| certified | 448 |
+| `junk, benign` | 49 |
 | `junk, self-refuting` | 8 |
 | `junk, benign (excluding)` | 2 |
 | `JUNK, weaker than intended` (`EllipticCurveRank`) | 1 |
-| **failing** | **61** |
+| **failing** | **60** |
 | failing definitions (above), all `junk, benign` | 7 |
 
 ## Findings about the port and the new design

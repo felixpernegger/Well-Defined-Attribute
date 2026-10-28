@@ -77,7 +77,7 @@ theorem erdos_1028 :
   sorry
 
 #well_defined_obligations erdos_1028
-attribute [well_defined] erdos_1028
+attribute [well_defined by all_goals try wd_eventually] erdos_1028
 
 /-- Erdős [Er63d] proved
 $$\frac{n}{4}\leq H(n) \ll n^{3/2}.$$
@@ -99,7 +99,7 @@ theorem erdos_1028.variants.upper_bound :
   sorry
 
 #well_defined_obligations erdos_1028.variants.upper_bound
-attribute [well_defined] erdos_1028.variants.upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_1028.variants.upper_bound
 
 /-- Erdős and Spencer [ErSp71] proved that $H(n)\gg n^{3/2}$. -/
 @[category research solved, AMS 5]
@@ -108,6 +108,6 @@ theorem erdos_1028.variants.erdos_spencer :
   sorry
 
 #well_defined_obligations erdos_1028.variants.erdos_spencer
-attribute [well_defined] erdos_1028.variants.erdos_spencer
+attribute [well_defined by all_goals try wd_eventually] erdos_1028.variants.erdos_spencer
 
 end Erdos1028

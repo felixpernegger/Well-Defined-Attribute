@@ -69,6 +69,6 @@ theorem erdos_659 : answer(True) ↔ ∃ A : ℕ → Finset ℝ²,
   sorry
 
 #well_defined_obligations erdos_659
-attribute [well_defined] erdos_659
+attribute [well_defined by all_goals try wd_eventually] erdos_659
 
 end Erdos659

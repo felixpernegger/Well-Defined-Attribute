@@ -61,7 +61,7 @@ theorem erdos_513 : answer(sorry) =
   sorry
 
 #well_defined_obligations erdos_513
-attribute [well_defined] erdos_513
+attribute [well_defined by all_goals try wd_eventually] erdos_513
 
 /-- For all transcendental entire function `f`, `liminf (fun r : ℝ => ratio r f) atTop ≤ 2 / π - c`
 for some `c > 0`. This is proved in [ClHa64]. -/
@@ -72,7 +72,7 @@ theorem erdos_513.variants.upper_bound : ∃ c > 0,
   sorry
 
 #well_defined_obligations erdos_513.variants.upper_bound
-attribute [well_defined] erdos_513.variants.upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_513.variants.upper_bound
 
 /-- For all transcendental entire function `f`, `liminf (fun r : ℝ => ratio r f) atTop > 1 / 2`. -/
 @[category research solved, AMS 30]
@@ -82,6 +82,6 @@ theorem erdos_513.variants.lower_bound :
   sorry
 
 #well_defined_obligations erdos_513.variants.lower_bound
-attribute [well_defined] erdos_513.variants.lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_513.variants.lower_bound
 
 end Erdos513

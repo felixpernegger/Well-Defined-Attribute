@@ -116,6 +116,8 @@ theorem erdos_961.variants.jutila_ramachandra_shorey_upper_bound :
   sorry
 
 #well_defined_obligations erdos_961.variants.jutila_ramachandra_shorey_upper_bound
-attribute [well_defined] erdos_961.variants.jutila_ramachandra_shorey_upper_bound
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_961.variants.jutila_ramachandra_shorey_upper_bound
 
 end Erdos961

@@ -104,7 +104,7 @@ theorem erdos_865.variants.sos :
   sorry
 
 #well_defined_obligations erdos_865.variants.sos
-attribute [well_defined] erdos_865.variants.sos
+attribute [well_defined by all_goals try wd_eventually] erdos_865.variants.sos
 
 /--
 Choi, Erdős, and Szemerédi [CES75] have proved that, for all $k\geq 3$, there exists $\epsilon_k>0$

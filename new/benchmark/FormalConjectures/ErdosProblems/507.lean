@@ -106,7 +106,7 @@ theorem erdos_507.equivalent:
   sorry
 
 #well_defined_obligations erdos_507.equivalent
-attribute [well_defined] erdos_507.equivalent
+attribute [well_defined by all_goals try wd_eventually] erdos_507.equivalent
 
 /--
 Estimate a lower bound for$\alpha(n)$.
@@ -122,6 +122,8 @@ theorem erdos_507.lower:
 -- of `α`'s set is true, areas in the unit disc being `≤ π`, but not proved.)
 #well_defined_obligations erdos_507.lower
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals try exact ⟨0, by rintro _ ⟨p, -, -, rfl⟩; exact abs_nonneg _⟩
@@ -139,6 +141,8 @@ theorem erdos_507.upper:
 -- junk, benign: as `erdos_507.lower`; also `upperBarrier 0 = 1 / 0 ^ (7 / 6) = 0`.
 #well_defined_obligations erdos_507.upper
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals try exact ⟨0, by rintro _ ⟨p, -, -, rfl⟩; exact abs_nonneg _⟩
@@ -152,7 +156,7 @@ theorem erdos_507.variants.upper_trivial : α ≪ (fun n ↦ 1 / (n : ℝ)) := b
   sorry
 
 #well_defined_obligations erdos_507.variants.upper_trivial
-attribute [well_defined] erdos_507.variants.upper_trivial
+attribute [well_defined by all_goals try wd_eventually] erdos_507.variants.upper_trivial
 
 /--
 Erdős observed that $\alpha(n) \gg 1/n^2$.
@@ -162,7 +166,7 @@ theorem erdos_507.variants.lower_erdos : α ≫ (fun n ↦ 1 / (n : ℝ) ^ 2) :=
   sorry
 
 #well_defined_obligations erdos_507.variants.lower_erdos
-attribute [well_defined] erdos_507.variants.lower_erdos
+attribute [well_defined by all_goals try wd_eventually] erdos_507.variants.lower_erdos
 
 /--
 Current best lower bound [KPS82].
@@ -172,7 +176,7 @@ theorem erdos_507.variants.lower_kps82 : lowerBest ≪ α := by
   sorry
 
 #well_defined_obligations erdos_507.variants.lower_kps82
-attribute [well_defined] erdos_507.variants.lower_kps82
+attribute [well_defined by all_goals try wd_eventually] erdos_507.variants.lower_kps82
 
 /--
 Current best upper bound [CPZ24]: $\alpha(n) \ll n^{-7/6 + o(1)}$.

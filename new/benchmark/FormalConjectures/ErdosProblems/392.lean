@@ -58,7 +58,7 @@ theorem erdos_392 (A : ℕ → ℕ) (h : ∀ n > 0,
   sorry
 
 #well_defined_obligations erdos_392
-attribute [well_defined] erdos_392
+attribute [well_defined by all_goals try wd_eventually] erdos_392
 
 /--
 If we change the condition to $a_t \leq n$ it can be shown that
@@ -75,7 +75,7 @@ theorem erdos_392.variants.lower (A : ℕ → ℕ)
   sorry
 
 #well_defined_obligations erdos_392.variants.lower
-attribute [well_defined] erdos_392.variants.lower
+attribute [well_defined by all_goals try wd_eventually] erdos_392.variants.lower
 
 /--
 Cambie has observed that a positive answer follows from the result above with $a_t \leq n$, simply
@@ -87,9 +87,7 @@ theorem erdos_392.variants.implication (h : type_of% erdos_392.variants.lower) :
     type_of% erdos_392 := by
   sorry
 
--- junk, benign: `n / log n` (and `n / (2 log n)`) are junk only at `n = 0, 1`, inside `=o[atTop]`
--- (the statement is asymptotic, through `type_of%`).
 #well_defined_obligations erdos_392.variants.implication
-attribute [well_defined] erdos_392.variants.implication
+attribute [well_defined by all_goals try wd_eventually] erdos_392.variants.implication
 
 end Erdos392

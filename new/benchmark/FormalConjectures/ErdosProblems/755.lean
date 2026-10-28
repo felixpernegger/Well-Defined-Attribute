@@ -132,6 +132,6 @@ theorem erdos_755.variants.any_size_cdl :
   sorry
 
 #well_defined_obligations erdos_755.variants.any_size_cdl
-attribute [well_defined] erdos_755.variants.any_size_cdl
+attribute [well_defined by all_goals try wd_eventually] erdos_755.variants.any_size_cdl
 
 end Erdos755

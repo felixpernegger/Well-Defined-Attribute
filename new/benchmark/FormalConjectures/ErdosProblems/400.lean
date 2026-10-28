@@ -60,7 +60,7 @@ theorem erdos_400.parts.i :
   sorry
 
 #well_defined_obligations erdos_400.parts.i
-attribute [well_defined] erdos_400.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_400.parts.i
 
 /--
 Is it true that there is a constant $c_k$ such that for almost all $n < x$ we have
@@ -88,7 +88,7 @@ theorem erdos_400.variants.upper_bound (k : ℕ) (hk : k ≥ 2) :
   sorry
 
 #well_defined_obligations erdos_400.variants.upper_bound
-attribute [well_defined] erdos_400.variants.upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_400.variants.upper_bound
 
 
 /-- For $k \ge 2$, $g_k(n) > 0$. We show this by choosing $a = (n, 1, 0, \ldots, 0)$. -/

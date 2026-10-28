@@ -89,7 +89,7 @@ theorem erdos_321.variants.isTheta :
   sorry
 
 #well_defined_obligations erdos_321.variants.isTheta
-attribute [well_defined] erdos_321.variants.isTheta
+attribute [well_defined by all_goals try wd_eventually] erdos_321.variants.isTheta
 
 /--
 Let $R(N)$ be the size of the largest $A\subseteq\{1, ..., N\}$ such that all sums $\sum_{n\in S} \frac{1}{n}$ are distinct for $S\subseteq A$. Find the simplest $g(N)$ such that $R(N) = O(g(N))$.
@@ -100,7 +100,7 @@ theorem erdos_321.variants.isBigO :
   sorry
 
 #well_defined_obligations erdos_321.variants.isBigO
-attribute [well_defined] erdos_321.variants.isBigO
+attribute [well_defined by all_goals try wd_eventually] erdos_321.variants.isBigO
 
 /--
 Let $R(N)$ be the size of the largest $A\subseteq\{1, ..., N\}$ such that all sums $\sum_{n\in S} \frac{1}{n}$ are distinct for $S\subseteq A$. Find the simplest $g(N)$ such that $R(N) = o(g(N))$.
@@ -111,7 +111,7 @@ theorem erdos_321.variants.isLittleO :
   sorry
 
 #well_defined_obligations erdos_321.variants.isLittleO
-attribute [well_defined] erdos_321.variants.isLittleO
+attribute [well_defined by all_goals try wd_eventually] erdos_321.variants.isLittleO
 
 /--
 Let $R(N)$ be the maximal such size. Results of Bleicher and Erdős from [BlEr75] and [BlEr76b] imply that

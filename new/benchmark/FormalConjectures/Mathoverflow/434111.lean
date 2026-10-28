@@ -73,10 +73,8 @@ theorem restricted_prime_number_theorem :
     answer(sorry) ↔ ((fun n : ℕ => (piRestricted n : ℝ)) ~[atTop] (fun n : ℕ => (n : ℝ) / (2 * Real.log n))) := by
   sorry
 
--- junk, benign: `n / (2 log n)` divides by `log n = 0` at `n = 0, 1`, invisible to `~[atTop]`;
--- `nth Nat.Prime` is total (infinitely many primes).
 #well_defined_obligations restricted_prime_number_theorem
-attribute [well_defined] restricted_prime_number_theorem
+attribute [well_defined by all_goals try wd_eventually] restricted_prime_number_theorem
 
 /--
 Meštrović's original formulation [Me18, Conjecture 3.3]: the sequence of sums of the
@@ -89,9 +87,9 @@ theorem restricted_prime_number_theorem.variants.even_subsequence :
         (fun m : ℕ => (m : ℝ) / Real.log m)) := by
   sorry
 
--- junk, benign: `m / log m` divides by `log n = 0` at `m = 0, 1`, invisible to `~[atTop]`;
--- `nth Nat.Prime` is total (infinitely many primes).
 #well_defined_obligations restricted_prime_number_theorem.variants.even_subsequence
-attribute [well_defined] restricted_prime_number_theorem.variants.even_subsequence
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] restricted_prime_number_theorem.variants.even_subsequence
 
 end MathOverflow434111

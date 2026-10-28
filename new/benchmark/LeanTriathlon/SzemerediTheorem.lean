@@ -21,13 +21,13 @@ section Main
 
 open Nat Filter Set
 
--- junk, benign: the density `|A ∩ [0, n]| / n` is junk (`0`) at `n = 0`, one term of a `limsup`;
--- a closed condition `∀ n : ℕ, (n : ℝ) ≠ 0` (false), so it is reported here (and again at
--- `szemeredi`, through the well-definedness of the boundedness conditions).
 @[well_defined if [∀ (n : ℕ), (A ∩ Set.Icc (0 : ℕ) n).Finite,
     Filter.IsBoundedUnder (fun (x1 x2 : ℝ) ↦ x1 ≤ x2) Filter.atTop fun (n : ℕ) ↦ HDiv.hDiv (α := ℝ) (↑(A ∩ Set.Icc (0 : ℕ) n).ncard : ℝ) (↑n : ℝ),
     Filter.IsCoboundedUnder (fun (x1 x2 : ℝ) ↦ x1 ≤ x2) Filter.atTop fun (n : ℕ) ↦ HDiv.hDiv (α := ℝ) (↑(A ∩ Set.Icc (0 : ℕ) n).ncard : ℝ) (↑n : ℝ)]
-  by all_goals try wd_conds]
+  by
+    all_goals try wd_eventually
+    wd_pointwise
+    all_goals try wd_conds]
 noncomputable def upperDensity (A : Set ℕ) : ℝ :=
   limsup (fun (n : ℕ) ↦ (A ∩ Icc 0 n).ncard / (↑n : ℝ)) atTop
 
@@ -42,6 +42,6 @@ theorem szemeredi {A : Set ℕ} (h : 0 < _root_.upperDensity A) (n : ℕ) :
 -- junk, benign: the density `|A ∩ [0, n]| / n` is junk (`0`) at `n = 0`, one term of a `limsup`.
 -- The other conditions (finiteness, boundedness by `2`) hold.
 #well_defined_obligations szemeredi
-attribute [well_defined] szemeredi
+attribute [well_defined by all_goals try wd_eventually] szemeredi
 
 end Main

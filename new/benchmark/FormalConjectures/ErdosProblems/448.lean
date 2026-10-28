@@ -167,6 +167,6 @@ theorem erdos_448.variants.ford :
   sorry
 
 #well_defined_obligations erdos_448.variants.ford
-attribute [well_defined] erdos_448.variants.ford
+attribute [well_defined by all_goals try wd_eventually] erdos_448.variants.ford
 
 end Erdos448

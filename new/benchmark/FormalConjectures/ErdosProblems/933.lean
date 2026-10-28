@@ -63,7 +63,7 @@ theorem erdos_933 :
   sorry
 
 #well_defined_obligations erdos_933
-attribute [well_defined] erdos_933
+attribute [well_defined by all_goals try wd_eventually] erdos_933
 
 /--
 Mahler proved (a more general result that implies in particular) that $2^k3^l<n^{1+o(1)}$.

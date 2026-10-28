@@ -73,6 +73,6 @@ theorem erdos_299.variants.density : ∀ (A : Set ℕ), 0 ∉ A → 0 < A.upperD
   sorry
 
 #well_defined_obligations erdos_299.variants.density
-attribute [well_defined] erdos_299.variants.density
+attribute [well_defined by all_goals try wd_eventually] erdos_299.variants.density
 
 end Erdos299

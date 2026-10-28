@@ -58,7 +58,7 @@ theorem erdos_390.variants.theta :
   sorry
 
 #well_defined_obligations erdos_390.variants.theta
-attribute [well_defined] erdos_390.variants.theta
+attribute [well_defined by all_goals try wd_eventually] erdos_390.variants.theta
 
 /-- Does there exists a constant `c` such that `f n - 2 * n ~ c * (n / log n)`? -/
 @[category research open, AMS 11]
@@ -68,6 +68,6 @@ theorem erdos_390 :
   sorry
 
 #well_defined_obligations erdos_390
-attribute [well_defined] erdos_390
+attribute [well_defined by all_goals try wd_eventually] erdos_390
 
 end Erdos390

@@ -69,7 +69,7 @@ theorem erdos_968 : answer(sorry) ↔ 0 < {n : ℕ | u n < u (n + 1)}.lowerDensi
   sorry
 
 #well_defined_obligations erdos_968
-attribute [well_defined] erdos_968
+attribute [well_defined by all_goals try wd_eventually] erdos_968
 
 /--
 Erdős and Prachar proved `∑_{pₙ < x} |u (n+1) - u n| ≍ (log x)^2` (see [ErPr61]).
@@ -84,7 +84,9 @@ theorem erdos_968.variants.sum_abs_diff_isTheta_log_sq :
   sorry
 
 #well_defined_obligations erdos_968.variants.sum_abs_diff_isTheta_log_sq
-attribute [well_defined] erdos_968.variants.sum_abs_diff_isTheta_log_sq
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_968.variants.sum_abs_diff_isTheta_log_sq
 
 /--
 Erdős and Prachar proved that the set `{n | u n > u (n+1)}` has positive lower density
@@ -96,7 +98,9 @@ theorem erdos_968.variants.decreasing_steps_pos_lower_density :
   sorry
 
 #well_defined_obligations erdos_968.variants.decreasing_steps_pos_lower_density
-attribute [well_defined] erdos_968.variants.decreasing_steps_pos_lower_density
+attribute [well_defined by
+  all_goals try wd_eventually
+  ] erdos_968.variants.decreasing_steps_pos_lower_density
 
 /--
 Erdős asked whether there are infinitely many solutions to `uₙ < uₙ₊₁ < uₙ₊₂`.

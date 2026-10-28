@@ -91,6 +91,6 @@ theorem erdos_1088 :
   sorry
 
 #well_defined_obligations erdos_1088
-attribute [well_defined] erdos_1088
+attribute [well_defined by all_goals try wd_eventually] erdos_1088
 
 end Erdos1088

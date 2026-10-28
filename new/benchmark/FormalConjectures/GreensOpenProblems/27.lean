@@ -84,7 +84,7 @@ theorem green_27.equivalent :
 -- sum of the two largest elements is unique), `p = 1`, and the prime `p = 2` (`{0, 1}` has the
 -- unique sum `1`); `primesAtTop` ignores non-primes and finitely many primes.
 #well_defined_obligations green_27.equivalent
-attribute [well_defined] green_27.equivalent
+attribute [well_defined by all_goals try wd_eventually] green_27.equivalent
 
 /-- Propose a better lower bound along primes. -/
 @[category research open, AMS 5 11]
@@ -98,7 +98,7 @@ theorem green_27.lower :
 -- unique sum `1`); `primesAtTop` ignores non-primes and finitely many primes.
 -- `lowerBest p` needs `log (log (log (log p))) ≠ 0` etc., junk at small `p`.
 #well_defined_obligations green_27.lower
-attribute [well_defined] green_27.lower
+attribute [well_defined by all_goals try wd_eventually] green_27.lower
 
 /-- Propose a better upper bound along primes. -/
 @[category research open, AMS 5 11]
@@ -112,7 +112,7 @@ theorem green_27.upper :
 -- unique sum `1`); `primesAtTop` ignores non-primes and finitely many primes.
 -- `upperBest p = log p ^ 2` at `p = 0`, not a prime.
 #well_defined_obligations green_27.upper
-attribute [well_defined] green_27.upper
+attribute [well_defined by all_goals try wd_eventually] green_27.upper
 
 /--
 We have $m(p) \geq \omega(p) \log p$ for some function $\omega(p)$ tending to infinity [Be23, Theorem 3].
@@ -143,7 +143,7 @@ theorem green_27.variants.upper_be23 :
 -- unique sum `1`); `primesAtTop` ignores non-primes and finitely many primes.
 -- `upperBest p = log p ^ 2` at `p = 0`, not a prime.
 #well_defined_obligations green_27.variants.upper_be23
-attribute [well_defined] green_27.variants.upper_be23
+attribute [well_defined by all_goals try wd_eventually] green_27.variants.upper_be23
 
 /-- Previous best-known lower bound $\log p \ll m(p)$ from [St76]. -/
 @[category research solved, AMS 5 11]
@@ -156,7 +156,7 @@ theorem green_27.variants.previous_lower :
 -- unique sum `1`); `primesAtTop` ignores non-primes and finitely many primes.
 -- `log p` at `p = 0`, not a prime.
 #well_defined_obligations green_27.variants.previous_lower
-attribute [well_defined] green_27.variants.previous_lower
+attribute [well_defined by all_goals try wd_eventually] green_27.variants.previous_lower
 
 /-- Previous best-known upper bound $m(p) \ll \sqrt{p}$ from [Be23]. -/
 @[category research solved, AMS 5 11]
@@ -168,6 +168,6 @@ theorem green_27.variants.previous_upper :
 -- sum of the two largest elements is unique), `p = 1`, and the prime `p = 2` (`{0, 1}` has the
 -- unique sum `1`); `primesAtTop` ignores non-primes and finitely many primes.
 #well_defined_obligations green_27.variants.previous_upper
-attribute [well_defined] green_27.variants.previous_upper
+attribute [well_defined by all_goals try wd_eventually] green_27.variants.previous_upper
 
 end Green27

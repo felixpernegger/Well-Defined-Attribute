@@ -60,7 +60,7 @@ theorem erdos_146 : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_146
-attribute [well_defined] erdos_146
+attribute [well_defined by all_goals try wd_eventually] erdos_146
 
 /--
 The counterexample: a connected bipartite `2`-degenerate `H` whose extremal number exceeds

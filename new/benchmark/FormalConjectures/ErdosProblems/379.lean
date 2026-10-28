@@ -57,6 +57,6 @@ theorem erdos_379 : atTop.limsup (fun n => (S n : ℕ∞)) = ⊤ := by
   sorry
 
 #well_defined_obligations erdos_379
-attribute [well_defined] erdos_379
+attribute [well_defined by all_goals try wd_eventually] erdos_379
 
 end Erdos379

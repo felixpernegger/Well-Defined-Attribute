@@ -142,7 +142,7 @@ theorem avg_rank_lt_0885 :
 -- holds also if the average ranks were unbounded. (They are bounded, by Bhargava–Shankar, so it is
 -- true either way.) Otherwise as `half_rank_zero_and_half_rank_one`.
 #well_defined_obligations avg_rank_lt_0885
-attribute [well_defined] avg_rank_lt_0885
+attribute [well_defined by all_goals try wd_eventually] avg_rank_lt_0885
 
 /-- Theorem 4 of [BS2013]:
 when elliptic curves over ℚ are ordered by height, a density of at least 83.75% have
@@ -155,7 +155,7 @@ theorem _08375_le_density_rank_zero_one : 0.8375 ≤ atTop.liminf
 -- junk, benign: the ratios are `0 / 0` for small `H` (`heightLE H = ∅`), invisible to the limit;
 -- the ranks are finite (Mordell–Weil), `heightLE H` is finite, and the ratios lie in `[0, 1]`.
 #well_defined_obligations _08375_le_density_rank_zero_one
-attribute [well_defined] _08375_le_density_rank_zero_one
+attribute [well_defined by all_goals try wd_eventually] _08375_le_density_rank_zero_one
 
 /-- Theorem 5 of [BS2013]:
 when elliptic curves over ℚ are ordered by height, a density of at least 20.62% have rank 0. -/
@@ -167,7 +167,7 @@ theorem _02062_le_density_rank_zero : 0.2062 ≤ atTop.liminf
 -- junk, benign: the ratios are `0 / 0` for small `H` (`heightLE H = ∅`), invisible to the limit;
 -- the ranks are finite (Mordell–Weil), `heightLE H` is finite, and the ratios lie in `[0, 1]`.
 #well_defined_obligations _02062_le_density_rank_zero
-attribute [well_defined] _02062_le_density_rank_zero
+attribute [well_defined by all_goals try wd_eventually] _02062_le_density_rank_zero
 
 /-- The quadratic twist $E^d$ of $E : y^2 = x^3 + Ax + B$ by an integer $d$, given by the
 Weierstrass equation $y^2 = x^3 + d^2Ax + d^3B$. For $d \neq 0$ this is the twist of $E$

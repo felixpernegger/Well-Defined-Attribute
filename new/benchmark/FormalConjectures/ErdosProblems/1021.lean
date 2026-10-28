@@ -85,7 +85,7 @@ theorem erdos_1021 : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_1021
-attribute [well_defined] erdos_1021
+attribute [well_defined by all_goals try wd_eventually] erdos_1021
 
 /-- Janzer [Ja19] proved that one can take $c_k = \frac{1}{4k - 6}$. -/
 @[category research solved, AMS 5, formal_proof using lean4 at
@@ -96,6 +96,6 @@ theorem erdos_1021.variants.janzer (k : ℕ) (hk : 3 ≤ k) :
   sorry
 
 #well_defined_obligations erdos_1021.variants.janzer
-attribute [well_defined] erdos_1021.variants.janzer
+attribute [well_defined by all_goals try wd_eventually] erdos_1021.variants.janzer
 
 end Erdos1021

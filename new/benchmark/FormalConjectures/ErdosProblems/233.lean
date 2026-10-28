@@ -50,7 +50,7 @@ theorem erdos_233 :
   sorry
 
 #well_defined_obligations erdos_233
-attribute [well_defined] erdos_233
+attribute [well_defined by all_goals try wd_eventually] erdos_233
 
 /--
 Cramér proved an upper bound of $O(N(\log N)^4)$ conditional on the Riemann hypothesis.
@@ -61,7 +61,7 @@ theorem erdos_233.variants.upper_bound (h : RiemannHypothesis) :
   sorry
 
 #well_defined_obligations erdos_233.variants.upper_bound
-attribute [well_defined] erdos_233.variants.upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_233.variants.upper_bound
 
 /--
 The prime number theorem immediately implies a lower bound of $\gg N(\log N)^2$ for the sum of
@@ -76,6 +76,6 @@ theorem erdos_233.variants.lower_bound :
   sorry
 
 #well_defined_obligations erdos_233.variants.lower_bound
-attribute [well_defined] erdos_233.variants.lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_233.variants.lower_bound
 
 end Erdos233

@@ -76,7 +76,7 @@ theorem erdos_1063.better_upper :
 -- `k = 0`; both only at small `k`, inside `=O[atTop]` / `=o[atTop]`. For `k ≥ 2` the set is
 -- nonempty (`k!` for `k ≥ 3` by Monier, `4` for `k = 2`).
 #well_defined_obligations erdos_1063.better_upper
-attribute [well_defined] erdos_1063.better_upper
+attribute [well_defined by all_goals try wd_eventually] erdos_1063.better_upper
 
 /--
 Erdős and Selfridge noted that, for $n \ge 2k$ with $k \ge 2$, at least one of the numbers

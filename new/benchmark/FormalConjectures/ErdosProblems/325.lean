@@ -57,7 +57,7 @@ theorem erdos_325 :
   sorry
 
 #well_defined_obligations erdos_325
-attribute [well_defined] erdos_325
+attribute [well_defined by all_goals try wd_eventually] erdos_325
 
 /--
 Writing $f_{k, 3}(x)$ for the number of integers $\leq x$ which are the sum of three $k$th powers,
@@ -70,7 +70,7 @@ theorem erdos_325.variants.weaker :
   sorry
 
 #well_defined_obligations erdos_325.variants.weaker
-attribute [well_defined] erdos_325.variants.weaker
+attribute [well_defined by all_goals try wd_eventually] erdos_325.variants.weaker
 
 /--
 For $k = 3$, the best known is due to Wooley [Wo15], who proved
@@ -86,6 +86,8 @@ theorem erdos_325.variants.wooley :
 
 #well_defined_obligations erdos_325.variants.wooley
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_lt_tactics
   ] erdos_325.variants.wooley
 

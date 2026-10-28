@@ -74,7 +74,7 @@ theorem erdos_859 :
   sorry
 
 #well_defined_obligations erdos_859
-attribute [well_defined] erdos_859
+attribute [well_defined by all_goals try wd_eventually] erdos_859
 
 /--
 A case where we can easily calculate the density of `DivisorSumSet t` is that of `t=0`.

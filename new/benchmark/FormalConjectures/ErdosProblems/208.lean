@@ -52,7 +52,7 @@ theorem erdos_208.parts.i : answer(sorry) ↔
     ∀ ε > (0 : ℝ), (fun n => (s (n + 1) - s n : ℝ)) =O[atTop] (fun n => (s n : ℝ)^ε) := by sorry
 
 #well_defined_obligations erdos_208.parts.i
-attribute [well_defined] erdos_208.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_208.parts.i
 
 /--
 Let $s_1 < s_2 < \dots$ be the sequence of squarefree numbers. Is it true that
@@ -76,6 +76,6 @@ theorem erdos_208.variants.log_bound :
     (fun n ↦ (s (n + 1) - s n : ℝ)) =O[atTop] fun n ↦ log (s n) := by sorry
 
 #well_defined_obligations erdos_208.variants.log_bound
-attribute [well_defined] erdos_208.variants.log_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_208.variants.log_bound
 
 end Erdos208

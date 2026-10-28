@@ -80,6 +80,6 @@ theorem erdos_1138 : answer(False) ↔ ∀C > 1,
   sorry
 
 #well_defined_obligations erdos_1138
-attribute [well_defined] erdos_1138
+attribute [well_defined by all_goals try wd_eventually] erdos_1138
 
 end Erdos1138

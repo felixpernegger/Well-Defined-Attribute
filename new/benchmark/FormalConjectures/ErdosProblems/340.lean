@@ -90,7 +90,7 @@ theorem erdos_340 (ε : ℝ) (hε : ε > 0) :
   sorry
 
 #well_defined_obligations erdos_340
-attribute [well_defined] erdos_340
+attribute [well_defined by all_goals try wd_eventually] erdos_340
 
 /--
 Let $A = \{1, 2, 4, 8, 13, 21, 31, 45, 66, 81, 97, \ldots\}$ be the greedy Sidon sequence:
@@ -107,6 +107,8 @@ theorem erdos_340.variants.isTheta (ε : ℝ) (hε : ε > 0) :
 
 #well_defined_obligations erdos_340.variants.isTheta
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_lt_tactics
   ] erdos_340.variants.isTheta
 
@@ -121,6 +123,8 @@ theorem erdos_340.variants.third (ε : ℝ) (hε : ε > 0) :
 
 #well_defined_obligations erdos_340.variants.third
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals wd_lt_tactics
   ] erdos_340.variants.third
 

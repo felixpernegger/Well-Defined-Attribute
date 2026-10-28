@@ -64,7 +64,7 @@ theorem erdos_1201 :
   sorry
 
 #well_defined_obligations erdos_1201
-attribute [well_defined] erdos_1201
+attribute [well_defined by all_goals try wd_eventually] erdos_1201
 
 open scoped Classical in
 /--
@@ -78,6 +78,6 @@ theorem erdos_1201.variants.epsilon_half :
   sorry
 
 #well_defined_obligations erdos_1201.variants.epsilon_half
-attribute [well_defined] erdos_1201.variants.epsilon_half
+attribute [well_defined by all_goals try wd_eventually] erdos_1201.variants.epsilon_half
 
 end Erdos1201

@@ -49,7 +49,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 112970	a	other	true	false	?	2 ∣ n
 112970	a	other	true	false	?	2 ∣ n
 113213	conjecture	le	false	true	?	∀ᶠ (x : ℕ) in Filter.atTop, ∀ (m : ℕ), m ≤ 2 ^ x
-113213	conjecture	le	true	true	?	∀ (m : ℕ), m ≤ 2 ^ n
+113213	conjecture	le	true	true	?	∀ᶠ (x : ℕ) in Filter.atTop, ∀ (m : ℕ), m ≤ 2 ^ x
 113257	conjecture1	nonempty	false	false	?	{n | 2 < n ∧ Nat.Prime (a n)}.Nonempty
 113257	conjecture1	nonempty	false	false	?	{n | 2 < n ∧ Nat.Prime (a n)}.Nonempty
 113257	conjecture1	nonempty	true	false	?	{n | 2 < n ∧ Nat.Prime (a n)}.Nonempty
@@ -62,10 +62,10 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 113271	conjecture1	bdd	false	false	?	BddBelow {n | 4 < n ∧ Nat.Prime (a n)}
 113271	conjecture1	nonempty	true	false	?	{n | 4 < n ∧ Nat.Prime (a n)}.Nonempty
 113271	conjecture1	bdd	true	false	?	BddBelow {n | 4 < n ∧ Nat.Prime (a n)}
-114362	conjecture2	other	false	true	?	2 * ↑n ≠ 1
-114362	conjecture2	other	false	true	?	↑n ≠ 1
-114362	conjecture2	ne_zero	false	true	?	(riemannZeta ↑n).re ^ 2 ≠ 0
-114362	conjecture2	ne_zero	false	true	?	1 + t n ≠ 0
+114362	conjecture2	other	false	true	?	2 * ↑x ≠ 1
+114362	conjecture2	other	false	true	?	↑x ≠ 1
+114362	conjecture2	ne_zero	false	true	?	(riemannZeta ↑x).re ^ 2 ≠ 0
+114362	conjecture2	ne_zero	false	true	?	1 + t x ≠ 0
 1146	conjecture	le	false	false	?	1 ≤ k ^ 4
 114831	conjecture3	ne_zero	false	true	?	∀ᶠ (x : ℕ) in atTop, ↑(a x) ≠ 0
 115366	conjecture	ne_zero	false	true	?	∀ᶠ (x : ℕ) in atTop, ↑(10 ^ x).primeCounting' ≠ 0
@@ -83,7 +83,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 129365	conjecture4	other	true	false	?	p ^ i ∣ n
 129365	conjecture4	other	true	false	?	p ^ i ∣ n
 129365	conjecture4	tsum	true	false	?	Summable fun i ↦ ↑(b (n / p ^ i))
-153330	conjecture1	ne_zero	false	true	?	↑n ≠ 0
 153330	conjecture1	limsup	false	true	?	Filter.IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) Filter.atTop fun n ↦ ↑{i ∈ Finset.Icc 1 n | a i = some 0}.card / ↑n
 153330	conjecture1	limsup	false	true	?	Filter.IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) Filter.atTop fun n ↦ ↑{i ∈ Finset.Icc 1 n | a i = some 0}.card / ↑n
 153330	conjecture4	ne_zero	true	true	?	∀ᶠ (x : ℕ) in Filter.atTop, ↑{i ∈ Finset.Icc 1 x | a i = some (-m)}.card ≠ 0
@@ -117,7 +116,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 237271	conjecture_3	other	false	false	?	sortedDivisorsList n ≠ []
 2426	conjecture	other	true	false	?	2 ∣ n
 2426	conjecture	other	true	false	?	∀ (x : ℕ), 2 ∣ n
-258667	a_is_equivalent_asymptoticTerm	pos	false	true	?	¬n ≤ 5 → ∀ x ∈ Finset.range n, 0 < 2 ∧ 1 ≤ n ∧ x ≤ n - 1 ∧ n ≤ x + 5 ∧ (∀ (x_1 : ℕ), n ≤ x + 5) ∧ ∀ x_1 ∈ Finset.Icc (max 0 (x + 5 - n)) (min x 4), x_1 ≤ 8 ∧ x + 10 ≤ 2 * n + x_1 ∧ x_1 ≤ x
+258667	a_is_equivalent_asymptoticTerm	pos	false	true	?	∀ᶠ (x : ℕ) in atTop, (¬x ≤ 5 → ∀ x_1 ∈ Finset.range x, 0 < 2 → 1 ≤ x → 1 ≤ x) ∧ (¬x ≤ 5 → ∀ x_1 ∈ Finset.range x, 0 < 2 → 1 ≤ x → x_1 ≤ x - 1 → x ≤ x_1 + 5 → (∀ (x_2 : ℕ), x ≤ x_1 + 5) → ∀ (x_2 : ℕ), 
 267581	caState	other	true	false	?	2 ^ (4 * (fun y ↦ caState t' y) (x - 1) + 2 * (fun y ↦ caState t' y) x + (fun y ↦ caState t' y) (x + 1)) ∣ 167
 278070	a_modeq	pos	false	false	?	0 < n + k
 278070	a_modeq	pos	false	false	?	0 < n
@@ -157,9 +156,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 340737	a	pos	true	false	?	0 ≤ Int.ofNat ((n' + 3 + 2) / 2) * Int.ofNat (a (n' + 3 - 1)) - Int.ofNat (a (n' + 3 - 2)) - Int.ofNat ((n' + 3 - 2) / 2) * Int.ofNat (a (n' + 3 - 3))
 340737	b	pos	true	false	?	0 ≤ Int.ofNat ((n' + 3 + 2) / 2) * Int.ofNat (b (n' + 3 - 1)) - Int.ofNat (b (n' + 3 - 2)) - Int.ofNat ((n' + 3 - 2) / 2) * Int.ofNat (b (n' + 3 - 3))
 340737	tendsto_exp_one	ne_zero	false	true	?	∀ᶠ (x : ℕ) in Filter.atTop, ↑(b x) ≠ 0
-34693	a_isBigO	ne_zero	false	true	?	n ≠ 0
-34693	a_isBigO	pos	false	true	?	0 < ↑n
-34693	a_isBigO	pos	false	true	?	0 < Real.log ↑n
 34693	a_unbounded	ne_zero	false	false	?	n ≠ 0
 34693	a_unbounded	pos	false	false	?	0 < ↑n
 34693	a_unbounded	pos	false	false	?	0 < Real.log ↑n
@@ -175,10 +171,8 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 55487	conjecture	nonempty	true	false	?	{p | Nat.Prime p ∧ n.factorial.sqrt < p ∧ p - 1 ∣ n.factorial ∧ Nat.Prime (n.factorial / (p - 1) + 1)}.Nonempty
 71532	conjecture1	other	true	false	?	n = 0
 71532	conjecture2	other	true	false	?	n = 0
-71532	conjecture3	other	true	true	?	n = 0
-71532	conjecture3	pos	true	true	?	0 < ↑n
-71532	conjecture3_value	other	true	true	?	n = 0
-71532	conjecture3_value	pos	true	true	?	0 < ↑n
+71532	conjecture3	other	true	true	?	∀ᶠ (x : ℕ) in atTop, x = 0
+71532	conjecture3_value	other	true	true	?	∀ᶠ (x : ℕ) in atTop, x = 0
 78590	a	other	true	false	?	a (n + 1) ∣ 2 ^ a (n + 2) + 1
 78590	a	ne_zero	true	false	?	a (n + 1) ≠ 0
 84046	conjecture	nonempty	false	false	?	{p | Nat.Prime p ∧ ∃ k_1, k_1 ^ k = p + k}.Nonempty

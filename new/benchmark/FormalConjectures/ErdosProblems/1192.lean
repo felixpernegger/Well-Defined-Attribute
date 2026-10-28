@@ -130,7 +130,7 @@ theorem erdos_1192.variants.renyi :
   sorry
 
 #well_defined_obligations erdos_1192.variants.renyi
-attribute [well_defined] erdos_1192.variants.renyi
+attribute [well_defined by all_goals try wd_eventually] erdos_1192.variants.renyi
 
 /--
 Ruzsa [Ru90] proved that the answer is yes for $r=2$.

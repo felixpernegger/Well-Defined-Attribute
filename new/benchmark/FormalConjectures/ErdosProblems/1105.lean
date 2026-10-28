@@ -64,7 +64,7 @@ theorem erdos_1105.parts.i : answer(True) ↔
   sorry
 
 #well_defined_obligations erdos_1105.parts.i
-attribute [well_defined] erdos_1105.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_1105.parts.i
 
 /--
 Let $P_k$ be the path on $k$ vertices and $\ell=\lfloor\frac{k-1}{2}\rfloor$. If $n\geq k\geq 5$

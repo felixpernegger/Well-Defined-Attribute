@@ -62,7 +62,7 @@ theorem erdos_160.known_upper :
   sorry
 
 #well_defined_obligations erdos_160.known_upper
-attribute [well_defined] erdos_160.known_upper
+attribute [well_defined by all_goals try wd_eventually] erdos_160.known_upper
 
 open Real
 
@@ -96,9 +96,10 @@ theorem erdos_160.better_lower:
     ∀ c > 0, (fun (n : ℕ) => exp (c * log n ^ ((1 : ℝ) / 12))) =o[atTop] lower_bound := by
   sorry
 
--- junk, benign: `log 0` (needs `0 < n`) only at `n = 0`, inside `=O[atTop]`/`=o[atTop]`.
 #well_defined_obligations erdos_160.better_lower
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   -- sorry: an injective colouring (`k = n` colours) gives every 4-term AP 4 distinct colours.
@@ -118,6 +119,6 @@ theorem erdos_160.variants.known_lower :
   sorry
 
 #well_defined_obligations erdos_160.variants.known_lower
-attribute [well_defined] erdos_160.variants.known_lower
+attribute [well_defined by all_goals try wd_eventually] erdos_160.variants.known_lower
 
 end Erdos160

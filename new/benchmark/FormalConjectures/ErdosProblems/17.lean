@@ -72,7 +72,7 @@ theorem erdos_17.variants.upper_BES {A : ℝ} (hA : 0 < A) :
     sorry
 
 #well_defined_obligations erdos_17.variants.upper_BES
-attribute [well_defined] erdos_17.variants.upper_BES
+attribute [well_defined by all_goals try wd_eventually] erdos_17.variants.upper_BES
 
 /--
 In 2003, Elsholtz [El03] refined the upper bound to
@@ -90,7 +90,7 @@ theorem erdos_17.variants.upper_Elsholtz :
   sorry
 
 #well_defined_obligations erdos_17.variants.upper_Elsholtz
-attribute [well_defined] erdos_17.variants.upper_Elsholtz
+attribute [well_defined by all_goals try wd_eventually] erdos_17.variants.upper_Elsholtz
 
 /-- $97$ is the smallest prime that is not a cluster prime. -/
 @[category test, AMS 11]

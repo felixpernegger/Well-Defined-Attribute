@@ -59,6 +59,6 @@ theorem erdos_455.variants.liminf : ∀ q : ℕ → ℕ, StrictMono q →
   sorry
 
 #well_defined_obligations erdos_455.variants.liminf
-attribute [well_defined] erdos_455.variants.liminf
+attribute [well_defined by all_goals try wd_eventually] erdos_455.variants.liminf
 
 end Erdos455

@@ -73,7 +73,7 @@ theorem erdos_920 :
   sorry
 
 #well_defined_obligations erdos_920
-attribute [well_defined] erdos_920
+attribute [well_defined by all_goals try wd_eventually] erdos_920
 
 /--
 Graver and Yackel [GrYa68] proved that
@@ -85,7 +85,7 @@ theorem erdos_920.variants.upper_bound (k : ℕ) (hk : k ≥ 3) :
   sorry
 
 #well_defined_obligations erdos_920.variants.upper_bound
-attribute [well_defined] erdos_920.variants.upper_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_920.variants.upper_bound
 
 /--
 It is known that $f_3(n)\asymp (n/\log n)^{1/2}$ (see [erdosproblems.com/1104]).
@@ -96,7 +96,7 @@ theorem erdos_920.variants.k_eq_3 :
   sorry
 
 #well_defined_obligations erdos_920.variants.k_eq_3
-attribute [well_defined] erdos_920.variants.k_eq_3
+attribute [well_defined by all_goals try wd_eventually] erdos_920.variants.k_eq_3
 
 /--
 The lower bound $R(4,m) \gg m^3/(\log m)^4$ of Mattheus and Verstraete [MaVe23]
@@ -108,7 +108,7 @@ theorem erdos_920.variants.lower_bound_k_eq_4 :
   sorry
 
 #well_defined_obligations erdos_920.variants.lower_bound_k_eq_4
-attribute [well_defined] erdos_920.variants.lower_bound_k_eq_4
+attribute [well_defined by all_goals try wd_eventually] erdos_920.variants.lower_bound_k_eq_4
 
 /--
 A positive answer to this question for all $k\geq 5$, i.e.
@@ -122,6 +122,6 @@ theorem erdos_920.variants.lower_bound_k_ge_5 (k : ℕ) (hk : k ≥ 5) :
   sorry
 
 #well_defined_obligations erdos_920.variants.lower_bound_k_ge_5
-attribute [well_defined] erdos_920.variants.lower_bound_k_ge_5
+attribute [well_defined by all_goals try wd_eventually] erdos_920.variants.lower_bound_k_ge_5
 
 end Erdos920
