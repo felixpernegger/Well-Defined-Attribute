@@ -9,9 +9,12 @@ their proofs into kernel-checked certificates.
 ```lean
 declare_well_defined (a b : ℕ) : a / b if [b ≠ 0]
 
+@[well_defined]   -- checks the statement, adds the certificate `div_mul_le.well_defined`
 theorem div_mul_le (a b : ℕ) (hb : b ≠ 0) : a / b * b ≤ a := Nat.div_mul_le_self a b
-prove_well_defined div_mul_le        -- adds the certificate `div_mul_le.well_defined`
 ```
+
+Without `hb`, the check fails with the unsolved obligation `b ≠ 0`. `Playground.lean` is a
+tutorial by example.
 
 ## Layout
 
