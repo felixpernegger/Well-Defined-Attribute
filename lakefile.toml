@@ -3,7 +3,7 @@ version = "0.1.0"
 keywords = ["math"]
 # The library at the top level is the design being worked on; `Archive/` (the design before it) is
 # frozen, for reference.
-defaultTargets = ["WellDefined", "WellDefinedOld"]
+defaultTargets = ["WellDefined"]
 testDriver = "WellDefinedTest"   # `lake build WellDefinedOldTest` runs the tests of `Archive/`
 
 [leanOptions]

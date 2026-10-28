@@ -36,7 +36,7 @@ never both.
 ## Building and testing
 
 ```sh
-lake build                      # both core libraries (no Mathlib imports, seconds)
+lake build                      # the core library (no Mathlib imports, seconds)
 lake test                       # the tests of WellDefined
 lake build WellDefinedOldTest   # the tests of Archive/
 lake env lean -Dpp.unicode.fun=true WellDefinedTest/Basic.lean   # a single test file
