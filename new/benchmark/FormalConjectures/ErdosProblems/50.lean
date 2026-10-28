@@ -58,7 +58,9 @@ $s \subseteq \mathbb{R}$ if it is continuous on $s$ and its derivative within $s
 almost everywhere on $s$ with respect to Lebesgue measure.
 -/
 @[well_defined if [ContinuousOn f s → ∀ (x : ℝ), DifferentiableWithinAt ℝ f s x]
-  by all_goals try wd_conds]
+  by
+    wd_pointwise
+    all_goals try wd_conds]
 def IsPurelySingularOn (f : ℝ → ℝ) (s : Set ℝ) : Prop :=
   ContinuousOn f s ∧ ∀ᵐ x ∂(volume.restrict s), derivWithin f s x = 0
 

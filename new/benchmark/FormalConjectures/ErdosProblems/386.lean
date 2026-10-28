@@ -48,7 +48,7 @@ theorem erdos_386 :
     sorry
 
 #well_defined_obligations erdos_386
-attribute [well_defined] erdos_386
+attribute [well_defined by all_goals try wd_eventually] erdos_386
 
 /--
 For all $2 \le k \le n - 2$,
@@ -61,7 +61,7 @@ theorem erdos_386.variants.forall :
     sorry
 
 #well_defined_obligations erdos_386.variants.forall
-attribute [well_defined] erdos_386.variants.forall
+attribute [well_defined by all_goals try wd_eventually] erdos_386.variants.forall
 
 /--
 Can $\binom{n}{2}$ be the product of consecutive primes infinitely often?
@@ -73,6 +73,6 @@ theorem erdos_386.variants.two :
     sorry
 
 #well_defined_obligations erdos_386.variants.two
-attribute [well_defined] erdos_386.variants.two
+attribute [well_defined by all_goals try wd_eventually] erdos_386.variants.two
 
 end Erdos386

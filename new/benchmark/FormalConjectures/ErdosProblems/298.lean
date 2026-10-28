@@ -55,7 +55,7 @@ theorem erdos_298 : answer(True) ↔ (∀ (A : Set ℕ), 0 ∉ A → 0 < A.upper
   sorry
 
 #well_defined_obligations erdos_298
-attribute [well_defined] erdos_298
+attribute [well_defined by all_goals try wd_eventually] erdos_298
 
 /--
 The literal natural-density interpretation of Erdős Problem 298 follows from [Bl21].

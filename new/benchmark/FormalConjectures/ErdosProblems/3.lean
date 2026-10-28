@@ -46,7 +46,7 @@ theorem erdos_3 : answer(sorry) ↔ ∀ A : Set ℕ,
   sorry
 
 #well_defined_obligations erdos_3
-attribute [well_defined] erdos_3
+attribute [well_defined by all_goals try wd_eventually] erdos_3
 
 -- TODO(firsching): add the various known bounds as variants.
 

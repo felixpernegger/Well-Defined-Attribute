@@ -74,6 +74,8 @@ theorem erdos_143.parts.ii (A : Set ℝ) (h : WellSeparatedSet A) :
 
 #well_defined_obligations erdos_143.parts.ii
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals have hx : (1 : ℝ) < x := h.1 x.2
   · linarith
   · exact (mul_pos (by linarith) (Real.log_pos hx)).ne'

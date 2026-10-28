@@ -166,6 +166,6 @@ theorem erdos_891.variants.weisenberg (k : ℕ) (hk : k ≥ 2)
   sorry
 
 #well_defined_obligations erdos_891.variants.weisenberg
-attribute [well_defined] erdos_891.variants.weisenberg
+attribute [well_defined by all_goals try wd_eventually] erdos_891.variants.weisenberg
 
 end Erdos891

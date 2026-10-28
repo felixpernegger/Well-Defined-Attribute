@@ -59,7 +59,9 @@ theorem erdos_57 :
 
 #well_defined_obligations erdos_57
 attribute [well_defined by
-  obtain ⟨a, -, ha⟩ := a
+  all_goals try wd_eventually
+  wd_pointwise
+  obtain ⟨a, -, ha⟩ := x
   simp only [ne_eq, Nat.cast_eq_zero]
   rintro rfl
   have := Nat.odd_iff.mp ha

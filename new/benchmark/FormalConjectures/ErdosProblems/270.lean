@@ -46,7 +46,10 @@ namespace Erdos270
 /-- The series $\sum_{n\geq 1} \frac{1}{(n+1)\cdots (n+f(n))}$, indexed from $0$. -/
 @[well_defined if [∀ (n : ℕ), ∏ i ∈ Finset.Icc (n + (2 : ℕ)) (n + (1 : ℕ) + f (n + (1 : ℕ))), (↑i : ℝ) ≠ (0 : ℝ),
     Summable (α := ℝ) fun (n : ℕ) ↦ (∏ i ∈ Finset.Icc (n + (2 : ℕ)) (n + (1 : ℕ) + f (n + (1 : ℕ))), (↑i : ℝ))⁻¹]
-  by all_goals try wd_conds]
+  by
+    all_goals try wd_eventually
+    wd_pointwise
+    all_goals try wd_conds]
 noncomputable def series (f : ℕ → ℕ) : ℝ :=
   ∑' n : ℕ, (∏ i ∈ Finset.Icc (n + 2) (n + 1 + f (n + 1)), (i : ℝ))⁻¹
 
@@ -110,6 +113,7 @@ theorem erdos_270.variants.linear : answer(sorry) ↔ Irrational (series id) := 
 
 #well_defined_obligations erdos_270.variants.linear
 attribute [well_defined by
+  wd_pointwise
   all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   -- port: the product obligation comes twice now.

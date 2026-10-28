@@ -32,7 +32,7 @@ theorem koukoulopoulos_maynard {f : ℕ → ℝ} (hf : ∀ n, 0 < f n) :
 -- `|x| < 0`, false: the junk pair never enters the set. The `n = 0` summand `φ 0 * f 0 / 0` is
 -- one term and does not affect summability.
 #well_defined_obligations koukoulopoulos_maynard
-attribute [well_defined] koukoulopoulos_maynard
+attribute [well_defined by all_goals try wd_eventually] koukoulopoulos_maynard
 
 
 /-- `koukoulopoulos_maynard` without junk values: the guard `0 < q` comes first in the set, and the
@@ -45,6 +45,8 @@ theorem koukoulopoulos_maynard.refactored {f : ℕ → ℝ} (hf : ∀ n, 0 < f n
 
 #well_defined_obligations koukoulopoulos_maynard.refactored
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals exact Nat.cast_ne_zero.2 (by omega)
   ] koukoulopoulos_maynard.refactored
 

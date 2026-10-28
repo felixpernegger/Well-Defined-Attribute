@@ -111,7 +111,7 @@ theorem erdos_12.parts.iii :
 -- junk, benign: `IsGood` allows `0 ∈ A`, whose term is `1 / 0 = 0`; a single term does not
 -- affect summability (informally `A` consists of positive integers).
 #well_defined_obligations erdos_12.parts.iii
-attribute [well_defined] erdos_12.parts.iii
+attribute [well_defined by all_goals try wd_eventually] erdos_12.parts.iii
 
 /--
 Erdős and Sárközy proved that such an $A$ must have density 0.

@@ -118,7 +118,7 @@ theorem erdos_987.variants.log_lower_bound
   sorry
 
 #well_defined_obligations erdos_987.variants.log_lower_bound
-attribute [well_defined] erdos_987.variants.log_lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_987.variants.log_lower_bound
 
 /-- Clunie [Cl67] proved that, for every infinite sequence $x_1, x_2, \ldots \in (0, 1)$,
 $A_k \gg k^{1/2}$ for infinitely many $k$. (Tao independently found a proof.) -/
@@ -130,7 +130,7 @@ theorem erdos_987.variants.sqrt_lower_bound
   sorry
 
 #well_defined_obligations erdos_987.variants.sqrt_lower_bound
-attribute [well_defined] erdos_987.variants.sqrt_lower_bound
+attribute [well_defined by all_goals try wd_eventually] erdos_987.variants.sqrt_lower_bound
 
 /-- **Linear upper bound (weakened).** A first weakened version of Clunie's `A_k ≤ k`: there
 exists a sequence $x \in (0,1)$ with $A_k \le 2k$ for all $k \ge 1$. The witness is the

@@ -52,6 +52,8 @@ theorem flint_hills_series_converges :
 
 #well_defined_obligations flint_hills_series_converges
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   apply mul_ne_zero (by positivity)
   apply pow_ne_zero
   intro h
@@ -59,9 +61,9 @@ attribute [well_defined by
   have hk0 : (k : ℝ) ≠ 0 := by
     rintro h0
     rw [h0, zero_mul] at hk
-    linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
+    linarith [(Nat.cast_nonneg x : (0 : ℝ) ≤ x)]
   apply irrational_pi
-  refine ⟨((n + 1 : ℚ) / k), ?_⟩
+  refine ⟨((x + 1 : ℚ) / k), ?_⟩
   push_cast
   field_simp
   linarith
@@ -79,6 +81,8 @@ theorem cookson_hills_series_converges :
 
 #well_defined_obligations cookson_hills_series_converges
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   apply mul_ne_zero (by positivity)
   apply pow_ne_zero
   intro h
@@ -87,7 +91,7 @@ attribute [well_defined by
     have : (2 * k + 1 : ℤ) ≠ 0 := by omega
     exact_mod_cast this
   apply irrational_pi
-  refine ⟨(2 * (n + 1 : ℚ)) / (2 * k + 1), ?_⟩
+  refine ⟨(2 * (x + 1 : ℚ)) / (2 * k + 1), ?_⟩
   push_cast
   field_simp
   linarith

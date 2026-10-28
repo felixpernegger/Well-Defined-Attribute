@@ -349,6 +349,8 @@ theorem maximalLength_pow {n : ℕ} {e : ℝ} (hn : 1 < n) (h : F n = (n : ℝ) 
 
 #well_defined_obligations maximalLength_pow
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals intro h0
   all_goals first
     | exact absurd (by exact_mod_cast h0 : n = 0) (by omega)

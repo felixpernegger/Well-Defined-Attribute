@@ -133,6 +133,6 @@ lemma erdos124.melfi_construction {ε : ℝ} (hε : 0 < ε) :
   sorry
 
 #well_defined_obligations erdos124.melfi_construction
-attribute [well_defined] erdos124.melfi_construction
+attribute [well_defined by all_goals try wd_eventually] erdos124.melfi_construction
 
 end Erdos124

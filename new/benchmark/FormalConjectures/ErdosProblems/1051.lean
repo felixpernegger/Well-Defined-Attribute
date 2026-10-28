@@ -65,7 +65,10 @@ The series $\sum_{n=0}^\infty \frac{1}{a_n \cdot a_{n+1}}$.
 -/
 @[well_defined if [∀ (n : ℕ), HMul.hMul (α := ℝ) (↑(a n) : ℝ) (↑(a (n + (1 : ℕ))) : ℝ) ≠ (0 : ℝ),
     Summable (α := ℝ) fun (n : ℕ) ↦ (1 : ℝ) / HMul.hMul (α := ℝ) (↑(a n) : ℝ) (↑(a (n + (1 : ℕ))) : ℝ)]
-  by all_goals try wd_conds]
+  by
+    all_goals try wd_eventually
+    wd_pointwise
+    all_goals try wd_conds]
 noncomputable def ErdosSeries (a : ℕ → ℤ) : ℝ :=
   ∑' n : ℕ, 1 / ((a n : ℝ) * (a (n + 1) : ℝ))
 
@@ -111,6 +114,6 @@ theorem erdos_1051.variants.rapid_growth (a : ℕ → ℤ) (h_mono : StrictMono 
 -- strictly increasing); this changes the series by a rational number, which does not affect
 -- irrationality. The series is summable (`|a n| ≥ n - |a 0|`).
 #well_defined_obligations erdos_1051.variants.rapid_growth
-attribute [well_defined] erdos_1051.variants.rapid_growth
+attribute [well_defined by all_goals try wd_eventually] erdos_1051.variants.rapid_growth
 
 end Erdos1051

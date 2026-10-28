@@ -56,7 +56,7 @@ theorem erdos_775 : answer(False) ↔
   sorry
 
 #well_defined_obligations erdos_775
-attribute [well_defined] erdos_775
+attribute [well_defined by all_goals try wd_eventually] erdos_775
 
 /--
 The answer is no, as proved by Gao [Ga25]: more generally, for any $k\geq 3$, every $k$-uniform

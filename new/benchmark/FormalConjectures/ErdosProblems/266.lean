@@ -55,8 +55,9 @@ theorem erdos_266 :
 
 #well_defined_obligations erdos_266
 attribute [well_defined by
-  · rename_i x
-    exact Nat.cast_ne_zero.2 (by have := h x; omega)
+  all_goals try wd_eventually
+  wd_pointwise
+  · exact Nat.cast_ne_zero.2 (by have := h x; omega)
   · obtain ⟨h1, -⟩ := ‹(∀ n, a n ≥ 1) ∧ _›
     have := h1 n
     exact_mod_cast (show a n + t ≠ 0 by omega)

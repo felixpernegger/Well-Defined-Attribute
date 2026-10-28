@@ -107,7 +107,7 @@ theorem erdos_367.variants.k_ge_three_lower :
   sorry
 
 #well_defined_obligations erdos_367.variants.k_ge_three_lower
-attribute [well_defined] erdos_367.variants.k_ge_three_lower
+attribute [well_defined by all_goals try wd_eventually] erdos_367.variants.k_ge_three_lower
 
 /--
 It would also be interesting to find upper and lower bounds for the analogous product with $B_r$

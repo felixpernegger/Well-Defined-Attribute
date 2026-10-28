@@ -42,10 +42,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 27	green_27.variants.previous_lower	bdd	false	true	?	∀ᶠ (x : ℕ) in primesAtTop, {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x_1}.Nonempty ∧ BddBelow {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.car
 27	green_27.variants.previous_upper	bdd	false	true	?	∀ᶠ (x : ℕ) in primesAtTop, {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x_1}.Nonempty ∧ BddBelow {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.car
 35	c	other	true	false	?	ConvolutionExistsAt f f a✝ (ContinuousLinearMap.lsmul ℝ ℝ) volume
-36	green_36	pos	true	true	?	↑n = 0 → 0 ≤ 2 - ε
-36	green_36	pos	true	true	?	↑n = 0 → 0 ≤ 2 - ε
-36	green_36.variants.cks05	pos	true	true	?	↑n = 0 → 0 ≤ 2 - ε
-36	green_36.variants.cks05	pos	true	true	?	↑n = 0 → 0 ≤ 2 - ε
 44	green_44	other	true	false	?	2 ∣ p i
 44	green_44.variants.less_than_sqrt	other	true	false	?	2 ∣ p i
 47	green_47	finite	true	true	?	∀ᶠ (x : ℕ) in atTop, (Nat.Prime x → ((fun a ↦ ↑a) '' A).Finite) ∧ (Nat.Prime x → 2 ∣ x + 1) ∧ (Nat.Prime x → 2 ≠ 0)

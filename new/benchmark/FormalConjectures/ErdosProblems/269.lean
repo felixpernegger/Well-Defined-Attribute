@@ -66,7 +66,10 @@ The sum $\sum_{n=1}^\infty \frac{1}{[a_0,\ldots,a_{n - 1}]}$.
 @[well_defined if [∀ (n : ℕ), well_defined% (Erdos269.partialLcm P n),
     ∀ (n : ℕ), (↑(Erdos269.partialLcm P n) : ℝ) ≠ (0 : ℝ),
     Summable (α := ℝ) fun (n : ℕ) ↦ (1 : ℝ) / (↑(Erdos269.partialLcm P n) : ℝ)]
-  by all_goals try wd_conds]
+  by
+    all_goals try wd_eventually
+    wd_pointwise
+    all_goals try wd_conds]
 noncomputable def series (P : Set ℕ) : ℝ :=  ∑' n, (1 : ℝ) / (partialLcm P n)
 
 /--

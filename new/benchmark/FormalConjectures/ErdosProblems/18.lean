@@ -239,7 +239,7 @@ theorem erdos_18a : answer(sorry) ↔
   sorry
 
 #well_defined_obligations erdos_18a
-attribute [well_defined] erdos_18a
+attribute [well_defined by all_goals try wd_eventually] erdos_18a
 
 /--
 **Conjecture 2.**
@@ -292,6 +292,6 @@ theorem erdos_18_vose :
   sorry
 
 #well_defined_obligations erdos_18_vose
-attribute [well_defined] erdos_18_vose
+attribute [well_defined by all_goals try wd_eventually] erdos_18_vose
 
 end Erdos18

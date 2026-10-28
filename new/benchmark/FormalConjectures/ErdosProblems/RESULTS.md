@@ -5,9 +5,9 @@ The 702 files of `old/benchmark/FormalConjectures/ErdosProblems/`, ported to the
 definitions), and every local definition checked against its explicit conditions where it is
 declared. `status.tsv` is the last run, `triage.tsv` lists every unsolved obligation.
 
-**1171 of the 1898 checks are certified, 727 fail; 28 definitions fail their own check.** Old:
+**1175 of the 1898 checks are certified, 723 fail; 28 definitions fail their own check.** Old:
 1008 certified, 890 failing. As in old, every failing check is triaged except the asymptotic ones
-(536 here, 647 in old), and every old triage verdict of a still-failing check is unchanged (no
+(532 here, 647 in old), and every old triage verdict of a still-failing check is unchanged (no
 bucket changed, none lost). The statements old found false, weaker or stronger than intended, or
 missing a hypothesis (the table in the old `RESULTS.md`) keep their verdicts.
 
@@ -68,10 +68,10 @@ in all (old: 75).
 
 | Outcome | Checks |
 |---|---|
-| certified | 1171 |
+| certified | 1175 |
 | triaged failing statements (old verdicts) | 191 |
-| untriaged asymptotic statements (as in old) | 536 |
-| **failing** | **727** |
+| untriaged asymptotic statements (as in old) | 532 |
+| **failing** | **723** |
 | failing definitions (above), all triaged | 28 |
 
 ## Findings about the port and the new design
@@ -133,3 +133,14 @@ untriaged asymptotic statements (32 ×3, 126 ×2, 142 `lower`, 184 `n_log_n`, 23
 `ruzsa_upper_bound`, 160 `better_lower`, 392 `implication`). Most of the remaining asymptotic
 failures are side conditions that hold for every argument (`Finite`, `BddAbove`, `Nonempty`),
 the boundedness conditions of `limsup`, and values of sequences (`↑(a n) ≠ 0`).
+
+## Tagging `∃ᶠ`, `=ᶠ`, `≤ᶠ`, `limUnder` and `Summable` (2026-10-28)
+
+`Filter.Frequently`, `EventuallyEq`, `EventuallyLE` and `limUnder` need their functions only
+eventually, and `Summable f` only cofinitely (questionable, see `new/Questionable/Mathlib.md`);
+`tsum f` still needs `f` everywhere. Certified by this: 4 untriaged asymptotic
+statements (367 `k_ge_three_lower`, 829 `mahler` and `stewart`, 987 `log_lower_bound`). Since
+the checker no longer re-checks what a condition asks of an argument that is already required
+everywhere, and since `1aa86da` no longer re-checks conditions that only delegate to
+`DefinedAt`, some obligations of definitions with ported conditions changed shape; their hand
+proofs were adapted (263, 270, 409, 50).

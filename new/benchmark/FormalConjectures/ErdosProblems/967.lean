@@ -69,9 +69,11 @@ theorem erdos_967 : answer(False) ↔
 
 #well_defined_obligations erdos_967
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
-  · exact Nat.cast_ne_zero.mpr (by have := ‹StrictMono a›.monotone (Nat.zero_le k); omega)
+  · exact Nat.cast_ne_zero.mpr (by have := ‹StrictMono a›.monotone (Nat.zero_le x); omega)
   · exact Complex.cpow_ne_zero_iff.mpr (Or.inl (Nat.cast_ne_zero.mpr
       (by have := ‹StrictMono a›.monotone (Nat.zero_le k); omega)))
   · refine Summable.of_norm ((‹Summable fun k ↦ 1 / (a k : ℝ)›).congr fun k => ?_)
@@ -92,9 +94,11 @@ theorem erdos_967.variants.yip (t : ℝ) (ht : t ≠ 0) :
 
 #well_defined_obligations erdos_967.variants.yip
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
-  · exact Nat.cast_ne_zero.mpr (by have := ‹StrictMono a›.monotone (Nat.zero_le k); omega)
+  · exact Nat.cast_ne_zero.mpr (by have := ‹StrictMono a›.monotone (Nat.zero_le x); omega)
   · exact Complex.cpow_ne_zero_iff.mpr (Or.inl (Nat.cast_ne_zero.mpr
       (by have := ‹StrictMono a›.monotone (Nat.zero_le k); omega)))
   · refine Summable.of_norm ((‹Summable fun k ↦ 1 / (a k : ℝ)›).congr fun k => ?_)

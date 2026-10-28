@@ -52,6 +52,6 @@ theorem erdos_268 (d : ℕ) : (interior {x : Fin d → ℝ | ∃ A : Set ℕ, A.
 -- only add to `X` the points `x(A \ {0}) + (0, 1, 1/2, …)`, a translate of part of the intended
 -- set, which cannot hurt the claim that `X` has nonempty interior. The `tsum`s converge.
 #well_defined_obligations erdos_268
-attribute [well_defined] erdos_268
+attribute [well_defined by all_goals try wd_eventually] erdos_268
 
 end Erdos268

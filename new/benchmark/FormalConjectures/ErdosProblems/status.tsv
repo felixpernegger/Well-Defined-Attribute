@@ -314,7 +314,7 @@ problem	status	wd_failures	sorries	first_other_error
 363	pass	0	0	
 364	pass	0	0	
 366	pass	0	0	
-367	fail	1	0	
+367	pass	0	0	
 369	fail	1	0	
 370	fail	1	0	
 371	fail	1	0	
@@ -589,7 +589,7 @@ problem	status	wd_failures	sorries	first_other_error
 825	fail	2	0	
 826	pass	0	0	
 828	pass	0	0	
-829	fail	2	0	
+829	pass	0	0	
 83	pass	0	0	
 830	pass	0	0	
 835	fail	1	0	
@@ -696,7 +696,7 @@ problem	status	wd_failures	sorries	first_other_error
 982	fail	1	0	
 985	fail	1	0	
 986	pass	0	0	
-987	fail	1	0	
+987	pass	0	0	
 99	fail	1	0	
 990	fail	3	1	
 996	fail	2	0	

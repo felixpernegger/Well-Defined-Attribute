@@ -56,8 +56,8 @@ FormalConjectures/ErdosProblems/264.lean for another possible definition.
     (∀ (n : ℕ), a n > (0 : ℕ)) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > (0 : ℕ)) ∧ Tendsto (fun (n : ℕ) ↦ HDiv.hDiv (α := ℝ) (↑(a n) : ℝ) (↑(b n) : ℝ)) atTop (𝓝 (1 : ℝ)) → Summable (α := ℝ) fun (n : ℕ) ↦ (1 : ℝ) / (↑(b n) : ℝ)]
   by
     all_goals try wd_eventually
-    -- `b n > 0` for all `n` (the `Tendsto` condition only needs it eventually).
-    all_goals try exact Filter.Eventually.of_forall fun n => Nat.cast_ne_zero.2 (h n).ne'
+    -- `b n > 0` for all `n` (`Tendsto` and `Summable` only need it eventually).
+    wd_pointwise
     all_goals try wd_conds]
 def IsIrrationalitySequence (a : ℕ → ℕ) : Prop :=
   (∀ n : ℕ, a n > 0) ∧
@@ -74,8 +74,8 @@ reciprocal sum. -/
     (∀ (n : ℕ), a n > (0 : ℕ)) → Monotone a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > (0 : ℕ)) ∧ Tendsto (fun (n : ℕ) ↦ HDiv.hDiv (α := ℝ) (↑(a n) : ℝ) (↑(b n) : ℝ)) atTop (𝓝 (1 : ℝ)) → Summable (α := ℝ) fun (n : ℕ) ↦ (1 : ℝ) / (↑(b n) : ℝ)]
   by
     all_goals try wd_eventually
-    -- `b n > 0` for all `n` (the `Tendsto` condition only needs it eventually).
-    all_goals try exact Filter.Eventually.of_forall fun n => Nat.cast_ne_zero.2 (h n).ne'
+    -- `b n > 0` for all `n` (`Tendsto` and `Summable` only need it eventually).
+    wd_pointwise
     all_goals try wd_conds]
 def IsWeakIrrationalitySequence (a : ℕ → ℕ) : Prop :=
   (∀ n : ℕ, a n > 0) ∧

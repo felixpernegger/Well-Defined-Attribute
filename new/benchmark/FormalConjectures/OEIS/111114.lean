@@ -95,6 +95,6 @@ theorem conjecture : ∃ᶠ n in atTop, a n > a (n + 1) := by
 -- integer part, so the floor is the intended value. The junk at `n = 0, 1` (`0 - 1`, `π(n) = 0`)
 -- is ignored by `∃ᶠ … in atTop`; `p_n` itself is defined (infinitely many primes).
 #well_defined_obligations conjecture
-attribute [well_defined] conjecture
+attribute [well_defined by all_goals try wd_eventually] conjecture
 
 end OeisA111114

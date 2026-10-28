@@ -53,6 +53,6 @@ theorem erdos_kac (a b : ℝ) (hab : a < b) :
 -- junk at `N = 0`. Finitely many terms do not change the limit; the intended statement only
 -- concerns large `n` and `N`.
 #well_defined_obligations erdos_kac
-attribute [well_defined] erdos_kac
+attribute [well_defined by all_goals try wd_eventually] erdos_kac
 
 end Main

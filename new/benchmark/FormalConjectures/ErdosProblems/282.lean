@@ -92,7 +92,7 @@ theorem erdos_282 {x : ℚ} (hx : x ∈ Set.Ioo 0 1) (hx_den : Odd x.den) :
   sorry
 
 #well_defined_obligations erdos_282
-attribute [well_defined] erdos_282
+attribute [well_defined by all_goals try wd_eventually] erdos_282
 
 /-- More generally, for which pairs $x$ and $A$ does this process terminate? -/
 @[category research open, AMS 5]
@@ -101,7 +101,7 @@ theorem erdos_282.variants.general (x : ℚ) (A : Set ℕ) :
   sorry
 
 #well_defined_obligations erdos_282.variants.general
-attribute [well_defined] erdos_282.variants.general
+attribute [well_defined by all_goals try wd_eventually] erdos_282.variants.general
 
 /-- In 1202 Fibonacci observed that this process terminates for any $x$ when $A=\mathbb{N}$. -/
 @[category textbook, AMS 5]
@@ -110,7 +110,7 @@ theorem erdos_282.variants.fibonacci {x : ℚ} (hx : x ∈ Set.Ioo 0 1) :
   sorry
 
 #well_defined_obligations erdos_282.variants.fibonacci
-attribute [well_defined] erdos_282.variants.fibonacci
+attribute [well_defined by all_goals try wd_eventually] erdos_282.variants.fibonacci
 
 /--
 Graham has shown that $\frac{m}{n}$ is the sum of distinct unit fractions
@@ -127,7 +127,7 @@ theorem erdos_282.variants.graham :
   sorry
 
 #well_defined_obligations erdos_282.variants.graham
-attribute [well_defined] erdos_282.variants.graham
+attribute [well_defined by all_goals try wd_eventually] erdos_282.variants.graham
 
 @[category test, AMS 5]
 theorem greedyUnitFractionRem_sq_one : greedyUnitFractionRem { n | IsSquare n } 1 0 = 0 := by
@@ -147,6 +147,6 @@ theorem erdos_282.variants.sq :
   sorry
 
 #well_defined_obligations erdos_282.variants.sq
-attribute [well_defined] erdos_282.variants.sq
+attribute [well_defined by all_goals try wd_eventually] erdos_282.variants.sq
 
 end Erdos282

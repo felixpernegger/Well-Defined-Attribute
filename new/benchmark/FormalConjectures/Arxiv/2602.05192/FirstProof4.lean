@@ -61,7 +61,7 @@ for $k = 0, 1, \dots, n$.
     | wd_conds
     | (intro x hx
        simp only [Finset.mem_range] at hx
-       refine ⟨fun _ _ _ _ h => h, fun y hy => ?_, by omega⟩
+       refine ⟨fun y hy => ?_, by omega⟩
        have := Finset.HasAntidiagonal.mem_antidiagonal.1 hy
        refine ⟨by omega, by omega, by omega, ?_⟩
        obtain ⟨c, hc⟩ := Nat.factorial_dvd_factorial (Nat.sub_le n x)

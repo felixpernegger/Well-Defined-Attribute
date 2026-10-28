@@ -145,7 +145,7 @@ theorem erdos_418.variants.sigma :
 
 -- junk, benign: `n = 0` adds `σ 1 0 - 0 = 0` (junk), which `n = 1` adds anyway.
 #well_defined_obligations erdos_418.variants.sigma
-attribute [well_defined] erdos_418.variants.sigma
+attribute [well_defined by all_goals try wd_eventually] erdos_418.variants.sigma
 
 /--
 A solution to erdos_418 was shown by Browkin and Schinzel [BrSc95] by showing that any integer of

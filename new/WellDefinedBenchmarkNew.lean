@@ -113,12 +113,13 @@ macro "wd_conds" : tactic => `(tactic| first
        | solve_by_elim (maxDepth := 6)
        | grind))
 
-/-- Eventual side conditions `∀ᶠ x in l, p x` (the conditions of `Filter.Tendsto`): pointwise
-when `p` holds everywhere, otherwise for `x ≥ 16` along `atTop` on `ℕ` or `ℝ`, where
-`0 < log x`, `1 < log x`, `0 < log (log x)` and `0 < √(log x)` are available. Each conjunct of
-`p` is closed separately. -/
+/-- Eventual side conditions `∀ᶠ x in l, p x` (the conditions of `Filter.Tendsto` and the other
+filter operations): pointwise when `p` holds everywhere, otherwise for `x ≥ 16` along `atTop` on
+`ℕ` or `ℝ` (also `cofinite` on `ℕ`), where `0 < log x`, `1 < log x`, `0 < log (log x)` and
+`0 < √(log x)` are available. Each conjunct of `p` is closed separately. -/
 macro "wd_eventually" : tactic => `(tactic| (
   intros
+  try rw [Nat.cofinite_eq_atTop]
   first
     | exact Filter.Eventually.of_forall (by intros; grind)
     -- `show` fails cleanly on other filters; errors in `filter_upwards` would only be logged.

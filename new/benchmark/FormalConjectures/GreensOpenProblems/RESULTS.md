@@ -5,7 +5,7 @@ The 55 files of `old/benchmark/FormalConjectures/GreensOpenProblems/`, ported to
 explicit conditions where it is declared. `status.tsv` is the last run, `triage.tsv` lists every
 unsolved obligation.
 
-**195 of the 218 statements are certified, 23 fail; 2 definitions fail their own check; every
+**197 of the 218 statements are certified, 21 fail; 2 definitions fail their own check; every
 failure is triaged.** Old: 156 certified, 62 failing. No statement is false, vacuous or weaker
 than intended because of junk (as in old).
 
@@ -26,11 +26,11 @@ explicit conditions instead of `X.WellDefinedAt`, the old reasons still apply.
 
 | Outcome | Statements |
 |---|---|
-| certified | 195 |
+| certified | 197 |
 | …of which through a `sorry` (old reasons: van der Waerden, Rado, [FSS20], [GrSa25], [Ma15], CRT, trigonometric zeros, support functions of `Φ`) | as in old |
-| `junk, benign` | 22 |
+| `junk, benign` | 20 |
 | `junk, benign (excluding)` (21, `k = 0`) | 1 |
-| **failing** | **23** |
+| **failing** | **21** |
 | failing definitions (`c`, `α`), all `junk, benign` | 2 |
 
 The definitions old certified with a hand-proved `well_defined_iff` are certified by the same
@@ -79,3 +79,11 @@ conditions. The checks use `wd_eventually` (and `wd_pointwise` before hand proof
 `.upper`, `.variants.lower_ess89`, `.upper_ess89`, `.upper_ess89_trivial`; 26
 `green_26.variants.alm91`; 32 `green_32.variants.log_regime`; 46 `green_46.improve_lower`,
 `.improve_upper_conjectured`, `.variants.lower`; and the definition 24 `gamma` (the `limsup`).
+
+## Tagging `∃ᶠ`, `=ᶠ`, `≤ᶠ`, `limUnder` and `Summable` (2026-10-28)
+
+`Filter.Frequently`, `EventuallyEq`, `EventuallyLE` and `limUnder` need their functions only
+eventually, and `Summable f` only cofinitely (questionable, see `new/Questionable/Mathlib.md`);
+`tsum f` still needs `f` everywhere. Certified by this:
+`green_36` and `green_36.variants.cks05` (`junk, benign` before: `n ^ (2 - ε)` at `n = 0`, invisible
+to `∃ᶠ n in atTop`).

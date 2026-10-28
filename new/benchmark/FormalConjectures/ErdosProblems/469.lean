@@ -65,11 +65,13 @@ theorem erdos_469 :
 
 #well_defined_obligations erdos_469
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals first
     | exact (Nat.pos_of_dvd_of_pos ‹_ ∣ _› ‹0 < _›).ne'
-    | exact_mod_cast n.2.1.ne'
+    | exact_mod_cast x.2.1.ne'
   ] erdos_469
 
 end Erdos469

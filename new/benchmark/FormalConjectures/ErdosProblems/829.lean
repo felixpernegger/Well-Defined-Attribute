@@ -124,7 +124,7 @@ theorem mahler : ∃ C > (0 : ℝ),
   sorry
 
 #well_defined_obligations mahler
-attribute [well_defined] mahler
+attribute [well_defined by all_goals try wd_eventually] mahler
 
 /--
 Stewart improved Mahler's lower bound to $(1_A \ast 1_A)(n) \gg (\log n)^{11/13}$ for
@@ -139,7 +139,7 @@ theorem stewart : ∃ C > (0 : ℝ),
   sorry
 
 #well_defined_obligations stewart
-attribute [well_defined] stewart
+attribute [well_defined by all_goals try wd_eventually] stewart
 
 end variants
 

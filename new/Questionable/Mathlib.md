@@ -421,6 +421,11 @@ of the mirror when this folder was created.
   only the documented junk. The `tsum` is also junk when the series does not converge, which
   never happens in Banach algebras, so summability is not required.
 
+- `Summable` ([mirror](../WellDefinedMathlibNew/Mathlib/Topology/Algebra/InfiniteSum/Defs.lean)):
+  `f` is only needed cofinitely (`∀ᶠ x in cofinite, DefinedAt f x`). Finitely many terms do not
+  change summability in topological groups (`Summable.congr_cofinite`), but they can in a
+  general topological monoid. The alternative is the old behaviour: `f` everywhere.
+
 ## Guessed or quantified conditions
 
 - `Matrix.ToLieAlgebra` ([mirror](../WellDefinedMathlibNew/Mathlib/Algebra/Lie/SerreConstruction.lean)):

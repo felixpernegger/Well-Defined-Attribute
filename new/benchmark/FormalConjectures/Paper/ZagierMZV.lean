@@ -57,7 +57,10 @@ For the empty list, `multiZeta [] = 1` (the empty product convention).
 -/
 @[well_defined x0 if [∀ (s : ℕ) (rest : List ℕ), x0 = s :: rest → ∀ (n : ℕ), ((↑n : ℝ) + (1 : ℝ)) ^ s ≠ (0 : ℝ),
     ∀ (s : ℕ) (rest : List ℕ), x0 = s :: rest → Summable (α := ℝ) fun (n : ℕ) ↦ (1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)) ^ s * ZagierMZV.multiZeta.aux rest n]
-  by all_goals try wd_conds]
+  by
+    all_goals try wd_eventually
+    wd_pointwise
+    all_goals try wd_conds]
 noncomputable def multiZeta : List ℕ → ℝ
   | [] => 1
   | s :: rest => ∑' n : ℕ, (1 / (n + 1 : ℝ) ^ s) * multiZeta.aux rest n
@@ -86,7 +89,10 @@ def AdmissibleIndex : List ℕ → Prop
 -- everywhere, but `multiZeta s` diverges for non-admissible `s` (`[1]`: harmonic series, junk
 -- `0`); the image only uses admissible indices, where the series converge. (Reported at
 -- `zagier_conjecture` and `zagier_upper_bound` in the old design.)
-@[well_defined by all_goals try (intros; positivity)]
+@[well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
+  all_goals try (intros; positivity)]
 def mzvSetOfWeight (n : ℕ) : Set ℝ :=
   multiZeta '' {s | AdmissibleIndex s ∧ weight s = n}
 

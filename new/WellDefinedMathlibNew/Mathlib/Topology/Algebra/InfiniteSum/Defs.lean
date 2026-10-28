@@ -55,7 +55,12 @@ open WellDefined
 --|    (L : SummationFilter β := SummationFilter.unconditional β) : Prop
 --|   `Summable f` means that `f` has some (infinite) sum with respect to `L`. Use `tsum` to get the
 --|   value.
--- total
+-- Questionable: `Summable f` (unconditional) only needs `f` cofinitely. Finitely many terms do not
+-- change summability in topological groups (`Summable.congr_cofinite`), which covers every use in
+-- the benchmarks (`ℝ`, `ℂ`), but not in every topological monoid. `tsum f` keeps needing `f`
+-- everywhere: its value depends on every term.
+declare_well_defined {α β : Type*} [AddCommMonoid α] [TopologicalSpace α] (f : β → α) :
+  Summable f if [∀ᶠ x in Filter.cofinite, DefinedAt f x]
 
 --| def tprod.{u_4, u_5} {α : Type u_4} {β : Type u_5} [CommMonoid α] [TopologicalSpace α]
 --|    (f : β → α) (L : SummationFilter β := SummationFilter.unconditional β) : α

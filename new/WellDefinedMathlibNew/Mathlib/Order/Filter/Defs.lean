@@ -77,18 +77,24 @@ declare_well_defined {α : Type*} (p : α → Prop) (f : Filter α) :
 --| def Filter.Frequently.{u_1} {α : Type u_1} (p : α → Prop) (f : Filter α) : Prop
 --|   `f.Frequently p` or `∃ᶠ x in f, p x` mean that `{x | ¬p x} ∉ f`. E.g., `∃ᶠ x in atTop, p x`
 --|   means that there exist arbitrarily large `x` for which `p` holds true.
--- total
+-- Only depends on `p` eventually along `f` (`Filter.frequently_congr`).
+declare_well_defined {α : Type*} (p : α → Prop) (f : Filter α) :
+  Filter.Frequently p f if [∀ᶠ x in f, DefinedAt p x]
 
 --| def Filter.EventuallyEq.{u_1, u_2} {α : Type u_1} {β : Type u_2} (l : Filter α)
 --|    (f g : α → β) : Prop
 --|   Two functions `f` and `g` are *eventually equal* along a filter `l` if the set of `x` such
 --|   that `f x = g x` belongs to `l`.
--- total
+-- Only depends on `f` and `g` eventually along `l`.
+declare_well_defined {α β : Type*} (l : Filter α) (f g : α → β) :
+  Filter.EventuallyEq l f g if [∀ᶠ x in l, DefinedAt f x, ∀ᶠ x in l, DefinedAt g x]
 
 --| def Filter.EventuallyLE.{u_1, u_2} {α : Type u_1} {β : Type u_2} [LE β] (l : Filter α)
 --|    (f g : α → β) : Prop
 --|   A function `f` is eventually less than or equal to a function `g` at a filter `l`.
--- total
+-- Only depends on `f` and `g` eventually along `l`.
+declare_well_defined {α β : Type*} [LE β] (l : Filter α) (f g : α → β) :
+  Filter.EventuallyLE l f g if [∀ᶠ x in l, DefinedAt f x, ∀ᶠ x in l, DefinedAt g x]
 
 --| def Filter.EventuallyEqSet.{u_1} {α : Type u_1} (l : Filter α) (s t : Set α) : Prop
 --|   Two sets `s` and `t` are *eventually equal* along a filter `l` if the set of `x` such that `x

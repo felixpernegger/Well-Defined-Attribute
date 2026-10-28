@@ -76,10 +76,8 @@ theorem green_36 :
           Green36Property A B := by
   sorry
 
--- junk, benign: `(n : ℝ) ^ (2 - ε)` at `n = 0` with `ε > 2` (`0 ^ x` for `x < 0`), invisible to
--- `∃ᶠ n in atTop`; the second instance is vacuous (`i : Fin 0`).
 #well_defined_obligations green_36
-attribute [well_defined] green_36
+attribute [well_defined by all_goals try wd_eventually] green_36
 
 /-- Variant using the exact simultaneous double product property from [CKS05, 4.1]. -/
 @[category research open, AMS 5 20]
@@ -92,10 +90,8 @@ theorem green_36.variants.cks05 :
           SimultaneousDoubleProduct A B := by
   sorry
 
--- junk, benign: `(n : ℝ) ^ (2 - ε)` at `n = 0` with `ε > 2` (`0 ^ x` for `x < 0`), invisible to
--- `∃ᶠ n in atTop`; the second instance is vacuous (`i : Fin 0`).
 #well_defined_obligations green_36.variants.cks05
-attribute [well_defined] green_36.variants.cks05
+attribute [well_defined by all_goals try wd_eventually] green_36.variants.cks05
 
 -- TODO(jeangud) Add variants mentioned in [Gr24, Problem 36] comments.
 

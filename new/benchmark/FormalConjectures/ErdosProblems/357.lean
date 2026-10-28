@@ -172,9 +172,11 @@ theorem erdos_357.variants.infinite_set_sum (A : ℕ → ℕ) (hA : StrictMono A
 
 #well_defined_obligations erdos_357.variants.infinite_set_sum
 attribute [well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
   intro h0
-  have h0' : A i = 0 := by exact_mod_cast h0
-  have := hA (show ({i} : Finset ℕ) ∈ {J : Finset ℕ | (J : Set ℕ).OrdConnected} by
+  have h0' : A x = 0 := by exact_mod_cast h0
+  have := hA (show ({x} : Finset ℕ) ∈ {J : Finset ℕ | (J : Set ℕ).OrdConnected} by
       simp [Set.ordConnected_singleton])
     (show (∅ : Finset ℕ) ∈ {J : Finset ℕ | (J : Set ℕ).OrdConnected} by
       simp [Set.ordConnected_empty]) (by simp [h0'])

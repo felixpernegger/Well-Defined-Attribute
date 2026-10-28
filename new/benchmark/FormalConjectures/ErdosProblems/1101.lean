@@ -89,7 +89,7 @@ theorem erdos_1101.parts.i :
   sorry
 
 #well_defined_obligations erdos_1101.parts.i
-attribute [well_defined] erdos_1101.parts.i
+attribute [well_defined by all_goals try wd_eventually] erdos_1101.parts.i
 
 /-- 2. There is a good sequence with sub-exponential growth. -/
 @[category research open, AMS 11]

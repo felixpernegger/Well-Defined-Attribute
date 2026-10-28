@@ -58,7 +58,10 @@ def Erdos261Prop (n : ℕ) : Prop := ∃ᵉ (t ≥ 2) (a : Fin t → ℕ), a.Inj
 /-- A canonical infinite representation of a rational number $x$ by positive integers. The
 denominators are strictly increasing so that reorderings are not counted as different
 representations. -/
-@[well_defined by all_goals try exact pow_ne_zero _ two_ne_zero]
+@[well_defined by
+  all_goals try wd_eventually
+  wd_pointwise
+  all_goals try exact pow_ne_zero _ two_ne_zero]
 def Erdos261InfiniteRepresentation (x : ℚ) (a : ℕ → ℕ) : Prop :=
   StrictMono a ∧ (1 ≤ a) ∧ Summable (fun k => (a k) / (2 ^ (a k) : ℚ)) ∧
     x = ∑' k, (a k) / (2 ^ (a k) : ℚ)
