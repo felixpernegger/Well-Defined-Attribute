@@ -545,4 +545,22 @@ theorem allOfTotal : AllOf [1, 2] fun x => x ≤ x := fun x _ => Nat.le_refl x
 #guard_msgs in
 #well_defined_obligations allOfTotal
 
+-- A consumer like `tsum`, whose condition (like `Summable f`) delegates to `DefinedAt` for an
+-- argument that it requires everywhere anyway: checking the condition asks nothing more of it.
+
+/-- A consumer like `tsum`. -/
+def firstOf (p : Nat → Prop) : Prop := p 0
+
+declare_well_defined (p : Nat → Prop) : firstOf p if [AllOf [1, 2] p]
+
+theorem firstOfDiv : firstOf fun x => 2 / x ≤ 2 := Nat.div_le_self 2 0
+
+/--
+info: well-definedness obligations of 'firstOfDiv':
+  ✗ ∀ (x : Nat), x ≠ 0
+  ✗ AllOf [1, 2] fun x ↦ 2 / x ≤ 2
+-/
+#guard_msgs in
+#well_defined_obligations firstOfDiv
+
 end

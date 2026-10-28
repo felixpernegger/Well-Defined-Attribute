@@ -24,8 +24,10 @@ operator or the well-formedness checks of Dafny/PVS. The local context grows fro
   unless the conditions constrain it with `DefinedAt f x` (e.g. `DifferentiableAt ℂ f s` only
   needs `∀ᶠ y in 𝓝 s, DefinedAt f y`); `DefinedAt f x` is replaced by the conditions of `f x`.
   The conditions are checked to be well defined in turn, except those that use the function
-  arguments only through `DefinedAt` (well defined by construction; checking them could also
-  never end, e.g. for `∀ᶠ x in l, DefinedAt p x` as the condition of `Filter.Eventually`). A
+  arguments only through `DefinedAt` (checking them could never end, e.g. for
+  `∀ᶠ x in l, DefinedAt p x` as the condition of `Filter.Eventually`). In this check, a function
+  argument that is already required to be well defined everywhere satisfies every `DefinedAt`
+  (so `Summable f`, the condition of `tsum f`, adds nothing). A
   condition built only from `DefinedAt`s (see `isDelegation`) all of which become `True` is
   dropped: such conditions must hold when the functions are well defined everywhere.
 * `f a …` for a function parameter `f` of the checked declaration that its conditions constrain
@@ -116,6 +118,10 @@ structure CollectContext where
   /-- The function parameters `f` of the checked declaration whose domain its conditions
   constrain with `DefinedAt f x`: applying `f` to `a` is the obligation `DefinedAt f a`. -/
   abstractFns : Array Expr := #[]
+  /-- Function arguments that the application whose conditions are being checked already requires
+  to be well defined everywhere: `DefinedAt f x` is `True` for them (e.g. `Summable f`, the
+  condition of `tsum f`, asks nothing more of `f`). -/
+  checkedFns : Array Expr := #[]
 
 /-- The state of `CollectM`. -/
 structure CollectState where
@@ -357,16 +363,19 @@ partial def collectGeneric (e : Expr) : CollectM Unit := do
   let delegated := conds.foldl (fun acc c => definedAtFns c acc) #[]
   unless f.isConst do collect f
   let finfo ← getFunInfoNArgs f args.size
+  let mut checked := #[]
   for arg in args, i in [0:args.size] do
     if finfo.paramInfo[i]?.any (·.isInstImplicit) then continue
     if ← isProof arg then continue
     if delegated.contains arg then continue
     collectArg arg
+    checked := checked.push arg
   for c in conds do
-    -- A condition that uses its function arguments only through `DefinedAt` is well defined by
-    -- construction: the check at the declaration of the tag covers the rest, and the expanded
-    -- `DefinedAt`s are conditions themselves. Checking it again would also never end for a tag
-    -- whose condition uses its own head (`∀ᶠ x in l, DefinedAt p x` for `Filter.Eventually`).
+    -- A condition that uses its function arguments only through `DefinedAt` is not checked again:
+    -- the expanded `DefinedAt`s are conditions themselves, and the rest is the tag's own text
+    -- (binders, `∀ᶠ`, membership) and arguments that are checked above. Checking it again would
+    -- also never end for a tag whose condition uses its own head (`∀ᶠ x in l, DefinedAt p x` for
+    -- `Filter.Eventually`).
     let fns := definedAtFns c
     let delegatedOnly := !fns.isEmpty && fns.all (!occursOutsideDefinedAt · c)
     let expanded ← expandDefinedAt c
@@ -376,7 +385,9 @@ partial def collectGeneric (e : Expr) : CollectM Unit := do
       let allTrue := c.replace fun e =>
         if e.isAppOfArity ``DefinedAt 4 then some (mkConst ``True) else none
       if expanded == allTrue then continue
-    unless delegatedOnly do collectCondition expanded
+    unless delegatedOnly do
+      withReader (fun ctx => { ctx with checkedFns := ctx.checkedFns ++ checked })
+        (collectCondition expanded)
     addObligation expanded
 
 /-- A `match`: each alternative may assume that the discriminants are equal to its patterns. -/
@@ -436,7 +447,10 @@ partial def wdProp (e : Expr) : CollectM Expr := do
 /-- Replace each `DefinedAt f x` in `c` by the well-definedness conditions of `f x`. -/
 partial def expandDefinedAt (c : Expr) : CollectM Expr := do
   if (c.find? (·.isConstOf ``DefinedAt)).isNone then return c
+  let checked := (← read).checkedFns
   Meta.transform c (post := fun e => do
+    if e.isAppOfArity ``DefinedAt 4 && checked.contains (e.getArg! 2) then
+      return .done (mkConst ``True)
     if e.isAppOfArity ``DefinedAt 4 then
       return .done (← withConditionGuard e (wdProp (mkApp (e.getArg! 2) (e.getArg! 3)).headBeta))
     return .continue)
