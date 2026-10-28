@@ -69,7 +69,8 @@ without conditions records that the declaration is well defined on all inputs, a
 On a `theorem`, `@[well_defined]` (without conditions) checks that its statement is well defined.
 
 The obligations are closed by `wd_discharger`; `@[well_defined … by tac]` runs `tac` on the
-remaining ones (`#well_defined_obligations foo` lists them).
+remaining ones (`#well_defined_obligations foo` shows the conditions of `foo` and the obligations
+that do not follow directly from them).
 
 `@[well_defined x y if [...]]` first names the explicit arguments `x y …` in order (`_` keeps a
 name), which is needed for point-free definitions like `def f : ℕ → ℕ := …`.

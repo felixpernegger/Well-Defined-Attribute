@@ -21,7 +21,7 @@ theorem h1 (l : List Nat) : (l.map (safeDiv 10)).length = l.length := List.lengt
 error: could not prove that 'h1' is well defined assuming its conditions, unsolved obligations:
 b : Nat
 ⊢ b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations h1` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations h1` shows what is missing)
 -/
 #guard_msgs in
 attribute [well_defined] h1
@@ -32,7 +32,7 @@ theorem h2 (l : List Nat) : (l.map (10 / ·)).length = l.length := List.length_m
 error: could not prove that 'h2' is well defined assuming its conditions, unsolved obligations:
 x✝ : Nat
 ⊢ x✝ ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations h2` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations h2` shows what is missing)
 -/
 #guard_msgs in
 attribute [well_defined] h2
@@ -56,8 +56,8 @@ theorem h5 : ([1, 2].map (safeDiv 10)).length = 2 := rfl
 attribute [well_defined] h5
 
 /--
-info: well-definedness obligations of 'h5':
-  ✓ ∀ (x : Nat), x ∈ [1, 2] → x ≠ 0
+info: h5 is well defined if
+  ∀ (x : Nat), x ∈ [1, 2] → x ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations h5
@@ -67,7 +67,7 @@ theorem h6 : ([0, 2].map (safeDiv 10)).length = 2 := rfl
 /--
 error: could not prove that 'h6' is well defined assuming its conditions, unsolved obligations:
 ⊢ ∀ (x : Nat), x ∈ [0, 2] → x ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations h6` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations h6` shows what is missing)
 -/
 #guard_msgs in
 attribute [well_defined] h6
@@ -80,7 +80,9 @@ def helper (x : Nat) : Nat := 10 / x
 
 theorem u1 (x : Nat) : helper x ≤ 10 := Nat.div_le_self _ _
 
-/-- info: 'u1' has no well-definedness obligations -/
+/--
+info: u1 x is always well defined
+-/
 #guard_msgs in
 #well_defined_obligations u1
 
@@ -90,7 +92,7 @@ theorem u2 (b : Nat) : helper (10 / b) ≤ 10 := Nat.div_le_self _ _
 error: could not prove that 'u2' is well defined assuming its conditions, unsolved obligations:
 b : Nat
 ⊢ b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations u2` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations u2` shows what is missing)
 -/
 #guard_msgs in
 attribute [well_defined] u2
@@ -103,7 +105,7 @@ theorem u3 : constFun (1 / 0) = 5 := rfl
 /--
 error: could not prove that 'u3' is well defined assuming its conditions, unsolved obligations:
 ⊢ 0 ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations u3` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations u3` shows what is missing)
 -/
 #guard_msgs in
 attribute [well_defined] u3
@@ -111,8 +113,9 @@ attribute [well_defined] u3
 -- Whether the body of the untagged definition is well defined is a separate question, listed by
 -- `#well_defined_obligations` ...
 /--
-info: well-definedness obligations of 'helper':
-  ✗ ∀ (x : Nat), x ≠ 0
+info: helper x is well defined if
+  x ≠ 0
+('helper' has no conditions: uses do not have to establish this)
 -/
 #guard_msgs in
 #well_defined_obligations helper
@@ -122,7 +125,7 @@ info: well-definedness obligations of 'helper':
 error: could not prove that 'helper'' is well defined assuming its conditions, unsolved obligations:
 x : Nat
 ⊢ x ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations helper'` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations helper'` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined]
@@ -137,7 +140,7 @@ theorem u4 (x : Nat) : helper'' x ≤ 10 := Nat.div_le_self _ _
 error: could not prove that 'u4' is well defined assuming its conditions, unsolved obligations:
 x : Nat
 ⊢ x ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations u4` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations u4` shows what is missing)
 -/
 #guard_msgs in
 attribute [well_defined] u4
@@ -157,10 +160,11 @@ def sumBelow (f : Nat → Nat) (n : Nat) : Nat :=
 -- Applying `f` (and the recursive call, by the condition of `sumBelow`) gives `DefinedAt`
 -- obligations, closed by the condition.
 /--
-info: well-definedness obligations of 'sumBelow':
-  ✓ ∀ (f : Nat → Nat) (n : Nat), (∀ (m : Nat), m < n → DefinedAt (f m)) → ∀ (k : Nat), n = k.succ → DefinedAt (f k)
-  ✓ ∀ (f : Nat → Nat) (n : Nat),
-    (∀ (m : Nat), m < n → DefinedAt (f m)) → ∀ (k : Nat), n = k.succ → ∀ (m : Nat), m < k → DefinedAt (f m)
+info: sumBelow f n is well defined if
+  ∀ (m : Nat), m < n → DefinedAt (f m)
+but its definition also needs
+  ∀ (k : Nat), n = k.succ → DefinedAt (f k)
+  ∀ (k : Nat), n = k.succ → ∀ (m : Nat), m < k → DefinedAt (f m)
 -/
 #guard_msgs in
 #well_defined_obligations sumBelow
@@ -172,7 +176,7 @@ f : Nat → Nat
 n : Nat
 h_wd : ∀ (m : Nat), m < n → DefinedAt (f m)
 ⊢ DefinedAt (f n)
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations sumUpTo` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations sumUpTo` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined if ∀ m, m < n → DefinedAt (f m)]
@@ -186,7 +190,7 @@ n : Nat
 h_wd : ∀ (m : Nat), m < n → DefinedAt (f m)
 a✝ : Nat
 ⊢ DefinedAt (f a✝)
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations mapAll` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations mapAll` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined if ∀ m, m < n → DefinedAt (f m)]
@@ -203,7 +207,7 @@ def useSum : Nat := sumBelow (fun m => safeDiv 10 (m + 1)) 5
 /--
 error: could not prove that 'useSumBad' is well defined assuming its conditions, unsolved obligations:
 ⊢ ∀ (m : Nat), m < 5 → m ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations useSumBad` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations useSumBad` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined]
@@ -223,8 +227,8 @@ declare_well_defined (f : Nat → Nat → Nat) (a b : Nat) : apply2 f a b if Def
 theorem app2Sub : apply2 Nat.sub 5 3 = 2 := rfl
 
 /--
-info: well-definedness obligations of 'app2Sub':
-  ✓ 3 ≤ 5
+info: app2Sub is well defined if
+  3 ≤ 5
 -/
 #guard_msgs in
 #well_defined_obligations app2Sub
@@ -232,8 +236,8 @@ info: well-definedness obligations of 'app2Sub':
 theorem app2SubBad : apply2 (· - ·) 3 5 = 0 := rfl
 
 /--
-info: well-definedness obligations of 'app2SubBad':
-  ✗ 5 ≤ 3
+info: app2SubBad is well defined if
+  5 ≤ 3
 -/
 #guard_msgs in
 #well_defined_obligations app2SubBad
@@ -241,8 +245,8 @@ info: well-definedness obligations of 'app2SubBad':
 theorem app2DivBad : apply2 safeDiv 1 0 = 0 := rfl
 
 /--
-info: well-definedness obligations of 'app2DivBad':
-  ✗ 0 ≠ 0
+info: app2DivBad is well defined if
+  0 ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations app2DivBad
@@ -252,8 +256,10 @@ info: well-definedness obligations of 'app2DivBad':
 def diffs (f : Nat → Nat → Nat) (n : Nat) : Nat := f (n + 1) n
 
 /--
-info: well-definedness obligations of 'diffs':
-  ✓ ∀ (f : Nat → Nat → Nat) (n : Nat), (∀ (a b : Nat), b ≤ a → DefinedAt (f a b)) → DefinedAt (f (n + 1) n)
+info: diffs f n is well defined if
+  ∀ (a b : Nat), b ≤ a → DefinedAt (f a b)
+but its definition also needs
+  DefinedAt (f (n + 1) n)
 -/
 #guard_msgs in
 #well_defined_obligations diffs
@@ -264,7 +270,7 @@ f : Nat → Nat → Nat
 n : Nat
 h_wd : ∀ (a b : Nat), b ≤ a → DefinedAt (f a b)
 ⊢ DefinedAt (f n (n + 1))
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations diffsBad` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations diffsBad` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined if ∀ a b, b ≤ a → DefinedAt (f a b)]
@@ -277,7 +283,7 @@ def useDiffs : Nat := diffs Nat.sub 4 + diffs (fun a b => a - b) 4
 /--
 error: could not prove that 'useDiffsBad' is well defined assuming its conditions, unsolved obligations:
 ⊢ ∀ (a b : Nat), b ≤ a → b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations useDiffsBad` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations useDiffsBad` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined]
@@ -291,8 +297,9 @@ def m1 (n : Nat) : Nat :=
   | k + 1 => 10 / n
 
 /--
-info: well-definedness obligations of 'm1':
-  ✓ ∀ (n k : Nat), n = k.succ → n ≠ 0
+info: m1 n is well defined if
+  ∀ (k : Nat), n = k.succ → n ≠ 0
+('m1' has no conditions: uses do not have to establish this)
 -/
 #guard_msgs in
 #well_defined_obligations m1
@@ -303,8 +310,9 @@ def m2 (n : Nat) : Nat :=
   | k + 1 => 0
 
 /--
-info: well-definedness obligations of 'm2':
-  ✗ ∀ (n : Nat), n = 0 → n ≠ 0
+info: m2 n is well defined if
+  n = 0 → n ≠ 0
+('m2' has no conditions: uses do not have to establish this)
 -/
 #guard_msgs in
 #well_defined_obligations m2
@@ -315,8 +323,7 @@ def m3 (x : Option Nat) : Nat :=
   | some k => if k = 0 then 0 else 10 / k
 
 /--
-info: well-definedness obligations of 'm3':
-  ✓ ∀ (x : Option Nat) (k : Nat), x = some k → ¬k = 0 → k ≠ 0
+info: m3 x is always well defined
 -/
 #guard_msgs in
 #well_defined_obligations m3

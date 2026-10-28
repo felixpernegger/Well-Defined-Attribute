@@ -20,15 +20,15 @@ theorem rh (x : ℂ) (h : riemannZeta x = 0) : x.re = 1 / 2 ∨ ∃ n : ℕ, x =
 error: could not prove that 'rh' is well defined assuming its conditions, unsolved obligations:
 x : ℂ
 ⊢ x ≠ 1
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations rh` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations rh` shows what is missing)
 -/
 #guard_msgs in
 attribute [well_defined] rh
 
 /--
-info: well-definedness obligations of 'rh':
-  ✗ ∀ (x : ℂ), x ≠ 1
-  ✓ 2 ≠ 0
+info: rh x h is well defined if
+  x ≠ 1
+  2 ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations rh
@@ -50,9 +50,10 @@ info: rh'.well_defined : (∀ (x : ℂ), x ≠ 1 → x ≠ 1) ∧ 2 ≠ 0
 -- `#well_defined_obligations` lists. Mathlib's statement puts `s ≠ 1` after `riemannZeta s = 0`,
 -- so it is not well defined in the strict (left-to-right) sense ...
 /--
-info: well-definedness obligations of 'RiemannHypothesis':
-  ✗ ∀ (s : ℂ), s ≠ 1
-  ✓ 2 ≠ 0
+info: RiemannHypothesis is well defined if
+  ∀ (s : ℂ), s ≠ 1
+  2 ≠ 0
+('RiemannHypothesis' has no conditions: uses do not have to establish this)
 -/
 #guard_msgs in
 #well_defined_obligations RiemannHypothesis
@@ -70,9 +71,8 @@ def RiemannHypothesisWD : Prop :=
   ∀ (s : ℂ) (_ : s ≠ 1) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)), s.re = 1 / 2
 
 /--
-info: well-definedness obligations of 'RiemannHypothesisWD':
-  ✓ ∀ (s : ℂ), s ≠ 1 → s ≠ 1
-  ✓ 2 ≠ 0
+info: RiemannHypothesisWD is declared always well defined, but its definition needs
+  2 ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations RiemannHypothesisWD
@@ -93,7 +93,7 @@ theorem log_sq (x : ℝ) : 0 ≤ Real.log (x ^ 2 + 1) := Real.log_nonneg (by nli
 error: could not prove that 'log_sq' is well defined assuming its conditions, unsolved obligations:
 x : ℝ
 ⊢ 0 < x ^ 2 + 1
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations log_sq` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations log_sq` shows what is missing)
 -/
 #guard_msgs in
 attribute [well_defined] log_sq
@@ -106,9 +106,9 @@ theorem div_sqrt (x y : ℝ) (hy : 0 < y) : x / √y * √y = x :=
 attribute [well_defined] div_sqrt
 
 /--
-info: well-definedness obligations of 'div_sqrt':
-  ✓ ∀ (y : ℝ), 0 < y → 0 ≤ y
-  ✓ ∀ (y : ℝ), 0 < y → √y ≠ 0
+info: div_sqrt x y hy is well defined if
+  0 < y → 0 ≤ y
+  0 < y → √y ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations div_sqrt
@@ -123,7 +123,7 @@ theorem zeta_diff (s : ℂ) (hs : s ≠ 1) : DifferentiableAt ℂ riemannZeta s 
 error: could not prove that 'zeta_diff' is well defined assuming its conditions, unsolved obligations:
 a : ℂ
 ⊢ a ≠ 1
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations zeta_diff` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations zeta_diff` shows what is missing)
 -/
 #guard_msgs in
 attribute [well_defined] zeta_diff
@@ -131,8 +131,8 @@ attribute [well_defined] zeta_diff
 declare_well_defined {f : ℂ → ℂ} {s : ℂ} : DifferentiableAt ℂ f s if [∀ᶠ y in 𝓝 s, DefinedAt (f y)]
 
 /--
-info: well-definedness obligations of 'zeta_diff':
-  ✗ ∀ (s : ℂ), s ≠ 1 → ∀ᶠ (y : ℂ) in 𝓝 s, y ≠ 1
+info: zeta_diff s hs is well defined if
+  s ≠ 1 → ∀ᶠ (y : ℂ) in 𝓝 s, y ≠ 1
 -/
 #guard_msgs in
 #well_defined_obligations zeta_diff
@@ -142,8 +142,8 @@ attribute [well_defined by exact eventually_ne_nhds hs] zeta_diff
 -- Mathlib's own lemmas cannot be tagged (only declarations of the current module), but their
 -- obligations can be listed.
 /--
-info: well-definedness obligations of 'differentiableAt_riemannZeta':
-  ✗ ∀ {s : ℂ}, s ≠ 1 → ∀ᶠ (y : ℂ) in 𝓝 s, y ≠ 1
+info: differentiableAt_riemannZeta {s} hs' is well defined if
+  s ≠ 1 → ∀ᶠ (y : ℂ) in 𝓝 s, y ≠ 1
 -/
 #guard_msgs in
 #well_defined_obligations differentiableAt_riemannZeta

@@ -37,7 +37,7 @@ theorem a : Real.sqrt 1 = 1 := Real.sqrt_one
 /--
 error: could not prove that 'a'' is well defined assuming its conditions, unsolved obligations:
 ⊢ 0 ≤ -1
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations a'` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations a'` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined]
@@ -50,7 +50,7 @@ how much of its domain it needs with `DefinedAt`. -/
 error: could not prove that 'a''' is well defined assuming its conditions, unsolved obligations:
 x : ℝ
 ⊢ 0 ≤ x
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations a''` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations a''` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined]

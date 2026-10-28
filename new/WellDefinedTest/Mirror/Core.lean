@@ -205,8 +205,8 @@ theorem panic_branch (n : Nat) : (if n = 0 then (panic! "zero" : Nat) else n) �
   Nat.zero_le _
 
 /--
-info: well-definedness obligations of 'panic_branch':
-  ✗ ∀ (n : Nat), n = 0 → False
+info: panic_branch n is well defined if
+  n = 0 → False
 -/
 #guard_msgs in
 #well_defined_obligations panic_branch
@@ -218,10 +218,10 @@ theorem head_add_pred (l : List Nat) (h : l ≠ []) :
   omega
 
 /--
-info: well-definedness obligations of 'head_add_pred':
-  ✓ ∀ (l : List Nat), l ≠ [] → 0 < l.length
-  ✓ ∀ (l : List Nat), l ≠ [] → 1 ≤ l[0]! + l.length
-  ✓ ∀ (l : List Nat), l ≠ [] → 1 ≤ l.length
+info: head_add_pred l h is well defined if
+  l ≠ [] → 0 < l.length
+  l ≠ [] → 1 ≤ l[0]! + l.length
+  l ≠ [] → 1 ≤ l.length
 -/
 #guard_msgs in
 #well_defined_obligations head_add_pred

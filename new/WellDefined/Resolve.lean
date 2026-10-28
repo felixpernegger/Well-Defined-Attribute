@@ -77,7 +77,8 @@ def withPatternNames {α : Type} {m : Type → Type} [Monad m] [MonadEnv m] [Mon
   for x in xs, a in p.getAppArgs do
     if let .bvar j := a then
       if h : j < names.size then
-        lctx := lctx.setUserName x.fvarId! names[names.size - 1 - j]
+        -- Arguments given explicitly (see `#well_defined_obligations`) are not renamed.
+        if x.isFVar then lctx := lctx.setUserName x.fvarId! names[names.size - 1 - j]
   withLCtx lctx (← getLocalInstances) k
 
 /-- `#well_defined_at e` prints the well-definedness conditions of the term `e` and where they

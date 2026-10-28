@@ -56,8 +56,12 @@ Identical obligations are merged.
 
 `wd_discharger` is tried on each obligation; `@[well_defined … by tac]` then runs `tac` on the
 remaining goals. With `set_option well_defined.autoDischarge false`, `wd_discharger` is not run
-at all, and `tac` gets all obligations. `#well_defined_obligations foo` lists the obligations
-without adding anything.
+at all, and `tac` gets all obligations.
+
+`#well_defined_obligations foo a₁ … aₖ` shows, without adding anything, when `foo a₁ … aₖ y₁ … yₙ`
+is well defined in terms of its remaining parameters: its conditions and the obligations that do
+not follow directly from them (or just the obligations, if `foo` has no conditions). It does not
+run `wd_discharger`.
 -/
 
 namespace WellDefined
@@ -66,8 +70,8 @@ open Lean Meta Elab Term Command
 
 register_option well_defined.autoDischarge : Bool := {
   defValue := true
-  descr := "whether `@[well_defined]` and `#well_defined_obligations` try to close the \
-    well-definedness obligations with `wd_discharger`"
+  descr := "whether `@[well_defined]` tries to close the well-definedness obligations with \
+    `wd_discharger`"
 }
 
 /-- `wd_discharger` tries to close a well-definedness obligation. It can be extended with
@@ -124,6 +128,9 @@ structure CollectContext where
   to be well defined everywhere: `DefinedAt (f x)` is `True` for them (e.g. `Summable f`, the
   condition of `tsum f`, asks nothing more of `f`). -/
   checkedFns : Array Expr := #[]
+  /-- Elements of `fvars` that stay free in the obligations instead of being quantified (the
+  parameters shown by `#well_defined_obligations`); they are still used for pruning. -/
+  openFVars : Array Expr := #[]
 
 /-- The state of `CollectM`. -/
 structure CollectState where
@@ -197,7 +204,9 @@ def addObligation (cond : Expr) : CollectM Unit := do
   let kept ← if well_defined.pruneContext.get (← getOptions) then
       relevantContext ctx cond (← read).guards
     else pure ctx
-  let type ← mkForallFVars kept cond
+  let open_ := (← read).openFVars
+  let abstracted := kept.filter (!open_.contains ·)
+  let type ← mkForallFVars abstracted cond
   if (← get).obligations.any (·.type == type) then return
   -- The goal lives in the local context without the dropped elements.
   let dropped := ctx.filter (!kept.contains ·)
@@ -205,7 +214,7 @@ def addObligation (cond : Expr) : CollectM Unit := do
   let lctx := dropped.foldl (fun lctx x => lctx.erase x.fvarId!) (← getLCtx)
   let insts := (← getLocalInstances).filter (!isDropped ·.fvar)
   let goal ← withLCtx lctx insts (mkFreshExprSyntheticOpaqueMVar cond)
-  let proof ← mkLambdaFVars kept goal
+  let proof ← mkLambdaFVars abstracted goal
   modify fun s => { s with obligations := s.obligations.push { goal := goal.mvarId!, type, proof } }
 
 /-- The definition `info` (with universe levels `us`) applied to `args`, unfolded. For a recursive
@@ -488,49 +497,56 @@ partial def expandDefinedAt (c : Expr) : CollectM Expr := do
 
 end
 
-/-- The value of the definition `decl` applied to `ys` (taken from the unfolding equation
-`foo.eq_def`, so that recursive calls are visible), unless `decl` is a proof (whose value does not
-matter). -/
-def valueOf? (info : ConstantInfo) (ys : Array Expr) : MetaM (Option Expr) := do
+/-- The value of the definition `decl` (at the universe levels `us`, by default its own level
+parameters) applied to `ys` (taken from the unfolding equation `foo.eq_def`, so that recursive
+calls are visible), unless `decl` is a proof (whose value does not matter). -/
+def valueOf? (info : ConstantInfo) (ys : Array Expr)
+    (us : List Level := info.levelParams.map mkLevelParam) : MetaM (Option Expr) := do
   let .defnInfo _ := info | return none
   if ← isProp info.type then return none
-  let us := info.levelParams.map mkLevelParam
   let v ← unfoldDefinitionApp? info us ys
   return v.getD ((info.value!.instantiateLevelParams info.levelParams us).beta ys)
 
+/-- Collect the well-definedness obligations of the conditions of `decl` (at the universe levels
+`us`) applied to `args` (each condition assuming the previous ones) and those of its value assuming
+its conditions (see `valueOf?`; not with `set_option well_defined.checkValues false`). Function
+arguments `f` among `args` constrained by `DefinedAt (f x₁ … xₙ)` in the conditions may only be
+applied where this holds. -/
+def collectApplied (info : ConstantInfo) (us : List Level) (args : Array Expr) :
+    CollectM Unit := do
+  let checkValue := well_defined.checkValues.get (← getOptions)
+  let conds := (← resolveConditions? (mkAppN (.const info.name us) args)).getD #[]
+  -- Each argument `f` with the fewest arguments it gets in a `DefinedAt (f x₁ … xₙ)`.
+  let abstractFns := (conds.foldl (fun acc c => definedAtTerms c acc) #[]).foldl (init := #[])
+    fun (acc : Array (Expr × Nat)) t =>
+      let f := t.getAppFn
+      let n := t.getAppNumArgs
+      if !f.isFVar || !args.contains f then acc else
+      match acc.findIdx? (·.1 == f) with
+      | some i => acc.modify i fun (f, m) => (f, min m n)
+      | none => acc.push (f, n)
+  let rec go (i : Nat) : CollectM Unit := do
+    if h : i < conds.size then
+      let c := conds[i]
+      collectCondition c
+      -- `h_wd`, or `h_wd_1`, `h_wd_2`, … for several conditions (for `by` blocks).
+      let n := if conds.size == 1 then `h_wd else (`h_wd).appendAfter s!"_{i + 1}"
+      withBinder n .default c fun _ => go (i + 1)
+    else if checkValue then
+      if let some v ← valueOf? info args us then collect v
+  withReader (fun c => { c with abstractFns }) (go 0)
+
 /-- Collect the well-definedness obligations of the declaration `decl`: those of its type (the
 types of its parameters and its result type, from left to right), the well-definedness of its
-own conditions (each assuming the previous ones), and those of its value assuming its conditions
-(see `valueOf?`; not with `set_option well_defined.checkValues false`). Function parameters `f`
-constrained by `DefinedAt (f x₁ … xₙ)` in the conditions may only be applied where this holds. -/
+own conditions and those of its value assuming its conditions (see `collectApplied`). -/
 def collectDecl (decl : Name) : CollectM Unit := do
   let info ← getConstInfo decl
   collect info.type
-  let checkValue := well_defined.checkValues.get (← getOptions)
   -- The arguments are named like the variables of the definition's pattern, if any (e.g. for
   -- `@[well_defined n if ...]` on a point-free definition).
   forallTelescope (← unfoldArrowAliases info.type) fun ys _ => withPatternNames decl ys do
-    let us := info.levelParams.map mkLevelParam
-    let conds := (← resolveConditions? (mkAppN (.const decl us) ys)).getD #[]
-    -- Each parameter `f` with the fewest arguments it gets in a `DefinedAt (f x₁ … xₙ)`.
-    let abstractFns := (conds.foldl (fun acc c => definedAtTerms c acc) #[]).foldl (init := #[])
-      fun (acc : Array (Expr × Nat)) t =>
-        let f := t.getAppFn
-        let n := t.getAppNumArgs
-        if !ys.contains f then acc else
-        match acc.findIdx? (·.1 == f) with
-        | some i => acc.modify i fun (f, m) => (f, min m n)
-        | none => acc.push (f, n)
-    let rec go (i : Nat) : CollectM Unit := do
-      if h : i < conds.size then
-        let c := conds[i]
-        collectCondition c
-        -- `h_wd`, or `h_wd_1`, `h_wd_2`, … for several conditions (for `by` blocks).
-        let n := if conds.size == 1 then `h_wd else (`h_wd).appendAfter s!"_{i + 1}"
-        withBinder n .default c fun _ => go (i + 1)
-      else if checkValue then
-        if let some v ← valueOf? info ys then collect v
-    withReader (fun c => { c with fvars := c.fvars ++ ys, abstractFns }) (go 0)
+    withReader (fun c => { c with fvars := c.fvars ++ ys }) <|
+      collectApplied info (info.levelParams.map mkLevelParam) ys
 
 /-- The well-definedness obligations of `decl` (see `collectDecl`). -/
 def obligationsOf (decl : Name) : MetaM (Array Obligation) := do
@@ -608,7 +624,7 @@ def checkWellDefined (decl : Name) (tac? : Option (TSyntax ``Lean.Parser.Tactic.
   unless remaining.isEmpty do
     let hint := if tac?.isSome then m!"" else
       m!"\n(prove them with `@[well_defined … by tac]`; `#well_defined_obligations \
-        {.ofConstName decl}` lists all obligations)"
+        {.ofConstName decl}` shows what is missing)"
     throwError "could not prove that '{.ofConstName decl}' is well defined assuming its \
       conditions, unsolved obligations:\n{goalsToMessageData remaining.toList}{hint}"
   let info ← getConstInfo decl
@@ -623,26 +639,150 @@ def checkWellDefined (decl : Name) (tac? : Option (TSyntax ``Lean.Parser.Tactic.
   addDocStringCore certName
     s!"`{decl}` is well defined assuming its conditions (generated by `@[well_defined]`)."
 
-/-- The lines listing the obligations `obls`, marked with `✓` if `wd_discharger` closes them and
-`✗` otherwise (with `·` if `well_defined.autoDischarge` is `false`). -/
-def obligationLines (obls : Array Obligation) : TermElabM MessageData := do
-  let auto := well_defined.autoDischarge.get (← getOptions)
-  let lines ← obls.mapM fun o => do
-    if !auto then return m!"· {o.type}"
-    let mark := if ← discharge o.goal then "✓" else "✗"
-    return m!"{mark} {o.type}"
-  return indentD (.joinSep lines.toList "\n")
+/-- Whether `goal` follows directly from the hypotheses `hyps` (up to reducible unfolding): one of
+them proves it, or one applied to others does (e.g. `DefinedAt (f x)` follows from
+`∀ x ∈ s, DefinedAt (f x)` and `x ∈ s`). -/
+def followsFromHyps (goal : Expr) (hyps : Array Expr) : MetaM Bool :=
+  withReducible <| withoutModifyingState do
+    let byHyp (g : MVarId) : MetaM Bool := hyps.anyM fun h => do
+      if ← isDefEq (← inferType h) (← g.getType) then g.assign h; return true
+      return false
+    let g := (← mkFreshExprMVar goal).mvarId!
+    if ← byHyp g then return true
+    hyps.anyM fun h => do
+      let closed ← observing? do
+        let gs ← g.apply h
+        for g' in gs do
+          unless ← byHyp g' do throwError "not closed"
+      return closed.isSome
 
-/-- `#well_defined_obligations foo` lists the well-definedness obligations of `foo` (those checked
-by `@[well_defined]`: of the types of its parameters, its result type, its conditions and its
-value), marking those closed by `wd_discharger` with `✓` and the others with `✗`. If
-`well_defined.autoDischarge` is `false`, the discharger is not run and nothing is marked. -/
-elab "#well_defined_obligations " id:ident : command => liftTermElabM do
+/-- The obligation `type` (`∀ ctx, c`) as displayed by `#well_defined_obligations`, given the
+conditions `conds` of the declaration: hypotheses that are among `conds` are dropped (they are
+assumed anyway), and `none` if `c` follows directly from the hypotheses and `conds` (see
+`followsFromHyps`). -/
+def displayObligation (type : Expr) (conds : Array Expr) : MetaM (Option Expr) :=
+  forallTelescope type fun hs body => do
+    let mut keep := #[]
+    for h in hs, i in [0:hs.size] do
+      let isCond ← withReducible <| conds.anyM (isDefEq (← inferType h))
+      let used ← (hs.extract (i + 1)).anyM fun h' => return (← inferType h').containsFVar h.fvarId!
+      unless isCond && !used && !body.containsFVar h.fvarId! do keep := keep.push h
+    let props ← hs.filterM (isProof ·)
+    let covered ← withLocalDeclsDND (conds.map (`h, ·)) fun cs => followsFromHyps body (props ++ cs)
+    if covered then return none
+    return some (← mkForallFVars keep body)
+
+/-- Collect the obligations of the parameters of `decl` (at the universe levels `us`) applied to
+`supplied`: of the types of the supplied parameters, then of the types of the remaining parameters
+`ys` and of the result type. The `ys` are introduced one at a time, so that each type only assumes
+the hypotheses and instances before it; those that are not hypotheses stay free in the obligations
+(see `CollectContext.openFVars`). Then run `k ys` in their context. -/
+partial def collectParamsOpen (info : ConstantInfo) (us : List Level) (supplied : Array Expr)
+    (k : Array Expr → CollectM Unit) : CollectM Unit := do
+  let mut type ← instantiateTypeLevelParams info.toConstantVal us
+  for g in supplied do
+    let .forallE _ d b _ ← whnf type
+      | throwError "too many arguments for '{.ofConstName info.name}'"
+    collect d
+    type := b.instantiate1 g
+  go type #[]
+where
+  /-- Introduce the parameters of `type` one at a time. -/
+  go (type : Expr) (ys : Array Expr) : CollectM Unit := do
+    let type' ← if type.isForall then pure type else whnfR type
+    let .forallE n t b bi := type' | collect type; k ys
+    collect t
+    withBinder n bi t fun y => do
+      let openFVars := (← read).openFVars
+      let openFVars := if ← isProof y then openFVars else openFVars.push y
+      withReader (fun c => { c with openFVars }) (go (b.instantiate1 y) (ys.push y))
+
+/-- The application `f a₁ … aₙ` for display: like the delaborator, but implicit arguments that are
+neither types nor instances are shown in braces (e.g. `differentiableAt_riemannZeta {s} hs`), since
+the conditions may mention them. -/
+def headMessage (f : Name) (us : List Level) (args : Array Expr) : MetaM MessageData := do
+  let finfo ← getFunInfoNArgs (.const f us) args.size
+  let mut parts := #[MessageData.ofConstName f]
+  for arg in args, i in [0:args.size] do
+    let bi := finfo.paramInfo[i]?.map (·.binderInfo) |>.getD .default
+    if bi.isInstImplicit then continue
+    -- Arguments printed without spaces: variables, constants, numerals and list literals.
+    let atomic := arg.isFVar || arg.isConst || arg.isLit ||
+      (arg.isAppOfArity ``OfNat.ofNat 3 && arg.appFn!.appArg!.isRawNatLit) ||
+      arg.isAppOfArity ``List.nil 1 || arg.isAppOfArity ``List.cons 3
+    if bi.isExplicit then
+      parts := parts.push (if atomic then m!"{arg}" else m!"({arg})")
+    else if !(← isType arg) then
+      parts := parts.push m!"\{{arg}}"
+  return .joinSep parts.toList " "
+
+/-- `#well_defined_obligations foo a₁ … aₖ` shows when `foo a₁ … aₖ y₁ … yₙ` is well defined, in
+terms of the remaining parameters `y₁ … yₙ`: its conditions, followed by the obligations of its
+definition (the types of its parameters, its result type, its conditions and its value, see
+`collectDecl`) that do not follow directly from its conditions (see `followsFromHyps`). For a
+declaration without conditions (e.g. an untagged definition or a theorem), these obligations are
+the conditions under which it is well defined. The parameters `yᵢ` that are hypotheses stay
+assumptions in the obligations (each only for those after it). The obligations of the supplied
+arguments `aᵢ` are included. -/
+syntax (name := wellDefinedObligations)
+  "#well_defined_obligations " ident (ppSpace colGt term:max)* : command
+
+@[command_elab wellDefinedObligations, inherit_doc wellDefinedObligations]
+def elabWellDefinedObligations : CommandElab := fun stx => liftTermElabM do
+  let `(#well_defined_obligations $id $args*) := stx | throwUnsupportedSyntax
   let decl ← realizeGlobalConstNoOverloadWithInfo id
-  let obls ← obligationsOf decl
-  if obls.isEmpty then
-    logInfo m!"'{.ofConstName decl}' has no well-definedness obligations"
-  else
-    logInfo m!"well-definedness obligations of '{.ofConstName decl}':{← obligationLines obls}"
+  let info ← getConstInfo decl
+  -- The supplied arguments, from the elaborated application (with its implicit arguments); trailing
+  -- implicit arguments that were not determined stay parameters.
+  let (us, supplied) ← if args.isEmpty then pure (info.levelParams.map mkLevelParam, #[]) else
+    let e ← elabTerm (← `($id $args*)) none
+    synthesizeSyntheticMVarsNoPostponing
+    let e ← instantiateMVars e
+    let .const c us := e.getAppFn | throwError "expected an application of '{.ofConstName decl}'"
+    unless c == decl do throwError "expected an application of '{.ofConstName decl}'"
+    let mut supplied := e.getAppArgs
+    while supplied.back?.any (·.isMVar) do supplied := supplied.pop
+    if supplied.any (·.hasMVar) || us.any (·.hasMVar) then
+      throwError "could not fully elaborate the arguments of{indentExpr e}"
+    pure (us, supplied)
+  let ((), _) ← (collectParamsOpen info us supplied fun ys =>
+      withPatternNames decl (supplied ++ ys) do
+    let head := mkAppN (.const decl us) (supplied ++ ys)
+    let headMsg ← headMessage decl us (supplied ++ ys)
+    let conds? ← wellDefinedConditionsAt? head
+    let rawConds := conds?.getD #[]
+    -- `DefinedAt t` for a supplied function (not a parameter) is replaced by the conditions of `t`.
+    let conds ← rawConds.mapM fun c =>
+      Meta.transform c (pre := fun e => do
+        unless e.isAppOfArity ``DefinedAt 2 && !ys.contains e.appArg!.getAppFn do
+          return .continue
+        return .done (← wdProp e.appArg!.headBeta))
+    -- The supplied arguments, as in a use (see `collectGeneric`): those delegated by `DefinedAt`
+    -- in the conditions need not be well defined everywhere.
+    let delegated := rawConds.foldl (fun acc c => definedAtTerms c acc) #[]
+    let finfo ← getFunInfoNArgs (.const decl us) supplied.size
+    for g in supplied, i in [0:supplied.size] do
+      if finfo.paramInfo[i]?.any (·.isInstImplicit) || (← isProof g) then continue
+      unless delegated.any (isAppPrefixOf g ·) do collectArg g
+    collectApplied info us (supplied ++ ys)
+    let mut rest := #[]
+    for o in (← get).obligations do
+      if let some t ← displayObligation o.type (rawConds ++ conds) then
+        unless rest.contains t do rest := rest.push t
+    let list (es : Array Expr) := indentD (.joinSep (es.toList.map toMessageData) "\n")
+    let what := if ← isProp info.type then "statement" else "definition"
+    if conds.isEmpty && rest.isEmpty then
+      logInfo m!"{headMsg} is always well defined"
+    else if conds?.isNone then
+      let note := if what == "statement" then m!"" else
+        m!"\n('{.ofConstName decl}' has no conditions: uses do not have to establish this)"
+      logInfo m!"{headMsg} is well defined if{list rest}{note}"
+    else if rest.isEmpty then
+      logInfo m!"{headMsg} is well defined if{list conds}"
+    else if conds.isEmpty then
+      logInfo m!"{headMsg} is declared always well defined, but its {what} needs{list rest}"
+    else
+      logInfo m!"{headMsg} is well defined if{list conds}\nbut its {what} also needs{list rest}"
+    ).run {} |>.run {}
 
 end WellDefined

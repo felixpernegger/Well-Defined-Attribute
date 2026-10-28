@@ -22,7 +22,9 @@ equally complete in the new design.
   with binders introduced. `all_goals try wd_conds` is what the generator put on ported
   definitions: it closes obligations that follow from the conditions themselves.
 - Statements: `attribute [well_defined by tac] X` checks the theorem `X` of this file.
-  `#well_defined_obligations X` lists obligations (✓/✗).
+  `#well_defined_obligations X` shows when `X` is well defined in terms of its parameters (its
+  conditions and the obligations not following directly from them; no discharger is run, so it
+  does not say what `grind` proves: the error of the attribute lists the unsolved goals).
 - `well_defined% (bar as)` in a condition elaborates to the explicit conditions of `bar` at `as`.
 - No `for body`, `well_defined_iff`, `wd_unfold`, `X.WellDefinedAt`, `X.wellDefinedAt_iff` in new.
 

@@ -23,14 +23,14 @@ theorem t2 (a b : Nat) : a / b * b ≤ a := Nat.div_mul_le_self a b
 error: could not prove that 't2' is well defined assuming its conditions, unsolved obligations:
 b : Nat
 ⊢ b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations t2` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations t2` shows what is missing)
 -/
 #guard_msgs in
 attribute [well_defined] t2
 
 /--
-info: well-definedness obligations of 't2':
-  ✗ ∀ (b : Nat), b ≠ 0
+info: t2 a b is well defined if
+  b ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations t2
@@ -42,7 +42,7 @@ theorem t3 (a b : Nat) (h : a / b = 1) (hb : b ≠ 0) : True := trivial
 error: could not prove that 't3' is well defined assuming its conditions, unsolved obligations:
 b : Nat
 ⊢ b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations t3` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations t3` shows what is missing)
 -/
 #guard_msgs in
 attribute [well_defined] t3
@@ -68,7 +68,7 @@ theorem t6' : ∀ a b : Nat, a / b ≤ a ∨ b = 0 := fun _ _ => .inl (Nat.div_l
 error: could not prove that 't6'' is well defined assuming its conditions, unsolved obligations:
 b : Nat
 ⊢ b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations t6'` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations t6'` shows what is missing)
 -/
 #guard_msgs in
 attribute [well_defined] t6'
@@ -81,8 +81,7 @@ attribute [well_defined] t6'
 def f1 (a b : Nat) : Nat := if b = 0 then 0 else a / b
 
 /--
-info: well-definedness obligations of 'f1':
-  ✓ ∀ (b : Nat), ¬b = 0 → b ≠ 0
+info: f1 a b is always well defined
 -/
 #guard_msgs in
 #well_defined_obligations f1
@@ -92,8 +91,7 @@ attribute [well_defined] f1
 def f2 (a b : Nat) : Nat := if h : b = 0 then 0 else a / b
 
 /--
-info: well-definedness obligations of 'f2':
-  ✓ ∀ (b : Nat), ¬b = 0 → b ≠ 0
+info: f2 a b is always well defined
 -/
 #guard_msgs in
 #well_defined_obligations f2
@@ -102,8 +100,9 @@ info: well-definedness obligations of 'f2':
 def f3 (a b : Nat) : Nat := a / b
 
 /--
-info: well-definedness obligations of 'f3':
-  ✗ ∀ (b : Nat), b ≠ 0
+info: f3 a b is well defined if
+  b ≠ 0
+('f3' has no conditions: uses do not have to establish this)
 -/
 #guard_msgs in
 #well_defined_obligations f3
@@ -112,7 +111,7 @@ info: well-definedness obligations of 'f3':
 error: could not prove that 'f3' is well defined assuming its conditions, unsolved obligations:
 b : Nat
 ⊢ b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations f3` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations f3` shows what is missing)
 -/
 #guard_msgs in
 attribute [well_defined] f3
@@ -137,8 +136,8 @@ def g (n b : Nat) : Nat :=
 -- Identical obligations (here from `k / b` and `g k b`) are only listed once, and hypotheses
 -- unrelated to an obligation (here `n = k.succ`) are dropped. The value may assume `b ≠ 0`.
 /--
-info: well-definedness obligations of 'g':
-  ✓ ∀ (b : Nat), b ≠ 0 → b ≠ 0
+info: g n b is well defined if
+  b ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations g
@@ -151,7 +150,7 @@ h_wd : 0 < n
 k : Nat
 h : n = k.succ
 ⊢ 0 < k
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations bad` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations bad` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined if [0 < n]]
@@ -161,8 +160,10 @@ def bad (n : Nat) : Nat :=
   | k + 1 => bad k
 
 /--
-info: well-definedness obligations of 'bad':
-  ✗ ∀ (n : Nat), 0 < n → ∀ (k : Nat), n = k.succ → 0 < k
+info: bad n is well defined if
+  0 < n
+but its definition also needs
+  ∀ (k : Nat), n = k.succ → 0 < k
 -/
 #guard_msgs in
 #well_defined_obligations bad
@@ -178,10 +179,7 @@ theorem t9 (a b c : Nat) (hc : c ≠ 0) (h : b / c ≠ 0) : a / (b / c) ≤ a :=
 attribute [well_defined] t9
 
 /--
-info: well-definedness obligations of 't9':
-  ✓ ∀ (c : Nat), c ≠ 0 → c ≠ 0
-  ✓ ∀ (b c : Nat), c ≠ 0 → b / c ≠ 0 → c ≠ 0
-  ✓ ∀ (b c : Nat), c ≠ 0 → b / c ≠ 0 → b / c ≠ 0
+info: t9 a b c hc h is always well defined
 -/
 #guard_msgs in
 #well_defined_obligations t9
@@ -197,7 +195,7 @@ error: could not prove that 't10' is well defined assuming its conditions, unsol
 b : Nat
 h : Good b
 ⊢ b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations t10` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations t10` shows what is missing)
 -/
 #guard_msgs in
 attribute [well_defined] t10
@@ -226,7 +224,9 @@ attribute [well_defined] t12
 #guard_msgs in
 #check t12.well_defined
 
-/-- info: 't12' has no well-definedness obligations -/
+/--
+info: t12 is always well defined
+-/
 #guard_msgs in
 #well_defined_obligations t12
 
@@ -245,22 +245,13 @@ hb : b ≠ 0
 a c : Nat
 hc : c ≤ a
 ⊢ c ≤ a
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations t13` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations t13` shows what is missing)
 -/
 #guard_msgs in
 set_option well_defined.autoDischarge false in
 attribute [well_defined] t13
 
-/--
-info: well-definedness obligations of 't13':
-  · ∀ (b : Nat), b ≠ 0 → b ≠ 0
-  · ∀ (a c : Nat), c ≤ a → c ≤ a
--/
-#guard_msgs in
-set_option well_defined.autoDischarge false in
-#well_defined_obligations t13
-
--- ... in the order listed by `#well_defined_obligations`.
+-- ... in the order of the error message.
 set_option well_defined.autoDischarge false in
 attribute [well_defined by
   · exact hb

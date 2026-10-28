@@ -50,8 +50,10 @@ A definition `@[well_defined if [c₁, …] by tac] def f …` is checked when i
 conditions are registered for the uses of `f` even if the check fails (an untagged definition counts
 as total). `declare_well_defined (xs) : f xs if [cs]` tags an existing declaration;
 `attribute [well_defined by tac] X` certifies the theorem `X` of the current module;
-`#well_defined_obligations X` lists obligations (✓/✗); `well_defined% (bar x)` elaborates to the
-conditions of `bar` at `x`; `h_wd` names the conditions inside `by`. Junk in a definition (a
+`#well_defined_obligations X [args]` shows when `X args ys` is well defined in terms of the
+remaining parameters (conditions + obligations not following directly from them; no discharger);
+`well_defined% (bar x)` elaborates to the conditions of `bar` at `x`; `h_wd` names the conditions
+inside `by`. Junk in a definition (a
 constant, a condition independent of the arguments) is therefore reported once, at the definition.
 Compared with `old/` there is no `for body`/`foo.WellDefinedAt`, `well_defined_iff`,
 `prove_well_defined` of imported declarations, `#well_defined_status` or `wd_unfold`; new-only are

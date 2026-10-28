@@ -43,7 +43,7 @@ error: could not prove that 'useSubDivBad' is well defined assuming its conditio
 a b : Nat
 hb : b ≠ 0
 ⊢ b ≤ a
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations useSubDivBad` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations useSubDivBad` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined]
@@ -63,7 +63,7 @@ def noNeed (a b : Nat) : Nat := a + b
 error: could not prove that 'uncovered' is well defined assuming its conditions, unsolved obligations:
 b : Nat
 ⊢ b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations uncovered` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations uncovered` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined if [a < 100]]
@@ -81,8 +81,10 @@ info: uncovered a b is well defined if
 run_meta if (← getEnv).contains `uncovered.well_defined then throwError "certificate"
 
 /--
-info: well-definedness obligations of 'uncovered':
-  ✗ ∀ (b : Nat), b ≠ 0
+info: uncovered a b is well defined if
+  a < 100
+but its definition also needs
+  b ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations uncovered
@@ -101,7 +103,9 @@ run_meta unless ← isMarkedAlwaysWellDefined ``safeDiv do throwError "safeDiv"
 @[well_defined]
 theorem useSafeDiv (a b : Nat) : safeDiv a b ≤ a := Nat.div_le_self _ _
 
-/-- info: 'useSafeDiv' has no well-definedness obligations -/
+/--
+info: useSafeDiv a b is always well defined
+-/
 #guard_msgs in
 #well_defined_obligations useSafeDiv
 
@@ -150,7 +154,7 @@ def Stmt : Prop := ∀ n : Nat, 10 / (n + 1) ≤ 10
 error: could not prove that 'BadStmt' is well defined assuming its conditions, unsolved obligations:
 n : Nat
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations BadStmt` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations BadStmt` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined]
@@ -175,7 +179,7 @@ theorem thmCond (a : Nat) (h : a ≠ 0) : a / a = 1 := Nat.div_self (Nat.pos_of_
 error: could not prove that 'vec' is well defined assuming its conditions, unsolved obligations:
 n : Nat
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations vec` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations vec` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined]
@@ -186,7 +190,7 @@ def vec (n : Nat) : Fin (10 / n) → Nat := fun _ => 0
 error: could not prove that 'typeJunk' is well defined assuming its conditions, unsolved obligations:
 n : Nat
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations typeJunk` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations typeJunk` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined if n ≠ 0]
@@ -201,7 +205,7 @@ def typeOk (n : Nat) (h : n ≠ 0) : Fin (10 / n + 1) := 0
 error: could not prove that 'paramJunk' is well defined assuming its conditions, unsolved obligations:
 n : Nat
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations paramJunk` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations paramJunk` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined]
@@ -229,7 +233,7 @@ def trusted (a b : Nat) : Nat := a / b
 error: could not prove that 'trustedType' is well defined assuming its conditions, unsolved obligations:
 n : Nat
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations trustedType` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations trustedType` shows what is missing)
 -/
 #guard_msgs in
 set_option well_defined.checkValues false in

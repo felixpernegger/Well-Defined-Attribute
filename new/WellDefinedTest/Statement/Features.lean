@@ -1,7 +1,7 @@
 import WellDefined
 
-/-! Tests for the `@[well_defined]` attribute, certificates, context pruning, mutual definitions,
-well-definedness of conditions, more kinds of tagged declarations, and pattern matching
+/-! Tests for the `@[well_defined]` attribute, certificates, `#well_defined_obligations`, context
+pruning, mutual definitions, well-definedness of conditions, more kinds of tagged declarations, and pattern matching
 (specificity, extra arguments, `local`/`scoped`). -/
 
 set_option linter.unusedVariables false
@@ -24,7 +24,7 @@ theorem a1 (a b : Nat) (h : b ≠ 0) : a / b ≤ a := Nat.div_le_self _ _
 error: could not prove that 'a2' is well defined assuming its conditions, unsolved obligations:
 b : Nat
 ⊢ b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations a2` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations a2` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined]
@@ -43,7 +43,7 @@ def conjDiv : Prop := ∀ n : Nat, 10 / n = 2
 error: could not prove that 'conjDiv' is well defined assuming its conditions, unsolved obligations:
 n : Nat
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations conjDiv` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations conjDiv` shows what is missing)
 -/
 #guard_msgs in
 attribute [well_defined] conjDiv
@@ -80,20 +80,118 @@ error: cannot generate the certificate 'fake.well_defined': a declaration with t
 #guard_msgs in
 attribute [well_defined] fake
 
-/-! ## Context pruning -/
+/-! ## `#well_defined_obligations`
 
-theorem p1 (a b c : Nat) (hc : c = 1) (h : b ≠ 0) : a / b ≤ a := Nat.div_le_self _ _
+It shows the conditions, in terms of the parameters, and the obligations of the definition that
+do not follow directly from them; for a declaration without conditions, its obligations. -/
+
+@[well_defined if y ≤ x]
+def ob1 (x y : Nat) : Nat := x - y
 
 /--
-info: well-definedness obligations of 'p1':
-  ✓ ∀ (b : Nat), b ≠ 0 → b ≠ 0
+info: ob1 x y is well defined if
+  y ≤ x
+-/
+#guard_msgs in
+#well_defined_obligations ob1
+
+-- Arguments may be supplied: the conditions and obligations are instantiated.
+/--
+info: ob1 1 y is well defined if
+  y ≤ 1
+-/
+#guard_msgs in
+#well_defined_obligations ob1 1
+
+/--
+info: ob1 (5 / 0) 2 is well defined if
+  2 ≤ 5 / 0
+but its definition also needs
+  0 ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations ob1 (5 / 0) 2
+
+-- Obligations that are not literally among the conditions are listed.
+@[well_defined if n ≠ 0]
+def ob2 (n : Nat) : Nat := n - 1
+
+/--
+info: ob2 n is well defined if
+  n ≠ 0
+but its definition also needs
+  1 ≤ n
+-/
+#guard_msgs in
+#well_defined_obligations ob2
+
+-- Without conditions, the obligations are the conditions under which the value is well defined.
+def ob3 (x : Nat) : Nat := 10 / x
+
+/--
+info: ob3 x is well defined if
+  x ≠ 0
+('ob3' has no conditions: uses do not have to establish this)
+-/
+#guard_msgs in
+#well_defined_obligations ob3
+
+-- A hypothesis only covers the parameters after it.
+theorem ob4 (a b : Nat) (h : a / b = 1) (hb : b ≠ 0) (h' : a / b = 1) : True := trivial
+
+/--
+info: ob4 a b h hb h' is well defined if
+  b ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations ob4
+
+-- Implicit parameters that the conditions may mention are shown in braces.
+theorem ob5 {b : Nat} (a : Nat) (hb : 0 < b) : a / b ≤ a := Nat.div_le_self _ _
+
+/--
+info: ob5 {b} a hb is well defined if
+  0 < b → b ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations ob5
+
+-- `DefinedAt` on a supplied function is replaced by its conditions.
+@[well_defined if ∀ a b, b ≤ a → DefinedAt (f a b)]
+def ob6 (f : Nat → Nat → Nat) (n : Nat) : Nat := f (n + 1) n
+
+/--
+info: ob6 f n is well defined if
+  ∀ (a b : Nat), b ≤ a → DefinedAt (f a b)
+but its definition also needs
+  DefinedAt (f (n + 1) n)
+-/
+#guard_msgs in
+#well_defined_obligations ob6
+
+/--
+info: ob6 (fun x1 x2 ↦ x1 - x2) n is well defined if
+  ∀ (a b : Nat), b ≤ a → b ≤ a
+but its definition also needs
+  n ≤ n + 1
+-/
+#guard_msgs in
+#well_defined_obligations ob6 (· - ·)
+
+/-! ## Context pruning -/
+
+theorem p1 (a b c : Nat) (hc : c = 1) (h : 0 < b) : a / b ≤ a := Nat.div_le_self _ _
+
+/--
+info: p1 a b c hc h is well defined if
+  0 < b → b ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations p1
 
 /--
-info: well-definedness obligations of 'p1':
-  ✓ ∀ (a b c : Nat), c = 1 → b ≠ 0 → b ≠ 0
+info: p1 a b c hc h is well defined if
+  c = 1 → 0 < b → b ≠ 0
 -/
 #guard_msgs in
 set_option well_defined.pruneContext false in
@@ -103,8 +201,8 @@ set_option well_defined.pruneContext false in
 theorem p2 (a b c : Nat) (h : b = c) (hc : c ≠ 0) : a / b ≤ a := Nat.div_le_self _ _
 
 /--
-info: well-definedness obligations of 'p2':
-  ✓ ∀ (b c : Nat), b = c → c ≠ 0 → b ≠ 0
+info: p2 a b c h hc is well defined if
+  b = c → c ≠ 0 → b ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations p2
@@ -115,7 +213,7 @@ info: well-definedness obligations of 'p2':
 error: could not prove that 'q' is well defined assuming its conditions, unsolved obligations:
 d : Nat
 ⊢ d ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations q` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations q` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined if [0 < 10 / d]]
@@ -125,9 +223,9 @@ def q (d : Nat) : Nat := d
 theorem c1 (d : Nat) : q d = d := rfl
 
 /--
-info: well-definedness obligations of 'c1':
-  ✗ ∀ (d : Nat), d ≠ 0
-  ✗ ∀ (d : Nat), 0 < 10 / d
+info: c1 d is well defined if
+  d ≠ 0
+  0 < 10 / d
 -/
 #guard_msgs in
 #well_defined_obligations c1
@@ -140,7 +238,7 @@ def q' (d : Nat) : Nat := d
 error: could not prove that 'q''' is well defined assuming its conditions, unsolved obligations:
 d : Nat
 ⊢ d ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations q''` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations q''` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined if [0 < 10 / d, d ≠ 0]]
@@ -237,10 +335,10 @@ attribute [well_defined if [val ≠ 0]] PosNat.mk
 theorem o1 : op 0 = op 0 ∧ ax 1 = ax 1 ∧ (PosNat.mk 0).val = 0 := ⟨rfl, rfl, rfl⟩
 
 /--
-info: well-definedness obligations of 'o1':
-  ✗ 0 ≠ 0
-  ✓ op 0 = op 0 → 1 ≠ 0
-  ✗ op 0 = op 0 → ax 1 = ax 1 → 0 ≠ 0
+info: o1 is well defined if
+  0 ≠ 0
+  op 0 = op 0 → 1 ≠ 0
+  op 0 = op 0 → ax 1 = ax 1 → 0 ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations o1

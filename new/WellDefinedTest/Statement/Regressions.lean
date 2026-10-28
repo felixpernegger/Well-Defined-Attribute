@@ -66,7 +66,7 @@ declare_well_defined (n : Nat) : p0 n if p1 n = n
 /--
 error: could not prove that 'p8'' is well defined assuming its conditions, unsolved obligations:
 ⊢ False
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations p8'` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations p8'` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined if p9 n = n] def p8' (n : Nat) : Nat := n
@@ -85,13 +85,13 @@ theorem usesP4 (n : Nat) : p4 n = n := rfl
 
 set_option well_defined.autoDischarge false in
 /--
-info: well-definedness obligations of 'usesP4':
-  · False
-  · ∀ (n : Nat), p9 n = n
-  · ∀ (n : Nat), p8 n = n
-  · ∀ (n : Nat), p7 n = n
-  · ∀ (n : Nat), p6 n = n
-  · ∀ (n : Nat), p5 n = n
+info: usesP4 n is well defined if
+  False
+  p9 n = n
+  p8 n = n
+  p7 n = n
+  p6 n = n
+  p5 n = n
 -/
 #guard_msgs in
 #well_defined_obligations usesP4
@@ -129,8 +129,8 @@ is well defined depends on itself
 theorem usesForbidden : forbidden = forbidden := rfl
 
 /--
-info: well-definedness obligations of 'usesForbidden':
-  ✗ False
+info: usesForbidden is well defined if
+  False
 -/
 #guard_msgs in
 #well_defined_obligations usesForbidden
@@ -150,7 +150,7 @@ error: could not prove that 'gb' is well defined assuming its conditions, unsolv
 a✝ n : Nat
 h : a✝ = n.succ
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations gb` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations gb` shows what is missing)
 -/
 #guard_msgs in
 mutual
@@ -172,7 +172,7 @@ local macro_rules | `(tactic| wd_discharger) => `(tactic| sorry)
 error: could not prove that 'sd' is well defined assuming its conditions, unsolved obligations:
 b : Nat
 ⊢ b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations sd` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations sd` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined] def sd (a b : Nat) : Nat := a / b
@@ -192,8 +192,9 @@ def letblow (a b : Nat) : Nat :=
 set_option maxHeartbeats 20000 in
 set_option well_defined.autoDischarge false in
 /--
-info: well-definedness obligations of 'letblow':
-  · ∀ (b : Nat), b ≠ 0
+info: letblow a b is well defined if
+  b ≠ 0
+('letblow' has no conditions: uses do not have to establish this)
 -/
 #guard_msgs in
 #well_defined_obligations letblow
@@ -246,7 +247,7 @@ abbrev NatFn := Nat → Nat
 error: could not prove that 'aliasBody' is well defined assuming its conditions, unsolved obligations:
 a✝ : Nat
 ⊢ a✝ ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations aliasBody` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations aliasBody` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined]
@@ -261,7 +262,7 @@ error: could not prove that 'aliasNamed' is well defined assuming its conditions
 n : Nat
 h_wd : n < 5
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations aliasNamed` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations aliasNamed` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined n if n < 5]
@@ -302,8 +303,9 @@ info: vg k n is well defined if
 def cb (a b : Nat) : Nat := bif b == 0 then 0 else a / b
 
 /--
-info: well-definedness obligations of 'cb':
-  ✓ ∀ (b : Nat), (b == 0) = false → b ≠ 0
+info: cb a b is well defined if
+  (b == 0) = false → b ≠ 0
+('cb' has no conditions: uses do not have to establish this)
 -/
 #guard_msgs in
 #well_defined_obligations cb
@@ -322,8 +324,8 @@ theorem markerLater {α : Type} [Div α] [Zero α] (a b : α) (h₁ : a / b = a 
     (h₂ : a / b = a / b) : True := trivial
 
 /--
-info: well-definedness obligations of 'markerLater':
-  ✗ ∀ {α : Type} [inst : Div α] [inst_1 : Zero α] (a b : α), a / b = a / b → ∀ [Marker α], b ≠ 0
+info: markerLater a b h₁ h₂ is well defined if
+  a / b = a / b → ∀ [Marker α], b ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations markerLater
@@ -372,8 +374,8 @@ by the pattern
 theorem tyArgUnfolded (n : Nat) : tyArg (MyZMod 3) vec3 n = n := rfl
 
 /--
-info: well-definedness obligations of 'tyArgUnfolded':
-  ✗ ∀ (n : Nat), n ≠ 0
+info: tyArgUnfolded n is well defined if
+  n ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations tyArgUnfolded
@@ -413,8 +415,7 @@ set_option linter.unusedVariables false in
 theorem loopDiv (a b : Nat) (hb : b ≠ 0) : a / b ≤ a := Nat.div_le_self a b
 
 /--
-info: well-definedness obligations of 'loopDiv':
-  ✗ ∀ (b : Nat), b ≠ 0 → b ≠ 0
+info: loopDiv a b hb is always well defined
 -/
 #guard_msgs in
 #well_defined_obligations loopDiv
@@ -424,7 +425,7 @@ error: could not prove that 'loopDiv' is well defined assuming its conditions, u
 b : Nat
 hb : b ≠ 0
 ⊢ b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations loopDiv` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations loopDiv` shows what is missing)
 -/
 #guard_msgs in
 attribute [well_defined] loopDiv
@@ -456,8 +457,8 @@ declare_well_defined (n : Nat) : unreachable n if False
 theorem unreachableIf (n : Nat) : (if n < 0 then unreachable 0 else n) = n := by simp
 
 /--
-info: well-definedness obligations of 'unreachableIf':
-  ✓ ∀ (n : Nat), n < 0 → False
+info: unreachableIf n is well defined if
+  n < 0 → False
 -/
 #guard_msgs in
 #well_defined_obligations unreachableIf
@@ -468,8 +469,8 @@ attribute [well_defined] unreachableIf
 theorem unreachableDite (n : Nat) : (if h : n < 0 then unreachable 0 else n) = n := by simp
 
 /--
-info: well-definedness obligations of 'unreachableDite':
-  ✓ ∀ (n : Nat), n < 0 → False
+info: unreachableDite n is well defined if
+  n < 0 → False
 -/
 #guard_msgs in
 #well_defined_obligations unreachableDite
@@ -477,8 +478,8 @@ info: well-definedness obligations of 'unreachableDite':
 theorem unreachableCond (n : Nat) : cond (decide (n < 0)) (unreachable 0) n = n := by simp
 
 /--
-info: well-definedness obligations of 'unreachableCond':
-  ✓ ∀ (n : Nat), decide (n < 0) = true → False
+info: unreachableCond n is well defined if
+  decide (n < 0) = true → False
 -/
 #guard_msgs in
 #well_defined_obligations unreachableCond
@@ -488,8 +489,8 @@ theorem unreachableMatch (n : Nat) :
   split <;> simp_all
 
 /--
-info: well-definedness obligations of 'unreachableMatch':
-  ✓ ∀ (n x : Nat), n = x → n + 1 = 0 → False
+info: unreachableMatch n is well defined if
+  ∀ (x : Nat), n = x → n + 1 = 0 → False
 -/
 #guard_msgs in
 #well_defined_obligations unreachableMatch
@@ -499,8 +500,8 @@ theorem reachableIf (n : Nat) : (if n = 0 then unreachable 0 else n) ≤ n := by
   split <;> simp [unreachable]
 
 /--
-info: well-definedness obligations of 'reachableIf':
-  ✗ ∀ (n : Nat), n = 0 → False
+info: reachableIf n is well defined if
+  n = 0 → False
 -/
 #guard_msgs in
 #well_defined_obligations reachableIf
@@ -509,8 +510,8 @@ info: well-definedness obligations of 'reachableIf':
 theorem closedDiv (n : Nat) (h : 0 < n) : n / 2 ≤ n := Nat.div_le_self n 2
 
 /--
-info: well-definedness obligations of 'closedDiv':
-  ✓ 2 ≠ 0
+info: closedDiv n h is well defined if
+  2 ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations closedDiv
@@ -533,15 +534,17 @@ declare_well_defined (s : List Nat) (p : Nat → Prop) : AllOf s p if [AllOf s f
 theorem allOfDiv : AllOf [1, 2] fun x => 2 / x ≤ 2 := fun x _ => Nat.div_le_self 2 x
 
 /--
-info: well-definedness obligations of 'allOfDiv':
-  ✗ AllOf [1, 2] fun x ↦ x ≠ 0
+info: allOfDiv is well defined if
+  AllOf [1, 2] fun x ↦ x ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations allOfDiv
 
 theorem allOfTotal : AllOf [1, 2] fun x => x ≤ x := fun x _ => Nat.le_refl x
 
-/-- info: 'allOfTotal' has no well-definedness obligations -/
+/--
+info: allOfTotal is always well defined
+-/
 #guard_msgs in
 #well_defined_obligations allOfTotal
 
@@ -556,9 +559,9 @@ declare_well_defined (p : Nat → Prop) : firstOf p if [AllOf [1, 2] p]
 theorem firstOfDiv : firstOf fun x => 2 / x ≤ 2 := Nat.div_le_self 2 0
 
 /--
-info: well-definedness obligations of 'firstOfDiv':
-  ✗ ∀ (x : Nat), x ≠ 0
-  ✗ AllOf [1, 2] fun x ↦ 2 / x ≤ 2
+info: firstOfDiv is well defined if
+  ∀ (x : Nat), x ≠ 0
+  AllOf [1, 2] fun x ↦ 2 / x ≤ 2
 -/
 #guard_msgs in
 #well_defined_obligations firstOfDiv

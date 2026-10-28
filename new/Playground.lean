@@ -114,11 +114,21 @@ def gap (a b : ℕ) : ℕ := a - b
 error: could not prove that 'uncovered' is well defined assuming its conditions, unsolved obligations:
 b : ℕ
 ⊢ b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations uncovered` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations uncovered` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined if a < 100]
 def uncovered (a b : ℕ) : ℕ := a / b
+
+@[well_defined if y ≤ x]
+def a (x y : ℕ) := x - y
+
+-- `#well_defined_obligations foo` shows when `foo` is well defined, in terms of its parameters:
+-- its conditions, and the obligations of its definition that do not follow directly from them
+-- (`uncovered`: `b ≠ 0`). Arguments may be supplied.
+#well_defined_obligations a          -- `a x y` if `y ≤ x`
+#well_defined_obligations a 1        -- `a 1 y` if `y ≤ 1`
+#well_defined_obligations uncovered
 
 -- `@[well_defined]` without conditions: always well defined, which is checked.
 @[well_defined]
@@ -170,7 +180,7 @@ theorem div_mul_le (a b : ℕ) (hb : b ≠ 0) : a / b * b ≤ a := Nat.div_mul_l
 error: could not prove that 'div_mul_le'' is well defined assuming its conditions, unsolved obligations:
 b : ℕ
 ⊢ b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations div_mul_le'` lists all obligations)
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations div_mul_le'` shows what is missing)
 -/
 #guard_msgs in
 @[well_defined]
@@ -198,7 +208,8 @@ several). -/
 
 def Good (b : ℕ) : Prop := b ≠ 0
 
--- `#well_defined_obligations` lists the obligations (✓: closed by the discharger).
+-- `#well_defined_obligations` does not run the discharger: `b ≠ 0` is listed since it is not
+-- literally a condition, although `exact h_wd` proves it.
 @[well_defined if Good b by exact h_wd]
 def goodDiv (a b : ℕ) : ℕ := a / b
 
@@ -226,9 +237,8 @@ def sorryDiv (a b : ℕ) : ℕ := a / b
 -- The discharger can be extended with `macro_rules` (alternatives are tried in turn).
 theorem pos_div (a b : ℕ) (h : Pos b) : a / b ≤ a := Nat.div_le_self _ _
 
-#well_defined_obligations pos_div                  -- ✗: `grind` does not unfold `Pos`
+-- `attribute [well_defined] pos_div` fails here: `grind` does not unfold `Pos`.
 macro_rules | `(tactic| wd_discharger) => `(tactic| (unfold Pos at *; omega))
-#well_defined_obligations pos_div                  -- ✓
 attribute [well_defined] pos_div
 
 /-! ## 6. What the checker understands -/
@@ -262,7 +272,7 @@ def sumDivs (n b : ℕ) : ℕ :=
 -- Untagged definitions count as total: only their arguments are checked ...
 def junky (x : ℕ) : ℕ := 10 / x
 theorem uses_junky (x : ℕ) : junky x ≤ 10 := Nat.div_le_self _ _
-#well_defined_obligations uses_junky   -- nothing
+#well_defined_obligations uses_junky   -- always well defined
 -- ... but their own body can be checked separately.
 #well_defined_obligations junky
 
@@ -311,7 +321,8 @@ theorem sqrt_injOn : InjOn' Real.sqrt (Set.Ici 0) := fun _ hx _ hy h => (Real.sq
 theorem sqrt_injOn' : Set.InjOn Real.sqrt (Set.Ici 0) := fun _ hx _ hy h => (Real.sqrt_inj hx hy).1 h
 #well_defined_obligations sqrt_injOn'
 
--- Applying `f` outside of the stated domain is rejected.
+-- The value may only apply `f` inside the stated domain: the obligations `DefinedAt (f x₁)`,
+-- `DefinedAt (f x₂)` follow from the condition (and `x₁ ∈ s`, `x₂ ∈ s`), so nothing else is listed.
 #well_defined_obligations InjOn'
 
 -- A binary function parameter: `Nat.sub` passed for `f` needs `b ≤ a` where `f a b` is used.
@@ -328,7 +339,7 @@ set_option well_defined.checkValues false in
 def trusted (a b : ℕ) : ℕ := a / b
 
 -- `well_defined.pruneContext false`: keep unrelated binders and hypotheses in the obligations.
-theorem prune (a b c : ℕ) (hc : c = 1) (h : b ≠ 0) : a / b ≤ a := Nat.div_le_self _ _
+theorem prune (a b c : ℕ) (hc : c = 1) (h : 0 < b) : a / b ≤ a := Nat.div_le_self _ _
 #well_defined_obligations prune
 set_option well_defined.pruneContext false in
 #well_defined_obligations prune
