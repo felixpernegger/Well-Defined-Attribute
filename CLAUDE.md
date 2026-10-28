@@ -9,11 +9,12 @@ those become kernel-checked certificates `foo.well_defined`. The test bed is the
 Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. This is the only `CLAUDE.md`.
 
 **The focus is everything outside `Archive/`. If not explicitly mentioned otherwise, assume an
-instruction does not concern `Archive/`.** The design in `WellDefined/` (`@[well_defined if … by
-…]`, checked where it is declared) is the one being audited, stress tested and developed, and
-instructions and prompts concern it unless they say otherwise. `Archive/` holds the design before it
-(`@[well_defined for body]`, `prove_well_defined`); it is **frozen**: do not work on it, run it or
-keep it in sync, and only read it as reference (e.g. how a benchmark verdict was reached there).
+instruction does not concern `Archive/`.** The design in `WellDefined/`
+(`@[well_defined if … by …]`, checked where it is declared) is the one being audited, stress
+tested and developed, and instructions and prompts concern it unless they say otherwise.
+`Archive/` holds the design before it (`@[well_defined for body]`, `prove_well_defined`); it is
+**frozen**: do not work on it, run it or keep it in sync, and only read it as reference (e.g. how
+a benchmark verdict was reached there).
 
 **Commit after every finished task.** When the work for a prompt is done and verified, commit it
 (short imperative subject, body only if the why is not obvious). Do not leave finished work
@@ -26,7 +27,7 @@ The current design lives at the top level; the old one in `Archive/`, selected p
 
 | Path | Lake lib | Mathlib? | What |
 |---|---|---|---|
-| `WellDefined/` | `WellDefined` | no | **the design we work on**: `Pattern`, `Resolve`, `Check`, `Attribute` |
+| `WellDefined/` | `WellDefined` | no | **the design we work on**: `Pattern`, `Resolve`, `Check`, `Attribute`, `Linter`; `Mirror*` (Lean side of `mirror.py`) |
 | `WellDefinedTest/` | `WellDefinedTest` (test driver) | some files | its `#guard_msgs` tests |
 | `Playground.lean` | – | yes | tutorial by example; **read this first** to learn the API |
 | `WellDefinedMathlib/` | `WellDefinedMathlib` | **parts** | tags for Mathlib, core (`Init`, `Std`) and the vendored libraries, one module per mirrored module; `Core.lean` aggregates core. See below |
@@ -81,8 +82,9 @@ declaring definitions that formal-conjectures' statements use; 26 more need a ve
 module, `Core` and the mirrors of its nearest mirrored ancestors. Files outside the mirror only tag
 their own declarations.
 
-The mirror was copied from the frozen `Archive/WellDefinedOldMathlib/` (2026-10-26) and is maintained
-here now, with `scripts/mirror.py` (Lean side: `WellDefined.Mirror`, `MirrorDump`, `MirrorScan`).
+The mirror was copied from the frozen `Archive/WellDefinedOldMathlib/` (2026-10-26) and is
+maintained here now, with `scripts/mirror.py` (Lean side: `WellDefined.Mirror`, `MirrorDump`,
+`MirrorScan`).
 
 - `#well_defined_home (xs) : p if [cs]` (in a scratch file importing Mathlib) prints the home.
 - `python3 scripts/mirror.py add Mathlib.M` creates a mirror module; `sync` rewires imports,
@@ -139,8 +141,9 @@ here now, with `scripts/mirror.py` (Lean side: `WellDefined.Mirror`, `MirrorDump
   The `-D` is required: `lake env lean` ignores the lakefile's `leanOptions`, and the expected
   messages use `↦`. `lake build WellDefinedTest.Basic` (module name) applies the options itself.
 - Core-only test files: `Basic`, `Instances/Unfold`,
-  `Statement/{Basic,Compositional,Features,Regressions,Specs}`, `Mirror/Core` (the core tags; needs
-  `python3 scripts/mirror.py sync --core` or `lake build WellDefinedMathlib.Core` first).
+  `Statement/{Basic,Compositional,Features,Linter,Regressions,Specs}`, `Mirror/Core` (the core
+  tags; needs `python3 scripts/mirror.py sync --core` or `lake build WellDefinedMathlib.Core`
+  first).
   Mathlib ones (`Mathlib`, `Instances/Pattern`, `Statement/Mathlib`): one at a time, ~15 s each.
 - `lake test` builds all of `WellDefinedTest`; at most once per task, in the background.
 - Benchmarks: `python3 scripts/benchmark.py run SUITE [-j 3] [NAME…]`, `buckets SUITE`,
