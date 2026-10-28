@@ -1,0 +1,33 @@
+/-
+Copyright (c) 2025 Project Numina. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Numina Team
+-/
+
+import Mathlib.FieldTheory.SeparableClosure
+import LiveLeanTriathlonSorry.Util.Attributes
+import WellDefinedBenchmark
+
+/-! # LeanTriathlon: `Joubert`
+
+Mirrored from `LiveLeanTriathlonSorry/Joubert/All.lean` by `Archive/scripts/benchmark.py`, then
+maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
+and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
+-/
+
+section Main
+
+open Polynomial
+
+@[AMS 12]
+theorem exists_generator_of_minpoly_with_some_zero_coeffs (K L : Type*)
+    [Field K] [Field L] [Algebra K L] [Algebra.IsSeparable K L] (h2 : (2 : K) ≠ 0)
+    (h : Field.sepDegree K L = 6) :
+  ∃ a : L, Algebra.adjoin K {a} = ⊤ ∧
+  (∃ c4 c2 c1 c0 : K, minpoly K a = X ^ 6 + C c4 * X ^ 4 + C c2 * X ^ 2 + C c1 * X + C c0) := by sorry
+
+#well_defined_obligations exists_generator_of_minpoly_with_some_zero_coeffs
+prove_well_defined exists_generator_of_minpoly_with_some_zero_coeffs by
+  exact Algebra.IsSeparable.isIntegral K a
+
+end Main

@@ -15,25 +15,28 @@ prove_well_defined div_mul_le        -- adds the certificate `div_mul_le.well_de
 
 ## Layout
 
-Two designs live side by side, selected per Lake library via `srcDir` in `lakefile.toml`:
+The design being developed lives at the top level:
 
-- `old/` — the original design and the one being developed: `WellDefinedOld` (library),
-  `WellDefinedOldTest` (tests), `Playground.lean` (tutorial by example), `AUDIT.md`.
-- `new/` — a later redesign that merges declaring and checking conditions into a single
-  attribute; kept for reference. `WellDefined`, `WellDefinedTest`, `WellDefinedConjectures`
-  (50 open number-theory conjectures from
-  [formal-conjectures](https://github.com/google-deepmind/formal-conjectures)), `Playground.lean`.
+- `WellDefined/` (library), `WellDefinedTest/` (tests), `Playground.lean` (tutorial by example).
+- `WellDefinedMathlibNew/` — well-definedness tags for Mathlib, core and the vendored libraries,
+  one module per mirrored module (maintained with `scripts/mirror.py`).
+- `benchmark/` — miniF2F, LeanTriathlon and
+  [formal-conjectures](https://github.com/google-deepmind/formal-conjectures), one file per problem.
+- `WellDefinedConjectures/` — 50 open number-theory conjectures from formal-conjectures.
+- `vendor/` — vendored support libraries of the benchmarks (`vendor/README.md`).
 
-Both trees use the namespace `WellDefined` and the same command names, so a file imports one of
-them, never both.
+`Archive/` holds the design before it (`WellDefinedOld`, `WellDefinedOldTest`, its Mathlib tags
+`WellDefinedMathlib` and benchmarks, `AUDIT.md`); it is frozen and kept for reference. Both designs
+use the namespace `WellDefined` and the same command names, so a file imports one of them, never
+both.
 
 ## Building and testing
 
 ```sh
 lake build                      # both core libraries (no Mathlib imports, seconds)
-lake test                       # the tests of old/
-lake build WellDefinedTest      # the tests of new/
-lake env lean -Dpp.unicode.fun=true old/WellDefinedOldTest/Basic.lean   # a single test file
+lake test                       # the tests of WellDefined
+lake build WellDefinedOldTest   # the tests of Archive/
+lake env lean -Dpp.unicode.fun=true WellDefinedTest/Basic.lean   # a single test file
 ```
 
 The conjecture library and some test files import Mathlib; build them one at a time.

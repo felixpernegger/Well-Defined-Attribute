@@ -1,0 +1,21 @@
+import Init.Data.Array.OfFn
+import WellDefinedOld
+import WellDefinedMathlib.Init.Data.Array.Attach
+import WellDefinedMathlib.Init.Data.List.FinRange
+
+/-!
+# Well-definedness tags for `Init.Data.Array.OfFn`
+
+Mirror of `Init.Data.Array.OfFn` (see `Archive/scripts/mirror.py`). The imports and the `--|` lines (a
+checklist of the declarations of `Init.Data.Array.OfFn`) are generated; everything else is edited by
+hand. A tag goes below the checklist entry of its head.
+-/
+
+open WellDefined
+
+--| def Array.ofFnM.{u_1, u_2} {m : Type u_1 → Type u_2} {α : Type u_1} {n : Nat} [Monad m]
+--|    (f : Fin n → m α) : m (Array α)
+--|   Construct (in a monadic context) an array by applying a monadic function to each index.
+-- skip: monadic
+
+/-! ## Tags of operations not declared in this module -/

@@ -9,12 +9,12 @@ Module names are unchanged. Changes made to compile against Mathlib v4.35.0-rc2 
 `-- WellDefined: …` comments (`grep -rn "WellDefined:" vendor/` lists them). Removed modules, now in Mathlib:
 `FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac` (`Mathlib.Data.Nat.MaxPrimeFac`).
 Well-definedness tags for these declarations live in the mirror
-`old/WellDefinedMathlib/FormalConjecturesForMathlib/` (see `old/scripts/mirror.py`).
+`WellDefinedMathlibNew/FormalConjecturesForMathlib/` (see `scripts/mirror.py`).
 
 `FormalConjecturesUtil/` and `FormalConjecturesUtil.lean` (the `answer(…)` elaborator and the
 `category`/`AMS` attributes that the problem files use) are copied from the same repository at
 commit `12eb5ac3` (the `v4.34` bump), for the formal-conjectures benchmarks
-(`old/benchmark/FormalConjectures/`). They
+(`benchmark/FormalConjectures/`). They
 build unchanged against Mathlib v4.35.0-rc2. Not vendored: `FormalConjecturesUtil/Linters/`
 (development tooling); the root imports `FormalConjecturesUtil.Attributes.Basic` in their place
 (`-- WellDefined:`).
@@ -27,7 +27,7 @@ build unchanged against Mathlib v4.35.0-rc2. Not vendored: `FormalConjecturesUti
 (2026-06-27, Lean v4.30.0-rc2), Copyright 2025-2026 Project Numina and contributors, licensed under
 the Apache License, Version 2.0 (`LICENSE`). They are the declarations missing from Mathlib that the
 problem statements use; the problems themselves (`LiveLeanTriathlonSorry/<Name>/All.lean`) are not
-vendored but mirrored into `old/benchmark/LeanTriathlon/` (see `old/benchmark/README.md`).
+vendored but mirrored into `benchmark/LeanTriathlon/` (see `benchmark/README.md`).
 
 Module names are unchanged. Changes made to compile against Mathlib v4.35.0-rc2 are marked with
 `-- WellDefined: …` comments; proofs broken by the Mathlib bump are replaced by `sorry` (marked
@@ -37,4 +37,4 @@ Algebra.Module.Matrix.Defs, Analysis.Complex.Norm, Data.Fintype.Card,
 MeasureTheory.Measure.MeasureSpaceDef, Order.Antichain, Order.Interval.Set.Defs,
 Probability.Process.Adapted, Topology.Connected.LocallyConnected}` (under
 `LiveLeanTriathlonSorry.`). Well-definedness tags for these declarations live in the mirror
-`old/WellDefinedMathlib/LiveLeanTriathlonSorry/`.
+`WellDefinedMathlibNew/LiveLeanTriathlonSorry/`.

@@ -1,9 +1,10 @@
 name = "WellDefined"
 version = "0.1.0"
 keywords = ["math"]
-# `new/` is the design being worked on; `old/` (the design before it) is frozen, for reference.
+# The library at the top level is the design being worked on; `Archive/` (the design before it) is
+# frozen, for reference.
 defaultTargets = ["WellDefined", "WellDefinedOld"]
-testDriver = "WellDefinedTest"   # `lake build WellDefinedOldTest` runs the tests of `old/`
+testDriver = "WellDefinedTest"   # `lake build WellDefinedOldTest` runs the tests of `Archive/`
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -18,36 +19,33 @@ rev = "v4.35.0-rc2"
 
 [[lean_lib]]
 name = "WellDefined"
-srcDir = "new"
 
 [[lean_lib]]
 name = "WellDefinedTest"
-srcDir = "new"
 globs = ["WellDefinedTest.+"]
 leanOptions = { weak.linter.style.header = false }
 
 [[lean_lib]]
 name = "WellDefinedConjectures"
-srcDir = "new"
 globs = ["WellDefinedConjectures.+"]
 leanOptions = { weak.linter.style.header = false }
 
-# Frozen: the attribute before the redesign (`old/`), for reference; the current library is `new/`.
+# Frozen: the attribute before the redesign (`Archive/`), for reference.
 [[lean_lib]]
 name = "WellDefinedOld"
-srcDir = "old"
+srcDir = "Archive"
 
 [[lean_lib]]
 name = "WellDefinedOldTest"
-srcDir = "old"
+srcDir = "Archive"
 globs = ["WellDefinedOldTest.+"]
 leanOptions = { weak.linter.style.header = false }
 
-# Frozen: well-definedness tags for Mathlib in the old design (`old/scripts/mirror.py`); the tags
-# are maintained in `WellDefinedMathlibNew`.
+# Frozen: well-definedness tags for Mathlib in the old design (`Archive/scripts/mirror.py`); the
+# tags are maintained in `WellDefinedMathlibNew`.
 [[lean_lib]]
 name = "WellDefinedMathlib"
-srcDir = "old"
+srcDir = "Archive"
 leanOptions = { weak.linter.style.header = false, weak.linter.style.longLine = false }
 
 # Vendored from formal-conjectures (see `vendor/README.md`).
@@ -62,10 +60,10 @@ name = "LiveLeanTriathlonSorry"
 srcDir = "vendor"
 leanOptions = { autoImplicit = false, weak.linter.mathlibStandardSet = false }
 
-# Frozen: shared setup of the benchmarks in `old/benchmark/` (tags and named tactics).
+# Frozen: shared setup of the benchmarks in `Archive/benchmark/` (tags and named tactics).
 [[lean_lib]]
 name = "WellDefinedBenchmark"
-srcDir = "old"
+srcDir = "Archive"
 roots = ["WellDefinedBenchmark"]
 
 # Vendored from formal-conjectures (see `vendor/README.md`): `answer(…)` and the attributes.
@@ -75,13 +73,11 @@ srcDir = "vendor"
 leanOptions = { autoImplicit = false, weak.linter.mathlibStandardSet = false }
 
 # Well-definedness tags for Mathlib, one module per Mathlib module, and the setup of the
-# benchmarks in `new/benchmark/`.
+# benchmarks in `benchmark/`.
 [[lean_lib]]
 name = "WellDefinedMathlibNew"
-srcDir = "new"
 leanOptions = { weak.linter.style.header = false, weak.linter.style.longLine = false }
 
 [[lean_lib]]
 name = "WellDefinedBenchmarkNew"
-srcDir = "new"
 roots = ["WellDefinedBenchmarkNew"]

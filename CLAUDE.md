@@ -4,13 +4,14 @@ Lean 4 / Mathlib metaprogramming library for **well-definedness conditions**: Ma
 partial functions with junk values (`x / 0 = 0`, `riemannZeta 1`, `sSup ∅`). Patterns record where a
 function is meaningful; a Dafny/Event-B style operator turns a statement into obligations; proofs of
 those become kernel-checked certificates `foo.well_defined`. The test bed is the benchmarks in
-`new/benchmark/` (miniF2F, LeanTriathlon, every collection of `formal-conjectures`).
+`benchmark/` (miniF2F, LeanTriathlon, every collection of `formal-conjectures`).
 
 Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. This is the only `CLAUDE.md`.
 
-**The focus is `new/`. If not explicitly mentioned otherwise, assume an instruction only concerns `new/`** The design in `new/WellDefined/` (`@[well_defined if … by …]`, checked
-where it is declared) is the one being audited, stress tested and developed, and instructions and
-prompts concern it unless they say otherwise. `old/` holds the design before it
+**The focus is everything outside `Archive/`. If not explicitly mentioned otherwise, assume an
+instruction does not concern `Archive/`.** The design in `WellDefined/` (`@[well_defined if … by
+…]`, checked where it is declared) is the one being audited, stress tested and developed, and
+instructions and prompts concern it unless they say otherwise. `Archive/` holds the design before it
 (`@[well_defined for body]`, `prove_well_defined`); it is **frozen**: do not work on it, run it or
 keep it in sync, and only read it as reference (e.g. how a benchmark verdict was reached there).
 
@@ -20,25 +21,29 @@ uncommitted, and do not mix unrelated changes into one commit.
 
 ## Layout
 
-Both designs live side by side, selected per Lake lib via `srcDir` in `lakefile.toml`. Work
-happens in `new/` (and `vendor/`); only `benchmark.py` is still under `old/scripts/`.
+The current design lives at the top level; the old one in `Archive/`, selected per Lake lib via
+`srcDir = "Archive"` in `lakefile.toml`. Work happens outside `Archive/`; only `benchmark.py` is
+still under `Archive/scripts/`.
 
 | Path | Lake lib | Mathlib? | What |
 |---|---|---|---|
-| `new/WellDefined/` | `WellDefined` | no | **the design we work on**: `Pattern`, `Resolve`, `Check`, `Attribute` |
-| `new/WellDefinedTest/` | `WellDefinedTest` (test driver) | some files | its `#guard_msgs` tests |
-| `new/Playground.lean` | – | yes | tutorial by example; **read this first** to learn the API |
-| `new/WellDefinedMathlibNew/` | `WellDefinedMathlibNew` | **parts** | tags for Mathlib, core (`Init`, `Std`) and the vendored libraries, one module per mirrored module; `Core.lean` aggregates core. See below |
-| `new/benchmark/` | – (+ `WellDefinedBenchmarkNew`, `new/WellDefinedBenchmarkNew.lean`) | yes | miniF2F, LeanTriathlon and formal-conjectures (`FormalConjectures/<Collection>/`, every collection), one file per problem, run file by file (`new/benchmark/README.md`; procedure for re-proving and triaging, also the brief for subagents: `new/benchmark/PORTING.md`); each collection's `RESULTS.md` |
-| `new/WellDefinedConjectures/` | `WellDefinedConjectures` | **all of Mathlib** | an earlier experiment restating conjectures as `def … : Prop` (not the convention, see below); `MathlibTags.lean` + `NumberTheory/…` |
+| `WellDefined/` | `WellDefined` | no | **the design we work on**: `Pattern`, `Resolve`, `Check`, `Attribute` |
+| `WellDefinedTest/` | `WellDefinedTest` (test driver) | some files | its `#guard_msgs` tests |
+| `Playground.lean` | – | yes | tutorial by example; **read this first** to learn the API |
+| `WellDefinedMathlibNew/` | `WellDefinedMathlibNew` | **parts** | tags for Mathlib, core (`Init`, `Std`) and the vendored libraries, one module per mirrored module; `Core.lean` aggregates core. See below |
+| `benchmark/` | – (+ `WellDefinedBenchmarkNew`, `WellDefinedBenchmarkNew.lean`) | yes | miniF2F, LeanTriathlon and formal-conjectures (`FormalConjectures/<Collection>/`, every collection), one file per problem, run file by file (`benchmark/README.md`; procedure for re-proving and triaging, also the brief for subagents: `benchmark/PORTING.md`); each collection's `RESULTS.md` |
+| `WellDefinedConjectures/` | `WellDefinedConjectures` | **all of Mathlib** | an earlier experiment restating conjectures as `def … : Prop` (not the convention, see below); `MathlibTags.lean` + `NumberTheory/…` |
 | `vendor/` | `FormalConjecturesForMathlib` | yes | vendored from formal-conjectures (`vendor/README.md`), ported to v4.35.0-rc2 |
 | `vendor/LiveLeanTriathlonSorry/` | `LiveLeanTriathlonSorry` | yes | support layer of LeanTriathlon (`vendor/README.md`) |
 | `vendor/FormalConjecturesUtil/` | `FormalConjecturesUtil` | yes | `answer(…)` and attributes of formal-conjectures, for the benchmarks |
-| `new/scripts/` | – | – | `mirror.py` (maintains the mirror), its Lean drivers `MirrorDump.lean`, `MirrorDumpCore.lean`, `MirrorScan.lean`, `StatementUsage.lean`, and `data/` (usage counts of formal-conjectures) |
-| `new/Questionable/` | – | – | questionable tags, one `.md` per mirrored library (`Core`, `Mathlib`, …) |
-| `new/Priority.md` | – | – | the modules of Mathlib ranked for tagging (generated by `mirror.py plan`) |
-| `old/scripts/benchmark.py` | – | – | runs the benchmarks of `new/benchmark/` (and has the old design's generators) |
-| `old/` (rest) | `WellDefinedOld`, `WellDefinedOldTest`, `WellDefinedMathlib`, `WellDefinedBenchmark` | | **frozen** old design, its tests, its mirror, its benchmarks (`old/benchmark/`), `old/AUDIT.md`, `old/Playground.lean` |
+| `scripts/` | – | – | `mirror.py` (maintains the mirror), its Lean drivers `MirrorDump.lean`, `MirrorDumpCore.lean`, `MirrorScan.lean`, `StatementUsage.lean`, and `data/` (usage counts of formal-conjectures) |
+| `Questionable/` | – | – | questionable tags, one `.md` per mirrored library (`Core`, `Mathlib`, …) |
+| `Priority.md` | – | – | the modules of Mathlib ranked for tagging (generated by `mirror.py plan`) |
+| `Archive/scripts/benchmark.py` | – | – | runs the benchmarks of `benchmark/` (and has the old
+design's generators) |
+| `Archive/` (rest) | `WellDefinedOld`, `WellDefinedOldTest`, `WellDefinedMathlib`,
+`WellDefinedBenchmark` | | **frozen** old design, its tests, its mirror, its benchmarks
+(`Archive/benchmark/`), `Archive/AUDIT.md`, `Archive/Playground.lean` |
 
 Both trees use `namespace WellDefined` and define the same command/attribute names, so a file can
 import `WellDefinedOld` or `WellDefined`, never both.
@@ -60,7 +65,7 @@ terms of the remaining parameters (conditions + obligations not following direct
 discharger); `well_defined% (bar x)` elaborates to the conditions of `bar` at `x`; `h_wd` names
 the conditions inside `by`. Junk in a definition (a constant, a condition independent of the
 arguments) is therefore reported once, at the definition.
-Compared with `old/` there is no `for body`/`foo.WellDefinedAt`, `well_defined_iff`,
+Compared with `Archive/` there is no `for body`/`foo.WellDefinedAt`, `well_defined_iff`,
 `prove_well_defined` of imported declarations, `#well_defined_status` or `wd_unfold`; new-only are
 value checking against the tag's own conditions, `DefinedAt (f a b)` on function parameters, the
 `uncheckedValue`, `untagged` and `trusted` linters, `by` on the attribute and checked
@@ -69,7 +74,7 @@ value checking against the tag's own conditions, `DefinedAt (f a b)` on function
 ## Tags for Mathlib: the mirror `WellDefinedMathlibNew`
 
 Tags for Mathlib declarations live in a sparse mirror of Mathlib:
-`WellDefinedMathlibNew.Mathlib.M` (`new/WellDefinedMathlibNew/Mathlib/M.lean`) holds the tags that
+`WellDefinedMathlibNew.Mathlib.M` (`WellDefinedMathlibNew/Mathlib/M.lean`) holds the tags that
 can first be stated in `Mathlib.M` (their *home*: a minimal module importing every constant of the
 pattern, conditions and binder types; often an instance's module, e.g. `a / b` for `DivisionRing`
 lives in `Mathlib.Algebra.Field.Defs`). Core (`Init`, `Std`) is mirrored the same way (no Mathlib,
@@ -81,11 +86,11 @@ declaring definitions that formal-conjectures' statements use; 26 more need a ve
 module, `Core` and the mirrors of its nearest mirrored ancestors. Files outside the mirror only tag
 their own declarations.
 
-The mirror was copied from the frozen `old/WellDefinedMathlib/` (2026-10-26) and is maintained here
-now, with `new/scripts/mirror.py` (Lean side: `WellDefined.Mirror`, `MirrorDump`, `MirrorScan`).
+The mirror was copied from the frozen `Archive/WellDefinedMathlib/` (2026-10-26) and is maintained
+here now, with `scripts/mirror.py` (Lean side: `WellDefined.Mirror`, `MirrorDump`, `MirrorScan`).
 
 - `#well_defined_home (xs) : p if [cs]` (in a scratch file importing Mathlib) prints the home.
-- `python3 new/scripts/mirror.py add Mathlib.M` creates a mirror module; `sync` rewires imports,
+- `python3 scripts/mirror.py add Mathlib.M` creates a mirror module; `sync` rewires imports,
   builds one module at a time, dumps, and refreshes the checklists; `sync --core` does this for
   the core mirror only (seconds, no Mathlib; `add` of core modules uses it); `check [-v]` reports
   misplaced tags, stale imports, uncatalogued `-- Questionable` comments and review coverage;
@@ -98,9 +103,9 @@ now, with `new/scripts/mirror.py` (Lean side: `WellDefined.Mirror`, `MirrorDump`
   it has a hand-written line `-- total` or `-- skip: <reason>` (out of scope). Tags whose head
   is declared elsewhere, or whose home is another module, go below `## Tags of operations not
   declared in this module`.
-- Which Mathlib modules to tag: `new/Priority.md` (generated by `mirror.py plan`) ranks the
+- Which Mathlib modules to tag: `Priority.md` (generated by `mirror.py plan`) ranks the
   modules of Mathlib by their *candidates*, definitions returning data that formal-conjectures'
-  statements use (`new/scripts/data/statement_usage.tsv`, from `mirror.py usage ROOT` in a
+  statements use (`scripts/data/statement_usage.tsv`, from `mirror.py usage ROOT` in a
   formal-conjectures checkout) or that have a junk lemma (`¬p → f x = 0`) or a triage signal and
   many uses in Mathlib (`.lake/wd_scan.json`, from `mirror.py scan`, ~10 min). Tag in rank order:
   `mirror.py add $(mirror.py plan --next 15)`, review every checklist entry of the batch, `sync`,
@@ -117,7 +122,7 @@ now, with `new/scripts/mirror.py` (Lean side: `WellDefined.Mirror`, `MirrorDump`
   close, some delegations such as `∀ᶠ x in l, DefinedAt (p x)` that no body shows); a new tag is
   checked, and is only marked `trusted` with a reason. Replacing `trusted` by `by tac` is welcome.
 - Questionable tags get a comment starting `-- Questionable:` and an entry in
-  `new/Questionable/<Core|Mathlib|FormalConjecturesForMathlib>.md` (format in its `README.md`);
+  `Questionable/<Core|Mathlib|FormalConjecturesForMathlib>.md` (format in its `README.md`);
   stated conventions of core (`a % 0 = a`, `Nat.pred 0 = 0`, `[].tail = []`) are tagged as such.
 - Review rule: be restrictive about what counts as well defined; if the docstring does not say
   explicitly how edge cases are defined, tag it; do not tag hypotheses that are almost always
@@ -135,26 +140,26 @@ now, with `new/scripts/mirror.py` (Lean side: `WellDefined.Mirror`, `MirrorDump`
 - **Do not build `WellDefinedConjectures`** (or any file importing it) unless the user asks: it
   imports all of Mathlib. Check single files instead.
 - Fast loop, seconds, no Mathlib: `lake build` (`WellDefined` is a default target), then
-  `lake env lean -Dpp.unicode.fun=true new/WellDefinedTest/Basic.lean`.
+  `lake env lean -Dpp.unicode.fun=true WellDefinedTest/Basic.lean`.
   The `-D` is required: `lake env lean` ignores the lakefile's `leanOptions`, and the expected
   messages use `↦`. `lake build WellDefinedTest.Basic` (module name) applies the options itself.
 - Core-only test files: `Basic`, `Instances/Unfold`,
   `Statement/{Basic,Compositional,Features,Regressions,Specs}`, `Mirror/Core` (the core tags; needs
-  `python3 new/scripts/mirror.py sync --core` or `lake build WellDefinedMathlibNew.Core` first).
+  `python3 scripts/mirror.py sync --core` or `lake build WellDefinedMathlibNew.Core` first).
   Mathlib ones (`Mathlib`, `Instances/Pattern`, `Statement/Mathlib`): one at a time, ~15 s each.
 - `lake test` builds all of `WellDefinedTest`; at most once per task, in the background.
-- Benchmarks: `python3 old/scripts/benchmark.py run SUITE [-j 3] [NAME…]`, `buckets SUITE`,
-  `triaged SUITE [--list]` (`new/benchmark/README.md`); `-j 3` is the most that fits.
+- Benchmarks: `python3 Archive/scripts/benchmark.py run SUITE [-j 3] [NAME…]`, `buckets SUITE`,
+  `triaged SUITE [--list]` (`benchmark/README.md`); `-j 3` is the most that fits.
 
 ## Known bugs and audit state
 
-`new/WellDefinedTest/Statement/Regressions.lean` has one section per fixed bug (including the four
+`WellDefinedTest/Statement/Regressions.lean` has one section per fixed bug (including the four
 fixes found with the benchmarks and ported from old); check it before reporting something as new.
-`old/AUDIT.md` audits the old design (F1–F21, line numbers stale); findings in the shared parts
+`Archive/AUDIT.md` audits the old design (F1–F21, line numbers stale); findings in the shared parts
 (`Pattern`, `Resolve`) may still apply here and were not re-checked: F18 (conflicting patterns from
 sibling modules combine without a warning), F20 (overlapping `match` arms give false obligations),
 F21 (duplicated binder handling, `stx[i]` indexing, silent fuel limits). Seen in the benchmarks
-(`new/benchmark/**/RESULTS.md`, "Findings"): guards of `Set.image`, `countP`, `Set.InjOn` domains
+(`benchmark/**/RESULTS.md`, "Findings"): guards of `Set.image`, `countP`, `Set.InjOn` domains
 and `∀ᶠ n in atTop` are not used, so obligations arrive for every argument; a `let` before its
 guard gets the obligations of its value unguarded.
 
@@ -165,10 +170,10 @@ guard gets the obligations of its value unguarded.
   A fixed bug gets a `#guard_msgs` regression under a `/-! ## … -/` header in `Regressions.lean`.
 - Conjectures stay **theorems**, certified with `attribute [well_defined by …] X` after
   `#well_defined_obligations X`; do not restate them as `def … : Prop` (what
-  `new/WellDefinedConjectures` does; a theorem has no useful "range of well-definedness", only a
+  `WellDefinedConjectures` does; a theorem has no useful "range of well-definedness", only a
   statement to check). The definitions a conjecture introduces get explicit conditions
   `@[well_defined if [...] by …]`; failing checks get a triage comment (buckets and markers in
-  `old/benchmark/README.md` and `new/benchmark/README.md`). Tag Mathlib functions when in doubt;
+  `Archive/benchmark/README.md` and `benchmark/README.md`). Tag Mathlib functions when in doubt;
   leave a comment when it is questionable.
 - Hard-but-evidently-true obligations may be closed with `sorry` plus a one-line reason; say so in
   the report. The goal is finding junk uses and misformalizations, not heavy formalization.
