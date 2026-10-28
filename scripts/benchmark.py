@@ -836,6 +836,10 @@ OLD_ONLY = {"gen", "refute", "dump", "port"}
 
 
 def main():
+    commands = {"gen": gen, "run": run, "refute": refute, "buckets": buckets, "dump": dump,
+                "port": port, "triaged": triaged}
+    if len(sys.argv) < 3 or sys.argv[1] not in commands or sys.argv[2] not in SUITES:
+        sys.exit(__doc__)
     cmd, args = sys.argv[1], sys.argv[3:]
     suite = SUITES[sys.argv[2]]
     # `run`, `buckets` and `triaged` act on the new design (`benchmark/`) unless `--old` is
@@ -844,8 +848,7 @@ def main():
     args = [a for a in args if a not in ("--new", "--old")]
     if not old:
         suite = NewDesign(suite)
-    {"gen": gen, "run": run, "refute": refute, "buckets": buckets, "dump": dump,
-     "port": port, "triaged": triaged}[cmd](suite, args)
+    commands[cmd](suite, args)
 
 
 if __name__ == "__main__":
