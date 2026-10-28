@@ -34,7 +34,8 @@ open WellDefined
 --|   This will eventually replace the existing definition of `Ideal.inertiaDeg'`.
 -- Only the documented junk is excluded; the inherited `finrank` junk (infinite residue field
 -- extension) is not, since the needed `Algebra` instance is only a local `letI`.
-declare_well_defined {S : Type*} [CommRing S] (q : Ideal S) (R : Type*) [CommRing R] [Algebra R S] :
+declare_well_defined trusted {S : Type*} [CommRing S] (q : Ideal S) (R : Type*) [CommRing R]
+    [Algebra R S] :
     q.inertiaDeg R if q.IsPrime
 
 /-! ## Tags of operations not declared in this module -/

@@ -25,7 +25,8 @@ open WellDefined
 --|   `MeromorphicAt.meromorphicOrderAt_eq_top_iff` and
 --|   `MeromorphicAt.meromorphicOrderAt_eq_int_iff` for these equivalences.
 --|   …
-declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
+declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
+    [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] (f : 𝕜 → E) (x : 𝕜) :
     meromorphicOrderAt f x if MeromorphicAt f x
 

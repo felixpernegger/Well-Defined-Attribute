@@ -221,7 +221,7 @@ declare_well_defined {M : Type*} [AddCommGroup M] [LinearOrder M] [IsOrderedAddM
 --|   An open ball defined by `MulArchimedeanClass.subgroup` of `UpperSet.Ioi c`. For `c = ⊤`, we
 --|   assign the junk value `⊥`.
 -- `ballSubgroup` is an `abbrev` for `subgroup (UpperSet.Ioi c)`.
-declare_well_defined {M : Type*} [CommGroup M] [LinearOrder M] [IsOrderedMonoid M]
+declare_well_defined trusted {M : Type*} [CommGroup M] [LinearOrder M] [IsOrderedMonoid M]
     (c : MulArchimedeanClass M) :
     MulArchimedeanClass.ballSubgroup c if c ≠ ⊤
 
@@ -230,7 +230,7 @@ declare_well_defined {M : Type*} [CommGroup M] [LinearOrder M] [IsOrderedMonoid 
 --|   An open ball defined by `ArchimedeanClass.addSubgroup` of `UpperSet.Ioi c`. For `c = ⊤`, we
 --|   assign the junk value `⊥`.
 -- `ballAddSubgroup` is an `abbrev` for `addSubgroup (UpperSet.Ioi c)`.
-declare_well_defined {M : Type*} [AddCommGroup M] [LinearOrder M] [IsOrderedAddMonoid M]
+declare_well_defined trusted {M : Type*} [AddCommGroup M] [LinearOrder M] [IsOrderedAddMonoid M]
     (c : ArchimedeanClass M) :
     ArchimedeanClass.ballAddSubgroup c if c ≠ ⊤
 

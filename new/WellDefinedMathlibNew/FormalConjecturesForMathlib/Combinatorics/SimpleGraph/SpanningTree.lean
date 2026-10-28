@@ -21,7 +21,7 @@ open WellDefined
 --|   when `G` is not connected.
 -- Questionable: `0` for disconnected graphs is documented, but they have no
 -- spanning tree whose leaves could be counted (`sSup ∅ = 0` in `ℝ`).
-declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) [DecidableRel G.Adj] :
+declare_well_defined trusted {α : Type*} [Fintype α] (G : SimpleGraph α) [DecidableRel G.Adj] :
   SimpleGraph.Ls G if G.Connected
 
 /-! ## Tags of operations not declared in this module -/

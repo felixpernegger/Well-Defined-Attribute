@@ -20,6 +20,6 @@ open WellDefined
 --|   The scale $L(n)=\exp(\sqrt{\log n\log\log n})$.
 -- `log 0`, `log (log 1)` are junk and `log 2 * log (log 2) < 0` is clamped by `sqrt`;
 -- from `n = 3` on (`log n > 1`) the formula is honest.
-declare_well_defined (n : ℕ) : scaleL n if 3 ≤ n
+declare_well_defined trusted (n : ℕ) : scaleL n if 3 ≤ n
 
 /-! ## Tags of operations not declared in this module -/

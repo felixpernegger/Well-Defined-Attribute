@@ -129,7 +129,10 @@ a : ℂ
 #guard_msgs in
 attribute [well_defined] zeta_diff
 
-declare_well_defined {f : ℂ → ℂ} {s : ℂ} : DifferentiableAt ℂ f s if [∀ᶠ y in 𝓝 s, DefinedAt (f y)]
+-- (Trusted: the body of `DifferentiableAt` does not show that `f` is only needed near `s`.)
+set_option linter.wellDefined.trusted false in
+declare_well_defined trusted {f : ℂ → ℂ} {s : ℂ} :
+    DifferentiableAt ℂ f s if [∀ᶠ y in 𝓝 s, DefinedAt (f y)]
 
 /--
 info: zeta_diff s hs is well defined if

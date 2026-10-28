@@ -19,7 +19,7 @@ open WellDefined
 --|   The greatest power of `b` such that `b ^ log b r ≤ r`.
 -- The greatest `k` with `b ^ k ≤ r`: there is none for `r ≤ 0` and no greatest for `b ≤ 1`;
 -- the value is `0` there (`log_of_right_le_zero`, `log_of_left_le_one`), as for `Nat.log`.
-declare_well_defined {R : Type*} [Semifield R] [LinearOrder R] [IsStrictOrderedRing R]
+declare_well_defined trusted {R : Type*} [Semifield R] [LinearOrder R] [IsStrictOrderedRing R]
     [FloorSemiring R] (b : ℕ) (r : R) :
   Int.log b r if [1 < b, 0 < r]
 
@@ -35,7 +35,7 @@ declare_well_defined {R : Type*} [Semifield R] [LinearOrder R] [IsStrictOrderedR
 --|   The least power of `b` such that `r ≤ b ^ log b r`.
 -- The least `k` with `r ≤ b ^ k`: there is none for `r ≤ 0` and no least for `b ≤ 1`;
 -- the value is `0` there (`clog_of_right_le_zero`, `clog_of_left_le_one`), as for `Nat.clog`.
-declare_well_defined {R : Type*} [Semifield R] [LinearOrder R] [IsStrictOrderedRing R]
+declare_well_defined trusted {R : Type*} [Semifield R] [LinearOrder R] [IsStrictOrderedRing R]
     [FloorSemiring R] (b : ℕ) (r : R) :
   Int.clog b r if [1 < b, 0 < r]
 

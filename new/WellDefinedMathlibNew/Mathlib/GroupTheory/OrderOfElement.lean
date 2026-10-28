@@ -40,13 +40,13 @@ open WellDefined
 --|   `orderOf x` is the order of the element `x`, i.e. the `n ≥ 1`, s.t. `x ^ n = 1` if it exists.
 --|   Otherwise, i.e. if `x` is of infinite order, then `orderOf x` is `0` by convention.
 -- Questionable: `orderOf x = 0` for infinite order is documented as a convention.
-declare_well_defined {G : Type*} [Monoid G] (x : G) : orderOf x if IsOfFinOrder x
+declare_well_defined trusted {G : Type*} [Monoid G] (x : G) : orderOf x if IsOfFinOrder x
 
 --| def addOrderOf.{u_1} {G : Type u_1} [AddMonoid G] (x : G) : ℕ
 --|   `addOrderOf a` is the order of the element `a`, i.e. the `n ≥ 1`, s.t. `n • a = 0` if it
 --|   exists. Otherwise, i.e. if `a` is of infinite order, then `addOrderOf a` is `0` by convention.
 -- Questionable: `addOrderOf x = 0` for infinite order is documented as a convention.
-declare_well_defined {G : Type*} [AddMonoid G] (x : G) : addOrderOf x if IsOfFinAddOrder x
+declare_well_defined trusted {G : Type*} [AddMonoid G] (x : G) : addOrderOf x if IsOfFinAddOrder x
 
 --| def IsOfFinOrder.unit.{u_6} {M : Type u_6} [Monoid M] {x : M} (hx : IsOfFinOrder x) : Mˣ
 --|   If the order of `x` is finite, then `x` is a unit with inverse `x ^ (orderOf x - 1)`.

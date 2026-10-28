@@ -107,7 +107,7 @@ def checkMutualPartners (info : ConstantInfo) : MetaM Unit := do
     if (v.find? (·.isConstOf p)).isSome then
       throwError "the value of '{.ofConstName info.name}' uses '{.ofConstName p}' of the same \
         mutual block, which has no well-definedness conditions yet; declare them first with \
-        `declare_well_defined`, then tag '{.ofConstName info.name}' with \
+        `declare_well_defined trusted`, then tag '{.ofConstName info.name}' with \
         `attribute [well_defined …] {.ofConstName info.name}`"
 
 /-- Register the conditions `conds` for the declaration `decl` of the current module, naming its
@@ -151,6 +151,68 @@ def addWellDefined (decl : Name) (names : Array Syntax) (conds? : Option (Array 
       Linter.logLintIf linter.wellDefined.uncheckedValue ref m!"'{.ofConstName decl}' is tagged \
         `@[well_defined]` without checking that its conditions make its value well defined \
         (`well_defined.checkValues` is `false`)"
+
+register_option linter.wellDefined.trusted : Bool := {
+  defValue := true
+  descr := "warn about `declare_well_defined trusted`, whose conditions are not checked"
+}
+
+/-- `declare_well_defined (x : α) … : p if [c₁, …]` records that the term `p` (in which the
+variables `x …` occur) is only well defined when the `cᵢ` hold; a single condition can be given
+without brackets, `declare_well_defined (n : ℕ) : Nat.minFac n if n ≠ 1`. It may be prefixed
+with `local` or `scoped`. If several patterns match a term, the most specific ones are used, and
+the conditions of equally specific patterns are combined. Section variables (`variable`) can be
+used in the pattern instead of binders.
+
+Like `@[well_defined if …]`, it checks that the pattern is well defined assuming its conditions:
+the types of the variables, the conditions themselves (each assuming the previous ones) and the
+value of `p` (the instance projection at its head unfolded, or the value of the definition at its
+head, see `patternValue?`). The obligations are closed by `wd_discharger`, and `… by tac` runs `tac`
+on the remaining ones (the conditions are `h_wd`, or `h_wd_1`, `h_wd_2`, …). A certificate is added
+(see `patternCertificateName`). The conditions are registered even if the check fails.
+
+`declare_well_defined trusted …` registers the conditions without any check; the linter
+`linter.wellDefined.trusted` warns about it. -/
+syntax (name := declareWellDefined) Lean.Parser.Term.attrKind
+  "declare_well_defined" (&" trusted")? (ppSpace bracketedBinder)* " : " term " if "
+  wellDefinedConds (wellDefinedBy)? : command
+
+@[command_elab declareWellDefined, inherit_doc declareWellDefined]
+def elabDeclareWellDefined : CommandElab := fun stx => do
+  -- `attrKind "declare_well_defined" ("trusted")? binders* ":" term "if" conds (wellDefinedBy)?`
+  let kind ← liftMacroM <| toAttributeKind stx[0]
+  let trusted := !stx[2].isNone
+  let bs := stx[3].getArgs
+  let pat : Term := ⟨stx[5]⟩
+  let conds : TSyntax ``wellDefinedConds := ⟨stx[7]⟩
+  let tac? : Option (TSyntax ``Lean.Parser.Tactic.tacticSeq) := stx[8].getOptional?.map (⟨·[0][1]⟩)
+  if trusted then
+    if let some tac := tac? then
+      throwErrorAt tac "a `trusted` pattern is not checked, the tactic is not used"
+  -- Section variables occurring in the pattern (or the binders' types) are included.
+  let entry ← runTermElabM fun vars => withoutErrToSorry <| elabBinders bs fun xs => do
+    let p ← elabTerm pat none
+    let cs ← (wellDefinedCondsTerms conds).mapM fun c => elabTermEnsuringType c (mkSort .zero)
+    synthesizeSyntheticMVarsNoPostponing
+    let p ← instantiateMVars p
+    let cs ← cs.mapM instantiateMVars
+    let used ← usedSectionVars vars (#[p] ++ cs ++ (← xs.mapM (inferType ·)))
+    mkPatternEntry (used ++ xs) p cs pat
+  -- Registered before checking, so that recursive calls are checked against it.
+  addPattern entry kind
+  if trusted then
+    Linter.logLintIf linter.wellDefined.trusted stx m!"the conditions of the pattern\
+      {indentExpr entry.pattern}\nare trusted: they are not checked to make it well defined"
+  else
+    -- A definition of this module whose value uses mutual partners without conditions would be
+    -- checked as if they were always well defined.
+    if let some info := (← getEnv).find? entry.head then
+      if ((← getEnv).getModuleIdxFor? entry.head).isNone &&
+          well_defined.checkValues.get (← getOptions) then
+        liftTermElabM <| checkMutualPartners info
+    -- `withSaveInfoContext`: the info trees of `tac?` get a context (e.g. for linters).
+    liftTermElabM <| withSaveInfoContext <| withLevelNames entry.levelParams <|
+      checkPattern entry tac?
 
 initialize registerBuiltinAttribute {
   name := `well_defined

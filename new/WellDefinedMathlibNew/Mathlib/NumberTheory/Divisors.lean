@@ -37,14 +37,14 @@ declare_well_defined (n : ℕ) : Nat.properDivisors n if n ≠ 0
 --|
 --|   O(n).
 -- As `divisors`: `divisorsAntidiagonal 0 = ∅` is a convention.
-declare_well_defined (n : ℕ) : n.divisorsAntidiagonal if n ≠ 0
+declare_well_defined trusted (n : ℕ) : n.divisorsAntidiagonal if n ≠ 0
 
 --| def Nat.divisorsAntidiagonalList (n : ℕ) : List (ℕ × ℕ)
 --|   Pairs of divisors of a natural number, as a list.
 --|
 --|   `n.divisorsAntidiagonalList` is the list of pairs `(a, b) : ℕ × ℕ` such that `a * b = n`,
 --|   ordered by increasing `a`. By convention, we set `Nat.divisorsAntidiagonalList 0 = []`.
-declare_well_defined (n : ℕ) : n.divisorsAntidiagonalList if n ≠ 0
+declare_well_defined trusted (n : ℕ) : n.divisorsAntidiagonalList if n ≠ 0
 
 --| def Nat.Perfect (n : ℕ) : Prop
 --|   `n : ℕ` is perfect if and only the sum of the proper divisors of `n` is `n` and `n` is

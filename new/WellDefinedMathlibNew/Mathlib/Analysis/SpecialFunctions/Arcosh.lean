@@ -18,7 +18,7 @@ open WellDefined
 
 --| def Real.arcosh (x : ℝ) : ℝ
 --|   `arcosh` is defined using a logarithm, `arcosh x = log (x + √(x ^ 2 - 1))`.
-declare_well_defined (x : ℝ) : Real.arcosh x if 1 ≤ x
+declare_well_defined trusted (x : ℝ) : Real.arcosh x if 1 ≤ x
 
 --| def Real.coshPartialEquiv : PartialEquiv ℝ ℝ
 --|   `Real.cosh` as a `PartialEquiv` from $[0, ∞)$ to $[1, ∞)$.

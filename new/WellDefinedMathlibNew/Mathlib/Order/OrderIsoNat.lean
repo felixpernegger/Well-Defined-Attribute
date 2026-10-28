@@ -42,13 +42,13 @@ open WellDefined
 --|   type, `monotonicSequenceLimitIndex a` is the least natural number `n` for which `aₙ` reaches
 --|   the constant value. For sequences that are not eventually constant,
 --|   `monotonicSequenceLimitIndex a` is defined, but is a junk value.
-declare_well_defined {α : Type*} [Preorder α] (a : ℕ →o α) :
+declare_well_defined trusted {α : Type*} [Preorder α] (a : ℕ →o α) :
     monotonicSequenceLimitIndex a if ∃ n, ∀ m, n ≤ m → a n = a m
 
 --| def monotonicSequenceLimit.{u_1} {α : Type u_1} [Preorder α] (a : ℕ →o α) : α
 --|   The constant value of an eventually-constant monotone sequence `a₀ ≤ a₁ ≤ a₂ ≤ ...` in a
 --|   partially-ordered type.
-declare_well_defined {α : Type*} [Preorder α] (a : ℕ →o α) :
+declare_well_defined trusted {α : Type*} [Preorder α] (a : ℕ →o α) :
     monotonicSequenceLimit a if ∃ n, ∀ m, n ≤ m → a n = a m
 
 /-! ## Tags of operations not declared in this module -/

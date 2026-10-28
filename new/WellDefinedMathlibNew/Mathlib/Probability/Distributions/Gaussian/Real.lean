@@ -18,13 +18,13 @@ open WellDefined
 --|   Probability density function of the Gaussian distribution with mean `μ` and variance `v`.
 -- `0` for `v = 0` (`gaussianPDFReal_zero_var`): the degenerate Gaussian `dirac μ` has no
 -- density. Not documented.
-declare_well_defined (μ : ℝ) (v : NNReal) (x : ℝ) :
+declare_well_defined trusted (μ : ℝ) (v : NNReal) (x : ℝ) :
   ProbabilityTheory.gaussianPDFReal μ v x if v ≠ 0
 
 --| def ProbabilityTheory.gaussianPDF (μ : ℝ) (v : NNReal) (x : ℝ) : ENNReal
 --|   The pdf of a Gaussian distribution on ℝ with mean `μ` and variance `v`.
 -- As `gaussianPDFReal` (`gaussianPDF_zero_var`).
-declare_well_defined (μ : ℝ) (v : NNReal) (x : ℝ) :
+declare_well_defined trusted (μ : ℝ) (v : NNReal) (x : ℝ) :
   ProbabilityTheory.gaussianPDF μ v x if v ≠ 0
 
 --| def ProbabilityTheory.gaussianReal (μ : ℝ) (v : NNReal) : MeasureTheory.Measure ℝ

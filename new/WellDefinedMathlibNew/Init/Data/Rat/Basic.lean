@@ -101,7 +101,7 @@ declare_well_defined (a : Rat) : Rat.inv a if a ≠ 0
 
 --| def Rat.zpow (q : Rat) (i : Int) : Rat
 -- A negative power of `0` is `0⁻¹ = 0`.
-declare_well_defined (q : Rat) (i : Int) : Rat.zpow q i if q ≠ 0 ∨ 0 ≤ i
+declare_well_defined trusted (q : Rat) (i : Int) : Rat.zpow q i if q ≠ 0 ∨ 0 ≤ i
 
 --| instance Rat.instPowInt : Pow Rat Int
 

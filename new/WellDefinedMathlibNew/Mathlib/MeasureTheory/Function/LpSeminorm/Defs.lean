@@ -42,7 +42,7 @@ declare_well_defined {α ε : Type*} [ENorm ε] [MeasurableSpace α] (f : α →
 --|   everywhere strongly measurable functions, it is defined to be ∞.
 -- Questionable: `∞` for functions that are not a.e. strongly measurable is
 -- documented, though the lower integral of `‖f‖ₑ ^ p` exists for them.
-declare_well_defined {α ε : Type*} [ENorm ε] [TopologicalSpace ε] [MeasurableSpace α]
+declare_well_defined trusted {α ε : Type*} [ENorm ε] [TopologicalSpace ε] [MeasurableSpace α]
     (f : α → ε) (p : ENNReal) (μ : MeasureTheory.Measure α) :
   MeasureTheory.eLpNorm f p μ if MeasureTheory.AEStronglyMeasurable f μ
 
@@ -60,7 +60,7 @@ declare_well_defined {α ε : Type*} [ENorm ε] [TopologicalSpace ε] [Measurabl
 --|
 --|   This is well-defined only if `MemLp f p μ`. Otherwise, it equals `0`.
 -- The docstring: "This is well-defined only if `MemLp f p μ`. Otherwise, it equals `0`."
-declare_well_defined {α E : Type*} [NormedAddCommGroup E] [MeasurableSpace α] (f : α → E)
+declare_well_defined trusted {α E : Type*} [NormedAddCommGroup E] [MeasurableSpace α] (f : α → E)
     (p : ENNReal) (μ : MeasureTheory.Measure α) :
   MeasureTheory.lpNorm f p μ if MeasureTheory.MemLp f p μ
 

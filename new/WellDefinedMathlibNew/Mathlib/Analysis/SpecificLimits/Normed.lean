@@ -30,7 +30,7 @@ open WellDefined
 
 -- Overtagging fix: `ℕ∞` is a complete lattice (see `Mathlib.Data.ENat.Lattice`), so `limsup` and
 -- `liminf` need no boundedness; this is the first module importing both.
-declare_well_defined {β : Type*} (u : β → ℕ∞) (f : Filter β) :
+declare_well_defined trusted {β : Type*} (u : β → ℕ∞) (f : Filter β) :
   Filter.limsup u f if [∀ᶠ x in f, DefinedAt (u x)]
-declare_well_defined {β : Type*} (u : β → ℕ∞) (f : Filter β) :
+declare_well_defined trusted {β : Type*} (u : β → ℕ∞) (f : Filter β) :
   Filter.liminf u f if [∀ᶠ x in f, DefinedAt (u x)]

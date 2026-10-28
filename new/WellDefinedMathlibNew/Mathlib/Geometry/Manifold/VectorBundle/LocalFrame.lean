@@ -105,7 +105,8 @@ declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {M : Type*} [
 --|   Coefficients of a section `s` of `V` w.r.t. the local frame `b.localFrame e i`.
 --|
 --|   If x is outside of `e.baseSet`, this returns the junk value 0.
-declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
+declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
+    [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H)
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {F : Type*} [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] {V : M → Type*} [TopologicalSpace (Bundle.TotalSpace F V)]

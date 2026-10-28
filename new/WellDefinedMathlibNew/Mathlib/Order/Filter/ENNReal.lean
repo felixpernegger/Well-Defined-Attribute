@@ -24,13 +24,13 @@ open WellDefined
 open scoped ENNReal
 
 -- `ℝ≥0∞` is a complete lattice: `limsup` and `liminf` need no boundedness (only `u` eventually).
-declare_well_defined {β : Type*} (u : β → ℝ≥0∞) (f : Filter β) :
+declare_well_defined trusted {β : Type*} (u : β → ℝ≥0∞) (f : Filter β) :
   Filter.limsup u f if [∀ᶠ x in f, DefinedAt (u x)]
-declare_well_defined {β : Type*} (u : β → ℝ≥0∞) (f : Filter β) :
+declare_well_defined trusted {β : Type*} (u : β → ℝ≥0∞) (f : Filter β) :
   Filter.liminf u f if [∀ᶠ x in f, DefinedAt (u x)]
 
 -- `EReal` is a complete lattice: `limsup` and `liminf` need no boundedness (only `u` eventually).
-declare_well_defined {β : Type*} (u : β → EReal) (f : Filter β) :
+declare_well_defined trusted {β : Type*} (u : β → EReal) (f : Filter β) :
   Filter.limsup u f if [∀ᶠ x in f, DefinedAt (u x)]
-declare_well_defined {β : Type*} (u : β → EReal) (f : Filter β) :
+declare_well_defined trusted {β : Type*} (u : β → EReal) (f : Filter β) :
   Filter.liminf u f if [∀ᶠ x in f, DefinedAt (u x)]

@@ -42,7 +42,8 @@ declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [
 --|   x))`. If `Df(x)` is not invertible, we use the junk value `0`.
 -- Differentiability is implied: if `f` is not differentiable, `fderiv` is `0`, which is only
 -- invertible on trivial spaces (where `f` is differentiable anyway).
-declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
+declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
+    [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     (f : E → F) (V : F → F) (x : E) :
     VectorField.pullback 𝕜 f V x if (fderiv 𝕜 f x).IsInvertible
@@ -54,7 +55,8 @@ declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [
 --|   The pullback within a set of a vector field under a function, defined as `(f^* V) (x) =
 --|   Df(x)^{-1} (V (f x))` where `Df(x)` is the derivative of `f` within `s`. If `Df(x)` is not
 --|   invertible, we use the junk value `0`.
-declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
+declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
+    [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     (f : E → F) (V : F → F) (s : Set E) (x : E) :
     VectorField.pullbackWithin 𝕜 f V s x if (fderivWithin 𝕜 f s x).IsInvertible

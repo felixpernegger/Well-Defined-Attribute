@@ -7,6 +7,8 @@ pruning, mutual definitions, well-definedness of conditions, more kinds of tagge
 set_option linter.unusedVariables false
 -- Untagged definitions are tested on purpose (the linter has its own tests in `Linter.lean`).
 set_option linter.wellDefined.untagged false
+-- Patterns of these tests are not always proven (the check has its own tests).
+set_option linter.wellDefined.trusted false
 
 open WellDefined
 
@@ -261,13 +263,13 @@ def od (n : Nat) : Bool := match n with
 end
 
 /--
-error: the value of 'ev' uses 'od' of the same mutual block, which has no well-definedness conditions yet; declare them first with `declare_well_defined`, then tag 'ev' with `attribute [well_defined …] ev`
+error: the value of 'ev' uses 'od' of the same mutual block, which has no well-definedness conditions yet; declare them first with `declare_well_defined trusted`, then tag 'ev' with `attribute [well_defined …] ev`
 -/
 #guard_msgs in
 attribute [well_defined if n ≤ 100] ev
 
--- Declaring the partner's conditions first works.
-declare_well_defined (n : Nat) : od n if n ≤ 100
+-- Declaring the partner's conditions first (trusted, `od` is checked by its tag below) works.
+declare_well_defined trusted (n : Nat) : od n if n ≤ 100
 
 attribute [well_defined if n ≤ 100] ev
 attribute [well_defined if n ≤ 100] od
@@ -395,7 +397,7 @@ by the patterns
 
 def table (n : Nat) : Nat → Nat := fun k => k / n
 
-declare_well_defined (n : Nat) : table n if [n ≠ 0]
+declare_well_defined trusted (n : Nat) : table n if [n ≠ 0]
 
 /--
 info: table 0 5 is well defined if
@@ -452,3 +454,87 @@ by the pattern
 -/
 #guard_msgs in
 #well_defined_at a + b
+
+/-! ## `declare_well_defined` is checked like the attribute
+
+The pattern's variable types, its conditions and its value (the definition at its head, or the
+instance projection at its head unfolded) are checked; `by tac` proves the remaining obligations,
+and a certificate is added (private for a head of another module). `trusted` skips the check. -/
+
+def dw1 (a b : Nat) : Nat := a - b
+declare_well_defined (a b : Nat) : dw1 a b if b ≤ a
+
+/-- info: dw1.well_defined (a b : Nat) (h_wd : b ≤ a) : b ≤ a -/
+#guard_msgs in
+#check dw1.well_defined
+
+def dw2 (a b : Nat) : Nat := a - b
+
+/--
+error: could not prove that the pattern
+  fun a b ↦ dw2 a b
+is well defined assuming its conditions, unsolved obligations:
+a b : Nat
+h_wd : a < 10
+⊢ b ≤ a
+(prove them with `declare_well_defined … by tac`)
+-/
+#guard_msgs in
+declare_well_defined (a b : Nat) : dw2 a b if a < 10
+
+-- The conditions stay registered.
+/--
+info: dw2 1 2 is well defined if
+  1 < 10
+by the pattern
+  fun a b ↦ dw2 a b
+-/
+#guard_msgs in
+#well_defined_at dw2 1 2
+
+def DwGood (a b : Nat) : Prop := b ≤ a
+def dw3 (a b : Nat) : Nat := a - b
+declare_well_defined (a b : Nat) : dw3 a b if DwGood a b by exact h_wd
+
+-- The conditions are checked too, each assuming the previous ones.
+def dw4 (d : Nat) : Nat := d
+declare_well_defined (d : Nat) : dw4 d if [d ≠ 0, 0 < 10 / d]
+
+def dw5 (d : Nat) : Nat := d
+
+/--
+error: could not prove that the pattern
+  fun d ↦ dw5 d
+is well defined assuming its conditions, unsolved obligations:
+d : Nat
+⊢ d ≠ 0
+(prove them with `declare_well_defined … by tac`)
+-/
+#guard_msgs in
+declare_well_defined (d : Nat) : dw5 d if 0 < 10 / d
+
+-- A head of another module: the value of `Nat.pred` is checked, the certificate is private.
+declare_well_defined (n : Nat) : Nat.pred n if 0 < n
+
+/-- info: Nat.pred.well_defined : True -/
+#guard_msgs in
+#check Nat.pred.well_defined
+
+def dw6 (a b : Nat) : Nat := a - b
+
+/--
+warning: the conditions of the pattern
+  fun a b ↦ dw6 a b
+are trusted: they are not checked to make it well defined
+
+Note: This linter can be disabled with `set_option linter.wellDefined.trusted false`
+-/
+#guard_msgs in
+set_option linter.wellDefined.trusted true in
+declare_well_defined trusted (a b : Nat) : dw6 a b if a < 10
+
+def dw7 (a b : Nat) : Nat := a - b
+
+/-- error: a `trusted` pattern is not checked, the tactic is not used -/
+#guard_msgs in
+declare_well_defined trusted (a b : Nat) : dw7 a b if a < 10 by sorry

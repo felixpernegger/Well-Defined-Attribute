@@ -123,6 +123,6 @@ declare_well_defined (R : Type*) [CommRing R] {B : Type*} [Fintype B] [Decidable
 --|   The Lie algebra of type Dₙ, isomorphic to so(2n). Requires n ≥ 4 for non-degenerate behavior.
 -- Questionable: the docstring requires `n ≥ 4`. `D 2` and `D 3` still give
 -- `so(4)` and `so(6)`; only `D 1 = A 1` gives `sl₂` instead of the abelian `so(2)`.
-declare_well_defined (R : Type*) [CommRing R] (n : ℕ) : CartanMatrix.dₙ R n if 4 ≤ n
+declare_well_defined trusted (R : Type*) [CommRing R] (n : ℕ) : CartanMatrix.dₙ R n if 4 ≤ n
 
 /-! ## Tags of operations not declared in this module -/

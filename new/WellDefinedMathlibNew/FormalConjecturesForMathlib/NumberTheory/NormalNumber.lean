@@ -24,7 +24,7 @@ open WellDefined
 -- Questionable: the digits of `Int.fract x` are documented; for negative `x` they
 -- are not the digits after the radix point of `x` (`-0.3` gives `7, 0, …`). Undocumented: bases
 -- `0` and `1` (all digits `0`), which are no bases, as for `Nat.digits`.
-declare_well_defined (b : ℕ) (x : ℝ) (n : ℕ) : NormalNumber.digitSeq b x n if [2 ≤ b, 0 ≤ x]
+declare_well_defined trusted (b : ℕ) (x : ℝ) (n : ℕ) : NormalNumber.digitSeq b x n if [2 ≤ b, 0 ≤ x]
 
 --| def NormalNumber.IsSimplyNormalInBase (b : ℕ) (x : ℝ) : Prop
 --|   A real number `x` is *simply normal in base* `b` if every digit `d < b` appears with

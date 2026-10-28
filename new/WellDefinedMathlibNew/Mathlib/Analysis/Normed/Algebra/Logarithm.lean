@@ -26,7 +26,7 @@ open WellDefined
 --|   sum evaluated at `x - 1` is the logarithm `NormedSpace.log x`.
 -- The `0`-th term `0` is honest (documented), but `(-1) ^ (n + 1) / n` is junk once `n`
 -- vanishes in `𝕂` for some `n ≠ 0`.
-declare_well_defined (𝕂 𝔸 : Type*) [Field 𝕂] [Ring 𝔸] [Algebra 𝕂 𝔸] [TopologicalSpace 𝔸]
+declare_well_defined trusted (𝕂 𝔸 : Type*) [Field 𝕂] [Ring 𝔸] [Algebra 𝕂 𝔸] [TopologicalSpace 𝔸]
     [IsTopologicalRing 𝔸] :
     NormedSpace.logSeries 𝕂 𝔸 if CharZero 𝕂
 
@@ -40,7 +40,8 @@ declare_well_defined (𝕂 𝔸 : Type*) [Field 𝕂] [Ring 𝔸] [Algebra 𝕂 
 -- The `∃` picks the (unique, `Subsingleton (Algebra ℚ 𝔸)`) ℚ-algebra structure that the
 -- definition chooses with `Classical.choice`; "converges" is read as `Summable` (the series is
 -- summed with `tsum`).
-declare_well_defined {𝔸 : Type*} [Ring 𝔸] [TopologicalSpace 𝔸] [IsTopologicalRing 𝔸] (x : 𝔸) :
+declare_well_defined trusted {𝔸 : Type*} [Ring 𝔸] [TopologicalSpace 𝔸] [IsTopologicalRing 𝔸]
+    (x : 𝔸) :
     NormedSpace.log x if
       ∃ _ : Algebra ℚ 𝔸, Summable fun n : ℕ => NormedSpace.logSeries ℚ 𝔸 n (fun _ => x - 1)
 

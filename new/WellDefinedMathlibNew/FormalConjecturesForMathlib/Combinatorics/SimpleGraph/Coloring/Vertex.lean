@@ -70,7 +70,7 @@ open WellDefined
 -- `sSup` in `ℕ`: `0` if `G` has arbitrarily large independent sets and `k ≠ 0` (then the
 -- sizes of unions are unbounded). If independent sets are bounded, they are all finite and the
 -- `sSup` is the honest maximum.
-declare_well_defined {V : Type*} (G : SimpleGraph V) (k : ℕ) :
+declare_well_defined trusted {V : Type*} (G : SimpleGraph V) (k : ℕ) :
   G.indepNumK k if k ≠ 0 → BddAbove {n | ∃ s, G.IsNIndepSet n s}
 
 --| def SimpleGraph.CDSColorable.{u_2} {α : Type u_2} [Fintype α] (G : SimpleGraph α) : Prop
@@ -94,7 +94,7 @@ declare_well_defined {V : Type*} (G : SimpleGraph V) (k : ℕ) :
 -- `sSup` in `ℕ` (bounded by the number of edges of `K_n`): the set of admissible colour counts
 -- is empty, giving the junk `0`, exactly when `H` has at most one edge and fits into `K_n`
 -- (then every copy of `H` is rainbow).
-declare_well_defined {α : Type*} [Fintype α] (H : SimpleGraph α) (n : ℕ) :
+declare_well_defined trusted {α : Type*} [Fintype α] (H : SimpleGraph α) (n : ℕ) :
   H.antiRamseyNum n if 1 < H.edgeSet.ncard ∨ n < Fintype.card α
 
 /-! ## Tags of operations not declared in this module -/

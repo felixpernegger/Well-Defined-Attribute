@@ -29,7 +29,8 @@ open WellDefined
 --|   corresponding unoriented angle definition.
 -- Questionable: the docstring documents `0` if `p₁ = p₂` or `p₃ = p₂`; there
 -- is no angle then (as `Orientation.oangle` with a zero vector).
-declare_well_defined {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P]
+declare_well_defined trusted {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [MetricSpace P]
     [NormedAddTorsor V P] [Fact (Module.finrank ℝ V = 2)] [Module.Oriented ℝ V (Fin 2)]
     (p₁ p₂ p₃ : P) :
   EuclideanGeometry.oangle p₁ p₂ p₃ if [p₁ ≠ p₂, p₃ ≠ p₂]

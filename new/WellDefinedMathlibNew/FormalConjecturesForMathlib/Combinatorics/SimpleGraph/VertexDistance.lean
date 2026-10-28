@@ -31,7 +31,7 @@ declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) (v : α) (S 
 --|   Average distance of `G`.
 -- `0` with fewer than two vertices (undocumented; no pairs to average), and the `G.dist` junk
 -- `0` for unreachable pairs (the honest average is `⊤`).
-declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) :
+declare_well_defined trusted {α : Type*} [Fintype α] (G : SimpleGraph α) :
   G.averageDistance if [1 < Fintype.card α, G.Connected]
 
 --| def SimpleGraph.isInducedPath.{u_1} {α : Type u_1} (G : SimpleGraph α) (l : List α) : Prop
@@ -48,7 +48,7 @@ declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) :
 --|   Auxiliary quantity `ecc` used in conjecture 34.
 -- Maximum of `distToSet` over `v ∉ S` (`0` for `S = univ` is the `⊥` of no values); inherits
 -- the junk of `distToSet`. `G.Connected` is sufficient, not exact.
-declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) (S : Set α) :
+declare_well_defined trusted {α : Type*} [Fintype α] (G : SimpleGraph α) (S : Set α) :
   G.ecc S if [S.Nonempty, G.Connected]
 
 --| def SimpleGraph.distMin.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α]
@@ -72,7 +72,7 @@ declare_well_defined {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph
 -- Questionable: `0` for empty `S` is documented, but every vertex is at distance `⊤`
 -- from `∅`. Undocumented: the junk of `distToSet` for unreachable vertices; `G.Connected` is
 -- sufficient, not exact.
-declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) (S : Set α) :
+declare_well_defined trusted {α : Type*} [Fintype α] (G : SimpleGraph α) (S : Set α) :
   G.eccSet S if [S.Nonempty, G.Connected]
 
 --| def SimpleGraph.distMaxSet.{u_1} {α : Type u_1} [Fintype α] (G : SimpleGraph α)
@@ -86,7 +86,7 @@ declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) (S : Set α)
 --|   from arbitrary vertices *to* the set.
 -- The documented `0` for empty or singleton `S` is honest (`⊥` of no values, resp. `dist u u`).
 -- The `G.dist` junk `0` for unreachable pairs hides the honest `⊤` (exact condition).
-declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) (S : Set α) :
+declare_well_defined trusted {α : Type*} [Fintype α] (G : SimpleGraph α) (S : Set α) :
   G.distMaxSet S if ∀ u ∈ S, ∀ v ∈ S, G.Reachable u v
 
 --| def SimpleGraph.distAvgSet.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α]
@@ -101,7 +101,8 @@ declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) (S : Set α)
 --|   distances from *all* vertices of `G` to the set.
 -- Questionable: `0` for fewer than two vertices is documented, but there is no average
 -- of no distances. Undocumented: the `G.dist` junk `0` for unreachable pairs.
-declare_well_defined {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph α) (S : Set α) :
+declare_well_defined trusted {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph α)
+    (S : Set α) :
   G.distAvgSet S if [S.Nontrivial, ∀ u ∈ S, ∀ v ∈ S, G.Reachable u v]
 
 --| def SimpleGraph.distavg.{u_1} {α : Type u_1} [Fintype α] (G : SimpleGraph α) (S : Set α) :
@@ -109,7 +110,7 @@ declare_well_defined {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph
 --|   Average distance from all vertices to a given set.
 -- Average of `distToSet` over all vertices (`0` without vertices, excluded by `S.Nonempty`);
 -- inherits the junk of `distToSet`. `G.Connected` is sufficient, not exact.
-declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) (S : Set α) :
+declare_well_defined trusted {α : Type*} [Fintype α] (G : SimpleGraph α) (S : Set α) :
   G.distavg S if [S.Nonempty, G.Connected]
 
 --| def SimpleGraph.graphSquare.{u_1} {α : Type u_1} (G : SimpleGraph α) : SimpleGraph α
@@ -171,7 +172,7 @@ declare_well_defined {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph
 --|    (G : SimpleGraph α) [DecidableRel G.Adj] : ℚ
 --|   Computable average distance as a rational.
 -- Equals `averageDistance` (`avg_dist_eq_computable`), tagged the same way.
-declare_well_defined {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph α)
+declare_well_defined trusted {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph α)
     [DecidableRel G.Adj] :
   G.computable_avg_dist if [1 < Fintype.card α, G.Connected]
 
@@ -181,7 +182,7 @@ declare_well_defined {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph
 --|   itself is always counted.
 -- Unreachable vertices have `G.dist` junk `0`, which is even, so they are counted. Exact
 -- (`v` reaches every vertex iff `G` is preconnected).
-declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) (v : α) :
+declare_well_defined trusted {α : Type*} [Fintype α] (G : SimpleGraph α) (v : α) :
   G.distEven v if G.Preconnected
 
 --| def SimpleGraph.evenDistancePairs.{u_1} {α : Type u_1} [Fintype α] (G : SimpleGraph α) :
@@ -195,7 +196,7 @@ declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) (v : α) :
 --|   considered. Returns 0 if no such distance exists.
 -- Questionable: `0` if there is no positive even distance is documented, but there
 -- is no minimum of no distances.
-declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) :
+declare_well_defined trusted {α : Type*} [Fintype α] (G : SimpleGraph α) :
   G.minEvenDistance if G.evenDistancePairs.Nonempty
 
 --| def SimpleGraph.maxEvenDistance.{u_1} {α : Type u_1} [Fintype α] (G : SimpleGraph α) : ℕ
@@ -211,7 +212,7 @@ declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) :
 --|   considered. Returns 0 if no such distance exists.
 -- Questionable: `0` if there is no positive even distance is documented, but there
 -- is no average of no distances.
-declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) :
+declare_well_defined trusted {α : Type*} [Fintype α] (G : SimpleGraph α) :
   G.averageEvenDistance if G.evenDistancePairs.Nonempty
 
 /-! ## Tags of operations not declared in this module -/

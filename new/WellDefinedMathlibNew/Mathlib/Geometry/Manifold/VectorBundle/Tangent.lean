@@ -84,7 +84,8 @@ declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [
 --|   spaces.
 -- As `ContinuousLinearMap.inCoordinates`: the coordinate changes are junk (`0`) outside the
 -- chart sources (see `inTangentCoordinates_eq`).
-declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
+declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
+    [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H : Type*}
     [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H) {H' : Type*} [TopologicalSpace H']
     (I' : ModelWithCorners 𝕜 E' H') {M : Type*} [TopologicalSpace M] [ChartedSpace H M]

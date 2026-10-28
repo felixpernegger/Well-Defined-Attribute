@@ -20,6 +20,6 @@ open WellDefined
 --| def Nat.primeFactorsList : ℕ → List ℕ
 --|   `primeFactorsList n` is the prime factorization of `n`, listed in increasing order.
 -- `Nat.primeFactorsList 0 = []` is not documented.
-declare_well_defined (n : ℕ) : n.primeFactorsList if n ≠ 0
+declare_well_defined trusted (n : ℕ) : n.primeFactorsList if n ≠ 0
 
 /-! ## Tags of operations not declared in this module -/

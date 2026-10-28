@@ -49,17 +49,22 @@ A definition `@[well_defined if [c₁, …] by tac] def f …` is checked when i
 `cᵢ` must be well defined assuming the earlier ones, and the body assuming all of them; the
 conditions are registered for the uses of `f` even if the check fails (an untagged definition counts
 as total; the linter `linter.wellDefined.untagged` warns at the end of the file about untagged
-definitions that directly use tagged terms, with or without conditions). `declare_well_defined (xs) : f xs if [cs]` tags an existing declaration;
-`attribute [well_defined by tac] X` certifies the theorem `X` of the current module;
-`#well_defined_obligations X [args]` shows when `X args ys` is well defined in terms of the
-remaining parameters (conditions + obligations not following directly from them; no discharger);
-`well_defined% (bar x)` elaborates to the conditions of `bar` at `x`; `h_wd` names the conditions
-inside `by`. Junk in a definition (a
-constant, a condition independent of the arguments) is therefore reported once, at the definition.
+definitions that directly use tagged terms, with or without conditions).
+`declare_well_defined (xs) : p if [cs] by tac` tags any term pattern `p` (other modules'
+declarations, notation, generic instances, partial applications) and is checked like the attribute:
+binder types, conditions, and the value of `p` (the definition at its head, or the instance
+projection at its head unfolded); `declare_well_defined trusted …` skips the check (linter
+`linter.wellDefined.trusted`). `attribute [well_defined by tac] X` certifies the theorem `X` of the
+current module; `#well_defined_obligations X [args]` shows when `X args ys` is well defined in
+terms of the remaining parameters (conditions + obligations not following directly from them; no
+discharger); `well_defined% (bar x)` elaborates to the conditions of `bar` at `x`; `h_wd` names
+the conditions inside `by`. Junk in a definition (a constant, a condition independent of the
+arguments) is therefore reported once, at the definition.
 Compared with `old/` there is no `for body`/`foo.WellDefinedAt`, `well_defined_iff`,
 `prove_well_defined` of imported declarations, `#well_defined_status` or `wd_unfold`; new-only are
 value checking against the tag's own conditions, `DefinedAt (f a b)` on function parameters, the
-`uncheckedValue` and `untagged` linters and `by` on the attribute.
+`uncheckedValue`, `untagged` and `trusted` linters, `by` on the attribute and checked
+`declare_well_defined`.
 
 ## Tags for Mathlib: the mirror `WellDefinedMathlibNew`
 
@@ -106,6 +111,11 @@ now, with `new/scripts/mirror.py` (Lean side: `WellDefined.Mirror`, `MirrorDump`
   Core mirrors cannot use Mathlib syntax (`Type _`, not `Type*`).
 - Prefer tagging the function over the notation (`Nat.sub a b`, not `a - b`): `a - b` resolves by
   unfolding the instance. `xs[i]!` has one generic `GetElem?` tag.
+- Mirror tags are checked like any `declare_well_defined` (binder types, conditions, the value of
+  the head definition or unfolded instance). The 254 tags whose check failed when the check was
+  introduced (2026-10-28) are `declare_well_defined trusted` (mostly obligations `grind` does not
+  close, some delegations such as `∀ᶠ x in l, DefinedAt (p x)` that no body shows); a new tag is
+  checked, and is only marked `trusted` with a reason. Replacing `trusted` by `by tac` is welcome.
 - Questionable tags get a comment starting `-- Questionable:` and an entry in
   `new/Questionable/<Core|Mathlib|FormalConjecturesForMathlib>.md` (format in its `README.md`);
   stated conventions of core (`a % 0 = a`, `Nat.pred 0 = 0`, `[].tail = []`) are tagged as such.

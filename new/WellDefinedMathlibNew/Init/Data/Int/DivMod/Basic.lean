@@ -23,7 +23,7 @@ open WellDefined
 --|
 --|   …
 -- Questionable: rounding and `a / 0 = 0` are documented, but only exact division is the quotient.
-declare_well_defined (a b : Int) : Int.ediv a b if [b ∣ a, b ≠ 0]
+declare_well_defined trusted (a b : Int) : Int.ediv a b if [b ∣ a, b ≠ 0]
 
 --| def Int.emod : Int → Int → Int
 --|   Integer modulus that uses the E-rounding convention. Usually accessed via the `%` operator.
@@ -64,7 +64,7 @@ declare_well_defined (x y : Int) (h : y ∣ x) : Int.divExact x y h if y ≠ 0
 --|   …
 -- Questionable: only `b ≠ 0`: the rounding is in the name, unlike for `/`
 -- (`Int.ediv`, which also needs `b ∣ a`).
-declare_well_defined (a b : Int) : Int.tdiv a b if b ≠ 0
+declare_well_defined trusted (a b : Int) : Int.tdiv a b if b ≠ 0
 
 --| def Int.tmod : Int → Int → Int
 --|   Integer modulo using the T-rounding convention.
@@ -88,7 +88,7 @@ declare_well_defined (a b : Int) : Int.tmod a b if b ≠ 0
 --|   Examples:
 --|   …
 -- Questionable: only `b ≠ 0`, as for `Int.tdiv`.
-declare_well_defined (a b : Int) : Int.fdiv a b if b ≠ 0
+declare_well_defined trusted (a b : Int) : Int.fdiv a b if b ≠ 0
 
 --| def Int.fmod : Int → Int → Int
 --|   Integer modulus using the F-rounding convention.
@@ -112,7 +112,7 @@ declare_well_defined (a b : Int) : Int.fmod a b if b ≠ 0
 --|
 --|   …
 -- Questionable: `Int.bmod x 0 = x` is documented.
-declare_well_defined (x : Int) (m : Nat) : Int.bmod x m if m ≠ 0
+declare_well_defined trusted (x : Int) (m : Nat) : Int.bmod x m if m ≠ 0
 
 --| def Int.bdiv (x : Int) (m : Nat) : Int
 --|   Balanced division.
@@ -124,6 +124,6 @@ declare_well_defined (x : Int) (m : Nat) : Int.bmod x m if m ≠ 0
 --|   * `(0 : Int).bdiv 7 = 0`
 --|   …
 -- Questionable: only `m ≠ 0`, as for `Int.tdiv`; `Int.bdiv x 0 = 0` is documented.
-declare_well_defined (x : Int) (m : Nat) : Int.bdiv x m if m ≠ 0
+declare_well_defined trusted (x : Int) (m : Nat) : Int.bdiv x m if m ≠ 0
 
 /-! ## Tags of operations not declared in this module -/

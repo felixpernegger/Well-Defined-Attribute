@@ -20,7 +20,8 @@ open WellDefined
 --|    (μ : MeasureTheory.Measure Ω) (z : ℂ) : ℂ
 --|   Complex extension of the moment-generating function.
 -- Bochner junk `0` if `cexp (z * X)` is not integrable (`complexMGF_undef`), as `mgf`.
-declare_well_defined {Ω : Type*} [MeasurableSpace Ω] (X : Ω → ℝ) (μ : MeasureTheory.Measure Ω)
+declare_well_defined trusted {Ω : Type*} [MeasurableSpace Ω] (X : Ω → ℝ)
+    (μ : MeasureTheory.Measure Ω)
     (z : ℂ) :
   ProbabilityTheory.complexMGF X μ z if
   MeasureTheory.Integrable (fun ω => Complex.exp (z * (X ω : ℂ))) μ

@@ -29,7 +29,7 @@ declare_well_defined {R : Type*} [CommRing R] [IsDomain R] (p : Polynomial R) :
 --|   `nthRoots n a` noncomputably returns the solutions to `x ^ n = a`.
 -- `nthRoots 0 1 = ∅` (the roots of the zero polynomial), though every `x` solves `x ^ 0 = 1`.
 -- For `a ≠ 1`, `nthRoots 0 a = ∅` is honest.
-declare_well_defined {R : Type*} [CommRing R] [IsDomain R] (n : ℕ) (a : R) :
+declare_well_defined trusted {R : Type*} [CommRing R] [IsDomain R] (n : ℕ) (a : R) :
   Polynomial.nthRoots n a if n ≠ 0 ∨ a ≠ 1
 
 --| def Polynomial.nthRootsFinset.{u_1} (n : ℕ) {R : Type u_1} (a : R) [CommRing R]

@@ -30,7 +30,7 @@ declare_well_defined (n : ℕ) : n.factorization if n ≠ 0
 --|   so if one of `a` or `b` is `0` then the result is `1`.
 -- Questionable: `1` if `a` or `b` is `0` is documented: `0` has no
 -- factorization.
-declare_well_defined (a b : ℕ) : Nat.factorizationLCMLeft a b if [a ≠ 0, b ≠ 0]
+declare_well_defined trusted (a b : ℕ) : Nat.factorizationLCMLeft a b if [a ≠ 0, b ≠ 0]
 
 --| def Nat.factorizationLCMRight (a b : ℕ) : ℕ
 --|   If `a = ∏ pᵢ ^ nᵢ` and `b = ∏ pᵢ ^ mᵢ`, then `factorizationLCMRight = ∏ pᵢ ^ kᵢ`, where `kᵢ =
@@ -43,6 +43,6 @@ declare_well_defined (a b : ℕ) : Nat.factorizationLCMLeft a b if [a ≠ 0, b �
 --|   …
 -- Questionable: `1` if `a` or `b` is `0` is documented: `0` has no
 -- factorization.
-declare_well_defined (a b : ℕ) : Nat.factorizationLCMRight a b if [a ≠ 0, b ≠ 0]
+declare_well_defined trusted (a b : ℕ) : Nat.factorizationLCMRight a b if [a ≠ 0, b ≠ 0]
 
 /-! ## Tags of operations not declared in this module -/

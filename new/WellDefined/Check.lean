@@ -511,15 +511,13 @@ def valueOf? (info : ConstantInfo) (ys : Array Expr)
   let v ← unfoldDefinitionApp? info us ys
   return v.getD ((info.value!.instantiateLevelParams info.levelParams us).beta ys)
 
-/-- Collect the well-definedness obligations of the conditions of `decl` (at the universe levels
-`us`) applied to `args` (each condition assuming the previous ones) and those of its value assuming
-its conditions (see `valueOf?`; not with `set_option well_defined.checkValues false`). Function
-arguments `f` among `args` constrained by `DefinedAt (f x₁ … xₙ)` in the conditions may only be
-applied where this holds. -/
-def collectApplied (info : ConstantInfo) (us : List Level) (args : Array Expr) :
+/-- Collect the well-definedness obligations of the conditions `conds` (each assuming the previous
+ones), then those of the value computed by `value?`, assuming `conds` (not with
+`set_option well_defined.checkValues false`). Function arguments `f` among `args` constrained by
+`DefinedAt (f x₁ … xₙ)` in the conditions may only be applied where this holds. -/
+def collectConditionsThen (args conds : Array Expr) (value? : MetaM (Option Expr)) :
     CollectM Unit := do
   let checkValue := well_defined.checkValues.get (← getOptions)
-  let conds := (← resolveConditions? (mkAppN (.const info.name us) args)).getD #[]
   -- Each argument `f` with the fewest arguments it gets in a `DefinedAt (f x₁ … xₙ)`.
   let abstractFns := (conds.foldl (fun acc c => definedAtTerms c acc) #[]).foldl (init := #[])
     fun (acc : Array (Expr × Nat)) t =>
@@ -537,8 +535,16 @@ def collectApplied (info : ConstantInfo) (us : List Level) (args : Array Expr) :
       let n := if conds.size == 1 then `h_wd else (`h_wd).appendAfter s!"_{i + 1}"
       withBinder n .default c fun _ => go (i + 1)
     else if checkValue then
-      if let some v ← valueOf? info args us then collect v
+      if let some v ← value? then collect v
   withReader (fun c => { c with abstractFns }) (go 0)
+
+/-- Collect the well-definedness obligations of the conditions of `decl` (at the universe levels
+`us`) applied to `args` and those of its value assuming its conditions (see
+`collectConditionsThen` and `valueOf?`). -/
+def collectApplied (info : ConstantInfo) (us : List Level) (args : Array Expr) :
+    CollectM Unit := do
+  let conds := (← resolveConditions? (mkAppN (.const info.name us) args)).getD #[]
+  collectConditionsThen args conds (valueOf? info args us)
 
 /-- Collect the well-definedness obligations of the declaration `decl`: those of its type (the
 types of its parameters and its result type, from left to right), the well-definedness of its
@@ -603,16 +609,17 @@ def certificateName (decl : Name) : Name :=
 def certificateType (obls : Array Obligation) : Expr :=
   mkAndN (obls.map (·.type)).toList
 
-/-- Check that `decl` is well defined assuming its conditions (see the module documentation) and
-add the certificate `decl.well_defined`: the obligations are closed with `wd_discharger` (unless
-`well_defined.autoDischarge` is `false`), then with `tac?`. -/
-def checkWellDefined (decl : Name) (tac? : Option (TSyntax ``Lean.Parser.Tactic.tacticSeq)) :
-    TermElabM Unit := withoutErrToSorry do
-  let certName := certificateName decl
+/-- Close the obligations `obls` with `wd_discharger` (unless `well_defined.autoDischarge` is
+`false`), then with `tac?`, and add the certificate `certName` (with the universe parameters
+`levelParams` and the docstring `doc`): the conjunction of the obligations. `subject` (ending in a
+space) names what is checked in the messages, and `hint` is appended to the error listing the
+unsolved obligations. -/
+def proveObligations (obls : Array Obligation)
+    (tac? : Option (TSyntax ``Lean.Parser.Tactic.tacticSeq)) (subject hint : MessageData)
+    (certName : Name) (levelParams : List Name) (doc : String) : TermElabM Unit := do
   if (← getEnv).contains certName then
     throwError "cannot generate the certificate '{.ofConstName certName}': a declaration with \
       this name already exists"
-  let obls ← obligationsOf decl
   let auto := well_defined.autoDischarge.get (← getOptions)
   let mut remaining := #[]
   for o in obls do
@@ -622,8 +629,7 @@ def checkWellDefined (decl : Name) (tac? : Option (TSyntax ``Lean.Parser.Tactic.
     remaining := remaining.push o.goal
   if let some tac := tac? then
     if obls.isEmpty then
-      logWarningAt tac m!"'{.ofConstName decl}' has no well-definedness obligations, the tactic \
-        is unused"
+      logWarningAt tac m!"{subject}has no well-definedness obligations, the tactic is unused"
     else if remaining.isEmpty then
       logWarningAt tac "all obligations were discharged automatically, the tactic is unused"
     else
@@ -632,22 +638,77 @@ def checkWellDefined (decl : Name) (tac? : Option (TSyntax ``Lean.Parser.Tactic.
       synthesizeSyntheticMVarsNoPostponing
       remaining := (← s.goals.filterM fun g => not <$> g.isAssigned).toArray
   unless remaining.isEmpty do
-    let hint := if tac?.isSome then m!"" else
-      m!"\n(prove them with `@[well_defined … by tac]`; `#well_defined_obligations \
-        {.ofConstName decl}` shows what is missing)"
-    throwError "could not prove that '{.ofConstName decl}' is well defined assuming its \
-      conditions, unsolved obligations:\n{goalsToMessageData remaining.toList}{hint}"
-  let info ← getConstInfo decl
+    throwError "could not prove that {subject}is well defined assuming its conditions, unsolved \
+      obligations:\n{goalsToMessageData remaining.toList}{if tac?.isSome then m!"" else hint}"
   let type := certificateType obls
   let value ← instantiateMVars <| ← match obls.back? with
     | none => pure (Lean.mkConst ``True.intro)
     | some last => obls.pop.foldrM (fun o pf => mkAppM ``And.intro #[o.proof, pf]) last.proof
   if value.hasMVar then
-    throwError "could not prove that '{.ofConstName decl}' is well defined: \
-      the proof contains metavariables"
-  addDecl <| .thmDecl { name := certName, levelParams := info.levelParams, type, value }
-  addDocStringCore certName
+    throwError "could not prove that {subject}is well defined: the proof contains metavariables"
+  addDecl <| .thmDecl { name := certName, levelParams, type, value }
+  addDocStringCore certName doc
+
+/-- Check that `decl` is well defined assuming its conditions (see the module documentation) and
+add the certificate `decl.well_defined`: the obligations are closed with `wd_discharger` (unless
+`well_defined.autoDischarge` is `false`), then with `tac?`. -/
+def checkWellDefined (decl : Name) (tac? : Option (TSyntax ``Lean.Parser.Tactic.tacticSeq)) :
+    TermElabM Unit := withoutErrToSorry do
+  let info ← getConstInfo decl
+  proveObligations (← obligationsOf decl) tac? m!"'{.ofConstName decl}' "
+    m!"\n(prove them with `@[well_defined … by tac]`; `#well_defined_obligations \
+      {.ofConstName decl}` shows what is missing)"
+    (certificateName decl) info.levelParams
     s!"`{decl}` is well defined assuming its conditions (generated by `@[well_defined]`)."
+
+/-- The value of the pattern `p` (a term with a constant at its head) that `declare_well_defined`
+checks: `p` with the instance projection at its head unfolded (e.g. `a / b` ~> `Div.div a b` on
+`ℕ`), or else the value of the definition at its head (see `valueOf?`). `none` if there is none,
+e.g. for a projection of an instance variable or an opaque constant. -/
+def patternValue? (p : Expr) : MetaM (Option Expr) := do
+  if let some p' ← unfoldProjInst? p then return some p'
+  let .const c us := p.getAppFn | return none
+  if (← getProjectionFnInfo? c).isSome then return none
+  try valueOf? (← getConstInfo c) p.getAppArgs us catch _ => return none
+
+/-- Collect the obligations of `fun xs => p` (the rest of the pattern of `entry` with the variables
+`xs` introduced so far): those of the types of the variables (each assuming the previous ones),
+then those of the conditions and of the value of `p` (see `patternValue?`) assuming them. -/
+partial def collectPatternFrom (entry : PatternEntry) (us : List Level) (e : Expr)
+    (xs : Array Expr) : CollectM Unit := do
+  match e with
+  | .lam n t b bi =>
+    collect t
+    withBinder n bi t fun x => collectPatternFrom entry us (b.instantiate1 x) (xs.push x)
+  | p =>
+    let conds := entry.conds.map (entry.instantiate us xs)
+    collectConditionsThen xs conds (patternValue? p)
+
+/-- The name of the certificate of a pattern with head `head`: `head.well_defined` (private if
+`head` is declared in another module), with a number appended if it is taken. -/
+def patternCertificateName (head : Name) : CoreM Name := do
+  let env ← getEnv
+  let base := certificateName head
+  let base := if (env.getModuleIdxFor? head).isNone then base else mkPrivateName env base
+  if !env.contains base then return base
+  let mut i := 2
+  while env.contains (base.appendIndexAfter i) do i := i + 1
+  return base.appendIndexAfter i
+
+/-- Check that the pattern `entry` is well defined assuming its conditions, like `@[well_defined]`
+does for a definition: the types of its variables, its conditions and its value (see
+`patternValue?`). The obligations are closed with `wd_discharger`, then with `tac?`; the certificate
+is named by `patternCertificateName`. -/
+def checkPattern (entry : PatternEntry) (tac? : Option (TSyntax ``Lean.Parser.Tactic.tacticSeq)) :
+    TermElabM Unit := withoutErrToSorry do
+  let us := entry.levelParams.map mkLevelParam
+  let ((), s) ← (collectPatternFrom entry us
+    (entry.pattern.instantiateLevelParams entry.levelParams us) #[]).run {} |>.run {}
+  proveObligations s.obligations tac? m!"the pattern{indentExpr entry.pattern}\n"
+    m!"\n(prove them with `declare_well_defined … by tac`)"
+    (← patternCertificateName entry.head) entry.levelParams
+    s!"The pattern of `{entry.head}` is well defined assuming its conditions (generated by \
+      `declare_well_defined`)."
 
 /-- Whether `goal` follows directly from the hypotheses `hyps` (up to reducible unfolding): one of
 them proves it, or one applied to others does (e.g. `DefinedAt (f x)` follows from

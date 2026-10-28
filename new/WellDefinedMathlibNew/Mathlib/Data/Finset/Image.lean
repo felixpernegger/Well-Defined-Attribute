@@ -36,7 +36,7 @@ open WellDefined
 --|    (s : Finset α) : Finset β
 --|   `image f s` is the forward image of `s` under `f`.
 -- The image only evaluates the function on the elements of the finset.
-declare_well_defined {α β : Type*} [DecidableEq β] (f : α → β) (s : Finset α) :
+declare_well_defined trusted {α β : Type*} [DecidableEq β] (f : α → β) (s : Finset α) :
   s.image f if ∀ x ∈ s, DefinedAt (f x)
 
 --| def Finset.filterMap.{u_1, u_2} {α : Type u_1} {β : Type u_2} (f : α → Option β)

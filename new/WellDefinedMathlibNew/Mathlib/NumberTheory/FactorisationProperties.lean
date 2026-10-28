@@ -45,6 +45,6 @@ declare_well_defined (n : ℕ) : Nat.Weird n if n ≠ 0
 --| def Nat.abundancyIndex (n : ℕ) : ℚ
 --|   `abundancyIndex n` is the sum of the divisors of `n` divided by `n`.
 -- `abundancyIndex 0 = 0 / 0 = 0`.
-declare_well_defined (n : ℕ) : Nat.abundancyIndex n if n ≠ 0
+declare_well_defined trusted (n : ℕ) : Nat.abundancyIndex n if n ≠ 0
 
 /-! ## Tags of operations not declared in this module -/

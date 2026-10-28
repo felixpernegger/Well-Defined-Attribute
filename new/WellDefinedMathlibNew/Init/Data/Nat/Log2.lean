@@ -23,6 +23,6 @@ open WellDefined
 --|   …
 -- Questionable: `Nat.log2 0 = 0` is documented (`⌊max 0 (log₂ n)⌋`), but `log 0` is
 -- undefined.
-declare_well_defined (n : Nat) : Nat.log2 n if n ≠ 0
+declare_well_defined trusted (n : Nat) : Nat.log2 n if n ≠ 0
 
 /-! ## Tags of operations not declared in this module -/

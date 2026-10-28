@@ -22,7 +22,7 @@ open WellDefined
 --|   `Matroid.Indep.fundCircuit_isCircuit`, and the fact that it is unique, see
 --|   `Matroid.IsCircuit.eq_fundCircuit_of_subset`. Has the junk value `{e}` if `e ∈ I` or `e ∉
 --|   M.E`, and `insert e I` if `e ∈ M.E \ M.closure I`.
-declare_well_defined {α : Type*} (M : Matroid α) (e : α) (I : Set α) :
+declare_well_defined trusted {α : Type*} (M : Matroid α) (e : α) (I : Set α) :
     M.fundCircuit e I if [M.Indep I, e ∈ M.closure I, e ∉ I]
 
 --| abbrev Matroid.IsCocircuit.{u_1} {α : Type u_1} (M : Matroid α) (K : Set α) : Prop
@@ -33,7 +33,7 @@ declare_well_defined {α : Type*} (M : Matroid α) (e : α) (I : Set α) :
 --|   The fundamental cocircuit for `B` and `e`: that is, the unique cocircuit `K` of `M` for which
 --|   `K ∩ B = {e}`. Should be used when `B` is a base and `e ∈ B`. Has the junk value `{e}` if `e ∉
 --|   B` or `e ∉ M.E`.
-declare_well_defined {α : Type*} (M : Matroid α) (e : α) (B : Set α) :
+declare_well_defined trusted {α : Type*} (M : Matroid α) (e : α) (B : Set α) :
     M.fundCocircuit e B if [M.IsBase B, e ∈ B]
 
 /-! ## Tags of operations not declared in this module -/

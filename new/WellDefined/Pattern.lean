@@ -27,9 +27,9 @@ specific, all of their conditions apply. Patterns for a partial application (`f 
 patterns for each number of arguments all apply. Declarations can be `local` or `scoped`, and the
 same pattern may be declared in several modules.
 
-These declarations are trusted: the conditions are not checked against the declaration's value.
-For a definition of the current module, use `@[well_defined if ...]` instead, which also checks
-that the conditions make its value well defined, see `WellDefined.Attribute`.
+Like `@[well_defined if …]`, `declare_well_defined` checks that the conditions make the pattern
+well defined, unless it is marked `trusted` (see `WellDefined.Attribute`, where the command is
+declared).
 -/
 
 namespace WellDefined
@@ -173,31 +173,6 @@ def addPattern {m : Type → Type} [Monad m] [MonadEnv m] [MonadResolveName m] [
     logWarning m!"the pattern{indentExpr entry.pattern}\nalready has other well-definedness \
       conditions; all of them apply"
   wellDefinedPatternExt.add entry kind
-
-/-- `declare_well_defined (x : α) … : p if [c₁, …]` records that the term `p` (in which the
-variables `x …` occur) is only well defined when the `cᵢ` hold; a single condition can be given
-without brackets, `declare_well_defined (n : ℕ) : Nat.minFac n if n ≠ 1`. It may be prefixed
-with `local` or `scoped`. If several patterns match a term, the most specific ones are used, and
-the conditions of equally specific patterns are combined. Section variables (`variable`) can be
-used in the pattern instead of binders. -/
-syntax (name := declareWellDefined) Lean.Parser.Term.attrKind
-  "declare_well_defined" (ppSpace bracketedBinder)* " : " term " if " wellDefinedConds : command
-
-@[command_elab declareWellDefined, inherit_doc declareWellDefined]
-def elabDeclareWellDefined : CommandElab := fun stx => do
-  let `($k:attrKind declare_well_defined $bs* : $pat if $conds:wellDefinedConds) := stx
-    | throwUnsupportedSyntax
-  let kind ← liftMacroM <| toAttributeKind k
-  -- Section variables occurring in the pattern (or the binders' types) are included.
-  let entry ← runTermElabM fun vars => withoutErrToSorry <| elabBinders bs fun xs => do
-    let p ← elabTerm pat none
-    let cs ← (wellDefinedCondsTerms conds).mapM fun c => elabTermEnsuringType c (mkSort .zero)
-    synthesizeSyntheticMVarsNoPostponing
-    let p ← instantiateMVars p
-    let cs ← cs.mapM instantiateMVars
-    let used ← usedSectionVars vars (#[p] ++ cs ++ (← xs.mapM (inferType ·)))
-    mkPatternEntry (used ++ xs) p cs pat
-  addPattern entry kind
 
 /-- Instantiate a closed term `fun xs => t` over the variables of the pattern of `entry` with the
 universe levels `us` and the values `ms` of the variables. -/

@@ -18,7 +18,7 @@ open WellDefined
 --|   should be infinite, we express it in terms of the `ediam`
 -- `ENNReal.toReal (ediam s)`: `0` for unbounded sets (`diam_eq_zero_of_unbounded`), where the
 -- diameter is infinite.
-declare_well_defined {α : Type*} [PseudoMetricSpace α] (s : Set α) :
+declare_well_defined trusted {α : Type*} [PseudoMetricSpace α] (s : Set α) :
   Metric.diam s if Bornology.IsBounded s
 
 /-! ## Tags of operations not declared in this module -/

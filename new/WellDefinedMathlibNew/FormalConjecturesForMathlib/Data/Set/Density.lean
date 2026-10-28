@@ -24,7 +24,8 @@ open WellDefined
 --|
 --|   This definition was inspired from https://github.com/b-mehta/unit-fractions
 -- `0 / 0 = 0` if no element of `A` lies below `b` (no proportion to take).
-declare_well_defined {β : Type*} [Preorder β] [LocallyFiniteOrderBot β] (S A : Set β) (b : β) :
+declare_well_defined trusted {β : Type*} [Preorder β] [LocallyFiniteOrderBot β] (S A : Set β)
+    (b : β) :
   S.partialDensity A b if (A ∩ Set.Iio b).Nonempty
 
 --| def Set.upperDensity.{u_1} {β : Type u_1} [Preorder β] [LocallyFiniteOrderBot β]
@@ -35,7 +36,7 @@ declare_well_defined {β : Type*} [Preorder β] [LocallyFiniteOrderBot β] (S A 
 -- `limsup` in `ℝ` along `atTop`: junk `0` if `atTop = ⊥` (empty or undirected `β`), and the
 -- partial densities are `0 / 0 = 0` while `A` has no element below `b` (all of them for
 -- `A = ∅`). Sufficient; in `ℕ` it amounts to `A.Nonempty`.
-declare_well_defined {β : Type*} [Preorder β] [LocallyFiniteOrderBot β] (S A : Set β) :
+declare_well_defined trusted {β : Type*} [Preorder β] [LocallyFiniteOrderBot β] (S A : Set β) :
   S.upperDensity A if [(Filter.atTop : Filter β).NeBot,
     ∀ᶠ b in Filter.atTop, (A ∩ Set.Iio b).Nonempty]
 
@@ -45,7 +46,7 @@ declare_well_defined {β : Type*} [Preorder β] [LocallyFiniteOrderBot β] (S A 
 --|   lower density of `S` (relative to a set `A`) to be the liminf of the partial densities of `S`
 --|   (relative to `A`) for `b → ∞`.
 -- As `upperDensity` (`liminf`).
-declare_well_defined {β : Type*} [Preorder β] [LocallyFiniteOrderBot β] (S A : Set β) :
+declare_well_defined trusted {β : Type*} [Preorder β] [LocallyFiniteOrderBot β] (S A : Set β) :
   S.lowerDensity A if [(Filter.atTop : Filter β).NeBot,
     ∀ᶠ b in Filter.atTop, (A ∩ Set.Iio b).Nonempty]
 

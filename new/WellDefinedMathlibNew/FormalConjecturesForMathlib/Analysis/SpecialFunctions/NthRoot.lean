@@ -16,6 +16,6 @@ open WellDefined
 --| def Real.nthRoot (n : ℕ) (r : ℝ) : ℝ
 -- `nthRoot 0 r = r ^ (0 : ℝ) = 1` (`0⁻¹ = 0`), and for even `n` a negative `r` goes through
 -- the `rpow` junk of negative bases (the module docstring only promises odd `n` on negatives).
-declare_well_defined (n : ℕ) (r : ℝ) : Real.nthRoot n r if [n ≠ 0, Even n → 0 ≤ r]
+declare_well_defined trusted (n : ℕ) (r : ℝ) : Real.nthRoot n r if [n ≠ 0, Even n → 0 ≤ r]
 
 /-! ## Tags of operations not declared in this module -/

@@ -35,7 +35,7 @@ open WellDefined
 --|   …
 -- Questionable: the docstring documents `0` if there is no largest `n` with
 -- `map f p ≤ P ^ n` (e.g. `p = ⊥`); `0` for `¬map f p ≤ P` is the honest largest exponent.
-declare_well_defined {R : Type*} [CommRing R] {S : Type*} [CommRing S] [Algebra R S]
+declare_well_defined trusted {R : Type*} [CommRing R] {S : Type*} [CommRing S] [Algebra R S]
     (p : Ideal R) (P : Ideal S) :
   Ideal.ramificationIdx' p P if BddAbove {n : ℕ | Ideal.map (algebraMap R S) p ≤ P ^ n}
 

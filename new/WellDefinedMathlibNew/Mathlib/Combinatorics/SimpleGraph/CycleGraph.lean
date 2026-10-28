@@ -16,7 +16,7 @@ open WellDefined
 --| def SimpleGraph.cycleGraph (n : ℕ) : SimpleGraph (Fin n)
 --|   Cycle graph over `Fin n`
 -- `cycleGraph 0`, `1` and `2` are not cycles (`⊥` and a single edge).
-declare_well_defined (n : ℕ) : SimpleGraph.cycleGraph n if 3 ≤ n
+declare_well_defined trusted (n : ℕ) : SimpleGraph.cycleGraph n if 3 ≤ n
 
 --| def SimpleGraph.cycleGraph.cycle (n : ℕ) : (SimpleGraph.cycleGraph (n + 3)).Walk 0 0
 --|   The Eulerian cycle of `cycleGraph (n + 3)`

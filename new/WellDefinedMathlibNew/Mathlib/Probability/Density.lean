@@ -24,7 +24,7 @@ open WellDefined
 -- Questionable: `(map X ℙ).rnDeriv μ` is junk `0` without a Lebesgue decomposition
 -- (`pdf_of_not_haveLebesgueDecomposition`) or for non-measurable `X` (`map` is `0`); without
 -- `map X ℙ ≪ μ` it is only the density of the absolutely continuous part. Tagged `HasPDF`.
-declare_well_defined {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E] (X : Ω → E)
+declare_well_defined trusted {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E] (X : Ω → E)
     (ℙ : MeasureTheory.Measure Ω) (μ : MeasureTheory.Measure E) :
   MeasureTheory.pdf X ℙ μ if MeasureTheory.HasPDF X ℙ μ
 

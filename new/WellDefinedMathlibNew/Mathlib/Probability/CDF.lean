@@ -23,7 +23,7 @@ open WellDefined
 --|   `ProbabilityTheory.cdf_eq_real`).
 -- "The definition currently makes sense only for probability measures": otherwise it is the
 -- `condCDF` of `dirac.prod μ` (normalized, or junk for infinite `μ`), not `x ↦ μ.real (Iic x)`.
-declare_well_defined (μ : MeasureTheory.Measure ℝ) :
+declare_well_defined trusted (μ : MeasureTheory.Measure ℝ) :
   ProbabilityTheory.cdf μ if MeasureTheory.IsProbabilityMeasure μ
 
 /-! ## Tags of operations not declared in this module -/

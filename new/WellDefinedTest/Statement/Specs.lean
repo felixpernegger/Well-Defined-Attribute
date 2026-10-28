@@ -8,6 +8,8 @@ statement-like definitions `def foo : Prop := …` and theorems. -/
 set_option linter.unusedVariables false
 -- Untagged definitions are tested on purpose (the linter has its own tests in `Linter.lean`).
 set_option linter.wellDefined.untagged false
+-- Patterns of these tests are not always proven (the check has its own tests).
+set_option linter.wellDefined.trusted false
 
 open WellDefined Lean
 
@@ -256,11 +258,11 @@ set_option well_defined.checkValues false in
 @[well_defined]
 theorem trustedThm (a : Nat) : a / 1 = a := Nat.div_one a
 
-/-! ## `declare_well_defined` is trusted (for declarations of other modules) -/
+/-! ## `declare_well_defined trusted` is not checked -/
 
 def extDiv (a b : Nat) : Nat := a / b
 
-declare_well_defined (x y : Nat) : extDiv x y if [x < 10]
+declare_well_defined trusted (x y : Nat) : extDiv x y if [x < 10]
 
 /--
 info: extDiv 3 4 is well defined if

@@ -68,7 +68,7 @@ declare_well_defined {α G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 --|   integrable. The function-valued `condExp` should be used instead in most cases.
 -- Documented `0` for non-integrable `f` (`condExpL1_undef`); also `0` (via `setToFun`) when
 -- `L¹` is not complete, as for the Bochner integral.
-declare_well_defined {α F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
+declare_well_defined trusted {α F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
     {m m0 : MeasurableSpace α} (hm : m ≤ m0) (μ : MeasureTheory.Measure α)
     [MeasureTheory.SigmaFinite (μ.trim hm)] (f : α → F') :
   MeasureTheory.condExpL1 hm μ f if [CompleteSpace F', MeasureTheory.Integrable f μ]

@@ -45,7 +45,7 @@ open WellDefined
 --|   The **homomorphism density** $t_D(D')$ of a digraph $D$ in a digraph $D'$. It is defined as
 --|   `#Hom(D, D') / |W|^{|V|}`.
 -- `0 / 0` when `W` is empty and `V` is not; for empty `V` it is the honest `1 / 1`.
-declare_well_defined {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W] (D : Digraph V)
+declare_well_defined trusted {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W] (D : Digraph V)
     (D' : Digraph W) [DecidableRel D.Adj] [DecidableRel D'.Adj] :
   Digraph.homDensity D D' if Nonempty V → Nonempty W
 

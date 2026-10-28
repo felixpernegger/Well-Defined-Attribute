@@ -29,7 +29,7 @@ open WellDefined
 --|   minus one) over all addition chains ending at $n$.
 -- `sInf` in `ℕ`: no addition chain ends at `0` (chains start at `1` and increase), so
 -- `additionChainLength 0` is the junk `sInf ∅ = 0`. Every `n ≥ 1` has a chain.
-declare_well_defined (n : ℕ) : additionChainLength n if n ≠ 0
+declare_well_defined trusted (n : ℕ) : additionChainLength n if n ≠ 0
 
 --| def additionChainSteps (n : ℕ) : Set ℕ
 --|   The set of step counts realised by chains ending at `n`.

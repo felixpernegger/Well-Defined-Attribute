@@ -53,7 +53,7 @@ open WellDefined
 --|   the natural number `k` (the number of inclusions).
 --|
 --|   For a non-nilpotent module, we use the junk value 0.
-declare_well_defined (L M : Type*) [LieRing L] [AddCommGroup M] [LieRingModule L M] :
+declare_well_defined trusted (L M : Type*) [LieRing L] [AddCommGroup M] [LieRingModule L M] :
     LieModule.nilpotencyLength L M if LieModule.IsNilpotent L M
 
 --| def LieModule.lowerCentralSeriesLast.{u, v, w} (R : Type u) (L : Type v) (M : Type w)

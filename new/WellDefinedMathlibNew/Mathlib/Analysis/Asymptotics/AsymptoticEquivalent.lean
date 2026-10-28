@@ -34,7 +34,7 @@ open WellDefined
 --|   as `u ~[l] v` in the `Asymptotics` namespace) when `u x - v x = o(v x)` as `x` converges along
 --|   `l`.
 -- Only depends on `u` and `v` eventually along `l` (`IsEquivalent.congr_left`/`congr_right`).
-declare_well_defined {α β : Type*} [NormedAddCommGroup β] (l : Filter α) (u v : α → β) :
+declare_well_defined trusted {α β : Type*} [NormedAddCommGroup β] (l : Filter α) (u v : α → β) :
   Asymptotics.IsEquivalent l u v if [∀ᶠ x in l, DefinedAt (u x), ∀ᶠ x in l, DefinedAt (v x)]
 
 --| instance Asymptotics.transIsEquivalentIsEquivalent.{u_1, u_2} {α : Type u_1} {β : Type u_2}

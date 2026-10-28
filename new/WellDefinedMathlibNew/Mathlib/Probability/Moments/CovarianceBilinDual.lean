@@ -41,7 +41,8 @@ declare_well_defined {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] {�
 --|   Continuous bilinear form with value `∫ x, L₁ x * L₂ x ∂μ` on `(L₁, L₂)`. This is equal to the
 --|   covariance only if `μ` is centered.
 -- `0` if not `MemLp id 2 μ` (`uncenteredCovarianceBilinDual_of_not_memLp`), via `toLp`.
-declare_well_defined {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [NormedSpace ℝ E]
+declare_well_defined trusted {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E]
+    [NormedSpace ℝ E]
     [OpensMeasurableSpace E] (μ : MeasureTheory.Measure E) :
   ProbabilityTheory.uncenteredCovarianceBilinDual μ if MeasureTheory.MemLp id 2 μ
 
@@ -53,7 +54,7 @@ declare_well_defined {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [Nor
 -- The junk `0` is documented in the bullet right after the hit. `IsFiniteMeasure μ` and
 -- `CompleteSpace E` are the hypotheses of `covarianceBilinDual_apply`: without them the centering
 -- `∫ x, x ∂μ` can be the Bochner junk `0` (questionable, drop them if too restrictive).
-declare_well_defined {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E]
+declare_well_defined trusted {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E]
     [NormedSpace ℝ E] [BorelSpace E] (μ : MeasureTheory.Measure E) :
     ProbabilityTheory.covarianceBilinDual μ if
       [MeasureTheory.MemLp id 2 μ, MeasureTheory.IsFiniteMeasure μ, CompleteSpace E]

@@ -25,7 +25,8 @@ open WellDefined
 --|   The pullback of a vector field under a map between manifolds, within a set `s`. If the
 --|   derivative of the map within `s` is not invertible, then pullback is given the junk value
 --|   zero.
-declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {H : Type*} [TopologicalSpace H]
+declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {H : Type*}
+    [TopologicalSpace H]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] (I : ModelWithCorners 𝕜 E H)
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {H' : Type*} [TopologicalSpace H']
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] (I' : ModelWithCorners 𝕜 E' H')
@@ -43,7 +44,8 @@ declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {H : Type*} [
 --|    TangentSpace I x
 --|   The pullback of a vector field under a map between manifolds. If the derivative of the map is
 --|   not invertible, then pullback is given the junk value zero.
-declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {H : Type*} [TopologicalSpace H]
+declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {H : Type*}
+    [TopologicalSpace H]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] (I : ModelWithCorners 𝕜 E H)
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {H' : Type*} [TopologicalSpace H']
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] (I' : ModelWithCorners 𝕜 E' H')

@@ -34,7 +34,7 @@ open WellDefined
 --| def minimalDistinctDistances.{u_1} (X : Type u_1) [MetricSpace X] (n : ℕ) : ℕ
 --|   The minimum number of distinct distances determined by a set of `n` points in `X`.
 -- `sInf ∅ = 0` in `ℕ` if `X` has fewer than `n` points (exact condition).
-declare_well_defined (X : Type*) [MetricSpace X] (n : ℕ) :
+declare_well_defined trusted (X : Type*) [MetricSpace X] (n : ℕ) :
   minimalDistinctDistances X n if ∃ points : Finset X, points.card = n
 
 --| def distanceMultiplicity.{u_1} {X : Type u_1} [MetricSpace X] (points : Finset X)

@@ -31,7 +31,7 @@ open WellDefined
 --|   The ordinal predecessor of `a` is `b` if `a = succ b`, and `a` otherwise.
 -- Questionable: `pred a = a` for limit ordinals is documented, but they have no
 -- predecessor.
-declare_well_defined (a : Ordinal) : Ordinal.pred a if ∃ b, a = Order.succ b
+declare_well_defined trusted (a : Ordinal) : Ordinal.pred a if ∃ b, a = Order.succ b
 
 --| def Ordinal.pred_succ_gi.{u_4} : GaloisInsertion Ordinal.pred Order.succ
 --|   `Ordinal.pred` and `Order.succ` form a Galois insertion.
@@ -59,4 +59,4 @@ declare_well_defined (a : Ordinal) : Ordinal.pred a if ∃ b, a = Order.succ b
 declare_well_defined (a b : Ordinal) : a - b if b ≤ a
 
 -- `a / 0 = 0`, as for `ℕ`.
-declare_well_defined (a b : Ordinal) : a / b if b ≠ 0
+declare_well_defined trusted (a b : Ordinal) : a / b if b ≠ 0

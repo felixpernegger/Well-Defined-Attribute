@@ -34,25 +34,29 @@ open WellDefined
 --|    {ι : Type u_2} (x : ι → K) : ℝ
 --|   The multiplicative height of a tuple of elements of `K`. For the zero tuple we take the junk
 --|   value `1`.
-declare_well_defined {K : Type*} [Field K] [Height.AdmissibleAbsValues K] {ι : Type*} (x : ι → K) :
+declare_well_defined trusted {K : Type*} [Field K] [Height.AdmissibleAbsValues K] {ι : Type*}
+    (x : ι → K) :
     Height.mulHeight x if x ≠ 0
 
 --| def Height.logHeight.{u_1, u_2} {K : Type u_1} [Field K] [Height.AdmissibleAbsValues K]
 --|    {ι : Type u_2} (x : ι → K) : ℝ
 --|   The logarithmic height of a tuple of elements of `K`.
-declare_well_defined {K : Type*} [Field K] [Height.AdmissibleAbsValues K] {ι : Type*} (x : ι → K) :
+declare_well_defined trusted {K : Type*} [Field K] [Height.AdmissibleAbsValues K] {ι : Type*}
+    (x : ι → K) :
     Height.logHeight x if x ≠ 0
 
 --| def Finsupp.mulHeight.{u_1, u_4} {K : Type u_1} [Field K] [Height.AdmissibleAbsValues K]
 --|    {α : Type u_4} (x : α →₀ K) : ℝ
 --|   The multiplicative height of a finitely supported function.
-declare_well_defined {K : Type*} [Field K] [Height.AdmissibleAbsValues K] {α : Type*} (x : α →₀ K) :
+declare_well_defined trusted {K : Type*} [Field K] [Height.AdmissibleAbsValues K] {α : Type*}
+    (x : α →₀ K) :
     Finsupp.mulHeight x if x ≠ 0
 
 --| def Finsupp.logHeight.{u_1, u_4} {K : Type u_1} [Field K] [Height.AdmissibleAbsValues K]
 --|    {α : Type u_4} (x : α →₀ K) : ℝ
 --|   The logarithmic height of a finitely supported function.
-declare_well_defined {K : Type*} [Field K] [Height.AdmissibleAbsValues K] {α : Type*} (x : α →₀ K) :
+declare_well_defined trusted {K : Type*} [Field K] [Height.AdmissibleAbsValues K] {α : Type*}
+    (x : α →₀ K) :
     Finsupp.logHeight x if x ≠ 0
 
 /-! ## Tags of operations not declared in this module -/

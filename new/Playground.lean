@@ -24,7 +24,10 @@ open WellDefined
 /-! ## 1. Patterns: `declare_well_defined (xs) : pattern if [conditions]`
 
 A pattern says where a function of another module (Mathlib, core) is well defined, i.e. where it
-does not return a junk value. Patterns are trusted: nothing is checked. -/
+does not return a junk value. It is checked like the attribute of section 3: the conditions must
+be well defined and make the value well defined (the definition at the head of the pattern, or the
+instance projection at its head unfolded); `… by tac` proves what the discharger does not.
+`declare_well_defined trusted …` skips the check, with a linter warning. -/
 
 declare_well_defined (a b : ℕ) : a / b if [b ≠ 0]
 

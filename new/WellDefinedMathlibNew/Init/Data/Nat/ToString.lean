@@ -16,7 +16,7 @@ open WellDefined
 --|   Transforms a list of characters into a natural number, *assuming that all characters are in
 --|   the range from `'0'` to `'9'`*.
 -- Only meaningful for decimal digits (documented assumption).
-declare_well_defined (b : Nat) (l : List Char) (init : Nat) : Nat.ofDigitChars b l init if
+declare_well_defined trusted (b : Nat) (l : List Char) (init : Nat) : Nat.ofDigitChars b l init if
     ∀ c ∈ l, c.isDigit
 
 /-! ## Tags of operations not declared in this module -/

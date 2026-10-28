@@ -28,7 +28,7 @@ open WellDefined
 -- `Fintype α` is not an argument: `indepNum` of the neighbourhood is the `sSup` junk `0`
 -- if it has independent sets of every size. Finiteness of the neighbourhood is sufficient
 -- (the exact condition is boundedness, as for `indepNum`).
-declare_well_defined {α : Type*} (G : SimpleGraph α) (v : α) :
+declare_well_defined trusted {α : Type*} (G : SimpleGraph α) (v : α) :
   G.indepNeighborsCard v if (G.neighborSet v).Finite
 
 --| def SimpleGraph.indepNeighbors.{u_1} {α : Type u_1} (G : SimpleGraph α) (v : α) : ℝ
@@ -41,7 +41,7 @@ declare_well_defined {α : Type*} (G : SimpleGraph α) (v : α) :
 --|    (G : SimpleGraph α) : ℝ
 --|   Average of `indepNeighbors` over all vertices.
 -- Division by `Fintype.card α`: junk `0 / 0` without vertices.
-declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) :
+declare_well_defined trusted {α : Type*} [Fintype α] (G : SimpleGraph α) :
   G.averageIndepNeighbors if Nonempty α
 
 --| abbrev SimpleGraph.l.{u_1} {α : Type u_1} [Fintype α] (G : SimpleGraph α) : ℝ
@@ -73,7 +73,7 @@ declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) : G.l_avg if
 --|   independence number of the subgraph induced by its neighbors, and take the minimum over all
 --|   vertices.
 -- `Finset.min` of no values, `getD 0`: junk `0` without vertices (as `minDegree`).
-declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) :
+declare_well_defined trusted {α : Type*} [Fintype α] (G : SimpleGraph α) :
   G.minLocalIndependence if Nonempty α
 
 /-! ## Tags of operations not declared in this module -/

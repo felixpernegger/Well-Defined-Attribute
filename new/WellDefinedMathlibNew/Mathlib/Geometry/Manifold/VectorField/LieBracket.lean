@@ -20,7 +20,8 @@ open WellDefined
 --|    (s : Set M) (x₀ : M) : TangentSpace I x₀
 --|   The Lie bracket of two vector fields in a manifold, within a set.
 -- `UniqueMDiffWithinAt I s x` is not required (questionable).
-declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {H : Type*} [TopologicalSpace H]
+declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {H : Type*}
+    [TopologicalSpace H]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] (I : ModelWithCorners 𝕜 E H)
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
     (V W : Π x : M, TangentSpace I x) (s : Set M) (x : M) :
@@ -34,7 +35,8 @@ declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {H : Type*} [
 --|    [TopologicalSpace M] [ChartedSpace H M] (V W : (x : M) → TangentSpace I x)
 --|    (x₀ : M) : TangentSpace I x₀
 --|   The Lie bracket of two vector fields in a manifold.
-declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {H : Type*} [TopologicalSpace H]
+declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {H : Type*}
+    [TopologicalSpace H]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] (I : ModelWithCorners 𝕜 E H)
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
     (V W : Π x : M, TangentSpace I x) (x : M) :

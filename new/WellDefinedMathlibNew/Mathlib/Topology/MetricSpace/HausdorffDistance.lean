@@ -33,13 +33,13 @@ open WellDefined
 --|   The minimal distance of a point to a set
 -- `toReal` of `infEDist x ∅ = ⊤` is the junk `0` (`infDist_empty`), undocumented: the
 -- distance to the empty set is `∞`.
-declare_well_defined {α : Type*} [PseudoMetricSpace α] (x : α) (s : Set α) :
+declare_well_defined trusted {α : Type*} [PseudoMetricSpace α] (x : α) (s : Set α) :
   Metric.infDist x s if s.Nonempty
 
 --| def Metric.infNndist.{u} {α : Type u} [PseudoMetricSpace α] (x : α) (s : Set α) : NNReal
 --|   The minimal distance of a point to a set as a `ℝ≥0`
 -- `toNNReal` of `infEDist x ∅ = ⊤` is the junk `0` (undocumented), as `infDist`.
-declare_well_defined {α : Type*} [PseudoMetricSpace α] (x : α) (s : Set α) :
+declare_well_defined trusted {α : Type*} [PseudoMetricSpace α] (x : α) (s : Set α) :
   Metric.infNndist x s if s.Nonempty
 
 --| def Metric.hausdorffDist.{u} {α : Type u} [PseudoMetricSpace α] (s t : Set α) : ℝ

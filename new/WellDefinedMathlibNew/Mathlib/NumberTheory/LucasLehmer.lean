@@ -44,7 +44,7 @@ declare_well_defined (p : ℕ) : LucasLehmer.lucasLehmerResidue p if 1 < p
 --| def LucasLehmer.q (p : ℕ) : ℕ+
 --|   `q` is defined as the minimum factor of `mersenne p`, bundled as an `ℕ+`.
 -- `Nat.minFac (mersenne p)`, junk as `Nat.minFac 1 = 1` exactly when `p = 1`.
-declare_well_defined (p : ℕ) : LucasLehmer.q p if p ≠ 1
+declare_well_defined trusted (p : ℕ) : LucasLehmer.q p if p ≠ 1
 
 --| def LucasLehmer.X (q : ℕ) : Type
 --|   We construct the ring `X q` as ℤ/qℤ + √3 ℤ/qℤ.

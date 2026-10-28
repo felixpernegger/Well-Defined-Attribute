@@ -24,7 +24,7 @@ open WellDefined
 -- `sInf` in `ℕ` of the sizes of finite dominating sets: `Fintype α` is not an argument,
 -- so the junk `0` for infinite graphs without a finite dominating set. (`0` without vertices
 -- is honest: `∅` dominates.) Holds for every finite graph (`Finset.univ`).
-declare_well_defined {α : Type*} (G : SimpleGraph α) :
+declare_well_defined trusted {α : Type*} (G : SimpleGraph α) :
   G.dominationNumber if ∃ D : Finset α, G.IsDominating (D : Set α)
 
 --| def SimpleGraph.computable_dom_num.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α]
@@ -41,7 +41,7 @@ declare_well_defined {α : Type*} (G : SimpleGraph α) :
 --|   The total domination number of `G`.
 -- `sInf` in `ℕ`: junk `0` if there is no finite total dominating set (for finite graphs:
 -- if some vertex is isolated).
-declare_well_defined {α : Type*} (G : SimpleGraph α) :
+declare_well_defined trusted {α : Type*} (G : SimpleGraph α) :
   G.totalDominationNumber if ∃ D : Finset α, G.IsTotalDominating (D : Set α)
 
 --| def SimpleGraph.IsConnectedDominating.{u_1} {α : Type u_1} (G : SimpleGraph α)
@@ -53,7 +53,7 @@ declare_well_defined {α : Type*} (G : SimpleGraph α) :
 --|   The connected domination number of `G`.
 -- `sInf` in `ℕ`: junk `0` if there is no finite connected dominating set (for finite
 -- graphs: if `G` is not connected, including the graph without vertices).
-declare_well_defined {α : Type*} (G : SimpleGraph α) :
+declare_well_defined trusted {α : Type*} (G : SimpleGraph α) :
   G.connectedDominationNumber if ∃ D : Finset α, G.IsConnectedDominating (D : Set α)
 
 --| def SimpleGraph.IsIndepDominating.{u_1} {α : Type u_1} (G : SimpleGraph α) (D : Set α) :
@@ -63,7 +63,7 @@ declare_well_defined {α : Type*} (G : SimpleGraph α) :
 --| def SimpleGraph.indepDominationNumber.{u_1} {α : Type u_1} (G : SimpleGraph α) : ℕ
 -- `sInf` in `ℕ`: junk `0` if there is no finite independent dominating set. Holds for
 -- every finite graph (a maximal independent set dominates).
-declare_well_defined {α : Type*} (G : SimpleGraph α) :
+declare_well_defined trusted {α : Type*} (G : SimpleGraph α) :
   G.indepDominationNumber if ∃ D : Finset α, G.IsIndepDominating (D : Set α)
 
 --| def SimpleGraph.IsEdgeCover.{u_1} {α : Type u_1} (G : SimpleGraph α) (M : Set (Sym2 α)) :
@@ -75,7 +75,7 @@ declare_well_defined {α : Type*} (G : SimpleGraph α) :
 --|   The minimum edge cover number of `G`.
 -- `sInf` in `ℕ`: junk `0` if there is no finite edge cover (for finite graphs: if some
 -- vertex is isolated).
-declare_well_defined {α : Type*} (G : SimpleGraph α) :
+declare_well_defined trusted {α : Type*} (G : SimpleGraph α) :
   G.edgeCoverNumber if ∃ M : Finset (Sym2 α), G.IsEdgeCover (M : Set (Sym2 α))
 
 --| def SimpleGraph.edgesAdjacent.{u_1} {α : Type u_1} (e e' : Sym2 α) : Prop
@@ -88,7 +88,7 @@ declare_well_defined {α : Type*} (G : SimpleGraph α) :
 --| def SimpleGraph.edgeDominationNumber.{u_1} {α : Type u_1} (G : SimpleGraph α) : ℕ
 -- `sInf` in `ℕ`: junk `0` if there is no finite edge dominating set. Holds for every
 -- finite graph (the edge set dominates).
-declare_well_defined {α : Type*} (G : SimpleGraph α) :
+declare_well_defined trusted {α : Type*} (G : SimpleGraph α) :
   G.edgeDominationNumber if ∃ M : Finset (Sym2 α), G.IsEdgeDominating (M : Set (Sym2 α))
 
 /-! ## Tags of operations not declared in this module -/

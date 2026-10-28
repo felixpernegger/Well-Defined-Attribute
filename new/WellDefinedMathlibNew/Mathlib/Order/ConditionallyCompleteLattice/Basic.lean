@@ -89,8 +89,10 @@ declare_well_defined {α : Type*} [ConditionallyCompleteLinearOrderBot α] (s : 
   sInf s if [s.Nonempty, BddBelow s]
 
 -- Indexed suprema and infima, as `sSup` and `sInf`.
-declare_well_defined {α : Type*} {ι : Sort*} [ConditionallyCompleteLinearOrderBot α] (f : ι → α) :
+declare_well_defined trusted {α : Type*} {ι : Sort*} [ConditionallyCompleteLinearOrderBot α]
+    (f : ι → α) :
   iSup f if [Nonempty ι, BddAbove (Set.range f)]
 
-declare_well_defined {α : Type*} {ι : Sort*} [ConditionallyCompleteLinearOrderBot α] (f : ι → α) :
+declare_well_defined trusted {α : Type*} {ι : Sort*} [ConditionallyCompleteLinearOrderBot α]
+    (f : ι → α) :
   iInf f if [Nonempty ι, BddBelow (Set.range f)]

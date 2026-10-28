@@ -29,7 +29,8 @@ open WellDefined
 --|   b a, f x ∂μ`. If `a ≤ b`, then it equals `∫ x in Ioc a b, f x ∂μ`, otherwise it equals `-∫ x
 --|   in Ioc b a, f x ∂μ`.
 -- As the Bochner integral: `0` if `f` is not integrable or `E` is not complete.
-declare_well_defined {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : ℝ → E) (a b : ℝ)
+declare_well_defined trusted {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : ℝ → E)
+    (a b : ℝ)
     (μ : MeasureTheory.Measure ℝ) :
   intervalIntegral f a b μ if [CompleteSpace E, IntervalIntegrable f μ a b]
 

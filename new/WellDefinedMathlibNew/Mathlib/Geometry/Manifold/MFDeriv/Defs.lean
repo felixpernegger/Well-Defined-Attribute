@@ -154,7 +154,8 @@ open WellDefined
 --|   space at `f x`.
 -- Questionable: only the undocumented non-differentiable junk `0`
 -- (`mfderivWithin_zero_of_not_mdifferentiableWithinAt`); no `UniqueMDiffWithinAt I s x`.
-declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
+declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
+    [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H) {M : Type*}
     [TopologicalSpace M] [ChartedSpace H M] {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace 𝕜 E'] {H' : Type*} [TopologicalSpace H'] (I' : ModelWithCorners 𝕜 E' H')
@@ -173,7 +174,8 @@ declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [
 --|   `mfderiv I I' f x`, given a function `f` between two manifolds, is the derivative of `f` at
 --|   `x`, as a continuous linear map from the tangent space at `x` to the tangent space at `f x`.
 -- `0` if `f` is not differentiable at `x` (`mfderiv_zero_of_not_mdifferentiableAt`).
-declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
+declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
+    [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H) {M : Type*}
     [TopologicalSpace M] [ChartedSpace H M] {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace 𝕜 E'] {H' : Type*} [TopologicalSpace H'] (I' : ModelWithCorners 𝕜 E' H')

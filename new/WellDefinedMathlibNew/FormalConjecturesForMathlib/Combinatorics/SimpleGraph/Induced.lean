@@ -20,7 +20,7 @@ open WellDefined
 --|   `largestInducedForestSize G` is the size of a largest induced forest of `G`.
 -- `sSup` in `ℕ`: `0` if there are induced forests of every size. The `Fintype α` of the
 -- section is not a parameter (unused), so `α` may be infinite. As `cliqueNum`.
-declare_well_defined {α : Type*} (G : SimpleGraph α) :
+declare_well_defined trusted {α : Type*} (G : SimpleGraph α) :
   G.largestInducedForestSize if BddAbove {n | ∃ s : Finset α, (G.induce s).IsAcyclic ∧ s.card = n}
 
 --| def SimpleGraph.largestInducedBipartiteSubgraphSize.{u_1} {α : Type u_1}
@@ -29,7 +29,7 @@ declare_well_defined {α : Type*} (G : SimpleGraph α) :
 --|   `G`.
 -- `sSup` in `ℕ`: `0` if there are induced bipartite subgraphs of every size; `α` may be
 -- infinite (no `Fintype` parameter). As `cliqueNum`.
-declare_well_defined {α : Type*} (G : SimpleGraph α) :
+declare_well_defined trusted {α : Type*} (G : SimpleGraph α) :
   G.largestInducedBipartiteSubgraphSize if
     BddAbove {n | ∃ s : Finset α, (G.induce s).IsBipartite ∧ s.card = n}
 

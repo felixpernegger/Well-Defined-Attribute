@@ -24,7 +24,7 @@ open WellDefined
 --|   which sends `x : E` to the smallest `r : ℝ` such that `x` is in `s` scaled by `r`.
 -- `sInf` in `ℝ` of the empty set (`Real.sInf_empty`) is the junk `0` if `x` lies in no
 -- `r • s` with `r > 0` (honest value `∞`), e.g. `gauge_of_subset_zero`. Undocumented.
-declare_well_defined {E : Type*} [AddCommGroup E] [Module ℝ E] (s : Set E) (x : E) :
+declare_well_defined trusted {E : Type*} [AddCommGroup E] [Module ℝ E] (s : Set E) (x : E) :
   gauge s x if ∃ r : ℝ, 0 < r ∧ r⁻¹ • x ∈ s
 
 --| def gaugeSeminorm.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [AddCommGroup E] [Module ℝ E]

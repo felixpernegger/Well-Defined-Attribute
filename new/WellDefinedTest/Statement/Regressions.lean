@@ -10,6 +10,8 @@ open WellDefined Lean
 
 -- Untagged definitions are tested on purpose (the linter has its own tests in `Linter.lean`).
 set_option linter.wellDefined.untagged false
+-- Patterns of these tests are not always proven (the check has its own tests).
+set_option linter.wellDefined.trusted false
 
 declare_well_defined (a b : Nat) : a / b if [b ≠ 0]
 
@@ -42,7 +44,7 @@ info: attrUniverse x is well defined if
 
 /-! ## Deeply nested conditions and cycles are errors, not silently unchecked -/
 
--- (Declared with the trusted `declare_well_defined`: the tag would reject the condition of `p8`,
+-- (Declared with `declare_well_defined trusted`: the check would reject the condition of `p8`,
 -- whose well-definedness needs `False`.)
 def p9 (n : Nat) : Nat := n
 def p8 (n : Nat) : Nat := n
@@ -54,16 +56,16 @@ def p3 (n : Nat) : Nat := n
 def p2 (n : Nat) : Nat := n
 def p1 (n : Nat) : Nat := n
 def p0 (n : Nat) : Nat := n
-declare_well_defined (n : Nat) : p9 n if False
-declare_well_defined (n : Nat) : p8 n if p9 n = n
-declare_well_defined (n : Nat) : p7 n if p8 n = n
-declare_well_defined (n : Nat) : p6 n if p7 n = n
-declare_well_defined (n : Nat) : p5 n if p6 n = n
-declare_well_defined (n : Nat) : p4 n if p5 n = n
-declare_well_defined (n : Nat) : p3 n if p4 n = n
-declare_well_defined (n : Nat) : p2 n if p3 n = n
-declare_well_defined (n : Nat) : p1 n if p2 n = n
-declare_well_defined (n : Nat) : p0 n if p1 n = n
+declare_well_defined trusted (n : Nat) : p9 n if False
+declare_well_defined trusted (n : Nat) : p8 n if p9 n = n
+declare_well_defined trusted (n : Nat) : p7 n if p8 n = n
+declare_well_defined trusted (n : Nat) : p6 n if p7 n = n
+declare_well_defined trusted (n : Nat) : p5 n if p6 n = n
+declare_well_defined trusted (n : Nat) : p4 n if p5 n = n
+declare_well_defined trusted (n : Nat) : p3 n if p4 n = n
+declare_well_defined trusted (n : Nat) : p2 n if p3 n = n
+declare_well_defined trusted (n : Nat) : p1 n if p2 n = n
+declare_well_defined trusted (n : Nat) : p0 n if p1 n = n
 
 -- The tag checks that the conditions are well defined.
 /--
@@ -101,7 +103,7 @@ info: usesP4 n is well defined if
 
 opaque cyc (n : Nat) : Nat
 
-declare_well_defined (n : Nat) : cyc n if cyc n = 0
+declare_well_defined trusted (n : Nat) : cyc n if cyc n = 0
 
 theorem usesCyc : cyc 0 = cyc 0 := rfl
 
@@ -147,7 +149,7 @@ info: False : Prop
 /-! ## Mutual recursion: a partner without conditions is not silently trusted -/
 
 /--
-error: the value of 'fa' uses 'gb' of the same mutual block, which has no well-definedness conditions yet; declare them first with `declare_well_defined`, then tag 'fa' with `attribute [well_defined …] fa`
+error: the value of 'fa' uses 'gb' of the same mutual block, which has no well-definedness conditions yet; declare them first with `declare_well_defined trusted`, then tag 'fa' with `attribute [well_defined …] fa`
 ---
 error: could not prove that 'gb' is well defined assuming its conditions, unsolved obligations:
 a✝ n : Nat
@@ -533,7 +535,8 @@ section
 /-- A consumer like `Filter.Eventually`, whose condition uses itself. -/
 def AllOf (s : List Nat) (p : Nat → Prop) : Prop := ∀ x ∈ s, p x
 
-declare_well_defined (s : List Nat) (p : Nat → Prop) : AllOf s p if [AllOf s fun x => DefinedAt (p x)]
+declare_well_defined trusted (s : List Nat) (p : Nat → Prop) : AllOf s p if
+    [AllOf s fun x => DefinedAt (p x)]
 
 theorem allOfDiv : AllOf [1, 2] fun x => 2 / x ≤ 2 := fun x _ => Nat.div_le_self 2 x
 

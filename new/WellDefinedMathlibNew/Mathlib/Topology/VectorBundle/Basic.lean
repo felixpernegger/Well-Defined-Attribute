@@ -68,7 +68,7 @@ declare_well_defined {R B F : Type*} {E : B → Type*} [Semiring R] [Topological
 --|    (e : Bundle.Trivialization F Bundle.TotalSpace.proj)
 --|    [Bundle.Trivialization.IsLinear R e] (b : B) : F →ₗ[R] E b
 --|   A fiberwise linear inverse to `e`.
-declare_well_defined {R B F : Type*} {E : B → Type*} [Semiring R] [TopologicalSpace F]
+declare_well_defined trusted {R B F : Type*} {E : B → Type*} [Semiring R] [TopologicalSpace F]
     [TopologicalSpace B] [TopologicalSpace (Bundle.TotalSpace F E)] [AddCommMonoid F]
     [Module R F] [∀ x, AddCommMonoid (E x)] [∀ x, Module R (E x)]
     (e : Bundle.Trivialization F (Bundle.TotalSpace.proj : Bundle.TotalSpace F E → B))
@@ -83,7 +83,7 @@ declare_well_defined {R B F : Type*} {E : B → Type*} [Semiring R] [Topological
 --|    [Bundle.Trivialization.IsLinear R e] (b : B) : E b →ₗ[R] F
 --|   A fiberwise linear map equal to `e` on `e.baseSet`.
 -- Not named by a junk hit; same "junk values outside the base set" pattern as `symmₗ`.
-declare_well_defined {R B F : Type*} {E : B → Type*} [Semiring R] [TopologicalSpace F]
+declare_well_defined trusted {R B F : Type*} {E : B → Type*} [Semiring R] [TopologicalSpace F]
     [TopologicalSpace B] [TopologicalSpace (Bundle.TotalSpace F E)] [AddCommMonoid F]
     [Module R F] [∀ x, AddCommMonoid (E x)] [∀ x, Module R (E x)]
     (e : Bundle.Trivialization F (Bundle.TotalSpace.proj : Bundle.TotalSpace F E → B))

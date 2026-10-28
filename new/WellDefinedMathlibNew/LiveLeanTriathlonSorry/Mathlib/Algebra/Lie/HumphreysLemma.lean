@@ -25,7 +25,7 @@ open WellDefined
 --|    (s : Module.End K V) (hs : s.IsSemisimple) :
 --|    Module.Basis ((i : K) × Fin (Module.finrank K ↥(s.eigenspace i))) K V
 -- port: `for body` + `well_defined_iff` in the old design; here the simplified conditions are trusted.
-declare_well_defined {K : Type*} [Field K] [IsAlgClosed K] {V : Type*} [AddCommGroup V]
+declare_well_defined trusted {K : Type*} [Field K] [IsAlgClosed K] {V : Type*} [AddCommGroup V]
     [Module K V] [FiniteDimensional K V] (s : Module.End K V) (hs : s.IsSemisimple) :
   HumphreysLemma.eigenbasis s hs if []
 

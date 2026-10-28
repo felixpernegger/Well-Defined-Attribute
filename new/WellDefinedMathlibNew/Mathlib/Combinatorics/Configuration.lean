@@ -74,7 +74,7 @@ declare_well_defined {L : Type*} (P : Type*) [Membership P L] (l : L) :
 --|   The order of a projective plane is one less than the number of lines through an arbitrary
 --|   point. Equivalently, it is one less than the number of points on an arbitrary line.
 -- `lineCount - 1` at a chosen point: the `Nat.card` junk `0 - 1 = 0` for infinite planes.
-declare_well_defined (P L : Type*) [Membership P L] [Configuration.ProjectivePlane P L] :
+declare_well_defined trusted (P L : Type*) [Membership P L] [Configuration.ProjectivePlane P L] :
   Configuration.ProjectivePlane.order P L if Finite L
 
 --| instance Configuration.ofField.instMembershipProjectivizationForallFinOfNatNat.{u_3}

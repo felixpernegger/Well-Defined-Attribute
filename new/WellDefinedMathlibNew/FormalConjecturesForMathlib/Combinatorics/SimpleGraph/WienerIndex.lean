@@ -16,7 +16,7 @@ open WellDefined
 --| def SimpleGraph.wienerIndex.{u_1} {α : Type u_1} [Fintype α] (G : SimpleGraph α) : ℕ
 --|   The Wiener index of `G`, which is the sum of distances between all pairs of vertices.
 -- Sums `SimpleGraph.dist`, which is the junk `0` for unreachable pairs.
-declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) :
+declare_well_defined trusted {α : Type*} [Fintype α] (G : SimpleGraph α) :
   SimpleGraph.wienerIndex G if G.Preconnected
 
 --| def SimpleGraph.computable_wiener.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α]
@@ -24,7 +24,7 @@ declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) :
 --|   Computable Wiener index: half the sum of all ordered pairwise distances.
 -- Sums `computable_dist` (`= SimpleGraph.dist`), which is the junk `0` for unreachable
 -- pairs.
-declare_well_defined {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph α)
+declare_well_defined trusted {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph α)
     [DecidableRel G.Adj] :
   SimpleGraph.computable_wiener G if G.Preconnected
 

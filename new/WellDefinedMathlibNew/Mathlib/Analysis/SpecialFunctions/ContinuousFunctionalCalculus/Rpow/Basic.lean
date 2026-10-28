@@ -41,7 +41,7 @@ open WellDefined
 --|   Real powers of operators, based on the non-unital continuous functional calculus.
 -- Questionable: `cfcₙ` junk `0` unless `0 ≤ a`; the module documents
 -- `nnrpow a 0 = 0` (`cfcₙ` of a function with `f 0 = 1 ≠ 0`), where `a ^ 0` should be `1`.
-declare_well_defined {A : Type*} [PartialOrder A] [NonUnitalRing A] [TopologicalSpace A]
+declare_well_defined trusted {A : Type*} [PartialOrder A] [NonUnitalRing A] [TopologicalSpace A]
     [StarRing A] [Module ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A] [StarOrderedRing A]
     [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NonnegSpectrumClass ℝ A]
     (a : A) (y : NNReal) :
@@ -59,7 +59,7 @@ declare_well_defined {A : Type*} [PartialOrder A] [NonUnitalRing A] [Topological
 --|    [NonnegSpectrumClass ℝ A] (a : A) : A
 --|   Square roots of operators, based on the non-unital continuous functional calculus.
 -- `cfcₙ NNReal.sqrt a`: junk `0` unless `0 ≤ a` (`sqrt_of_not_nonneg`), as `Real.sqrt`.
-declare_well_defined {A : Type*} [PartialOrder A] [NonUnitalRing A] [TopologicalSpace A]
+declare_well_defined trusted {A : Type*} [PartialOrder A] [NonUnitalRing A] [TopologicalSpace A]
     [StarRing A] [Module ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A] [StarOrderedRing A]
     [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NonnegSpectrumClass ℝ A]
     (a : A) :
@@ -73,7 +73,7 @@ declare_well_defined {A : Type*} [PartialOrder A] [NonUnitalRing A] [Topological
 -- Questionable: `cfc` of `x ↦ x ^ y` on `ℝ≥0`: the `cfc` junk `0` unless `0 ≤ a`; for `y < 0`
 -- the function is discontinuous at `0` (`0 ^ y = 0`), so `a` must be invertible (if `0` is an
 -- isolated point of the spectrum the value is a pseudo-inverse power, not `a ^ y`).
-declare_well_defined {A : Type*} [PartialOrder A] [Ring A] [StarRing A] [TopologicalSpace A]
+declare_well_defined trusted {A : Type*} [PartialOrder A] [Ring A] [StarRing A] [TopologicalSpace A]
     [StarOrderedRing A] [Algebra ℝ A] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
     [NonnegSpectrumClass ℝ A] (a : A) (y : ℝ) :
   CFC.rpow a y if [0 ≤ a, y < 0 → IsUnit a]

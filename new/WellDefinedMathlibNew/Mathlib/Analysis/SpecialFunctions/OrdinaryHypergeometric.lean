@@ -25,7 +25,7 @@ open WellDefined
 --|    𝕂
 --|   The coefficients in the ordinary hypergeometric sum.
 -- `(n !)⁻¹` and `((c)ₙ)⁻¹` are junk when they vanish (`c ∈ {0, -1, …, -(n - 1)}`).
-declare_well_defined {𝕂 : Type*} [Field 𝕂] (a b c : 𝕂) (n : ℕ) :
+declare_well_defined trusted {𝕂 : Type*} [Field 𝕂] (a b c : 𝕂) (n : ℕ) :
     ordinaryHypergeometricCoefficient a b c n if [CharZero 𝕂, ∀ k < n, c ≠ -(k : 𝕂)]
 
 --| def ordinaryHypergeometricSeries.{u_1, u_2} {𝕂 : Type u_1} (𝔸 : Type u_2) [Field 𝕂]
@@ -49,7 +49,7 @@ declare_well_defined {𝕂 : Type*} (𝔸 : Type*) [Field 𝕂] [Ring 𝔸] [Alg
 -- "Inside the radius of convergence" is read as summability of the series (it is summed with
 -- `tsum`, in a general topological algebra); the pole condition excludes every `c ∈ -ℕ`, even
 -- when `a` or `b` terminates the series earlier.
-declare_well_defined {𝕂 𝔸 : Type*} [Field 𝕂] [Ring 𝔸] [Algebra 𝕂 𝔸] [TopologicalSpace 𝔸]
+declare_well_defined trusted {𝕂 𝔸 : Type*} [Field 𝕂] [Ring 𝔸] [Algebra 𝕂 𝔸] [TopologicalSpace 𝔸]
     [IsTopologicalRing 𝔸] (a b c : 𝕂) (x : 𝔸) :
     ordinaryHypergeometric a b c x if
       [∀ n : ℕ, c ≠ -(n : 𝕂),

@@ -369,7 +369,7 @@ declare_well_defined {α : Type _} (l : List α) (start stop : Nat) :
 --|   * `["tea"].dropLast = []`
 --|   * `["tea", "coffee", "juice"].dropLast = ["tea", "coffee"]`
 -- Questionable: on `[]` this documentedly returns `[]`.
-declare_well_defined {α : Type _} (l : List α) : l.dropLast if l ≠ []
+declare_well_defined trusted {α : Type _} (l : List α) : l.dropLast if l ≠ []
 
 --| def List.Subset.{u} {α : Type u} (l₁ l₂ : List α) : Prop
 --|   `l₁ ⊆ l₂` means that every element of `l₁` is also an element of `l₂`, ignoring multiplicity.
@@ -568,7 +568,7 @@ declare_well_defined {α : Type _} (f : α → α) (l : List α) : l.modifyHead 
 --|   * `[1, 2, 3].modify 2 (· * 10) = [1, 2, 30]`
 --|   * `[1, 2, 3].modify 3 (· * 10) = [1, 2, 3]`
 -- Questionable: an out-of-bounds index documentedly leaves the list unchanged.
-declare_well_defined {α : Type _} (l : List α) (i : Nat) (f : α → α) :
+declare_well_defined trusted {α : Type _} (l : List α) (i : Nat) (f : α → α) :
     l.modify i f if i < l.length
 
 --| def List.insert.{u} {α : Type u} [BEq α] (a : α) (l : List α) : List α
@@ -699,7 +699,7 @@ declare_well_defined {α : Type _} (p : α → Bool) (l : List α) : l.findIdx p
 --|   * `["carrot", "potato", "broccoli"].idxOf "tomato" = 3`
 --|   * `["carrot", "potato", "broccoli"].idxOf "anything else" = 3`
 -- `l.length` if `a` does not occur.
-declare_well_defined {α : Type _} [BEq α] (a : α) (l : List α) : l.idxOf a if
+declare_well_defined trusted {α : Type _} [BEq α] (a : α) (l : List α) : l.idxOf a if
     l.contains a
 
 --| def List.findIdx?.{u} {α : Type u} (p : α → Bool) (l : List α) : Option Nat

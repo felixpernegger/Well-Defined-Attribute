@@ -31,7 +31,8 @@ open WellDefined
 --|   Definition for $\oint_{|z-c|=R} f(z)\,dz$
 -- An interval integral: junk `0` if `f` is not circle integrable (`integral_undef`,
 -- `integral_sub_zpow_of_undef`) or `E` is not complete, as `Real.circleAverage`.
-declare_well_defined {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℂ → E) (c : ℂ)
+declare_well_defined trusted {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℂ → E)
+    (c : ℂ)
     (R : ℝ) :
   circleIntegral f c R if [CompleteSpace E, CircleIntegrable f c R]
 
@@ -45,7 +46,8 @@ declare_well_defined {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (f :
 --|   to the Cauchy integral for `f`.
 -- Its coefficients are circle integrals of `(z - c)⁻¹ ^ (n + 1) • f z`, junk `0` as for
 -- `circleIntegral` (for `R ≠ 0` they are circle integrable iff `f` is).
-declare_well_defined {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℂ → E) (c : ℂ)
+declare_well_defined trusted {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℂ → E)
+    (c : ℂ)
     (R : ℝ) :
   cauchyPowerSeries f c R if [CompleteSpace E, CircleIntegrable f c R]
 

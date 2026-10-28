@@ -19,7 +19,7 @@ open WellDefined
 --|   random variable with success probability `p`.
 -- The entropy of a Bernoulli variable with success probability `p`; outside `[0, 1]` the
 -- value only comes from `log x = log |x|` (module docstring).
-declare_well_defined (p : ℝ) : Real.binEntropy p if [0 ≤ p, p ≤ 1]
+declare_well_defined trusted (p : ℝ) : Real.binEntropy p if [0 ≤ p, p ≤ 1]
 
 --| def Real.qaryEntropy (q : ℕ) (p : ℝ) : ℝ
 --|   Shannon q-ary Entropy function (measured in Nats, i.e., using natural logs).
@@ -33,6 +33,6 @@ declare_well_defined (p : ℝ) : Real.binEntropy p if [0 ≤ p, p ≤ 1]
 -- Questionable: "the usual domain of definition is `p ∈ [0,1]`" (docstring); `2 ≤ q`
 -- is added: there are no outcomes besides `1` for `q ≤ 1` (`log (q - 1 : ℤ)` is the junk `log 0`
 -- or `log (-1)`). Only `q = 1, p = 0` is honest among the excluded cases.
-declare_well_defined (q : ℕ) (p : ℝ) : Real.qaryEntropy q p if [0 ≤ p, p ≤ 1, 2 ≤ q]
+declare_well_defined trusted (q : ℕ) (p : ℝ) : Real.qaryEntropy q p if [0 ≤ p, p ≤ 1, 2 ≤ q]
 
 /-! ## Tags of operations not declared in this module -/

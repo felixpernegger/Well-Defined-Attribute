@@ -287,7 +287,8 @@ declare_well_defined {α β : Type*} [MeasurableSpace α] [Zero β] (f : Measure
 --|   `{i k | k ≤ n ∧ i k ≤ f a}`, see `approx_apply` and `iSup_approx_apply` for details.
 -- A supremum of `restrict (const α (i k)) {a | i k ≤ f a}`: the `restrict` junk `0` when these
 -- sets are not measurable (`approx_apply` needs `Measurable f`).
-declare_well_defined {α β : Type*} [MeasurableSpace α] [SemilatticeSup β] [OrderBot β] [Zero β]
+declare_well_defined trusted {α β : Type*} [MeasurableSpace α] [SemilatticeSup β] [OrderBot β]
+    [Zero β]
     (i : ℕ → β) (f : α → β) (n : ℕ) :
   MeasureTheory.SimpleFunc.approx i f n if ∀ k < n, MeasurableSet {a | i k ≤ f a}
 
@@ -302,7 +303,7 @@ declare_well_defined {α β : Type*} [MeasurableSpace α] [SemilatticeSup β] [O
 -- "Approximate a function `α → ℝ≥0∞` by a sequence of simple functions": the `restrict` junk
 -- `0` on the non-measurable sets `{a | q ≤ f a}` makes it no approximation (`iSup_eapprox_apply`
 -- needs `Measurable f`; the sets for rational `q` generate the Borel sets, so this is exact).
-declare_well_defined {α : Type*} [MeasurableSpace α] (f : α → ENNReal) (n : ℕ) :
+declare_well_defined trusted {α : Type*} [MeasurableSpace α] (f : α → ENNReal) (n : ℕ) :
   MeasureTheory.SimpleFunc.eapprox f n if Measurable f
 
 --| def MeasureTheory.SimpleFunc.eapproxDiff.{u_1} {α : Type u_1} [MeasurableSpace α]
@@ -311,7 +312,7 @@ declare_well_defined {α : Type*} [MeasurableSpace α] (f : α → ENNReal) (n :
 --|   `ℝ≥0`.
 -- The increments of `eapprox f`, which only approximates `f` for measurable `f`
 -- (`tsum_eapproxDiff` needs `Measurable f`); see `eapprox`.
-declare_well_defined {α : Type*} [MeasurableSpace α] (f : α → ENNReal) (n : ℕ) :
+declare_well_defined trusted {α : Type*} [MeasurableSpace α] (f : α → ENNReal) (n : ℕ) :
   MeasureTheory.SimpleFunc.eapproxDiff f n if Measurable f
 
 --| def MeasureTheory.SimpleFunc.lintegral.{u_1} {α : Type u_1} {_m : MeasurableSpace α}

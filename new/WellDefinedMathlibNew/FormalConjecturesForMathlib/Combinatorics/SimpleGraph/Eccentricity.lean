@@ -27,7 +27,7 @@ open WellDefined
 -- eccentricities. Undocumented: `(G.eccent v).toNat` is the `ENat.toNat` junk `0` for the
 -- infinite eccentricities of a disconnected graph. `G.Connected` (which includes `Nonempty α`)
 -- is exact.
-declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) :
+declare_well_defined trusted {α : Type*} [Fintype α] (G : SimpleGraph α) :
   G.averageEccentricity if G.Connected
 
 --| def SimpleGraph.computable_ediam.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α]
@@ -36,7 +36,7 @@ declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) :
 --|   (`computable_dist`) over all ordered pairs of vertices.
 -- `computable_dist` (= `G.dist`) is `0` for unreachable pairs, so a disconnected graph gets a
 -- finite value instead of the diameter `⊤`; exact for finite graphs.
-declare_well_defined {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph α)
+declare_well_defined trusted {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph α)
     [DecidableRel G.Adj] :
   G.computable_ediam if G.Preconnected
 
@@ -46,7 +46,7 @@ declare_well_defined {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph
 --|   BFS distance (`computable_dist`) from `u` to any vertex.
 -- As `computable_ediam`: unreachable vertices contribute the junk `0` instead of making the
 -- eccentricity `⊤`. Exact (`u` reaches every vertex iff `G` is preconnected).
-declare_well_defined {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph α)
+declare_well_defined trusted {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph α)
     [DecidableRel G.Adj] (u : α) :
   G.computable_eccent u if G.Preconnected
 

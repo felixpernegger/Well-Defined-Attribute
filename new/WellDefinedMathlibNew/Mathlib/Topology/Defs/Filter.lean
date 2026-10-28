@@ -109,7 +109,8 @@ declare_well_defined {X : Type*} [TopologicalSpace X] [Nonempty X] (f : Filter X
 --|   If `f` is a filter in `α` and `g : α → X` is a function, then `Filter.limUnder f g` is a limit
 --|   of `g` at `f`, if it exists.
 -- `Classical.epsilon` if `g` has no limit along `f`; every point is a limit along `⊥`.
-declare_well_defined {X : Type*} [TopologicalSpace X] {α : Type*} [Nonempty X] (f : Filter α)
+declare_well_defined trusted {X : Type*} [TopologicalSpace X] {α : Type*} [Nonempty X]
+    (f : Filter α)
     (g : α → X) :
   Filter.limUnder f g if [∀ᶠ x in f, DefinedAt (g x), f.NeBot, ∃ x, Filter.Tendsto g f (nhds x)]
 

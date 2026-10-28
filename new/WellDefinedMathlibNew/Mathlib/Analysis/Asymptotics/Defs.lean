@@ -28,7 +28,7 @@ open WellDefined
 --|   issues that are avoided by this definition. Probably you want to use `IsBigO` instead of this
 --|   relation.
 -- Only depends on `f` and `g` eventually along `l` (`IsBigO.congr'` and friends).
-declare_well_defined {α E F : Type*} [Norm E] [Norm F] (c : ℝ) (l : Filter α) (f : α → E)
+declare_well_defined trusted {α E F : Type*} [Norm E] [Norm F] (c : ℝ) (l : Filter α) (f : α → E)
     (g : α → F) :
   Asymptotics.IsBigOWith c l f g if [∀ᶠ x in l, DefinedAt (f x), ∀ᶠ x in l, DefinedAt (g x)]
 
@@ -39,7 +39,7 @@ declare_well_defined {α E F : Type*} [Norm E] [Norm F] (c : ℝ) (l : Filter α
 --|   `‖g‖`. In other words, `‖f‖ / ‖g‖` is eventually bounded, modulo division by zero issues that
 --|   are avoided by this definition.
 -- Only depends on `f` and `g` eventually along `l` (`IsBigO.congr'` and friends).
-declare_well_defined {α E F : Type*} [Norm E] [Norm F] (l : Filter α) (f : α → E)
+declare_well_defined trusted {α E F : Type*} [Norm E] [Norm F] (l : Filter α) (f : α → E)
     (g : α → F) :
   Asymptotics.IsBigO l f g if [∀ᶠ x in l, DefinedAt (f x), ∀ᶠ x in l, DefinedAt (g x)]
 
@@ -59,7 +59,7 @@ declare_well_defined {α E F : Type*} [Norm E] [Norm F] (l : Filter α) (f : α 
 --|   constant multiple of `‖g‖`. In other words, `‖f‖ / ‖g‖` tends to `0` along `l`, modulo
 --|   division by zero issues that are avoided by this definition.
 -- Only depends on `f` and `g` eventually along `l` (`IsBigO.congr'` and friends).
-declare_well_defined {α E F : Type*} [Norm E] [Norm F] (l : Filter α) (f : α → E)
+declare_well_defined trusted {α E F : Type*} [Norm E] [Norm F] (l : Filter α) (f : α → E)
     (g : α → F) :
   Asymptotics.IsLittleO l f g if [∀ᶠ x in l, DefinedAt (f x), ∀ᶠ x in l, DefinedAt (g x)]
 

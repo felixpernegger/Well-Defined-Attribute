@@ -20,7 +20,7 @@ open WellDefined
 -- `sSup` in `ℕ`: junk `0` if induced trees of unbounded size exist, which needs infinitely
 -- many vertices (`Fintype α` is not part of the signature). `Finite α` is a sufficient
 -- condition. (Without vertices the set is empty and `0` is honest.)
-declare_well_defined {α : Type*} (G : SimpleGraph α) :
+declare_well_defined trusted {α : Type*} (G : SimpleGraph α) :
   SimpleGraph.largestInducedTreeSize G if Finite α
 
 /-! ## Tags of operations not declared in this module -/

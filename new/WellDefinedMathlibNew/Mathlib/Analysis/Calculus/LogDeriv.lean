@@ -22,7 +22,7 @@ open WellDefined
 --|   `x` if `f` is not DifferentiableAt `x`.
 -- Questionable: the docstring documents `0` where `f` is not differentiable (the `deriv` junk);
 -- also `deriv f x / 0 = 0` where `f x = 0` (undocumented).
-declare_well_defined {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜']
+declare_well_defined trusted {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜']
     [NormedAlgebra 𝕜 𝕜'] (f : 𝕜 → 𝕜') (x : 𝕜) :
   logDeriv f x if [DifferentiableAt 𝕜 f x, f x ≠ 0]
 

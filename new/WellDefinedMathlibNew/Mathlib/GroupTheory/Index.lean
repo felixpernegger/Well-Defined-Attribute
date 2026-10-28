@@ -26,7 +26,7 @@ open WellDefined
 --|   [Wikidata Q1464168](https://www.wikidata.org/wiki/Q1464168)
 -- Questionable: the docstring documents `0` for infinite index, the `Nat.card`
 -- convention.
-declare_well_defined {G : Type*} [Group G] (H : Subgroup G) :
+declare_well_defined trusted {G : Type*} [Group G] (H : Subgroup G) :
   Subgroup.index H if H.FiniteIndex
 
 --| def AddSubgroup.index.{u_1} {G : Type u_1} [AddGroup G] (H : AddSubgroup G) : ℕ
@@ -35,7 +35,7 @@ declare_well_defined {G : Type*} [Group G] (H : Subgroup G) :
 --|   [Wikidata Q1464168](https://www.wikidata.org/wiki/Q1464168)
 -- Questionable: the docstring documents `0` for infinite index, the `Nat.card`
 -- convention.
-declare_well_defined {G : Type*} [AddGroup G] (H : AddSubgroup G) :
+declare_well_defined trusted {G : Type*} [AddGroup G] (H : AddSubgroup G) :
   AddSubgroup.index H if H.FiniteIndex
 
 --| def Subgroup.relIndex.{u_1} {G : Type u_1} [Group G] (H K : Subgroup G) : ℕ
@@ -43,7 +43,7 @@ declare_well_defined {G : Type*} [AddGroup G] (H : AddSubgroup G) :
 --|   in `K`. The function returns `0` if the index is infinite.
 -- Questionable: the docstring documents `0` for infinite relative index, the
 -- `Nat.card` convention.
-declare_well_defined {G : Type*} [Group G] (H K : Subgroup G) :
+declare_well_defined trusted {G : Type*} [Group G] (H K : Subgroup G) :
   Subgroup.relIndex H K if H.IsFiniteRelIndex K
 
 --| def AddSubgroup.relIndex.{u_1} {G : Type u_1} [AddGroup G] (H K : AddSubgroup G) : ℕ
@@ -51,7 +51,7 @@ declare_well_defined {G : Type*} [Group G] (H K : Subgroup G) :
 --|   `H ∩ K` in `K`. The function returns `0` if the index is infinite.
 -- Questionable: the docstring documents `0` for infinite relative index, the
 -- `Nat.card` convention.
-declare_well_defined {G : Type*} [AddGroup G] (H K : AddSubgroup G) :
+declare_well_defined trusted {G : Type*} [AddGroup G] (H K : AddSubgroup G) :
   AddSubgroup.relIndex H K if H.IsFiniteRelIndex K
 
 --| def Subgroup.fintypeOfIndexNeZero.{u_1} {G : Type u_1} [Group G] {H : Subgroup G}
