@@ -5,11 +5,10 @@ import WellDefined.Attribute
 
 A definition without a tag (`@[well_defined …]` or `declare_well_defined`) is always well defined:
 its uses need not establish anything. The linter `linter.wellDefined.untagged` warns about an
-untagged definition whose own definition is not obviously well defined everywhere: it directly
-uses an operation with well-definedness conditions (in its value or the types of its parameters
-and result), and the conditions do not follow directly from its hypotheses and guards (see
-`withDisplayedObligations`). This is not transitive: untagged definitions it uses count as always
-well defined, and the linter warns about them where they are declared.
+untagged definition that directly uses a term with a tag, with or without conditions (in its value
+or the types of its parameters and result): it should be tagged itself, so that it is checked. This
+is not transitive: uses of untagged definitions do not count, the linter warns about those where
+they are declared.
 
 Since a definition may be tagged later in the file (`attribute [well_defined …] foo`,
 `declare_well_defined`), the check runs at the end of the file, for the definitions that are still
@@ -25,26 +24,19 @@ open Lean Meta Elab Command Linter
 register_option linter.wellDefined.untagged : Bool := {
   defValue := true
   descr := "warn about a definition without `@[well_defined]` tag (which is therefore always well \
-    defined) that directly uses operations with well-definedness conditions"
+    defined) that directly uses terms with a tag"
 }
 
-/-- Warn (at `ref`) if the definition `decl` has no tag but needs conditions (see the module
-documentation). -/
+/-- Warn (at `ref`) if the definition `decl` has no tag but directly uses terms with a tag (see the
+module documentation). -/
 def lintUntagged (decl : Name) (ref : Syntax) : CommandElabM Unit := do
-  let env ← getEnv
-  let some info := env.find? decl | return
-  unless (patternsFor env decl).isEmpty do return
-  liftTermElabM do
-    let us := info.levelParams.map mkLevelParam
-    -- A failing check (e.g. nested too deeply) is not reported by the linter.
-    try
-      withDisplayedObligations decl us #[] fun head _ _ rest => do
-        unless rest.isEmpty do
-          logLintIf linter.wellDefined.untagged ref m!"'{.ofConstName decl}' has no tag, so it is \
-            always well defined, but {head} needs{exprLines rest}\nTag it with \
-            `@[well_defined if …]`, or with `@[well_defined]` to check that it is always well \
-            defined."
-    catch _ => pure ()
+  unless (patternsFor (← getEnv) decl).isEmpty do return
+  -- A failing check (e.g. nested too deeply) is not reported by the linter.
+  let uses ← try liftTermElabM (usesTagged decl) catch _ => pure false
+  if uses then
+    logLintIf linter.wellDefined.untagged ref m!"'{.ofConstName decl}' has no `well_defined` tag, \
+      but parts of its definition are tagged. Tag it with `@[well_defined]` or \
+      `@[well_defined if …]`."
 
 /-- The definitions declared by the command `stx` that the linter checks at the end of the file
 (those for which it is enabled), with `stx`. -/

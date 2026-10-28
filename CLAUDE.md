@@ -49,7 +49,7 @@ A definition `@[well_defined if [c₁, …] by tac] def f …` is checked when i
 `cᵢ` must be well defined assuming the earlier ones, and the body assuming all of them; the
 conditions are registered for the uses of `f` even if the check fails (an untagged definition counts
 as total; the linter `linter.wellDefined.untagged` warns at the end of the file about untagged
-definitions that directly use operations whose conditions do not follow from their hypotheses). `declare_well_defined (xs) : f xs if [cs]` tags an existing declaration;
+definitions that directly use tagged terms, with or without conditions). `declare_well_defined (xs) : f xs if [cs]` tags an existing declaration;
 `attribute [well_defined by tac] X` certifies the theorem `X` of the current module;
 `#well_defined_obligations X [args]` shows when `X args ys` is well defined in terms of the
 remaining parameters (conditions + obligations not following directly from them; no discharger);

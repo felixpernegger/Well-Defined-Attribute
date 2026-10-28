@@ -349,9 +349,9 @@ set_option well_defined.pruneContext false in
 
 -- `linter.wellDefined.untagged`: a definition without tag is always well defined (its uses need
 -- nothing). At the end of the file, the linter warns about each definition that is still untagged
--- but directly uses operations whose conditions do not follow from its hypotheses and guards
--- (here `x - y`). It is not transitive: uses of untagged definitions need nothing. (It also warns
--- about the untagged examples of section 6.)
+-- but directly uses tagged terms, with or without conditions (here `x - y`). It is not
+-- transitive: uses of untagged definitions do not count. (It also warns about the untagged
+-- examples of section 6.)
 def a' (x y : ℕ) := x - y
 
 #well_defined_obligations a'   -- `a' x y` is always well defined, but its definition needs `y ≤ x`

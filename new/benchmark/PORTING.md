@@ -26,9 +26,8 @@ equally complete in the new design.
   conditions and the obligations not following directly from them; no discharger is run, so it
   does not say what `grind` proves: the error of the attribute lists the unsolved goals).
 - An untagged definition is always well defined. `linter.wellDefined.untagged` warns (at the end
-  of the file) about untagged definitions that directly use operations with conditions not
-  following from their hypotheses: tag them (`@[well_defined if …]`, or `@[well_defined]` to check
-  totality), since their uses are otherwise not checked.
+  of the file) about untagged definitions that directly use tagged terms (with or without
+  conditions): tag them (`@[well_defined if …]`, or `@[well_defined]` to check totality).
 - `well_defined% (bar as)` in a condition elaborates to the explicit conditions of `bar` at `as`.
 - No `for body`, `well_defined_iff`, `wd_unfold`, `X.WellDefinedAt`, `X.wellDefinedAt_iff` in new.
 

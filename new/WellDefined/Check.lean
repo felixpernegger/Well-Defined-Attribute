@@ -144,6 +144,8 @@ structure CollectState where
   of conditions): collecting them again adds no obligations. This keeps shared subterms (e.g.
   from `let`) from being traversed repeatedly. -/
   visited : Std.HashSet (Expr × Option FVarId × Nat) := {}
+  /-- Whether a term with a tag (with or without conditions) was collected. -/
+  usesTagged : Bool := false
 
 /-- The monad for collecting obligations. -/
 abbrev CollectM := ReaderT CollectContext <| StateRefT CollectState MetaM
@@ -397,7 +399,9 @@ partial def collectGeneric (e : Expr) : CollectM Unit := do
         return ← collect (← etaExpand e)
       for arg in args do collectArg arg
       return ← addObligation (← mkAppM ``DefinedAt #[mkAppN f (args.extract 0 n)])
-  let conds := (← resolveConditions? e).getD #[]
+  let conds? ← resolveConditions? e
+  if conds?.isSome then modify fun s => { s with usesTagged := true }
+  let conds := conds?.getD #[]
   -- The expressions of the `DefinedAt` atoms of the conditions: the arguments they delegate need
   -- not be well defined everywhere.
   let delegated := conds.foldl (fun acc c => definedAtTerms c acc) #[]
@@ -552,6 +556,12 @@ def collectDecl (decl : Name) : CollectM Unit := do
 def obligationsOf (decl : Name) : MetaM (Array Obligation) := do
   let ((), s) ← (collectDecl decl).run {} |>.run {}
   return s.obligations
+
+/-- Whether the definition of `decl` (the types of its parameters, its result type, its conditions
+and its value, see `collectDecl`) directly uses a term with a tag, with or without conditions. -/
+def usesTagged (decl : Name) : MetaM Bool := do
+  let ((), s) ← (collectDecl decl).run {} |>.run {}
+  return s.usesTagged
 
 
 /-- `well_defined% e` is the proposition that `e` is well defined: the conjunction of the
