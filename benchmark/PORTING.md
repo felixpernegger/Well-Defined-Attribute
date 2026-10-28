@@ -1,6 +1,6 @@
 # Re-proving and re-triaging ported benchmark files in the new design
 
-Repo: /home/batixx/Desktop/WellDefined/WellDefined (Lean 4). Read CLAUDE.md first ("Running Lean
+Repo: /home/batixx/Desktop/WellDefined (Lean 4). Read CLAUDE.md first ("Running Lean
 (hard rules)", "Conventions"), then `benchmark/README.md` (how the port works, differences,
 markers), then `Archive/benchmark/README.md` (markers and buckets) and the old collection's
 `RESULTS.md`. `Playground.lean` §3–§6 explains the new attribute; `WellDefinedBenchmark.lean` has the named tactics (`wd_arith`, `wd_lt_tactics`, `wd_free_bot`, `wd_erdos`,
