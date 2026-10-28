@@ -5,6 +5,8 @@ pruning, mutual definitions, well-definedness of conditions, more kinds of tagge
 (specificity, extra arguments, `local`/`scoped`). -/
 
 set_option linter.unusedVariables false
+-- Untagged definitions are tested on purpose (the linter has its own tests in `Linter.lean`).
+set_option linter.wellDefined.untagged false
 
 open WellDefined
 
@@ -125,13 +127,12 @@ but its definition also needs
 #guard_msgs in
 #well_defined_obligations ob2
 
--- Without conditions, the obligations are the conditions under which the value is well defined.
+-- A definition without tag is always well defined; the obligations of its value are listed.
 def ob3 (x : Nat) : Nat := 10 / x
 
 /--
-info: ob3 x is well defined if
+info: ob3 x is always well defined (it has no tag), but its definition needs
   x ≠ 0
-('ob3' has no conditions: uses do not have to establish this)
 -/
 #guard_msgs in
 #well_defined_obligations ob3

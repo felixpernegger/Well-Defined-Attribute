@@ -48,7 +48,8 @@ import `WellDefinedOld` or `WellDefined`, never both.
 A definition `@[well_defined if [c₁, …] by tac] def f …` is checked when it is declared: each
 `cᵢ` must be well defined assuming the earlier ones, and the body assuming all of them; the
 conditions are registered for the uses of `f` even if the check fails (an untagged definition counts
-as total). `declare_well_defined (xs) : f xs if [cs]` tags an existing declaration;
+as total; the linter `linter.wellDefined.untagged` warns at the end of the file about untagged
+definitions that directly use operations whose conditions do not follow from their hypotheses). `declare_well_defined (xs) : f xs if [cs]` tags an existing declaration;
 `attribute [well_defined by tac] X` certifies the theorem `X` of the current module;
 `#well_defined_obligations X [args]` shows when `X args ys` is well defined in terms of the
 remaining parameters (conditions + obligations not following directly from them; no discharger);
@@ -58,7 +59,7 @@ constant, a condition independent of the arguments) is therefore reported once, 
 Compared with `old/` there is no `for body`/`foo.WellDefinedAt`, `well_defined_iff`,
 `prove_well_defined` of imported declarations, `#well_defined_status` or `wd_unfold`; new-only are
 value checking against the tag's own conditions, `DefinedAt (f a b)` on function parameters, the
-`uncheckedValue` linter and `by` on the attribute.
+`uncheckedValue` and `untagged` linters and `by` on the attribute.
 
 ## Tags for Mathlib: the mirror `WellDefinedMathlibNew`
 

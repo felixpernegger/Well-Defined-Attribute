@@ -13,7 +13,7 @@ Run `lake env lean Playground.lean` or open it in the editor and read the infovi
 5. Proving obligations: the discharger, `by`, extending the discharger
 6. What the checker understands: `∧`, `∨`, `if`, `match`, recursion, `∘`, functions as arguments
 7. `DefinedAt` on function parameters
-8. Options and the linter
+8. Options and the linters
 -/
 
 set_option linter.unusedVariables false
@@ -330,7 +330,7 @@ theorem sqrt_injOn' : Set.InjOn Real.sqrt (Set.Ici 0) := fun _ hx _ hy h => (Rea
 def gaps (f : ℕ → ℕ → ℕ) (n : ℕ) : ℕ := f (n + 1) n
 #well_defined_obligations gaps
 
-/-! ## 8. Options and the linter -/
+/-! ## 8. Options and the linters -/
 
 -- `well_defined.checkValues false`: the value is not checked, so the conditions are trusted to
 -- cover it. The linter `linter.wellDefined.uncheckedValue` warns about this.
@@ -346,3 +346,12 @@ set_option well_defined.pruneContext false in
 
 -- `well_defined.autoDischarge false` (see above) and `well_defined.maxConditionDepth` (how
 -- deeply conditions of conditions are checked, default 8) are rarely needed.
+
+-- `linter.wellDefined.untagged`: a definition without tag is always well defined (its uses need
+-- nothing). At the end of the file, the linter warns about each definition that is still untagged
+-- but directly uses operations whose conditions do not follow from its hypotheses and guards
+-- (here `x - y`). It is not transitive: uses of untagged definitions need nothing. (It also warns
+-- about the untagged examples of section 6.)
+def a' (x y : ℕ) := x - y
+
+#well_defined_obligations a'   -- `a' x y` is always well defined, but its definition needs `y ≤ x`

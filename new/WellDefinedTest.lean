@@ -8,4 +8,5 @@ import WellDefinedTest.Statement.Compositional
 import WellDefinedTest.Statement.Features
 import WellDefinedTest.Statement.Regressions
 import WellDefinedTest.Statement.Specs
+import WellDefinedTest.Statement.Linter
 import WellDefinedTest.Mirror.Core

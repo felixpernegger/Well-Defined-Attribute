@@ -4,6 +4,8 @@ import WellDefined
 untagged definitions, and `match`. -/
 
 set_option linter.unusedVariables false
+-- Untagged definitions are tested on purpose (the linter has its own tests in `Linter.lean`).
+set_option linter.wellDefined.untagged false
 
 open WellDefined
 
@@ -113,9 +115,8 @@ attribute [well_defined] u3
 -- Whether the body of the untagged definition is well defined is a separate question, listed by
 -- `#well_defined_obligations` ...
 /--
-info: helper x is well defined if
+info: helper x is always well defined (it has no tag), but its definition needs
   x ≠ 0
-('helper' has no conditions: uses do not have to establish this)
 -/
 #guard_msgs in
 #well_defined_obligations helper
@@ -297,9 +298,8 @@ def m1 (n : Nat) : Nat :=
   | k + 1 => 10 / n
 
 /--
-info: m1 n is well defined if
+info: m1 n is always well defined (it has no tag), but its definition needs
   ∀ (k : Nat), n = k.succ → n ≠ 0
-('m1' has no conditions: uses do not have to establish this)
 -/
 #guard_msgs in
 #well_defined_obligations m1
@@ -310,9 +310,8 @@ def m2 (n : Nat) : Nat :=
   | k + 1 => 0
 
 /--
-info: m2 n is well defined if
+info: m2 n is always well defined (it has no tag), but its definition needs
   n = 0 → n ≠ 0
-('m2' has no conditions: uses do not have to establish this)
 -/
 #guard_msgs in
 #well_defined_obligations m2

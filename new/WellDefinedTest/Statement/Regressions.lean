@@ -8,6 +8,9 @@ Tests for bugs found in audits of the library.
 
 open WellDefined Lean
 
+-- Untagged definitions are tested on purpose (the linter has its own tests in `Linter.lean`).
+set_option linter.wellDefined.untagged false
+
 declare_well_defined (a b : Nat) : a / b if [b ≠ 0]
 
 /-! ## Universe levels occurring only in conditions are rejected -/
@@ -192,9 +195,8 @@ def letblow (a b : Nat) : Nat :=
 set_option maxHeartbeats 20000 in
 set_option well_defined.autoDischarge false in
 /--
-info: letblow a b is well defined if
+info: letblow a b is always well defined (it has no tag), but its definition needs
   b ≠ 0
-('letblow' has no conditions: uses do not have to establish this)
 -/
 #guard_msgs in
 #well_defined_obligations letblow
@@ -303,9 +305,8 @@ info: vg k n is well defined if
 def cb (a b : Nat) : Nat := bif b == 0 then 0 else a / b
 
 /--
-info: cb a b is well defined if
+info: cb a b is always well defined (it has no tag), but its definition needs
   (b == 0) = false → b ≠ 0
-('cb' has no conditions: uses do not have to establish this)
 -/
 #guard_msgs in
 #well_defined_obligations cb

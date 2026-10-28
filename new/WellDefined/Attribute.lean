@@ -34,7 +34,9 @@ trusted to make the value well defined. The linter `linter.wellDefined.unchecked
 about this.
 
 Declarations of other modules are given (trusted) conditions with `declare_well_defined`, where
-the variables are spelled out. A declaration without any tag is treated as always well defined.
+the variables are spelled out. A declaration without any tag is treated as always well defined
+(the linter `linter.wellDefined.untagged` warns about untagged definitions whose value is not
+obviously so, see `WellDefined.Linter`).
 
 `#well_defined foo` prints the conditions of `foo`.
 -/

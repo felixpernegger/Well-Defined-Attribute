@@ -4,6 +4,8 @@ import WellDefinedTest.Mathlib
 `riemannZeta`, `Real.log` and `Real.sqrt` are tagged in `WellDefinedTest.Mathlib`. -/
 
 set_option linter.unusedVariables false
+-- Untagged definitions are tested on purpose (the linter has its own tests in `Linter.lean`).
+set_option linter.wellDefined.untagged false
 
 open WellDefined Filter Topology
 
@@ -50,10 +52,9 @@ info: rh'.well_defined : (∀ (x : ℂ), x ≠ 1 → x ≠ 1) ∧ 2 ≠ 0
 -- `#well_defined_obligations` lists. Mathlib's statement puts `s ≠ 1` after `riemannZeta s = 0`,
 -- so it is not well defined in the strict (left-to-right) sense ...
 /--
-info: RiemannHypothesis is well defined if
+info: RiemannHypothesis is always well defined (it has no tag), but its definition needs
   ∀ (s : ℂ), s ≠ 1
   2 ≠ 0
-('RiemannHypothesis' has no conditions: uses do not have to establish this)
 -/
 #guard_msgs in
 #well_defined_obligations RiemannHypothesis

@@ -6,6 +6,8 @@ defined (its parameters' types, its type, the conditions themselves, its value),
 statement-like definitions `def foo : Prop := …` and theorems. -/
 
 set_option linter.unusedVariables false
+-- Untagged definitions are tested on purpose (the linter has its own tests in `Linter.lean`).
+set_option linter.wellDefined.untagged false
 
 open WellDefined Lean
 

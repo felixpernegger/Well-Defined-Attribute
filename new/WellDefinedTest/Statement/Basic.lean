@@ -3,6 +3,8 @@ import WellDefined
 /-! Tests for the checks of `@[well_defined]` that only need core Lean. -/
 
 set_option linter.unusedVariables false
+-- Untagged definitions are tested on purpose (the linter has its own tests in `Linter.lean`).
+set_option linter.wellDefined.untagged false
 
 declare_well_defined (a b : Nat) : a / b if [b ≠ 0]
 declare_well_defined (a b : Nat) : a - b if [b ≤ a]
@@ -100,9 +102,8 @@ info: f2 a b is always well defined
 def f3 (a b : Nat) : Nat := a / b
 
 /--
-info: f3 a b is well defined if
+info: f3 a b is always well defined (it has no tag), but its definition needs
   b ≠ 0
-('f3' has no conditions: uses do not have to establish this)
 -/
 #guard_msgs in
 #well_defined_obligations f3

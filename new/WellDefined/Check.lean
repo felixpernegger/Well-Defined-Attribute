@@ -716,35 +716,17 @@ def headMessage (f : Name) (us : List Level) (args : Array Expr) : MetaM Message
       parts := parts.push m!"\{{arg}}"
   return .joinSep parts.toList " "
 
-/-- `#well_defined_obligations foo a₁ … aₖ` shows when `foo a₁ … aₖ y₁ … yₙ` is well defined, in
-terms of the remaining parameters `y₁ … yₙ`: its conditions, followed by the obligations of its
-definition (the types of its parameters, its result type, its conditions and its value, see
-`collectDecl`) that do not follow directly from its conditions (see `followsFromHyps`). For a
-declaration without conditions (e.g. an untagged definition or a theorem), these obligations are
-the conditions under which it is well defined. The parameters `yᵢ` that are hypotheses stay
-assumptions in the obligations (each only for those after it). The obligations of the supplied
-arguments `aᵢ` are included. -/
-syntax (name := wellDefinedObligations)
-  "#well_defined_obligations " ident (ppSpace colGt term:max)* : command
-
-@[command_elab wellDefinedObligations, inherit_doc wellDefinedObligations]
-def elabWellDefinedObligations : CommandElab := fun stx => liftTermElabM do
-  let `(#well_defined_obligations $id $args*) := stx | throwUnsupportedSyntax
-  let decl ← realizeGlobalConstNoOverloadWithInfo id
+/-- Compute what `#well_defined_obligations` shows for `decl` (at the universe levels `us`) applied
+to `supplied` and further parameters `ys` (see `collectParamsOpen`), and run
+`k head conds? conds rest` in the context of the `ys`: `head` is the application `decl supplied ys`
+for display, `conds?` its conditions (`none` if `decl` has no tag) with `DefinedAt` of supplied
+functions expanded in `conds`, and `rest` the obligations (of the types of the parameters, the
+supplied arguments, the result type, the conditions and the value) that do not follow directly
+from the conditions (see `displayObligation`). -/
+def withDisplayedObligations (decl : Name) (us : List Level) (supplied : Array Expr)
+    (k : MessageData → Option (Array Expr) → Array Expr → Array Expr → CollectM Unit) :
+    MetaM Unit := do
   let info ← getConstInfo decl
-  -- The supplied arguments, from the elaborated application (with its implicit arguments); trailing
-  -- implicit arguments that were not determined stay parameters.
-  let (us, supplied) ← if args.isEmpty then pure (info.levelParams.map mkLevelParam, #[]) else
-    let e ← elabTerm (← `($id $args*)) none
-    synthesizeSyntheticMVarsNoPostponing
-    let e ← instantiateMVars e
-    let .const c us := e.getAppFn | throwError "expected an application of '{.ofConstName decl}'"
-    unless c == decl do throwError "expected an application of '{.ofConstName decl}'"
-    let mut supplied := e.getAppArgs
-    while supplied.back?.any (·.isMVar) do supplied := supplied.pop
-    if supplied.any (·.hasMVar) || us.any (·.hasMVar) then
-      throwError "could not fully elaborate the arguments of{indentExpr e}"
-    pure (us, supplied)
   let ((), _) ← (collectParamsOpen info us supplied fun ys =>
       withPatternNames decl (supplied ++ ys) do
     let head := mkAppN (.const decl us) (supplied ++ ys)
@@ -769,20 +751,58 @@ def elabWellDefinedObligations : CommandElab := fun stx => liftTermElabM do
     for o in (← get).obligations do
       if let some t ← displayObligation o.type (rawConds ++ conds) then
         unless rest.contains t do rest := rest.push t
-    let list (es : Array Expr) := indentD (.joinSep (es.toList.map toMessageData) "\n")
-    let what := if ← isProp info.type then "statement" else "definition"
-    if conds.isEmpty && rest.isEmpty then
-      logInfo m!"{headMsg} is always well defined"
-    else if conds?.isNone then
-      let note := if what == "statement" then m!"" else
-        m!"\n('{.ofConstName decl}' has no conditions: uses do not have to establish this)"
-      logInfo m!"{headMsg} is well defined if{list rest}{note}"
-    else if rest.isEmpty then
-      logInfo m!"{headMsg} is well defined if{list conds}"
-    else if conds.isEmpty then
-      logInfo m!"{headMsg} is declared always well defined, but its {what} needs{list rest}"
-    else
-      logInfo m!"{headMsg} is well defined if{list conds}\nbut its {what} also needs{list rest}"
+    k headMsg conds? conds rest
     ).run {} |>.run {}
+
+/-- The lines of the list `es`, indented. -/
+def exprLines (es : Array Expr) : MessageData :=
+  indentD (.joinSep (es.toList.map toMessageData) "\n")
+
+/-- `#well_defined_obligations foo a₁ … aₖ` shows when `foo a₁ … aₖ y₁ … yₙ` is well defined, in
+terms of the remaining parameters `y₁ … yₙ`: its conditions, followed by the obligations of its
+definition (the types of its parameters, its result type, its conditions and its value, see
+`collectDecl`) that do not follow directly from its conditions (see `followsFromHyps`). A
+definition without a tag is always well defined; for a theorem, the obligations are the conditions
+under which its statement is well defined. The parameters `yᵢ` that are hypotheses stay
+assumptions in the obligations (each only for those after it). The obligations of the supplied
+arguments `aᵢ` are included. -/
+syntax (name := wellDefinedObligations)
+  "#well_defined_obligations " ident (ppSpace colGt term:max)* : command
+
+@[command_elab wellDefinedObligations, inherit_doc wellDefinedObligations]
+def elabWellDefinedObligations : CommandElab := fun stx => liftTermElabM do
+  let `(#well_defined_obligations $id $args*) := stx | throwUnsupportedSyntax
+  let decl ← realizeGlobalConstNoOverloadWithInfo id
+  let info ← getConstInfo decl
+  -- The supplied arguments, from the elaborated application (with its implicit arguments); trailing
+  -- implicit arguments that were not determined stay parameters.
+  let (us, supplied) ← if args.isEmpty then pure (info.levelParams.map mkLevelParam, #[]) else
+    let e ← elabTerm (← `($id $args*)) none
+    synthesizeSyntheticMVarsNoPostponing
+    let e ← instantiateMVars e
+    let .const c us := e.getAppFn | throwError "expected an application of '{.ofConstName decl}'"
+    unless c == decl do throwError "expected an application of '{.ofConstName decl}'"
+    let mut supplied := e.getAppArgs
+    while supplied.back?.any (·.isMVar) do supplied := supplied.pop
+    if supplied.any (·.hasMVar) || us.any (·.hasMVar) then
+      throwError "could not fully elaborate the arguments of{indentExpr e}"
+    pure (us, supplied)
+  let isStatement ← isProp info.type
+  withDisplayedObligations decl us supplied fun head conds? conds rest => do
+    let what := if isStatement then "statement" else "definition"
+    if conds.isEmpty && rest.isEmpty then
+      logInfo m!"{head} is always well defined"
+    else if conds?.isNone && isStatement then
+      logInfo m!"{head} is well defined if{exprLines rest}"
+    else if conds?.isNone then
+      logInfo m!"{head} is always well defined (it has no tag), but its definition needs\
+        {exprLines rest}"
+    else if rest.isEmpty then
+      logInfo m!"{head} is well defined if{exprLines conds}"
+    else if conds.isEmpty then
+      logInfo m!"{head} is declared always well defined, but its {what} needs{exprLines rest}"
+    else
+      logInfo m!"{head} is well defined if{exprLines conds}\nbut its {what} also needs\
+        {exprLines rest}"
 
 end WellDefined
