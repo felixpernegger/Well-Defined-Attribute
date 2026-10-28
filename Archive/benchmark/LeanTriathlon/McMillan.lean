@@ -13,7 +13,7 @@ import Mathlib.Data.Set.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `McMillan`
 

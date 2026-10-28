@@ -1,7 +1,7 @@
 # Paper problems (formal-conjectures): results
 
 The 32 files of `FormalConjectures/Paper` (formal-conjectures commit `12eb5ac3`), one benchmark
-file each, checked with `prove_well_defined` against the tags of `WellDefinedMathlib`. The main
+file each, checked with `prove_well_defined` against the tags of `WellDefinedOldMathlib`. The main
 statements are the declarations tagged `category research …` or `textbook`, 127 of them, plus 4
 recursive local definitions certified on their own (`CatchUpConjecture.valueAux`,
 `MonochromaticQuantumGraph.vertices` and `pmSumListAux`, `ZagierMZV.zagierDim`): 131 checks.
@@ -20,7 +20,7 @@ benign, one is self-refuting.
 | Outcome | Checks |
 |---|---|
 | certified by `wd_discharger` alone | 84 |
-| certified with the named tactics of `Archive/WellDefinedBenchmark.lean` (`wd_erdos`) | 1 |
+| certified with the named tactics of `Archive/WellDefinedOldBenchmark.lean` (`wd_erdos`) | 1 |
 | certified with a hand proof, in `prove_well_defined … by` or in a `well_defined_iff` of a local definition | 29 |
 | certified with a `sorry` (evidently true side condition, reason in the file) | 2 |
 | **certified in total** | **116** |

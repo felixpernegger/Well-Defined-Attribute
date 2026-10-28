@@ -3,7 +3,7 @@
 The 9 files of `FormalConjectures/Books` (formal-conjectures commit `12eb5ac3`, one subfolder per
 book: Bugeaud's *Distribution modulo one*, Kuipers–Niederreiter's *Uniform distribution of
 sequences*, and Borwein's sine series), one benchmark file each, checked with `prove_well_defined`
-against the tags of `WellDefinedMathlib`. The main statements are the declarations tagged
+against the tags of `WellDefinedOldMathlib`. The main statements are the declarations tagged
 `category research …` or `textbook`, 25 of them, plus the recursive local definition `mSeq`
 certified on its own: 26 checks. See `Archive/benchmark/README.md` for the setup; `status.tsv` is the
 last run.
@@ -18,7 +18,7 @@ triaged** (a comment above its check).
 | Outcome | Checks |
 |---|---|
 | certified by `wd_discharger` alone | 17 |
-| certified with the named tactics of `Archive/WellDefinedBenchmark.lean` | 0 |
+| certified with the named tactics of `Archive/WellDefinedOldBenchmark.lean` | 0 |
 | certified with a hand proof in `prove_well_defined … by` | 5 |
 | certified with a `sorry` | 0 |
 | **certified in total** | **22** |

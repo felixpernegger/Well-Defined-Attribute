@@ -15,7 +15,7 @@ limitations under the License.
 -/
 
 import FormalConjecturesUtil
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 -- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.
 set_option well_defined.pruneContext false

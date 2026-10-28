@@ -1,7 +1,7 @@
 # Ben Green's open problems (formal-conjectures): results
 
 The 57 files of `FormalConjectures/GreensOpenProblems` (formal-conjectures commit `12eb5ac3`),
-one benchmark file each, checked with `prove_well_defined` against the tags of `WellDefinedMathlib`.
+one benchmark file each, checked with `prove_well_defined` against the tags of `WellDefinedOldMathlib`.
 Problems 63 and 81 only point to Erdős 424 and 510 (`ErdosProblems/`) and are left out, so 55 files.
 The main statements are the declarations tagged `category research …` or `textbook`: 218 checks.
 `wd_discharger` is plain (`wd_unfold`, `grind`); what it misses is proved per statement in
@@ -20,7 +20,7 @@ benign; 43 of them are asymptotic statements.
 | Outcome | Checks |
 |---|---|
 | certified by `wd_discharger` alone | 34 |
-| certified with the named tactics of `Archive/WellDefinedBenchmark.lean` (`wd_arith`, `wd_lt_tactics`, `wd_erdos`, `wd_split`) | 15 |
+| certified with the named tactics of `Archive/WellDefinedOldBenchmark.lean` (`wd_arith`, `wd_lt_tactics`, `wd_erdos`, `wd_split`) | 15 |
 | certified with a hand proof, in `prove_well_defined … by` (`positivity`, short proofs) or in a `well_defined_iff` of a local definition | 50 |
 | certified with a `sorry` (evidently true side condition, reason in the file) | 57 |
 | **certified in total** | **156** |

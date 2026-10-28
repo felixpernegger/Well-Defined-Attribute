@@ -2,7 +2,7 @@
 
 The 30 files of `FormalConjectures/Arxiv` (formal-conjectures commit `12eb5ac3`, one subfolder per
 arXiv id), one benchmark file each, checked with `prove_well_defined` against the tags of
-`WellDefinedMathlib`. The main statements are the declarations tagged `category research …` or
+`WellDefinedOldMathlib`. The main statements are the declarations tagged `category research …` or
 `textbook`, 84 of them, plus 5 recursive local definitions certified on their own (`S`,
 `firstKindTerm`, `secondKindTerm`, `t`, `Formula.subst`): 89 checks. `wd_discharger` is plain
 (`wd_unfold`, `grind`); what it misses is proved per statement in `prove_well_defined X by …`, or
@@ -23,7 +23,7 @@ which by Cilleruelo (2008) only happens for `n = 3`, where `A 3 = -10` (`A_ne_ze
 | Outcome | Checks |
 |---|---|
 | certified by `wd_discharger` alone | 37 |
-| certified with the named tactics of `Archive/WellDefinedBenchmark.lean` | 0 |
+| certified with the named tactics of `Archive/WellDefinedOldBenchmark.lean` | 0 |
 | certified with a hand proof in `prove_well_defined … by` (instances, `positivity`, short proofs) | 16 |
 | certified through a hand-proved `well_defined_iff` of a local definition | 16 |
 | certified with a `sorry` (`A_ne_zero`, see above, and two consequences) | 2 |

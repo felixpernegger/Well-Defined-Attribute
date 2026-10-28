@@ -7,7 +7,7 @@ Authors: Numina Team
 import Mathlib.RingTheory.Valuation.ValuationRing
 import Mathlib.Algebra.Colimit.Ring
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `ColimitValuationRing`
 

@@ -10,7 +10,7 @@ import LiveLeanTriathlonSorry.Mathlib.Data.ZMod.Basic
 import LiveLeanTriathlonSorry.Mathlib.RingTheory.Localization.Integer
 import LiveLeanTriathlonSorry.Util.Attributes
 import LiveLeanTriathlonSorry.Mathlib.Logic.IsEmpty
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/VonStaudtClausen.lean` by
 -- `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.

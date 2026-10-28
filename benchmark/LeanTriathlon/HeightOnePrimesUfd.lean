@@ -8,7 +8,7 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
 import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import Mathlib.RingTheory.UniqueFactorizationDomain.Ideal
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/HeightOnePrimesUfd.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

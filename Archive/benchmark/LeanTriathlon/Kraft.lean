@@ -13,7 +13,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Attr.Register
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `Kraft`
 

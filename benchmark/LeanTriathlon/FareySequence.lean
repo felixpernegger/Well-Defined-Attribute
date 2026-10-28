@@ -6,7 +6,7 @@ Authors: Numina Team
 
 import Mathlib
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/FareySequence.lean` by
 -- `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.

@@ -8,7 +8,7 @@ import Mathlib.Tactic.Attr.Register
 import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Tactic.Rify
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/PolygonalNumberTheorem.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

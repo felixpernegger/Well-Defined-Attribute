@@ -11,7 +11,7 @@ import Mathlib.Data.Int.Star
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import LiveLeanTriathlonSorry.Mathlib.NumberTheory.FactorisationProperties
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/NonSquareFreeWeird.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

@@ -9,7 +9,7 @@ import LiveLeanTriathlonSorry.Mathlib.RingTheory.Polynomial.Pochhammer
 import LiveLeanTriathlonSorry.Mathlib.RingTheory.Binomial
 import LiveLeanTriathlonSorry.Mathlib.Data.Fin.Tuple.Sort
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `Worpitzky`
 

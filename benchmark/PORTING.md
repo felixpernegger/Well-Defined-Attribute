@@ -3,7 +3,7 @@
 Repo: /home/batixx/Desktop/WellDefined/WellDefined (Lean 4). Read CLAUDE.md first ("Running Lean
 (hard rules)", "Conventions"), then `benchmark/README.md` (how the port works, differences,
 markers), then `Archive/benchmark/README.md` (markers and buckets) and the old collection's
-`RESULTS.md`. `Playground.lean` §3–§6 explains the new attribute; `WellDefinedBenchmarkNew.lean` has the named tactics (`wd_arith`, `wd_lt_tactics`, `wd_free_bot`, `wd_erdos`,
+`RESULTS.md`. `Playground.lean` §3–§6 explains the new attribute; `WellDefinedBenchmark.lean` has the named tactics (`wd_arith`, `wd_lt_tactics`, `wd_free_bot`, `wd_erdos`,
 `wd_split`, `wd_leaves`, `wd_conds`).
 
 Each file `benchmark/<path>.lean` was generated from the hand-maintained old file
@@ -95,7 +95,7 @@ under /tmp/claude-1000/<your-subdir>/ with `lake env lean -Dpp.unicode.fun=true
 `-Dpp.unicode.fun=true`). Never `lake build`, `lake test`, `-j`. No background shells or wait
 loops left running when you finish.
 
-Do not edit anything outside your files: not `WellDefinedBenchmarkNew.lean`, not the mirrors,
+Do not edit anything outside your files: not `WellDefinedBenchmark.lean`, not the mirrors,
 not `Archive/`, not `benchmark.py`, not README/CLAUDE.md, not other agents' files, not
 `status.tsv`/`RESULTS.md` unless your brief says you own the collection. Never extend
 `wd_discharger` (miniF2F's existing local extensions stay as they are). Do not commit. Missing or

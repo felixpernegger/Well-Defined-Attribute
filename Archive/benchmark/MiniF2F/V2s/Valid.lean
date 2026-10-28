@@ -1,6 +1,6 @@
 import Mathlib
 import WellDefinedOld
-import WellDefinedMathlib
+import WellDefinedOldMathlib
 
 /-! # miniF2F V2s, Valid split: well-definedness of 244 statements
 

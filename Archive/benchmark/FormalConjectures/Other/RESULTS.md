@@ -1,7 +1,7 @@
 # Other (formal-conjectures): results
 
 The 7 files of `FormalConjectures/Other` (formal-conjectures commit `12eb5ac3`), one benchmark file
-each, checked with `prove_well_defined` against the tags of `WellDefinedMathlib`. The main
+each, checked with `prove_well_defined` against the tags of `WellDefinedOldMathlib`. The main
 statements are the declarations tagged `category research …` or `textbook`, 26 of them, plus 1
 recursive local definition certified on its own (`Rule30.state`): 27 checks. `wd_discharger` is
 plain (`wd_unfold`, `grind`); what it misses is proved per statement in `prove_well_defined X by …`,
@@ -20,7 +20,7 @@ keeps its own argument nonzero.
 | Outcome | Checks |
 |---|---|
 | certified by `wd_discharger` alone | 16 |
-| certified with the named tactics of `Archive/WellDefinedBenchmark.lean` (`wd_lt_tactics`) | 3 |
+| certified with the named tactics of `Archive/WellDefinedOldBenchmark.lean` (`wd_lt_tactics`) | 3 |
 | certified with a hand proof, in `prove_well_defined … by` or in a `well_defined_iff` of a local definition | 3 |
 | certified with a `sorry` | 0 |
 | **certified in total** | **22** |

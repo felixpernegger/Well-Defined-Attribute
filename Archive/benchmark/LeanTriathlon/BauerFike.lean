@@ -12,7 +12,7 @@ import Mathlib.LinearAlgebra.Eigenspace.Zero
 import Mathlib.LinearAlgebra.Matrix.IsDiag
 import LiveLeanTriathlonSorry.Util.Attributes
 import LiveLeanTriathlonSorry.Mathlib.LinearAlgebra.Eigenspace.Basic
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `BauerFike`
 

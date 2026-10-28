@@ -6,7 +6,7 @@ Authors: Numina Team
 
 import Mathlib
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `SzemerediTheorem`
 
@@ -25,7 +25,7 @@ noncomputable def upperDensity (A : Set ℕ) : ℝ :=
 
 @[AMS 05]
 -- ported: `_root_.`, as `open Set` also finds `Set.upperDensity` of `FormalConjecturesForMathlib`
--- (imported through `WellDefinedMathlib`).
+-- (imported through `WellDefinedOldMathlib`).
 theorem szemeredi {A : Set ℕ} (h : 0 < _root_.upperDensity A) (n : ℕ) :
   ∃ a b : ℕ, b > 0 ∧ {a + k * b | k < n} ⊆ A := sorry
 

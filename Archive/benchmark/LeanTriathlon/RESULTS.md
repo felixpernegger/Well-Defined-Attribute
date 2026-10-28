@@ -1,7 +1,7 @@
 # LeanTriathlon: results
 
 All 111 problems of LeanTriathlon (`LiveLeanTriathlonSorry/<Name>/All.lean`, commit `2aede42`), one
-file each, checked with `prove_well_defined` against the tags of `WellDefinedMathlib` (Mathlib,
+file each, checked with `prove_well_defined` against the tags of `WellDefinedOldMathlib` (Mathlib,
 core, `FormalConjecturesForMathlib`, and the vendored support layer `LiveLeanTriathlonSorry`). See
 `Archive/benchmark/README.md` for the setup and the markers; `status.tsv` is the last run.
 
@@ -111,7 +111,7 @@ definitions got explicit conditions instead of `for body` and their own certific
 
 ## Tags of the support layer
 
-The 21 definitions of the vendored `LiveLeanTriathlonSorry` (`Archive/WellDefinedMathlib/LiveLeanTriathlonSorry/`)
+The 21 definitions of the vendored `LiveLeanTriathlonSorry` (`Archive/WellDefinedOldMathlib/LiveLeanTriathlonSorry/`)
 are reviewed. One has a real condition: `LinearMap.IsPosDef T := T.IsPositive ∧ T.det ≠ 0` uses
 `LinearMap.det`, which is `1` without a finite basis, so in infinite dimensions `IsPosDef` is
 just `IsPositive` (condition `T.IsPositive → FiniteDimensional 𝕜 E`). Its uses in LeanTriathlon
@@ -134,7 +134,7 @@ just `IsPositive` (condition `T.IsPositive → FiniteDimensional 𝕜 E`). Its u
 5. **The runner had to learn the new error format** `error(lean.invalidField):` and the like,
    which a plain `error:` match misses; the first run counted `BergeTheorem` and
    `HeightOnePrimesUfd` (a Mathlib rename) as passing.
-6. **Named tactics** (`Archive/WellDefinedBenchmark.lean`, called explicitly in
+6. **Named tactics** (`Archive/WellDefinedOldBenchmark.lean`, called explicitly in
    `prove_well_defined … by`; `wd_discharger` itself stays `wd_unfold` and `grind`): `wd_arith` and
    `wd_lt_tactics` for instances, sums over and subsets of finite types, `0 ≤ normSq z`,
    `0 < log n`, finite ranks, also behind the predicates of `for body` definitions (13

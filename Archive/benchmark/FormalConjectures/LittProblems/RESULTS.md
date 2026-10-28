@@ -2,7 +2,7 @@
 
 The one file of `FormalConjectures/LittProblems` (formal-conjectures commit `12eb5ac3`), the
 Lam–Litt conjecture on algebraic solutions of algebraic ODEs, checked with `prove_well_defined`
-against the tags of `WellDefinedMathlib`. The main statements are the declarations tagged
+against the tags of `WellDefinedOldMathlib`. The main statements are the declarations tagged
 `category research …` or `textbook`: 4 checks. See `Archive/benchmark/README.md` for the setup;
 `status.tsv` is the last run.
 

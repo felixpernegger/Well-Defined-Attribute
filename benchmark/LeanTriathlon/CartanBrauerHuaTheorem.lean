@@ -8,7 +8,7 @@ import Mathlib.Algebra.Field.Subfield.Basic
 import Mathlib.Algebra.Field.Subfield.Defs
 import Mathlib.Algebra.Ring.Subring.Basic
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/CartanBrauerHuaTheorem.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

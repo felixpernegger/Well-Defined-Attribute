@@ -11,7 +11,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import LiveLeanTriathlonSorry.Mathlib.Data.Set.Lattice
 import LiveLeanTriathlonSorry.Mathlib.Topology.Connected.Basic
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/DifferenceSetContainsInterval.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

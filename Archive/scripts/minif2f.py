@@ -86,7 +86,7 @@ def render(version, split, data, names, informal_key, sections):
     out = [
         "import Mathlib",
         "import WellDefinedOld",
-        "import WellDefinedMathlib",
+        "import WellDefinedOldMathlib",
         "",
         f"/-! # miniF2F {version}, {split} split: well-definedness of {len(names)} statements",
         "",

@@ -8,7 +8,7 @@ import Mathlib.Data.Rat.Encodable
 import Mathlib.Analysis.RCLike.Basic
 import LiveLeanTriathlonSorry.Mathlib.Classical
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/Froda.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

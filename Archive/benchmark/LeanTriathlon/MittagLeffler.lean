@@ -10,7 +10,7 @@ import LiveLeanTriathlonSorry.Mathlib.CategoryTheory.CofilteredSystem
 import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 import Mathlib.CategoryTheory.Limits.Shapes.Countable
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `MittagLeffler`
 

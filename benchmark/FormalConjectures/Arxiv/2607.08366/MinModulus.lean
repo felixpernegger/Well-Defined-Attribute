@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 import FormalConjecturesUtil
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/2607.08366/MinModulus.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

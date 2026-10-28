@@ -9,7 +9,7 @@ import LiveLeanTriathlonSorry.Mathlib.Algebra.Lie.CartanCriterion
 import LiveLeanTriathlonSorry.Mathlib.RingTheory.Finiteness.Nilpotent
 import LiveLeanTriathlonSorry.Mathlib.LinearAlgebra.Eigenspace.Zero
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/JacobsonMorozovTheorem.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

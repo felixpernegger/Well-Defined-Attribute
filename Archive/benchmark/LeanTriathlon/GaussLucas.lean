@@ -9,7 +9,7 @@ import Mathlib.Analysis.CStarAlgebra.Classes
 import Mathlib.RingTheory.SimpleRing.Principal
 import LiveLeanTriathlonSorry.Util.Attributes
 import LiveLeanTriathlonSorry.Mathlib.Data.Multiset.Fintype
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `GaussLucas`
 

@@ -1,7 +1,7 @@
 # Erdős problems (formal-conjectures): results
 
 The 702 files of `FormalConjectures/ErdosProblems` (formal-conjectures commit `12eb5ac3`), one
-benchmark file each, checked with `prove_well_defined` against the tags of `WellDefinedMathlib`
+benchmark file each, checked with `prove_well_defined` against the tags of `WellDefinedOldMathlib`
 (Mathlib, core, the vendored `FormalConjecturesForMathlib`). The main statements are the
 declarations tagged `category research …` or `textbook`, 1889 of them, plus 9 recursive local
 definitions certified on their own: 1898 checks. See `Archive/benchmark/README.md` for the setup;
@@ -38,7 +38,7 @@ intended, or true only by junk:
 | Outcome | Statements |
 |---|---|
 | certified by `wd_discharger` alone (`wd_unfold`, `grind`) | 612 |
-| certified with the named tactics of `Archive/WellDefinedBenchmark.lean` (`wd_lt_tactics`, `wd_erdos`, `wd_arith`, `wd_free_bot`, `wd_leaves`, `wd_split`) | 180 |
+| certified with the named tactics of `Archive/WellDefinedOldBenchmark.lean` (`wd_lt_tactics`, `wd_erdos`, `wd_arith`, `wd_free_bot`, `wd_leaves`, `wd_split`) | 180 |
 | certified with a hand proof (often after the named tactics) | 144 |
 | certified with a `sorry` (evidently true side condition, reason in the file) | 72 |
 | **certified in total** | **1008** |
@@ -97,7 +97,7 @@ behind a local definition, not inspected.
    108, 705); `Nat.Weird` (and `Abundant`, `Deficient`) require `n ≠ 0`, but `Weird 0` is simply
    false (470). `ℕ` division is tagged `d ∣ n`; all 37 `intended truncation` verdicts (`n / 2`,
    `n^2 / 4`, `m / 2`) come from it.
-5. **Named tactics** (`Archive/WellDefinedBenchmark.lean`, called explicitly in
+5. **Named tactics** (`Archive/WellDefinedOldBenchmark.lean`, called explicitly in
    `prove_well_defined … by`; `wd_discharger` itself stays `wd_unfold` and `grind`): `wd_erdos` for
    clique and independence numbers of finite graphs, `Nat.nth Nat.Prime`, densities relative to
    `univ`, products of positive factors, `NeZero`, monic polynomials, primes, `φ n ≤ n`;

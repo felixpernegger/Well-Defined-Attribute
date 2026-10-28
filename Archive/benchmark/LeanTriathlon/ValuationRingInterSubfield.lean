@@ -9,7 +9,7 @@ import Mathlib.Algebra.Field.Subfield.Defs
 import Mathlib.Algebra.Ring.Subring.Basic
 import Mathlib.Tactic.NormNum
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `ValuationRingInterSubfield`
 

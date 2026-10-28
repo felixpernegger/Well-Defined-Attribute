@@ -9,7 +9,7 @@ import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.Pointwise
 import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.InnerRegular
 import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.IsEssBdd
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/PrekopaLeindler.lean` by
 -- `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.

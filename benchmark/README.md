@@ -10,13 +10,13 @@ collection's `RESULTS.md` here states its counts and every verdict that differs 
 
 ## Setup
 
-- `import WellDefinedBenchmarkNew` (`WellDefinedBenchmarkNew.lean`): Mathlib, `WellDefined`,
-  the tags of `WellDefinedMathlibNew`, and the named tactics of `Archive/WellDefinedBenchmark.lean`
+- `import WellDefinedBenchmark` (`WellDefinedBenchmark.lean`): Mathlib, `WellDefined`,
+  the tags of `WellDefinedMathlib`, and the named tactics of `Archive/WellDefinedOldBenchmark.lean`
   (without `wd_unfold`), plus `wd_conds`. miniF2F imports `WellDefined` and
-  `WellDefinedMathlibNew` directly and keeps its local `wd_discharger` extensions, as in old.
-- `WellDefinedMathlibNew` (`WellDefinedMathlibNew/`) started as a copy of the mirror
-  `Archive/WellDefinedMathlib/` importing `WellDefined`, and is now where tags are maintained (the
-  old mirror is frozen); build it with `python3 scripts/mirror.py build`. The `for body`
+  `WellDefinedMathlib` directly and keeps its local `wd_discharger` extensions, as in old.
+- `WellDefinedMathlib` (`WellDefinedMathlib/`) started as a copy of the mirror
+  `Archive/WellDefinedOldMathlib/` importing `WellDefined`, and is now where tags are maintained
+  (the old mirror is frozen); build it with `python3 scripts/mirror.py build`. The `for body`
   tags of `LiveLeanTriathlonSorry` are explicit conditions here (`-- port:`).
 - `wd_discharger` is plain `grind`; what it misses is proved explicitly.
 

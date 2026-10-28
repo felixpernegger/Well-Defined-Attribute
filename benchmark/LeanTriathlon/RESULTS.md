@@ -2,7 +2,7 @@
 
 All 111 problems of LeanTriathlon (`LiveLeanTriathlonSorry/<Name>/All.lean`, commit `2aede42`), one
 file each, ported from `Archive/benchmark/LeanTriathlon/` (see `benchmark/README.md`) and checked
-with the attribute of the new design against the tags of `WellDefinedMathlibNew`. Markers as in
+with the attribute of the new design against the tags of `WellDefinedMathlib`. Markers as in
 `Archive/benchmark/README.md`, plus `-- port:`; `status.tsv` is the last run
 (`python3 Archive/scripts/benchmark.py run leantriathlon --new`).
 

@@ -1,7 +1,7 @@
 # Kourovka notebook (formal-conjectures): results
 
 The 6 files of `FormalConjectures/Kourovka` (formal-conjectures commit `12eb5ac3`), checked with
-`prove_well_defined` against the tags of `WellDefinedMathlib`. The main statements are the
+`prove_well_defined` against the tags of `WellDefinedOldMathlib`. The main statements are the
 declarations tagged `category research …`, 8 of them, plus the recursive local definition
 `engelCommutator` (1.40) certified on its own: 9 checks. See `Archive/benchmark/README.md` for the
 setup; `status.tsv` is the last run, `triage.tsv` lists every unsolved obligation.

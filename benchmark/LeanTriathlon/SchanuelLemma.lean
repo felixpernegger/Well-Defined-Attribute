@@ -8,7 +8,7 @@ import Mathlib.Algebra.AddTorsor.Defs
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import Mathlib.Algebra.Module.Projective
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/SchanuelLemma.lean` by
 -- `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.

@@ -9,7 +9,7 @@ import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.Pointwise
 import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.InnerRegular
 import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.IsEssBdd
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `PrekopaLeindler`
 

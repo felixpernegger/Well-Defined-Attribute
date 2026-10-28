@@ -16,7 +16,7 @@ import Mathlib.Topology.Instances.CantorSet
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `BanachMazur`
 

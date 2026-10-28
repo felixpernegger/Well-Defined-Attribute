@@ -10,7 +10,7 @@ import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
 import Mathlib.RingTheory.Spectrum.Prime.RingHom
 import Mathlib.RingTheory.Ideal.Quotient.Basic
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/FinitelyManyPrimesDimOne.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

@@ -9,7 +9,7 @@ import LiveLeanTriathlonSorry.Util.Attributes
 import LiveLeanTriathlonSorry.Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import LiveLeanTriathlonSorry.Mathlib.Data.Nat.Div.Basic
 import LiveLeanTriathlonSorry.Mathlib.Data.Nat.Lcm
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/LeastCommonMultipleLowerBound.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

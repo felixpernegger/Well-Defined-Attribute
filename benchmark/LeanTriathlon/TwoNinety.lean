@@ -7,7 +7,7 @@ Authors: Numina Team
 import Mathlib
 import LiveLeanTriathlonSorry.Util.Attributes
 import LiveLeanTriathlonSorry.Mathlib.LinearAlgebra.Matrix.QuadraticForm
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/TwoNinety.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

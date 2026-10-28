@@ -9,7 +9,7 @@ Module names are unchanged. Changes made to compile against Mathlib v4.35.0-rc2 
 `-- WellDefined: …` comments (`grep -rn "WellDefined:" vendor/` lists them). Removed modules, now in Mathlib:
 `FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac` (`Mathlib.Data.Nat.MaxPrimeFac`).
 Well-definedness tags for these declarations live in the mirror
-`WellDefinedMathlibNew/FormalConjecturesForMathlib/` (see `scripts/mirror.py`).
+`WellDefinedMathlib/FormalConjecturesForMathlib/` (see `scripts/mirror.py`).
 
 `FormalConjecturesUtil/` and `FormalConjecturesUtil.lean` (the `answer(…)` elaborator and the
 `category`/`AMS` attributes that the problem files use) are copied from the same repository at
@@ -37,4 +37,4 @@ Algebra.Module.Matrix.Defs, Analysis.Complex.Norm, Data.Fintype.Card,
 MeasureTheory.Measure.MeasureSpaceDef, Order.Antichain, Order.Interval.Set.Defs,
 Probability.Process.Adapted, Topology.Connected.LocallyConnected}` (under
 `LiveLeanTriathlonSorry.`). Well-definedness tags for these declarations live in the mirror
-`WellDefinedMathlibNew/LiveLeanTriathlonSorry/`.
+`WellDefinedMathlib/LiveLeanTriathlonSorry/`.

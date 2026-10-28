@@ -32,7 +32,7 @@ and the collections of formal-conjectures, in `FormalConjectures/`: `erdos`
 keep their relative path, which is also their name for `run`.
 
 Each file keeps the upstream text up to these mechanical changes: no `module` system (`public
-import` becomes `import`, `@[expose] public section` is dropped), `import WellDefinedBenchmark`
+import` becomes `import`, `@[expose] public section` is dropped), `import WellDefinedOldBenchmark`
 (the tags and the discharger), imports of other problems inlined (`erdos`: their bodies;
 `leantriathlon`: their imports), `@[well_defined for body]` on every `def` and `abbrev`, and
 `#well_defined_obligations` plus `prove_well_defined` after each main statement.
@@ -194,7 +194,7 @@ class LeanTriathlon:
         header, own_imports, _, body = split_file(self.lines(src, name))
         imports = list(dict.fromkeys(self.problem_imports(src, name)))
         dropped = [i for i in own_imports if self.problem_import_re.match(i)]
-        out = header + [f"import {i}" for i in imports] + ["import WellDefinedBenchmark", ""]
+        out = header + [f"import {i}" for i in imports] + ["import WellDefinedOldBenchmark", ""]
         out += [
             f"/-! # LeanTriathlon: `{name}`",
             "",
@@ -273,7 +273,7 @@ class Collection:
         header, imports, middle, body = split_file(self.lines_of(path))
         plain, inlined = self.inline(src, imports, set())
         mains = [(i, n) for i, _, n, a in decls(body) if self.main_attr_re.search(a)]
-        out = header + [f"import {i}" for i in dict.fromkeys(plain)] + ["import WellDefinedBenchmark"]
+        out = header + [f"import {i}" for i in dict.fromkeys(plain)] + ["import WellDefinedOldBenchmark"]
         out += ["", *PRUNE_OFF]
         out += middle
         out += [
@@ -521,8 +521,8 @@ def buckets(suite, args):
 
 
 # Porting a benchmark file of the old design to the new one (`port`).
-PORT_IMPORTS = {"WellDefinedBenchmark": "WellDefinedBenchmarkNew", "WellDefinedOld": "WellDefined",
-                "WellDefinedMathlib": "WellDefinedMathlibNew"}
+PORT_IMPORTS = {"WellDefinedOldBenchmark": "WellDefinedBenchmark", "WellDefinedOld": "WellDefined",
+                "WellDefinedOldMathlib": "WellDefinedMathlib"}
 ATTR_RE = re.compile(r"^@\[(?P<inner>.*)\]\s*$")
 PROVE_RE = re.compile(r"^prove_well_defined (?P<name>\S+)(?: by(?P<rest>.*))?$")
 WD_UNFOLD_RE = re.compile(r"\(try wd_unfold\);?\s*|try wd_unfold;?\s*|wd_unfold\s*(?:;|<;>)\s*")

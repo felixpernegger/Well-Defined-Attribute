@@ -16,7 +16,7 @@ import Mathlib.Topology.Instances.CantorSet
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/BanachMazur.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

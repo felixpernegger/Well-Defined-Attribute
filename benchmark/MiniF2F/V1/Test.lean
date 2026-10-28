@@ -1,6 +1,6 @@
 import Mathlib
 import WellDefined
-import WellDefinedMathlibNew
+import WellDefinedMathlib
 
 -- port: ported from `Archive/benchmark/MiniF2F/V1/Test.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

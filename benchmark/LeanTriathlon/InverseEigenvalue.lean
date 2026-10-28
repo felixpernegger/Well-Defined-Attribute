@@ -9,7 +9,7 @@ import Mathlib.Data.Nat.Totient
 import Mathlib.Data.Sym.Sym2
 import Mathlib.Tactic.NormNum.GCD
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/InverseEigenvalue.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

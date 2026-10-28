@@ -13,7 +13,7 @@ import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.Pointwise
 import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.InnerRegular
 import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.IsEssBdd
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/AndersonTheorem.lean` by
 -- `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.

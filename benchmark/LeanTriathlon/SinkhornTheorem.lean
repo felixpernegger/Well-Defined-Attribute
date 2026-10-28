@@ -7,7 +7,7 @@ Authors: Numina Team
 import Mathlib
 import Mathlib.Analysis.Convex.DoublyStochasticMatrix
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/SinkhornTheorem.lean` by
 -- `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.

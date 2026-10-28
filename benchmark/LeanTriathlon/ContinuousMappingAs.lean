@@ -6,7 +6,7 @@ Authors: Numina Team
 
 import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/ContinuousMappingAs.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

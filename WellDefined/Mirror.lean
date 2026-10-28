@@ -3,14 +3,14 @@ import WellDefined.Resolve
 /-!
 # Homes of well-definedness tags
 
-Tags for Mathlib declarations are kept in `WellDefinedMathlibNew`, a mirror of Mathlib: the tags
+Tags for Mathlib declarations are kept in `WellDefinedMathlib`, a mirror of Mathlib: the tags
 that can first be stated in the module `Mathlib.M` live in the module
-`WellDefinedMathlibNew.Mathlib.M`, which imports `Mathlib.M` and the mirrors of `Mathlib.M`'s
+`WellDefinedMathlib.Mathlib.M`, which imports `Mathlib.M` and the mirrors of `Mathlib.M`'s
 ancestors (see `scripts/mirror.py`). The vendored libraries (`FormalConjecturesForMathlib`,
 `LiveLeanTriathlonSorry`) and the core libraries `Init` and `Std` are mirrored the same way
-(`WellDefinedMathlibNew.Init.Data.List.Basic`, …). Tags that need declarations from outside these
+(`WellDefinedMathlib.Init.Data.List.Basic`, …). Tags that need declarations from outside these
 libraries (`Lean`, Batteries, …) and otherwise only from core live in the module
-`WellDefinedMathlibNew.Core`, which also imports every mirror of a core module.
+`WellDefinedMathlib.Core`, which also imports every mirror of a core module.
 
 This module is not imported by `WellDefined` (a change here would invalidate the whole mirror):
 import `WellDefined.Mirror` to use `#well_defined_home`.
@@ -25,7 +25,7 @@ namespace WellDefined
 open Lean Meta Elab Command
 
 /-- The root of the mirror of Mathlib. -/
-def mirrorRoot : Name := `WellDefinedMathlibNew
+def mirrorRoot : Name := `WellDefinedMathlib
 
 /-- The module of the mirror holding the tags of declarations from outside of the mirrored
 libraries; it imports the mirrors of the core modules. -/
@@ -35,10 +35,10 @@ def mirrorCore : Name := mirrorRoot ++ `Core
 def mirroredRoots : List Name :=
   [`Mathlib, `FormalConjecturesForMathlib, `LiveLeanTriathlonSorry, `Init, `Std]
 
-/-- The mirrored libraries of core, whose mirrors `WellDefinedMathlibNew.Core` imports. -/
+/-- The mirrored libraries of core, whose mirrors `WellDefinedMathlib.Core` imports. -/
 def coreRoots : List Name := [`Init, `Std]
 
-/-- The mirror of the module `mod`, e.g. `WellDefinedMathlibNew.Mathlib.Data.Nat.Defs`. -/
+/-- The mirror of the module `mod`, e.g. `WellDefinedMathlib.Mathlib.Data.Nat.Defs`. -/
 def mirrorOf (mod : Name) : Name := mirrorRoot ++ mod
 
 /-- The module mirrored by `mod`, if `mod` is a mirror. -/
@@ -71,7 +71,7 @@ partial def constantModules (env : Environment) (cs : Array Name) : NameSet := I
   return mods
 
 /-- The homes of a tag mentioning the constants `cs`: the mirrors of the minimal modules of the
-mirrored libraries importing all modules of `cs`, or `[WellDefinedMathlibNew.Core]` if these are
+mirrored libraries importing all modules of `cs`, or `[WellDefinedMathlib.Core]` if these are
 outside the mirrored libraries (e.g. in `Lean` or Batteries) or in core. -/
 def homeModules (env : Environment) (cs : Array Name) : Array Name := Id.run do
   let mods := constantModules env cs
@@ -118,7 +118,7 @@ def PatternEntry.constants (entry : PatternEntry) : Array Name :=
   (#[entry.pattern] ++ entry.conds).foldl (fun cs e => pushNew cs e.getUsedConstants) #[]
 
 /-- The source file of the module `mod` in this repository, e.g.
-`WellDefinedMathlibNew/Mathlib/Data/Nat/Defs.lean`. -/
+`WellDefinedMathlib/Mathlib/Data/Nat/Defs.lean`. -/
 def mirrorPath (mod : Name) : String :=
   "/".intercalate (mod.components.map (·.toString)) ++ ".lean"
 

@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 import FormalConjecturesUtil
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/1102.4662/AtiyahSutcliffe.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

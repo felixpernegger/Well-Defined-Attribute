@@ -1,19 +1,19 @@
 # Overtagging: witnessed false alarms
 
-Tags of `WellDefinedMathlibNew/` seen to produce obligations that are false or pointless for
+Tags of `WellDefinedMathlib/` seen to produce obligations that are false or pointless for
 honest statements. Unlike the per-library files, these are not judgement calls about a
 convention. Each entry is a concrete statement whose obligations we watched fail, either in a
 probe or in the miniF2F re-run (`Archive/benchmark/RESULTS.md`, finding 7). `✗` means the
 auto-discharger did not close the obligation.
 
 Probe statements are written as theorems, followed by `#well_defined_obligations`, with
-`import Mathlib`, `WellDefinedOld` and `WellDefinedMathlib`.
+`import Mathlib`, `WellDefinedOld` and `WellDefinedOldMathlib`.
 
 ## Wrong conditions (the obligation is false or unrelated to any junk)
 
 ### `sSup` / `sInf` / `iSup` / `iInf` on `ConditionallyCompleteLinearOrderBot`
 
-[mirror](../WellDefinedMathlibNew/Mathlib/Order/ConditionallyCompleteLattice/Basic.lean), tail
+[mirror](../WellDefinedMathlib/Mathlib/Order/ConditionallyCompleteLattice/Basic.lean), tail
 section. The tags are `sSup s if [s.Nonempty, BddAbove s]` and `sInf s if [s.Nonempty,
 BddBelow s]`, the conditions of `ℝ`, reused for the class.
 
@@ -36,9 +36,9 @@ BddBelow s]`, the conditions of `ℝ`, reused for the class.
   `CompleteLattice α` is found".
 
   **Fixed with per-type tags** (Erdős benchmark): `sSup`, `sInf`, `iSup`, `iInf` are total on
-  `ℕ∞` ([mirror](../WellDefinedMathlibNew/Mathlib/Data/ENat/Lattice.lean)), `ℝ≥0∞`
-  ([mirror](../WellDefinedMathlibNew/Mathlib/Basic/ENNReal/Basic.lean)) and `EReal`
-  ([mirror](../WellDefinedMathlibNew/Mathlib/Data/EReal/Basic.lean)); the concrete type is more
+  `ℕ∞` ([mirror](../WellDefinedMathlib/Mathlib/Data/ENat/Lattice.lean)), `ℝ≥0∞`
+  ([mirror](../WellDefinedMathlib/Mathlib/Basic/ENNReal/Basic.lean)) and `EReal`
+  ([mirror](../WellDefinedMathlib/Mathlib/Data/EReal/Basic.lean)); the concrete type is more
   specific than the class pattern. Other complete lattices are still affected.
 - **Spill-over through unfolding: `x⁻¹` on `ℝ≥0∞`.** `ENNReal`'s inverse is defined as
   `sInf {b | 1 ≤ x * b}`, and the checker sees through the instance.
@@ -50,7 +50,7 @@ BddBelow s]`, the conditions of `ℝ`, reused for the class.
 
 ### `limsup` / `liminf` / `limsSup` / `limsInf` on complete lattices
 
-[mirror](../WellDefinedMathlibNew/Mathlib/Order/LiminfLimsup.lean). The tags take
+[mirror](../WellDefinedMathlib/Mathlib/Order/LiminfLimsup.lean). The tags take
 `[ConditionallyCompleteLattice α]` and require `IsBounded`/`IsCobounded`. The comment there
 says they are "always fine in complete lattices", but the obligations still have to be
 discharged.
@@ -63,8 +63,8 @@ These are true (`isBounded_le_of_top`, `isCobounded_le_of_bot`), but measure the
 exception, as for `sSup`, or with discharger lemmas.
 
 **Fixed with per-type tags** for `limsup`/`liminf` (Erdős benchmark, e.g. Erdős 28 on `ℕ∞`):
-total on `ℝ≥0∞` and `EReal` ([mirror](../WellDefinedMathlibNew/Mathlib/Order/Filter/ENNReal.lean))
-and `ℕ∞` ([mirror](../WellDefinedMathlibNew/Mathlib/Analysis/SpecificLimits/Normed.lean), the first
+total on `ℝ≥0∞` and `EReal` ([mirror](../WellDefinedMathlib/Mathlib/Order/Filter/ENNReal.lean))
+and `ℕ∞` ([mirror](../WellDefinedMathlib/Mathlib/Analysis/SpecificLimits/Normed.lean), the first
 module importing both). `limsSup`/`limsInf` are not fixed.
 
 ## Honest-convention tags that are noisy (all marked Questionable)

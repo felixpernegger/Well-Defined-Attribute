@@ -15,7 +15,7 @@ import Mathlib.Tactic.Attr.Register
 import LiveLeanTriathlonSorry.Util.Attributes
 import LiveLeanTriathlonSorry.Mathlib.Order.Antichain.Width
 import LiveLeanTriathlonSorry.Mathlib.Classical.Choose
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/Dilworth.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

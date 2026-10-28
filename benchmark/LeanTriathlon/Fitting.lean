@@ -8,7 +8,7 @@ import Mathlib
 import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 import Mathlib.GroupTheory.Nilpotent
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/Fitting.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

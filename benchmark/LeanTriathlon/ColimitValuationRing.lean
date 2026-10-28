@@ -7,7 +7,7 @@ Authors: Numina Team
 import Mathlib.RingTheory.Valuation.ValuationRing
 import Mathlib.Algebra.Colimit.Ring
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/ColimitValuationRing.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

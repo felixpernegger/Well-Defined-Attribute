@@ -1,0 +1,99 @@
+import Mathlib
+import WellDefinedOld
+import WellDefinedOldMathlib
+
+/-! # Shared setup of the benchmarks
+
+Imported by the LeanTriathlon, Erdős and Wikipedia benchmarks (`Archive/benchmark/`): all tags of
+`WellDefinedOldMathlib`, and named tactics for side conditions that `grind` misses. `wd_discharger`
+itself is not extended: it stays `wd_unfold` and `grind`. Obligations it leaves open are closed
+explicitly per statement, in `prove_well_defined X by …`, with these tactics or by hand.
+-/
+
+/-- Numeric side conditions (`Real.log 2 ≠ 0`, `0 < √3`, …) and hypothesis-aware arithmetic
+(`∧`-hypotheses, `Finset` membership, casts). The miniF2F files keep their own copy. -/
+macro "wd_arith" : tactic => `(tactic| first
+  | positivity
+  | (norm_num at *; done)
+  | (norm_num [*] at *; done)
+  | (intros
+     try simp only [Finset.mem_Icc, Finset.mem_Ico, Finset.mem_Ioc, Finset.mem_range] at *
+     casesm* _ ∧ _
+     first
+       | omega
+       | (norm_cast <;> omega)
+       | (apply ne_of_gt
+          first
+            | positivity
+            | (norm_cast <;> omega)
+            | nlinarith
+            | (apply Real.log_pos; first | assumption | (norm_cast <;> omega) | linarith))
+       | (apply ne_of_lt; nlinarith)
+       | nlinarith))
+
+/-- Side conditions of the research-level statements of LeanTriathlon: instances
+(`CompleteSpace ℝ`), sums over and subsets of finite types, `0 ≤ normSq z`, `0 < log n` from a
+lower bound on `n`, finite ranks of finite-dimensional spaces; also behind the predicates of
+`for body` definitions (`wd_unfold`). -/
+macro "wd_lt_tactics" : tactic => `(tactic| (
+  intros
+  try wd_unfold
+  intros
+  first
+    | infer_instance
+    | exact Summable.of_finite
+    | exact Set.toFinite _
+    | exact Complex.normSq_nonneg _
+    | exact Module.rank_lt_aleph0 _ _
+    | (simp only [Module.rank_lt_aleph0, implies_true, and_self, true_and, and_true,
+        Finset.mem_univ, forall_const]; done)
+    | (apply Real.log_pos; first | (norm_cast; omega) | (norm_num at *; linarith))))
+
+/-- `extremalNumber n H` needs `H.Free ⊥`: true when `H` has the edge `0 — 1` (cycles, cliques). -/
+macro "wd_free_bot" : tactic => `(tactic| (
+  intros
+  apply SimpleGraph.free_bot
+  rw [ne_eq, ← SimpleGraph.edgeSet_eq_empty, ← ne_eq, ← Set.nonempty_iff_ne_empty]
+  exact ⟨s(0, 1), by simp [SimpleGraph.cycleGraph_adj]⟩))
+
+/-- Recurring side conditions of the Erdős problems: clique and independence numbers of finite
+graphs (`BddAbove`), `Nat.nth Nat.Prime n` (`n < encard` of the primes), densities relative to
+`univ` (`∀ᶠ b, (univ ∩ Iio b).Nonempty`), products of positive factors, `NeZero`, monic
+polynomials, primes, `φ n ≤ n`. -/
+macro "wd_erdos" : tactic => `(tactic| (
+  intros
+  first
+    | exact ⟨Fintype.card _, by rintro _ ⟨s, hs⟩; exact hs.card_eq ▸ s.card_le_univ⟩
+    | (rw [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]; exact ENat.natCast_lt_top _)
+    | exact Filter.eventually_atTop.2 ⟨1, fun b hb => ⟨0, by simp; omega⟩⟩
+    | exact Nat.cast_ne_zero.mpr (Finset.prod_ne_zero_iff.mpr fun i hi => by simp at hi; omega)
+    | exact Nat.pos_of_ne_zero (NeZero.ne _)
+    | (apply Polynomial.Monic.ne_zero; assumption)
+    | (apply Nat.Prime.ne_one; assumption)
+    | exact Nat.totient_le _))
+
+/-- Introduce, unfold `for body` predicates and split conjunctions (without introducing `¬`/`≠`),
+recursively. -/
+macro "wd_split" : tactic => `(tactic| (
+  intros
+  repeat' first
+    | (apply And.intro)
+    | (fail_if_no_progress intros)
+    | (fail_if_no_progress wd_unfold)))
+
+/-- Recurring leaves of the Wikipedia problems, after `wd_split`: instances, numerals,
+positivity, `Nat.nth` of the primes (also as `_root_.Prime`), `1 ≤ p` for primes, `Γ` at positive
+arguments (`x ≠ -n`), dominating sets of finite graphs. -/
+macro "wd_leaves" : tactic => `(tactic| (
+  wd_split
+  all_goals first
+    | infer_instance
+    | (norm_num at *; done)
+    | positivity
+    | (rw [Set.Infinite.encard_eq Nat.infinite_setOfPred_prime]; exact ENat.natCast_lt_top _)
+    | (rw [Set.Infinite.encard_eq (by
+          convert Nat.infinite_setOfPred_prime using 2; ext; exact Nat.prime_iff.symm)]
+       exact ENat.natCast_lt_top _)
+    | (apply le_of_lt; apply Nat.Prime.one_lt; assumption)
+    | (apply ne_of_gt; exact lt_of_le_of_lt (neg_nonpos.2 (Nat.cast_nonneg _)) (by positivity))
+    | exact ⟨Finset.univ, fun v => Or.inl (Finset.mem_coe.2 (Finset.mem_univ v))⟩))

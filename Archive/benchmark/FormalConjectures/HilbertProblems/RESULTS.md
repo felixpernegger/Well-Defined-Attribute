@@ -1,7 +1,7 @@
 # Hilbert's problems (formal-conjectures): results
 
 The 2 files of `FormalConjectures/HilbertProblems` (formal-conjectures commit `12eb5ac3`), checked
-with `prove_well_defined` against the tags of `WellDefinedMathlib`: 9 main statements (tagged
+with `prove_well_defined` against the tags of `WellDefinedOldMathlib`: 9 main statements (tagged
 `category research …` or `textbook`). See `Archive/benchmark/README.md` for the setup; `status.tsv` is
 the last run.
 

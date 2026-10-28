@@ -7,7 +7,7 @@ Authors: Numina Team
 import Mathlib
 import LiveLeanTriathlonSorry.Util.Attributes
 import LiveLeanTriathlonSorry.Mathlib.LinearAlgebra.Matrix.QuadraticForm
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `Fifteen`
 

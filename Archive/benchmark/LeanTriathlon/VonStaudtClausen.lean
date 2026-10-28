@@ -10,7 +10,7 @@ import LiveLeanTriathlonSorry.Mathlib.Data.ZMod.Basic
 import LiveLeanTriathlonSorry.Mathlib.RingTheory.Localization.Integer
 import LiveLeanTriathlonSorry.Util.Attributes
 import LiveLeanTriathlonSorry.Mathlib.Logic.IsEmpty
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `VonStaudtClausen`
 

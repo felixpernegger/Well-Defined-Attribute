@@ -8,7 +8,7 @@ import Mathlib.Tactic.Attr.Register
 import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Tactic.Rify
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `PolygonalNumberTheorem`
 

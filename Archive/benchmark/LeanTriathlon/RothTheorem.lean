@@ -7,7 +7,7 @@ Authors: Numina Team
 import Mathlib
 import LiveLeanTriathlonSorry.Util.Attributes
 import LiveLeanTriathlonSorry.Mathlib.Data.ENNReal.Operations
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `RothTheorem`
 

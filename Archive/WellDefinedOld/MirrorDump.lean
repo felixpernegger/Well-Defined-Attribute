@@ -10,7 +10,7 @@ listed, separated by spaces) and `WD_MIRROR_OUT` (the output file). It writes a 
 * `modules`: every imported module with its direct imports,
 * `decls`: for each requested module, the declarations of the review checklist of its mirror,
   each with signals of junk values for `mirror.py triage`,
-* `mirror`: for each module of `WellDefinedMathlib`, its tags with their heads and homes.
+* `mirror`: for each module of `WellDefinedOldMathlib`, its tags with their heads and homes.
 -/
 
 namespace WellDefined.MirrorDump

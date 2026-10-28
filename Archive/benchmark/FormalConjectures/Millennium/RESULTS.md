@@ -1,7 +1,7 @@
 # Millennium problems (formal-conjectures): results
 
 The 5 files of `FormalConjectures/Millennium` (formal-conjectures commit `12eb5ac3`), checked with
-`prove_well_defined` against the tags of `WellDefinedMathlib`. The main statements are the
+`prove_well_defined` against the tags of `WellDefinedOldMathlib`. The main statements are the
 declarations tagged `category research …`: 25 checks. See `Archive/benchmark/README.md` for the setup;
 `status.tsv` is the last run, `triage.tsv` lists every unsolved obligation.
 

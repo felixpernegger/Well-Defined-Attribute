@@ -18,7 +18,7 @@ prove_well_defined div_mul_le        -- adds the certificate `div_mul_le.well_de
 The design being developed lives at the top level:
 
 - `WellDefined/` (library), `WellDefinedTest/` (tests), `Playground.lean` (tutorial by example).
-- `WellDefinedMathlibNew/` — well-definedness tags for Mathlib, core and the vendored libraries,
+- `WellDefinedMathlib/` — well-definedness tags for Mathlib, core and the vendored libraries,
   one module per mirrored module (maintained with `scripts/mirror.py`).
 - `benchmark/` — miniF2F, LeanTriathlon and
   [formal-conjectures](https://github.com/google-deepmind/formal-conjectures), one file per problem.
@@ -26,9 +26,9 @@ The design being developed lives at the top level:
 - `vendor/` — vendored support libraries of the benchmarks (`vendor/README.md`).
 
 `Archive/` holds the design before it (`WellDefinedOld`, `WellDefinedOldTest`, its Mathlib tags
-`WellDefinedMathlib` and benchmarks, `AUDIT.md`); it is frozen and kept for reference. Both designs
-use the namespace `WellDefined` and the same command names, so a file imports one of them, never
-both.
+`WellDefinedOldMathlib` and benchmarks, `AUDIT.md`); it is frozen and kept for reference. Both
+designs use the namespace `WellDefined` and the same command names, so a file imports one of them,
+never both.
 
 ## Building and testing
 

@@ -1,11 +1,11 @@
-import WellDefinedMathlib.Core
+import WellDefinedOldMathlib.Core
 import WellDefinedOld.MirrorDump
 
 /-!
 # Dump for `mirror.py sync --core`
 
 Like `Archive/scripts/MirrorDump.lean`, but only imports the mirror of core
-(`WellDefinedMathlib.Core` and the mirrors of `Init` and `Std` modules), so it runs in seconds
+(`WellDefinedOldMathlib.Core` and the mirrors of `Init` and `Std` modules), so it runs in seconds
 without Mathlib. See `WellDefinedOld.MirrorDump` for the environment variables and the output.
 -/
 

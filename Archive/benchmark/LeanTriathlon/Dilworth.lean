@@ -15,7 +15,7 @@ import Mathlib.Tactic.Attr.Register
 import LiveLeanTriathlonSorry.Util.Attributes
 import LiveLeanTriathlonSorry.Mathlib.Order.Antichain.Width
 import LiveLeanTriathlonSorry.Mathlib.Classical.Choose
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `Dilworth`
 

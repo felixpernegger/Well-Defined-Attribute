@@ -6,7 +6,7 @@ Authors: Numina Team
 
 import Mathlib
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `CameronErdos`
 
@@ -20,7 +20,7 @@ section Main
 open Set Filter Asymptotics
 
 -- ported: renamed from `IsSumFree`, which `FormalConjecturesForMathlib` (imported through
--- `WellDefinedMathlib`) declares as well.
+-- `WellDefinedOldMathlib`) declares as well.
 @[well_defined for body]
 def IsSumFree' {R : Type*} [Add R] (s : Set R) : Prop :=
   ∀ᵉ (a ∈ s) (b ∈ s) (c ∈ s), a + b ≠ c

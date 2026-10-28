@@ -1,7 +1,7 @@
 # Wikipedia problems (formal-conjectures): results
 
 The 158 files of `FormalConjectures/Wikipedia` (formal-conjectures commit `12eb5ac3`), one
-benchmark file each, checked with `prove_well_defined` against the tags of `WellDefinedMathlib`.
+benchmark file each, checked with `prove_well_defined` against the tags of `WellDefinedOldMathlib`.
 The main statements are the declarations tagged `category research …` or `textbook`, 505 of them,
 plus 3 recursive local definitions certified on their own: 508 checks. `wd_discharger` is plain
 (`wd_unfold`, `grind`); what it misses is proved per statement in `prove_well_defined X by …`. See
@@ -22,7 +22,7 @@ condition), **65 fail**, and **every failure is triaged** (a comment above its c
 | Outcome | Statements |
 |---|---|
 | certified by `wd_discharger` alone | 294 |
-| certified with the named tactics of `Archive/WellDefinedBenchmark.lean` (`wd_leaves`, `wd_arith`, `wd_lt_tactics`, `wd_erdos`) | 59 |
+| certified with the named tactics of `Archive/WellDefinedOldBenchmark.lean` (`wd_leaves`, `wd_arith`, `wd_lt_tactics`, `wd_erdos`) | 59 |
 | certified with a hand proof | 27 |
 | certified with a `sorry` (evidently true side condition, reason in the file) | 63 |
 | **certified in total** | **443** |

@@ -8,7 +8,7 @@ import Mathlib.Data.Rat.Encodable
 import Mathlib.Analysis.RCLike.Basic
 import LiveLeanTriathlonSorry.Mathlib.Classical
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `Froda`
 

@@ -8,7 +8,7 @@ import Mathlib
 import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 import Mathlib.GroupTheory.Nilpotent
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `Fitting`
 

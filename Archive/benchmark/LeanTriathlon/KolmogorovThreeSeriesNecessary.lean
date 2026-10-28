@@ -18,7 +18,7 @@ import LiveLeanTriathlonSorry.Util.Attributes
 import Mathlib.Tactic.Attr.Register
 import LiveLeanTriathlonSorry.Mathlib.Probability.Moments.Variance
 import LiveLeanTriathlonSorry.Mathlib.Probability.Martingale.Basic
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `KolmogorovThreeSeriesNecessary`
 

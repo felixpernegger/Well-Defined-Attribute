@@ -10,7 +10,7 @@ import Mathlib.Algebra.ContinuedFractions.Determinant
 import Mathlib.Algebra.ContinuedFractions.Computation.TerminatesIffRat
 import Mathlib.Tactic.Attr.Register
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/HurwitzApproximation.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

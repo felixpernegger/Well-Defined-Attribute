@@ -13,7 +13,7 @@ import Mathlib.Data.Set.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/McMillan.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

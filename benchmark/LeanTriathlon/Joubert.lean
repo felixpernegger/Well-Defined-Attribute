@@ -6,7 +6,7 @@ Authors: Numina Team
 
 import Mathlib.FieldTheory.SeparableClosure
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/Joubert.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

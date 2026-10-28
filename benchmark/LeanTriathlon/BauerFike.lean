@@ -12,7 +12,7 @@ import Mathlib.LinearAlgebra.Eigenspace.Zero
 import Mathlib.LinearAlgebra.Matrix.IsDiag
 import LiveLeanTriathlonSorry.Util.Attributes
 import LiveLeanTriathlonSorry.Mathlib.LinearAlgebra.Eigenspace.Basic
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/BauerFike.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

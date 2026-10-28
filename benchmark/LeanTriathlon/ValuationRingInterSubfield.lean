@@ -9,7 +9,7 @@ import Mathlib.Algebra.Field.Subfield.Defs
 import Mathlib.Algebra.Ring.Subring.Basic
 import Mathlib.Tactic.NormNum
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/ValuationRingInterSubfield.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

@@ -19,7 +19,7 @@ import LiveLeanTriathlonSorry.Mathlib.Order.Interval.Finset.Defs
 import LiveLeanTriathlonSorry.Mathlib.Algebra.BigOperators.Fin
 import LiveLeanTriathlonSorry.Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.PiL2
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/BrascampLieb.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

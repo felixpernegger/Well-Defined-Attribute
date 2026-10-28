@@ -8,7 +8,7 @@ import Mathlib.Algebra.AddTorsor.Defs
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import Mathlib.Algebra.Module.Projective
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `SchanuelLemma`
 

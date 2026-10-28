@@ -94,7 +94,7 @@ division in exponents (`x ^ (1 / 3)`).
    `norm_cast`, `nlinarith`, `Real.log_pos`) closes most of them. The remaining misses
    (`Nat.le_self_pow`, `ZMod` units, factorial divisibility, `rpow` positivity, …) were proved by
    hand.
-5. **Tags of core** (`Archive/WellDefinedMathlib/Init/`, added after the first full run). Re-running
+5. **Tags of core** (`Archive/WellDefinedOldMathlib/Init/`, added after the first full run). Re-running
    with them changed three problems. v2s `mathd_algebra_184` became a finding: `Fin 3`
    wrap-around (`Fin.add`, a questionable tag in `Archive/Questionable/Core.md`) makes it vacuous. v1
    `numbertheory_prmdvsneqnsqmodpeq0` (`n ^ 2 % p` on `ℤ` needs `↑p ≠ 0`) and v2s

@@ -1,7 +1,7 @@
 # OEIS (formal-conjectures): results
 
 The 227 files of `FormalConjectures/OEIS` (formal-conjectures commit `12eb5ac3`), one benchmark file
-each, checked with `prove_well_defined` against the tags of `WellDefinedMathlib`. 89026 and 105033
+each, checked with `prove_well_defined` against the tags of `WellDefinedOldMathlib`. 89026 and 105033
 have only test statements and are left out, so 225 files. The main statements are the declarations
 tagged `category research …` or `textbook`, 332 of them, plus 53 recursive local definitions
 certified on their own: 385 checks. `wd_discharger` is plain (`wd_unfold`, `grind`); what it misses
@@ -27,7 +27,7 @@ side conditions are UNRESOLVED:
 | Outcome | Checks |
 |---|---|
 | certified by `wd_discharger` alone | 161 |
-| certified with the named tactics of `Archive/WellDefinedBenchmark.lean` (`wd_erdos`) | 4 |
+| certified with the named tactics of `Archive/WellDefinedOldBenchmark.lean` (`wd_erdos`) | 4 |
 | certified with a hand proof, in `prove_well_defined … by` or in a `well_defined_iff` of a sequence | 112 |
 | certified with a `sorry` (evidently true side condition, reason in the file) | 25 |
 | **certified in total** | **302** |

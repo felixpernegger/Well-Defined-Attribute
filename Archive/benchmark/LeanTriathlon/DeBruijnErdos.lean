@@ -10,7 +10,7 @@ import Mathlib.Combinatorics.SimpleGraph.Basic
 import Mathlib.Topology.Connected.Separation
 import Mathlib.Topology.GDelta.MetrizableSpace
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `DeBruijnErdos`
 

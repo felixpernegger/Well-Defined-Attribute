@@ -1,7 +1,7 @@
 # MathOverflow problems (formal-conjectures): results
 
 The 13 files of `FormalConjectures/Mathoverflow` (formal-conjectures commit `12eb5ac3`), one
-benchmark file each, checked with `prove_well_defined` against the tags of `WellDefinedMathlib`.
+benchmark file each, checked with `prove_well_defined` against the tags of `WellDefinedOldMathlib`.
 The main statements are the declarations tagged `category research …` or `textbook`, 29 of them,
 plus 1 recursive local definition certified on its own (`Mathoverflow75792.Reachable.decAux`):
 30 checks. `wd_discharger` is plain (`wd_unfold`, `grind`); what it misses is proved per statement
@@ -19,7 +19,7 @@ benign.
 | Outcome | Checks |
 |---|---|
 | certified by `wd_discharger` alone | 20 |
-| certified with the named tactics of `Archive/WellDefinedBenchmark.lean` | 0 |
+| certified with the named tactics of `Archive/WellDefinedOldBenchmark.lean` | 0 |
 | certified with a hand proof, in `prove_well_defined … by` or in a `well_defined_iff` of a local definition | 5 |
 | certified with a `sorry` | 0 |
 | **certified in total** | **25** |

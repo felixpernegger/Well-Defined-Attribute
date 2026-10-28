@@ -7,7 +7,7 @@ Authors: Numina Team
 import Mathlib.Data.Real.StarOrdered
 import Mathlib.Geometry.Euclidean.Triangle
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/Hinge.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

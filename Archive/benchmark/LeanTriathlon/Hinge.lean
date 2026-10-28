@@ -7,7 +7,7 @@ Authors: Numina Team
 import Mathlib.Data.Real.StarOrdered
 import Mathlib.Geometry.Euclidean.Triangle
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `Hinge`
 

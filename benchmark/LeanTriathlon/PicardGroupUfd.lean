@@ -8,7 +8,7 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
 import Mathlib.RingTheory.PicardGroup
 import Mathlib.RingTheory.Ideal.IsPrincipal
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/PicardGroupUfd.lean` by
 -- `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.

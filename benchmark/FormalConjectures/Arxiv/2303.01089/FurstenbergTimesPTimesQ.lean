@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 import FormalConjecturesUtil
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/2303.01089/FurstenbergTimesPTimesQ.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

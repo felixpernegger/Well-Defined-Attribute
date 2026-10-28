@@ -11,7 +11,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import LiveLeanTriathlonSorry.Mathlib.Data.Set.Lattice
 import LiveLeanTriathlonSorry.Mathlib.Topology.Connected.Basic
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `DifferenceSetContainsInterval`
 

@@ -15,7 +15,7 @@ import LiveLeanTriathlonSorry.Mathlib.Probability.Moments.Variance
 import LiveLeanTriathlonSorry.Mathlib.Probability.Moments.VarianceALittleMore
 import LiveLeanTriathlonSorry.Util.Attributes
 import LiveLeanTriathlonSorry.Mathlib.Probability.Martingale.Basic
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/KolmogorovThreeSeriesSufficient.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 

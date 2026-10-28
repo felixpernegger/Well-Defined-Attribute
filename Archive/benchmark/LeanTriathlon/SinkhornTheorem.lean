@@ -7,7 +7,7 @@ Authors: Numina Team
 import Mathlib
 import Mathlib.Analysis.Convex.DoublyStochasticMatrix
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `SinkhornTheorem`
 

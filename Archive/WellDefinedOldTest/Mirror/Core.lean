@@ -1,11 +1,11 @@
-import WellDefinedMathlib.Core
+import WellDefinedOldMathlib.Core
 
 /-!
 # Tags of core in the mirror
 
-One representative term per shape of tag in the mirror of core (`Archive/WellDefinedMathlib/Init/`):
-notation that resolves to a tagged function by unfolding its instance, the generic `xs[i]!`, plain
-functions, and `panic!`, which is always junk.
+One representative term per shape of tag in the mirror of core
+(`Archive/WellDefinedOldMathlib/Init/`): notation that resolves to a tagged function by unfolding
+its instance, the generic `xs[i]!`, plain functions, and `panic!`, which is always junk.
 -/
 
 set_option linter.unusedVariables false
@@ -226,7 +226,7 @@ info: well-definedness obligations of 'head_add_pred':
 #guard_msgs in
 #well_defined_obligations head_add_pred
 
-/-! ## Tags of Batteries in `WellDefinedMathlib.Core` -/
+/-! ## Tags of Batteries in `WellDefinedOldMathlib.Core` -/
 
 section
 variable (l : List Nat) (i j : Nat)

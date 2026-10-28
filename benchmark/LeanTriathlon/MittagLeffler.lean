@@ -10,7 +10,7 @@ import LiveLeanTriathlonSorry.Mathlib.CategoryTheory.CofilteredSystem
 import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 import Mathlib.CategoryTheory.Limits.Shapes.Countable
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/MittagLeffler.lean` by
 -- `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.

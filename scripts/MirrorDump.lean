@@ -1,7 +1,7 @@
 import Mathlib
 import FormalConjecturesForMathlib
 import LiveLeanTriathlonSorry
-import WellDefinedMathlibNew
+import WellDefinedMathlib
 import WellDefined.MirrorDump
 
 /-!

@@ -10,7 +10,7 @@ import Mathlib.Topology.Compactness.Lindelof
 import Mathlib.MeasureTheory.Measure.Portmanteau
 import LiveLeanTriathlonSorry.Util.Attributes
 import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `ContinuousMappingLaw`
 

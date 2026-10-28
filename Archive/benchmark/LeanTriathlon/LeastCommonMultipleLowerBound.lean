@@ -9,7 +9,7 @@ import LiveLeanTriathlonSorry.Util.Attributes
 import LiveLeanTriathlonSorry.Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import LiveLeanTriathlonSorry.Mathlib.Data.Nat.Div.Basic
 import LiveLeanTriathlonSorry.Mathlib.Data.Nat.Lcm
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `LeastCommonMultipleLowerBound`
 

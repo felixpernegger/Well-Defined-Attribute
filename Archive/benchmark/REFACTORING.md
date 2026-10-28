@@ -74,7 +74,7 @@ this kind.
 3. Close what `wd_discharger` (plain `wd_unfold` + `grind`; never extend it) leaves:
    - `prove_well_defined X.refactored by …`. The goals arrive already introduced, with the
      theorem's binder names: do not `intro` them again.
-   - The named tactics of `Archive/WellDefinedBenchmark.lean` help (`wd_split` unfolds and splits;
+   - The named tactics of `Archive/WellDefinedOldBenchmark.lean` help (`wd_split` unfolds and splits;
      `wd_leaves`, `wd_arith`, …).
    - To see the goals, put `trace_state` in a scratch copy.
 4. Prove `X.iff_refactored`. **Never use `X` or `X.refactored` themselves in that proof**: they

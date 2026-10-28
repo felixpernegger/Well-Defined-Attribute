@@ -2,7 +2,7 @@
 
 The 48 files of `FormalConjectures/WrittenOnTheWallII` (formal-conjectures commit `12eb5ac3`;
 upstream's `Test` has only test statements and is left out), one benchmark file each, checked with
-`prove_well_defined` against the tags of `WellDefinedMathlib`. The main statements are the
+`prove_well_defined` against the tags of `WellDefinedOldMathlib`. The main statements are the
 declarations tagged `category research …`: one per file, 48 checks. The graph invariants come from
 the vendored `FormalConjecturesForMathlib` (`Combinatorics/SimpleGraph/*`), tagged in its mirror.
 `wd_discharger` is plain (`wd_unfold`, `grind`); what it misses is proved per statement in
@@ -22,7 +22,7 @@ in a case where the inequality holds anyway.
 | Outcome | Checks |
 |---|---|
 | certified by `wd_discharger` alone | 2 |
-| certified with the named tactics of `Archive/WellDefinedBenchmark.lean` | 0 |
+| certified with the named tactics of `Archive/WellDefinedOldBenchmark.lean` | 0 |
 | certified with a hand proof, in `prove_well_defined … by` (one uniform `all_goals first \| …` block of short terms per file) or in a `well_defined_iff` of a local definition | 36 |
 | certified with a `sorry` | 0 |
 | **certified in total** | **38** |
@@ -76,7 +76,7 @@ induced path (314: a single vertex), `(graphSquare G).radius ≠ ⊤` (146: `G �
    `largestInducedBipartiteSubgraphSize`, `largestInducedForestSize` and `indepNeighborsCard`
    ask for boundedness/finiteness that always holds under `[Fintype α]`; 19 files repeat the same
    two one-line proofs. A named tactic (`wd_graph`, the table above) in
-   `Archive/WellDefinedBenchmark.lean` would certify most of this collection without per-file blocks.
+   `Archive/WellDefinedOldBenchmark.lean` would certify most of this collection without per-file blocks.
 3. **`exact_mod_cast` inside `first | … | …` does not fail over**: it logs its error and
    continues (error recovery), so later alternatives are never tried and the check fails with "the
    proof contains metavariables" (19). `exact Nat.cast_ne_zero.2 …` works.

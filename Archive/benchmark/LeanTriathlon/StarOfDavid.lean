@@ -6,7 +6,7 @@ Authors: Numina Team
 
 import Mathlib
 import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `StarOfDavid`
 

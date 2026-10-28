@@ -10,7 +10,7 @@ import Mathlib.Topology.Compactness.Lindelof
 import Mathlib.MeasureTheory.Measure.Portmanteau
 import LiveLeanTriathlonSorry.Util.Attributes
 import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import WellDefinedBenchmarkNew
+import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/ContinuousMappingLaw.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
 
