@@ -57,7 +57,7 @@ x : ℝ
 theorem a'' : Set.InjOn Real.sqrt (Set.Ici 0) := fun _ hx _ hy h => (Real.sqrt_inj hx hy).1 h
 
 -- The value applies `f` only on `s`, which is what the condition says.
-@[well_defined if ∀ x ∈ s, WellDefined.DefinedAt f x]
+@[well_defined if ∀ x ∈ s, WellDefined.DefinedAt (f x)]
 def InjOn' {α β : Type*} (f : α → β) (s : Set α) : Prop :=
   ∀ ⦃x₁ : α⦄, x₁ ∈ s → ∀ ⦃x₂ : α⦄, x₂ ∈ s → f x₁ = f x₂ → x₁ = x₂
 

@@ -25,14 +25,14 @@ open WellDefined
 
 -- `{x ∈ s | p x}` only evaluates `p` on the elements of `s`.
 declare_well_defined {α : Type*} (p : α → Prop) [DecidablePred p] (s : Finset α) :
-  s.filter p if ∀ x ∈ s, DefinedAt p x
+  s.filter p if ∀ x ∈ s, DefinedAt (p x)
 
 -- Big operators only evaluate the function on the elements of the finset.
 declare_well_defined {ι M : Type*} [AddCommMonoid M] (s : Finset ι) (f : ι → M) :
-  Finset.sum s f if ∀ x ∈ s, DefinedAt f x
+  Finset.sum s f if ∀ x ∈ s, DefinedAt (f x)
 
 declare_well_defined {ι M : Type*} [CommMonoid M] (s : Finset ι) (f : ι → M) :
-  Finset.prod s f if ∀ x ∈ s, DefinedAt f x
+  Finset.prod s f if ∀ x ∈ s, DefinedAt (f x)
 
 -- Indexed suprema and infima, as `sSup` and `sInf` in `MathlibTags`.
 declare_well_defined {α : Type*} {ι : Sort*} [ConditionallyCompleteLinearOrderBot α] (f : ι → α) :
@@ -82,15 +82,15 @@ abbrev rawIterate {α : Type*} (f : α → α) (k : ℕ) (x : α) : α := f^[k] 
 -- `rawIterate` is not checked (otherwise its argument `f` would have to be well defined
 -- everywhere): the vacuous `DefinedAt` condition exempts `f`.
 declare_well_defined {α : Type*} (f : α → α) (k : ℕ) (x : α) :
-  rawIterate f k x if ∀ y ∈ (∅ : Set α), DefinedAt f y
+  rawIterate f k x if ∀ y ∈ (∅ : Set α), DefinedAt (f y)
 
 -- `f^[k] x` only evaluates `f` at `x, f x, …, f^[k - 1] x`.
 declare_well_defined {α : Type*} (f : α → α) (k : ℕ) (x : α) :
-  f^[k] x if ∀ i < k, DefinedAt f (rawIterate f i x)
+  f^[k] x if ∀ i < k, DefinedAt (f (rawIterate f i x))
 
 -- The image only evaluates the function on the elements of the finset.
 declare_well_defined {α β : Type*} [DecidableEq β] (f : α → β) (s : Finset α) :
-  s.image f if ∀ x ∈ s, DefinedAt f x
+  s.image f if ∀ x ∈ s, DefinedAt (f x)
 
 -- The docstring says `s.ncard = 0` for infinite `s`, but this is a junk value.
 declare_well_defined {α : Type*} (s : Set α) : s.ncard if s.Finite
@@ -374,7 +374,7 @@ i.e. `(m : ℝ) + f m ≤ (n : ℝ)` for all `0 < m < n`.
 on the positive integers), so that `f` only has to be well defined at `0 < m < n`. Before,
 `erdos_413.parts.i` evaluated `ω 0`. (This does not change the statement, since `ω 0 = 0`.)
 -/
-@[well_defined if ∀ m, 0 < m → m < n → WellDefined.DefinedAt f m]
+@[well_defined if ∀ m, 0 < m → m < n → WellDefined.DefinedAt (f m)]
 def IsBarrier (f : ℕ → ℝ) (n : ℕ) : Prop :=
   ∀ m < n, 0 < m → (m : ℝ) + f m ≤ n
 

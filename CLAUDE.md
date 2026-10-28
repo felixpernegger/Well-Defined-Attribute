@@ -55,7 +55,7 @@ conditions of `bar` at `x`; `h_wd` names the conditions inside `by`. Junk in a d
 constant, a condition independent of the arguments) is therefore reported once, at the definition.
 Compared with `old/` there is no `for body`/`foo.WellDefinedAt`, `well_defined_iff`,
 `prove_well_defined` of imported declarations, `#well_defined_status` or `wd_unfold`; new-only are
-value checking against the tag's own conditions, `DefinedAt` on function parameters, the
+value checking against the tag's own conditions, `DefinedAt (f a b)` on function parameters, the
 `uncheckedValue` linter and `by` on the attribute.
 
 ## Tags for Mathlib: the mirror `WellDefinedMathlibNew`

@@ -38,19 +38,22 @@ universe u v
 
 open Lean Meta Elab Term Command
 
-/-- `DefinedAt f x` may be used in well-definedness conditions to require that a *function
-argument* `f` is well defined at `x`, e.g.
+/-- `DefinedAt e` may be used in well-definedness conditions to require that the expression `e`
+is well defined, typically a *function argument* `f` applied to some points, e.g.
 ```lean
-declare_well_defined {f : ℂ → ℂ} {s : ℂ} : DifferentiableAt ℂ f s if [∀ᶠ y in nhds s, DefinedAt f y]
+declare_well_defined {f : ℂ → ℂ} {s : ℂ} :
+    DifferentiableAt ℂ f s if [∀ᶠ y in nhds s, DefinedAt (f y)]
+declare_well_defined (f : ℕ → ℕ → ℕ) (a b : ℕ) : apply2 f a b if DefinedAt (f a b)
 ```
-When checking a statement, it is replaced by the well-definedness conditions of `f x`, and the
-argument `f` is not required to be well defined everywhere. A condition built only from
-`DefinedAt`s (under binders, `∧` and operations like `∀ᶠ`) must hold when they all hold: it is
-dropped when `f` is well defined everywhere it mentions. Outside of conditions it is just
-`True` (irreducible, so that a discharger cannot prove it by unfolding). A function
-*parameter* `f` of a definition may be constrained by `DefinedAt f x` in the definition's own
-conditions; its value is then checked to apply `f` only where `DefinedAt f x` holds. -/
-@[irreducible] def DefinedAt {α : Sort u} {β : α → Sort v} (_f : (a : α) → β a) (_x : α) : Prop :=
+When checking a statement, it is replaced by the well-definedness conditions of `e`, and an
+argument `f` with `DefinedAt (f y₁ … yₙ)` in the conditions (`f` *delegated*) is not required to be
+well defined everywhere. A condition built only from `DefinedAt`s (under binders, `∧` and
+operations like `∀ᶠ`) must hold when they all hold: it is dropped when `f` is well defined
+everywhere it mentions. Outside of conditions it is just `True` (irreducible, so that a
+discharger cannot prove it by unfolding). A function *parameter* `f` of a definition may be
+constrained by `DefinedAt (f x₁ … xₙ)` in the definition's own conditions; its value is then
+checked to apply `f` only where `DefinedAt (f a₁ … aₙ)` holds. -/
+@[irreducible] def DefinedAt {α : Sort u} (_e : α) : Prop :=
   True
 
 /-- Elaborate `conds` as propositions. -/
@@ -202,6 +205,25 @@ def PatternEntry.instantiate (entry : PatternEntry) (us : List Level) (ms : Arra
     (t : Expr) : Expr :=
   (t.instantiateLevelParams entry.levelParams us).beta ms
 
+/-- Beta-reduce the redexes in `e` (e.g. `valid xs i` for an instance-determined
+`valid := fun as i => i < as.length`), except at the head of a `DefinedAt t`: in
+`DefinedAt ((fun y => …) x)` the `fun` is the function argument that the atom delegates. -/
+partial def betaOutsideDefinedAt (e : Expr) : Expr :=
+  if e.isAppOfArity ``DefinedAt 2 then
+    let t := e.appArg!
+    mkApp e.appFn! (mkAppN t.getAppFn (t.getAppArgs.map betaOutsideDefinedAt))
+  else
+  match e with
+  | .app .. =>
+    (mkAppN (betaOutsideDefinedAt e.getAppFn) (e.getAppArgs.map betaOutsideDefinedAt)).headBeta
+  | .lam n t b bi => .lam n (betaOutsideDefinedAt t) (betaOutsideDefinedAt b) bi
+  | .forallE n t b bi => .forallE n (betaOutsideDefinedAt t) (betaOutsideDefinedAt b) bi
+  | .letE n t v b nd =>
+    .letE n (betaOutsideDefinedAt t) (betaOutsideDefinedAt v) (betaOutsideDefinedAt b) nd
+  | .mdata d b => .mdata d (betaOutsideDefinedAt b)
+  | .proj s i b => .proj s i (betaOutsideDefinedAt b)
+  | _ => e
+
 /-- Try to match `e` against the pattern of `entry`. On success, `k` is applied to the universe
 levels and values of the pattern's variables, and its results are returned (if they are fully
 determined by the match). -/
@@ -222,7 +244,12 @@ def PatternEntry.matchWith? (entry : PatternEntry) (e : Expr)
       if bi.isInstImplicit && !(← m.mvarId!.isAssigned) then
         let some inst ← synthInstance? (← inferType m) | return none
         unless ← isDefEq m inst do return none
-    let rs ← (k us ms).mapM instantiateMVars
+    -- The values are instantiated before they are substituted: `instantiateMVars` would
+    -- beta-reduce `DefinedAt (?f x)`, losing the function argument `?f := fun y => …`. The other
+    -- redexes are reduced as `instantiateMVars` would.
+    let ms ← ms.mapM instantiateMVars
+    let us ← us.mapM instantiateLevelMVars
+    let rs := (k us ms).map betaOutsideDefinedAt
     if rs.any (·.hasMVar) then return none
     return rs
 

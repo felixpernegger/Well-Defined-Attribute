@@ -72,14 +72,14 @@ open WellDefined
 -- Only depends on `p` eventually along `f` (`Filter.eventually_congr`): junk values outside a set
 -- of `f` (e.g. at finitely many `n` for `atTop`) cannot change the truth value.
 declare_well_defined {α : Type*} (p : α → Prop) (f : Filter α) :
-  Filter.Eventually p f if [∀ᶠ x in f, DefinedAt p x]
+  Filter.Eventually p f if [∀ᶠ x in f, DefinedAt (p x)]
 
 --| def Filter.Frequently.{u_1} {α : Type u_1} (p : α → Prop) (f : Filter α) : Prop
 --|   `f.Frequently p` or `∃ᶠ x in f, p x` mean that `{x | ¬p x} ∉ f`. E.g., `∃ᶠ x in atTop, p x`
 --|   means that there exist arbitrarily large `x` for which `p` holds true.
 -- Only depends on `p` eventually along `f` (`Filter.frequently_congr`).
 declare_well_defined {α : Type*} (p : α → Prop) (f : Filter α) :
-  Filter.Frequently p f if [∀ᶠ x in f, DefinedAt p x]
+  Filter.Frequently p f if [∀ᶠ x in f, DefinedAt (p x)]
 
 --| def Filter.EventuallyEq.{u_1, u_2} {α : Type u_1} {β : Type u_2} (l : Filter α)
 --|    (f g : α → β) : Prop
@@ -87,14 +87,14 @@ declare_well_defined {α : Type*} (p : α → Prop) (f : Filter α) :
 --|   that `f x = g x` belongs to `l`.
 -- Only depends on `f` and `g` eventually along `l`.
 declare_well_defined {α β : Type*} (l : Filter α) (f g : α → β) :
-  Filter.EventuallyEq l f g if [∀ᶠ x in l, DefinedAt f x, ∀ᶠ x in l, DefinedAt g x]
+  Filter.EventuallyEq l f g if [∀ᶠ x in l, DefinedAt (f x), ∀ᶠ x in l, DefinedAt (g x)]
 
 --| def Filter.EventuallyLE.{u_1, u_2} {α : Type u_1} {β : Type u_2} [LE β] (l : Filter α)
 --|    (f g : α → β) : Prop
 --|   A function `f` is eventually less than or equal to a function `g` at a filter `l`.
 -- Only depends on `f` and `g` eventually along `l`.
 declare_well_defined {α β : Type*} [LE β] (l : Filter α) (f g : α → β) :
-  Filter.EventuallyLE l f g if [∀ᶠ x in l, DefinedAt f x, ∀ᶠ x in l, DefinedAt g x]
+  Filter.EventuallyLE l f g if [∀ᶠ x in l, DefinedAt (f x), ∀ᶠ x in l, DefinedAt (g x)]
 
 --| def Filter.EventuallyEqSet.{u_1} {α : Type u_1} (l : Filter α) (s t : Set α) : Prop
 --|   Two sets `s` and `t` are *eventually equal* along a filter `l` if the set of `x` such that `x
@@ -124,7 +124,7 @@ declare_well_defined {α β : Type*} [LE β] (l : Filter α) (f g : α → β) :
 -- Only depends on `f` eventually along `l₁` (`Filter.tendsto_congr'`): junk values outside a set
 -- of `l₁` (e.g. at finitely many `n` for `atTop`) cannot change the truth value.
 declare_well_defined {α β : Type*} (f : α → β) (l₁ : Filter α) (l₂ : Filter β) :
-  Filter.Tendsto f l₁ l₂ if [∀ᶠ x in l₁, DefinedAt f x]
+  Filter.Tendsto f l₁ l₂ if [∀ᶠ x in l₁, DefinedAt (f x)]
 
 --| def Filter.comap.{u_1, u_2} {α : Type u_1} {β : Type u_2} (m : α → β) (f : Filter β) :
 --|    Filter α
@@ -200,7 +200,7 @@ declare_well_defined {α β : Type*} (f : α → β) (l₁ : Filter α) (l₂ : 
 --|   the relation `≺`, i.e. eventually, it is bounded by some uniform bound.
 -- Only depends on `u` eventually along `f` (it is a property of `map u f`).
 declare_well_defined {α β : Type*} (r : α → α → Prop) (f : Filter β) (u : β → α) :
-  f.IsBoundedUnder r u if [∀ᶠ x in f, DefinedAt u x]
+  f.IsBoundedUnder r u if [∀ᶠ x in f, DefinedAt (u x)]
 
 --| def Filter.IsCobounded.{u_1} {α : Type u_1} (r : α → α → Prop) (f : Filter α) : Prop
 --|   `IsCobounded (≺) f` states that the filter `f` does not tend to infinity w.r.t. `≺`. This is
@@ -220,6 +220,6 @@ declare_well_defined {α β : Type*} (r : α → α → Prop) (f : Filter β) (u
 --|   instantiated with `≤` or `≥`.
 -- Only depends on `u` eventually along `f` (it is a property of `map u f`).
 declare_well_defined {α β : Type*} (r : α → α → Prop) (f : Filter β) (u : β → α) :
-  f.IsCoboundedUnder r u if [∀ᶠ x in f, DefinedAt u x]
+  f.IsCoboundedUnder r u if [∀ᶠ x in f, DefinedAt (u x)]
 
 /-! ## Tags of operations not declared in this module -/

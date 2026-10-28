@@ -112,7 +112,7 @@ attribute [well_defined by all_goals sorry] test
 
 -- ## important
 declare_well_defined {α : Type*} (p : α → Prop) [DecidablePred p] (s : Finset α) :
-  s.filter p if ∀ x ∈ s, WellDefined.DefinedAt p x
+  s.filter p if ∀ x ∈ s, WellDefined.DefinedAt (p x)
 
 /-- A proper unitary divisor of $n$ is a divisor $d$ of $n$
 such that $d$ is coprime to $n/d$, and $d < n$. -/

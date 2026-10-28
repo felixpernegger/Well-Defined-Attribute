@@ -49,7 +49,7 @@ attribute [well_defined] h4
 
 /-! ## ... unless the consumer says how much of the domain it needs, using `DefinedAt` -/
 
-declare_well_defined {α β : Type} (f : α → β) (l : List α) : l.map f if [∀ x ∈ l, DefinedAt f x]
+declare_well_defined {α β : Type} (f : α → β) (l : List α) : l.map f if [∀ x ∈ l, DefinedAt (f x)]
 
 theorem h5 : ([1, 2].map (safeDiv 10)).length = 2 := rfl
 
@@ -144,11 +144,11 @@ attribute [well_defined] u4
 
 /-! ## `DefinedAt` on the function parameters of a definition
 
-The conditions of a definition may constrain a function parameter `f` with `DefinedAt f x`. Its
-value may then only apply `f` where this holds; uses replace `DefinedAt f x` by the conditions of
+The conditions of a definition may constrain a function parameter `f` with `DefinedAt (f x)`. Its
+value may then only apply `f` where this holds; uses replace `DefinedAt (f x)` by the conditions of
 the function passed. -/
 
-@[well_defined if ∀ m, m < n → DefinedAt f m]
+@[well_defined if ∀ m, m < n → DefinedAt (f m)]
 def sumBelow (f : Nat → Nat) (n : Nat) : Nat :=
   match n with
   | 0 => 0
@@ -158,9 +158,9 @@ def sumBelow (f : Nat → Nat) (n : Nat) : Nat :=
 -- obligations, closed by the condition.
 /--
 info: well-definedness obligations of 'sumBelow':
-  ✓ ∀ (f : Nat → Nat) (n : Nat), (∀ (m : Nat), m < n → DefinedAt f m) → ∀ (k : Nat), n = k.succ → DefinedAt f k
+  ✓ ∀ (f : Nat → Nat) (n : Nat), (∀ (m : Nat), m < n → DefinedAt (f m)) → ∀ (k : Nat), n = k.succ → DefinedAt (f k)
   ✓ ∀ (f : Nat → Nat) (n : Nat),
-    (∀ (m : Nat), m < n → DefinedAt f m) → ∀ (k : Nat), n = k.succ → ∀ (m : Nat), m < k → DefinedAt f m
+    (∀ (m : Nat), m < n → DefinedAt (f m)) → ∀ (k : Nat), n = k.succ → ∀ (m : Nat), m < k → DefinedAt (f m)
 -/
 #guard_msgs in
 #well_defined_obligations sumBelow
@@ -170,12 +170,12 @@ info: well-definedness obligations of 'sumBelow':
 error: could not prove that 'sumUpTo' is well defined assuming its conditions, unsolved obligations:
 f : Nat → Nat
 n : Nat
-h_wd : ∀ (m : Nat), m < n → DefinedAt f m
-⊢ DefinedAt f n
+h_wd : ∀ (m : Nat), m < n → DefinedAt (f m)
+⊢ DefinedAt (f n)
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations sumUpTo` lists all obligations)
 -/
 #guard_msgs in
-@[well_defined if ∀ m, m < n → DefinedAt f m]
+@[well_defined if ∀ m, m < n → DefinedAt (f m)]
 def sumUpTo (f : Nat → Nat) (n : Nat) : Nat := f n + sumBelow f n
 
 -- Passing `f` to a consumer without `DefinedAt` conditions needs it everywhere.
@@ -183,20 +183,20 @@ def sumUpTo (f : Nat → Nat) (n : Nat) : Nat := f n + sumBelow f n
 error: could not prove that 'mapAll' is well defined assuming its conditions, unsolved obligations:
 f : Nat → Nat
 n : Nat
-h_wd : ∀ (m : Nat), m < n → DefinedAt f m
+h_wd : ∀ (m : Nat), m < n → DefinedAt (f m)
 a✝ : Nat
-⊢ DefinedAt f a✝
+⊢ DefinedAt (f a✝)
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations mapAll` lists all obligations)
 -/
 #guard_msgs in
-@[well_defined if ∀ m, m < n → DefinedAt f m]
+@[well_defined if ∀ m, m < n → DefinedAt (f m)]
 def mapAll (f : Nat → Nat) (n : Nat) : List Nat := Option.map f (some n) |>.toList
 
 -- A parameter not constrained by `DefinedAt` is assumed to be total.
 @[well_defined]
 def sumTotal (f : Nat → Nat) (n : Nat) : Nat := sumBelow f n + f n
 
--- At uses, `DefinedAt f m` becomes the conditions of the function passed.
+-- At uses, `DefinedAt (f m)` becomes the conditions of the function passed.
 @[well_defined]
 def useSum : Nat := sumBelow (fun m => safeDiv 10 (m + 1)) 5
 
@@ -208,6 +208,80 @@ error: could not prove that 'useSumBad' is well defined assuming its conditions,
 #guard_msgs in
 @[well_defined]
 def useSumBad : Nat := sumBelow (safeDiv 10) 5
+
+/-! ## `DefinedAt` on functions of several arguments
+
+`DefinedAt t` asks for the conditions of the expression `t`, so `DefinedAt (f a b)` covers a binary
+function argument `f`, whether it is a constant, a partial application or a `fun`. -/
+
+declare_well_defined (a b : Nat) : Nat.sub a b if [b ≤ a]
+
+def apply2 (f : Nat → Nat → Nat) (a b : Nat) : Nat := f a b
+
+declare_well_defined (f : Nat → Nat → Nat) (a b : Nat) : apply2 f a b if DefinedAt (f a b)
+
+theorem app2Sub : apply2 Nat.sub 5 3 = 2 := rfl
+
+/--
+info: well-definedness obligations of 'app2Sub':
+  ✓ 3 ≤ 5
+-/
+#guard_msgs in
+#well_defined_obligations app2Sub
+
+theorem app2SubBad : apply2 (· - ·) 3 5 = 0 := rfl
+
+/--
+info: well-definedness obligations of 'app2SubBad':
+  ✗ 5 ≤ 3
+-/
+#guard_msgs in
+#well_defined_obligations app2SubBad
+
+theorem app2DivBad : apply2 safeDiv 1 0 = 0 := rfl
+
+/--
+info: well-definedness obligations of 'app2DivBad':
+  ✗ 0 ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations app2DivBad
+
+-- A binary function parameter: applying it is the obligation `DefinedAt (f a b)`.
+@[well_defined if ∀ a b, b ≤ a → DefinedAt (f a b)]
+def diffs (f : Nat → Nat → Nat) (n : Nat) : Nat := f (n + 1) n
+
+/--
+info: well-definedness obligations of 'diffs':
+  ✓ ∀ (f : Nat → Nat → Nat) (n : Nat), (∀ (a b : Nat), b ≤ a → DefinedAt (f a b)) → DefinedAt (f (n + 1) n)
+-/
+#guard_msgs in
+#well_defined_obligations diffs
+
+/--
+error: could not prove that 'diffsBad' is well defined assuming its conditions, unsolved obligations:
+f : Nat → Nat → Nat
+n : Nat
+h_wd : ∀ (a b : Nat), b ≤ a → DefinedAt (f a b)
+⊢ DefinedAt (f n (n + 1))
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations diffsBad` lists all obligations)
+-/
+#guard_msgs in
+@[well_defined if ∀ a b, b ≤ a → DefinedAt (f a b)]
+def diffsBad (f : Nat → Nat → Nat) (n : Nat) : Nat := f n (n + 1)
+
+-- At uses, the condition becomes the conditions of the function passed, at both arguments.
+@[well_defined]
+def useDiffs : Nat := diffs Nat.sub 4 + diffs (fun a b => a - b) 4
+
+/--
+error: could not prove that 'useDiffsBad' is well defined assuming its conditions, unsolved obligations:
+⊢ ∀ (a b : Nat), b ≤ a → b ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations useDiffsBad` lists all obligations)
+-/
+#guard_msgs in
+@[well_defined]
+def useDiffsBad : Nat := diffs safeDiv 4
 
 /-! ## `match`: each alternative knows its pattern -/
 

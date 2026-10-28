@@ -111,7 +111,7 @@ declare_well_defined {X : Type*} [TopologicalSpace X] [Nonempty X] (f : Filter X
 -- `Classical.epsilon` if `g` has no limit along `f`; every point is a limit along `⊥`.
 declare_well_defined {X : Type*} [TopologicalSpace X] {α : Type*} [Nonempty X] (f : Filter α)
     (g : α → X) :
-  Filter.limUnder f g if [∀ᶠ x in f, DefinedAt g x, f.NeBot, ∃ x, Filter.Tendsto g f (nhds x)]
+  Filter.limUnder f g if [∀ᶠ x in f, DefinedAt (g x), f.NeBot, ∃ x, Filter.Tendsto g f (nhds x)]
 
 --| def ClusterPt.{u_1} {X : Type u_1} [TopologicalSpace X] (x : X) (F : Filter X) : Prop
 --|   A point `x` is a cluster point of a filter `F` if `𝓝 x ⊓ F ≠ ⊥`. Also known as an accumulation

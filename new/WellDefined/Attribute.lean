@@ -25,7 +25,7 @@ def f (x : ℝ) : ℝ := Real.sqrt (Real.sqrt x)
 ```
 
 The conditions may refer to the binders by name, and to universe parameters. A function
-parameter `f` may be constrained by `DefinedAt f x` in the conditions; the value may then only
+parameter `f` may be constrained by `DefinedAt (f x)` in the conditions; the value may then only
 apply `f` where this holds. The attribute can be `local` or `scoped` (for the conditions; the
 check and the certificate are global).
 

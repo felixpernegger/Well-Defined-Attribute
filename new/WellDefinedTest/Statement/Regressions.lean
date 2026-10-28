@@ -112,11 +112,11 @@ is well defined depends on itself
 
 def dself (n : Nat) : Nat := n
 
-declare_well_defined (n : Nat) : dself n if DefinedAt dself n
+declare_well_defined (n : Nat) : dself n if DefinedAt (dself n)
 
 /--
 error: checking that the condition
-  DefinedAt dself 0
+  DefinedAt (dself 0)
 is well defined depends on itself
 -/
 #guard_msgs in
@@ -520,7 +520,7 @@ end
 /-! ## A condition delegating to `DefinedAt` is not checked again
 
 The condition of a consumer may use the consumer itself (`Filter.Eventually p l` needs
-`∀ᶠ x in l, DefinedAt p x`); checking it again at a use never ended ("depends on itself"). A
+`∀ᶠ x in l, DefinedAt (p x)`); checking it again at a use never ended ("depends on itself"). A
 delegation whose `DefinedAt`s all become `True` is no obligation. -/
 
 section
@@ -528,7 +528,7 @@ section
 /-- A consumer like `Filter.Eventually`, whose condition uses itself. -/
 def AllOf (s : List Nat) (p : Nat → Prop) : Prop := ∀ x ∈ s, p x
 
-declare_well_defined (s : List Nat) (p : Nat → Prop) : AllOf s p if [AllOf s fun x => DefinedAt p x]
+declare_well_defined (s : List Nat) (p : Nat → Prop) : AllOf s p if [AllOf s fun x => DefinedAt (p x)]
 
 theorem allOfDiv : AllOf [1, 2] fun x => 2 / x ≤ 2 := fun x _ => Nat.div_le_self 2 x
 

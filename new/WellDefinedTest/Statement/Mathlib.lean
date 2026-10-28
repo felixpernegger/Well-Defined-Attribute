@@ -128,7 +128,7 @@ a : ℂ
 #guard_msgs in
 attribute [well_defined] zeta_diff
 
-declare_well_defined {f : ℂ → ℂ} {s : ℂ} : DifferentiableAt ℂ f s if [∀ᶠ y in 𝓝 s, DefinedAt f y]
+declare_well_defined {f : ℂ → ℂ} {s : ℂ} : DifferentiableAt ℂ f s if [∀ᶠ y in 𝓝 s, DefinedAt (f y)]
 
 /--
 info: well-definedness obligations of 'zeta_diff':

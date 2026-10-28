@@ -35,7 +35,7 @@ open WellDefined
 --|   `l`.
 -- Only depends on `u` and `v` eventually along `l` (`IsEquivalent.congr_left`/`congr_right`).
 declare_well_defined {α β : Type*} [NormedAddCommGroup β] (l : Filter α) (u v : α → β) :
-  Asymptotics.IsEquivalent l u v if [∀ᶠ x in l, DefinedAt u x, ∀ᶠ x in l, DefinedAt v x]
+  Asymptotics.IsEquivalent l u v if [∀ᶠ x in l, DefinedAt (u x), ∀ᶠ x in l, DefinedAt (v x)]
 
 --| instance Asymptotics.transIsEquivalentIsEquivalent.{u_1, u_2} {α : Type u_1} {β : Type u_2}
 --|    [NormedAddCommGroup β] {l : Filter α} :

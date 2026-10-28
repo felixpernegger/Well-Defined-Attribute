@@ -37,7 +37,7 @@ declare_well_defined {α : Type*} [ConditionallyCompleteLattice α] (f : Filter 
 -- `limsup` and `liminf` are junk for unbounded functions (always fine in complete lattices); they
 -- only depend on `u` eventually along `f` (`Filter.limsup_congr`).
 declare_well_defined {α β : Type*} [ConditionallyCompleteLattice α] (u : β → α) (f : Filter β) :
-  Filter.limsup u f if [∀ᶠ x in f, DefinedAt u x, f.IsBoundedUnder (· ≤ ·) u,
+  Filter.limsup u f if [∀ᶠ x in f, DefinedAt (u x), f.IsBoundedUnder (· ≤ ·) u,
     f.IsCoboundedUnder (· ≤ ·) u]
 
 --| def Filter.liminf.{u_1, u_2} {α : Type u_1} {β : Type u_2}
@@ -45,7 +45,7 @@ declare_well_defined {α β : Type*} [ConditionallyCompleteLattice α] (u : β �
 --|   The `liminf` of a function `u` along a filter `f` is the supremum of the `a` such that the
 --|   inequality `u x ≥ a` eventually holds for `f`.
 declare_well_defined {α β : Type*} [ConditionallyCompleteLattice α] (u : β → α) (f : Filter β) :
-  Filter.liminf u f if [∀ᶠ x in f, DefinedAt u x, f.IsBoundedUnder (· ≥ ·) u,
+  Filter.liminf u f if [∀ᶠ x in f, DefinedAt (u x), f.IsBoundedUnder (· ≥ ·) u,
     f.IsCoboundedUnder (· ≥ ·) u]
 
 --| def Filter.blimsup.{u_1, u_2} {α : Type u_1} {β : Type u_2}
@@ -55,7 +55,7 @@ declare_well_defined {α β : Type*} [ConditionallyCompleteLattice α] (u : β �
 -- `blimsup u f p = limsup u (f ⊓ 𝓟 {x | p x})`.
 declare_well_defined {α β : Type*} [ConditionallyCompleteLattice α] (u : β → α) (f : Filter β)
     (p : β → Prop) :
-  Filter.blimsup u f p if [∀ᶠ x in f ⊓ Filter.principal {x | p x}, DefinedAt u x,
+  Filter.blimsup u f p if [∀ᶠ x in f ⊓ Filter.principal {x | p x}, DefinedAt (u x),
     (f ⊓ Filter.principal {x | p x}).IsBoundedUnder (· ≤ ·) u,
     (f ⊓ Filter.principal {x | p x}).IsCoboundedUnder (· ≤ ·) u]
 
@@ -66,7 +66,7 @@ declare_well_defined {α β : Type*} [ConditionallyCompleteLattice α] (u : β �
 --|   holds.
 declare_well_defined {α β : Type*} [ConditionallyCompleteLattice α] (u : β → α) (f : Filter β)
     (p : β → Prop) :
-  Filter.bliminf u f p if [∀ᶠ x in f ⊓ Filter.principal {x | p x}, DefinedAt u x,
+  Filter.bliminf u f p if [∀ᶠ x in f ⊓ Filter.principal {x | p x}, DefinedAt (u x),
     (f ⊓ Filter.principal {x | p x}).IsBoundedUnder (· ≥ ·) u,
     (f ⊓ Filter.principal {x | p x}).IsCoboundedUnder (· ≥ ·) u]
 

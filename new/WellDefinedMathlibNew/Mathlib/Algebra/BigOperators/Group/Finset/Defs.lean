@@ -22,7 +22,7 @@ open WellDefined
 --|   When the index type is a `Fintype`, the notation `∏ x, f x`, is a shorthand for `∏ x ∈
 --|   Finset.univ, f x`.
 declare_well_defined {ι M : Type*} [CommMonoid M] (s : Finset ι) (f : ι → M) :
-  Finset.prod s f if ∀ x ∈ s, DefinedAt f x
+  Finset.prod s f if ∀ x ∈ s, DefinedAt (f x)
 
 --| def Finset.sum.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [AddCommMonoid M] (s : Finset ι)
 --|    (f : ι → M) : M
@@ -32,7 +32,7 @@ declare_well_defined {ι M : Type*} [CommMonoid M] (s : Finset ι) (f : ι → M
 --|   Finset.univ, f x`.
 -- Big operators only evaluate the function on the elements of the finset.
 declare_well_defined {ι M : Type*} [AddCommMonoid M] (s : Finset ι) (f : ι → M) :
-  Finset.sum s f if ∀ x ∈ s, DefinedAt f x
+  Finset.sum s f if ∀ x ∈ s, DefinedAt (f x)
 
 --| def LibraryNote.operator_precedence_of_big_operators : Batteries.Util.LibraryNote
 --|   There is no established mathematical convention for the operator precedence of big operators

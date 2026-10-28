@@ -270,8 +270,8 @@ theorem uses_junky (x : ℕ) : junky x ≤ 10 := Nat.div_le_self _ _
 theorem map_bad (l : List ℕ) : (l.map (10 / ·)).length = l.length := List.length_map ..
 #well_defined_obligations map_bad
 
--- ... unless the pattern of the consumer says where it needs them, with `DefinedAt f x`.
-declare_well_defined {α β : Type} (f : α → β) (l : List α) : l.map f if ∀ x ∈ l, DefinedAt f x
+-- ... unless the pattern of the consumer says where it needs them, with `DefinedAt (f x)`.
+declare_well_defined {α β : Type} (f : α → β) (l : List α) : l.map f if ∀ x ∈ l, DefinedAt (f x)
 
 theorem map_ok : ([1, 2].map (10 / ·)).length = 2 := rfl
 #well_defined_obligations map_ok
@@ -291,11 +291,14 @@ def dep (n : ℕ) : Fin (10 / n + 1) := 0
 
 /-! ## 7. `DefinedAt` on function parameters
 
-The conditions of a definition may constrain a function parameter `f` with `DefinedAt f x`: the
-value may then only apply `f` where this holds, and uses replace `DefinedAt f x` by the
-conditions of the function passed. Unconstrained function parameters are assumed to be total. -/
+The conditions of a definition may constrain a function parameter `f` with `DefinedAt (f x)`: the
+value may then only apply `f` where this holds, and uses replace `DefinedAt (f x)` by the
+conditions of the function passed. Unconstrained function parameters are assumed to be total.
+`DefinedAt t` is about the expression `t`, so functions of several arguments need no uncurrying:
+`DefinedAt (f a b)` (and for consumers, `declare_well_defined … : g f if ∀ a b, DefinedAt (f a b)`).
+-/
 
-@[well_defined if ∀ x ∈ s, DefinedAt f x]
+@[well_defined if ∀ x ∈ s, DefinedAt (f x)]
 def InjOn' {α β : Type*} (f : α → β) (s : Set α) : Prop :=
   ∀ ⦃x₁ : α⦄, x₁ ∈ s → ∀ ⦃x₂ : α⦄, x₂ ∈ s → f x₁ = f x₂ → x₁ = x₂
 
@@ -310,6 +313,11 @@ theorem sqrt_injOn' : Set.InjOn Real.sqrt (Set.Ici 0) := fun _ hx _ hy h => (Rea
 
 -- Applying `f` outside of the stated domain is rejected.
 #well_defined_obligations InjOn'
+
+-- A binary function parameter: `Nat.sub` passed for `f` needs `b ≤ a` where `f a b` is used.
+@[well_defined if ∀ a b, b ≤ a → DefinedAt (f a b)]
+def gaps (f : ℕ → ℕ → ℕ) (n : ℕ) : ℕ := f (n + 1) n
+#well_defined_obligations gaps
 
 /-! ## 8. Options and the linter -/
 

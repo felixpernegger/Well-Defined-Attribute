@@ -21,17 +21,18 @@ operator or the well-formedness checks of Dafny/PVS. The local context grows fro
 * `f a₁ … aₙ`: the (non-instance, non-proof) arguments, then the conditions of `f a₁ … aₙ`
   found by `resolveWellDefined?`. An argument that is a function but not a `fun` (e.g.
   `riemannZeta` or `safeDiv 10`) is eta-expanded, i.e. it has to be well defined everywhere,
-  unless the conditions constrain it with `DefinedAt f x` (e.g. `DifferentiableAt ℂ f s` only
-  needs `∀ᶠ y in 𝓝 s, DefinedAt f y`); `DefinedAt f x` is replaced by the conditions of `f x`.
+  unless the conditions *delegate* it with `DefinedAt (f y₁ … yₙ)` (e.g. `DifferentiableAt ℂ f s`
+  only needs `∀ᶠ y in 𝓝 s, DefinedAt (f y)`, and `DefinedAt (f a b)` covers a binary `f`);
+  `DefinedAt t` is replaced by the conditions of `t`.
   The conditions are checked to be well defined in turn, except those that use the function
   arguments only through `DefinedAt` (checking them could never end, e.g. for
-  `∀ᶠ x in l, DefinedAt p x` as the condition of `Filter.Eventually`). In this check, a function
+  `∀ᶠ x in l, DefinedAt (p x)` as the condition of `Filter.Eventually`). In this check, a function
   argument that is already required to be well defined everywhere satisfies every `DefinedAt`
   (so `Summable f`, the condition of `tsum f`, adds nothing). A
   condition built only from `DefinedAt`s (see `isDelegation`) all of which become `True` is
   dropped: such conditions must hold when the functions are well defined everywhere.
-* `f a …` for a function parameter `f` of the checked declaration that its conditions constrain
-  with `DefinedAt f x`: the obligation `DefinedAt f a`.
+* `f a₁ … aₘ` for a function parameter `f` of the checked declaration that its conditions
+  constrain with `DefinedAt (f x₁ … xₙ)`: the obligation `DefinedAt (f a₁ … aₙ)`.
 * `(f ∘ g) x`: checked as `f (g x)`.
 * `match`: the discriminants, then each alternative assuming `discrⱼ = patⱼ`.
 * A declaration without `@[well_defined]` conditions is treated like `@[well_defined]`: it is
@@ -116,10 +117,11 @@ structure CollectContext where
   /-- The conditions whose well-definedness is being checked (to detect cycles). -/
   activeConds : Array Expr := #[]
   /-- The function parameters `f` of the checked declaration whose domain its conditions
-  constrain with `DefinedAt f x`: applying `f` to `a` is the obligation `DefinedAt f a`. -/
-  abstractFns : Array Expr := #[]
+  constrain with `DefinedAt (f x₁ … xₙ)`, with `n`: applying `f` to `a₁ … aₘ` (`m ≥ n`) is the
+  obligation `DefinedAt (f a₁ … aₙ)`. -/
+  abstractFns : Array (Expr × Nat) := #[]
   /-- Function arguments that the application whose conditions are being checked already requires
-  to be well defined everywhere: `DefinedAt f x` is `True` for them (e.g. `Summable f`, the
+  to be well defined everywhere: `DefinedAt (f x)` is `True` for them (e.g. `Summable f`, the
   condition of `tsum f`, asks nothing more of `f`). -/
   checkedFns : Array Expr := #[]
 
@@ -222,20 +224,37 @@ def unfoldDefinitionApp? (info : ConstantInfo) (us : List Level) (args : Array E
     return (mkAppN rhs (args.extract n args.size)).headBeta
   return (info.value!.instantiateLevelParams info.levelParams us).beta args
 
-/-- The functions `f` of all `DefinedAt f x` occurring in `e`. -/
-partial def definedAtFns (e : Expr) (acc : Array Expr := #[]) : Array Expr :=
-  if e.isAppOfArity ``DefinedAt 4 then acc.push (e.getArg! 2) else
+/-- The number of arguments `n` such that `t` is `a y₁ … yₙ` (syntactically), if any: `a` is then
+*delegated* by `DefinedAt t`. -/
+def appPrefixArgs? (a t : Expr) : Option Nat :=
+  let n := t.getAppNumArgs
+  let k := a.getAppNumArgs
+  if k ≤ n && t.getBoundedAppFn (n - k) == a then some (n - k) else none
+
+/-- Whether `a` is delegated by `DefinedAt t`, i.e. `t` is `a y₁ … yₙ` (see `appPrefixArgs?`). -/
+def isAppPrefixOf (a t : Expr) : Bool :=
+  (appPrefixArgs? a t).isSome
+
+/-- The expressions `t` of all `DefinedAt t` occurring in `e`. -/
+partial def definedAtTerms (e : Expr) (acc : Array Expr := #[]) : Array Expr :=
+  if e.isAppOfArity ``DefinedAt 2 then acc.push e.appArg! else
   match e with
-  | .app f a => definedAtFns a (definedAtFns f acc)
-  | .lam _ t b _ | .forallE _ t b _ => definedAtFns b (definedAtFns t acc)
-  | .letE _ t v b _ => definedAtFns b (definedAtFns v (definedAtFns t acc))
-  | .mdata _ b | .proj _ _ b => definedAtFns b acc
+  | .app f a => definedAtTerms a (definedAtTerms f acc)
+  | .lam _ t b _ | .forallE _ t b _ => definedAtTerms b (definedAtTerms t acc)
+  | .letE _ t v b _ => definedAtTerms b (definedAtTerms v (definedAtTerms t acc))
+  | .mdata _ b | .proj _ _ b => definedAtTerms b acc
   | _ => acc
 
-/-- Whether `e` occurs in `c` outside of the functions of its `DefinedAt f x` atoms. -/
+/-- Whether `e` occurs in `c` other than as the function delegated by its `DefinedAt` atoms: in
+`DefinedAt (e y₁ … yₙ)`, only the `yᵢ` are searched. -/
 partial def occursOutsideDefinedAt (e c : Expr) : Bool :=
   if c == e then true else
-  if c.isAppOfArity ``DefinedAt 4 then occursOutsideDefinedAt e (c.getArg! 3) else
+  if c.isAppOfArity ``DefinedAt 2 then
+    let t := c.appArg!
+    match appPrefixArgs? e t with
+    | some n => (t.getAppArgs.extract (t.getAppNumArgs - n)).any (occursOutsideDefinedAt e)
+    | none => occursOutsideDefinedAt e t
+  else
   match c with
   | .app f a => occursOutsideDefinedAt e f || occursOutsideDefinedAt e a
   | .lam _ t b _ | .forallE _ t b _ => occursOutsideDefinedAt e t || occursOutsideDefinedAt e b
@@ -244,12 +263,12 @@ partial def occursOutsideDefinedAt (e c : Expr) : Bool :=
   | .mdata _ b | .proj _ _ b => occursOutsideDefinedAt e b
   | _ => false
 
-/-- Whether the condition `c` only delegates to `DefinedAt`: it is a `DefinedAt f x`, or is built
+/-- Whether the condition `c` only delegates to `DefinedAt`: it is a `DefinedAt e`, or is built
 from such conditions with binders, implications (the hypotheses are arbitrary), `∧` and
-applications of other operations to them (`∀ᶠ x in l, DefinedAt f x`), but not with `∨`, `¬`, `∃`,
-`↔` or `=`. Such a condition is assumed to hold when all its `DefinedAt` hold. -/
+applications of other operations to them (`∀ᶠ x in l, DefinedAt (f x)`), but not with `∨`, `¬`,
+`∃`, `↔` or `=`. Such a condition is assumed to hold when all its `DefinedAt` hold. -/
 partial def isDelegation (c : Expr) : Bool :=
-  if c.isAppOfArity ``DefinedAt 4 then true else
+  if c.isAppOfArity ``DefinedAt 2 then true else
   match c with
   | .forallE _ _ b _ | .lam _ _ b _ | .mdata _ b => isDelegation b
   | .app .. =>
@@ -338,9 +357,16 @@ partial def collectApp (e : Expr) : CollectM Unit := do
     collect c
     withGuard (← mkEq c (mkConst ``Bool.true)) fun _ => collect t
     withGuard (← mkEq c (mkConst ``Bool.false)) fun _ => collect f
-  | some ``DefinedAt, #[_, _, _, x] =>
-    -- The function does not have to be well defined anywhere, that is the point.
-    collect x
+  | some ``DefinedAt, #[_, t] =>
+    -- The function does not have to be well defined anywhere, that is the point; its arguments
+    -- do. (A `fun` applied to arguments, from an instantiated condition, is such a function.)
+    let tf := t.getAppFn
+    let targs := t.getAppArgs
+    let finfo ← getFunInfoNArgs tf targs.size
+    for arg in targs, i in [0:targs.size] do
+      if finfo.paramInfo[i]?.any (·.isInstImplicit) then continue
+      if ← isProof arg then continue
+      collectArg arg
   | some ``Function.comp, _ =>
     if h : 5 < args.size then
       return ← collect (mkAppN (mkApp args[3] (mkApp args[4] args[5])) (args.extract 6)).headBeta
@@ -353,21 +379,26 @@ partial def collectApp (e : Expr) : CollectM Unit := do
 partial def collectGeneric (e : Expr) : CollectM Unit := do
   let f := e.getAppFn
   let args := e.getAppArgs
-  if h : 0 < args.size then
-    if f.isFVar && (← read).abstractFns.contains f then
-      -- A function parameter whose domain is constrained by `DefinedAt` in the assumed conditions.
+  if f.isFVar then
+    if let some (_, n) := (← read).abstractFns.find? (·.1 == f) then
+      -- A function parameter whose domain is constrained by `DefinedAt (f x₁ … xₙ)` in the
+      -- assumed conditions: applying it is the obligation `DefinedAt (f a₁ … aₙ)`.
+      if args.size < n then
+        -- Not applied to enough arguments (e.g. a `let` value): it is needed at all of them.
+        return ← collect (← etaExpand e)
       for arg in args do collectArg arg
-      return ← addObligation (← mkAppM ``DefinedAt #[f, args[0]])
+      return ← addObligation (← mkAppM ``DefinedAt #[mkAppN f (args.extract 0 n)])
   let conds := (← resolveConditions? e).getD #[]
-  -- Function arguments whose domain is constrained by `DefinedAt` in the conditions.
-  let delegated := conds.foldl (fun acc c => definedAtFns c acc) #[]
+  -- The expressions of the `DefinedAt` atoms of the conditions: the arguments they delegate need
+  -- not be well defined everywhere.
+  let delegated := conds.foldl (fun acc c => definedAtTerms c acc) #[]
   unless f.isConst do collect f
   let finfo ← getFunInfoNArgs f args.size
   let mut checked := #[]
   for arg in args, i in [0:args.size] do
     if finfo.paramInfo[i]?.any (·.isInstImplicit) then continue
     if ← isProof arg then continue
-    if delegated.contains arg then continue
+    if delegated.any (isAppPrefixOf arg ·) then continue
     collectArg arg
     checked := checked.push arg
   for c in conds do
@@ -376,14 +407,14 @@ partial def collectGeneric (e : Expr) : CollectM Unit := do
     -- (binders, `∀ᶠ`, membership) and arguments that are checked above. Checking it again would
     -- also never end for a tag whose condition uses its own head (`∀ᶠ x in l, DefinedAt p x` for
     -- `Filter.Eventually`).
-    let fns := definedAtFns c
+    let fns := args.filter fun arg => (definedAtTerms c).any (isAppPrefixOf arg ·)
     let delegatedOnly := !fns.isEmpty && fns.all (!occursOutsideDefinedAt · c)
     let expanded ← expandDefinedAt c
     -- A delegation whose functions are well defined at every point it mentions (each `DefinedAt`
     -- became `True`, e.g. `∀ᶠ x in l, True`) holds: it is no obligation.
     if isDelegation c then
       let allTrue := c.replace fun e =>
-        if e.isAppOfArity ``DefinedAt 4 then some (mkConst ``True) else none
+        if e.isAppOfArity ``DefinedAt 2 then some (mkConst ``True) else none
       if expanded == allTrue then continue
     unless delegatedOnly do
       withReader (fun ctx => { ctx with checkedFns := ctx.checkedFns ++ checked })
@@ -444,16 +475,16 @@ partial def wdProp (e : Expr) : CollectM Expr := do
   modify fun s => { s with obligations := saved.obligations, visited := saved.visited }
   return mkAndN (obls.map (·.type)).toList
 
-/-- Replace each `DefinedAt f x` in `c` by the well-definedness conditions of `f x`. -/
+/-- Replace each `DefinedAt t` in `c` by the well-definedness conditions of `t`. -/
 partial def expandDefinedAt (c : Expr) : CollectM Expr := do
   if (c.find? (·.isConstOf ``DefinedAt)).isNone then return c
   let checked := (← read).checkedFns
-  Meta.transform c (post := fun e => do
-    if e.isAppOfArity ``DefinedAt 4 && checked.contains (e.getArg! 2) then
-      return .done (mkConst ``True)
-    if e.isAppOfArity ``DefinedAt 4 then
-      return .done (← withConditionGuard e (wdProp (mkApp (e.getArg! 2) (e.getArg! 3)).headBeta))
-    return .continue)
+  -- In `pre`, so that `t` (e.g. a redex `(fun y => …) x`) is not visited before.
+  Meta.transform c (pre := fun e => do
+    unless e.isAppOfArity ``DefinedAt 2 do return .continue
+    let t := e.appArg!
+    if checked.any (isAppPrefixOf · t) then return .done (mkConst ``True)
+    return .done (← withConditionGuard e (wdProp t.headBeta)))
 
 end
 
@@ -471,7 +502,7 @@ def valueOf? (info : ConstantInfo) (ys : Array Expr) : MetaM (Option Expr) := do
 types of its parameters and its result type, from left to right), the well-definedness of its
 own conditions (each assuming the previous ones), and those of its value assuming its conditions
 (see `valueOf?`; not with `set_option well_defined.checkValues false`). Function parameters `f`
-constrained by `DefinedAt f x` in the conditions may only be applied where this holds. -/
+constrained by `DefinedAt (f x₁ … xₙ)` in the conditions may only be applied where this holds. -/
 def collectDecl (decl : Name) : CollectM Unit := do
   let info ← getConstInfo decl
   collect info.type
@@ -481,7 +512,15 @@ def collectDecl (decl : Name) : CollectM Unit := do
   forallTelescope (← unfoldArrowAliases info.type) fun ys _ => withPatternNames decl ys do
     let us := info.levelParams.map mkLevelParam
     let conds := (← resolveConditions? (mkAppN (.const decl us) ys)).getD #[]
-    let abstractFns := (conds.foldl (fun acc c => definedAtFns c acc) #[]).filter ys.contains
+    -- Each parameter `f` with the fewest arguments it gets in a `DefinedAt (f x₁ … xₙ)`.
+    let abstractFns := (conds.foldl (fun acc c => definedAtTerms c acc) #[]).foldl (init := #[])
+      fun (acc : Array (Expr × Nat)) t =>
+        let f := t.getAppFn
+        let n := t.getAppNumArgs
+        if !ys.contains f then acc else
+        match acc.findIdx? (·.1 == f) with
+        | some i => acc.modify i fun (f, m) => (f, min m n)
+        | none => acc.push (f, n)
     let rec go (i : Nat) : CollectM Unit := do
       if h : i < conds.size then
         let c := conds[i]

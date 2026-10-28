@@ -30,7 +30,7 @@ open WellDefined
 -- Only depends on `f` and `g` eventually along `l` (`IsBigO.congr'` and friends).
 declare_well_defined {α E F : Type*} [Norm E] [Norm F] (c : ℝ) (l : Filter α) (f : α → E)
     (g : α → F) :
-  Asymptotics.IsBigOWith c l f g if [∀ᶠ x in l, DefinedAt f x, ∀ᶠ x in l, DefinedAt g x]
+  Asymptotics.IsBigOWith c l f g if [∀ᶠ x in l, DefinedAt (f x), ∀ᶠ x in l, DefinedAt (g x)]
 
 --| def Asymptotics.IsBigO.{u_5, u_6, u_7} {α : Type u_5} {E : Type u_6} {F : Type u_7}
 --|    [Norm E] [Norm F] (l : Filter α) (f : α → E) (g : α → F) : Prop
@@ -41,7 +41,7 @@ declare_well_defined {α E F : Type*} [Norm E] [Norm F] (c : ℝ) (l : Filter α
 -- Only depends on `f` and `g` eventually along `l` (`IsBigO.congr'` and friends).
 declare_well_defined {α E F : Type*} [Norm E] [Norm F] (l : Filter α) (f : α → E)
     (g : α → F) :
-  Asymptotics.IsBigO l f g if [∀ᶠ x in l, DefinedAt f x, ∀ᶠ x in l, DefinedAt g x]
+  Asymptotics.IsBigO l f g if [∀ᶠ x in l, DefinedAt (f x), ∀ᶠ x in l, DefinedAt (g x)]
 
 --| def Asymptotics.IsTheta.{u_1, u_2, u_3} {α : Type u_1} {E : Type u_2} {F : Type u_3}
 --|    [Norm E] [Norm F] (l : Filter α) (f : α → E) (g : α → F) : Prop
@@ -50,7 +50,7 @@ declare_well_defined {α E F : Type*} [Norm E] [Norm F] (l : Filter α) (f : α 
 -- Only depends on `f` and `g` eventually along `l` (`IsBigO.congr'` and friends).
 declare_well_defined {α E F : Type*} [Norm E] [Norm F] (l : Filter α) (f : α → E)
     (g : α → F) :
-  Asymptotics.IsTheta l f g if [∀ᶠ x in l, DefinedAt f x, ∀ᶠ x in l, DefinedAt g x]
+  Asymptotics.IsTheta l f g if [∀ᶠ x in l, DefinedAt (f x), ∀ᶠ x in l, DefinedAt (g x)]
 
 --| def Asymptotics.IsLittleO.{u_5, u_6, u_7} {α : Type u_5} {E : Type u_6} {F : Type u_7}
 --|    [Norm E] [Norm F] (l : Filter α) (f : α → E) (g : α → F) : Prop
@@ -61,6 +61,6 @@ declare_well_defined {α E F : Type*} [Norm E] [Norm F] (l : Filter α) (f : α 
 -- Only depends on `f` and `g` eventually along `l` (`IsBigO.congr'` and friends).
 declare_well_defined {α E F : Type*} [Norm E] [Norm F] (l : Filter α) (f : α → E)
     (g : α → F) :
-  Asymptotics.IsLittleO l f g if [∀ᶠ x in l, DefinedAt f x, ∀ᶠ x in l, DefinedAt g x]
+  Asymptotics.IsLittleO l f g if [∀ᶠ x in l, DefinedAt (f x), ∀ᶠ x in l, DefinedAt (g x)]
 
 /-! ## Tags of operations not declared in this module -/

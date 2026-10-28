@@ -20,7 +20,7 @@ open WellDefined
 --|   a `Finset α` (when a `DecidablePred (· ∈ t)` instance is available).
 -- `{x ∈ s | p x}` only evaluates `p` on the elements of `s`.
 declare_well_defined {α : Type*} (p : α → Prop) [DecidablePred p] (s : Finset α) :
-  s.filter p if ∀ x ∈ s, DefinedAt p x
+  s.filter p if ∀ x ∈ s, DefinedAt (p x)
 
 /-! ## Tags of operations not declared in this module -/
 

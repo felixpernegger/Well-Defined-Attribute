@@ -22,11 +22,11 @@ abbrev WellDefined.rawIterate {α : Type*} (f : α → α) (k : ℕ) (x : α) : 
 -- `rawIterate` is not checked (otherwise its argument `f` would have to be well defined
 -- everywhere): the vacuous `DefinedAt` condition exempts `f`.
 declare_well_defined {α : Type*} (f : α → α) (k : ℕ) (x : α) :
-  rawIterate f k x if ∀ y ∈ (∅ : Set α), DefinedAt f y
+  rawIterate f k x if ∀ y ∈ (∅ : Set α), DefinedAt (f y)
 
 -- `f^[k] x` only evaluates `f` at `x, f x, …, f^[k - 1] x`.
 declare_well_defined {α : Type*} (f : α → α) (k : ℕ) (x : α) :
-  f^[k] x if ∀ i < k, DefinedAt f (rawIterate f i x)
+  f^[k] x if ∀ i < k, DefinedAt (f (rawIterate f i x))
 
 --| def Function.Iterate.rec.{u, u_1} {α : Type u} (motive : α → Sort u_1) {a : α}
 --|    (arg : motive a) {f : α → α} (app : (a : α) → motive a → motive (f a)) (n : ℕ) :
