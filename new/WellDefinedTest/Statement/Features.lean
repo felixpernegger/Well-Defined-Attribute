@@ -127,12 +127,13 @@ but its definition also needs
 #guard_msgs in
 #well_defined_obligations ob2
 
--- A definition without tag is always well defined; the obligations of its value are listed.
+-- A definition without tag is always well defined, with a warning if parts of it are tagged.
 def ob3 (x : Nat) : Nat := 10 / x
 
 /--
-info: ob3 x is always well defined (it has no tag), but its definition needs
-  x ≠ 0
+info: ob3 x is always well defined, as it is untagged.
+
+Warning: Parts of the definition of ob3 x are tagged.
 -/
 #guard_msgs in
 #well_defined_obligations ob3

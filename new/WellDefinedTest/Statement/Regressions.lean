@@ -184,6 +184,8 @@ end
 
 /-! ## `let` does not make collecting obligations exponential -/
 
+set_option maxHeartbeats 20000 in
+@[well_defined if b ≠ 0]
 def letblow (a b : Nat) : Nat :=
   let x1 := a / b; let x2 := x1 + x1; let x3 := x2 + x2; let x4 := x3 + x3
   let x5 := x4 + x4; let x6 := x5 + x5; let x7 := x6 + x6; let x8 := x7 + x7
@@ -195,7 +197,7 @@ def letblow (a b : Nat) : Nat :=
 set_option maxHeartbeats 20000 in
 set_option well_defined.autoDischarge false in
 /--
-info: letblow a b is always well defined (it has no tag), but its definition needs
+info: letblow a b is well defined if
   b ≠ 0
 -/
 #guard_msgs in
@@ -302,10 +304,11 @@ info: vg k n is well defined if
 
 /-! ## `bif` assumes the value of the condition in each branch -/
 
+@[well_defined]
 def cb (a b : Nat) : Nat := bif b == 0 then 0 else a / b
 
 /--
-info: cb a b is always well defined (it has no tag), but its definition needs
+info: cb a b is declared always well defined, but its definition needs
   (b == 0) = false → b ≠ 0
 -/
 #guard_msgs in

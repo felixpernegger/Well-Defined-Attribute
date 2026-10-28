@@ -244,23 +244,26 @@ attribute [well_defined] pos_div
 /-! ## 6. What the checker understands -/
 
 -- `∧`: the right side may assume the left one. `∨`: the right side may assume the left is false.
-def and_ok (a b : ℕ) : Prop := b ≠ 0 ∧ a / b ≤ a
-def or_ok (a b : ℕ) : Prop := b = 0 ∨ a / b ≤ a
-def or_bad (a b : ℕ) : Prop := a / b ≤ a ∨ b = 0
-#well_defined_obligations and_ok
-#well_defined_obligations or_ok
-#well_defined_obligations or_bad
+@[well_defined] def and_ok (a b : ℕ) : Prop := b ≠ 0 ∧ a / b ≤ a
+@[well_defined] def or_ok (a b : ℕ) : Prop := b = 0 ∨ a / b ≤ a
+/--
+error: could not prove that 'or_bad' is well defined assuming its conditions, unsolved obligations:
+b : ℕ
+⊢ b ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations or_bad` shows what is missing)
+-/
+#guard_msgs in
+@[well_defined] def or_bad (a b : ℕ) : Prop := a / b ≤ a ∨ b = 0
 
 -- `if` / `dite` / `bif`: each branch knows its condition.
-def ite_ok (a b : ℕ) : ℕ := if h : b = 0 then 0 else a / b
-#well_defined_obligations ite_ok
+@[well_defined] def ite_ok (a b : ℕ) : ℕ := if h : b = 0 then 0 else a / b
 
 -- `match`: each alternative knows its pattern.
+@[well_defined]
 def match_ok (n : ℕ) : ℕ :=
   match n with
   | 0 => 0
   | k + 1 => 10 / n
-#well_defined_obligations match_ok
 
 -- Recursive calls are checked against the definition's own conditions.
 @[well_defined if b ≠ 0]
@@ -269,11 +272,12 @@ def sumDivs (n b : ℕ) : ℕ :=
   | 0 => 0
   | k + 1 => k / b + sumDivs k b
 
--- Untagged definitions count as total: only their arguments are checked ...
+-- Untagged definitions are always well defined: at uses, only their arguments are checked ...
 def junky (x : ℕ) : ℕ := 10 / x
 theorem uses_junky (x : ℕ) : junky x ≤ 10 := Nat.div_le_self _ _
 #well_defined_obligations uses_junky   -- always well defined
--- ... but their own body can be checked separately.
+-- ... so `#well_defined_obligations` (like the linter of section 8) warns that parts of `junky`
+-- are tagged: tag it to check its body.
 #well_defined_obligations junky
 
 -- Functions passed as arguments must be well defined everywhere (they are eta-expanded) ...
@@ -296,8 +300,14 @@ theorem comp_ok (b : ℕ) (hb : b ≠ 0) : ((· / b) ∘ (· + 1)) 3 = 4 / b := 
 def goodCond (d : ℕ) : ℕ := d
 
 -- Types are checked too, before any condition is established.
-def dep (n : ℕ) : Fin (10 / n + 1) := 0
-#well_defined_obligations dep
+/--
+error: could not prove that 'dep' is well defined assuming its conditions, unsolved obligations:
+n : ℕ
+⊢ n ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations dep` shows what is missing)
+-/
+#guard_msgs in
+@[well_defined] def dep (n : ℕ) : Fin (10 / n + 1) := 0
 
 /-! ## 7. `DefinedAt` on function parameters
 
@@ -350,8 +360,7 @@ set_option well_defined.pruneContext false in
 -- `linter.wellDefined.untagged`: a definition without tag is always well defined (its uses need
 -- nothing). At the end of the file, the linter warns about each definition that is still untagged
 -- but directly uses tagged terms, with or without conditions (here `x - y`). It is not
--- transitive: uses of untagged definitions do not count. (It also warns about the untagged
--- examples of section 6.)
+-- transitive: uses of untagged definitions do not count. (It also warns about `junky`.)
 def a' (x y : ℕ) := x - y
 
-#well_defined_obligations a'   -- `a' x y` is always well defined, but its definition needs `y ≤ x`
+#well_defined_obligations a'   -- always well defined, with a warning: parts of it are tagged

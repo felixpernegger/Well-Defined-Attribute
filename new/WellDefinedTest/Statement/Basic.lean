@@ -82,14 +82,15 @@ attribute [well_defined] t6'
 
 def f1 (a b : Nat) : Nat := if b = 0 then 0 else a / b
 
+attribute [well_defined] f1
+
 /--
 info: f1 a b is always well defined
 -/
 #guard_msgs in
 #well_defined_obligations f1
 
-attribute [well_defined] f1
-
+@[well_defined]
 def f2 (a b : Nat) : Nat := if h : b = 0 then 0 else a / b
 
 /--
@@ -102,8 +103,9 @@ info: f2 a b is always well defined
 def f3 (a b : Nat) : Nat := a / b
 
 /--
-info: f3 a b is always well defined (it has no tag), but its definition needs
-  b ≠ 0
+info: f3 a b is always well defined, as it is untagged.
+
+Warning: Parts of the definition of f3 a b are tagged.
 -/
 #guard_msgs in
 #well_defined_obligations f3

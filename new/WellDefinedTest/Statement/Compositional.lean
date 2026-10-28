@@ -112,11 +112,12 @@ error: could not prove that 'u3' is well defined assuming its conditions, unsolv
 #guard_msgs in
 attribute [well_defined] u3
 
--- Whether the body of the untagged definition is well defined is a separate question, listed by
--- `#well_defined_obligations` ...
+-- Whether the body of the untagged definition is well defined is a separate question:
+-- `#well_defined_obligations` only warns that parts of it are tagged ...
 /--
-info: helper x is always well defined (it has no tag), but its definition needs
-  x ≠ 0
+info: helper x is always well defined, as it is untagged.
+
+Warning: Parts of the definition of helper x are tagged.
 -/
 #guard_msgs in
 #well_defined_obligations helper
@@ -292,30 +293,41 @@ def useDiffsBad : Nat := diffs safeDiv 4
 
 /-! ## `match`: each alternative knows its pattern -/
 
+@[well_defined]
 def m1 (n : Nat) : Nat :=
   match n with
   | 0 => 0
   | k + 1 => 10 / n
 
 /--
-info: m1 n is always well defined (it has no tag), but its definition needs
+info: m1 n is declared always well defined, but its definition needs
   ∀ (k : Nat), n = k.succ → n ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations m1
 
+/--
+error: could not prove that 'm2' is well defined assuming its conditions, unsolved obligations:
+n : Nat
+h : n = 0
+⊢ n ≠ 0
+(prove them with `@[well_defined … by tac]`; `#well_defined_obligations m2` shows what is missing)
+-/
+#guard_msgs in
+@[well_defined]
 def m2 (n : Nat) : Nat :=
   match n with
   | 0 => 10 / n
   | k + 1 => 0
 
 /--
-info: m2 n is always well defined (it has no tag), but its definition needs
+info: m2 n is declared always well defined, but its definition needs
   n = 0 → n ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations m2
 
+@[well_defined]
 def m3 (x : Option Nat) : Nat :=
   match x with
   | none => 0

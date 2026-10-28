@@ -48,13 +48,13 @@ info: rh'.well_defined : (∀ (x : ℂ), x ≠ 1 → x ≠ 1) ∧ 2 ≠ 0
 #guard_msgs in
 #check rh'.well_defined
 
--- `RiemannHypothesis` is a definition of type `Prop`, so its statement is its body, which
--- `#well_defined_obligations` lists. Mathlib's statement puts `s ≠ 1` after `riemannZeta s = 0`,
--- so it is not well defined in the strict (left-to-right) sense ...
+-- `RiemannHypothesis` is an untagged definition, so it is always well defined; parts of it are
+-- tagged (`riemannZeta`). Mathlib's statement puts `s ≠ 1` after `riemannZeta s = 0`, so it is not
+-- well defined in the strict (left-to-right) sense ...
 /--
-info: RiemannHypothesis is always well defined (it has no tag), but its definition needs
-  ∀ (s : ℂ), s ≠ 1
-  2 ≠ 0
+info: RiemannHypothesis is always well defined, as it is untagged.
+
+Warning: Parts of the definition of RiemannHypothesis are tagged.
 -/
 #guard_msgs in
 #well_defined_obligations RiemannHypothesis

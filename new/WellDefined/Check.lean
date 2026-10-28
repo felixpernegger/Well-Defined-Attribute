@@ -60,8 +60,8 @@ at all, and `tac` gets all obligations.
 
 `#well_defined_obligations foo a₁ … aₖ` shows, without adding anything, when `foo a₁ … aₖ y₁ … yₙ`
 is well defined in terms of its remaining parameters: its conditions and the obligations that do
-not follow directly from them (or just the obligations, if `foo` has no conditions). It does not
-run `wd_discharger`.
+not follow directly from them (for a theorem without conditions, just the obligations; an
+untagged definition is always well defined). It does not run `wd_discharger`.
 -/
 
 namespace WellDefined
@@ -772,8 +772,9 @@ def exprLines (es : Array Expr) : MessageData :=
 terms of the remaining parameters `y₁ … yₙ`: its conditions, followed by the obligations of its
 definition (the types of its parameters, its result type, its conditions and its value, see
 `collectDecl`) that do not follow directly from its conditions (see `followsFromHyps`). A
-definition without a tag is always well defined; for a theorem, the obligations are the conditions
-under which its statement is well defined. The parameters `yᵢ` that are hypotheses stay
+definition without a tag is always well defined (with a warning if parts of its definition are
+tagged, see `usesTagged`); for a theorem, the obligations are the conditions under which its
+statement is well defined. The parameters `yᵢ` that are hypotheses stay
 assumptions in the obligations (each only for those after it). The obligations of the supplied
 arguments `aᵢ` are included. -/
 syntax (name := wellDefinedObligations)
@@ -800,13 +801,14 @@ def elabWellDefinedObligations : CommandElab := fun stx => liftTermElabM do
   let isStatement ← isProp info.type
   withDisplayedObligations decl us supplied fun head conds? conds rest => do
     let what := if isStatement then "statement" else "definition"
-    if conds.isEmpty && rest.isEmpty then
+    if conds?.isNone && !isStatement then
+      let warning := if ← usesTagged decl then
+        m!"\n\nWarning: Parts of the definition of {head} are tagged." else m!""
+      logInfo m!"{head} is always well defined, as it is untagged.{warning}"
+    else if conds.isEmpty && rest.isEmpty then
       logInfo m!"{head} is always well defined"
-    else if conds?.isNone && isStatement then
-      logInfo m!"{head} is well defined if{exprLines rest}"
     else if conds?.isNone then
-      logInfo m!"{head} is always well defined (it has no tag), but its definition needs\
-        {exprLines rest}"
+      logInfo m!"{head} is well defined if{exprLines rest}"
     else if rest.isEmpty then
       logInfo m!"{head} is well defined if{exprLines conds}"
     else if conds.isEmpty then
