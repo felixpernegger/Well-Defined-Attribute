@@ -8,7 +8,7 @@ those become kernel-checked certificates `foo.well_defined`. The test bed is the
 
 Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. This is the only `CLAUDE.md`.
 
-**The focus is `new/`.** The design in `new/WellDefined/` (`@[well_defined if … by …]`, checked
+**The focus is `new/`. If not explicitly mentioned otherwise, assume an instruction only concerns `new/`** The design in `new/WellDefined/` (`@[well_defined if … by …]`, checked
 where it is declared) is the one being audited, stress tested and developed, and instructions and
 prompts concern it unless they say otherwise. `old/` holds the design before it
 (`@[well_defined for body]`, `prove_well_defined`); it is **frozen**: do not work on it, run it or
