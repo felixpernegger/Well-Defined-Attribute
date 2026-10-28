@@ -33,7 +33,7 @@ attain it. Conjecture 5 asks whether they are the only bodies that do.
 -/
 
 /-! Mirrored from `FormalConjectures/Arxiv/2607.03582/LpRogersShephard.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
 

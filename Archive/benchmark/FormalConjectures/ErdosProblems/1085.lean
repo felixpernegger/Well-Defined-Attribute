@@ -30,7 +30,7 @@ of points which are distance 1 apart. Estimate f_d(n).
 -/
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/1085.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/ErdosProblems/RESULTS.md` for the triage. -/
 

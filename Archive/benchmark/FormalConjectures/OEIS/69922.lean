@@ -30,7 +30,7 @@ $$a(n) = |\{p \text{ prime} \mid n^n \le p \le n^n + n^2\}|$$
 - [A069922](https://oeis.org/A069922)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/69922.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

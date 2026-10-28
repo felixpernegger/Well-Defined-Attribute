@@ -11,11 +11,11 @@ import LiveLeanTriathlonSorry.Mathlib.Data.Nat.Div.Basic
 import LiveLeanTriathlonSorry.Mathlib.Data.Nat.Lcm
 import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/LeanTriathlon/LeastCommonMultipleLowerBound.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
+-- port: ported from `Archive/benchmark/LeanTriathlon/LeastCommonMultipleLowerBound.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
 /-! # LeanTriathlon: `LeastCommonMultipleLowerBound`
 
-Mirrored from `LiveLeanTriathlonSorry/LeastCommonMultipleLowerBound/All.lean` by `Archive/scripts/benchmark.py`, then
+Mirrored from `LiveLeanTriathlonSorry/LeastCommonMultipleLowerBound/All.lean` by `scripts/benchmark.py`, then
 maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
 and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/

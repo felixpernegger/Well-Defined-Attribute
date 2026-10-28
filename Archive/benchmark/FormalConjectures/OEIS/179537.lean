@@ -32,7 +32,7 @@ $$a(n) = \sum_{k=0}^n \binom{n}{k}^2 \binom{n-k}{k}^2 (-16)^k.$$
   [arXiv:0911.5665](https://arxiv.org/abs/0911.5665) [math.NT], 2009-2011.-/
 
 /-! Mirrored from `FormalConjectures/OEIS/179537.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

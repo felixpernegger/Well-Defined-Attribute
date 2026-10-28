@@ -30,7 +30,7 @@ $$a(n) = \sum_{k=0}^{n-1} \frac{1}{k+1} \binom{2k}{k} \binom{k}{n-1-k}$$
 - [A052709](https://oeis.org/A052709)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/52709.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

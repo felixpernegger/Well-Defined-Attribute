@@ -29,7 +29,7 @@ $$a(n) = \min \{p \in \mathbb{P} \mid p \equiv 1 \pmod n\}$$
 - [A034694](https://oeis.org/A034694)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/34694.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

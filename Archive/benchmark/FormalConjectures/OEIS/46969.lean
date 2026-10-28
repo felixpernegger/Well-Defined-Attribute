@@ -30,7 +30,7 @@ Bernoulli number.
 - [A046969](https://oeis.org/A046969)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/46969.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

@@ -12,11 +12,11 @@ import LiveLeanTriathlonSorry.Util.Attributes
 import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/LeanTriathlon/ContinuousMappingLaw.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
+-- port: ported from `Archive/benchmark/LeanTriathlon/ContinuousMappingLaw.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
 /-! # LeanTriathlon: `ContinuousMappingLaw`
 
-Mirrored from `LiveLeanTriathlonSorry/ContinuousMappingLaw/All.lean` by `Archive/scripts/benchmark.py`, then
+Mirrored from `LiveLeanTriathlonSorry/ContinuousMappingLaw/All.lean` by `scripts/benchmark.py`, then
 maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
 and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/

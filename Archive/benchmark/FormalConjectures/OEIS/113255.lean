@@ -34,7 +34,7 @@ Initial values are $a(0) = -1, a(1) = 4, a(2) = 227, a(3) = 5329$.
 -/
 
 /-! Mirrored from `FormalConjectures/OEIS/113255.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

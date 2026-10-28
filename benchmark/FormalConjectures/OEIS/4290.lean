@@ -16,7 +16,7 @@ limitations under the License.
 import FormalConjecturesUtil
 import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/4290.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
+-- port: ported from `Archive/benchmark/FormalConjectures/OEIS/4290.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
 -- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.
 set_option well_defined.pruneContext false
@@ -32,7 +32,7 @@ Least positive multiple of $n$ that when written in base 10 uses only 0's and 1'
 -/
 
 /-! Mirrored from `FormalConjectures/OEIS/4290.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

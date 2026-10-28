@@ -51,7 +51,7 @@ $[-1/4, 1/4]$; rescaling to $[0, 1]$ halves them.
 -/
 
 /-! Mirrored from `FormalConjectures/GreensOpenProblems/35.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/GreensOpenProblems/RESULTS.md` for the triage. -/
 

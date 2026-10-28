@@ -2,7 +2,7 @@ import Mathlib
 import WellDefined
 import WellDefinedMathlib
 
--- port: ported from `Archive/benchmark/MiniF2F/V1/Test.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
+-- port: ported from `Archive/benchmark/MiniF2F/V1/Test.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
 /-! # miniF2F V1, Test split: well-definedness of 244 statements
 

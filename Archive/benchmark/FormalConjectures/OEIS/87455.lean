@@ -31,7 +31,7 @@ with initial values $a(0)=1$ and $a(1)=1$.
 - [A087455](https://oeis.org/A087455)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/87455.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

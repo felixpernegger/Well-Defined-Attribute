@@ -16,7 +16,7 @@ limitations under the License.
 import FormalConjecturesUtil
 import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/83753.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
+-- port: ported from `Archive/benchmark/FormalConjectures/OEIS/83753.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
 -- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.
 set_option well_defined.pruneContext false
@@ -33,7 +33,7 @@ if no such number exists.
 - [A083753](https://oeis.org/A083753)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/83753.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

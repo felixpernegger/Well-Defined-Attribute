@@ -33,7 +33,7 @@ and conjectures that every convex set in ℝⁿ⁺¹ has finite VCₙ dimension.
 -/
 
 /-! Mirrored from `FormalConjectures/Other/VCDimConvex.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Other/RESULTS.md` for the triage. -/
 

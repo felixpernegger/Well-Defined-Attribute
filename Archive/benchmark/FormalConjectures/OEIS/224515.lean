@@ -39,7 +39,7 @@ The OEIS definition implies that the set of k's is non-empty for all n.
 -/
 
 /-! Mirrored from `FormalConjectures/OEIS/224515.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

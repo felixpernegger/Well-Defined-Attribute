@@ -12,11 +12,11 @@ import LiveLeanTriathlonSorry.Util.Attributes
 import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/PrekopaLeindler.lean` by
--- `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
+-- `scripts/benchmark.py port`; see `benchmark/README.md`.
 
 /-! # LeanTriathlon: `PrekopaLeindler`
 
-Mirrored from `LiveLeanTriathlonSorry/PrekopaLeindler/All.lean` by `Archive/scripts/benchmark.py`,
+Mirrored from `LiveLeanTriathlonSorry/PrekopaLeindler/All.lean` by `scripts/benchmark.py`,
 then maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the
 source and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/

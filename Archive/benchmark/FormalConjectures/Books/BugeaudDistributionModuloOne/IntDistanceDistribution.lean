@@ -43,7 +43,7 @@ Chapter 10 of the book collects open questions. This file formalizes Problems 10
 -/
 
 /-! Mirrored from `FormalConjectures/Books/BugeaudDistributionModuloOne/IntDistanceDistribution.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Books/RESULTS.md` for the triage. -/
 

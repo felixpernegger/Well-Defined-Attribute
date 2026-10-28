@@ -58,7 +58,7 @@ explicit solutions in [Kn26], whose header gives even `m ≥ 4`.
 -/
 
 /-! Mirrored from `FormalConjectures/Paper/ClaudesCycles.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Paper/RESULTS.md` for the triage. -/
 

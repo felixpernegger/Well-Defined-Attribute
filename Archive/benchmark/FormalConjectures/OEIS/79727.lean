@@ -30,7 +30,7 @@ $$a(n) = \sum_{k=0}^n \binom{2k}{k}^3$$
 - [A079727](https://oeis.org/A079727)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/79727.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

@@ -86,7 +86,7 @@ AME states, and the GHZ state with $n=4$ is not an AME state.
 -/
 
 /-! Mirrored from `FormalConjectures/OpenQuantumProblems/35.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OpenQuantumProblems/RESULTS.md` for the triage. -/
 

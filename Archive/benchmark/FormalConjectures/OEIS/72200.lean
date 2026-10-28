@@ -31,7 +31,7 @@ contains exactly $n$ occurrences of the digit '6', or $0$ if no such $k$ exists.
 - [A072200](https://oeis.org/A072200)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/72200.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

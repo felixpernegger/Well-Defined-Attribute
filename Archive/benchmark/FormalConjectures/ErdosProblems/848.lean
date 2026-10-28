@@ -37,7 +37,7 @@ squarefree (for all $a, b \in A$) achieved by taking those $n \equiv 7 \pmod{25}
 -/
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/848.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/ErdosProblems/RESULTS.md` for the triage. -/
 

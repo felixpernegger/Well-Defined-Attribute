@@ -38,7 +38,7 @@ The entry function A005259 is taken to be $\sum_{k=0}^n \binom{n}{k}^2 \binom{n+
 -/
 
 /-! Mirrored from `FormalConjectures/OEIS/228143.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

@@ -37,7 +37,7 @@ only contains digits in $\{0, 1, b-2, b-1\}$.
 -/
 
 /-! Mirrored from `FormalConjectures/OEIS/243106.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

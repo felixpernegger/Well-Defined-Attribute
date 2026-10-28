@@ -27,7 +27,7 @@ asked by user [*Junyan Xu*](https://mathoverflow.net/users/3332/junyan-xu)
 -/
 
 /-! Mirrored from `FormalConjectures/Mathoverflow/486451.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Mathoverflow/RESULTS.md` for the triage. -/
 

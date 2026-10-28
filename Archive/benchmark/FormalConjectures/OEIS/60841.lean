@@ -31,7 +31,7 @@ $M[i,j] = 1/\operatorname{lcm}(i,j)$.
 - [A060841](https://oeis.org/A060841)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/60841.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

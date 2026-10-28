@@ -31,7 +31,7 @@ $n, n-1, n-2, \dots, n-k$ for some $k < n$, or $0$ if no such prime exists.
 - [A087571](https://oeis.org/A087571)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/87571.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

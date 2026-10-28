@@ -48,7 +48,7 @@ The *extended Sierpiński problem* asks: is 271129 the second-smallest Sierpińs
 -/
 
 /-! Mirrored from `FormalConjectures/Wikipedia/SierpinskiNumber.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
 

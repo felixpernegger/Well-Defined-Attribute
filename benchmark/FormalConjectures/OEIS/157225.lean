@@ -16,7 +16,7 @@ limitations under the License.
 import FormalConjecturesUtil
 import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/157225.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
+-- port: ported from `Archive/benchmark/FormalConjectures/OEIS/157225.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
 -- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.
 set_option well_defined.pruneContext false
@@ -36,7 +36,7 @@ p \equiv 5 \pmod 6, x, y \in \mathbb{Z}^+\right\}\right|.$$
   [arXiv:0901.3075](https://arxiv.org/abs/0901.3075) [math.NT], 2009.-/
 
 /-! Mirrored from `FormalConjectures/OEIS/157225.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

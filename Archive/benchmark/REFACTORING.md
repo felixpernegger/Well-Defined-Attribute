@@ -70,7 +70,7 @@ this kind.
 1. Pick a failing statement and read its unsolved obligations (`.lake/<suite>/<Name>.log`) and its
    triage comment.
 2. Choose a pattern above. Write `X.refactored` and run the file:
-   `lake env lean -Dpp.unicode.fun=true <file>`, or `python3 Archive/scripts/benchmark.py run SUITE Name`.
+   `lake env lean -Dpp.unicode.fun=true <file>`, or `python3 scripts/benchmark.py run SUITE Name`.
 3. Close what `wd_discharger` (plain `wd_unfold` + `grind`; never extend it) leaves:
    - `prove_well_defined X.refactored by …`. The goals arrive already introduced, with the
      theorem's binder names: do not `intro` them again.

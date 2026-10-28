@@ -42,7 +42,7 @@ logical implications between them, and the load-bearing reductions of Sawin's pr
 -/
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/90.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/ErdosProblems/RESULTS.md` for the triage. -/
 

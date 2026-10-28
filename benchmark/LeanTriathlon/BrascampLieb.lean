@@ -21,11 +21,11 @@ import LiveLeanTriathlonSorry.Mathlib.Algebra.BigOperators.Group.Finset.Piecewis
 import LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.PiL2
 import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/LeanTriathlon/BrascampLieb.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
+-- port: ported from `Archive/benchmark/LeanTriathlon/BrascampLieb.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
 /-! # LeanTriathlon: `BrascampLieb`
 
-Mirrored from `LiveLeanTriathlonSorry/BrascampLieb/All.lean` by `Archive/scripts/benchmark.py`, then
+Mirrored from `LiveLeanTriathlonSorry/BrascampLieb/All.lean` by `scripts/benchmark.py`, then
 maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
 and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/

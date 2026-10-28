@@ -29,7 +29,7 @@ $a(0) = a(1) = 1$; $a(n) = (a(n-1) + a(n-2)) \pmod n$.
 - [A096535](https://oeis.org/A096535)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/96535.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

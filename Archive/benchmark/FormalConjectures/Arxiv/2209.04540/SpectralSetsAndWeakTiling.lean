@@ -35,7 +35,7 @@ This file formalizes Problems 7.1 and 7.2 from Kolountzakis, Lev, and Matolcsi.
 -/
 
 /-! Mirrored from `FormalConjectures/Arxiv/2209.04540/SpectralSetsAndWeakTiling.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
 

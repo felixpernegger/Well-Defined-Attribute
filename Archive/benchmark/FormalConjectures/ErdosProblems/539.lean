@@ -44,7 +44,7 @@ it is not clear whether this remains open, but we include it here either way.
 -/
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/539.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/ErdosProblems/RESULTS.md` for the triage. -/
 

@@ -30,7 +30,7 @@ and the $(n+1)$-th prime $p_{n+1}$: $p_n < k < p_{n+1}$.
 - [A080101](https://oeis.org/A080101)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/80101.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

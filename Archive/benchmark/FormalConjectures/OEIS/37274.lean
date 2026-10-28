@@ -38,7 +38,7 @@ $$25 \longmapsto 55 \longmapsto 511 \longmapsto 773.$$
 -/
 
 /-! Mirrored from `FormalConjectures/OEIS/37274.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

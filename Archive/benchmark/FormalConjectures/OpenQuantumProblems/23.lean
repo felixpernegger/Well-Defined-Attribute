@@ -110,7 +110,7 @@ placeholder proofs `by sorry`; they are intended to be proved in the next PR.
 -/
 
 /-! Mirrored from `FormalConjectures/OpenQuantumProblems/23.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OpenQuantumProblems/RESULTS.md` for the triage. -/
 

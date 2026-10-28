@@ -68,7 +68,7 @@ so it would be dropped silently from a statement that mentions only `X`.
 -/
 
 /-! Mirrored from `FormalConjectures/HilbertProblems/5.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/HilbertProblems/RESULTS.md` for the triage. -/
 

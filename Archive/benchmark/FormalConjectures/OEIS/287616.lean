@@ -34,7 +34,7 @@ Zhi-Wei Sun has offered a USD 135 prize for the first proof of this conjecture.
 -/
 
 /-! Mirrored from `FormalConjectures/OEIS/287616.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

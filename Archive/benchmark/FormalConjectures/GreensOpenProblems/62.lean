@@ -32,7 +32,7 @@ This is a problem of Erdős, Odlyzko, and Sárközy [105] from 1987.
 -/
 
 /-! Mirrored from `FormalConjectures/GreensOpenProblems/62.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/GreensOpenProblems/RESULTS.md` for the triage. -/
 

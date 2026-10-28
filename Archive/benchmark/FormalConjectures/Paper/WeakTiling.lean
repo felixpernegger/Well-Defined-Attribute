@@ -33,7 +33,7 @@ motivates the study of weak tilings.
 -/
 
 /-! Mirrored from `FormalConjectures/Paper/WeakTiling.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Paper/RESULTS.md` for the triage. -/
 

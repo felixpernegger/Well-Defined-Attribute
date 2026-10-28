@@ -28,7 +28,7 @@ asked by user [Alon-Amit](https://mathoverflow.net/users/25/alon-amit)
 -/
 
 /-! Mirrored from `FormalConjectures/Mathoverflow/17560.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Mathoverflow/RESULTS.md` for the triage. -/
 

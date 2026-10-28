@@ -32,7 +32,7 @@ The formalisations in this file are based on the ones written by Junyan Xu in Ma
 -/
 
 /-! Mirrored from `FormalConjectures/Millennium/Poincare.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Millennium/RESULTS.md` for the triage. -/
 

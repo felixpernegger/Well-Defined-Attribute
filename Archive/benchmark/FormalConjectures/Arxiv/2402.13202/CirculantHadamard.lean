@@ -32,7 +32,7 @@ also attributed to Ryser, says that no circulant Hadamard matrix has order great
 -/
 
 /-! Mirrored from `FormalConjectures/Arxiv/2402.13202/CirculantHadamard.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
 

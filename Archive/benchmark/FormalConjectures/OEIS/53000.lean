@@ -29,7 +29,7 @@ The difference between the smallest prime strictly greater than $n^2$ and $n^2$.
 - [A053000](https://oeis.org/A053000)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/53000.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

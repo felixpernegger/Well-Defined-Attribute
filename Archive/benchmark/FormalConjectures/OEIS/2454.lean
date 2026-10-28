@@ -29,7 +29,7 @@ Central factorial numbers: $a(n) = 4^n (n!)^2 = ((2n)!!)^2$.
 - [A002454](https://oeis.org/A002454)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/2454.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

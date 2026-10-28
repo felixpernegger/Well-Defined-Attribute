@@ -30,7 +30,7 @@ $a(n) = \sum_{k = n}^{2n} p_k$, where $p_k$ is the $k$-th prime.
 -/
 
 /-! Mirrored from `FormalConjectures/OEIS/105720.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

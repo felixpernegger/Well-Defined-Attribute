@@ -10,11 +10,11 @@ import LiveLeanTriathlonSorry.Util.Attributes
 import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/SinkhornTheorem.lean` by
--- `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
+-- `scripts/benchmark.py port`; see `benchmark/README.md`.
 
 /-! # LeanTriathlon: `SinkhornTheorem`
 
-Mirrored from `LiveLeanTriathlonSorry/SinkhornTheorem/All.lean` by `Archive/scripts/benchmark.py`,
+Mirrored from `LiveLeanTriathlonSorry/SinkhornTheorem/All.lean` by `scripts/benchmark.py`,
 then maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the
 source and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/

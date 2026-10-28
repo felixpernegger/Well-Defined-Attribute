@@ -22,7 +22,7 @@ collection's `RESULTS.md` here states its counts and every verdict that differs 
 
 ## How the old commands were ported
 
-`python3 Archive/scripts/benchmark.py dump SUITE` runs each old file with
+`python3 scripts/benchmark.py dump SUITE` runs each old file with
 `Archive/scripts/DumpConditions.lean` appended and records, for every `@[well_defined for body]`
 definition, its conditions as the old design resolves them (simplified by `well_defined_iff`;
 closed conditions dropped). `benchmark.py port SUITE` then writes the new file:
@@ -58,7 +58,7 @@ its docstring), with the usual bucket prefix; a failing statement above its
 
 ## Running
 
-`python3 Archive/scripts/benchmark.py run SUITE [-j 3] [NAME…]` (logs in `.lake/new-<suite>/`,
+`python3 scripts/benchmark.py run SUITE [-j 3] [NAME…]` (logs in `.lake/new-<suite>/`,
 `status.tsv` next to the files), `buckets SUITE` (`triage.tsv`), `triaged SUITE [--list]` (every
 failing check and its bucket; lists the untriaged ones). These act on `benchmark/`; `--old`
 runs the frozen old files instead.

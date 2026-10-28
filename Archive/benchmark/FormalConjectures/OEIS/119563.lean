@@ -30,7 +30,7 @@ number). Then $a(n) = F(n) + M(n) - 1 = 2^{2^n} + 2^n - 1$.
 - [A119563](https://oeis.org/A119563)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/119563.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

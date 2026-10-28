@@ -32,7 +32,7 @@ The conjecture asks if there are any prime numbers in this sequence beyond $n=11
 -/
 
 /-! Mirrored from `FormalConjectures/OEIS/108301.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

@@ -29,7 +29,7 @@ by *Marco Abrate, Stefano Barbero, Umberto Cerruti, Nadir Murru*
 -/
 
 /-! Mirrored from `FormalConjectures/Arxiv/1601.03081/UniqueCrystalComponents.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
 

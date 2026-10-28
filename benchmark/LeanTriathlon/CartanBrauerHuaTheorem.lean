@@ -10,11 +10,11 @@ import Mathlib.Algebra.Ring.Subring.Basic
 import LiveLeanTriathlonSorry.Util.Attributes
 import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/LeanTriathlon/CartanBrauerHuaTheorem.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
+-- port: ported from `Archive/benchmark/LeanTriathlon/CartanBrauerHuaTheorem.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
 /-! # LeanTriathlon: `CartanBrauerHuaTheorem`
 
-Mirrored from `LiveLeanTriathlonSorry/CartanBrauerHuaTheorem/All.lean` by `Archive/scripts/benchmark.py`, then
+Mirrored from `LiveLeanTriathlonSorry/CartanBrauerHuaTheorem/All.lean` by `scripts/benchmark.py`, then
 maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
 and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/

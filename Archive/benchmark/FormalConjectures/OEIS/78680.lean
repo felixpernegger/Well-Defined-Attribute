@@ -30,7 +30,7 @@ or $0$ if no such $m$ exists.
 - [A078680](https://oeis.org/A078680)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/78680.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

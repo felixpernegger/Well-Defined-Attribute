@@ -30,7 +30,7 @@ Least positive multiple of $n$ that when written in base 10 uses only 0's and 1'
 -/
 
 /-! Mirrored from `FormalConjectures/OEIS/4290.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

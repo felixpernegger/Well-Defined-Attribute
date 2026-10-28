@@ -32,7 +32,7 @@ $a(0) = 103$, and $a(n+1) = a(n) + \text{rev}_3(a(n))$.
 - [A077408](https://oeis.org/A077408)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/77408.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

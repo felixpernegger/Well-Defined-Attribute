@@ -31,7 +31,7 @@ if no such number exists.
 - [A083753](https://oeis.org/A083753)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/83753.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

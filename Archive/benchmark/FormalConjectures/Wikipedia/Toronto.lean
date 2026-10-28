@@ -35,7 +35,7 @@ W.R. Brian proved that this holds under GCH.
 -/
 
 /-! Mirrored from `FormalConjectures/Wikipedia/Toronto.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
 

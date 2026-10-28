@@ -17,11 +17,11 @@ import LiveLeanTriathlonSorry.Util.Attributes
 import LiveLeanTriathlonSorry.Mathlib.Probability.Martingale.Basic
 import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/LeanTriathlon/KolmogorovThreeSeriesSufficient.lean` by `Archive/scripts/benchmark.py port`; see `benchmark/README.md`.
+-- port: ported from `Archive/benchmark/LeanTriathlon/KolmogorovThreeSeriesSufficient.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
 /-! # LeanTriathlon: `KolmogorovThreeSeriesSufficient`
 
-Mirrored from `LiveLeanTriathlonSorry/KolmogorovThreeSeriesSufficient/All.lean` by `Archive/scripts/benchmark.py`, then
+Mirrored from `LiveLeanTriathlonSorry/KolmogorovThreeSeriesSufficient/All.lean` by `scripts/benchmark.py`, then
 maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
 and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/

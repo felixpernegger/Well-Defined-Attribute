@@ -34,7 +34,7 @@ where $j = \frac{m - n(k+1)}{n+1}$, and the term is zero unless $j$ is a natural
 -/
 
 /-! Mirrored from `FormalConjectures/OEIS/323557.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

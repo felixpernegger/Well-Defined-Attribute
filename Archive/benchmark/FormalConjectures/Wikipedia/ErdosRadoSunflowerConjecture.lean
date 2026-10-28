@@ -30,7 +30,7 @@ This file is a Wikipedia-facing entry point for the formalization in
 -/
 
 /-! Mirrored from `FormalConjectures/Wikipedia/ErdosRadoSunflowerConjecture.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
 

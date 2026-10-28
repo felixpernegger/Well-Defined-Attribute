@@ -70,7 +70,7 @@ Question: are all convex polyhedra with nonempty interior Rupert?
 -/
 
 /-! Mirrored from `FormalConjectures/Paper/Rupert.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Paper/RESULTS.md` for the triage. -/
 

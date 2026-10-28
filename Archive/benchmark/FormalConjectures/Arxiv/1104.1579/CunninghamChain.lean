@@ -40,7 +40,7 @@ primes start a chain of exact length $k$, for each of the two kinds.
 -/
 
 /-! Mirrored from `FormalConjectures/Arxiv/1104.1579/CunninghamChain.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
 

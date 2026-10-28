@@ -30,7 +30,7 @@ where $\Phi_k(n)$ is the $k$-th cyclotomic polynomial evaluated at $n$.
 - [A117545](https://oeis.org/A117545)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/117545.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

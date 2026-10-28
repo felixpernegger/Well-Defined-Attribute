@@ -11,7 +11,7 @@ import WellDefinedOldBenchmark
 
 /-! # LeanTriathlon: `ColimitValuationRing`
 
-Mirrored from `LiveLeanTriathlonSorry/ColimitValuationRing/All.lean` by `Archive/scripts/benchmark.py`, then
+Mirrored from `LiveLeanTriathlonSorry/ColimitValuationRing/All.lean` by `scripts/benchmark.py`, then
 maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
 and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/

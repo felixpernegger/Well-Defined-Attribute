@@ -31,7 +31,7 @@ Möbius function.
 - [A080326](https://oeis.org/A080326)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/80326.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

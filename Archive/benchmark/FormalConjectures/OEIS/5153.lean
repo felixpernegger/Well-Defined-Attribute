@@ -31,7 +31,7 @@ integer $m \le n$ can be represented as a sum of distinct divisors of $n$.
 -/
 
 /-! Mirrored from `FormalConjectures/OEIS/5153.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 

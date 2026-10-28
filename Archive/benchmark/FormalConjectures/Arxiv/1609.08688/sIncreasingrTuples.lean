@@ -35,7 +35,7 @@ including Conjecture 1.8.
 -/
 
 /-! Mirrored from `FormalConjectures/Arxiv/1609.08688/sIncreasingrTuples.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
 

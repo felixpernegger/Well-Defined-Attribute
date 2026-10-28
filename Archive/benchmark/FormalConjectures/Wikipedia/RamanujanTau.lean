@@ -35,7 +35,7 @@ There are two conjectures related to the Ramanujan τ-function:
 -/
 
 /-! Mirrored from `FormalConjectures/Wikipedia/RamanujanTau.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
 

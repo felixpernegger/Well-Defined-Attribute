@@ -45,7 +45,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent.parent
+REPO = Path(__file__).resolve().parents[1]
 BENCH = REPO / "Archive" / "benchmark"
 NEW_BENCH = REPO / "benchmark"
 TIMEOUT = 1200
@@ -198,7 +198,7 @@ class LeanTriathlon:
         out += [
             f"/-! # LeanTriathlon: `{name}`",
             "",
-            f"Mirrored from `{self.upstream}/{name}/All.lean` by `Archive/scripts/benchmark.py`,",
+            f"Mirrored from `{self.upstream}/{name}/All.lean` by `scripts/benchmark.py`,",
             "then maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the",
             "source and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.",
             "-/",
@@ -278,7 +278,7 @@ class Collection:
         out += middle
         out += [
             f"/-! Mirrored from `{path.relative_to(src)}` (formal-conjectures) by",
-            "`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`).",
+            "`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`).",
             "See `Archive/benchmark/README.md` for the source and the markers, and",
             f"`Archive/benchmark/{self.collection}/RESULTS.md` for the triage. -/",
             "",
@@ -637,7 +637,7 @@ def port_text(text, entries, rel):
         if m and m.group(1) in PORT_IMPORTS:
             out.append(f"import {PORT_IMPORTS[m.group(1)]}")
             if i + 1 < len(lines) and not lines[i + 1].startswith("import "):
-                out += ["", f"-- port: ported from `Archive/benchmark/{rel}` by `Archive/scripts/benchmark.py "
+                out += ["", f"-- port: ported from `Archive/benchmark/{rel}` by `scripts/benchmark.py "
                         "port`; see `benchmark/README.md`."]
             i += 1
             continue

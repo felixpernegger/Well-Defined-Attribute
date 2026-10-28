@@ -4,7 +4,7 @@ All 111 problems of LeanTriathlon (`LiveLeanTriathlonSorry/<Name>/All.lean`, com
 file each, ported from `Archive/benchmark/LeanTriathlon/` (see `benchmark/README.md`) and checked
 with the attribute of the new design against the tags of `WellDefinedMathlib`. Markers as in
 `Archive/benchmark/README.md`, plus `-- port:`; `status.tsv` is the last run
-(`python3 Archive/scripts/benchmark.py run leantriathlon --new`).
+(`python3 scripts/benchmark.py run leantriathlon --new`).
 
 **The statements have the same verdicts as in the old design**: of the 112 main statements
 (111 problems, `NagellLutzTheorem` has two), **99 are certified and 13 fail**, the same 13 as in

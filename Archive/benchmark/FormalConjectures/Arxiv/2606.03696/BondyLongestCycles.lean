@@ -37,7 +37,7 @@ case `k = 3` is proved. The cases `k ≥ 4` are open.
 -/
 
 /-! Mirrored from `FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
 

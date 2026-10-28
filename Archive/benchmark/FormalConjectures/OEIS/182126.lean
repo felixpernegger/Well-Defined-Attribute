@@ -31,7 +31,7 @@ where $\mathrm{prime}(k)$ is the $k$-th prime number ($\mathrm{prime}(1)=2$).
 - [A182126](https://oeis.org/A182126)-/
 
 /-! Mirrored from `FormalConjectures/OEIS/182126.lean` (formal-conjectures) by
-`Archive/scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
+`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
