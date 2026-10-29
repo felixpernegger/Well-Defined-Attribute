@@ -47,11 +47,11 @@ For every declaration, `checkWellDefined` checks
   `def X : Prop := …` (the statement) is checked, and explicit conditions `@[well_defined if …]`
   are verified to cover the body. `set_option well_defined.checkValues false` skips the value.
 
-Every obligation is a goal in the local context in which it arises, pruned to the binders and
-hypotheses related to it through shared variables (hypotheses mentioning no binder are kept). An
-obligation mentioning no binder (e.g. `False` for `panic!`) keeps the conditions of the branches
-of `if`, `cond`, `dite` and `match` it lies in: it can only hold if they are contradictory, i.e. if
-the branch is unreachable. `set_option well_defined.pruneContext false` keeps the whole context.
+Every obligation is a goal in the local context in which it arises, pruned to the binders,
+hypotheses and instances related to it through shared variables (hypotheses mentioning no binder
+are kept). An obligation mentioning no binder (e.g. `False` for `panic!`) keeps the conditions of
+the branches of `if`, `cond`, `dite` and `match` it lies in: it can only hold if they are
+contradictory, i.e. if the branch is unreachable. `set_option well_defined.pruneContext false` keeps the whole context.
 Identical obligations are merged.
 
 `wd_discharger` is tried on each obligation; `@[well_defined … by tac]` then runs `tac` on the
@@ -172,7 +172,8 @@ def withGuard {α : Type} (t : Expr) (k : Expr → CollectM α) : CollectM α :=
   withBinder `h .default t fun h => withReader (fun c => { c with guards := c.guards.push h }) (k h)
 
 /-- The elements of `ctx` relevant for `cond`: the variables occurring in `cond`, the hypotheses
-sharing a variable with a relevant element (or mentioning none of `ctx`), and everything the
+and instances sharing a variable with a relevant element (or mentioning none of `ctx`; an
+instance like `[LocallyFiniteOrderBot β]` is needed to prove facts about `β`), and everything the
 types of relevant elements depend on. If `cond` mentions none of `ctx` (e.g. `False`), sharing
 variables says nothing: it can only be proven from a contradiction, so the `guards` (the
 conditions of the branches it lies in) are relevant. -/
@@ -194,7 +195,7 @@ def relevantContext (ctx : Array Expr) (cond : Expr) (guards : Array Expr := #[]
       if keep.contains id then
         for d in deps do
           unless keep.contains d do keep := keep.insert d; changed := true
-      else if ← isProp type then
+      else if (← isProp type) || (← isClass? type).isSome then
         if deps.isEmpty || deps.any keep.contains then
           keep := keep.insert id; changed := true
   return ctx.filter (keep.contains ·.fvarId!)

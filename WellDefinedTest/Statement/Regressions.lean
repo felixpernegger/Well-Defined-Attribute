@@ -574,3 +574,29 @@ info: firstOfDiv is well defined if
 #well_defined_obligations firstOfDiv
 
 end
+
+/-! ## Pruning the context of an obligation keeps the instances
+
+Pruning kept only the hypotheses (propositions) sharing a variable with an obligation, so
+instances like `[LocallyFiniteOrderBot β]` were dropped from the goal although proving it needs
+them (found proving the mirror's `trusted` tags, e.g. `Set.partialDensity`). -/
+
+section
+
+/-- `n` is positive, as an instance that is not a proposition (without `: Type`, the class
+would be a `Prop`). -/
+class PosNat (n : Nat) : Type where
+  /-- `n` is positive. -/
+  pos : 0 < n
+
+/-- Junk at `0`. -/
+def junkAtZero (n : Nat) : Nat := n
+
+declare_well_defined (n : Nat) : junkAtZero n if 0 < n
+
+-- The obligation `0 < n` follows only from the instance.
+#guard_msgs in
+@[well_defined by exact PosNat.pos]
+def junkAtZeroPos (n : Nat) [PosNat n] : Nat := junkAtZero n
+
+end
