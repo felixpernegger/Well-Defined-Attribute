@@ -70,10 +70,41 @@ open WellDefined
 -- `sSup` in `ℕ`: `0` if `G` has arbitrarily large independent sets and `k ≠ 0` (then the
 -- sizes of unions are unbounded). If independent sets are bounded, they are all finite and the
 -- `sSup` is the honest maximum.
--- trusted: hard, needs finiteness and a uniform bound for independent sets from `BddAbove` of the
--- sizes of independent sets
-declare_well_defined trusted {V : Type*} (G : SimpleGraph V) (k : ℕ) :
-  G.indepNumK k if k ≠ 0 → BddAbove {n | ∃ s, G.IsNIndepSet n s}
+declare_well_defined {V : Type*} (G : SimpleGraph V) (k : ℕ) :
+  G.indepNumK k if k ≠ 0 → BddAbove {n | ∃ s, G.IsNIndepSet n s} by
+  · rcases Nat.eq_zero_or_pos k with rfl | hk
+    · simp
+    obtain ⟨B, hB⟩ := h_wd hk.ne'
+    refine Set.finite_iUnion fun i => ?_
+    by_contra hinf
+    obtain ⟨t, hts, htc⟩ := Set.Infinite.exists_subset_card_eq hinf (B + 1)
+    have := hB ⟨t, Set.Pairwise.mono hts (h i), htc⟩
+    omega
+  · exact ⟨0, fun _ => ∅, fun _ => by simp, by simp⟩
+  · rcases Nat.eq_zero_or_pos k with rfl | hk
+    · exact ⟨0, by rintro _ ⟨f, -, rfl⟩; simp [Set.eq_empty_of_isEmpty]⟩
+    obtain ⟨B, hB⟩ := h_wd hk.ne'
+    have key : ∀ s : Set V, G.IsIndepSet s → s.Finite ∧ s.ncard ≤ B := by
+      intro s hs
+      have hfin : s.Finite := by
+        by_contra hinf
+        obtain ⟨t, hts, htc⟩ := Set.Infinite.exists_subset_card_eq hinf (B + 1)
+        have := hB ⟨t, Set.Pairwise.mono hts hs, htc⟩
+        omega
+      refine ⟨hfin, ?_⟩
+      rw [Set.ncard_eq_toFinset_card s hfin]
+      exact hB ⟨hfin.toFinset, by simpa using hs, rfl⟩
+    refine ⟨k * B, ?_⟩
+    rintro _ ⟨f, hf, rfl⟩
+    classical
+    have hU : ⋃ i, f i = ↑(Finset.univ.biUnion fun i => (key _ (hf i)).1.toFinset) := by
+      ext; simp
+    rw [hU, Set.ncard_coe_finset]
+    refine (Finset.card_biUnion_le).trans ?_
+    calc ∑ i, ((key _ (hf i)).1.toFinset).card ≤ ∑ _i : Fin k, B :=
+          Finset.sum_le_sum fun i _ => by
+            rw [← Set.ncard_eq_toFinset_card _ (key _ (hf i)).1]; exact (key _ (hf i)).2
+      _ = k * B := by simp
 
 --| def SimpleGraph.CDSColorable.{u_2} {α : Type u_2} [Fintype α] (G : SimpleGraph α) : Prop
 --|   A finite graph is CDS-colorable if it has a proper coloring by natural numbers such that for
@@ -96,9 +127,27 @@ declare_well_defined trusted {V : Type*} (G : SimpleGraph V) (k : ℕ) :
 -- `sSup` in `ℕ` (bounded by the number of edges of `K_n`): the set of admissible colour counts
 -- is empty, giving the junk `0`, exactly when `H` has at most one edge and fits into `K_n`
 -- (then every copy of `H` is rainbow).
--- trusted: hard, needs a rainbow-free edge colouring to exist and the numbers of colours of such
--- colourings to be bounded
-declare_well_defined trusted {α : Type*} [Fintype α] (H : SimpleGraph α) (n : ℕ) :
-  H.antiRamseyNum n if 1 < H.edgeSet.ncard ∨ n < Fintype.card α
+declare_well_defined {α : Type*} [Fintype α] (H : SimpleGraph α) (n : ℕ) :
+  H.antiRamseyNum n if 1 < H.edgeSet.ncard ∨ n < Fintype.card α by
+  · exact Set.toFinite _
+  · rcases h_wd with h | h
+    · by_cases hE : Nonempty (⊤ : SimpleGraph (Fin n)).edgeSet
+      · refine ⟨1, fun _ => 0, fun j => ?_, fun f hf => ?_⟩
+        · obtain ⟨e⟩ := hE
+          exact ⟨e, Subsingleton.elim _ _⟩
+        · obtain ⟨a, b, ha, hb, hab⟩ := (Set.one_lt_ncard_iff).1 h
+          exact hab (congrArg Subtype.val (@hf ⟨a, ha⟩ ⟨b, hb⟩ rfl))
+      · refine ⟨0, fun e => (hE ⟨e⟩).elim, fun j => j.elim0, fun f _ => ?_⟩
+        obtain ⟨e⟩ : Nonempty H.edgeSet := (Set.nonempty_of_ncard_ne_zero (by omega)).to_subtype
+        exact hE ⟨f.toHom.mapEdgeSet e⟩
+    · refine ⟨Nat.card (⊤ : SimpleGraph (Fin n)).edgeSet,
+        (fun e => Finite.equivFin (⊤ : SimpleGraph (Fin n)).edgeSet e),
+        (Finite.equivFin (⊤ : SimpleGraph (Fin n)).edgeSet).surjective, fun f _ => ?_⟩
+      have := Fintype.card_le_of_injective f.toHom f.injective
+      simp at this
+      omega
+  · refine ⟨Nat.card (⊤ : SimpleGraph (Fin n)).edgeSet, ?_⟩
+    rintro k ⟨c, hc, -⟩
+    exact (Nat.card_fin k).symm.le.trans (Nat.card_le_card_of_surjective c hc)
 
 /-! ## Tags of operations not declared in this module -/

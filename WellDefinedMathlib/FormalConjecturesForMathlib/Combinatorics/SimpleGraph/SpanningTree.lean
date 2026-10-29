@@ -21,9 +21,16 @@ open WellDefined
 --|   when `G` is not connected.
 -- Questionable: `0` for disconnected graphs is documented, but they have no
 -- spanning tree whose leaves could be counted (`sSup ∅ = 0` in `ℝ`).
--- trusted: hard, needs a spanning tree of a connected graph as a `Subgraph` (`exists_isTree_le`
--- plus transport of `IsTree` to its `coe`)
-declare_well_defined trusted {α : Type*} [Fintype α] (G : SimpleGraph α) [DecidableRel G.Adj] :
-  SimpleGraph.Ls G if G.Connected
+declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) [DecidableRel G.Adj] :
+  SimpleGraph.Ls G if G.Connected by
+  · obtain ⟨T, hle, hT⟩ := h_wd.exists_isTree_le
+    refine ⟨_, SimpleGraph.toSubgraph T hle,
+      ⟨SimpleGraph.toSubgraph.isSpanning T hle, ?_⟩, rfl⟩
+    exact (SimpleGraph.Iso.isTree_iff
+      (⟨Equiv.Set.univ α, Iff.rfl⟩ :
+        (SimpleGraph.toSubgraph T hle).coe ≃g T)).2 hT
+  · refine ⟨Fintype.card α, ?_⟩
+    rintro _ ⟨T, -, rfl⟩
+    exact Nat.cast_le.2 (Finset.card_le_univ _)
 
 /-! ## Tags of operations not declared in this module -/

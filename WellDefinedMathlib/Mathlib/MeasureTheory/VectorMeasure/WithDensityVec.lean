@@ -24,12 +24,13 @@ open WellDefined
 --|   The vector measure with density `f` with respect to a vector measure `μ`, associating to a
 --|   measurable set the mass `∫ᵛ x in s, f x ∂[B; μ]`. If `f` is not integrable, we use the junk
 --|   value `0`.
--- trusted: false obligation, the body needs `CompleteSpace G` and integrability on each `μ.restrict
--- s`
+-- `CompleteSpace G`: otherwise the integrals are the Bochner junk `0` (undocumented).
+-- trusted: false obligation, the body needs `MeasurableSet s` and integrability on `μ.restrict s`
+-- for every `s`: the guard `MeasurableSet s` of the vector measure's value is not used
 declare_well_defined trusted {X E F G : Type*} [MeasurableSpace X] [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
     [NormedSpace ℝ G] (μ : MeasureTheory.VectorMeasure X F) (f : X → E)
     (B : E →L[ℝ] F →L[ℝ] G) :
-    μ.withDensity f B if μ.Integrable f
+    μ.withDensity f B if [CompleteSpace G, μ.Integrable f]
 
 /-! ## Tags of operations not declared in this module -/

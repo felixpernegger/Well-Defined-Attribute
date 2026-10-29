@@ -28,10 +28,10 @@ open WellDefined
 --|   to be the maximal cardinality of an `R`-algebraically independent set in `A`.
 -- Questionable: the supremum over algebraically independent sets is `0` when there
 -- is none, i.e. when `algebraMap R A` is not injective (`trdeg_eq_zero_of_not_injective`).
--- trusted: `BddAbove` of the cardinalities of algebraically independent sets (and nonemptiness)
--- needs real algebra
-declare_well_defined trusted (R A : Type*) [CommRing R] [CommRing A] [Algebra R A] :
-  Algebra.trdeg R A if Function.Injective (algebraMap R A)
+declare_well_defined (R A : Type*) [CommRing R] [CommRing A] [Algebra R A] :
+  Algebra.trdeg R A if Function.Injective (algebraMap R A) by
+  · exact ⟨⟨∅, algebraicIndependent_empty_type_iff.2 h_wd⟩⟩
+  · exact ⟨Cardinal.mk A, by rintro _ ⟨s, rfl⟩; exact Cardinal.mk_set_le _⟩
 
 --| def AlgebraicIndependent.mvPolynomialOptionEquivPolynomialAdjoin.{u, v, u_2} {ι : Type u}
 --|    {R : Type u_2} {A : Type v} {x : ι → A} [CommRing R] [CommRing A] [Algebra R A]

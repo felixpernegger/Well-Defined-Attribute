@@ -27,11 +27,18 @@ open WellDefined
 --|   In the case of good reduction it is given by `1 - a T + q T ^ 2` where `q` is the cardinality
 --|   of the residue field `κ` and `a = q + 1 - |W(κ)|`. Note that `q` (and also `|W(κ)|`) is
 --|   defined via `Nat.card`, so `q` has junk value `0` when the residue field is infinite.
--- trusted: hard, needs `Finite` of the reduction's points (finite residue field, good reduction)
-declare_well_defined trusted (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+declare_well_defined (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     {K : Type*}
     [Field K] [Algebra R K] [IsFractionRing R K] (W : WeierstrassCurve K) :
-    W.localPolynomial R if Finite (IsLocalRing.ResidueField R)
+    W.localPolynomial R if Finite (IsLocalRing.ResidueField R) by
+  · have : Finite (IsLocalRing.ResidueField R) := h_wd
+    let f : (WeierstrassCurve.reduction R (WeierstrassCurve.minimal R W)).toAffine.Point →
+        Option (IsLocalRing.ResidueField R × IsLocalRing.ResidueField R) := fun P =>
+      match P with
+      | .zero => none
+      | .some (x := x) (y := y) _ => some (x, y)
+    refine Finite.of_injective f ?_
+    rintro (_ | ⟨hP⟩) (_ | ⟨hQ⟩) h <;> simp_all [f]
 
 --| def WeierstrassCurve.localPowerSeries.{u_1, u_2} (R : Type u_1) [CommRing R] [IsDomain R]
 --|    [IsDiscreteValuationRing R] {K : Type u_2} [Field K] [Algebra R K]

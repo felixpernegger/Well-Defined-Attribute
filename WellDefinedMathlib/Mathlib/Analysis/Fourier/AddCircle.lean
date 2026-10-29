@@ -58,11 +58,25 @@ declare_well_defined {T : ℝ} [Fact (0 < T)] {E : Type*} [NormedAddCommGroup E]
 --|   coefficients of the unique periodic function agreeing with `f` on `Ioc a b`.
 -- As `fourierCoeff` (`fourierCoeffOn_eq_integral`): junk `0` if `f` is not integrable on
 -- `Ioc a b` or `E` is not complete; `a < b` is a hypothesis.
--- trusted: `Integrable (liftIoc …)` from `IntegrableOn` for general `E`, only the `ℂ`-valued
--- `MemLp.memLp_liftIoc` exists
-declare_well_defined trusted {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {a b : ℝ}
+declare_well_defined {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {a b : ℝ}
     (hab : a < b) (f : ℝ → E) (n : ℤ) :
-  fourierCoeffOn hab f n if [CompleteSpace E, MeasureTheory.IntegrableOn f (Set.Ioc a b)]
+  fourierCoeffOn hab f n if [CompleteSpace E, MeasureTheory.IntegrableOn f (Set.Ioc a b)] by
+  · have : Fact (0 < b - a) := ⟨sub_pos.2 hab⟩
+    have hI : MeasureTheory.IntegrableOn f (Set.Ioc a (a + (b - a))) := by
+      simpa using h_wd_2
+    have hv : MeasureTheory.Integrable (AddCircle.liftIoc (b - a) a f) MeasureTheory.volume := by
+      simp only [AddCircle.liftIoc, Set.domRestrict_def, Function.comp_def]
+      have hmp := (MeasureTheory.measurePreserving_subtype_coe
+        measurableSet_Ioc).comp
+        (AddCircle.measurePreserving_equivIoc (b - a) (a := a))
+      exact hmp.integrable_comp_of_integrable (g := f) hI
+    have hh : (AddCircle.haarAddCircle : MeasureTheory.Measure (AddCircle (b - a))) =
+        (ENNReal.ofReal (b - a))⁻¹ • MeasureTheory.volume := by
+      rw [AddCircle.volume_eq_smul_haarAddCircle, smul_smul,
+        ENNReal.inv_mul_cancel (ENNReal.ofReal_pos.2 (sub_pos.2 hab)).ne' ENNReal.ofReal_ne_top,
+        one_smul]
+    rw [hh]
+    exact hv.smul_measure (ENNReal.inv_ne_top.2 (ENNReal.ofReal_pos.2 (sub_pos.2 hab)).ne')
 
 --| def fourierBasis {T : ℝ} [hT : Fact (0 < T)] :
 --|    HilbertBasis ℤ ℂ ↥(MeasureTheory.Lp ℂ 2 AddCircle.haarAddCircle)

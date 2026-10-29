@@ -74,10 +74,22 @@ declare_well_defined {L : Type*} (P : Type*) [Membership P L] (l : L) :
 --|   The order of a projective plane is one less than the number of lines through an arbitrary
 --|   point. Equivalently, it is one less than the number of points on an arbitrary line.
 -- `lineCount - 1` at a chosen point: the `Nat.card` junk `0 - 1 = 0` for infinite planes.
--- trusted: hard, `1 ≤ lineCount L p` at the chosen point needs a line through it from
--- `exists_config`
-declare_well_defined trusted (P L : Type*) [Membership P L] [Configuration.ProjectivePlane P L] :
-  Configuration.ProjectivePlane.order P L if Finite L
+declare_well_defined (P L : Type*) [Membership P L] [Configuration.ProjectivePlane P L] :
+  Configuration.ProjectivePlane.order P L if Finite L by
+  · exact Subtype.finite
+  · -- Every point `p` has a line through it: the one through `p` and another point.
+    have key : ∀ p : P, 1 ≤ Configuration.lineCount L p := by
+      intro p
+      obtain ⟨p₁, p₂, -, -, l₂, -, h₁, -, -, h₂, -⟩ :=
+        Configuration.ProjectivePlane.exists_config (P := P) (L := L)
+      obtain ⟨q, hq⟩ : ∃ q, q ≠ p := by
+        by_cases h : p = p₁
+        · exact ⟨p₂, fun e => h₁ (by rw [← h, ← e]; exact h₂)⟩
+        · exact ⟨p₁, Ne.symm h⟩
+      have : Nonempty {l : L // p ∈ l} :=
+        ⟨⟨_, (Configuration.HasLines.mkLine_ax hq).2⟩⟩
+      exact Nat.card_pos
+    exact key _
 
 --| instance Configuration.ofField.instMembershipProjectivizationForallFinOfNatNat.{u_3}
 --|    {K : Type u_3} [Field K] :
