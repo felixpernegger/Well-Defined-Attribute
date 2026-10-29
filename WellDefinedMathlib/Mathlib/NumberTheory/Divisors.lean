@@ -37,6 +37,7 @@ declare_well_defined (n : ℕ) : Nat.properDivisors n if n ≠ 0
 --|
 --|   O(n).
 -- As `divisors`: `divisorsAntidiagonal 0 = ∅` is a convention.
+-- trusted: delegation, the body maps `n / x` over a filtered set; the guard `x ∣ n` is not used
 declare_well_defined trusted (n : ℕ) : n.divisorsAntidiagonal if n ≠ 0
 
 --| def Nat.divisorsAntidiagonalList (n : ℕ) : List (ℕ × ℕ)
@@ -44,6 +45,7 @@ declare_well_defined trusted (n : ℕ) : n.divisorsAntidiagonal if n ≠ 0
 --|
 --|   `n.divisorsAntidiagonalList` is the list of pairs `(a, b) : ℕ × ℕ` such that `a * b = n`,
 --|   ordered by increasing `a`. By convention, we set `Nat.divisorsAntidiagonalList 0 = []`.
+-- trusted: delegation, the body maps `n / x` over a filtered list; the guard `x ∣ n` is not used
 declare_well_defined trusted (n : ℕ) : n.divisorsAntidiagonalList if n ≠ 0
 
 --| def Nat.Perfect (n : ℕ) : Prop

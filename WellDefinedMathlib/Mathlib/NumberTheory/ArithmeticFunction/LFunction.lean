@@ -27,8 +27,10 @@ open WellDefined
 --|   If `q ≤ 1` then `k ↦ q ^ k` is not injective, so we use the junk value `f.constantCoeff`.
 -- The definition is a bundled `AlgHom`, so the pattern is the hom itself (`R` cannot be inferred
 -- from `q`).
-declare_well_defined trusted {R : Type*} [CommSemiring R] (q : ℕ) :
-    ArithmeticFunction.ofPowerSeries (R := R) q if 1 < q
+declare_well_defined {R : Type*} [CommSemiring R] (q : ℕ) :
+    ArithmeticFunction.ofPowerSeries (R := R) q if 1 < q by
+  · intro a b hab
+    simp [Nat.pow_right_injective h_wd hab]
 
 --| def ArithmeticFunction.uniformSpace.{u_2} {R : Type u_2} [CommSemiring R] :
 --|    UniformSpace (ArithmeticFunction R)

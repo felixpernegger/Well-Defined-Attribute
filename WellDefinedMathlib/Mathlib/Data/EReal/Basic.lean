@@ -84,7 +84,9 @@ declare_well_defined (x : EReal) : x.toReal if [x ≠ ⊤, x ≠ ⊥]
 --| def EReal.toENNReal (x : EReal) : ENNReal
 --|   `x.toENNReal` returns `x` if it is nonnegative, `0` otherwise.
 -- Questionable: `x.toENNReal = 0` for negative `x` is documented: a clamp.
-declare_well_defined trusted (x : EReal) : x.toENNReal if 0 ≤ x
+declare_well_defined (x : EReal) : x.toENNReal if 0 ≤ x by
+  · exact ne_bot_of_le_ne_bot (by simp) h_wd
+  · exact EReal.toReal_nonneg h_wd
 
 --| def EReal.neTopBotEquivReal : ↑{⊥, ⊤}ᶜ ≃ ℝ
 --|   The set of numbers in `EReal` that are not equal to `±∞` is equivalent to `ℝ`.

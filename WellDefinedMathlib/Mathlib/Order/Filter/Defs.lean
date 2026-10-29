@@ -71,6 +71,7 @@ open WellDefined
 --|   means that `p` holds true for sufficiently large `x`.
 -- Only depends on `p` eventually along `f` (`Filter.eventually_congr`): junk values outside a set
 -- of `f` (e.g. at finitely many `n` for `atTop`) cannot change the truth value.
+-- trusted: delegation, the body needs `DefinedAt (p x)` for all `x`, the tag gives it eventually
 declare_well_defined trusted {α : Type*} (p : α → Prop) (f : Filter α) :
   Filter.Eventually p f if [∀ᶠ x in f, DefinedAt (p x)]
 
@@ -86,15 +87,17 @@ declare_well_defined {α : Type*} (p : α → Prop) (f : Filter α) :
 --|   Two functions `f` and `g` are *eventually equal* along a filter `l` if the set of `x` such
 --|   that `f x = g x` belongs to `l`.
 -- Only depends on `f` and `g` eventually along `l`.
-declare_well_defined trusted {α β : Type*} (l : Filter α) (f g : α → β) :
-  Filter.EventuallyEq l f g if [∀ᶠ x in l, DefinedAt (f x), ∀ᶠ x in l, DefinedAt (g x)]
+declare_well_defined {α β : Type*} (l : Filter α) (f g : α → β) :
+  Filter.EventuallyEq l f g if [∀ᶠ x in l, DefinedAt (f x), ∀ᶠ x in l, DefinedAt (g x)] by
+  · exact l.inter_sets h_wd_1 h_wd_2
 
 --| def Filter.EventuallyLE.{u_1, u_2} {α : Type u_1} {β : Type u_2} [LE β] (l : Filter α)
 --|    (f g : α → β) : Prop
 --|   A function `f` is eventually less than or equal to a function `g` at a filter `l`.
 -- Only depends on `f` and `g` eventually along `l`.
-declare_well_defined trusted {α β : Type*} [LE β] (l : Filter α) (f g : α → β) :
-  Filter.EventuallyLE l f g if [∀ᶠ x in l, DefinedAt (f x), ∀ᶠ x in l, DefinedAt (g x)]
+declare_well_defined {α β : Type*} [LE β] (l : Filter α) (f g : α → β) :
+  Filter.EventuallyLE l f g if [∀ᶠ x in l, DefinedAt (f x), ∀ᶠ x in l, DefinedAt (g x)] by
+  · exact l.inter_sets h_wd_1 h_wd_2
 
 --| def Filter.EventuallyEqSet.{u_1} {α : Type u_1} (l : Filter α) (s t : Set α) : Prop
 --|   Two sets `s` and `t` are *eventually equal* along a filter `l` if the set of `x` such that `x
@@ -123,6 +126,7 @@ declare_well_defined trusted {α β : Type*} [LE β] (l : Filter α) (f g : α �
 --|   that for every `l₂` neighborhood `a`, the `f`-preimage of `a` is an `l₁` neighborhood.
 -- Only depends on `f` eventually along `l₁` (`Filter.tendsto_congr'`): junk values outside a set
 -- of `l₁` (e.g. at finitely many `n` for `atTop`) cannot change the truth value.
+-- trusted: delegation, the body needs `DefinedAt (f x)` for all `x`, the tag gives it eventually
 declare_well_defined trusted {α β : Type*} (f : α → β) (l₁ : Filter α) (l₂ : Filter β) :
   Filter.Tendsto f l₁ l₂ if [∀ᶠ x in l₁, DefinedAt (f x)]
 
@@ -199,7 +203,9 @@ declare_well_defined trusted {α β : Type*} (f : α → β) (l₁ : Filter α) 
 --|   `f.IsBoundedUnder (≺) u`: the image of the filter `f` under `u` is eventually bounded w.r.t.
 --|   the relation `≺`, i.e. eventually, it is bounded by some uniform bound.
 -- Only depends on `u` eventually along `f` (it is a property of `map u f`).
-declare_well_defined trusted {α β : Type*} (r : α → α → Prop) (f : Filter β) (u : β → α) :
+-- trusted: delegation, the body needs `DefinedAt (u x)` for all `x`, the tag gives it eventually
+declare_well_defined trusted {α β : Type*} (r : α → α → Prop) (f : Filter β)
+    (u : β → α) :
   f.IsBoundedUnder r u if [∀ᶠ x in f, DefinedAt (u x)]
 
 --| def Filter.IsCobounded.{u_1} {α : Type u_1} (r : α → α → Prop) (f : Filter α) : Prop
@@ -219,7 +225,9 @@ declare_well_defined trusted {α β : Type*} (r : α → α → Prop) (f : Filte
 --|   tend to infinity w.r.t. `≺`. This is also called frequently bounded. Will be usually
 --|   instantiated with `≤` or `≥`.
 -- Only depends on `u` eventually along `f` (it is a property of `map u f`).
-declare_well_defined trusted {α β : Type*} (r : α → α → Prop) (f : Filter β) (u : β → α) :
+-- trusted: delegation, the body needs `DefinedAt (u x)` for all `x`, the tag gives it eventually
+declare_well_defined trusted {α β : Type*} (r : α → α → Prop) (f : Filter β)
+    (u : β → α) :
   f.IsCoboundedUnder r u if [∀ᶠ x in f, DefinedAt (u x)]
 
 /-! ## Tags of operations not declared in this module -/

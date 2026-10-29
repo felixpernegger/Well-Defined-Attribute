@@ -45,10 +45,12 @@ open WellDefined
 -- A Bochner integral: junk `0` if `f` is not integrable or `E` is not complete (the docstring
 -- assumes "a complete normed `ℂ`-vector space"). The hit
 -- `Polynomial.fourierCoeff_toAddCircle_eq_zero_of_lt_zero` is an honest `0`.
-declare_well_defined trusted {T : ℝ} [Fact (0 < T)] {E : Type*} [NormedAddCommGroup E]
+declare_well_defined {T : ℝ} [Fact (0 < T)] {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E]
     (f : AddCircle T → E) (n : ℤ) :
-  fourierCoeff f n if [CompleteSpace E, MeasureTheory.Integrable f AddCircle.haarAddCircle]
+  fourierCoeff f n if [CompleteSpace E, MeasureTheory.Integrable f AddCircle.haarAddCircle] by
+  · exact h_wd_2.bdd_smul 1 (fourier (-n)).continuous.aestronglyMeasurable
+      (Filter.Eventually.of_forall fun t => by simp)
 
 --| def fourierCoeffOn.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℂ E] {a b : ℝ}
 --|    (hab : a < b) (f : ℝ → E) (n : ℤ) : E
@@ -56,6 +58,8 @@ declare_well_defined trusted {T : ℝ} [Fact (0 < T)] {E : Type*} [NormedAddComm
 --|   coefficients of the unique periodic function agreeing with `f` on `Ioc a b`.
 -- As `fourierCoeff` (`fourierCoeffOn_eq_integral`): junk `0` if `f` is not integrable on
 -- `Ioc a b` or `E` is not complete; `a < b` is a hypothesis.
+-- trusted: `Integrable (liftIoc …)` from `IntegrableOn` for general `E`, only the `ℂ`-valued
+-- `MemLp.memLp_liftIoc` exists
 declare_well_defined trusted {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {a b : ℝ}
     (hab : a < b) (f : ℝ → E) (n : ℤ) :
   fourierCoeffOn hab f n if [CompleteSpace E, MeasureTheory.IntegrableOn f (Set.Ioc a b)]

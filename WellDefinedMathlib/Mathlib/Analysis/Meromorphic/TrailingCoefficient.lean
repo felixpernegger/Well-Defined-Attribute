@@ -21,6 +21,8 @@ open WellDefined
 -- Questionable: the docstring documents `0` "in all other cases", i.e. for
 -- non-meromorphic `f` (`meromorphicTrailingCoeffAt_of_not_MeromorphicAt`). The value `0` at
 -- infinite order (`f` locally zero) is kept as the honest trailing coefficient of `0`.
+-- trusted: defined by `Classical.choose` of a presentation, the obligation is a `∀ᶠ` over the
+-- unfolded choice term
 declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
     [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] (f : 𝕜 → E) (x : 𝕜) :

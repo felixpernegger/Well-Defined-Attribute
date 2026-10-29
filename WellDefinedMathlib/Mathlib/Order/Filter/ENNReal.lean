@@ -24,13 +24,17 @@ open WellDefined
 open scoped ENNReal
 
 -- `ℝ≥0∞` is a complete lattice: `limsup` and `liminf` need no boundedness (only `u` eventually).
+-- trusted: delegation, the body needs `DefinedAt (u x)` for all `x`, the tag gives it eventually
 declare_well_defined trusted {β : Type*} (u : β → ℝ≥0∞) (f : Filter β) :
   Filter.limsup u f if [∀ᶠ x in f, DefinedAt (u x)]
+-- trusted: delegation, the body needs `DefinedAt (u x)` for all `x`, the tag gives it eventually
 declare_well_defined trusted {β : Type*} (u : β → ℝ≥0∞) (f : Filter β) :
   Filter.liminf u f if [∀ᶠ x in f, DefinedAt (u x)]
 
 -- `EReal` is a complete lattice: `limsup` and `liminf` need no boundedness (only `u` eventually).
+-- trusted: delegation, the body needs `DefinedAt (u x)` for all `x`, the tag gives it eventually
 declare_well_defined trusted {β : Type*} (u : β → EReal) (f : Filter β) :
   Filter.limsup u f if [∀ᶠ x in f, DefinedAt (u x)]
+-- trusted: delegation, the body needs `DefinedAt (u x)` for all `x`, the tag gives it eventually
 declare_well_defined trusted {β : Type*} (u : β → EReal) (f : Filter β) :
   Filter.liminf u f if [∀ᶠ x in f, DefinedAt (u x)]

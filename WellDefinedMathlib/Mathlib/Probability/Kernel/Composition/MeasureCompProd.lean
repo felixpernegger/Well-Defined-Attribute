@@ -20,9 +20,13 @@ open WellDefined
 --|   The composition-product of a measure and a kernel.
 -- `0` if `μ` is not s-finite or `κ` is not s-finite (`compProd_of_not_sfinite`,
 -- `compProd_of_not_isSFiniteKernel`), as `Kernel.compProd`. Not documented.
-declare_well_defined trusted {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
+declare_well_defined {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     (μ : MeasureTheory.Measure α) (κ : ProbabilityTheory.Kernel α β) :
   MeasureTheory.Measure.compProd μ κ if
-    [MeasureTheory.SFinite μ, ProbabilityTheory.IsSFiniteKernel κ]
+    [MeasureTheory.SFinite μ, ProbabilityTheory.IsSFiniteKernel κ] by
+  · have := h_wd_1
+    infer_instance
+  · have := h_wd_2
+    infer_instance
 
 /-! ## Tags of operations not declared in this module -/

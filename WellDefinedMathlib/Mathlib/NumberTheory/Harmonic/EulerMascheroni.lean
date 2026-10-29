@@ -25,7 +25,8 @@ open WellDefined
 --| def Real.eulerMascheroniSeq' (n : ℕ) : ℝ
 --|   The sequence with `n`-th term `harmonic n - log n`. We use a junk value for `n = 0`, in order
 --|   to have the sequence be strictly decreasing.
-declare_well_defined trusted (n : ℕ) : Real.eulerMascheroniSeq' n if n ≠ 0
+declare_well_defined (n : ℕ) : Real.eulerMascheroniSeq' n if n ≠ 0 by
+  · exact_mod_cast Nat.pos_of_ne_zero h_wd
 
 --| def Real.eulerMascheroniConstant : ℝ
 --|   The Euler-Mascheroni constant `γ`.

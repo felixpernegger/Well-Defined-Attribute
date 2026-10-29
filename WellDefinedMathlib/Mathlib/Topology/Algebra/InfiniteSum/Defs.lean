@@ -59,6 +59,8 @@ open WellDefined
 -- change summability in topological groups (`Summable.congr_cofinite`), which covers every use in
 -- the benchmarks (`ℝ`, `ℂ`), but not in every topological monoid. `tsum f` keeps needing `f`
 -- everywhere: its value depends on every term.
+-- trusted: delegation, the eventual `DefinedAt (f x)` condition does not show `DefinedAt (f a)` for
+-- every `a`
 declare_well_defined trusted {α β : Type*} [AddCommMonoid α] [TopologicalSpace α] (f : β → α) :
   Summable f if [∀ᶠ x in Filter.cofinite, DefinedAt (f x)]
 

@@ -19,6 +19,7 @@ open WellDefined
 --| def Set.ncard.{u_1} {α : Type u_1} (s : Set α) : ℕ
 --|   The cardinality of `s : Set α` . Has the junk value `0` if `s` is infinite
 -- The docstring says `s.ncard = 0` for infinite `s`, but this is a junk value.
-declare_well_defined trusted {α : Type*} (s : Set α) : s.ncard if s.Finite
+declare_well_defined {α : Type*} (s : Set α) : s.ncard if s.Finite by
+  · exact h_wd.encard_lt_top.ne
 
 /-! ## Tags of operations not declared in this module -/

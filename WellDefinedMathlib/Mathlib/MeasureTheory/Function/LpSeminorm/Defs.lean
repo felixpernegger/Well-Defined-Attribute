@@ -42,9 +42,10 @@ declare_well_defined {α ε : Type*} [ENorm ε] [MeasurableSpace α] (f : α →
 --|   everywhere strongly measurable functions, it is defined to be ∞.
 -- Questionable: `∞` for functions that are not a.e. strongly measurable is
 -- documented, though the lower integral of `‖f‖ₑ ^ p` exists for them.
-declare_well_defined trusted {α ε : Type*} [ENorm ε] [TopologicalSpace ε] [MeasurableSpace α]
+declare_well_defined {α ε : Type*} [ENorm ε] [TopologicalSpace ε] [MeasurableSpace α]
     (f : α → ε) (p : ENNReal) (μ : MeasureTheory.Measure α) :
-  MeasureTheory.eLpNorm f p μ if MeasureTheory.AEStronglyMeasurable f μ
+  MeasureTheory.eLpNorm f p μ if MeasureTheory.AEStronglyMeasurable f μ by
+  · exact ENNReal.toReal_pos ‹_› ‹_›
 
 --| def MeasureTheory.MemLp.{u_1, u_2} {α : Type u_1} {ε : Type u_2} {m0 : MeasurableSpace α}
 --|    [ENorm ε] [TopologicalSpace ε] (f : α → ε) (p : ENNReal)
@@ -60,8 +61,10 @@ declare_well_defined trusted {α ε : Type*} [ENorm ε] [TopologicalSpace ε] [M
 --|
 --|   This is well-defined only if `MemLp f p μ`. Otherwise, it equals `0`.
 -- The docstring: "This is well-defined only if `MemLp f p μ`. Otherwise, it equals `0`."
-declare_well_defined trusted {α E : Type*} [NormedAddCommGroup E] [MeasurableSpace α] (f : α → E)
+declare_well_defined {α E : Type*} [NormedAddCommGroup E] [MeasurableSpace α] (f : α → E)
     (p : ENNReal) (μ : MeasureTheory.Measure α) :
-  MeasureTheory.lpNorm f p μ if MeasureTheory.MemLp f p μ
+  MeasureTheory.lpNorm f p μ if MeasureTheory.MemLp f p μ by
+  · exact h_wd.aestronglyMeasurable
+  · exact h_wd.ne
 
 /-! ## Tags of operations not declared in this module -/

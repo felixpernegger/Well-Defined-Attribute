@@ -19,6 +19,7 @@ open WellDefined
 --|   `logb b |x|` for `x < 0`, and `0` for `x = 0`.
 -- `logb b x = log x / log b`. As for `Real.log`, `x ≤ 0` is junk (`log |x|`, `0`); the bases
 -- `0`, `1` and `-1` give `0` (undocumented), negative bases act as `|b|`.
-declare_well_defined trusted (b x : ℝ) : Real.logb b x if [0 < b, b ≠ 1, 0 < x]
+declare_well_defined (b x : ℝ) : Real.logb b x if [0 < b, b ≠ 1, 0 < x] by
+  · exact Real.log_ne_zero_of_pos_of_ne_one h_wd_1 h_wd_2
 
 /-! ## Tags of operations not declared in this module -/

@@ -24,6 +24,7 @@ open WellDefined
 -- Questionable: the docstring documents "Otherwise it is 0" when `x ↦ exp (f x)` is not
 -- integrable (`tilted_of_not_integrable`, `tilted_of_not_aemeasurable`), where no
 -- normalisation exists.
+-- trusted: false obligation, the body divides by `∫ exp (f x) ∂μ`, which is `0` for `μ = 0`
 declare_well_defined trusted {α : Type*} [MeasurableSpace α] (μ : MeasureTheory.Measure α)
     (f : α → ℝ) :
   MeasureTheory.Measure.tilted μ f if

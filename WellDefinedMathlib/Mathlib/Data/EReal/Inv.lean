@@ -28,7 +28,12 @@ open WellDefined
 --|   properties, for instance `(a * b)⁻¹ = a⁻¹ * b⁻¹`.
 -- Questionable: `0⁻¹ = 0` is documented (for good algebraic properties), but `0`
 -- has no inverse; `(±∞)⁻¹ = 0` is the honest limit.
-declare_well_defined trusted (a : EReal) : EReal.inv a if a ≠ 0
+declare_well_defined (a : EReal) : EReal.inv a if a ≠ 0 by
+  · intro hx
+    subst hx
+    apply h_wd
+    rw [h]
+    rfl
 
 --| instance EReal.instInv : Inv EReal
 

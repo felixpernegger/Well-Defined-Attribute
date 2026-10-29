@@ -33,8 +33,15 @@ open WellDefined
 --|   Measure.Subtype.measureSpace`.
 -- Questionable: undocumented: `volume.comap Subtype.val` is the junk
 -- `0` (`comap_undef`) unless `{x | p x}` is null measurable; tagging a local-instance definition.
-declare_well_defined trusted {δ : Type*} [MeasureTheory.MeasureSpace δ] (p : δ → Prop) :
+declare_well_defined {δ : Type*} [MeasureTheory.MeasureSpace δ] (p : δ → Prop) :
   MeasureTheory.Measure.Subtype.measureSpace (p := p) if
-  MeasureTheory.NullMeasurableSet {x | p x} MeasureTheory.MeasureSpace.volume
+  MeasureTheory.NullMeasurableSet {x | p x} MeasureTheory.MeasureSpace.volume by
+  · exact Subtype.val_injective
+  · rintro s ⟨t, ht, rfl⟩
+    have : Subtype.val '' (Subtype.val ⁻¹' t : Set (Subtype p)) = {x | p x} ∩ t := by
+      ext x
+      simp [and_comm]
+    rw [this]
+    exact h_wd.inter ht.nullMeasurableSet
 
 /-! ## Tags of operations not declared in this module -/

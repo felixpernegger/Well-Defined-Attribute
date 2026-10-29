@@ -221,18 +221,30 @@ declare_well_defined {M : Type*} [AddCommGroup M] [LinearOrder M] [IsOrderedAddM
 --|   An open ball defined by `MulArchimedeanClass.subgroup` of `UpperSet.Ioi c`. For `c = ⊤`, we
 --|   assign the junk value `⊥`.
 -- `ballSubgroup` is an `abbrev` for `subgroup (UpperSet.Ioi c)`.
-declare_well_defined trusted {M : Type*} [CommGroup M] [LinearOrder M] [IsOrderedMonoid M]
+declare_well_defined {M : Type*} [CommGroup M] [LinearOrder M] [IsOrderedMonoid M]
     (c : MulArchimedeanClass M) :
-    MulArchimedeanClass.ballSubgroup c if c ≠ ⊤
+    MulArchimedeanClass.ballSubgroup c if c ≠ ⊤ by
+  · intro h
+    apply h_wd
+    by_contra hc
+    have : (⊤ : MulArchimedeanClass M) ∈ (UpperSet.Ioi c : Set _) := lt_top_iff_ne_top.2 hc
+    rw [h, UpperSet.coe_top] at this
+    exact this
 
 --| abbrev ArchimedeanClass.ballAddSubgroup.{u_1} {M : Type u_1} [AddCommGroup M] [LinearOrder M]
 --|    [IsOrderedAddMonoid M] (c : ArchimedeanClass M) : AddSubgroup M
 --|   An open ball defined by `ArchimedeanClass.addSubgroup` of `UpperSet.Ioi c`. For `c = ⊤`, we
 --|   assign the junk value `⊥`.
 -- `ballAddSubgroup` is an `abbrev` for `addSubgroup (UpperSet.Ioi c)`.
-declare_well_defined trusted {M : Type*} [AddCommGroup M] [LinearOrder M] [IsOrderedAddMonoid M]
+declare_well_defined {M : Type*} [AddCommGroup M] [LinearOrder M] [IsOrderedAddMonoid M]
     (c : ArchimedeanClass M) :
-    ArchimedeanClass.ballAddSubgroup c if c ≠ ⊤
+    ArchimedeanClass.ballAddSubgroup c if c ≠ ⊤ by
+  · intro h
+    apply h_wd
+    by_contra hc
+    have : (⊤ : ArchimedeanClass M) ∈ (UpperSet.Ioi c : Set _) := lt_top_iff_ne_top.2 hc
+    rw [h, UpperSet.coe_top] at this
+    exact this
 
 --| abbrev MulArchimedeanClass.closedBallSubgroup.{u_1} {M : Type u_1} [CommGroup M]
 --|    [LinearOrder M] [IsOrderedMonoid M] (c : MulArchimedeanClass M) : Subgroup M

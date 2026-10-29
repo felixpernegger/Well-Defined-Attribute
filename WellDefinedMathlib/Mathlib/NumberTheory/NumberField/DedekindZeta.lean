@@ -19,6 +19,7 @@ open WellDefined
 --|   coefficients the number of integral ideals of norm `n`.
 -- `LSeries` is a `tsum`: `0` where the Dirichlet series does not converge (no analytic
 -- continuation), as `WeierstrassCurve.LSeries`; the abscissa of convergence is `1`.
+-- trusted: hard, needs summability of the ideal-counting Dirichlet series for `1 < re s`
 declare_well_defined trusted {K : Type*} [Field K] [NumberField K] (s : ℂ) :
   NumberField.dedekindZeta K s if 1 < s.re
 

@@ -262,9 +262,15 @@ declare_well_defined {R : Type*} [Ring R] {E : Type*} [AddCommGroup E] [Module R
 --|   The inverse of a `LinearPMap`.
 -- Undocumented junk: the inverse is `toLinearPMap` of the swapped graph, which is a graph
 -- only if `f` is injective; otherwise the map on `f.toFun.range` is `0`.
-declare_well_defined trusted {R : Type*} [Ring R] {E : Type*} [AddCommGroup E] [Module R E]
+declare_well_defined {R : Type*} [Ring R] {E : Type*} [AddCommGroup E] [Module R E]
     {F : Type*}
     [AddCommGroup F] [Module R F] (f : E →ₗ.[R] F) :
-  LinearPMap.inverse f if f.ker = ⊥
+  LinearPMap.inverse f if f.ker = ⊥ by
+  · rintro _ ⟨p, hp, rfl⟩ h0
+    obtain ⟨y, hy1, hy2⟩ := (LinearPMap.mem_graph_iff f).1 hp
+    have h1 : f y = 0 := by rw [hy2]; simpa using h0
+    have hmem : (y : E) ∈ f.ker := by simpa [LinearPMap.ker] using h1
+    rw [h_wd] at hmem
+    simpa [← hy1] using hmem
 
 /-! ## Tags of operations not declared in this module -/

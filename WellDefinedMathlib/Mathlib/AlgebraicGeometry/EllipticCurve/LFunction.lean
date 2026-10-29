@@ -27,6 +27,7 @@ open WellDefined
 --|   In the case of good reduction it is given by `1 - a T + q T ^ 2` where `q` is the cardinality
 --|   of the residue field `κ` and `a = q + 1 - |W(κ)|`. Note that `q` (and also `|W(κ)|`) is
 --|   defined via `Nat.card`, so `q` has junk value `0` when the residue field is infinite.
+-- trusted: hard, needs `Finite` of the reduction's points (finite residue field, good reduction)
 declare_well_defined trusted (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     {K : Type*}
     [Field K] [Algebra R K] [IsFractionRing R K] (W : WeierstrassCurve K) :
@@ -37,10 +38,12 @@ declare_well_defined trusted (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteVa
 --|    [IsFractionRing R K] (W : WeierstrassCurve K) : PowerSeries ℤ
 --|   The local power series associated to a Weierstrass curve over a nonarchimedean local field.
 -- Inherits the junk `q = Nat.card κ = 0` of `localPolynomial` for infinite residue fields.
-declare_well_defined trusted (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+declare_well_defined (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     {K : Type*}
     [Field K] [Algebra R K] [IsFractionRing R K] (W : WeierstrassCurve K) :
-    W.localPowerSeries R if Finite (IsLocalRing.ResidueField R)
+    W.localPowerSeries R if Finite (IsLocalRing.ResidueField R) by
+  · simp only [WeierstrassCurve.localPolynomial]
+    split_ifs <;> simp
 
 --| def WeierstrassCurve.localEulerFactor.{u_1, u_2} (R : Type u_1) [CommRing R] [IsDomain R]
 --|    [IsDiscreteValuationRing R] {K : Type u_2} [Field K] [Algebra R K]
@@ -69,8 +72,9 @@ declare_well_defined (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationR
 --|   The L-series of a Weierstrass curve over a number field.
 -- `LSeries` is a `tsum`: `0` where the Dirichlet series does not converge (no analytic
 -- continuation).
-declare_well_defined trusted {K : Type*} [Field K] [NumberField K] (W : WeierstrassCurve K)
+declare_well_defined {K : Type*} [Field K] [NumberField K] (W : WeierstrassCurve K)
     (s : ℂ) :
-    W.LSeries s if LSeriesSummable (fun n ↦ (W.LFunction n : ℂ)) s
+    W.LSeries s if LSeriesSummable (fun n ↦ (W.LFunction n : ℂ)) s by
+  · exact h_wd
 
 /-! ## Tags of operations not declared in this module -/

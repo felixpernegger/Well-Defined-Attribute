@@ -36,6 +36,7 @@ declare_well_defined {α : Type*} [ConditionallyCompleteLattice α] (f : Filter 
 --|   inequality `u x ≤ a` eventually holds for `f`.
 -- `limsup` and `liminf` are junk for unbounded functions (always fine in complete lattices); they
 -- only depend on `u` eventually along `f` (`Filter.limsup_congr`).
+-- trusted: delegation, the body needs `DefinedAt (u x)` for all `x`, the tag gives it eventually
 declare_well_defined trusted {α β : Type*} [ConditionallyCompleteLattice α] (u : β → α)
     (f : Filter β) :
   Filter.limsup u f if [∀ᶠ x in f, DefinedAt (u x), f.IsBoundedUnder (· ≤ ·) u,
@@ -45,6 +46,7 @@ declare_well_defined trusted {α β : Type*} [ConditionallyCompleteLattice α] (
 --|    [ConditionallyCompleteLattice α] (u : β → α) (f : Filter β) : α
 --|   The `liminf` of a function `u` along a filter `f` is the supremum of the `a` such that the
 --|   inequality `u x ≥ a` eventually holds for `f`.
+-- trusted: delegation, the body needs `DefinedAt (u x)` for all `x`, the tag gives it eventually
 declare_well_defined trusted {α β : Type*} [ConditionallyCompleteLattice α] (u : β → α)
     (f : Filter β) :
   Filter.liminf u f if [∀ᶠ x in f, DefinedAt (u x), f.IsBoundedUnder (· ≥ ·) u,
@@ -55,24 +57,26 @@ declare_well_defined trusted {α β : Type*} [ConditionallyCompleteLattice α] (
 --|   The `blimsup` of a function `u` along a filter `f`, bounded by a predicate `p`, is the infimum
 --|   of the `a` such that the inequality `u x ≤ a` eventually holds for `f`, whenever `p x` holds.
 -- `blimsup u f p = limsup u (f ⊓ 𝓟 {x | p x})`.
-declare_well_defined trusted {α β : Type*} [ConditionallyCompleteLattice α] (u : β → α)
+declare_well_defined {α β : Type*} [ConditionallyCompleteLattice α] (u : β → α)
     (f : Filter β)
     (p : β → Prop) :
   Filter.blimsup u f p if [∀ᶠ x in f ⊓ Filter.principal {x | p x}, DefinedAt (u x),
     (f ⊓ Filter.principal {x | p x}).IsBoundedUnder (· ≤ ·) u,
-    (f ⊓ Filter.principal {x | p x}).IsCoboundedUnder (· ≤ ·) u]
+    (f ⊓ Filter.principal {x | p x}).IsCoboundedUnder (· ≤ ·) u] by
+  · exact Filter.eventually_inf_principal.1 h_wd_1
 
 --| def Filter.bliminf.{u_1, u_2} {α : Type u_1} {β : Type u_2}
 --|    [ConditionallyCompleteLattice α] (u : β → α) (f : Filter β) (p : β → Prop) : α
 --|   The `bliminf` of a function `u` along a filter `f`, bounded by a predicate `p`, is the
 --|   supremum of the `a` such that the inequality `a ≤ u x` eventually holds for `f` whenever `p x`
 --|   holds.
-declare_well_defined trusted {α β : Type*} [ConditionallyCompleteLattice α] (u : β → α)
+declare_well_defined {α β : Type*} [ConditionallyCompleteLattice α] (u : β → α)
     (f : Filter β)
     (p : β → Prop) :
   Filter.bliminf u f p if [∀ᶠ x in f ⊓ Filter.principal {x | p x}, DefinedAt (u x),
     (f ⊓ Filter.principal {x | p x}).IsBoundedUnder (· ≥ ·) u,
-    (f ⊓ Filter.principal {x | p x}).IsCoboundedUnder (· ≥ ·) u]
+    (f ⊓ Filter.principal {x | p x}).IsCoboundedUnder (· ≥ ·) u] by
+  · exact Filter.eventually_inf_principal.1 h_wd_1
 
 --| def Filter.liminfReparam.{u_1, u_4, u_5} {α : Type u_1} {ι : Type u_4} {ι' : Type u_5}
 --|    [ConditionallyCompleteLinearOrder α] (f : ι → α) (s : ι' → Set ι) (p : ι' → Prop)

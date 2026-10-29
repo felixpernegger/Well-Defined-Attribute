@@ -42,12 +42,13 @@ open WellDefined
 --|   measure `μ`. It is defined to be `(f ⋆[L, μ] g) x = ∫ t, L (f t) (g (x - t)) ∂μ`.
 -- A Bochner integral: junk `0` where it does not exist (`ConvolutionExistsAt`, the
 -- module's own notion of well-definedness) or for incomplete `F`.
-declare_well_defined trusted {𝕜 G E E' F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
+declare_well_defined {𝕜 G E E' F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
     [NormedAddCommGroup E'] [NormedAddCommGroup F] [NormedSpace 𝕜 E] [NormedSpace 𝕜 E']
     [NormedSpace 𝕜 F] [NormedSpace ℝ F] [MeasurableSpace G] [Sub G] (f : G → E) (g : G → E')
     (L : E →L[𝕜] E' →L[𝕜] F) (μ : MeasureTheory.Measure G) (x : G) :
   MeasureTheory.convolution f g L μ x if
-  [CompleteSpace F, MeasureTheory.ConvolutionExistsAt f g x L μ]
+  [CompleteSpace F, MeasureTheory.ConvolutionExistsAt f g x L μ] by
+  · exact h_wd_2
 
 --| def MeasureTheory.posConvolution.{uE, uE', uF} {E : Type uE} {E' : Type uE'} {F : Type uF}
 --|    [NormedAddCommGroup E] [NormedAddCommGroup E'] [NormedAddCommGroup F]
@@ -58,6 +59,8 @@ declare_well_defined trusted {𝕜 G E E' F : Type*} [NontriviallyNormedField �
 --|   0..x, L (f t) (g (x - t)) ∂ν` if `0 < x`, and 0 otherwise.
 -- `0` for `x ≤ 0` is documented (and honest: `posConvolution_eq_convolution_indicator`);
 -- for `0 < x` an interval integral, junk `0` if not integrable or for incomplete `F`.
+-- trusted: false obligation, the unfolded body needs `IntervalIntegrable` at every `x`, not only
+-- the given one under `0 < x`
 declare_well_defined trusted {E E' F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup E']
     [NormedAddCommGroup F] [NormedSpace ℝ E] [NormedSpace ℝ E'] [NormedSpace ℝ F] (f : ℝ → E)
     (g : ℝ → E') (L : E →L[ℝ] E' →L[ℝ] F) (ν : MeasureTheory.Measure ℝ) (x : ℝ) :

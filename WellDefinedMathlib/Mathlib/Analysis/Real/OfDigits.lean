@@ -29,6 +29,8 @@ open WellDefined
 --|   Converts a real number `x` from the interval `[0, 1)` into sequence of its digits in base `b`.
 -- The docstring restricts to `x ∈ [0, 1)`; outside, the digits of the fractional part
 -- of `x` (up to clamping of `⌊⌋₊`) are junk (`ofDigits_digits` needs `x ∈ Set.Ico 0 1`).
+-- trusted: false obligation, `Fin.ofNat` wraps `⌊x * b ^ (i + 1)⌋₊` mod `b` (needs `< b`, false for
+-- `i ≥ 1`)
 declare_well_defined trusted (x : ℝ) (b : ℕ) [NeZero b] (i : ℕ) : Real.digits x b i if
     [0 ≤ x, x < 1]
 

@@ -21,10 +21,14 @@ abbrev WellDefined.rawIterate {α : Type*} (f : α → α) (k : ℕ) (x : α) : 
 
 -- `rawIterate` is not checked (otherwise its argument `f` would have to be well defined
 -- everywhere): the vacuous `DefinedAt` condition exempts `f`.
+-- trusted: delegation, the vacuous condition `∀ y ∈ ∅, DefinedAt (f y)` does not show `DefinedAt (f
+-- a)` that the body needs
 declare_well_defined trusted {α : Type*} (f : α → α) (k : ℕ) (x : α) :
   rawIterate f k x if ∀ y ∈ (∅ : Set α), DefinedAt (f y)
 
 -- `f^[k] x` only evaluates `f` at `x, f x, …, f^[k - 1] x`.
+-- trusted: delegation, the conditions `DefinedAt (f (rawIterate f i x))` are not shown by the body,
+-- which unfolds to `DefinedAt (f a)` for arbitrary `a`
 declare_well_defined trusted {α : Type*} (f : α → α) (k : ℕ) (x : α) :
   f^[k] x if ∀ i < k, DefinedAt (f (rawIterate f i x))
 

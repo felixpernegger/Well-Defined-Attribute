@@ -22,10 +22,14 @@ open WellDefined
 --|    (s : ℝ) : ℝ
 --|   The partial Dirichlet series $\sum_{\mathfrak p \in S} \operatorname{N} \mathfrak p^{-s}$.
 -- A `tsum`: `0` if the series diverges.
-declare_well_defined trusted {K : Type*} [Field K] [NumberField K]
+declare_well_defined {K : Type*} [Field K] [NumberField K]
     (S : Set (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K))) (s : ℝ) :
   NumberField.Set.primeIdealZetaSum S s if
-    Summable fun p : S => (Ideal.absNorm p.1.asIdeal : ℝ) ^ (-s)
+    Summable fun p : S => (Ideal.absNorm p.1.asIdeal : ℝ) ^ (-s) by
+  · exact Filter.Eventually.of_forall fun p => ⟨Nat.cast_nonneg _, fun h =>
+      absurd (Ideal.absNorm_eq_zero_iff.1 (Nat.cast_eq_zero.1 h)) p.1.ne_bot⟩
+  · intro h
+    exact absurd (Ideal.absNorm_eq_zero_iff.1 (Nat.cast_eq_zero.1 h)) 𝔭.1.ne_bot
 
 --| def NumberField.Set.HasDirichletDensity.{u_1} {K : Type u_1} [Field K] [NumberField K]
 --|    (S : Set (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)))

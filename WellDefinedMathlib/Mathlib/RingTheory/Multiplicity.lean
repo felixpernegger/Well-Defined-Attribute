@@ -31,7 +31,8 @@ open WellDefined
 --|   A `ℕ`-valued version of `emultiplicity`, returning `0` instead of `⊤`.
 -- Questionable: the docstring documents `0` instead of `⊤` for infinite multiplicity
 -- (as `ENat.toNat`), e.g. `multiplicity a 0 = 0`.
-declare_well_defined trusted {α : Type*} [Monoid α] (a b : α) :
-  multiplicity a b if FiniteMultiplicity a b
+declare_well_defined {α : Type*} [Monoid α] (a b : α) :
+  multiplicity a b if FiniteMultiplicity a b by
+  · exact finiteMultiplicity_iff_emultiplicity_ne_top.1 h_wd
 
 /-! ## Tags of operations not declared in this module -/

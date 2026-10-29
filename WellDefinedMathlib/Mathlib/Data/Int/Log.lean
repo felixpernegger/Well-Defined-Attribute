@@ -19,9 +19,10 @@ open WellDefined
 --|   The greatest power of `b` such that `b ^ log b r ≤ r`.
 -- The greatest `k` with `b ^ k ≤ r`: there is none for `r ≤ 0` and no greatest for `b ≤ 1`;
 -- the value is `0` there (`log_of_right_le_zero`, `log_of_left_le_one`), as for `Nat.log`.
-declare_well_defined trusted {R : Type*} [Semifield R] [LinearOrder R] [IsStrictOrderedRing R]
+declare_well_defined {R : Type*} [Semifield R] [LinearOrder R] [IsStrictOrderedRing R]
     [FloorSemiring R] (b : ℕ) (r : R) :
-  Int.log b r if [1 < b, 0 < r]
+  Int.log b r if [1 < b, 0 < r] by
+  · exact (Nat.floor_pos.2 h).ne'
 
 --| def Int.zpowLogGi.{u_1} (R : Type u_1) [Semifield R] [LinearOrder R]
 --|    [IsStrictOrderedRing R] [FloorSemiring R] {b : ℕ} (hb : 1 < b) :
@@ -35,9 +36,11 @@ declare_well_defined trusted {R : Type*} [Semifield R] [LinearOrder R] [IsStrict
 --|   The least power of `b` such that `r ≤ b ^ log b r`.
 -- The least `k` with `r ≤ b ^ k`: there is none for `r ≤ 0` and no least for `b ≤ 1`;
 -- the value is `0` there (`clog_of_right_le_zero`, `clog_of_left_le_one`), as for `Nat.clog`.
-declare_well_defined trusted {R : Type*} [Semifield R] [LinearOrder R] [IsStrictOrderedRing R]
+declare_well_defined {R : Type*} [Semifield R] [LinearOrder R] [IsStrictOrderedRing R]
     [FloorSemiring R] (b : ℕ) (r : R) :
-  Int.clog b r if [1 < b, 0 < r]
+  Int.clog b r if [1 < b, 0 < r] by
+  · exact inv_nonneg.2 h_wd_2.le
+  · exact (Nat.floor_pos.2 ((one_le_inv₀ h_wd_2).2 (not_le.1 h).le)).ne'
 
 --| def Int.clogZPowGi.{u_1} (R : Type u_1) [Semifield R] [LinearOrder R]
 --|    [IsStrictOrderedRing R] [FloorSemiring R] {b : ℕ} (hb : 1 < b) :

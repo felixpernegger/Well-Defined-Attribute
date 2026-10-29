@@ -25,7 +25,10 @@ open WellDefined
 --|   `Orientation.oangle` for the corresponding oriented angle definition.
 -- Questionable: the docstring documents `π / 2` if either vector is `0`;
 -- the zero vector spans no direction, so there is no angle.
-declare_well_defined trusted {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (x y : V) :
-  InnerProductGeometry.angle x y if [x ≠ 0, y ≠ 0]
+declare_well_defined {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (x y : V) :
+  InnerProductGeometry.angle x y if [x ≠ 0, y ≠ 0] by
+  · exact mul_ne_zero (norm_ne_zero_iff.2 h_wd_1) (norm_ne_zero_iff.2 h_wd_2)
+  · exact (abs_le.1 (abs_real_inner_div_norm_mul_norm_le_one x y)).1
+  · exact (abs_le.1 (abs_real_inner_div_norm_mul_norm_le_one x y)).2
 
 /-! ## Tags of operations not declared in this module -/

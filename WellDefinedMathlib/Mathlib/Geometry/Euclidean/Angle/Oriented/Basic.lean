@@ -21,6 +21,7 @@ open WellDefined
 --|   `InnerProductGeometry.angle` for the corresponding unoriented angle definition.
 -- Questionable: "If either vector is 0, this is 0" is documented, but a zero vector has
 -- no angle (as `Complex.arg 0`).
+-- trusted: false obligation, binder `Fact (finrank ℝ V = 2)` needs `rank ℝ V < ℵ₀` (junk `finrank`)
 declare_well_defined trusted {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [Fact (Module.finrank ℝ V = 2)] (o : Orientation ℝ V (Fin 2)) (x y : V) :
   Orientation.oangle o x y if [x ≠ 0, y ≠ 0]

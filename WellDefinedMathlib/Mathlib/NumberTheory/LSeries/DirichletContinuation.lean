@@ -52,8 +52,12 @@ declare_well_defined {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (s : �
 --|   Global root number of `χ` (for `χ` primitive; junk otherwise). Defined as `gaussSum χ
 --|   stdAddChar / I ^ a / N ^ (1 / 2)`, where `a = 0` if even, `a = 1` if odd. (The factor `1 / I ^
 --|   a` is the Archimedean root number.) This is a complex number of absolute value 1.
-declare_well_defined trusted {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) :
-    DirichletCharacter.rootNumber χ if χ.IsPrimitive
+declare_well_defined {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) :
+    DirichletCharacter.rootNumber χ if χ.IsPrimitive by
+  · exact pow_ne_zero _ Complex.I_ne_zero
+  · intro h
+    exact absurd (Nat.cast_eq_zero.1 h) (NeZero.ne N)
+  · simp [Complex.cpow_eq_zero_iff, NeZero.ne]
 
 --| abbrev DirichletCharacter.LFunctionTrivChar₁ (n : ℕ) [NeZero n] : ℂ → ℂ
 --|   The function obtained by "multiplying away" the pole of `L χ` for a trivial Dirichlet

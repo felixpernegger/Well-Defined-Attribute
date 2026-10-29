@@ -21,6 +21,7 @@ open WellDefined
 --|
 --|   When the index type is a `Fintype`, the notation `∏ x, f x`, is a shorthand for `∏ x ∈
 --|   Finset.univ, f x`.
+-- trusted: delegation, the body needs `DefinedAt (f x)` for all `x`, the tag gives it for `x ∈ s`
 declare_well_defined trusted {ι M : Type*} [CommMonoid M] (s : Finset ι) (f : ι → M) :
   Finset.prod s f if ∀ x ∈ s, DefinedAt (f x)
 
@@ -31,6 +32,7 @@ declare_well_defined trusted {ι M : Type*} [CommMonoid M] (s : Finset ι) (f : 
 --|   When the index type is a `Fintype`, the notation `∑ x, f x`, is a shorthand for `∑ x ∈
 --|   Finset.univ, f x`.
 -- Big operators only evaluate the function on the elements of the finset.
+-- trusted: delegation, the body needs `DefinedAt (f x)` for all `x`, the tag gives it for `x ∈ s`
 declare_well_defined trusted {ι M : Type*} [AddCommMonoid M] (s : Finset ι) (f : ι → M) :
   Finset.sum s f if ∀ x ∈ s, DefinedAt (f x)
 

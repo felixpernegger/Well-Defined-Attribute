@@ -29,6 +29,7 @@ open WellDefined
 --|   corresponding unoriented angle definition.
 -- Questionable: the docstring documents `0` if `p₁ = p₂` or `p₃ = p₂`; there
 -- is no angle then (as `Orientation.oangle` with a zero vector).
+-- trusted: false obligation, binder `Fact (finrank ℝ V = 2)` needs `rank ℝ V < ℵ₀` (junk `finrank`)
 declare_well_defined trusted {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [MetricSpace P]
     [NormedAddTorsor V P] [Fact (Module.finrank ℝ V = 2)] [Module.Oriented ℝ V (Fin 2)]

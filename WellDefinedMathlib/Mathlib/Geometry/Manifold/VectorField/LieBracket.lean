@@ -20,6 +20,8 @@ open WellDefined
 --|    (s : Set M) (x₀ : M) : TangentSpace I x₀
 --|   The Lie bracket of two vector fields in a manifold, within a set.
 -- `UniqueMDiffWithinAt I s x` is not required (questionable).
+-- trusted: false obligation, the unfolded body needs differentiability of `extChartAt` pullbacks at
+-- an unbound point `x : E` of the model space
 declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {H : Type*}
     [TopologicalSpace H]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] (I : ModelWithCorners 𝕜 E H)
@@ -35,13 +37,15 @@ declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {H : 
 --|    [TopologicalSpace M] [ChartedSpace H M] (V W : (x : M) → TangentSpace I x)
 --|    (x₀ : M) : TangentSpace I x₀
 --|   The Lie bracket of two vector fields in a manifold.
-declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {H : Type*}
+declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {H : Type*}
     [TopologicalSpace H]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] (I : ModelWithCorners 𝕜 E H)
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
     (V W : Π x : M, TangentSpace I x) (x : M) :
     VectorField.mlieBracket I V W x if
       [MDifferentiableAt I I.tangent (fun y ↦ (⟨y, V y⟩ : TangentBundle I M)) x,
-       MDifferentiableAt I I.tangent (fun y ↦ (⟨y, W y⟩ : TangentBundle I M)) x]
+       MDifferentiableAt I I.tangent (fun y ↦ (⟨y, W y⟩ : TangentBundle I M)) x] by
+  · exact mdifferentiableWithinAt_univ.2 h_wd_1
+  · exact mdifferentiableWithinAt_univ.2 h_wd_2
 
 /-! ## Tags of operations not declared in this module -/

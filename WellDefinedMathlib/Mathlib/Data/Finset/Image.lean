@@ -36,6 +36,7 @@ open WellDefined
 --|    (s : Finset α) : Finset β
 --|   `image f s` is the forward image of `s` under `f`.
 -- The image only evaluates the function on the elements of the finset.
+-- trusted: delegation, the body needs `DefinedAt (f x)` for all `x`, the tag gives it for `x ∈ s`
 declare_well_defined trusted {α β : Type*} [DecidableEq β] (f : α → β) (s : Finset α) :
   s.image f if ∀ x ∈ s, DefinedAt (f x)
 

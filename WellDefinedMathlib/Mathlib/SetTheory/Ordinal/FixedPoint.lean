@@ -25,9 +25,10 @@ open WellDefined
 -- Questionable: documented as the supremum for any family, but it is the
 -- next common fixed point only for normal functions (as `nfp`), and the `iSup` is junk `0` for
 -- unbounded (non-small) families.
-declare_well_defined trusted {ι : Type*} (f : ι → Ordinal → Ordinal) (a : Ordinal) :
+declare_well_defined {ι : Type*} (f : ι → Ordinal → Ordinal) (a : Ordinal) :
   Ordinal.nfpFamily f a if
-    [∀ i, Order.IsNormal (f i), BddAbove (Set.range fun l : List ι => List.foldr f a l)]
+    [∀ i, Order.IsNormal (f i), BddAbove (Set.range fun l : List ι => List.foldr f a l)] by
+  · exact ⟨[]⟩
 
 --| def Ordinal.derivFamily.{u, u_1} {ι : Type u_1} (f : ι → Ordinal.{u} → Ordinal.{u})
 --|    (o : Ordinal.{u}) : Ordinal.{u}
@@ -38,6 +39,8 @@ declare_well_defined trusted {ι : Type*} (f : ι → Ordinal → Ordinal) (a : 
 -- Questionable: documented for all functions via its recursion equations,
 -- but it enumerates common fixed points only for normal functions (as `deriv`), and it uses the
 -- `nfpFamily`, which is junk for unbounded families.
+-- trusted: false obligation, the body needs `BddAbove (Set.range g)` for an arbitrary function `g`
+-- in the limit case
 declare_well_defined trusted {ι : Type*} (f : ι → Ordinal → Ordinal) (o : Ordinal) :
   Ordinal.derivFamily f o if
     [∀ i, Order.IsNormal (f i), ∀ a, BddAbove (Set.range fun l : List ι => List.foldr f a l)]
@@ -46,15 +49,17 @@ declare_well_defined trusted {ι : Type*} (f : ι → Ordinal → Ordinal) (o : 
 --|   The next fixed point function, the least fixed point of the normal function `f`, at least `a`.
 --|
 --|   This is defined as `nfpFamily` applied to a family consisting only of `f`.
-declare_well_defined trusted (f : Ordinal → Ordinal) (a : Ordinal) : Ordinal.nfp f a
-    if Order.IsNormal f
+declare_well_defined (f : Ordinal → Ordinal) (a : Ordinal) : Ordinal.nfp f a
+    if Order.IsNormal f by
+  · exact Ordinal.bddAbove_of_small
 
 --| def Ordinal.deriv.{u_1} (f : Ordinal.{u_1} → Ordinal.{u_1}) :
 --|    Ordinal.{u_1} → Ordinal.{u_1}
 --|   The derivative of a normal function `f` is the sequence of fixed points of `f`.
 --|
 --|   This is defined as `Ordinal.derivFamily` applied to a trivial family consisting only of `f`.
-declare_well_defined trusted (f : Ordinal → Ordinal) (o : Ordinal) : Ordinal.deriv f o
-    if Order.IsNormal f
+declare_well_defined (f : Ordinal → Ordinal) (o : Ordinal) : Ordinal.deriv f o
+    if Order.IsNormal f by
+  · exact fun a => Ordinal.bddAbove_of_small
 
 /-! ## Tags of operations not declared in this module -/

@@ -23,11 +23,12 @@ open WellDefined
 -- Documented junk `0` (not a sub-σ-algebra, not σ-finite, `X - μ[X | m]` not square-integrable),
 -- as `condLExp`; the second condition depends on the proof of the first, hence the `∃`.
 -- `Integrable X μ` is added: otherwise the inner `μ[X | m]` is the junk `0` (as `centralMoment`).
-declare_well_defined trusted {Ω : Type*} {m₀ : MeasurableSpace Ω} (m : MeasurableSpace Ω)
+declare_well_defined {Ω : Type*} {m₀ : MeasurableSpace Ω} (m : MeasurableSpace Ω)
     (X : Ω → ℝ)
     (μ : @MeasureTheory.Measure Ω m₀) :
   ProbabilityTheory.condVar m X μ if
     [∃ hm : m ≤ m₀, MeasureTheory.SigmaFinite (μ.trim hm), MeasureTheory.Integrable X μ,
-      MeasureTheory.Integrable (fun ω => (X ω - MeasureTheory.condExp m μ X ω) ^ 2) μ]
+      MeasureTheory.Integrable (fun ω => (X ω - MeasureTheory.condExp m μ X ω) ^ 2) μ] by
+  · exact h_wd_3
 
 /-! ## Tags of operations not declared in this module -/

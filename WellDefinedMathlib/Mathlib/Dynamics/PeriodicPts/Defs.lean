@@ -51,8 +51,10 @@ declare_well_defined {α : Type*} (f : α → α) (x : α) :
 --|   ^ n • a = a`, or `0` if such an `n` does not exist.
 -- Questionable: `0` if no positive `n` with `m ^ n • a = a` exists is
 -- documented (as `orderOf`).
-declare_well_defined trusted {α M : Type*} [Monoid M] [MulAction M α] (m : M) (a : α) :
-  MulAction.period m a if ∃ n > 0, m ^ n • a = a
+declare_well_defined {α M : Type*} [Monoid M] [MulAction M α] (m : M) (a : α) :
+  MulAction.period m a if ∃ n > 0, m ^ n • a = a by
+  · obtain ⟨n, hn, h⟩ := h_wd
+    exact ⟨n, hn, by simpa [Function.IsPeriodicPt, Function.IsFixedPt, smul_iterate_apply] using h⟩
 
 --| def AddAction.period.{u, v} {α : Type v} {M : Type u} [AddMonoid M] [AddAction M α]
 --|    (m : M) (a : α) : ℕ
@@ -60,7 +62,9 @@ declare_well_defined trusted {α M : Type*} [Monoid M] [MulAction M α] (m : M) 
 --|   +ᵥ a = a`, or `0` if such an `n` does not exist.
 -- Questionable: `0` if no positive `n` with `n • m +ᵥ a = a` exists is
 -- documented (as `addOrderOf`).
-declare_well_defined trusted {α M : Type*} [AddMonoid M] [AddAction M α] (m : M) (a : α) :
-  AddAction.period m a if ∃ n > 0, n • m +ᵥ a = a
+declare_well_defined {α M : Type*} [AddMonoid M] [AddAction M α] (m : M) (a : α) :
+  AddAction.period m a if ∃ n > 0, n • m +ᵥ a = a by
+  · obtain ⟨n, hn, h⟩ := h_wd
+    exact ⟨n, hn, by simpa [Function.IsPeriodicPt, Function.IsFixedPt, vadd_iterate_apply] using h⟩
 
 /-! ## Tags of operations not declared in this module -/

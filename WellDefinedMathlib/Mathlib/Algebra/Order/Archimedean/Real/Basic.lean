@@ -27,10 +27,16 @@ open WellDefined
 
 declare_well_defined (s : Set ℝ) : sSup s if [s.Nonempty, BddAbove s]
 
-declare_well_defined trusted (s : Set ℝ) : sInf s if [s.Nonempty, BddBelow s]
+declare_well_defined (s : Set ℝ) : sInf s if [s.Nonempty, BddBelow s] by
+  · exact h_wd_1.neg
+  · exact bddAbove_neg.2 h_wd_2
 
-declare_well_defined trusted {ι : Sort*} (f : ι → ℝ) : iSup f if
-    [Nonempty ι, BddAbove (Set.range f)]
+declare_well_defined {ι : Sort*} (f : ι → ℝ) : iSup f if
+    [Nonempty ι, BddAbove (Set.range f)] by
+  · have := h_wd_1
+    exact Set.range_nonempty f
 
-declare_well_defined trusted {ι : Sort*} (f : ι → ℝ) : iInf f if
-    [Nonempty ι, BddBelow (Set.range f)]
+declare_well_defined {ι : Sort*} (f : ι → ℝ) : iInf f if
+    [Nonempty ι, BddBelow (Set.range f)] by
+  · have := h_wd_1
+    exact Set.range_nonempty f

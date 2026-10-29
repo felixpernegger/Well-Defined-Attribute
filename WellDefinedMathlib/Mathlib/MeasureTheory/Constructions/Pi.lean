@@ -36,6 +36,7 @@ open WellDefined
 --|   A product of measures in `tprod α l`.
 -- Questionable: iterated `Measure.prod`, which is tagged `SFinite ν`; the
 -- tail products are s-finite when the factors are.
+-- trusted: false obligation, the recursive call `tprod l μ` is checked as an arbitrary measure
 declare_well_defined trusted {δ : Type*} {X : δ → Type*} [∀ i, MeasurableSpace (X i)] (l : List δ)
     (μ : ∀ i, MeasureTheory.Measure (X i)) :
   MeasureTheory.Measure.tprod l μ if ∀ i ∈ l, MeasureTheory.SFinite (μ i)

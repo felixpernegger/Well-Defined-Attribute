@@ -68,12 +68,13 @@ declare_well_defined {R B F : Type*} {E : B → Type*} [Semiring R] [Topological
 --|    (e : Bundle.Trivialization F Bundle.TotalSpace.proj)
 --|    [Bundle.Trivialization.IsLinear R e] (b : B) : F →ₗ[R] E b
 --|   A fiberwise linear inverse to `e`.
-declare_well_defined trusted {R B F : Type*} {E : B → Type*} [Semiring R] [TopologicalSpace F]
+declare_well_defined {R B F : Type*} {E : B → Type*} [Semiring R] [TopologicalSpace F]
     [TopologicalSpace B] [TopologicalSpace (Bundle.TotalSpace F E)] [AddCommMonoid F]
     [Module R F] [∀ x, AddCommMonoid (E x)] [∀ x, Module R (E x)]
     (e : Bundle.Trivialization F (Bundle.TotalSpace.proj : Bundle.TotalSpace F E → B))
     [e.IsLinear R] (b : B) :
-    Bundle.Trivialization.symmₗ R e b if b ∈ e.baseSet
+    Bundle.Trivialization.symmₗ R e b if b ∈ e.baseSet by
+  · exact h_wd
 
 --| def Bundle.Trivialization.linearMapAt.{u_1, u_2, u_3, u_4} (R : Type u_1) {B : Type u_2}
 --|    {F : Type u_3} {E : B → Type u_4} [Semiring R] [TopologicalSpace F]
@@ -83,12 +84,13 @@ declare_well_defined trusted {R B F : Type*} {E : B → Type*} [Semiring R] [Top
 --|    [Bundle.Trivialization.IsLinear R e] (b : B) : E b →ₗ[R] F
 --|   A fiberwise linear map equal to `e` on `e.baseSet`.
 -- Not named by a junk hit; same "junk values outside the base set" pattern as `symmₗ`.
-declare_well_defined trusted {R B F : Type*} {E : B → Type*} [Semiring R] [TopologicalSpace F]
+declare_well_defined {R B F : Type*} {E : B → Type*} [Semiring R] [TopologicalSpace F]
     [TopologicalSpace B] [TopologicalSpace (Bundle.TotalSpace F E)] [AddCommMonoid F]
     [Module R F] [∀ x, AddCommMonoid (E x)] [∀ x, Module R (E x)]
     (e : Bundle.Trivialization F (Bundle.TotalSpace.proj : Bundle.TotalSpace F E → B))
     [e.IsLinear R] (b : B) :
-    Bundle.Trivialization.linearMapAt R e b if b ∈ e.baseSet
+    Bundle.Trivialization.linearMapAt R e b if b ∈ e.baseSet by
+  · exact h_wd
 
 --| def Bundle.Trivialization.coordChangeL.{u_1, u_2, u_3, u_4} (R : Type u_1) {B : Type u_2}
 --|    {F : Type u_3} {E : B → Type u_4} [Semiring R] [TopologicalSpace F]

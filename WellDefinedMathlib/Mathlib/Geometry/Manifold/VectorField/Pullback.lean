@@ -25,6 +25,8 @@ open WellDefined
 --|   The pullback of a vector field under a map between manifolds, within a set `s`. If the
 --|   derivative of the map within `s` is not invertible, then pullback is given the junk value
 --|   zero.
+-- trusted: false obligation, the body needs `MDiffAt[s] f x` which invertibility of `mfderivWithin`
+-- does not give
 declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {H : Type*}
     [TopologicalSpace H]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] (I : ModelWithCorners 𝕜 E H)
@@ -44,6 +46,8 @@ declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {H : 
 --|    TangentSpace I x
 --|   The pullback of a vector field under a map between manifolds. If the derivative of the map is
 --|   not invertible, then pullback is given the junk value zero.
+-- trusted: false obligation, the body needs `MDiffAt f x` which invertibility of `mfderiv` does not
+-- give
 declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {H : Type*}
     [TopologicalSpace H]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] (I : ModelWithCorners 𝕜 E H)

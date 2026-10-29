@@ -17,7 +17,9 @@ open WellDefined
 --| def Complex.log (x : ℂ) : ℂ
 --|   Inverse of the `exp` function. Returns values such that `(log x).im > - π` and `(log x).im ≤
 --|   π`. `log 0 = 0`
-declare_well_defined trusted (x : ℂ) : Complex.log x if x ≠ 0
+declare_well_defined (x : ℂ) : Complex.log x if x ≠ 0 by
+  · exact Complex.normSq_nonneg x
+  · exact norm_pos_iff.2 h_wd
 
 --| def Complex.expOpenPartialHomeomorph : OpenPartialHomeomorph ℂ ℂ
 --|   `Complex.exp` as an `OpenPartialHomeomorph` with `source = {z | -π < im z < π}` and `target =

@@ -46,8 +46,9 @@ open WellDefined
 --| def SimpleGraph.cliqueNum.{u_3} {α : Type u_3} (G : SimpleGraph α) : ℕ
 --|   The maximum number of vertices in a clique of a graph `G`.
 -- `sSup` in `ℕ`: `0` if the graph has cliques of every size.
-declare_well_defined trusted {α : Type*} (G : SimpleGraph α) :
-  G.cliqueNum if BddAbove {n | ∃ s, G.IsNClique n s}
+declare_well_defined {α : Type*} (G : SimpleGraph α) :
+  G.cliqueNum if BddAbove {n | ∃ s, G.IsNClique n s} by
+  · exact ⟨0, ∅, by simp⟩
 
 --| def SimpleGraph.cliqueFinset.{u_1} {α : Type u_1} (G : SimpleGraph α) [Fintype α]
 --|    [DecidableEq α] [DecidableRel G.Adj] (n : ℕ) : Finset (Finset α)
@@ -75,8 +76,9 @@ declare_well_defined trusted {α : Type*} (G : SimpleGraph α) :
 --| def SimpleGraph.indepNum.{u_3} {α : Type u_3} (G : SimpleGraph α) : ℕ
 --|   The maximal number of vertices of an independent set in a graph `G`.
 -- `sSup` in `ℕ`: `0` if the graph has independent sets of every size.
-declare_well_defined trusted {α : Type*} (G : SimpleGraph α) :
-  G.indepNum if BddAbove {n | ∃ s, G.IsNIndepSet n s}
+declare_well_defined {α : Type*} (G : SimpleGraph α) :
+  G.indepNum if BddAbove {n | ∃ s, G.IsNIndepSet n s} by
+  · exact ⟨0, ∅, by simp [SimpleGraph.isNIndepSet_iff]⟩
 
 --| def SimpleGraph.indepSetFinset.{u_1} {α : Type u_1} (G : SimpleGraph α) [Fintype α]
 --|    [DecidableEq α] [DecidableRel G.Adj] (n : ℕ) : Finset (Finset α)

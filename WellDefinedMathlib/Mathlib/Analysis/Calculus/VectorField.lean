@@ -42,6 +42,8 @@ declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [
 --|   x))`. If `Df(x)` is not invertible, we use the junk value `0`.
 -- Differentiability is implied: if `f` is not differentiable, `fderiv` is `0`, which is only
 -- invertible on trivial spaces (where `f` is differentiable anyway).
+-- trusted: false obligation, the unfolded body needs `DifferentiableAt 𝕜 f x` which invertibility
+-- of `fderiv` does not give
 declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
     [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
@@ -55,6 +57,8 @@ declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : 
 --|   The pullback within a set of a vector field under a function, defined as `(f^* V) (x) =
 --|   Df(x)^{-1} (V (f x))` where `Df(x)` is the derivative of `f` within `s`. If `Df(x)` is not
 --|   invertible, we use the junk value `0`.
+-- trusted: false obligation, the unfolded body needs `DifferentiableWithinAt 𝕜 f s x` which
+-- invertibility of `fderivWithin` does not give
 declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
     [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]

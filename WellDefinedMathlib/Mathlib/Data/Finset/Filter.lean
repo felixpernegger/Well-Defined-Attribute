@@ -19,6 +19,7 @@ open WellDefined
 --|   For example, one can use `s.filter (· ∈ t)` to get the intersection of `s` with `t : Set α` as
 --|   a `Finset α` (when a `DecidablePred (· ∈ t)` instance is available).
 -- `{x ∈ s | p x}` only evaluates `p` on the elements of `s`.
+-- trusted: delegation, the body needs `DefinedAt (p x)` for all `x`, the tag gives it for `x ∈ s`
 declare_well_defined trusted {α : Type*} (p : α → Prop) [DecidablePred p] (s : Finset α) :
   s.filter p if ∀ x ∈ s, DefinedAt (p x)
 

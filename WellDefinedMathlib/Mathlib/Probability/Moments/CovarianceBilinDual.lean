@@ -41,10 +41,12 @@ declare_well_defined {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] {�
 --|   Continuous bilinear form with value `∫ x, L₁ x * L₂ x ∂μ` on `(L₁, L₂)`. This is equal to the
 --|   covariance only if `μ` is centered.
 -- `0` if not `MemLp id 2 μ` (`uncenteredCovarianceBilinDual_of_not_memLp`), via `toLp`.
-declare_well_defined trusted {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E]
+declare_well_defined {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E]
     [NormedSpace ℝ E]
     [OpensMeasurableSpace E] (μ : MeasureTheory.Measure E) :
-  ProbabilityTheory.uncenteredCovarianceBilinDual μ if MeasureTheory.MemLp id 2 μ
+  ProbabilityTheory.uncenteredCovarianceBilinDual μ if MeasureTheory.MemLp id 2 μ by
+  · infer_instance
+  · exact MeasureTheory.L2.integrable_inner p.1 p.2
 
 --| def ProbabilityTheory.covarianceBilinDual.{u_1} {E : Type u_1} [NormedAddCommGroup E]
 --|    {mE : MeasurableSpace E} [NormedSpace ℝ E] [BorelSpace E]
@@ -54,9 +56,19 @@ declare_well_defined trusted {E : Type*} [NormedAddCommGroup E] [MeasurableSpace
 -- The junk `0` is documented in the bullet right after the hit. `IsFiniteMeasure μ` and
 -- `CompleteSpace E` are the hypotheses of `covarianceBilinDual_apply`: without them the centering
 -- `∫ x, x ∂μ` can be the Bochner junk `0` (questionable, drop them if too restrictive).
-declare_well_defined trusted {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E]
+declare_well_defined {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E]
     [NormedSpace ℝ E] [BorelSpace E] (μ : MeasureTheory.Measure E) :
     ProbabilityTheory.covarianceBilinDual μ if
-      [MeasureTheory.MemLp id 2 μ, MeasureTheory.IsFiniteMeasure μ, CompleteSpace E]
+      [MeasureTheory.MemLp id 2 μ, MeasureTheory.IsFiniteMeasure μ, CompleteSpace E] by
+  · exact h_wd_1.integrable (by norm_num)
+  · exact (h_wd_1.aestronglyMeasurable.sub MeasureTheory.aestronglyMeasurable_const).aemeasurable
+  · have hm : MeasureTheory.AEStronglyMeasurable (fun x : E => x - ∫ y, y ∂μ) μ :=
+      h_wd_1.aestronglyMeasurable.sub MeasureTheory.aestronglyMeasurable_const
+    have hemb := (Homeomorph.subRight (∫ y, y ∂μ)).measurableEmbedding
+    have h2 : MeasureTheory.AEStronglyMeasurable
+        (id ∘ ⇑(Homeomorph.subRight (∫ y, y ∂μ))) μ := hm
+    exact (MeasureTheory.memLp_map_measure_iff (f := fun x : E => x - ∫ y, y ∂μ) (g := id)
+      (hemb.aestronglyMeasurable_map_iff.2 h2) hm.aemeasurable).2
+      (h_wd_1.sub (MeasureTheory.memLp_const _))
 
 /-! ## Tags of operations not declared in this module -/

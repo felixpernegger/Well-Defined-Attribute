@@ -20,9 +20,11 @@ open WellDefined
 --|   notion defined in `circleIntegral` (integrating with respect to `dz`).
 -- `CompleteSpace E` is kept: the definition does not require it and the hit names it as the junk
 -- case. `CircleIntegrable` is the integrability notion named in the module docstring.
-declare_well_defined trusted {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : ℂ → E)
+declare_well_defined {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : ℂ → E)
     (c : ℂ)
     (R : ℝ) :
-    Real.circleAverage f c R if [CompleteSpace E, CircleIntegrable f c R]
+    Real.circleAverage f c R if [CompleteSpace E, CircleIntegrable f c R] by
+  · positivity
+  · exact h_wd_2
 
 /-! ## Tags of operations not declared in this module -/

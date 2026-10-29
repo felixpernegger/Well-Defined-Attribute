@@ -29,9 +29,10 @@ open WellDefined
 --|   `expSeries 𝕂 𝔸` is the `FormalMultilinearSeries` whose `n`-th term is the map `(xᵢ) : 𝔸ⁿ ↦
 --|   (1/n! : 𝕂) • ∏ xᵢ`. Its sum is the exponential map `NormedSpace.exp : 𝔸 → 𝔸`.
 -- The coefficient `(n !)⁻¹` is the junk `0⁻¹ = 0` once `n !` vanishes in `𝕂`.
-declare_well_defined trusted (𝕂 𝔸 : Type*) [Field 𝕂] [Ring 𝔸] [Algebra 𝕂 𝔸] [TopologicalSpace 𝔸]
+declare_well_defined (𝕂 𝔸 : Type*) [Field 𝕂] [Ring 𝔸] [Algebra 𝕂 𝔸] [TopologicalSpace 𝔸]
     [IsTopologicalRing 𝔸] :
-    NormedSpace.expSeries 𝕂 𝔸 if CharZero 𝕂
+    NormedSpace.expSeries 𝕂 𝔸 if CharZero 𝕂 by
+  · exact_mod_cast Nat.factorial_ne_zero n
 
 --| def NormedSpace.exp.{u_3} {𝔸 : Type u_3} [Ring 𝔸] [TopologicalSpace 𝔸]
 --|    [IsTopologicalRing 𝔸] (x : 𝔸) : 𝔸

@@ -20,6 +20,8 @@ open WellDefined
 --|   The function `x ↦ - x * log x` from `ℝ` to `ℝ`.
 -- Questionable: undocumented: for `x < 0` it inherits the `Real.log` junk
 -- (`-x * log |x|`); `negMulLog 0 = 0` is the continuous extension (entropy convention).
+-- trusted: false obligation, the body uses `Real.log x` which needs `0 < x`, but `x = 0` is the
+-- honest continuous extension
 declare_well_defined trusted (x : ℝ) : Real.negMulLog x if 0 ≤ x
 
 /-! ## Tags of operations not declared in this module -/

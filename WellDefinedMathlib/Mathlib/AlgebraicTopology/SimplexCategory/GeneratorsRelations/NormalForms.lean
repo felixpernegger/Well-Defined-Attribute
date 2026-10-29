@@ -53,8 +53,12 @@ open WellDefined
 -- Questionable: the docstring says it is "intended to behave well only when
 -- the list is admissible". Out-of-range entries wrap around (`Fin.ofNat`); unsorted in-range lists
 -- still give an honest composite.
-declare_well_defined trusted (L : List ℕ) {m₁ m₂ : ℕ} (h : m₂ + L.length = m₁) :
-    SimplexCategoryGenRel.standardσ L h if SimplexCategoryGenRel.IsAdmissible m₂ L
+declare_well_defined (L : List ℕ) {m₁ m₂ : ℕ} (h : m₂ + L.length = m₁) :
+    SimplexCategoryGenRel.standardσ L h if SimplexCategoryGenRel.IsAdmissible m₂ L by
+  · subst h
+    cases h_wd with
+    | singleton ha => omega
+    | cons_cons _ _ ha => omega
 
 --| def SimplexCategoryGenRel.simplicialEvalσ (L : List ℕ) : ℕ → ℕ
 --|   `simplicialEvalσ` is a lift to ℕ of `(toSimplexCategory.map (standardσ m L _ _)).toOrderHom`.

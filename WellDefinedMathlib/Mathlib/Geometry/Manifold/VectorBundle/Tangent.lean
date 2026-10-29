@@ -84,7 +84,7 @@ declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [
 --|   spaces.
 -- As `ContinuousLinearMap.inCoordinates`: the coordinate changes are junk (`0`) outside the
 -- chart sources (see `inTangentCoordinates_eq`).
-declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
+declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
     [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H : Type*}
     [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H) {H' : Type*} [TopologicalSpace H']
@@ -93,6 +93,8 @@ declare_well_defined trusted {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : 
     [IsManifold I' 1 M'] {N : Type*} (f : N → M) (g : N → M')
     (ϕ : (x : N) → TangentSpace I (f x) →L[𝕜] TangentSpace I' (g x)) (x₀ x : N) :
   inTangentCoordinates I I' f g ϕ x₀ x if
-    [f x ∈ (chartAt H (f x₀)).source, g x ∈ (chartAt H' (g x₀)).source]
+    [f x ∈ (chartAt H (f x₀)).source, g x ∈ (chartAt H' (g x₀)).source] by
+  · simpa using h_wd_1
+  · simpa using h_wd_2
 
 /-! ## Tags of operations not declared in this module -/

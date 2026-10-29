@@ -189,11 +189,12 @@ declare_well_defined {B F Z : Type*} [TopologicalSpace B] [TopologicalSpace F] {
 --|   A fiberwise inverse to `e'`. The function `F → E x` that induces a local inverse `B × F →
 --|   TotalSpace F E` of `e'` on `e'.baseSet`. It takes on junk values chosen using
 --|   `Classical.arbitrary` outside `e'.baseSet`.
-declare_well_defined trusted {B F : Type*} {E : B → Type*} [TopologicalSpace B] [TopologicalSpace F]
+declare_well_defined {B F : Type*} {E : B → Type*} [TopologicalSpace B] [TopologicalSpace F]
     [TopologicalSpace (Bundle.TotalSpace F E)] [∀ x, Nonempty (E x)]
     (e : Bundle.Trivialization F (Bundle.TotalSpace.proj : Bundle.TotalSpace F E → B))
     (b : B) (y : F) :
-    Bundle.Trivialization.symm e b y if b ∈ e.baseSet
+    Bundle.Trivialization.symm e b y if b ∈ e.baseSet by
+  · exact h_wd
 
 --| def Bundle.Trivialization.transFiberHomeomorph.{u_1, u_2, u_4, u_5} {B : Type u_1}
 --|    {F : Type u_2} {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F]
@@ -211,10 +212,13 @@ declare_well_defined trusted {B F : Type*} {E : B → Type*} [TopologicalSpace B
 --|   `Bundle.Trivialization.coordChangeHomeomorph` for a version bundled as `F ≃ₜ F`.
 -- Uses `e₁.symm` and `e₂` outside their domains unless `b` is in both base sets (as
 -- `coordChangeL`; see `mk_coordChange`).
-declare_well_defined trusted {B F Z : Type*} [TopologicalSpace B] [TopologicalSpace F]
+declare_well_defined {B F Z : Type*} [TopologicalSpace B] [TopologicalSpace F]
     {proj : Z → B}
     [TopologicalSpace Z] (e₁ e₂ : Bundle.Trivialization F proj) (b : B) (x : F) :
-  e₁.coordChange e₂ b x if [b ∈ e₁.baseSet, b ∈ e₂.baseSet]
+  e₁.coordChange e₂ b x if [b ∈ e₁.baseSet, b ∈ e₂.baseSet] by
+  · exact e₁.mem_target.2 h_wd_1
+  · rw [e₁.proj_symm_apply' h_wd_1]
+    exact h_wd_2
 
 --| def Bundle.Trivialization.coordChangeHomeomorph.{u_1, u_2, u_4} {B : Type u_1}
 --|    {F : Type u_2} {Z : Type u_4} [TopologicalSpace B] [TopologicalSpace F]

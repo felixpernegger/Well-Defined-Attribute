@@ -29,7 +29,8 @@ open WellDefined
 -- Questionable: the docstring documents "the sum of the infinite series if it exists and zero
 -- otherwise" (`LSeries.eq_zero_of_not_LSeriesSummable`), the `tsum` junk; it is not the analytic
 -- continuation.
-declare_well_defined trusted (f : ℕ → ℂ) (s : ℂ) : LSeries f s if LSeriesSummable f s
+declare_well_defined (f : ℕ → ℂ) (s : ℂ) : LSeries f s if LSeriesSummable f s by
+  · exact h_wd
 
 --| def LSeriesSummable (f : ℕ → ℂ) (s : ℂ) : Prop
 --|   `LSeriesSummable f s` indicates that the L-series of `f` converges absolutely at `s`.

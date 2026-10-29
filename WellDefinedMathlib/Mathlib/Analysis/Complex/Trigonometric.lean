@@ -51,11 +51,13 @@ declare_well_defined (z : ℂ) : Complex.tanh z if Complex.cosh z ≠ 0
 
 --| def Real.tan (x : ℝ) : ℝ
 --|   The real tangent function, defined as the real part of the complex tangent
-declare_well_defined trusted (x : ℝ) : Real.tan x if Real.cos x ≠ 0
+declare_well_defined (x : ℝ) : Real.tan x if Real.cos x ≠ 0 by
+  · rw [← Complex.ofReal_cos]; exact_mod_cast h_wd
 
 --| def Real.cot (x : ℝ) : ℝ
 --|   The real cotangent function, defined as the real part of the complex cotangent
-declare_well_defined trusted (x : ℝ) : Real.cot x if Real.sin x ≠ 0
+declare_well_defined (x : ℝ) : Real.cot x if Real.sin x ≠ 0 by
+  · rw [← Complex.ofReal_sin]; exact_mod_cast h_wd
 
 --| def Real.sinh (x : ℝ) : ℝ
 --|   The real hyperbolic sine function, defined as the real part of the complex hyperbolic sine

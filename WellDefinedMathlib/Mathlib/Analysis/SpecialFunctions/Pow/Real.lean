@@ -21,7 +21,12 @@ open WellDefined
 --|   cos (π y)`.
 -- Questionable: `0 ^ y = 0` for `y < 0` is documented, and for negative bases
 -- the docstring calls the definition "somewhat arbitrary" (as `x ^ y` below).
-declare_well_defined trusted (x y : ℝ) : Real.rpow x y if [0 ≤ x, x = 0 → 0 ≤ y]
+declare_well_defined (x y : ℝ) : Real.rpow x y if [0 ≤ x, x = 0 → 0 ≤ y] by
+  · intro h
+    have hx : x = 0 := by exact_mod_cast h
+    rcases (h_wd_2 hx).lt_or_eq with h0 | h0
+    · right; simpa using h0
+    · left; simp [← h0]
 
 --| instance Real.instPow : Pow ℝ ℝ
 
