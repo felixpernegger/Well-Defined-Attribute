@@ -1,10 +1,13 @@
-import Mathlib.NumberTheory.Harmonic.EulerMascheroni
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.LogDeriv
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
-import WellDefinedMathlib.Mathlib.NumberTheory.Harmonic.Defs
+module
+
+public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+import all Mathlib.NumberTheory.Harmonic.EulerMascheroni
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.LogDeriv
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import WellDefinedMathlib.Mathlib.NumberTheory.Harmonic.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.Harmonic.EulerMascheroni`
@@ -14,6 +17,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.NumberTheory.Harmonic.EulerMascheroni`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,16 +1,19 @@
-import Mathlib.Analysis.Normed.Algebra.Exponential
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
-import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
-import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
-import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
-import WellDefinedMathlib.Mathlib.Basic.Complex.Basic
-import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
-import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
-import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+import all Mathlib.Analysis.Normed.Algebra.Exponential
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
+public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
+public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
+public import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
+public import WellDefinedMathlib.Mathlib.Basic.Complex.Basic
+public import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
+public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
+public import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
+public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Normed.Algebra.Exponential`
@@ -20,6 +23,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.Normed.Algebra.Exponential`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

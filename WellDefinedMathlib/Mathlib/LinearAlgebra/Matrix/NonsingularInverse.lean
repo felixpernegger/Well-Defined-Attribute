@@ -1,14 +1,17 @@
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Trace
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
+module
+
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import all Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Trace
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Matrix.NonsingularInverse`
@@ -18,6 +21,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.LinearAlgebra.Matrix.NonsingularInverse`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

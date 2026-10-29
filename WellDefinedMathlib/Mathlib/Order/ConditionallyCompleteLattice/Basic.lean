@@ -1,9 +1,12 @@
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
-import WellDefinedMathlib.Mathlib.Order.SetNotation
-import WellDefinedMathlib.Mathlib.Order.SymmDiff
-import WellDefinedMathlib.Mathlib.Order.TypeTags
+module
+
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+import all Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
+public import WellDefinedMathlib.Mathlib.Order.SetNotation
+public import WellDefinedMathlib.Mathlib.Order.SymmDiff
+public import WellDefinedMathlib.Mathlib.Order.TypeTags
 
 /-!
 # Well-definedness tags for `Mathlib.Order.ConditionallyCompleteLattice.Basic`
@@ -13,6 +16,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Order.ConditionallyCompleteLattice.Basic`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

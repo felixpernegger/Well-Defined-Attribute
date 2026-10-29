@@ -1,6 +1,9 @@
-import Mathlib.LinearAlgebra.UnitaryGroup
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import Mathlib.LinearAlgebra.UnitaryGroup
+import all Mathlib.LinearAlgebra.UnitaryGroup
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.UnitaryGroup`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.LinearAlgebra.UnitaryGroup` (see `scripts/mirror.py`). The im
 `--|` lines (a checklist of the declarations of `Mathlib.LinearAlgebra.UnitaryGroup`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

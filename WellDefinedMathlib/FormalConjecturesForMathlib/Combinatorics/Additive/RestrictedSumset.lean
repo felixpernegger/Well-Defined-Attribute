@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Prod
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset
+import all FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset`
@@ -10,6 +13,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset` 
 `FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

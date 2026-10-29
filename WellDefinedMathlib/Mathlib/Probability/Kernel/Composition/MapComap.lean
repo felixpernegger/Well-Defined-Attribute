@@ -1,10 +1,13 @@
-import Mathlib.Probability.Kernel.Composition.MapComap
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Count
-import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
-import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
+module
+
+public import Mathlib.Probability.Kernel.Composition.MapComap
+import all Mathlib.Probability.Kernel.Composition.MapComap
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Count
+public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
+public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.Kernel.Composition.MapComap`
@@ -14,6 +17,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Probability.Kernel.Composition.MapComap`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

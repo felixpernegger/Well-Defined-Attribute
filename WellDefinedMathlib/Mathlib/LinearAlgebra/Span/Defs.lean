@@ -1,14 +1,17 @@
-import Mathlib.LinearAlgebra.Span.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Scalar
-import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership
-import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
-import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
-import WellDefinedMathlib.Mathlib.GroupTheory.Subgroup.Center
-import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+module
+
+public import Mathlib.LinearAlgebra.Span.Defs
+import all Mathlib.LinearAlgebra.Span.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Scalar
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership
+public import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
+public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
+public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+public import WellDefinedMathlib.Mathlib.GroupTheory.Subgroup.Center
+public import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Span.Defs`
@@ -17,6 +20,8 @@ Mirror of `Mathlib.LinearAlgebra.Span.Defs` (see `scripts/mirror.py`). The impor
 lines (a checklist of the declarations of `Mathlib.LinearAlgebra.Span.Defs`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

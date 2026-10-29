@@ -1,11 +1,14 @@
-import FormalConjecturesForMathlib.Combinatorics.Additive.Basis
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Scalar
-import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
-import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
-import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.Additive.Basis
+import all FormalConjecturesForMathlib.Combinatorics.Additive.Basis
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Scalar
+public import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
+public import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.Additive.Basis`
@@ -15,6 +18,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Combinatorics.Additive.Basis`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,13 +1,16 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
-import WellDefinedMathlib.Mathlib.Analysis.Complex.Trigonometric
-import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
-import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
-import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
-import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
-import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import all Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
+public import WellDefinedMathlib.Mathlib.Analysis.Complex.Trigonometric
+public import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
+public import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
+public import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
+public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
+public import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Log.Basic`
@@ -17,6 +20,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.SpecialFunctions.Log.Basic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

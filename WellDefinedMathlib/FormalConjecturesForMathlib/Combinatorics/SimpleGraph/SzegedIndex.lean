@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SzegedIndex
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SzegedIndex
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SzegedIndex
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SzegedIndex`
@@ -10,6 +13,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SzegedIndex` (s
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SzegedIndex`) are generated; everything else
 is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

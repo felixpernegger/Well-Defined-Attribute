@@ -1,8 +1,11 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees
-import WellDefinedMathlib.Mathlib.Data.DFinsupp.Defs
-import WellDefinedMathlib.Mathlib.Data.Finset.Sort
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees
+public import WellDefinedMathlib.Mathlib.Data.DFinsupp.Defs
+public import WellDefinedMathlib.Mathlib.Data.Finset.Sort
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber`
@@ -12,6 +15,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNum
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

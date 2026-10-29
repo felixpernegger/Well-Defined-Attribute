@@ -1,7 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
-import WellDefinedMathlib.Mathlib.Data.Int.Log
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+import all Mathlib.Analysis.SpecialFunctions.Log.Base
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import WellDefinedMathlib.Mathlib.Data.Int.Log
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Log.Base`
@@ -11,6 +14,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.SpecialFunctions.Log.Base`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

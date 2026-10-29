@@ -1,6 +1,9 @@
-import Init.Data.Nat.Fold
-import WellDefined
-import WellDefinedMathlib.Init.Data.List.FinRange
+module
+
+public import Init.Data.Nat.Fold
+import all Init.Data.Nat.Fold
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.List.FinRange
 
 /-!
 # Well-definedness tags for `Init.Data.Nat.Fold`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.Nat.Fold` (see `scripts/mirror.py`). The imports and the `-
 checklist of the declarations of `Init.Data.Nat.Fold`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

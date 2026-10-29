@@ -1,9 +1,12 @@
-import Mathlib.Algebra.Homology.EulerCharacteristic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Category.ModuleCat.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Homology.HomologicalComplex
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
+module
+
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+import all Mathlib.Algebra.Homology.EulerCharacteristic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Category.ModuleCat.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Homology.HomologicalComplex
+public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Homology.EulerCharacteristic`
@@ -13,6 +16,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Algebra.Homology.EulerCharacteristic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

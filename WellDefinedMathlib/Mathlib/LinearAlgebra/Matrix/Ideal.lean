@@ -1,8 +1,11 @@
-import Mathlib.LinearAlgebra.Matrix.Ideal
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
-import WellDefinedMathlib.Mathlib.Data.Set.Card
-import WellDefinedMathlib.Mathlib.RingTheory.Jacobson.Radical
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Ideal
+import all Mathlib.LinearAlgebra.Matrix.Ideal
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
+public import WellDefinedMathlib.Mathlib.Data.Set.Card
+public import WellDefinedMathlib.Mathlib.RingTheory.Jacobson.Radical
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Matrix.Ideal`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.LinearAlgebra.Matrix.Ideal` (see `scripts/mirror.py`). The im
 `--|` lines (a checklist of the declarations of `Mathlib.LinearAlgebra.Matrix.Ideal`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

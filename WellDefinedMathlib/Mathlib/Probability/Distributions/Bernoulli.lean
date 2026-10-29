@@ -1,7 +1,10 @@
-import Mathlib.Probability.Distributions.Bernoulli
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Probability.Density
-import WellDefinedMathlib.Mathlib.Probability.Moments.Variance
+module
+
+public import Mathlib.Probability.Distributions.Bernoulli
+import all Mathlib.Probability.Distributions.Bernoulli
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Probability.Density
+public import WellDefinedMathlib.Mathlib.Probability.Moments.Variance
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.Distributions.Bernoulli`
@@ -11,6 +14,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Probability.Distributions.Bernoulli`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

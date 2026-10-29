@@ -1,6 +1,9 @@
-import Mathlib.Algebra.Group.Pointwise.Set.Scalar
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Order.SymmDiff
+module
+
+public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
+import all Mathlib.Algebra.Group.Pointwise.Set.Scalar
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Order.SymmDiff
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Group.Pointwise.Set.Scalar`
@@ -10,6 +13,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Algebra.Group.Pointwise.Set.Scalar`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

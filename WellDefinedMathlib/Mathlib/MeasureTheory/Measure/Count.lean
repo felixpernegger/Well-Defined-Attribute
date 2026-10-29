@@ -1,6 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Count
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Restrict
+module
+
+public import Mathlib.MeasureTheory.Measure.Count
+import all Mathlib.MeasureTheory.Measure.Count
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Restrict
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.Count`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.MeasureTheory.Measure.Count` (see `scripts/mirror.py`). The i
 `--|` lines (a checklist of the declarations of `Mathlib.MeasureTheory.Measure.Count`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

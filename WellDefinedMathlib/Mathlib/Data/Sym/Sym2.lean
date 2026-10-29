@@ -1,6 +1,9 @@
-import Mathlib.Data.Sym.Sym2
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Prod
+module
+
+public import Mathlib.Data.Sym.Sym2
+import all Mathlib.Data.Sym.Sym2
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Sym.Sym2`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Data.Sym.Sym2` (see `scripts/mirror.py`). The imports and the
 checklist of the declarations of `Mathlib.Data.Sym.Sym2`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,6 +1,9 @@
-import Mathlib.Algebra.Group.Prod
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
+module
+
+public import Mathlib.Algebra.Group.Prod
+import all Mathlib.Algebra.Group.Prod
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Group.Prod`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Algebra.Group.Prod` (see `scripts/mirror.py`). The imports an
 lines (a checklist of the declarations of `Mathlib.Algebra.Group.Prod`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

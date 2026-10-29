@@ -1,12 +1,15 @@
-import Mathlib.Data.ENat.Lattice
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Data.ENat.Basic
-import WellDefinedMathlib.Mathlib.Data.Finset.Max
-import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
-import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
-import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
+module
+
+public import Mathlib.Data.ENat.Lattice
+import all Mathlib.Data.ENat.Lattice
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
+public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
+public import WellDefinedMathlib.Mathlib.Data.ENat.Basic
+public import WellDefinedMathlib.Mathlib.Data.Finset.Max
+public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
+public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
+public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Data.ENat.Lattice`
@@ -15,6 +18,8 @@ Mirror of `Mathlib.Data.ENat.Lattice` (see `scripts/mirror.py`). The imports and
 (a checklist of the declarations of `Mathlib.Data.ENat.Lattice`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

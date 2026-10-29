@@ -1,7 +1,10 @@
-import Mathlib.Algebra.Polynomial.Degree.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
-import WellDefinedMathlib.Mathlib.Order.Filter.Defs
+module
+
+public import Mathlib.Algebra.Polynomial.Degree.Defs
+import all Mathlib.Algebra.Polynomial.Degree.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
+public import WellDefinedMathlib.Mathlib.Order.Filter.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Polynomial.Degree.Defs`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Algebra.Polynomial.Degree.Defs` (see `scripts/mirror.py`). Th
 the `--|` lines (a checklist of the declarations of `Mathlib.Algebra.Polynomial.Degree.Defs`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

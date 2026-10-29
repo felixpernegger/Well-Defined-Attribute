@@ -1,7 +1,10 @@
-import Mathlib.NumberTheory.GaussSum
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
-import WellDefinedMathlib.Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
+module
+
+public import Mathlib.NumberTheory.GaussSum
+import all Mathlib.NumberTheory.GaussSum
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
+public import WellDefinedMathlib.Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.GaussSum`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.NumberTheory.GaussSum` (see `scripts/mirror.py`). The imports
 lines (a checklist of the declarations of `Mathlib.NumberTheory.GaussSum`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

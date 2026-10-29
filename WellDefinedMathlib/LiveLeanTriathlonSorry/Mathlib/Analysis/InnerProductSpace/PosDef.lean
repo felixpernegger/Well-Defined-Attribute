@@ -1,10 +1,13 @@
-import LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.PosDef
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
-import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Trace
+module
+
+public import LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.PosDef
+import all LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.PosDef
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
+public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Trace
 
 /-!
 # Well-definedness tags for `LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.PosDef`
@@ -14,6 +17,8 @@ Mirror of `LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.PosDef` (se
 `LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.PosDef`) are generated; everything else
 is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

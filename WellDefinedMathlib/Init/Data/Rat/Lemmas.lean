@@ -1,7 +1,10 @@
-import Init.Data.Rat.Lemmas
-import WellDefined
-import WellDefinedMathlib.Init.Data.Int.Gcd
-import WellDefinedMathlib.Init.Data.Rat.Basic
+module
+
+public import Init.Data.Rat.Lemmas
+import all Init.Data.Rat.Lemmas
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Int.Gcd
+public import WellDefinedMathlib.Init.Data.Rat.Basic
 
 /-!
 # Well-definedness tags for `Init.Data.Rat.Lemmas`
@@ -10,6 +13,8 @@ Mirror of `Init.Data.Rat.Lemmas` (see `scripts/mirror.py`). The imports and the 
 checklist of the declarations of `Init.Data.Rat.Lemmas`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

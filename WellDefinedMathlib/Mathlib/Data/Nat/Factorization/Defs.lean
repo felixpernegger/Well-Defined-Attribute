@@ -1,8 +1,11 @@
-import Mathlib.Data.Nat.Factorization.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
-import WellDefinedMathlib.Mathlib.Data.Nat.PadicValNat
-import WellDefinedMathlib.Mathlib.Data.Nat.PrimeFin
+module
+
+public import Mathlib.Data.Nat.Factorization.Defs
+import all Mathlib.Data.Nat.Factorization.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
+public import WellDefinedMathlib.Mathlib.Data.Nat.PadicValNat
+public import WellDefinedMathlib.Mathlib.Data.Nat.PrimeFin
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Factorization.Defs`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Data.Nat.Factorization.Defs` (see `scripts/mirror.py`). The i
 `--|` lines (a checklist of the declarations of `Mathlib.Data.Nat.Factorization.Defs`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

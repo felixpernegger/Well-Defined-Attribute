@@ -1,7 +1,10 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SubgraphIsomorphism
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Maps
-import WellDefinedMathlib.Mathlib.Data.Set.Card
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SubgraphIsomorphism
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SubgraphIsomorphism
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Maps
+public import WellDefinedMathlib.Mathlib.Data.Set.Card
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SubgraphIsomorphism`
@@ -11,6 +14,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SubgraphIsomorp
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SubgraphIsomorphism`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

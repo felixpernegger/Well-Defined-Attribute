@@ -1,9 +1,12 @@
-import Init.Data.List.Sort.Basic
-import WellDefined
-import WellDefinedMathlib.Init.Data.Fin.Lemmas
-import WellDefinedMathlib.Init.Data.Function
-import WellDefinedMathlib.Init.Data.List.Attach
-import WellDefinedMathlib.Init.Data.List.Impl
+module
+
+public import Init.Data.List.Sort.Basic
+import all Init.Data.List.Sort.Basic
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Fin.Lemmas
+public import WellDefinedMathlib.Init.Data.Function
+public import WellDefinedMathlib.Init.Data.List.Attach
+public import WellDefinedMathlib.Init.Data.List.Impl
 
 /-!
 # Well-definedness tags for `Init.Data.List.Sort.Basic`
@@ -12,6 +15,8 @@ Mirror of `Init.Data.List.Sort.Basic` (see `scripts/mirror.py`). The imports and
 (a checklist of the declarations of `Init.Data.List.Sort.Basic`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

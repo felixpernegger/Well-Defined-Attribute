@@ -1,6 +1,9 @@
-import Mathlib.Algebra.Notation.Indicator
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Order.SymmDiff
+module
+
+public import Mathlib.Algebra.Notation.Indicator
+import all Mathlib.Algebra.Notation.Indicator
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Order.SymmDiff
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Notation.Indicator`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Algebra.Notation.Indicator` (see `scripts/mirror.py`). The im
 `--|` lines (a checklist of the declarations of `Mathlib.Algebra.Notation.Indicator`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

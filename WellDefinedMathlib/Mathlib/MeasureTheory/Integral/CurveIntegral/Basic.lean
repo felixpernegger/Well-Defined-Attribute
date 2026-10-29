@@ -1,7 +1,10 @@
-import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
+import all Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Integral.CurveIntegral.Basic`
@@ -11,6 +14,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.Integral.CurveIntegral.Basic`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

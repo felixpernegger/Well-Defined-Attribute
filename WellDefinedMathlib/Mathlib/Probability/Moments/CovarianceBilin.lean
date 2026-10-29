@@ -1,7 +1,10 @@
-import Mathlib.Probability.Moments.CovarianceBilin
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Probability.Moments.Basic
-import WellDefinedMathlib.Mathlib.Probability.Moments.CovarianceBilinDual
+module
+
+public import Mathlib.Probability.Moments.CovarianceBilin
+import all Mathlib.Probability.Moments.CovarianceBilin
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Probability.Moments.Basic
+public import WellDefinedMathlib.Mathlib.Probability.Moments.CovarianceBilinDual
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.Moments.CovarianceBilin`
@@ -11,6 +14,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Probability.Moments.CovarianceBilin`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

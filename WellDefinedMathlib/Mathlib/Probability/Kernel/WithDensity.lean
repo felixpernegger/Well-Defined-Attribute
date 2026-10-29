@@ -1,10 +1,13 @@
-import Mathlib.Probability.Kernel.WithDensity
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
-import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
+module
+
+public import Mathlib.Probability.Kernel.WithDensity
+import all Mathlib.Probability.Kernel.WithDensity
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
+public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.Kernel.WithDensity`
@@ -13,6 +16,8 @@ Mirror of `Mathlib.Probability.Kernel.WithDensity` (see `scripts/mirror.py`). Th
 the `--|` lines (a checklist of the declarations of `Mathlib.Probability.Kernel.WithDensity`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

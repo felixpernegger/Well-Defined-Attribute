@@ -1,8 +1,11 @@
-import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.AlgebraicGeometry.Scheme
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Height
-import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
+module
+
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
+import all Mathlib.AlgebraicGeometry.IdealSheaf.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.Scheme
+public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Height
+public import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.AlgebraicGeometry.IdealSheaf.Basic`
@@ -12,6 +15,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.AlgebraicGeometry.IdealSheaf.Basic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Hypercube
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Basic
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Hypercube
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Hypercube
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Hypercube`
@@ -10,6 +13,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Hypercube` (see
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Hypercube`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

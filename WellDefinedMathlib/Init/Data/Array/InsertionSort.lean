@@ -1,6 +1,9 @@
-import Init.Data.Array.InsertionSort
-import WellDefined
-import WellDefinedMathlib.Init.Data.Array.Basic
+module
+
+public import Init.Data.Array.InsertionSort
+import all Init.Data.Array.InsertionSort
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Array.Basic
 
 /-!
 # Well-definedness tags for `Init.Data.Array.InsertionSort`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.Array.InsertionSort` (see `scripts/mirror.py`). The imports
 lines (a checklist of the declarations of `Init.Data.Array.InsertionSort`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

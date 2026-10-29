@@ -1,6 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Complex.Log
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+import all Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Pow.Complex`
@@ -10,6 +13,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.SpecialFunctions.Pow.Complex`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

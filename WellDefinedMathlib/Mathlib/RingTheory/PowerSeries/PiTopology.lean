@@ -1,12 +1,15 @@
-import Mathlib.RingTheory.PowerSeries.PiTopology
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
-import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
-import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Basic
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
-import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
-import WellDefinedMathlib.Mathlib.Topology.Instances.ENat
+module
+
+public import Mathlib.RingTheory.PowerSeries.PiTopology
+import all Mathlib.RingTheory.PowerSeries.PiTopology
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
+public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
+public import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Basic
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
+public import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
+public import WellDefinedMathlib.Mathlib.Topology.Instances.ENat
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.PowerSeries.PiTopology`
@@ -15,6 +18,8 @@ Mirror of `Mathlib.RingTheory.PowerSeries.PiTopology` (see `scripts/mirror.py`).
 the `--|` lines (a checklist of the declarations of `Mathlib.RingTheory.PowerSeries.PiTopology`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

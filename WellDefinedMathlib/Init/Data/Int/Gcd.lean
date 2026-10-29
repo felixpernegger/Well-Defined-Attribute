@@ -1,6 +1,9 @@
-import Init.Data.Int.Gcd
-import WellDefined
-import WellDefinedMathlib.Init.Data.Nat.Lcm
+module
+
+public import Init.Data.Int.Gcd
+import all Init.Data.Int.Gcd
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Nat.Lcm
 
 /-!
 # Well-definedness tags for `Init.Data.Int.Gcd`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.Int.Gcd` (see `scripts/mirror.py`). The imports and the `--
 checklist of the declarations of `Init.Data.Int.Gcd`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

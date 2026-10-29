@@ -1,12 +1,15 @@
-import Mathlib.GroupTheory.Perm.Fin
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Scalar
-import WellDefinedMathlib.Mathlib.Data.Finset.Sym
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
-import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
-import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Sign
-import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
+module
+
+public import Mathlib.GroupTheory.Perm.Fin
+import all Mathlib.GroupTheory.Perm.Fin
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Scalar
+public import WellDefinedMathlib.Mathlib.Data.Finset.Sym
+public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
+public import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Sign
+public import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
 
 /-!
 # Well-definedness tags for `Mathlib.GroupTheory.Perm.Fin`
@@ -15,6 +18,8 @@ Mirror of `Mathlib.GroupTheory.Perm.Fin` (see `scripts/mirror.py`). The imports 
 lines (a checklist of the declarations of `Mathlib.GroupTheory.Perm.Fin`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

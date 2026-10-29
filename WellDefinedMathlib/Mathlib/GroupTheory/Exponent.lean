@@ -1,8 +1,11 @@
-import Mathlib.GroupTheory.Exponent
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
-import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
-import WellDefinedMathlib.Mathlib.Order.Filter.Defs
+module
+
+public import Mathlib.GroupTheory.Exponent
+import all Mathlib.GroupTheory.Exponent
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
+public import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
+public import WellDefinedMathlib.Mathlib.Order.Filter.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.GroupTheory.Exponent`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.GroupTheory.Exponent` (see `scripts/mirror.py`). The imports 
 lines (a checklist of the declarations of `Mathlib.GroupTheory.Exponent`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

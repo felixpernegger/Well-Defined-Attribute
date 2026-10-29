@@ -1,17 +1,20 @@
-import FormalConjecturesForMathlib.NumberTheory.PisotNumber
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.LinearRecurrence
-import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
-import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
-import WellDefinedMathlib.Mathlib.Basic.Complex.Basic
-import WellDefinedMathlib.Mathlib.Data.Nat.Fib.Basic
-import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
-import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
+module
+
+public import FormalConjecturesForMathlib.NumberTheory.PisotNumber
+import all FormalConjecturesForMathlib.NumberTheory.PisotNumber
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.LinearRecurrence
+public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
+public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
+public import WellDefinedMathlib.Mathlib.Basic.Complex.Basic
+public import WellDefinedMathlib.Mathlib.Data.Nat.Fib.Basic
+public import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
+public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.NumberTheory.PisotNumber`
@@ -21,6 +24,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.NumberTheory.PisotNumber`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

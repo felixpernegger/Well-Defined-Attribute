@@ -1,6 +1,9 @@
-import Init.Data.Prod
-import WellDefined
-import WellDefinedMathlib.Init.Data.Array.GetLit
+module
+
+public import Init.Data.Prod
+import all Init.Data.Prod
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Array.GetLit
 
 /-!
 # Well-definedness tags for `Init.Data.Prod`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.Prod` (see `scripts/mirror.py`). The imports and the `--|` 
 checklist of the declarations of `Init.Data.Prod`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

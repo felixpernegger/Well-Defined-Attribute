@@ -1,6 +1,9 @@
-import LiveLeanTriathlonSorry.Mathlib.LinearAlgebra.Matrix.QuadraticForm
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Matrix.Mul
+module
+
+public import LiveLeanTriathlonSorry.Mathlib.LinearAlgebra.Matrix.QuadraticForm
+import all LiveLeanTriathlonSorry.Mathlib.LinearAlgebra.Matrix.QuadraticForm
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Matrix.Mul
 
 /-!
 # Well-definedness tags for `LiveLeanTriathlonSorry.Mathlib.LinearAlgebra.Matrix.QuadraticForm`
@@ -10,6 +13,8 @@ Mirror of `LiveLeanTriathlonSorry.Mathlib.LinearAlgebra.Matrix.QuadraticForm` (s
 `LiveLeanTriathlonSorry.Mathlib.LinearAlgebra.Matrix.QuadraticForm`) are generated; everything else
 is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

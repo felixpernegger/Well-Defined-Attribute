@@ -1,8 +1,11 @@
-import Mathlib.Data.Nat.Choose.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Nat.Factorial.Basic
-import WellDefinedMathlib.Mathlib.Data.Set.Operations
-import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
+module
+
+public import Mathlib.Data.Nat.Choose.Basic
+import all Mathlib.Data.Nat.Choose.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Nat.Factorial.Basic
+public import WellDefinedMathlib.Mathlib.Data.Set.Operations
+public import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Choose.Basic`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Data.Nat.Choose.Basic` (see `scripts/mirror.py`). The imports
 lines (a checklist of the declarations of `Mathlib.Data.Nat.Choose.Basic`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,6 +1,9 @@
-import Init.Data.List.Monadic
-import WellDefined
-import WellDefinedMathlib.Init.Data.List.Attach
+module
+
+public import Init.Data.List.Monadic
+import all Init.Data.List.Monadic
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.List.Attach
 
 /-!
 # Well-definedness tags for `Init.Data.List.Monadic`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.List.Monadic` (see `scripts/mirror.py`). The imports and th
 checklist of the declarations of `Init.Data.List.Monadic`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

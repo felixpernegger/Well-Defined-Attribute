@@ -1,6 +1,9 @@
-import Mathlib.Data.Set.Card
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.Data.Set.Card
+import all Mathlib.Data.Set.Card
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Set.Card`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Data.Set.Card` (see `scripts/mirror.py`). The imports and the
 checklist of the declarations of `Mathlib.Data.Set.Card`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

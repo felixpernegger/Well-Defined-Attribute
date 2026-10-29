@@ -1,8 +1,11 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.CycleGraph
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.CycleGraph
+public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree`
@@ -12,6 +15,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree` (
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree`) are generated; everything else
 is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

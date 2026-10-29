@@ -1,7 +1,10 @@
-import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Geometry.Euclidean.Angle.Oriented.Basic
-import WellDefinedMathlib.Mathlib.Topology.FiberBundle.Trivialization
+module
+
+public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
+import all Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Geometry.Euclidean.Angle.Oriented.Basic
+public import WellDefinedMathlib.Mathlib.Topology.FiberBundle.Trivialization
 
 /-!
 # Well-definedness tags for `Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation`
@@ -11,6 +14,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

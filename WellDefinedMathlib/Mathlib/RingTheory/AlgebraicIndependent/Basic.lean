@@ -1,15 +1,18 @@
-import Mathlib.RingTheory.AlgebraicIndependent.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
-import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
-import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
-import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.RingTheory.AlgebraicIndependent.Basic
+import all Mathlib.RingTheory.AlgebraicIndependent.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
+public import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
+public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
+public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
+public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.AlgebraicIndependent.Basic`
@@ -19,6 +22,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.RingTheory.AlgebraicIndependent.Basic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

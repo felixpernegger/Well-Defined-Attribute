@@ -8,6 +8,9 @@ public import Mathlib.Analysis.Complex.Basic
 
 @[expose] public section
 
+-- Only tags: their certificates (of declarations of other modules) are private.
+set_option linter.privateModule false
+
 declare_well_defined (a b : ℕ) : a / b if [b ≠ 0]
 declare_well_defined (a b : ℕ) : a - b if [b ≤ a]
 declare_well_defined {α : Type*} [DivisionRing α] (a b : α) : a / b if [b ≠ 0]

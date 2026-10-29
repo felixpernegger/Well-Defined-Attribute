@@ -1,10 +1,13 @@
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
-import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
-import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
-import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Sign
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+import all Mathlib.Geometry.Manifold.IsManifold.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
+public import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
+public import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
+public import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Sign
 
 /-!
 # Well-definedness tags for `Mathlib.Geometry.Manifold.IsManifold.Basic`
@@ -14,6 +17,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Geometry.Manifold.IsManifold.Basic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

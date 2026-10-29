@@ -1,6 +1,9 @@
-import Init.Data.Range.Polymorphic.Basic
-import WellDefined
-import WellDefinedMathlib.Init.Data.Range.Polymorphic.PRange
+module
+
+public import Init.Data.Range.Polymorphic.Basic
+import all Init.Data.Range.Polymorphic.Basic
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Range.Polymorphic.PRange
 
 /-!
 # Well-definedness tags for `Init.Data.Range.Polymorphic.Basic`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.Range.Polymorphic.Basic` (see `scripts/mirror.py`). The imp
 `--|` lines (a checklist of the declarations of `Init.Data.Range.Polymorphic.Basic`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

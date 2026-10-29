@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton
+import all FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton`
@@ -10,6 +13,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton` 
 `FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

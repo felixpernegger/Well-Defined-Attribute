@@ -1,8 +1,11 @@
-import Mathlib.Algebra.MvPolynomial.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import WellDefinedMathlib.Mathlib.Algebra.MonoidAlgebra.Defs
-import WellDefinedMathlib.Mathlib.Data.DFinsupp.Defs
+module
+
+public import Mathlib.Algebra.MvPolynomial.Basic
+import all Mathlib.Algebra.MvPolynomial.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import WellDefinedMathlib.Mathlib.Algebra.MonoidAlgebra.Defs
+public import WellDefinedMathlib.Mathlib.Data.DFinsupp.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.MvPolynomial.Basic`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Algebra.MvPolynomial.Basic` (see `scripts/mirror.py`). The im
 `--|` lines (a checklist of the declarations of `Mathlib.Algebra.MvPolynomial.Basic`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

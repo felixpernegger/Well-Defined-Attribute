@@ -1,7 +1,10 @@
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Hausdorff
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+import all Mathlib.Topology.MetricSpace.HausdorffDimension
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Hausdorff
 
 /-!
 # Well-definedness tags for `Mathlib.Topology.MetricSpace.HausdorffDimension`
@@ -11,6 +14,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Topology.MetricSpace.HausdorffDimension`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

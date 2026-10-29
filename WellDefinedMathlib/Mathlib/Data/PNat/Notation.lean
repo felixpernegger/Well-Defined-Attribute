@@ -1,5 +1,8 @@
-import Mathlib.Data.PNat.Notation
-import WellDefinedMathlib.Core
+module
+
+public import Mathlib.Data.PNat.Notation
+import all Mathlib.Data.PNat.Notation
+public import WellDefinedMathlib.Core
 
 /-!
 # Well-definedness tags for `Mathlib.Data.PNat.Notation`
@@ -8,6 +11,8 @@ Mirror of `Mathlib.Data.PNat.Notation` (see `scripts/mirror.py`). The imports an
 lines (a checklist of the declarations of `Mathlib.Data.PNat.Notation`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

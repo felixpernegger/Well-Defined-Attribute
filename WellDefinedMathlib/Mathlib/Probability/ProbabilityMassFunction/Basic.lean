@@ -1,6 +1,9 @@
-import Mathlib.Probability.ProbabilityMassFunction.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Restrict
+module
+
+public import Mathlib.Probability.ProbabilityMassFunction.Basic
+import all Mathlib.Probability.ProbabilityMassFunction.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Restrict
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.ProbabilityMassFunction.Basic`
@@ -10,6 +13,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Probability.ProbabilityMassFunction.Basic`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

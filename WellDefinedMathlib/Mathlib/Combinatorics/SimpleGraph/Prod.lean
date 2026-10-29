@@ -1,7 +1,10 @@
-import Mathlib.Combinatorics.SimpleGraph.Prod
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Metric
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Prod
+import all Mathlib.Combinatorics.SimpleGraph.Prod
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Metric
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Prod`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Combinatorics.SimpleGraph.Prod` (see `scripts/mirror.py`). Th
 the `--|` lines (a checklist of the declarations of `Mathlib.Combinatorics.SimpleGraph.Prod`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

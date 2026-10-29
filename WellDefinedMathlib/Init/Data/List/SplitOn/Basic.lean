@@ -1,6 +1,9 @@
-import Init.Data.List.SplitOn.Basic
-import WellDefined
-import WellDefinedMathlib.Init.Data.List.Lemmas
+module
+
+public import Init.Data.List.SplitOn.Basic
+import all Init.Data.List.SplitOn.Basic
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.List.Lemmas
 
 /-!
 # Well-definedness tags for `Init.Data.List.SplitOn.Basic`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.List.SplitOn.Basic` (see `scripts/mirror.py`). The imports 
 lines (a checklist of the declarations of `Init.Data.List.SplitOn.Basic`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

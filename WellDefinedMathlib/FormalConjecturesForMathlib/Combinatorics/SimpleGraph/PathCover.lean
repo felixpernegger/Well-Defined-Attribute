@@ -1,11 +1,14 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.DeleteEdges
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
-import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
-import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
-import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.DeleteEdges
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
+public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover`
@@ -15,6 +18,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover` (see
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

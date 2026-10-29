@@ -1,13 +1,16 @@
-import Mathlib.GroupTheory.Perm.Sign
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Lattice
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-import WellDefinedMathlib.Mathlib.Data.Finset.Sort
-import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
-import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
-import WellDefinedMathlib.Mathlib.Data.PNat.Notation
-import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Support
+module
+
+public import Mathlib.GroupTheory.Perm.Sign
+import all Mathlib.GroupTheory.Perm.Sign
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Lattice
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
+public import WellDefinedMathlib.Mathlib.Data.Finset.Sort
+public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+public import WellDefinedMathlib.Mathlib.Data.PNat.Notation
+public import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Support
 
 /-!
 # Well-definedness tags for `Mathlib.GroupTheory.Perm.Sign`
@@ -16,6 +19,8 @@ Mirror of `Mathlib.GroupTheory.Perm.Sign` (see `scripts/mirror.py`). The imports
 lines (a checklist of the declarations of `Mathlib.GroupTheory.Perm.Sign`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,6 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+module
+
+public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+import all Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.BinaryEntropy`
@@ -10,6 +13,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.SpecialFunctions.BinaryEntropy`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

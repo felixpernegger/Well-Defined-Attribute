@@ -1,20 +1,23 @@
-import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
-import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
-import WellDefinedMathlib.Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital
-import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
-import WellDefinedMathlib.Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
-import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.Polynomial.Bernstein
-import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+import all Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
+public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
+public import WellDefinedMathlib.Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital
+public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import WellDefinedMathlib.Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+public import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.Polynomial.Bernstein
+public import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic`
@@ -24,6 +27,8 @@ Mirror of `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.B
 `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

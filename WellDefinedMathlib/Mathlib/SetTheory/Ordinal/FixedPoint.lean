@@ -1,7 +1,10 @@
-import Mathlib.SetTheory.Ordinal.FixedPoint
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Nat.Log
-import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Family
+module
+
+public import Mathlib.SetTheory.Ordinal.FixedPoint
+import all Mathlib.SetTheory.Ordinal.FixedPoint
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Nat.Log
+public import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Family
 
 /-!
 # Well-definedness tags for `Mathlib.SetTheory.Ordinal.FixedPoint`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.SetTheory.Ordinal.FixedPoint` (see `scripts/mirror.py`). The 
 `--|` lines (a checklist of the declarations of `Mathlib.SetTheory.Ordinal.FixedPoint`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

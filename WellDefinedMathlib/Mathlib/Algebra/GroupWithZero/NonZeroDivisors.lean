@@ -1,8 +1,11 @@
-import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
+module
+
+public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+import all Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.GroupWithZero.NonZeroDivisors`
@@ -12,6 +15,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Algebra.GroupWithZero.NonZeroDivisors`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

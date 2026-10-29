@@ -1,8 +1,11 @@
-import Init.Data.Nat.Control
-import WellDefined
-import WellDefinedMathlib.Init.Data.Bool
-import WellDefinedMathlib.Init.Data.Int.DivMod.Basic
-import WellDefinedMathlib.Init.Data.Nat.Gcd
+module
+
+public import Init.Data.Nat.Control
+import all Init.Data.Nat.Control
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Bool
+public import WellDefinedMathlib.Init.Data.Int.DivMod.Basic
+public import WellDefinedMathlib.Init.Data.Nat.Gcd
 
 /-!
 # Well-definedness tags for `Init.Data.Nat.Control`
@@ -11,6 +14,8 @@ Mirror of `Init.Data.Nat.Control` (see `scripts/mirror.py`). The imports and the
 checklist of the declarations of `Init.Data.Nat.Control`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

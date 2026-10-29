@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Set.Card
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim
+import all FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Set.Card
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim`
@@ -10,6 +13,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

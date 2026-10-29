@@ -1,14 +1,17 @@
-import Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
-import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
-import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
-import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
-import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
-import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
+import all Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
+public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
+public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
+public import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
+public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
+public import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
+public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric`
@@ -18,6 +21,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

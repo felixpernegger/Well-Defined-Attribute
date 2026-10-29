@@ -1,7 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+import all Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Complex.Arg`
@@ -11,6 +14,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.SpecialFunctions.Complex.Arg`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

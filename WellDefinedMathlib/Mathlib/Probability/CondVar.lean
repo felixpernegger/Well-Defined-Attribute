@@ -1,7 +1,10 @@
-import Mathlib.Probability.CondVar
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.VectorMeasure.Operations
-import WellDefinedMathlib.Mathlib.Probability.Moments.Variance
+module
+
+public import Mathlib.Probability.CondVar
+import all Mathlib.Probability.CondVar
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.VectorMeasure.Operations
+public import WellDefinedMathlib.Mathlib.Probability.Moments.Variance
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.CondVar`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Probability.CondVar` (see `scripts/mirror.py`). The imports a
 lines (a checklist of the declarations of `Mathlib.Probability.CondVar`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

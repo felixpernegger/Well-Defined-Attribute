@@ -1,8 +1,11 @@
-import Mathlib.RingTheory.Discriminant
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.FieldTheory.Galois.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.Trace.Defs
+module
+
+public import Mathlib.RingTheory.Discriminant
+import all Mathlib.RingTheory.Discriminant
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.FieldTheory.Galois.Basic
+public import WellDefinedMathlib.Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.Trace.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.Discriminant`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.RingTheory.Discriminant` (see `scripts/mirror.py`). The impor
 lines (a checklist of the declarations of `Mathlib.RingTheory.Discriminant`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

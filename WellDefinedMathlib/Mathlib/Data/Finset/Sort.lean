@@ -1,7 +1,10 @@
-import Mathlib.Data.Finset.Sort
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Max
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+module
+
+public import Mathlib.Data.Finset.Sort
+import all Mathlib.Data.Finset.Sort
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Finset.Max
+public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Sort`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Data.Finset.Sort` (see `scripts/mirror.py`). The imports and 
 (a checklist of the declarations of `Mathlib.Data.Finset.Sort`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

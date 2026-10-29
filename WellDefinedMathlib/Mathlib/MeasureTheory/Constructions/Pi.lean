@@ -1,7 +1,10 @@
-import Mathlib.MeasureTheory.Constructions.Pi
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Sort
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Prod
+module
+
+public import Mathlib.MeasureTheory.Constructions.Pi
+import all Mathlib.MeasureTheory.Constructions.Pi
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Finset.Sort
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Prod
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Constructions.Pi`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.MeasureTheory.Constructions.Pi` (see `scripts/mirror.py`). Th
 the `--|` lines (a checklist of the declarations of `Mathlib.MeasureTheory.Constructions.Pi`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

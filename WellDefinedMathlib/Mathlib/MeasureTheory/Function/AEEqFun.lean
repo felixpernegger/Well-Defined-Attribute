@@ -1,9 +1,12 @@
-import Mathlib.MeasureTheory.Function.AEEqFun
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
-import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
+module
+
+public import Mathlib.MeasureTheory.Function.AEEqFun
+import all Mathlib.MeasureTheory.Function.AEEqFun
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
+public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Function.AEEqFun`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.MeasureTheory.Function.AEEqFun` (see `scripts/mirror.py`). Th
 the `--|` lines (a checklist of the declarations of `Mathlib.MeasureTheory.Function.AEEqFun`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

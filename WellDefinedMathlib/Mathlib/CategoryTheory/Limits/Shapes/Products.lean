@@ -1,9 +1,12 @@
-import Mathlib.CategoryTheory.Limits.Shapes.Products
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.CategoryTheory.Discrete.Basic
-import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
-import WellDefinedMathlib.Mathlib.Order.SetNotation
-import WellDefinedMathlib.Mathlib.Order.TypeTags
+module
+
+public import Mathlib.CategoryTheory.Limits.Shapes.Products
+import all Mathlib.CategoryTheory.Limits.Shapes.Products
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.CategoryTheory.Discrete.Basic
+public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
+public import WellDefinedMathlib.Mathlib.Order.SetNotation
+public import WellDefinedMathlib.Mathlib.Order.TypeTags
 
 /-!
 # Well-definedness tags for `Mathlib.CategoryTheory.Limits.Shapes.Products`
@@ -13,6 +16,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.CategoryTheory.Limits.Shapes.Products`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

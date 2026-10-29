@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.FormalConjecturesForMathlib.Data.Nat.Prime.Composite
+module
+
+public import FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber
+import all FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.FormalConjecturesForMathlib.Data.Nat.Prime.Composite
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber`
@@ -10,6 +13,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,20 +1,23 @@
-import Mathlib.LinearAlgebra.RootSystem.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Scalar
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
-import WellDefinedMathlib.Mathlib.Algebra.Order.Round
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
-import WellDefinedMathlib.Mathlib.Data.Finset.Sym
-import WellDefinedMathlib.Mathlib.Data.Nat.Totient
-import WellDefinedMathlib.Mathlib.GroupTheory.Exponent
-import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.SemiringInverse
-import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
+module
+
+public import Mathlib.LinearAlgebra.RootSystem.Defs
+import all Mathlib.LinearAlgebra.RootSystem.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Scalar
+public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Round
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
+public import WellDefinedMathlib.Mathlib.Data.Finset.Sym
+public import WellDefinedMathlib.Mathlib.Data.Nat.Totient
+public import WellDefinedMathlib.Mathlib.GroupTheory.Exponent
+public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.SemiringInverse
+public import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.RootSystem.Defs`
@@ -23,6 +26,8 @@ Mirror of `Mathlib.LinearAlgebra.RootSystem.Defs` (see `scripts/mirror.py`). The
 `--|` lines (a checklist of the declarations of `Mathlib.LinearAlgebra.RootSystem.Defs`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,7 +1,10 @@
-import Mathlib.Order.Height
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
-import WellDefinedMathlib.Mathlib.Data.Set.Card
+module
+
+public import Mathlib.Order.Height
+import all Mathlib.Order.Height
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
+public import WellDefinedMathlib.Mathlib.Data.Set.Card
 
 /-!
 # Well-definedness tags for `Mathlib.Order.Height`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Order.Height` (see `scripts/mirror.py`). The imports and the 
 checklist of the declarations of `Mathlib.Order.Height`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

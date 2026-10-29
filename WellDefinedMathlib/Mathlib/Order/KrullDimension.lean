@@ -1,8 +1,11 @@
-import Mathlib.Order.KrullDimension
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
+module
+
+public import Mathlib.Order.KrullDimension
+import all Mathlib.Order.KrullDimension
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
+public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+public import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
 
 /-!
 # Well-definedness tags for `Mathlib.Order.KrullDimension`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Order.KrullDimension` (see `scripts/mirror.py`). The imports 
 lines (a checklist of the declarations of `Mathlib.Order.KrullDimension`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

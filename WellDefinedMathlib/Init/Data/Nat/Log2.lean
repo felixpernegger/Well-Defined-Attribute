@@ -1,6 +1,9 @@
-import Init.Data.Nat.Log2
-import WellDefined
-import WellDefinedMathlib.Init.Data.Array.GetLit
+module
+
+public import Init.Data.Nat.Log2
+import all Init.Data.Nat.Log2
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Array.GetLit
 
 /-!
 # Well-definedness tags for `Init.Data.Nat.Log2`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.Nat.Log2` (see `scripts/mirror.py`). The imports and the `-
 checklist of the declarations of `Init.Data.Nat.Log2`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

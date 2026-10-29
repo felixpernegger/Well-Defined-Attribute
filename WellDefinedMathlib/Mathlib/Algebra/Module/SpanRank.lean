@@ -1,14 +1,17 @@
-import Mathlib.Algebra.Module.SpanRank
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Scalar
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
-import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
-import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
+module
+
+public import Mathlib.Algebra.Module.SpanRank
+import all Mathlib.Algebra.Module.SpanRank
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Scalar
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
+public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
+public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
+public import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Module.SpanRank`
@@ -17,6 +20,8 @@ Mirror of `Mathlib.Algebra.Module.SpanRank` (see `scripts/mirror.py`). The impor
 lines (a checklist of the declarations of `Mathlib.Algebra.Module.SpanRank`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

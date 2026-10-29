@@ -1,6 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Geometry.Manifold.VectorBundle.Tangent
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import all Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Geometry.Manifold.VectorBundle.Tangent
 
 /-!
 # Well-definedness tags for `Mathlib.Geometry.Manifold.VectorBundle.LocalFrame`
@@ -10,6 +13,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Geometry.Manifold.VectorBundle.LocalFrame`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

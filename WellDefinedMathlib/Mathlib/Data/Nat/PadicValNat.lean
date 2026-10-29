@@ -1,6 +1,9 @@
-import Mathlib.Data.Nat.PadicValNat
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
+module
+
+public import Mathlib.Data.Nat.PadicValNat
+import all Mathlib.Data.Nat.PadicValNat
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.PadicValNat`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Data.Nat.PadicValNat` (see `scripts/mirror.py`). The imports 
 lines (a checklist of the declarations of `Mathlib.Data.Nat.PadicValNat`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

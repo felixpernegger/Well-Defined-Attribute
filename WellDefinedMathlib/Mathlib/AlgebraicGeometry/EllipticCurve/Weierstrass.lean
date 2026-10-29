@@ -1,11 +1,14 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
-import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
+module
+
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
+public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
+public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
+public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
 
 /-!
 # Well-definedness tags for `Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass`
@@ -15,6 +18,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,16 +1,19 @@
-import Mathlib.NumberTheory.Bernoulli
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Expect
-import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
-import WellDefinedMathlib.Mathlib.Data.EReal.Operations
-import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import WellDefinedMathlib.Mathlib.NumberTheory.Padics.PadicNorm
-import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Derivative
-import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Inverse
-import WellDefinedMathlib.Mathlib.Topology.MetricSpace.Bounded
+module
+
+public import Mathlib.NumberTheory.Bernoulli
+import all Mathlib.NumberTheory.Bernoulli
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Expect
+public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
+public import WellDefinedMathlib.Mathlib.Data.EReal.Operations
+public import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import WellDefinedMathlib.Mathlib.NumberTheory.Padics.PadicNorm
+public import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Derivative
+public import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Inverse
+public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.Bernoulli`
@@ -19,6 +22,8 @@ Mirror of `Mathlib.NumberTheory.Bernoulli` (see `scripts/mirror.py`). The import
 lines (a checklist of the declarations of `Mathlib.NumberTheory.Bernoulli`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

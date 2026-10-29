@@ -1,10 +1,13 @@
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Span
+module
+
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+import all Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
+public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Span
 
 /-!
 # Well-definedness tags for `Mathlib.FieldTheory.IntermediateField.Adjoin.Defs`
@@ -14,6 +17,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.FieldTheory.IntermediateField.Adjoin.Defs`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

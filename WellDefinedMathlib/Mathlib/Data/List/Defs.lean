@@ -1,6 +1,9 @@
-import Mathlib.Data.List.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Set.Defs
+module
+
+public import Mathlib.Data.List.Defs
+import all Mathlib.Data.List.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Set.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Data.List.Defs`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Data.List.Defs` (see `scripts/mirror.py`). The imports and th
 checklist of the declarations of `Mathlib.Data.List.Defs`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

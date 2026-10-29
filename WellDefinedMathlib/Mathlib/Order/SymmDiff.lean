@@ -1,8 +1,11 @@
-import Mathlib.Order.SymmDiff
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Set.Operations
-import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
-import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
+module
+
+public import Mathlib.Order.SymmDiff
+import all Mathlib.Order.SymmDiff
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Set.Operations
+public import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
+public import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
 
 /-!
 # Well-definedness tags for `Mathlib.Order.SymmDiff`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Order.SymmDiff` (see `scripts/mirror.py`). The imports and th
 checklist of the declarations of `Mathlib.Order.SymmDiff`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

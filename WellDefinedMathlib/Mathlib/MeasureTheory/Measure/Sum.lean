@@ -1,6 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Sum
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+module
+
+public import Mathlib.MeasureTheory.Measure.Sum
+import all Mathlib.MeasureTheory.Measure.Sum
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.Sum`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.MeasureTheory.Measure.Sum` (see `scripts/mirror.py`). The imp
 `--|` lines (a checklist of the declarations of `Mathlib.MeasureTheory.Measure.Sum`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

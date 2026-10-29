@@ -1,17 +1,20 @@
-import Mathlib.Algebra.Order.Ring.StandardPart
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
-import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Class
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
-import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
-import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
-import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.KrullDimension.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
+module
+
+public import Mathlib.Algebra.Order.Ring.StandardPart
+import all Mathlib.Algebra.Order.Ring.StandardPart
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
+public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Class
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
+public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
+public import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
+public import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
+public import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import WellDefinedMathlib.Mathlib.RingTheory.KrullDimension.Basic
+public import WellDefinedMathlib.Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Order.Ring.StandardPart`
@@ -20,6 +23,8 @@ Mirror of `Mathlib.Algebra.Order.Ring.StandardPart` (see `scripts/mirror.py`). T
 the `--|` lines (a checklist of the declarations of `Mathlib.Algebra.Order.Ring.StandardPart`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

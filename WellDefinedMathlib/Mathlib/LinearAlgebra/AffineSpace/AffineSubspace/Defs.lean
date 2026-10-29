@@ -1,7 +1,10 @@
-import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs
-import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
+module
+
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+import all Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs
+public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs`
@@ -11,6 +14,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

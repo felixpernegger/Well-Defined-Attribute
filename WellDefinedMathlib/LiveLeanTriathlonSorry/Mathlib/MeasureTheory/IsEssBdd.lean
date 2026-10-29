@@ -1,6 +1,9 @@
-import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.IsEssBdd
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.IsEssBdd
+import all LiveLeanTriathlonSorry.Mathlib.MeasureTheory.IsEssBdd
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
 # Well-definedness tags for `LiveLeanTriathlonSorry.Mathlib.MeasureTheory.IsEssBdd`
@@ -10,6 +13,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `LiveLeanTriathlonSorry.Mathlib.MeasureTheory.IsEssBdd`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

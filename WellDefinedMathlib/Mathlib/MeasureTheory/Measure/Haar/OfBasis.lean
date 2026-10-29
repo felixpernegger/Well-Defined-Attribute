@@ -1,7 +1,10 @@
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Prod
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+import all Mathlib.MeasureTheory.Measure.Haar.OfBasis
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Prod
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.Haar.OfBasis`
@@ -11,6 +14,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.Measure.Haar.OfBasis`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

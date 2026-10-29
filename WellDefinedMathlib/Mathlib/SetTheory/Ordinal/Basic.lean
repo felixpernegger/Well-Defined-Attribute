@@ -1,15 +1,18 @@
-import Mathlib.SetTheory.Ordinal.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
-import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
-import WellDefinedMathlib.Mathlib.Data.Nat.Bits
-import WellDefinedMathlib.Mathlib.Data.PNat.Notation
-import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Defs
+module
+
+public import Mathlib.SetTheory.Ordinal.Basic
+import all Mathlib.SetTheory.Ordinal.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
+public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
+public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
+public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+public import WellDefinedMathlib.Mathlib.Data.Nat.Bits
+public import WellDefinedMathlib.Mathlib.Data.PNat.Notation
+public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.SetTheory.Ordinal.Basic`
@@ -18,6 +21,8 @@ Mirror of `Mathlib.SetTheory.Ordinal.Basic` (see `scripts/mirror.py`). The impor
 lines (a checklist of the declarations of `Mathlib.SetTheory.Ordinal.Basic`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

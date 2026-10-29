@@ -1,9 +1,12 @@
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.LogDeriv
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+import all Mathlib.MeasureTheory.Integral.CircleIntegral
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.LogDeriv
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Integral.CircleIntegral`
@@ -13,6 +16,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.Integral.CircleIntegral`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

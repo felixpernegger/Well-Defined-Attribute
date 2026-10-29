@@ -1,6 +1,9 @@
-import Mathlib.Combinatorics.Matroid.Closure
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Minor.Restrict
+module
+
+public import Mathlib.Combinatorics.Matroid.Closure
+import all Mathlib.Combinatorics.Matroid.Closure
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Minor.Restrict
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.Matroid.Closure`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Combinatorics.Matroid.Closure` (see `scripts/mirror.py`). The
 `--|` lines (a checklist of the declarations of `Mathlib.Combinatorics.Matroid.Closure`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

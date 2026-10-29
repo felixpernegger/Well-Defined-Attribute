@@ -1,9 +1,12 @@
-import FormalConjecturesForMathlib.Data.Nat.Squarefree
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
-import WellDefinedMathlib.Mathlib.Data.Nat.Fib.Basic
-import WellDefinedMathlib.Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+module
+
+public import FormalConjecturesForMathlib.Data.Nat.Squarefree
+import all FormalConjecturesForMathlib.Data.Nat.Squarefree
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import WellDefinedMathlib.Mathlib.Data.Nat.Fib.Basic
+public import WellDefinedMathlib.Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Data.Nat.Squarefree`
@@ -13,6 +16,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Data.Nat.Squarefree`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

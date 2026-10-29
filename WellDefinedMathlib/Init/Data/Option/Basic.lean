@@ -1,6 +1,9 @@
-import Init.Data.Option.Basic
-import WellDefined
-import WellDefinedMathlib.Init.Core
+module
+
+public import Init.Data.Option.Basic
+import all Init.Data.Option.Basic
+public import WellDefined
+public import WellDefinedMathlib.Init.Core
 
 /-!
 # Well-definedness tags for `Init.Data.Option.Basic`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.Option.Basic` (see `scripts/mirror.py`). The imports and th
 checklist of the declarations of `Init.Data.Option.Basic`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

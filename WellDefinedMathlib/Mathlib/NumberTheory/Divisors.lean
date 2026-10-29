@@ -1,13 +1,16 @@
-import Mathlib.NumberTheory.Divisors
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
-import WellDefinedMathlib.Mathlib.Algebra.Ring.CharZero
-import WellDefinedMathlib.Mathlib.Data.Nat.Log
-import WellDefinedMathlib.Mathlib.Data.Nat.PrimeFin
-import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
-import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
+module
+
+public import Mathlib.NumberTheory.Divisors
+import all Mathlib.NumberTheory.Divisors
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
+public import WellDefinedMathlib.Mathlib.Algebra.Ring.CharZero
+public import WellDefinedMathlib.Mathlib.Data.Nat.Log
+public import WellDefinedMathlib.Mathlib.Data.Nat.PrimeFin
+public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
+public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.Divisors`
@@ -16,6 +19,8 @@ Mirror of `Mathlib.NumberTheory.Divisors` (see `scripts/mirror.py`). The imports
 lines (a checklist of the declarations of `Mathlib.NumberTheory.Divisors`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

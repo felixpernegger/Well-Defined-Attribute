@@ -1,7 +1,10 @@
-import Init.Data.Int.Bitwise.Basic
-import WellDefined
-import WellDefinedMathlib.Init.Data.Int.Basic
-import WellDefinedMathlib.Init.Data.Nat.Bitwise.Basic
+module
+
+public import Init.Data.Int.Bitwise.Basic
+import all Init.Data.Int.Bitwise.Basic
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Int.Basic
+public import WellDefinedMathlib.Init.Data.Nat.Bitwise.Basic
 
 /-!
 # Well-definedness tags for `Init.Data.Int.Bitwise.Basic`
@@ -10,6 +13,8 @@ Mirror of `Init.Data.Int.Bitwise.Basic` (see `scripts/mirror.py`). The imports a
 lines (a checklist of the declarations of `Init.Data.Int.Bitwise.Basic`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

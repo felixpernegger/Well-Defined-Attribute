@@ -1,12 +1,15 @@
-import FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Trace
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Haar.OfBasis
+module
+
+public import FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets
+import all FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Trace
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets`
@@ -16,6 +19,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

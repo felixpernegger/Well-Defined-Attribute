@@ -1,6 +1,9 @@
-import Init.Data.Array.MinMax
-import WellDefined
-import WellDefinedMathlib.Init.Data.Array.Lemmas
+module
+
+public import Init.Data.Array.MinMax
+import all Init.Data.Array.MinMax
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Array.Lemmas
 
 /-!
 # Well-definedness tags for `Init.Data.Array.MinMax`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.Array.MinMax` (see `scripts/mirror.py`). The imports and th
 checklist of the declarations of `Init.Data.Array.MinMax`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

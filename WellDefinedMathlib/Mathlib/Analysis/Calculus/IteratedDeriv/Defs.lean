@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
-import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
-import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Sign
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+import all Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
+public import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
+public import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Sign
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Calculus.IteratedDeriv.Defs`
@@ -13,6 +16,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.Calculus.IteratedDeriv.Defs`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

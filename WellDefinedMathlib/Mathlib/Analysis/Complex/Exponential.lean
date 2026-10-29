@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Complex.Exponential
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
-import WellDefinedMathlib.Mathlib.Basic.Complex.Basic
-import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+module
+
+public import Mathlib.Analysis.Complex.Exponential
+import all Mathlib.Analysis.Complex.Exponential
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
+public import WellDefinedMathlib.Mathlib.Basic.Complex.Basic
+public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Complex.Exponential`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Analysis.Complex.Exponential` (see `scripts/mirror.py`). The 
 `--|` lines (a checklist of the declarations of `Mathlib.Analysis.Complex.Exponential`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

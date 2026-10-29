@@ -1,6 +1,9 @@
-import Mathlib.Algebra.Group.Subgroup.Ker
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Lattice
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Ker
+import all Mathlib.Algebra.Group.Subgroup.Ker
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Lattice
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Group.Subgroup.Ker`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Algebra.Group.Subgroup.Ker` (see `scripts/mirror.py`). The im
 `--|` lines (a checklist of the declarations of `Mathlib.Algebra.Group.Subgroup.Ker`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

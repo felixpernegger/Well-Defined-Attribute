@@ -1,13 +1,16 @@
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
-import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.FDeriv.Defs
-import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
-import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
-import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+import all Mathlib.Analysis.Calculus.Deriv.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
+public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.FDeriv.Defs
+public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
+public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
+public import WellDefinedMathlib.Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Calculus.Deriv.Basic`
@@ -16,6 +19,8 @@ Mirror of `Mathlib.Analysis.Calculus.Deriv.Basic` (see `scripts/mirror.py`). The
 `--|` lines (a checklist of the declarations of `Mathlib.Analysis.Calculus.Deriv.Basic`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

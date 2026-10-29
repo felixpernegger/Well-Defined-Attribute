@@ -1,17 +1,20 @@
-import Mathlib.LinearAlgebra.RootSystem.IsValuedIn
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Category.ModuleCat.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
-import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
-import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.RootSystem.Defs
-import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
-import WellDefinedMathlib.Mathlib.RingTheory.KrullDimension.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
-import WellDefinedMathlib.Mathlib.Topology.OpenPartialHomeomorph.Defs
+module
+
+public import Mathlib.LinearAlgebra.RootSystem.IsValuedIn
+import all Mathlib.LinearAlgebra.RootSystem.IsValuedIn
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Category.ModuleCat.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
+public import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
+public import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.RootSystem.Defs
+public import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
+public import WellDefinedMathlib.Mathlib.RingTheory.KrullDimension.Basic
+public import WellDefinedMathlib.Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
+public import WellDefinedMathlib.Mathlib.Topology.OpenPartialHomeomorph.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.RootSystem.IsValuedIn`
@@ -21,6 +24,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.LinearAlgebra.RootSystem.IsValuedIn`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

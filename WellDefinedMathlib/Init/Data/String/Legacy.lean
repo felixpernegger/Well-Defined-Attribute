@@ -1,6 +1,9 @@
-import Init.Data.String.Legacy
-import WellDefined
-import WellDefinedMathlib.Init.Data.String.Basic
+module
+
+public import Init.Data.String.Legacy
+import all Init.Data.String.Legacy
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.String.Basic
 
 /-!
 # Well-definedness tags for `Init.Data.String.Legacy`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.String.Legacy` (see `scripts/mirror.py`). The imports and t
 (a checklist of the declarations of `Init.Data.String.Legacy`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

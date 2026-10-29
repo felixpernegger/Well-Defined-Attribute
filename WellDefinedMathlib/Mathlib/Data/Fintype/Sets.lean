@@ -1,6 +1,9 @@
-import Mathlib.Data.Fintype.Sets
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Image
+module
+
+public import Mathlib.Data.Fintype.Sets
+import all Mathlib.Data.Fintype.Sets
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Finset.Image
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Fintype.Sets`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Data.Fintype.Sets` (see `scripts/mirror.py`). The imports and
 (a checklist of the declarations of `Mathlib.Data.Fintype.Sets`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

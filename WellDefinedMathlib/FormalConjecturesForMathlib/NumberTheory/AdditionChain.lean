@@ -1,9 +1,12 @@
-import FormalConjecturesForMathlib.NumberTheory.AdditionChain
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Max
-import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
-import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
-import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
+module
+
+public import FormalConjecturesForMathlib.NumberTheory.AdditionChain
+import all FormalConjecturesForMathlib.NumberTheory.AdditionChain
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Finset.Max
+public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
+public import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.NumberTheory.AdditionChain`
@@ -13,6 +16,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.NumberTheory.AdditionChain`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

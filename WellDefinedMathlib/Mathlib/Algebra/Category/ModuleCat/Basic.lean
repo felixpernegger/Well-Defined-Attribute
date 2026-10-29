@@ -1,9 +1,12 @@
-import Mathlib.Algebra.Category.ModuleCat.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-import WellDefinedMathlib.Mathlib.Algebra.Module.Submodule.Map
-import WellDefinedMathlib.Mathlib.CategoryTheory.ConcreteCategory.Forget
-import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Products
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Basic
+import all Mathlib.Algebra.Category.ModuleCat.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
+public import WellDefinedMathlib.Mathlib.Algebra.Module.Submodule.Map
+public import WellDefinedMathlib.Mathlib.CategoryTheory.ConcreteCategory.Forget
+public import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Products
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Category.ModuleCat.Basic`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.Algebra.Category.ModuleCat.Basic` (see `scripts/mirror.py`). 
 the `--|` lines (a checklist of the declarations of `Mathlib.Algebra.Category.ModuleCat.Basic`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

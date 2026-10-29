@@ -1,9 +1,12 @@
-import Mathlib.Topology.VectorBundle.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
-import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
-import WellDefinedMathlib.Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
-import WellDefinedMathlib.Mathlib.Topology.FiberBundle.Trivialization
+module
+
+public import Mathlib.Topology.VectorBundle.Basic
+import all Mathlib.Topology.VectorBundle.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
+public import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
+public import WellDefinedMathlib.Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+public import WellDefinedMathlib.Mathlib.Topology.FiberBundle.Trivialization
 
 /-!
 # Well-definedness tags for `Mathlib.Topology.VectorBundle.Basic`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.Topology.VectorBundle.Basic` (see `scripts/mirror.py`). The i
 `--|` lines (a checklist of the declarations of `Mathlib.Topology.VectorBundle.Basic`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

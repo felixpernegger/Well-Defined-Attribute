@@ -1,7 +1,10 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.UnitDistancePlaneGraph
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Basic
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.UnitDistancePlaneGraph
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.UnitDistancePlaneGraph
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.UnitDistancePlaneGraph`
@@ -11,6 +14,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.UnitDistancePla
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.UnitDistancePlaneGraph`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,10 +1,13 @@
-import Mathlib.Probability.Moments.ComplexMGF
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
-import WellDefinedMathlib.Mathlib.Probability.Moments.Basic
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Continuum
+module
+
+public import Mathlib.Probability.Moments.ComplexMGF
+import all Mathlib.Probability.Moments.ComplexMGF
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
+public import WellDefinedMathlib.Mathlib.Probability.Moments.Basic
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Continuum
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.Moments.ComplexMGF`
@@ -13,6 +16,8 @@ Mirror of `Mathlib.Probability.Moments.ComplexMGF` (see `scripts/mirror.py`). Th
 the `--|` lines (a checklist of the declarations of `Mathlib.Probability.Moments.ComplexMGF`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

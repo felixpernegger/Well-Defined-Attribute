@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.FormalConjecturesForMathlib.Data.Set.Triplewise
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree
+import all FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.FormalConjecturesForMathlib.Data.Set.Triplewise
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree`
@@ -10,6 +13,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree` (see
 `FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

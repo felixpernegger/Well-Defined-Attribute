@@ -1,21 +1,24 @@
-import Mathlib.Analysis.Normed.Affine.Isometry
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Expect
-import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
-import WellDefinedMathlib.Mathlib.Data.DFinsupp.Defs
-import WellDefinedMathlib.Mathlib.Data.EReal.Operations
-import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
-import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
-import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
-import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
-import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
-import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
-import WellDefinedMathlib.Mathlib.Topology.MetricSpace.Bounded
-import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
+module
+
+public import Mathlib.Analysis.Normed.Affine.Isometry
+import all Mathlib.Analysis.Normed.Affine.Isometry
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Expect
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+public import WellDefinedMathlib.Mathlib.Data.DFinsupp.Defs
+public import WellDefinedMathlib.Mathlib.Data.EReal.Operations
+public import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
+public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+public import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
+public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+public import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
+public import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
+public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.Bounded
+public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Normed.Affine.Isometry`
@@ -24,6 +27,8 @@ Mirror of `Mathlib.Analysis.Normed.Affine.Isometry` (see `scripts/mirror.py`). T
 the `--|` lines (a checklist of the declarations of `Mathlib.Analysis.Normed.Affine.Isometry`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

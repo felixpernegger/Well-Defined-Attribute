@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Convolution
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import Mathlib.Analysis.Convolution
+import all Mathlib.Analysis.Convolution
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Convolution`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Analysis.Convolution` (see `scripts/mirror.py`). The imports 
 lines (a checklist of the declarations of `Mathlib.Analysis.Convolution`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

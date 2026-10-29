@@ -1,12 +1,15 @@
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
-import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Trace
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
+module
+
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1
+import all Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
+public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Trace
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1`
@@ -16,6 +19,8 @@ Mirror of `Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1` (see
 `Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

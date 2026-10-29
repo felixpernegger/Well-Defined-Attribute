@@ -1,10 +1,13 @@
-import Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
-import WellDefinedMathlib.Mathlib.Data.Finset.Max
-import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
-import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
-import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
+module
+
+public import Mathlib.RingTheory.Nilpotent.Defs
+import all Mathlib.RingTheory.Nilpotent.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
+public import WellDefinedMathlib.Mathlib.Data.Finset.Max
+public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
+public import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.Nilpotent.Defs`
@@ -13,6 +16,8 @@ Mirror of `Mathlib.RingTheory.Nilpotent.Defs` (see `scripts/mirror.py`). The imp
 `--|` lines (a checklist of the declarations of `Mathlib.RingTheory.Nilpotent.Defs`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

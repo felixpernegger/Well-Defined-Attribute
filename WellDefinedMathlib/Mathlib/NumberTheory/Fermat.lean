@@ -1,7 +1,10 @@
-import Mathlib.NumberTheory.Fermat
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.NumberTheory.GaussSum
-import WellDefinedMathlib.Mathlib.NumberTheory.LegendreSymbol.Basic
+module
+
+public import Mathlib.NumberTheory.Fermat
+import all Mathlib.NumberTheory.Fermat
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.NumberTheory.GaussSum
+public import WellDefinedMathlib.Mathlib.NumberTheory.LegendreSymbol.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.Fermat`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.NumberTheory.Fermat` (see `scripts/mirror.py`). The imports a
 lines (a checklist of the declarations of `Mathlib.NumberTheory.Fermat`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,10 +1,13 @@
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
-import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
-import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-import WellDefinedMathlib.Mathlib.Topology.Instances.EReal.Lemmas
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+import all Mathlib.Topology.MetricSpace.HausdorffDistance
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+public import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
+public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
+public import WellDefinedMathlib.Mathlib.Topology.Instances.EReal.Lemmas
 
 /-!
 # Well-definedness tags for `Mathlib.Topology.MetricSpace.HausdorffDistance`
@@ -14,6 +17,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Topology.MetricSpace.HausdorffDistance`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

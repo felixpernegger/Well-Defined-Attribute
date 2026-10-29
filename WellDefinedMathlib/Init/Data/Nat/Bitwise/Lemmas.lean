@@ -1,6 +1,9 @@
-import Init.Data.Nat.Bitwise.Lemmas
-import WellDefined
-import WellDefinedMathlib.Init.Data.Nat.Lemmas
+module
+
+public import Init.Data.Nat.Bitwise.Lemmas
+import all Init.Data.Nat.Bitwise.Lemmas
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Nat.Lemmas
 
 /-!
 # Well-definedness tags for `Init.Data.Nat.Bitwise.Lemmas`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.Nat.Bitwise.Lemmas` (see `scripts/mirror.py`). The imports 
 lines (a checklist of the declarations of `Init.Data.Nat.Bitwise.Lemmas`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

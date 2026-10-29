@@ -1,8 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import WellDefinedMathlib.Mathlib.Data.Nat.Totient
-import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
+import all Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import WellDefinedMathlib.Mathlib.Data.Nat.Totient
+public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle`
@@ -12,6 +15,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

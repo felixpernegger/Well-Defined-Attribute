@@ -1,11 +1,14 @@
-import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
-import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
-import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-import WellDefinedMathlib.Mathlib.MeasureTheory.OuterMeasure.AE
-import WellDefinedMathlib.Mathlib.Topology.Instances.EReal.Lemmas
+module
+
+public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+import all Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+public import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
+public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
+public import WellDefinedMathlib.Mathlib.MeasureTheory.OuterMeasure.AE
+public import WellDefinedMathlib.Mathlib.Topology.Instances.EReal.Lemmas
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.MeasureSpaceDef`
@@ -15,6 +18,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.Measure.MeasureSpaceDef`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

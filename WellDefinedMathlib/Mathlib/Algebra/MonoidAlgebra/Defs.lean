@@ -1,6 +1,9 @@
-import Mathlib.Algebra.MonoidAlgebra.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
+module
+
+public import Mathlib.Algebra.MonoidAlgebra.Defs
+import all Mathlib.Algebra.MonoidAlgebra.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.MonoidAlgebra.Defs`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Algebra.MonoidAlgebra.Defs` (see `scripts/mirror.py`). The im
 `--|` lines (a checklist of the declarations of `Mathlib.Algebra.MonoidAlgebra.Defs`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

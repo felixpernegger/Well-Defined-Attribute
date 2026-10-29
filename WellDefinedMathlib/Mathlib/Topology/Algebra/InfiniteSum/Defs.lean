@@ -1,11 +1,14 @@
-import Mathlib.Topology.Algebra.InfiniteSum.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
-import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
-import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.SummationFilter
-import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
+module
+
+public import Mathlib.Topology.Algebra.InfiniteSum.Defs
+import all Mathlib.Topology.Algebra.InfiniteSum.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
+public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
+public import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
+public import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.SummationFilter
+public import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 
 /-!
 # Well-definedness tags for `Mathlib.Topology.Algebra.InfiniteSum.Defs`
@@ -14,6 +17,8 @@ Mirror of `Mathlib.Topology.Algebra.InfiniteSum.Defs` (see `scripts/mirror.py`).
 the `--|` lines (a checklist of the declarations of `Mathlib.Topology.Algebra.InfiniteSum.Defs`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

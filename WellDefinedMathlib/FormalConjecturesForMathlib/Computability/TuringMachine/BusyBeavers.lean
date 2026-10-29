@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
+module
+
+public import FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers
+import all FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers`
@@ -10,6 +13,8 @@ Mirror of `FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers` 
 `FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

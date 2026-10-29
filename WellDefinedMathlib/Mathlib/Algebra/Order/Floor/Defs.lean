@@ -1,12 +1,15 @@
-import Mathlib.Algebra.Order.Floor.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Find
-import WellDefinedMathlib.Mathlib.Order.Lex
-import WellDefinedMathlib.Mathlib.Order.SymmDiff
-import WellDefinedMathlib.Mathlib.Order.TypeTags
+module
+
+public import Mathlib.Algebra.Order.Floor.Defs
+import all Mathlib.Algebra.Order.Floor.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
+public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
+public import WellDefinedMathlib.Mathlib.Data.Nat.Find
+public import WellDefinedMathlib.Mathlib.Order.Lex
+public import WellDefinedMathlib.Mathlib.Order.SymmDiff
+public import WellDefinedMathlib.Mathlib.Order.TypeTags
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Order.Floor.Defs`
@@ -15,6 +18,8 @@ Mirror of `Mathlib.Algebra.Order.Floor.Defs` (see `scripts/mirror.py`). The impo
 `--|` lines (a checklist of the declarations of `Mathlib.Algebra.Order.Floor.Defs`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

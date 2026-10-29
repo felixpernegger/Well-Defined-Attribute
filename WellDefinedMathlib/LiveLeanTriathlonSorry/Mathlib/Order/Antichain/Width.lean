@@ -1,7 +1,10 @@
-import LiveLeanTriathlonSorry.Mathlib.Order.Antichain.Width
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Card
-import WellDefinedMathlib.Mathlib.Data.Nat.Find
+module
+
+public import LiveLeanTriathlonSorry.Mathlib.Order.Antichain.Width
+import all LiveLeanTriathlonSorry.Mathlib.Order.Antichain.Width
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Finset.Card
+public import WellDefinedMathlib.Mathlib.Data.Nat.Find
 
 /-!
 # Well-definedness tags for `LiveLeanTriathlonSorry.Mathlib.Order.Antichain.Width`
@@ -11,6 +14,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `LiveLeanTriathlonSorry.Mathlib.Order.Antichain.Width`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

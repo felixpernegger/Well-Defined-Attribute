@@ -1,6 +1,9 @@
-import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Finite
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
+import all Mathlib.Combinatorics.SimpleGraph.DeleteEdges
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Finite
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.DeleteEdges`
@@ -10,6 +13,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Combinatorics.SimpleGraph.DeleteEdges`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

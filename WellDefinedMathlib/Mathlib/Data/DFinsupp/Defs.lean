@@ -1,7 +1,10 @@
-import Mathlib.Data.DFinsupp.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+module
+
+public import Mathlib.Data.DFinsupp.Defs
+import all Mathlib.Data.DFinsupp.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
+public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
 
 /-!
 # Well-definedness tags for `Mathlib.Data.DFinsupp.Defs`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Data.DFinsupp.Defs` (see `scripts/mirror.py`). The imports an
 lines (a checklist of the declarations of `Mathlib.Data.DFinsupp.Defs`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

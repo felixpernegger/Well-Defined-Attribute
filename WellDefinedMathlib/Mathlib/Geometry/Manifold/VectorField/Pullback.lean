@@ -1,7 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorField.Pullback
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.VectorField
-import WellDefinedMathlib.Mathlib.Geometry.Manifold.VectorBundle.Tangent
+module
+
+public import Mathlib.Geometry.Manifold.VectorField.Pullback
+import all Mathlib.Geometry.Manifold.VectorField.Pullback
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.VectorField
+public import WellDefinedMathlib.Mathlib.Geometry.Manifold.VectorBundle.Tangent
 
 /-!
 # Well-definedness tags for `Mathlib.Geometry.Manifold.VectorField.Pullback`
@@ -11,6 +14,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Geometry.Manifold.VectorField.Pullback`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,7 +1,10 @@
-import Mathlib.Algebra.GroupWithZero.WithZero
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
+module
+
+public import Mathlib.Algebra.GroupWithZero.WithZero
+import all Mathlib.Algebra.GroupWithZero.WithZero
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.GroupWithZero.WithZero`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Algebra.GroupWithZero.WithZero` (see `scripts/mirror.py`). Th
 the `--|` lines (a checklist of the declarations of `Mathlib.Algebra.GroupWithZero.WithZero`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

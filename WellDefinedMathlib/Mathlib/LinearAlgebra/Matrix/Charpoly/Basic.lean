@@ -1,6 +1,9 @@
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+import all Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Matrix.Charpoly.Basic`
@@ -10,6 +13,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.LinearAlgebra.Matrix.Charpoly.Basic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

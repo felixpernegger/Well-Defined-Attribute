@@ -1,14 +1,17 @@
-import Mathlib.GroupTheory.Index
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership
-import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
-import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
-import WellDefinedMathlib.Mathlib.Data.Set.Card
-import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
-import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-import WellDefinedMathlib.Mathlib.GroupTheory.Subgroup.Center
-import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
+module
+
+public import Mathlib.GroupTheory.Index
+import all Mathlib.GroupTheory.Index
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership
+public import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
+public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+public import WellDefinedMathlib.Mathlib.Data.Set.Card
+public import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
+public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
+public import WellDefinedMathlib.Mathlib.GroupTheory.Subgroup.Center
+public import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
 
 /-!
 # Well-definedness tags for `Mathlib.GroupTheory.Index`
@@ -17,6 +20,8 @@ Mirror of `Mathlib.GroupTheory.Index` (see `scripts/mirror.py`). The imports and
 (a checklist of the declarations of `Mathlib.GroupTheory.Index`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

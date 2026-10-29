@@ -1,10 +1,13 @@
-import Init.Data.Nat.Lemmas
-import WellDefined
-import WellDefinedMathlib.Init.Data.Bool
-import WellDefinedMathlib.Init.Data.Int.DivMod.Basic
-import WellDefinedMathlib.Init.Data.Nat.Gcd
-import WellDefinedMathlib.Init.Data.Nat.Log2
-import WellDefinedMathlib.Init.Data.Prod
+module
+
+public import Init.Data.Nat.Lemmas
+import all Init.Data.Nat.Lemmas
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Bool
+public import WellDefinedMathlib.Init.Data.Int.DivMod.Basic
+public import WellDefinedMathlib.Init.Data.Nat.Gcd
+public import WellDefinedMathlib.Init.Data.Nat.Log2
+public import WellDefinedMathlib.Init.Data.Prod
 
 /-!
 # Well-definedness tags for `Init.Data.Nat.Lemmas`
@@ -13,6 +16,8 @@ Mirror of `Init.Data.Nat.Lemmas` (see `scripts/mirror.py`). The imports and the 
 checklist of the declarations of `Init.Data.Nat.Lemmas`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

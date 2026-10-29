@@ -1,8 +1,11 @@
-import Init.Data.Array.BinSearch
-import WellDefined
-import WellDefinedMathlib.Init.Data.Bool
-import WellDefinedMathlib.Init.Data.Int.DivMod.Basic
-import WellDefinedMathlib.Init.Data.Nat.Gcd
+module
+
+public import Init.Data.Array.BinSearch
+import all Init.Data.Array.BinSearch
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Bool
+public import WellDefinedMathlib.Init.Data.Int.DivMod.Basic
+public import WellDefinedMathlib.Init.Data.Nat.Gcd
 
 /-!
 # Well-definedness tags for `Init.Data.Array.BinSearch`
@@ -11,6 +14,8 @@ Mirror of `Init.Data.Array.BinSearch` (see `scripts/mirror.py`). The imports and
 (a checklist of the declarations of `Init.Data.Array.BinSearch`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

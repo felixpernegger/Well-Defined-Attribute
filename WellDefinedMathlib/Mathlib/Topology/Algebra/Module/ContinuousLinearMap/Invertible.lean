@@ -1,19 +1,22 @@
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
-import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
-import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
-import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs
-import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
-import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
-import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
-import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
-import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
+module
+
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import all Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+public import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
+public import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
+public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs
+public import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
+public import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
+public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
+public import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
+public import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 
 /-!
 # Well-definedness tags for `Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible`
@@ -23,6 +26,8 @@ Mirror of `Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible` (see
 `Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

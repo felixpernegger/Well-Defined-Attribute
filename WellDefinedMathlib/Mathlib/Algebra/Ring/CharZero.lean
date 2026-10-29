@@ -1,10 +1,13 @@
-import Mathlib.Algebra.Ring.CharZero
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
-import WellDefinedMathlib.Mathlib.Order.SymmDiff
+module
+
+public import Mathlib.Algebra.Ring.CharZero
+import all Mathlib.Algebra.Ring.CharZero
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
+public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
+public import WellDefinedMathlib.Mathlib.Order.SymmDiff
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Ring.CharZero`
@@ -13,6 +16,8 @@ Mirror of `Mathlib.Algebra.Ring.CharZero` (see `scripts/mirror.py`). The imports
 lines (a checklist of the declarations of `Mathlib.Algebra.Ring.CharZero`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

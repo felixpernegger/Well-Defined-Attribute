@@ -1,8 +1,11 @@
-import FormalConjecturesForMathlib.NumberTheory.AdditiveComplement
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
-import WellDefinedMathlib.Mathlib.Data.Nat.Find
-import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
+module
+
+public import FormalConjecturesForMathlib.NumberTheory.AdditiveComplement
+import all FormalConjecturesForMathlib.NumberTheory.AdditiveComplement
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
+public import WellDefinedMathlib.Mathlib.Data.Nat.Find
+public import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.NumberTheory.AdditiveComplement`
@@ -12,6 +15,8 @@ Mirror of `FormalConjecturesForMathlib.NumberTheory.AdditiveComplement` (see
 `FormalConjecturesForMathlib.NumberTheory.AdditiveComplement`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

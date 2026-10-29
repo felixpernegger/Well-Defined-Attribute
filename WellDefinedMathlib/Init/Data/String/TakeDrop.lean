@@ -1,6 +1,9 @@
-import Init.Data.String.TakeDrop
-import WellDefined
-import WellDefinedMathlib.Init.Data.String.Substring
+module
+
+public import Init.Data.String.TakeDrop
+import all Init.Data.String.TakeDrop
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.String.Substring
 
 /-!
 # Well-definedness tags for `Init.Data.String.TakeDrop`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.String.TakeDrop` (see `scripts/mirror.py`). The imports and
 (a checklist of the declarations of `Init.Data.String.TakeDrop`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

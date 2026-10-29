@@ -1,7 +1,10 @@
-import Mathlib.Data.Nat.Factorial.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Basic.IsEmpty.Defs
-import WellDefinedMathlib.Mathlib.Logic.Function.Basic
+module
+
+public import Mathlib.Data.Nat.Factorial.Basic
+import all Mathlib.Data.Nat.Factorial.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Basic.IsEmpty.Defs
+public import WellDefinedMathlib.Mathlib.Logic.Function.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Factorial.Basic`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Data.Nat.Factorial.Basic` (see `scripts/mirror.py`). The impo
 `--|` lines (a checklist of the declarations of `Mathlib.Data.Nat.Factorial.Basic`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

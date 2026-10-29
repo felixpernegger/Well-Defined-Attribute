@@ -1,8 +1,11 @@
-import FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+module
+
+public import FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket
+import all FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
+public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket`
@@ -12,6 +15,8 @@ Mirror of `FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket` (see
 `FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

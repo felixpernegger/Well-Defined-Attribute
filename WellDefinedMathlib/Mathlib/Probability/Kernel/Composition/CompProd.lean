@@ -1,6 +1,9 @@
-import Mathlib.Probability.Kernel.Composition.CompProd
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.ParallelComp
+module
+
+public import Mathlib.Probability.Kernel.Composition.CompProd
+import all Mathlib.Probability.Kernel.Composition.CompProd
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.ParallelComp
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.Kernel.Composition.CompProd`
@@ -10,6 +13,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Probability.Kernel.Composition.CompProd`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

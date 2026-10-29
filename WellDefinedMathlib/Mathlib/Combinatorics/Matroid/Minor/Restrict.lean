@@ -1,8 +1,11 @@
-import Mathlib.Combinatorics.Matroid.Minor.Restrict
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Set.Card
-import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
-import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
+module
+
+public import Mathlib.Combinatorics.Matroid.Minor.Restrict
+import all Mathlib.Combinatorics.Matroid.Minor.Restrict
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Set.Card
+public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
+public import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.Matroid.Minor.Restrict`
@@ -12,6 +15,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Combinatorics.Matroid.Minor.Restrict`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

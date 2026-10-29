@@ -1,8 +1,11 @@
-import Mathlib.Algebra.Polynomial.Derivative
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+module
+
+public import Mathlib.Algebra.Polynomial.Derivative
+import all Mathlib.Algebra.Polynomial.Derivative
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
+public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Polynomial.Derivative`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Algebra.Polynomial.Derivative` (see `scripts/mirror.py`). The
 `--|` lines (a checklist of the declarations of `Mathlib.Algebra.Polynomial.Derivative`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

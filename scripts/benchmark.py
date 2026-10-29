@@ -51,7 +51,7 @@ NEW_BENCH = REPO / "benchmark"
 TIMEOUT = 1200
 LEAN_OPTS = ["-Dpp.unicode.fun=true", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
 
-IMPORT_RE = re.compile(r"^(?:public )?(?:meta )?import (\S+)\s*$")
+IMPORT_RE = re.compile(r"^(?:public )?(?:meta )?import (?:all )?(\S+)\s*$")
 ATTR_LINE_RE = re.compile(r"^@\[([^\]]*)\]\s*$")
 DECL_RE = re.compile(
     r"^(?P<attr>@\[(?P<attrs>[^\]]*)\]\s*)?(?P<mods>(?:private |protected )?(?:noncomputable )?)"

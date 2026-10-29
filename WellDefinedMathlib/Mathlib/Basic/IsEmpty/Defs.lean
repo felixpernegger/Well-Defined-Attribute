@@ -1,5 +1,8 @@
-import Mathlib.Basic.IsEmpty.Defs
-import WellDefinedMathlib.Core
+module
+
+public import Mathlib.Basic.IsEmpty.Defs
+import all Mathlib.Basic.IsEmpty.Defs
+public import WellDefinedMathlib.Core
 
 /-!
 # Well-definedness tags for `Mathlib.Basic.IsEmpty.Defs`
@@ -8,6 +11,8 @@ Mirror of `Mathlib.Basic.IsEmpty.Defs` (see `scripts/mirror.py`). The imports an
 lines (a checklist of the declarations of `Mathlib.Basic.IsEmpty.Defs`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

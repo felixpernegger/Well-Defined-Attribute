@@ -1,8 +1,11 @@
-import Mathlib.Data.Nat.Totient
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Nat.Count
-import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.Data.Nat.Totient
+import all Mathlib.Data.Nat.Totient
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Nat.Count
+public import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
+public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Totient`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Data.Nat.Totient` (see `scripts/mirror.py`). The imports and 
 (a checklist of the declarations of `Mathlib.Data.Nat.Totient`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,7 +1,10 @@
-import Mathlib.Data.Nat.Prime.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
-import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
+module
+
+public import Mathlib.Data.Nat.Prime.Defs
+import all Mathlib.Data.Nat.Prime.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
+public import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Prime.Defs`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Data.Nat.Prime.Defs` (see `scripts/mirror.py`). The imports a
 lines (a checklist of the declarations of `Mathlib.Data.Nat.Prime.Defs`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

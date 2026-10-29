@@ -273,19 +273,36 @@ def topological(graph, mods):
 
 # Files
 
+HEADER_IMPORT_RE = re.compile(r"^(?:public )?import (all )?(\S+)$")
+
+
 def split_imports(text):
-    """The import block of a file (as module names) and the rest of the file."""
+    """The import block of a module (`module`, then `public import` lines and the generated
+    `import all` of the mirrored module) as module names, without the `import all`, and the rest
+    of the file."""
     lines = text.split("\n")
-    i = 0
+    i = 2 if lines[:2] == ["module", ""] else 0
     imports = []
-    while i < len(lines) and lines[i].startswith("import "):
-        imports.append(unquote(lines[i].split()[1]))
+    while i < len(lines) and (m := HEADER_IMPORT_RE.match(lines[i])):
+        if not m.group(1):
+            imports.append(unquote(m.group(2)))
         i += 1
     return imports, "\n".join(lines[i:])
 
 
-def with_imports(imports, rest):
-    return "".join(f"import {quote(m)}\n" for m in imports) + rest
+def with_imports(imports, rest, import_all=False):
+    """A module with the import block `imports` (public imports) and `rest`. With `import_all`,
+    the first import (the mirrored module of a mirror module) is also imported with `import all`,
+    so that tags can check the values of its definitions that it does not expose.
+
+    TODO: `import all` only where needed (a checked tag whose head has no exposed body; the check
+    fails naming the module otherwise), with `check` flagging unneeded ones. Together with
+    `linter.privateModule = false` for `WellDefinedMathlib` in `lakefile.toml` (its modules only
+    declare private certificates); both need a full rebuild of the mirror."""
+    block = [f"public import {quote(m)}" for m in imports]
+    if import_all:
+        block.insert(1, f"import all {quote(imports[0])}")
+    return "module\n\n" + "".join(l + "\n" for l in block) + rest
 
 
 def write_if_changed(path, text):
@@ -307,6 +324,8 @@ def skeleton(mod):
 
 {about}
 -/
+
+@[expose] public section
 
 open WellDefined
 
@@ -451,7 +470,7 @@ def refresh_checklist(text, decls):
     if not tail:
         tail = [TAIL_HEADING, ""]
     out += tail
-    return with_imports(imports, "\n" + "\n".join(out)), added, removed
+    return with_imports(imports, "\n" + "\n".join(out), import_all=True), added, removed
 
 
 # Lean
@@ -617,7 +636,8 @@ def cmd_sync(core_only=False):
             continue
         path = mirror_path(mod)
         _, rest = split_imports(path.read_text(encoding="utf-8"))
-        if write_if_changed(path, with_imports(expected_imports(graph, mod, mods), rest)):
+        if write_if_changed(path, with_imports(expected_imports(graph, mod, mods), rest,
+                                               import_all=True)):
             print(f"rewired the imports of {path.relative_to(REPO)}")
     _, rest = split_imports(CORE_FILE.read_text(encoding="utf-8"))
     if write_if_changed(CORE_FILE, with_imports(core_imports(mods), rest)):
@@ -651,7 +671,7 @@ def cmd_add(new):
             print(f"{path.relative_to(REPO)} exists")
             continue
         write_if_changed(path, with_imports([mod, LIBRARY if is_core(mod) else CORE],
-                                            skeleton(mod)))
+                                            skeleton(mod), import_all=True))
         print(f"created {path.relative_to(REPO)}")
     cmd_sync(core_only=all(is_core(m) for m in new))
 
@@ -727,12 +747,14 @@ def cmd_check(verbose):
                       + " or ".join(t["homes"]))
                 problems += 1
     for mod in mods:
-        imports, _ = split_imports(mirror_path(mod).read_text(encoding="utf-8"))
-        if mod in data["modules"] and imports != expected_imports(graph, mod, mods):
+        text = mirror_path(mod).read_text(encoding="utf-8")
+        _, rest = split_imports(text)
+        expected = with_imports(expected_imports(graph, mod, mods), rest, import_all=True)
+        if mod in data["modules"] and text != expected:
             print(f"STALE IMPORTS: {mirror_path(mod).relative_to(REPO)} (run `sync`)")
             problems += 1
-    imports, _ = split_imports(CORE_FILE.read_text(encoding="utf-8"))
-    if imports != core_imports(mods):
+    text = CORE_FILE.read_text(encoding="utf-8")
+    if text != with_imports(core_imports(mods), split_imports(text)[1]):
         print(f"STALE IMPORTS: {CORE_FILE.relative_to(REPO)} (run `sync`)")
         problems += 1
     for p in questionable_problems(mods):

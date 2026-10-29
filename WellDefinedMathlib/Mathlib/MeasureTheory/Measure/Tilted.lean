@@ -1,11 +1,14 @@
-import Mathlib.MeasureTheory.Measure.Tilted
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
-import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
+module
+
+public import Mathlib.MeasureTheory.Measure.Tilted
+import all Mathlib.MeasureTheory.Measure.Tilted
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
+public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.Tilted`
@@ -14,6 +17,8 @@ Mirror of `Mathlib.MeasureTheory.Measure.Tilted` (see `scripts/mirror.py`). The 
 `--|` lines (a checklist of the declarations of `Mathlib.MeasureTheory.Measure.Tilted`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

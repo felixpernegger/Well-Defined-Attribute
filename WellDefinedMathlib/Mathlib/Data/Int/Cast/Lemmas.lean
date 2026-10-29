@@ -1,9 +1,12 @@
-import Mathlib.Data.Int.Cast.Lemmas
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Data.Set.Operations
+module
+
+public import Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.Data.Int.Cast.Lemmas
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
+public import WellDefinedMathlib.Mathlib.Data.Set.Operations
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Int.Cast.Lemmas`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.Data.Int.Cast.Lemmas` (see `scripts/mirror.py`). The imports 
 lines (a checklist of the declarations of `Mathlib.Data.Int.Cast.Lemmas`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

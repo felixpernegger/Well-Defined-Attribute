@@ -1,6 +1,9 @@
-import Mathlib.SetTheory.Cardinal.Continuum
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
+module
+
+public import Mathlib.SetTheory.Cardinal.Continuum
+import all Mathlib.SetTheory.Cardinal.Continuum
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 
 /-!
 # Well-definedness tags for `Mathlib.SetTheory.Cardinal.Continuum`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.SetTheory.Cardinal.Continuum` (see `scripts/mirror.py`). The 
 `--|` lines (a checklist of the declarations of `Mathlib.SetTheory.Cardinal.Continuum`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

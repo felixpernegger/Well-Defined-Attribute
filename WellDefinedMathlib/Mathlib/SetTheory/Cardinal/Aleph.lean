@@ -1,9 +1,12 @@
-import Mathlib.SetTheory.Cardinal.Aleph
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-import WellDefinedMathlib.Mathlib.Data.ENat.Basic
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Cofinality.Basic
-import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
+module
+
+public import Mathlib.SetTheory.Cardinal.Aleph
+import all Mathlib.SetTheory.Cardinal.Aleph
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
+public import WellDefinedMathlib.Mathlib.Data.ENat.Basic
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Cofinality.Basic
+public import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
 
 /-!
 # Well-definedness tags for `Mathlib.SetTheory.Cardinal.Aleph`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.SetTheory.Cardinal.Aleph` (see `scripts/mirror.py`). The impo
 `--|` lines (a checklist of the declarations of `Mathlib.SetTheory.Cardinal.Aleph`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

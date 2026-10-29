@@ -1,13 +1,16 @@
-import Mathlib.Analysis.Convex.Gauge
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
-import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
-import WellDefinedMathlib.Mathlib.Data.Finset.Sort
-import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
-import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
-import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
+module
+
+public import Mathlib.Analysis.Convex.Gauge
+import all Mathlib.Analysis.Convex.Gauge
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
+public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
+public import WellDefinedMathlib.Mathlib.Data.Finset.Sort
+public import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
+public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
+public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
+public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Convex.Gauge`
@@ -16,6 +19,8 @@ Mirror of `Mathlib.Analysis.Convex.Gauge` (see `scripts/mirror.py`). The imports
 lines (a checklist of the declarations of `Mathlib.Analysis.Convex.Gauge`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,6 +1,9 @@
-import Mathlib.LinearAlgebra.Matrix.Hadamard
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Trace
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Hadamard
+import all Mathlib.LinearAlgebra.Matrix.Hadamard
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Trace
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Matrix.Hadamard`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.LinearAlgebra.Matrix.Hadamard` (see `scripts/mirror.py`). The
 `--|` lines (a checklist of the declarations of `Mathlib.LinearAlgebra.Matrix.Hadamard`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

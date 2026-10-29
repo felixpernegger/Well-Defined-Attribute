@@ -1,8 +1,11 @@
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
-import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+import all Mathlib.Combinatorics.SimpleGraph.Clique
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
+public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Clique`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Combinatorics.SimpleGraph.Clique` (see `scripts/mirror.py`). 
 the `--|` lines (a checklist of the declarations of `Mathlib.Combinatorics.SimpleGraph.Clique`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

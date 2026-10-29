@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Meromorphic.Order
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Analytic.Order
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.LogDeriv
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Restrict
+module
+
+public import Mathlib.Analysis.Meromorphic.Order
+import all Mathlib.Analysis.Meromorphic.Order
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Analytic.Order
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.LogDeriv
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Restrict
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Meromorphic.Order`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Analysis.Meromorphic.Order` (see `scripts/mirror.py`). The im
 `--|` lines (a checklist of the declarations of `Mathlib.Analysis.Meromorphic.Order`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

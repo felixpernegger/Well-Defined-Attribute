@@ -1,13 +1,16 @@
-import Mathlib.InformationTheory.KullbackLeibler.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Tilted
-import WellDefinedMathlib.Mathlib.MeasureTheory.VectorMeasure.Operations
-import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.MeasureCompProd
-import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.Prod
-import WellDefinedMathlib.Mathlib.Probability.Kernel.WithDensity
+module
+
+public import Mathlib.InformationTheory.KullbackLeibler.Basic
+import all Mathlib.InformationTheory.KullbackLeibler.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Tilted
+public import WellDefinedMathlib.Mathlib.MeasureTheory.VectorMeasure.Operations
+public import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.MeasureCompProd
+public import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.Prod
+public import WellDefinedMathlib.Mathlib.Probability.Kernel.WithDensity
 
 /-!
 # Well-definedness tags for `Mathlib.InformationTheory.KullbackLeibler.Basic`
@@ -17,6 +20,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.InformationTheory.KullbackLeibler.Basic`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

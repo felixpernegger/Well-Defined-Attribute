@@ -1,8 +1,11 @@
-import FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
-import WellDefinedMathlib.Mathlib.Order.Filter.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.Localization.FractionRing
+module
+
+public import FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs
+import all FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
+public import WellDefinedMathlib.Mathlib.Order.Filter.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.Localization.FractionRing
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs`
@@ -12,6 +15,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

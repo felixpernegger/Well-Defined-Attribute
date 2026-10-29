@@ -1,6 +1,9 @@
-import Mathlib.Analysis.RCLike.Inner
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.RCLike.Inner
+import all Mathlib.Analysis.RCLike.Inner
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.RCLike.Inner`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Analysis.RCLike.Inner` (see `scripts/mirror.py`). The imports
 lines (a checklist of the declarations of `Mathlib.Analysis.RCLike.Inner`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

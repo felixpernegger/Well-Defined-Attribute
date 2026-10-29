@@ -1,12 +1,15 @@
-import Mathlib.Algebra.BigOperators.Finsupp.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
-import WellDefinedMathlib.Mathlib.Data.Finset.Max
-import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
-import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
-import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+module
+
+public import Mathlib.Algebra.BigOperators.Finsupp.Basic
+import all Mathlib.Algebra.BigOperators.Finsupp.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
+public import WellDefinedMathlib.Mathlib.Data.Finset.Max
+public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
+public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
+public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.BigOperators.Finsupp.Basic`
@@ -16,6 +19,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Algebra.BigOperators.Finsupp.Basic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

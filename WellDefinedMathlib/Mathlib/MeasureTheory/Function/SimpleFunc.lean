@@ -1,6 +1,9 @@
-import Mathlib.MeasureTheory.Function.SimpleFunc
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Restrict
+module
+
+public import Mathlib.MeasureTheory.Function.SimpleFunc
+import all Mathlib.MeasureTheory.Function.SimpleFunc
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Restrict
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Function.SimpleFunc`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.MeasureTheory.Function.SimpleFunc` (see `scripts/mirror.py`).
 the `--|` lines (a checklist of the declarations of `Mathlib.MeasureTheory.Function.SimpleFunc`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

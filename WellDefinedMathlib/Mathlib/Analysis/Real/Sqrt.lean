@@ -1,16 +1,19 @@
-import Mathlib.Analysis.Real.Sqrt
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Expect
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finsupp.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership
-import WellDefinedMathlib.Mathlib.Algebra.Ring.CharZero
-import WellDefinedMathlib.Mathlib.Data.EReal.Operations
-import WellDefinedMathlib.Mathlib.GroupTheory.Subgroup.Center
-import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
-import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
-import WellDefinedMathlib.Mathlib.Topology.MetricSpace.Bounded
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+import all Mathlib.Analysis.Real.Sqrt
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Expect
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finsupp.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership
+public import WellDefinedMathlib.Mathlib.Algebra.Ring.CharZero
+public import WellDefinedMathlib.Mathlib.Data.EReal.Operations
+public import WellDefinedMathlib.Mathlib.GroupTheory.Subgroup.Center
+public import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
+public import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
+public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Real.Sqrt`
@@ -19,6 +22,8 @@ Mirror of `Mathlib.Analysis.Real.Sqrt` (see `scripts/mirror.py`). The imports an
 lines (a checklist of the declarations of `Mathlib.Analysis.Real.Sqrt`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

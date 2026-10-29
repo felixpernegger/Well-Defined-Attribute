@@ -1,16 +1,19 @@
-import Mathlib.Dynamics.Newton
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Div
-import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
-import WellDefinedMathlib.Mathlib.Data.Set.Card
-import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
-import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
+module
+
+public import Mathlib.Dynamics.Newton
+import all Mathlib.Dynamics.Newton
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Div
+public import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
+public import WellDefinedMathlib.Mathlib.Data.Set.Card
+public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
+public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
+public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
+public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 
 /-!
 # Well-definedness tags for `Mathlib.Dynamics.Newton`
@@ -19,6 +22,8 @@ Mirror of `Mathlib.Dynamics.Newton` (see `scripts/mirror.py`). The imports and t
 (a checklist of the declarations of `Mathlib.Dynamics.Newton`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

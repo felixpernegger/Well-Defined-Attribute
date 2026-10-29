@@ -1,8 +1,11 @@
-import FormalConjecturesForMathlib.NumberTheory.WieferichPrime
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+module
+
+public import FormalConjecturesForMathlib.NumberTheory.WieferichPrime
+import all FormalConjecturesForMathlib.NumberTheory.WieferichPrime
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
+public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
+public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.NumberTheory.WieferichPrime`
@@ -12,6 +15,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.NumberTheory.WieferichPrime`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

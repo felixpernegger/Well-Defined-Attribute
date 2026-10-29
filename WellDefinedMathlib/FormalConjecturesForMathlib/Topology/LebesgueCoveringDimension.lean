@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Set.Card
+module
+
+public import FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension
+import all FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Set.Card
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension`
@@ -10,6 +13,8 @@ Mirror of `FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension` (see
 `FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

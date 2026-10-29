@@ -1,11 +1,14 @@
-import Mathlib.Data.Nat.Fib.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
-import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
-import WellDefinedMathlib.Mathlib.Data.PNat.Basic
-import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
+module
+
+public import Mathlib.Data.Nat.Fib.Basic
+import all Mathlib.Data.Nat.Fib.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+public import WellDefinedMathlib.Mathlib.Data.PNat.Basic
+public import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Fib.Basic`
@@ -14,6 +17,8 @@ Mirror of `Mathlib.Data.Nat.Fib.Basic` (see `scripts/mirror.py`). The imports an
 lines (a checklist of the declarations of `Mathlib.Data.Nat.Fib.Basic`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

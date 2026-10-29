@@ -1,6 +1,9 @@
-import Mathlib.Data.Finset.Card
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Image
+module
+
+public import Mathlib.Data.Finset.Card
+import all Mathlib.Data.Finset.Card
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Finset.Image
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Card`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Data.Finset.Card` (see `scripts/mirror.py`). The imports and 
 (a checklist of the declarations of `Mathlib.Data.Finset.Card`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

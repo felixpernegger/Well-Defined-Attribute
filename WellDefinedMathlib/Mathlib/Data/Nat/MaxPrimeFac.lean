@@ -1,9 +1,12 @@
-import Mathlib.Data.Nat.MaxPrimeFac
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Max
-import WellDefinedMathlib.Mathlib.Data.Nat.PrimeFin
-import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
-import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
+module
+
+public import Mathlib.Data.Nat.MaxPrimeFac
+import all Mathlib.Data.Nat.MaxPrimeFac
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Finset.Max
+public import WellDefinedMathlib.Mathlib.Data.Nat.PrimeFin
+public import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.MaxPrimeFac`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.Data.Nat.MaxPrimeFac` (see `scripts/mirror.py`). The imports 
 lines (a checklist of the declarations of `Mathlib.Data.Nat.MaxPrimeFac`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

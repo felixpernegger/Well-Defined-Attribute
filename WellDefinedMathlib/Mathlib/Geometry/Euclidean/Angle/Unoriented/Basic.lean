@@ -1,12 +1,15 @@
-import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
-import WellDefinedMathlib.Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+module
+
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+import all Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
+public import WellDefinedMathlib.Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
 /-!
 # Well-definedness tags for `Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic`
@@ -16,6 +19,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

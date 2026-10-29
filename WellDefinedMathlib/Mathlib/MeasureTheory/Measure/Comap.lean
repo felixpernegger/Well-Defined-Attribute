@@ -1,6 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Comap
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Map
+module
+
+public import Mathlib.MeasureTheory.Measure.Comap
+import all Mathlib.MeasureTheory.Measure.Comap
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Map
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.Comap`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.MeasureTheory.Measure.Comap` (see `scripts/mirror.py`). The i
 `--|` lines (a checklist of the declarations of `Mathlib.MeasureTheory.Measure.Comap`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,6 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Prod
+module
+
+public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
+import all Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Prod
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue`
@@ -10,6 +13,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

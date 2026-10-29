@@ -1,6 +1,9 @@
-import Mathlib.Data.Nat.Find
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Set.Defs
+module
+
+public import Mathlib.Data.Nat.Find
+import all Mathlib.Data.Nat.Find
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Set.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Find`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Data.Nat.Find` (see `scripts/mirror.py`). The imports and the
 checklist of the declarations of `Mathlib.Data.Nat.Find`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

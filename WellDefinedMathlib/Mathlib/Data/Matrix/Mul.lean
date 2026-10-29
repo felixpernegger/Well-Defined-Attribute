@@ -1,7 +1,10 @@
-import Mathlib.Data.Matrix.Mul
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Defs
+module
+
+public import Mathlib.Data.Matrix.Mul
+import all Mathlib.Data.Matrix.Mul
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Matrix.Mul`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Data.Matrix.Mul` (see `scripts/mirror.py`). The imports and t
 (a checklist of the declarations of `Mathlib.Data.Matrix.Mul`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

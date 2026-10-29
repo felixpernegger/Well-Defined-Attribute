@@ -1,13 +1,16 @@
-import Mathlib.Algebra.Order.Round
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
-import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
-import WellDefinedMathlib.Mathlib.Data.List.Defs
-import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Factorial.Basic
-import WellDefinedMathlib.Mathlib.Data.PNat.Notation
-import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+module
+
+public import Mathlib.Algebra.Order.Round
+import all Mathlib.Algebra.Order.Round
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
+public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+public import WellDefinedMathlib.Mathlib.Data.List.Defs
+public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+public import WellDefinedMathlib.Mathlib.Data.Nat.Factorial.Basic
+public import WellDefinedMathlib.Mathlib.Data.PNat.Notation
+public import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Order.Round`
@@ -16,6 +19,8 @@ Mirror of `Mathlib.Algebra.Order.Round` (see `scripts/mirror.py`). The imports a
 lines (a checklist of the declarations of `Mathlib.Algebra.Order.Round`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

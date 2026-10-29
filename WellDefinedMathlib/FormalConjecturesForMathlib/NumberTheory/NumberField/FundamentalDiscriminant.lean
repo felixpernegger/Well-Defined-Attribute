@@ -1,11 +1,14 @@
-import FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
-import WellDefinedMathlib.Mathlib.Data.Nat.Bits
-import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
-import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
+module
+
+public import FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant
+import all FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+public import WellDefinedMathlib.Mathlib.Data.Nat.Bits
+public import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
+public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant`
@@ -15,6 +18,8 @@ Mirror of `FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscr
 `FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

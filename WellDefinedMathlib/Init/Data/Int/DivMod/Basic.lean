@@ -1,7 +1,10 @@
-import Init.Data.Int.DivMod.Basic
-import WellDefined
-import WellDefinedMathlib.Init.Data.Int.Basic
-import WellDefinedMathlib.Init.Data.Nat.Div.Basic
+module
+
+public import Init.Data.Int.DivMod.Basic
+import all Init.Data.Int.DivMod.Basic
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Int.Basic
+public import WellDefinedMathlib.Init.Data.Nat.Div.Basic
 
 /-!
 # Well-definedness tags for `Init.Data.Int.DivMod.Basic`
@@ -10,6 +13,8 @@ Mirror of `Init.Data.Int.DivMod.Basic` (see `scripts/mirror.py`). The imports an
 lines (a checklist of the declarations of `Init.Data.Int.DivMod.Basic`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

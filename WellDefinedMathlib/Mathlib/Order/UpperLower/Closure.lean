@@ -1,9 +1,12 @@
-import Mathlib.Order.UpperLower.Closure
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
-import WellDefinedMathlib.Mathlib.Order.SetNotation
-import WellDefinedMathlib.Mathlib.Order.SymmDiff
-import WellDefinedMathlib.Mathlib.Order.TypeTags
+module
+
+public import Mathlib.Order.UpperLower.Closure
+import all Mathlib.Order.UpperLower.Closure
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
+public import WellDefinedMathlib.Mathlib.Order.SetNotation
+public import WellDefinedMathlib.Mathlib.Order.SymmDiff
+public import WellDefinedMathlib.Mathlib.Order.TypeTags
 
 /-!
 # Well-definedness tags for `Mathlib.Order.UpperLower.Closure`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.Order.UpperLower.Closure` (see `scripts/mirror.py`). The impo
 `--|` lines (a checklist of the declarations of `Mathlib.Order.UpperLower.Closure`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

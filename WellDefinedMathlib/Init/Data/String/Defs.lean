@@ -1,6 +1,9 @@
-import Init.Data.String.Defs
-import WellDefined
-import WellDefinedMathlib.Init.Data.Array.Lemmas
+module
+
+public import Init.Data.String.Defs
+import all Init.Data.String.Defs
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Array.Lemmas
 
 /-!
 # Well-definedness tags for `Init.Data.String.Defs`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.String.Defs` (see `scripts/mirror.py`). The imports and the
 checklist of the declarations of `Init.Data.String.Defs`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

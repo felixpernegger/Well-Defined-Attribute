@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex`
@@ -10,6 +13,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex` (s
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex`) are generated; everything else
 is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

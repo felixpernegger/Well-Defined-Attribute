@@ -1,8 +1,11 @@
-import Mathlib.Combinatorics.SimpleGraph.Girth
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.CycleGraph
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Diam
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Girth
+import all Mathlib.Combinatorics.SimpleGraph.Girth
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.CycleGraph
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Diam
+public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Girth`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Combinatorics.SimpleGraph.Girth` (see `scripts/mirror.py`). T
 the `--|` lines (a checklist of the declarations of `Mathlib.Combinatorics.SimpleGraph.Girth`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

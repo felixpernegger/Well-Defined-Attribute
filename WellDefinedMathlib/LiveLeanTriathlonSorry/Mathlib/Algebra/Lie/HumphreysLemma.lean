@@ -1,13 +1,16 @@
-import LiveLeanTriathlonSorry.Mathlib.Algebra.Lie.HumphreysLemma
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
-import WellDefinedMathlib.Mathlib.Algebra.Order.Round
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
-import WellDefinedMathlib.Mathlib.Dynamics.Newton
-import WellDefinedMathlib.Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
-import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Trace
+module
+
+public import LiveLeanTriathlonSorry.Mathlib.Algebra.Lie.HumphreysLemma
+import all LiveLeanTriathlonSorry.Mathlib.Algebra.Lie.HumphreysLemma
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Round
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
+public import WellDefinedMathlib.Mathlib.Dynamics.Newton
+public import WellDefinedMathlib.Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+public import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Trace
 
 /-!
 # Well-definedness tags for `LiveLeanTriathlonSorry.Mathlib.Algebra.Lie.HumphreysLemma`
@@ -17,6 +20,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `LiveLeanTriathlonSorry.Mathlib.Algebra.Lie.HumphreysLemma`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

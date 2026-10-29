@@ -1,16 +1,19 @@
-import Mathlib.RingTheory.KrullDimension.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
-import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
-import WellDefinedMathlib.Mathlib.Data.Set.Card
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
-import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.Jacobson.Radical
-import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
-import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
+module
+
+public import Mathlib.RingTheory.KrullDimension.Basic
+import all Mathlib.RingTheory.KrullDimension.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
+public import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
+public import WellDefinedMathlib.Mathlib.Data.Set.Card
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
+public import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.Jacobson.Radical
+public import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
+public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.KrullDimension.Basic`
@@ -19,6 +22,8 @@ Mirror of `Mathlib.RingTheory.KrullDimension.Basic` (see `scripts/mirror.py`). T
 the `--|` lines (a checklist of the declarations of `Mathlib.RingTheory.KrullDimension.Basic`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

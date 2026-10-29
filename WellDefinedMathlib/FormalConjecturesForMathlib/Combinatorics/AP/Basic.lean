@@ -1,10 +1,13 @@
-import FormalConjecturesForMathlib.Combinatorics.AP.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
-import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
-import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
-import WellDefinedMathlib.Mathlib.Data.Set.Card
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.AP.Basic
+import all FormalConjecturesForMathlib.Combinatorics.AP.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
+public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+public import WellDefinedMathlib.Mathlib.Data.Set.Card
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.AP.Basic`
@@ -14,6 +17,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Combinatorics.AP.Basic`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

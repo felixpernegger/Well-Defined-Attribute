@@ -1,12 +1,15 @@
-import Mathlib.ModelTheory.Algebra.Ring.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
-import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-import WellDefinedMathlib.Mathlib.Data.Nat.Bits
-import WellDefinedMathlib.Mathlib.Data.PNat.Notation
-import WellDefinedMathlib.Mathlib.ModelTheory.Basic
+module
+
+public import Mathlib.ModelTheory.Algebra.Ring.Basic
+import all Mathlib.ModelTheory.Algebra.Ring.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
+public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
+public import WellDefinedMathlib.Mathlib.Data.Nat.Bits
+public import WellDefinedMathlib.Mathlib.Data.PNat.Notation
+public import WellDefinedMathlib.Mathlib.ModelTheory.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.ModelTheory.Algebra.Ring.Basic`
@@ -15,6 +18,8 @@ Mirror of `Mathlib.ModelTheory.Algebra.Ring.Basic` (see `scripts/mirror.py`). Th
 the `--|` lines (a checklist of the declarations of `Mathlib.ModelTheory.Algebra.Ring.Basic`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

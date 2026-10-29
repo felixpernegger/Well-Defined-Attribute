@@ -1,11 +1,14 @@
-import Mathlib.Probability.ProductMeasure
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.VectorMeasure.Operations
-import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.MeasureCompProd
-import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.Prod
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Continuum
+module
+
+public import Mathlib.Probability.ProductMeasure
+import all Mathlib.Probability.ProductMeasure
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.VectorMeasure.Operations
+public import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.MeasureCompProd
+public import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.Prod
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Continuum
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.ProductMeasure`
@@ -14,6 +17,8 @@ Mirror of `Mathlib.Probability.ProductMeasure` (see `scripts/mirror.py`). The im
 `--|` lines (a checklist of the declarations of `Mathlib.Probability.ProductMeasure`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

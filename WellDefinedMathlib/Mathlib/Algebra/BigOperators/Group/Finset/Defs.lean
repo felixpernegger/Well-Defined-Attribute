@@ -1,8 +1,11 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Multiset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Group.Prod
-import WellDefinedMathlib.Mathlib.Data.Fintype.Sets
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import all Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Multiset.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Prod
+public import WellDefinedMathlib.Mathlib.Data.Fintype.Sets
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.BigOperators.Group.Finset.Defs`
@@ -12,6 +15,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Algebra.BigOperators.Group.Finset.Defs`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

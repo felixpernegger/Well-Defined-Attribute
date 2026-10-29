@@ -1,7 +1,10 @@
-import Mathlib.Probability.Distributions.Gaussian.Real
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import WellDefinedMathlib.Mathlib.Probability.Moments.ComplexMGF
+module
+
+public import Mathlib.Probability.Distributions.Gaussian.Real
+import all Mathlib.Probability.Distributions.Gaussian.Real
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import WellDefinedMathlib.Mathlib.Probability.Moments.ComplexMGF
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.Distributions.Gaussian.Real`
@@ -11,6 +14,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Probability.Distributions.Gaussian.Real`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

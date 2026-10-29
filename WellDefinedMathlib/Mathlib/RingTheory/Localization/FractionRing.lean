@@ -1,14 +1,17 @@
-import Mathlib.RingTheory.Localization.FractionRing
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
-import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
-import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
-import WellDefinedMathlib.Mathlib.Data.PNat.Basic
-import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs
-import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
-import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
+module
+
+public import Mathlib.RingTheory.Localization.FractionRing
+import all Mathlib.RingTheory.Localization.FractionRing
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+public import WellDefinedMathlib.Mathlib.Data.PNat.Basic
+public import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs
+public import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
+public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.Localization.FractionRing`
@@ -18,6 +21,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.RingTheory.Localization.FractionRing`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

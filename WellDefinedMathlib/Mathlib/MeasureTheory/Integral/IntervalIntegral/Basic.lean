@@ -1,9 +1,12 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Haar.OfBasis
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import all Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic`
@@ -13,6 +16,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

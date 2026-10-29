@@ -1,9 +1,12 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
-import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
-import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Defs
+import all Mathlib.Topology.OpenPartialHomeomorph.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+public import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
+public import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 
 /-!
 # Well-definedness tags for `Mathlib.Topology.OpenPartialHomeomorph.Defs`
@@ -13,6 +16,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Topology.OpenPartialHomeomorph.Defs`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

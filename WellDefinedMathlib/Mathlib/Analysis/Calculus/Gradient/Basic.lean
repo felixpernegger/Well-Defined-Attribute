@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
-import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+import all Mathlib.Analysis.Calculus.Gradient.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
+public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Calculus.Gradient.Basic`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Analysis.Calculus.Gradient.Basic` (see `scripts/mirror.py`). 
 the `--|` lines (a checklist of the declarations of `Mathlib.Analysis.Calculus.Gradient.Basic`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

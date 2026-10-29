@@ -1,11 +1,14 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
-import WellDefinedMathlib.Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
-import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
+module
+
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
+public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+public import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 
 /-!
 # Well-definedness tags for `Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic`
@@ -15,6 +18,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

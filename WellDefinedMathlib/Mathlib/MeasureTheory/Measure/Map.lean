@@ -1,6 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Map
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Dirac.Def
+module
+
+public import Mathlib.MeasureTheory.Measure.Map
+import all Mathlib.MeasureTheory.Measure.Map
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Dirac.Def
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.Map`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.MeasureTheory.Measure.Map` (see `scripts/mirror.py`). The imp
 `--|` lines (a checklist of the declarations of `Mathlib.MeasureTheory.Measure.Map`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

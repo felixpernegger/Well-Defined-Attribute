@@ -1,6 +1,9 @@
-import Init.Data.List.Control
-import WellDefined
-import WellDefinedMathlib.Init.Data.Array.GetLit
+module
+
+public import Init.Data.List.Control
+import all Init.Data.List.Control
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Array.GetLit
 
 /-!
 # Well-definedness tags for `Init.Data.List.Control`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.List.Control` (see `scripts/mirror.py`). The imports and th
 checklist of the declarations of `Init.Data.List.Control`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

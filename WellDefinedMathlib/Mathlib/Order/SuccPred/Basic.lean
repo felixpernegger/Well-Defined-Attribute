@@ -1,6 +1,9 @@
-import Mathlib.Order.SuccPred.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+module
+
+public import Mathlib.Order.SuccPred.Basic
+import all Mathlib.Order.SuccPred.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Order.SuccPred.Basic`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Order.SuccPred.Basic` (see `scripts/mirror.py`). The imports 
 lines (a checklist of the declarations of `Mathlib.Order.SuccPred.Basic`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

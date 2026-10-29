@@ -1,7 +1,10 @@
-import Mathlib.Algebra.Group.Equiv.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Hom.Defs
-import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
+module
+
+public import Mathlib.Algebra.Group.Equiv.Defs
+import all Mathlib.Algebra.Group.Equiv.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Hom.Defs
+public import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Group.Equiv.Defs`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Algebra.Group.Equiv.Defs` (see `scripts/mirror.py`). The impo
 `--|` lines (a checklist of the declarations of `Mathlib.Algebra.Group.Equiv.Defs`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

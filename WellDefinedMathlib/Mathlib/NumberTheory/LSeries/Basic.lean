@@ -1,11 +1,14 @@
-import Mathlib.NumberTheory.LSeries.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
-import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Continuum
+module
+
+public import Mathlib.NumberTheory.LSeries.Basic
+import all Mathlib.NumberTheory.LSeries.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
+public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Continuum
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.LSeries.Basic`
@@ -14,6 +17,8 @@ Mirror of `Mathlib.NumberTheory.LSeries.Basic` (see `scripts/mirror.py`). The im
 `--|` lines (a checklist of the declarations of `Mathlib.NumberTheory.LSeries.Basic`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

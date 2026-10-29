@@ -1,7 +1,10 @@
-import FormalConjecturesForMathlib.Computability.Complexity
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Defs
+module
+
+public import FormalConjecturesForMathlib.Computability.Complexity
+import all FormalConjecturesForMathlib.Computability.Complexity
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Defs
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Computability.Complexity`
@@ -11,6 +14,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Computability.Complexity`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

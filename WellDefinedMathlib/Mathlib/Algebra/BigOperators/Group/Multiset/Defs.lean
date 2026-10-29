@@ -1,6 +1,9 @@
-import Mathlib.Algebra.BigOperators.Group.Multiset.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Multiset.Filter
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Multiset.Defs
+import all Mathlib.Algebra.BigOperators.Group.Multiset.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Multiset.Filter
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.BigOperators.Group.Multiset.Defs`
@@ -10,6 +13,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Algebra.BigOperators.Group.Multiset.Defs`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

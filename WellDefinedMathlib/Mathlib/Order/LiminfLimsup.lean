@@ -1,9 +1,12 @@
-import Mathlib.Order.LiminfLimsup
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
-import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
-import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
+module
+
+public import Mathlib.Order.LiminfLimsup
+import all Mathlib.Order.LiminfLimsup
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
+public import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
 
 /-!
 # Well-definedness tags for `Mathlib.Order.LiminfLimsup`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.Order.LiminfLimsup` (see `scripts/mirror.py`). The imports an
 lines (a checklist of the declarations of `Mathlib.Order.LiminfLimsup`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,12 +1,15 @@
-import Mathlib.NumberTheory.LSeries.RiemannZeta
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.LineDeriv.Basic
-import WellDefinedMathlib.Mathlib.Analysis.Convolution
-import WellDefinedMathlib.Mathlib.Analysis.Fourier.AddCircle
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import WellDefinedMathlib.Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
-import WellDefinedMathlib.Mathlib.NumberTheory.LSeries.Basic
+module
+
+public import Mathlib.NumberTheory.LSeries.RiemannZeta
+import all Mathlib.NumberTheory.LSeries.RiemannZeta
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import WellDefinedMathlib.Mathlib.Analysis.Convolution
+public import WellDefinedMathlib.Mathlib.Analysis.Fourier.AddCircle
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import WellDefinedMathlib.Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
+public import WellDefinedMathlib.Mathlib.NumberTheory.LSeries.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.LSeries.RiemannZeta`
@@ -15,6 +18,8 @@ Mirror of `Mathlib.NumberTheory.LSeries.RiemannZeta` (see `scripts/mirror.py`). 
 the `--|` lines (a checklist of the declarations of `Mathlib.NumberTheory.LSeries.RiemannZeta`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

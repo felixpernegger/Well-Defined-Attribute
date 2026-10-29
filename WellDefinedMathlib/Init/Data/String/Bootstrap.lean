@@ -1,7 +1,10 @@
-import Init.Data.String.Bootstrap
-import WellDefined
-import WellDefinedMathlib.Init.Data.Char.Basic
-import WellDefinedMathlib.Init.Data.List.Basic
+module
+
+public import Init.Data.String.Bootstrap
+import all Init.Data.String.Bootstrap
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Char.Basic
+public import WellDefinedMathlib.Init.Data.List.Basic
 
 /-!
 # Well-definedness tags for `Init.Data.String.Bootstrap`
@@ -10,6 +13,8 @@ Mirror of `Init.Data.String.Bootstrap` (see `scripts/mirror.py`). The imports an
 lines (a checklist of the declarations of `Init.Data.String.Bootstrap`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

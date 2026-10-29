@@ -1,6 +1,9 @@
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
+module
+
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+import all Mathlib.Algebra.Polynomial.Eval.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Polynomial.Eval.Defs`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Algebra.Polynomial.Eval.Defs` (see `scripts/mirror.py`). The 
 `--|` lines (a checklist of the declarations of `Mathlib.Algebra.Polynomial.Eval.Defs`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

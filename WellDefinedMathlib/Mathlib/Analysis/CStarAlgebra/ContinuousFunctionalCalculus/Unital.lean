@@ -1,18 +1,21 @@
-import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Scalar
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
-import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
-import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
-import WellDefinedMathlib.Mathlib.Data.Finset.Sym
-import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
-import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
-import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
+module
+
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
+import all Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Scalar
+public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
+public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
+public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
+public import WellDefinedMathlib.Mathlib.Data.Finset.Sym
+public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
+public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
+public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
+public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital`
@@ -22,6 +25,8 @@ Mirror of `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital` (s
 `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital`) are generated; everything else
 is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

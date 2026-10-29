@@ -1,7 +1,10 @@
-import Init.Data.List.FinRange
-import WellDefined
-import WellDefinedMathlib.Init.Data.List.Monadic
-import WellDefinedMathlib.Init.Data.List.OfFn
+module
+
+public import Init.Data.List.FinRange
+import all Init.Data.List.FinRange
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.List.Monadic
+public import WellDefinedMathlib.Init.Data.List.OfFn
 
 /-!
 # Well-definedness tags for `Init.Data.List.FinRange`
@@ -10,6 +13,8 @@ Mirror of `Init.Data.List.FinRange` (see `scripts/mirror.py`). The imports and t
 (a checklist of the declarations of `Init.Data.List.FinRange`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

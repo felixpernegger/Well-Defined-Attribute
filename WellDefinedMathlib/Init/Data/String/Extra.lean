@@ -1,7 +1,10 @@
-import Init.Data.String.Extra
-import WellDefined
-import WellDefinedMathlib.Init.Data.String.Length
-import WellDefinedMathlib.Init.Data.String.Search
+module
+
+public import Init.Data.String.Extra
+import all Init.Data.String.Extra
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.String.Length
+public import WellDefinedMathlib.Init.Data.String.Search
 
 /-!
 # Well-definedness tags for `Init.Data.String.Extra`
@@ -10,6 +13,8 @@ Mirror of `Init.Data.String.Extra` (see `scripts/mirror.py`). The imports and th
 checklist of the declarations of `Init.Data.String.Extra`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,7 +1,10 @@
-import Init.Data.List.MinMaxOn
-import WellDefined
-import WellDefinedMathlib.Init.Data.List.Attach
-import WellDefinedMathlib.Init.Data.Order.MinMaxOn
+module
+
+public import Init.Data.List.MinMaxOn
+import all Init.Data.List.MinMaxOn
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.List.Attach
+public import WellDefinedMathlib.Init.Data.Order.MinMaxOn
 
 /-!
 # Well-definedness tags for `Init.Data.List.MinMaxOn`
@@ -10,6 +13,8 @@ Mirror of `Init.Data.List.MinMaxOn` (see `scripts/mirror.py`). The imports and t
 (a checklist of the declarations of `Init.Data.List.MinMaxOn`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

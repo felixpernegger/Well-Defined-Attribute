@@ -1,9 +1,12 @@
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Mathlib.MeasureTheory.Function.AEEqFun
-import WellDefinedMathlib.Mathlib.MeasureTheory.Function.LpSeminorm.Defs
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+import all Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.AEEqFun
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.LpSeminorm.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Function.LpSpace.Basic`
@@ -13,6 +16,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.Function.LpSpace.Basic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

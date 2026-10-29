@@ -1,13 +1,16 @@
-import Mathlib.RingTheory.Ideal.Span
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
-import WellDefinedMathlib.Mathlib.Algebra.Module.Submodule.Map
-import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
-import WellDefinedMathlib.Mathlib.Data.PNat.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs
-import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
-import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
+module
+
+public import Mathlib.RingTheory.Ideal.Span
+import all Mathlib.RingTheory.Ideal.Span
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+public import WellDefinedMathlib.Mathlib.Algebra.Module.Submodule.Map
+public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+public import WellDefinedMathlib.Mathlib.Data.PNat.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs
+public import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
+public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.Ideal.Span`
@@ -16,6 +19,8 @@ Mirror of `Mathlib.RingTheory.Ideal.Span` (see `scripts/mirror.py`). The imports
 lines (a checklist of the declarations of `Mathlib.RingTheory.Ideal.Span`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

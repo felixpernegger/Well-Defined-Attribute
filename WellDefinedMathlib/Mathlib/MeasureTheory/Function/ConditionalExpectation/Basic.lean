@@ -1,6 +1,9 @@
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1
+module
+
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+import all Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic` (see
 `Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

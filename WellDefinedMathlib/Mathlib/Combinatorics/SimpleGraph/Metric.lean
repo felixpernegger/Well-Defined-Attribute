@@ -1,8 +1,11 @@
-import Mathlib.Combinatorics.SimpleGraph.Metric
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
-import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+import all Mathlib.Combinatorics.SimpleGraph.Metric
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
+public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Metric`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Combinatorics.SimpleGraph.Metric` (see `scripts/mirror.py`). 
 the `--|` lines (a checklist of the declarations of `Mathlib.Combinatorics.SimpleGraph.Metric`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

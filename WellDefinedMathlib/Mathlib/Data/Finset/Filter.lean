@@ -1,6 +1,9 @@
-import Mathlib.Data.Finset.Filter
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Multiset.Filter
+module
+
+public import Mathlib.Data.Finset.Filter
+import all Mathlib.Data.Finset.Filter
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Multiset.Filter
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Filter`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Data.Finset.Filter` (see `scripts/mirror.py`). The imports an
 lines (a checklist of the declarations of `Mathlib.Data.Finset.Filter`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

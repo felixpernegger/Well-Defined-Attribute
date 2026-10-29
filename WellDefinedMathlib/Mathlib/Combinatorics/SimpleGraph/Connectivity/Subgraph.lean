@@ -1,7 +1,10 @@
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+import all Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph`
@@ -11,6 +14,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

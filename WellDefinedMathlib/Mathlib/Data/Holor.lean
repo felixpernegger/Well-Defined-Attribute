@@ -1,9 +1,12 @@
-import Mathlib.Data.Holor
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-import WellDefinedMathlib.Mathlib.Data.Nat.Find
+module
+
+public import Mathlib.Data.Holor
+import all Mathlib.Data.Holor
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
+public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
+public import WellDefinedMathlib.Mathlib.Data.Nat.Find
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Holor`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.Data.Holor` (see `scripts/mirror.py`). The imports and the `-
 checklist of the declarations of `Mathlib.Data.Holor`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

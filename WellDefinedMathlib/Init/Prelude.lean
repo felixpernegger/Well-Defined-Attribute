@@ -1,5 +1,8 @@
-import Init.Prelude
-import WellDefined
+module
+
+public import Init.Prelude
+import all Init.Prelude
+public import WellDefined
 
 /-!
 # Well-definedness tags for `Init.Prelude`
@@ -8,6 +11,8 @@ Mirror of `Init.Prelude` (see `scripts/mirror.py`). The imports and the `--|` li
 of the declarations of `Init.Prelude`) are generated; everything else is edited by hand. A tag goes
 below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

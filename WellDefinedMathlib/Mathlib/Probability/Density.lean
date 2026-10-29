@@ -1,11 +1,14 @@
-import Mathlib.Probability.Density
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Haar.OfBasis
-import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.MeasureCompProd
-import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.Prod
+module
+
+public import Mathlib.Probability.Density
+import all Mathlib.Probability.Density
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Haar.OfBasis
+public import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.MeasureCompProd
+public import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.Prod
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.Density`
@@ -14,6 +17,8 @@ Mirror of `Mathlib.Probability.Density` (see `scripts/mirror.py`). The imports a
 lines (a checklist of the declarations of `Mathlib.Probability.Density`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,9 +1,12 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
-import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
-import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
+public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence`
@@ -13,6 +16,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence` (
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence`) are generated; everything else
 is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

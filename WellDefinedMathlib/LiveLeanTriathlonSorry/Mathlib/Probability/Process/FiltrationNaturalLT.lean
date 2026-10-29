@@ -1,8 +1,11 @@
-import LiveLeanTriathlonSorry.Mathlib.Probability.Process.FiltrationNaturalLT
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
-import WellDefinedMathlib.Mathlib.MeasureTheory.VectorMeasure.Operations
+module
+
+public import LiveLeanTriathlonSorry.Mathlib.Probability.Process.FiltrationNaturalLT
+import all LiveLeanTriathlonSorry.Mathlib.Probability.Process.FiltrationNaturalLT
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
+public import WellDefinedMathlib.Mathlib.MeasureTheory.VectorMeasure.Operations
 
 /-!
 # Well-definedness tags for `LiveLeanTriathlonSorry.Mathlib.Probability.Process.FiltrationNaturalLT`
@@ -12,6 +15,8 @@ Mirror of `LiveLeanTriathlonSorry.Mathlib.Probability.Process.FiltrationNaturalL
 `LiveLeanTriathlonSorry.Mathlib.Probability.Process.FiltrationNaturalLT`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

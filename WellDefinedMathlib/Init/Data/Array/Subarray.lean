@@ -1,6 +1,9 @@
-import Init.Data.Array.Subarray
-import WellDefined
-import WellDefinedMathlib.Init.Data.Array.GetLit
+module
+
+public import Init.Data.Array.Subarray
+import all Init.Data.Array.Subarray
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Array.GetLit
 
 /-!
 # Well-definedness tags for `Init.Data.Array.Subarray`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.Array.Subarray` (see `scripts/mirror.py`). The imports and 
 (a checklist of the declarations of `Init.Data.Array.Subarray`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

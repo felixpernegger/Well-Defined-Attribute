@@ -1,6 +1,9 @@
-import Mathlib.SetTheory.Cardinal.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
+module
+
+public import Mathlib.SetTheory.Cardinal.Defs
+import all Mathlib.SetTheory.Cardinal.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.SetTheory.Cardinal.Defs`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.SetTheory.Cardinal.Defs` (see `scripts/mirror.py`). The impor
 lines (a checklist of the declarations of `Mathlib.SetTheory.Cardinal.Defs`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

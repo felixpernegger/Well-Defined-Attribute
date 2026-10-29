@@ -1,8 +1,11 @@
-import Mathlib.NumberTheory.LSeries.DirichletContinuation
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.NumberTheory.GaussSum
-import WellDefinedMathlib.Mathlib.NumberTheory.LSeries.RiemannZeta
-import WellDefinedMathlib.Mathlib.NumberTheory.PrimeCounting
+module
+
+public import Mathlib.NumberTheory.LSeries.DirichletContinuation
+import all Mathlib.NumberTheory.LSeries.DirichletContinuation
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.NumberTheory.GaussSum
+public import WellDefinedMathlib.Mathlib.NumberTheory.LSeries.RiemannZeta
+public import WellDefinedMathlib.Mathlib.NumberTheory.PrimeCounting
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.LSeries.DirichletContinuation`
@@ -12,6 +15,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.NumberTheory.LSeries.DirichletContinuation`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

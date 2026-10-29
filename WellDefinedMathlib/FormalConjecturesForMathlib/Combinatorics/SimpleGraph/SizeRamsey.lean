@@ -1,7 +1,10 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SizeRamsey
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
-import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SizeRamsey
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SizeRamsey
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
+public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SizeRamsey`
@@ -11,6 +14,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SizeRamsey` (se
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SizeRamsey`) are generated; everything else
 is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,15 +1,18 @@
-import FormalConjecturesForMathlib.NumberTheory.CoveringSystem
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Scalar
-import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership
-import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
-import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
-import WellDefinedMathlib.Mathlib.GroupTheory.Subgroup.Center
-import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+module
+
+public import FormalConjecturesForMathlib.NumberTheory.CoveringSystem
+import all FormalConjecturesForMathlib.NumberTheory.CoveringSystem
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Scalar
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership
+public import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
+public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
+public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+public import WellDefinedMathlib.Mathlib.GroupTheory.Subgroup.Center
+public import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.NumberTheory.CoveringSystem`
@@ -19,6 +22,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.NumberTheory.CoveringSystem`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

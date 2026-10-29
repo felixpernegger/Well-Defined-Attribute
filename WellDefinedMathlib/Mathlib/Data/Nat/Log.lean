@@ -1,8 +1,11 @@
-import Mathlib.Data.Nat.Log
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Set.Operations
-import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
-import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
+module
+
+public import Mathlib.Data.Nat.Log
+import all Mathlib.Data.Nat.Log
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Set.Operations
+public import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
+public import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Log`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Data.Nat.Log` (see `scripts/mirror.py`). The imports and the 
 checklist of the declarations of `Mathlib.Data.Nat.Log`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,6 +1,9 @@
-import Mathlib.GroupTheory.Subgroup.Center
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Ker
+module
+
+public import Mathlib.GroupTheory.Subgroup.Center
+import all Mathlib.GroupTheory.Subgroup.Center
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Ker
 
 /-!
 # Well-definedness tags for `Mathlib.GroupTheory.Subgroup.Center`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.GroupTheory.Subgroup.Center` (see `scripts/mirror.py`). The i
 `--|` lines (a checklist of the declarations of `Mathlib.GroupTheory.Subgroup.Center`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

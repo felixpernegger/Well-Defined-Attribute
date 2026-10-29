@@ -1,6 +1,9 @@
-import Init.Data.Cast
-import WellDefined
-import WellDefinedMathlib.Init.Prelude
+module
+
+public import Init.Data.Cast
+import all Init.Data.Cast
+public import WellDefined
+public import WellDefinedMathlib.Init.Prelude
 
 /-!
 # Well-definedness tags for `Init.Data.Cast`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.Cast` (see `scripts/mirror.py`). The imports and the `--|` 
 checklist of the declarations of `Init.Data.Cast`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,6 +1,9 @@
-import Init.Core
-import WellDefined
-import WellDefinedMathlib.Init.Prelude
+module
+
+public import Init.Core
+import all Init.Core
+public import WellDefined
+public import WellDefinedMathlib.Init.Prelude
 
 /-!
 # Well-definedness tags for `Init.Core`
@@ -9,6 +12,8 @@ Mirror of `Init.Core` (see `scripts/mirror.py`). The imports and the `--|` lines
 the declarations of `Init.Core`) are generated; everything else is edited by hand. A tag goes below
 the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

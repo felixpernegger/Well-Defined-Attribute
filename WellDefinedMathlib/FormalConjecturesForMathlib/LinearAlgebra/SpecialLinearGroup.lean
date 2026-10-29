@@ -1,11 +1,14 @@
-import FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
-import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
-import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Totient
-import WellDefinedMathlib.Mathlib.GroupTheory.Exponent
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup
+import all FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
+public import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
+public import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
+public import WellDefinedMathlib.Mathlib.Data.Nat.Totient
+public import WellDefinedMathlib.Mathlib.GroupTheory.Exponent
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup`
@@ -15,6 +18,8 @@ Mirror of `FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup` (see
 `FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

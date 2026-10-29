@@ -1,6 +1,9 @@
-import Init.Data.Nat.ToString
-import WellDefined
-import WellDefinedMathlib.Init.Data.String.Length
+module
+
+public import Init.Data.Nat.ToString
+import all Init.Data.Nat.ToString
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.String.Length
 
 /-!
 # Well-definedness tags for `Init.Data.Nat.ToString`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.Nat.ToString` (see `scripts/mirror.py`). The imports and th
 checklist of the declarations of `Init.Data.Nat.ToString`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

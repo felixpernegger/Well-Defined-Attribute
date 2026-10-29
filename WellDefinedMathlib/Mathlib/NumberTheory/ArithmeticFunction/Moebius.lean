@@ -1,6 +1,9 @@
-import Mathlib.NumberTheory.ArithmeticFunction.Moebius
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.NumberTheory.ArithmeticFunction.Misc
+module
+
+public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+import all Mathlib.NumberTheory.ArithmeticFunction.Moebius
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.NumberTheory.ArithmeticFunction.Misc
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.ArithmeticFunction.Moebius`
@@ -10,6 +13,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.NumberTheory.ArithmeticFunction.Moebius`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

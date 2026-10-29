@@ -1,8 +1,11 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
-import WellDefinedMathlib.Mathlib.Geometry.Manifold.IsManifold.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+import all Mathlib.Geometry.Manifold.MFDeriv.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
+public import WellDefinedMathlib.Mathlib.Geometry.Manifold.IsManifold.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
 
 /-!
 # Well-definedness tags for `Mathlib.Geometry.Manifold.MFDeriv.Defs`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Geometry.Manifold.MFDeriv.Defs` (see `scripts/mirror.py`). Th
 the `--|` lines (a checklist of the declarations of `Mathlib.Geometry.Manifold.MFDeriv.Defs`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

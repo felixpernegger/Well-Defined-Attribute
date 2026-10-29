@@ -1,10 +1,13 @@
-import Mathlib.MeasureTheory.Measure.Prod
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Count
-import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
-import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
+module
+
+public import Mathlib.MeasureTheory.Measure.Prod
+import all Mathlib.MeasureTheory.Measure.Prod
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Count
+public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
+public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.Prod`
@@ -13,6 +16,8 @@ Mirror of `Mathlib.MeasureTheory.Measure.Prod` (see `scripts/mirror.py`). The im
 `--|` lines (a checklist of the declarations of `Mathlib.MeasureTheory.Measure.Prod`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,6 +1,9 @@
-import Init.Data.Array.Set
-import WellDefined
-import WellDefinedMathlib.Init.Prelude
+module
+
+public import Init.Data.Array.Set
+import all Init.Data.Array.Set
+public import WellDefined
+public import WellDefinedMathlib.Init.Prelude
 
 /-!
 # Well-definedness tags for `Init.Data.Array.Set`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.Array.Set` (see `scripts/mirror.py`). The imports and the `
 checklist of the declarations of `Init.Data.Array.Set`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

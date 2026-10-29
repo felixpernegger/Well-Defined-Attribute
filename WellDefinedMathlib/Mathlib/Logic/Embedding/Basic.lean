@@ -1,7 +1,10 @@
-import Mathlib.Logic.Embedding.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
-import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
+module
+
+public import Mathlib.Logic.Embedding.Basic
+import all Mathlib.Logic.Embedding.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
+public import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
 
 /-!
 # Well-definedness tags for `Mathlib.Logic.Embedding.Basic`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Logic.Embedding.Basic` (see `scripts/mirror.py`). The imports
 lines (a checklist of the declarations of `Mathlib.Logic.Embedding.Basic`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

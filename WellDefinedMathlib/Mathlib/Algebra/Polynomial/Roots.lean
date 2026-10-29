@@ -1,10 +1,13 @@
-import Mathlib.Algebra.Polynomial.Roots
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Div
-import WellDefinedMathlib.Mathlib.Data.Set.Card
-import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
-import WellDefinedMathlib.Mathlib.RingTheory.Localization.FractionRing
+module
+
+public import Mathlib.Algebra.Polynomial.Roots
+import all Mathlib.Algebra.Polynomial.Roots
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Div
+public import WellDefinedMathlib.Mathlib.Data.Set.Card
+public import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
+public import WellDefinedMathlib.Mathlib.RingTheory.Localization.FractionRing
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Polynomial.Roots`
@@ -13,6 +16,8 @@ Mirror of `Mathlib.Algebra.Polynomial.Roots` (see `scripts/mirror.py`). The impo
 `--|` lines (a checklist of the declarations of `Mathlib.Algebra.Polynomial.Roots`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

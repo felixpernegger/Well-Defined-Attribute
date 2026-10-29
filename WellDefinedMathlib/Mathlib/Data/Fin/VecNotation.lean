@@ -1,8 +1,11 @@
-import Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Nat.Find
-import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
-import WellDefinedMathlib.Mathlib.Order.SymmDiff
+module
+
+public import Mathlib.Data.Fin.VecNotation
+import all Mathlib.Data.Fin.VecNotation
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Nat.Find
+public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
+public import WellDefinedMathlib.Mathlib.Order.SymmDiff
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Fin.VecNotation`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Data.Fin.VecNotation` (see `scripts/mirror.py`). The imports 
 lines (a checklist of the declarations of `Mathlib.Data.Fin.VecNotation`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

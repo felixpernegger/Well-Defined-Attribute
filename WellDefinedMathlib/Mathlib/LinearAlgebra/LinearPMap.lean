@@ -1,11 +1,14 @@
-import Mathlib.LinearAlgebra.LinearPMap
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
-import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs
-import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
-import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
+module
+
+public import Mathlib.LinearAlgebra.LinearPMap
+import all Mathlib.LinearAlgebra.LinearPMap
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs
+public import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
+public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.LinearPMap`
@@ -14,6 +17,8 @@ Mirror of `Mathlib.LinearAlgebra.LinearPMap` (see `scripts/mirror.py`). The impo
 `--|` lines (a checklist of the declarations of `Mathlib.LinearAlgebra.LinearPMap`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

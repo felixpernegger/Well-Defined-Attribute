@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.GroupTheory.Torsion
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
+module
+
+public import FormalConjecturesForMathlib.GroupTheory.Torsion
+import all FormalConjecturesForMathlib.GroupTheory.Torsion
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.GroupTheory.Torsion`
@@ -10,6 +13,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.GroupTheory.Torsion`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

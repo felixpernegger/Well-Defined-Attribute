@@ -1,10 +1,13 @@
-import Mathlib.NumberTheory.NumberField.DirichletDensity
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
-import WellDefinedMathlib.Mathlib.FieldTheory.Galois.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.KrullDimension.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.Trace.Defs
+module
+
+public import Mathlib.NumberTheory.NumberField.DirichletDensity
+import all Mathlib.NumberTheory.NumberField.DirichletDensity
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import WellDefinedMathlib.Mathlib.FieldTheory.Galois.Basic
+public import WellDefinedMathlib.Mathlib.RingTheory.KrullDimension.Basic
+public import WellDefinedMathlib.Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.Trace.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.NumberField.DirichletDensity`
@@ -14,6 +17,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.NumberTheory.NumberField.DirichletDensity`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

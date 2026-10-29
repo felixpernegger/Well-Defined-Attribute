@@ -1,13 +1,16 @@
-import Mathlib.Order.Filter.ENNReal
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
-import WellDefinedMathlib.Mathlib.Data.EReal.Basic
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
-import WellDefinedMathlib.Mathlib.Order.LiminfLimsup
-import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
-import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
-import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
+module
+
+public import Mathlib.Order.Filter.ENNReal
+import all Mathlib.Order.Filter.ENNReal
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
+public import WellDefinedMathlib.Mathlib.Data.EReal.Basic
+public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
+public import WellDefinedMathlib.Mathlib.Order.LiminfLimsup
+public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
+public import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
+public import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 
 /-!
 # Well-definedness tags for `Mathlib.Order.Filter.ENNReal`
@@ -16,6 +19,8 @@ Mirror of `Mathlib.Order.Filter.ENNReal` (see `scripts/mirror.py`). The imports 
 lines (a checklist of the declarations of `Mathlib.Order.Filter.ENNReal`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

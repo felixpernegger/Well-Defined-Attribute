@@ -1,7 +1,10 @@
-import Init.GetElem
-import WellDefined
-import WellDefinedMathlib.Init.Data.Option.Basic
-import WellDefinedMathlib.Init.Util
+module
+
+public import Init.GetElem
+import all Init.GetElem
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Option.Basic
+public import WellDefinedMathlib.Init.Util
 
 /-!
 # Well-definedness tags for `Init.GetElem`
@@ -10,6 +13,8 @@ Mirror of `Init.GetElem` (see `scripts/mirror.py`). The imports and the `--|` li
 of the declarations of `Init.GetElem`) are generated; everything else is edited by hand. A tag goes
 below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

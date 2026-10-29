@@ -1,9 +1,12 @@
-import Mathlib.Data.Finset.Image
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Attach
-import WellDefinedMathlib.Mathlib.Data.Finset.Erase
-import WellDefinedMathlib.Mathlib.Data.Finset.Range
-import WellDefinedMathlib.Mathlib.Data.Fintype.Defs
+module
+
+public import Mathlib.Data.Finset.Image
+import all Mathlib.Data.Finset.Image
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Finset.Attach
+public import WellDefinedMathlib.Mathlib.Data.Finset.Erase
+public import WellDefinedMathlib.Mathlib.Data.Finset.Range
+public import WellDefinedMathlib.Mathlib.Data.Fintype.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Image`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.Data.Finset.Image` (see `scripts/mirror.py`). The imports and
 (a checklist of the declarations of `Mathlib.Data.Finset.Image`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

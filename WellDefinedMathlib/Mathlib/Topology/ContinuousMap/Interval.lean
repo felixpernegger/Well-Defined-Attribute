@@ -1,11 +1,14 @@
-import Mathlib.Topology.ContinuousMap.Interval
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
-import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
-import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
-import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
-import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
+module
+
+public import Mathlib.Topology.ContinuousMap.Interval
+import all Mathlib.Topology.ContinuousMap.Interval
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+public import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
+public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
+public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
+public import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
+public import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 
 /-!
 # Well-definedness tags for `Mathlib.Topology.ContinuousMap.Interval`
@@ -14,6 +17,8 @@ Mirror of `Mathlib.Topology.ContinuousMap.Interval` (see `scripts/mirror.py`). T
 the `--|` lines (a checklist of the declarations of `Mathlib.Topology.ContinuousMap.Interval`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

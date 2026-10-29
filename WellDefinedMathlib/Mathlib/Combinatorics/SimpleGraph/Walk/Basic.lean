@@ -1,7 +1,10 @@
-import Mathlib.Combinatorics.SimpleGraph.Walk.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Basic
-import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Walk.Basic
+import all Mathlib.Combinatorics.SimpleGraph.Walk.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Basic
+public import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Walk.Basic`
@@ -11,6 +14,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Combinatorics.SimpleGraph.Walk.Basic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

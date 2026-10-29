@@ -1,8 +1,11 @@
-import FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
-import WellDefinedMathlib.Mathlib.Data.Nat.Log
-import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Family
+module
+
+public import FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph
+import all FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
+public import WellDefinedMathlib.Mathlib.Data.Nat.Log
+public import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Family
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph`
@@ -12,6 +15,8 @@ Mirror of `FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph` (see
 `FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

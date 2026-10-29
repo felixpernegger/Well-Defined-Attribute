@@ -1,12 +1,15 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Metric
-import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
-import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity
+public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Metric
+public import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
+public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
+public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance`
@@ -16,6 +19,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance`
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,6 +1,9 @@
-import Mathlib.Order.Interval.Multiset
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
+module
+
+public import Mathlib.Order.Interval.Multiset
+import all Mathlib.Order.Interval.Multiset
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Order.Interval.Multiset`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Order.Interval.Multiset` (see `scripts/mirror.py`). The impor
 lines (a checklist of the declarations of `Mathlib.Order.Interval.Multiset`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

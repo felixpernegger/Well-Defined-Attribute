@@ -1,13 +1,16 @@
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Complex.Log
-import WellDefinedMathlib.Mathlib.CategoryTheory.ConcreteCategory.Forget
-import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Products
-import WellDefinedMathlib.Mathlib.FieldTheory.Galois.Basic
-import WellDefinedMathlib.Mathlib.NumberTheory.ArithmeticFunction.Moebius
-import WellDefinedMathlib.Mathlib.RingTheory.KrullDimension.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.Trace.Defs
+module
+
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
+import all Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import WellDefinedMathlib.Mathlib.CategoryTheory.ConcreteCategory.Forget
+public import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Products
+public import WellDefinedMathlib.Mathlib.FieldTheory.Galois.Basic
+public import WellDefinedMathlib.Mathlib.NumberTheory.ArithmeticFunction.Moebius
+public import WellDefinedMathlib.Mathlib.RingTheory.KrullDimension.Basic
+public import WellDefinedMathlib.Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.Trace.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.Polynomial.Cyclotomic.Basic`
@@ -17,6 +20,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.RingTheory.Polynomial.Cyclotomic.Basic`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

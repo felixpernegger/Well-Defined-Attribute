@@ -1,9 +1,12 @@
-import Mathlib.Data.List.Intervals
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.List.Defs
-import WellDefinedMathlib.Mathlib.Data.Set.Operations
-import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
-import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
+module
+
+public import Mathlib.Data.List.Intervals
+import all Mathlib.Data.List.Intervals
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.List.Defs
+public import WellDefinedMathlib.Mathlib.Data.Set.Operations
+public import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
+public import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
 
 /-!
 # Well-definedness tags for `Mathlib.Data.List.Intervals`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.Data.List.Intervals` (see `scripts/mirror.py`). The imports a
 lines (a checklist of the declarations of `Mathlib.Data.List.Intervals`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,7 +1,10 @@
-import Mathlib.NumberTheory.NumberField.Discriminant.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.RingTheory.Discriminant
-import WellDefinedMathlib.Mathlib.RingTheory.KrullDimension.Basic
+module
+
+public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+import all Mathlib.NumberTheory.NumberField.Discriminant.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.RingTheory.Discriminant
+public import WellDefinedMathlib.Mathlib.RingTheory.KrullDimension.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.NumberField.Discriminant.Defs`
@@ -11,6 +14,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.NumberTheory.NumberField.Discriminant.Defs`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

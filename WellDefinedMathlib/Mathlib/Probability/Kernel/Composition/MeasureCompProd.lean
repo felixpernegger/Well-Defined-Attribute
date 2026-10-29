@@ -1,7 +1,10 @@
-import Mathlib.Probability.Kernel.Composition.MeasureCompProd
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
-import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.CompProd
+module
+
+public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
+import all Mathlib.Probability.Kernel.Composition.MeasureCompProd
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
+public import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.CompProd
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.Kernel.Composition.MeasureCompProd`
@@ -11,6 +14,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Probability.Kernel.Composition.MeasureCompProd`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

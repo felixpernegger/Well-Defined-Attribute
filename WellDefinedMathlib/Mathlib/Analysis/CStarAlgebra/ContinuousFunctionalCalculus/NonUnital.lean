@@ -1,6 +1,9 @@
-import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
+module
+
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital
+import all Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital`
 `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

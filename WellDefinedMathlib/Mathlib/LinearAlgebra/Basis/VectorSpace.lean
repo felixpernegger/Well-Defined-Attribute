@@ -1,10 +1,13 @@
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
-import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-import WellDefinedMathlib.Mathlib.LinearAlgebra.LinearPMap
+module
+
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+import all Mathlib.LinearAlgebra.Basis.VectorSpace
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
+public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+public import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
+public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.LinearPMap
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Basis.VectorSpace`
@@ -13,6 +16,8 @@ Mirror of `Mathlib.LinearAlgebra.Basis.VectorSpace` (see `scripts/mirror.py`). T
 the `--|` lines (a checklist of the declarations of `Mathlib.LinearAlgebra.Basis.VectorSpace`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

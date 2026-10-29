@@ -1,7 +1,10 @@
-import Mathlib.Algebra.Group.Hom.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Basic.IsEmpty.Defs
-import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
+module
+
+public import Mathlib.Algebra.Group.Hom.Defs
+import all Mathlib.Algebra.Group.Hom.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Basic.IsEmpty.Defs
+public import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Group.Hom.Defs`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Algebra.Group.Hom.Defs` (see `scripts/mirror.py`). The import
 lines (a checklist of the declarations of `Mathlib.Algebra.Group.Hom.Defs`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

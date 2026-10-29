@@ -1,9 +1,12 @@
-import Mathlib.GroupTheory.OrderOfElement
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
-import WellDefinedMathlib.Mathlib.Data.PNat.Basic
-import WellDefinedMathlib.Mathlib.GroupTheory.Index
-import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
+module
+
+public import Mathlib.GroupTheory.OrderOfElement
+import all Mathlib.GroupTheory.OrderOfElement
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
+public import WellDefinedMathlib.Mathlib.Data.PNat.Basic
+public import WellDefinedMathlib.Mathlib.GroupTheory.Index
+public import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
 
 /-!
 # Well-definedness tags for `Mathlib.GroupTheory.OrderOfElement`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.GroupTheory.OrderOfElement` (see `scripts/mirror.py`). The im
 `--|` lines (a checklist of the declarations of `Mathlib.GroupTheory.OrderOfElement`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

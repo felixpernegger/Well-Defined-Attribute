@@ -1,9 +1,12 @@
-import Mathlib.Data.Nat.Nth
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Sort
-import WellDefinedMathlib.Mathlib.Data.Nat.Count
-import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
-import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
+module
+
+public import Mathlib.Data.Nat.Nth
+import all Mathlib.Data.Nat.Nth
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Finset.Sort
+public import WellDefinedMathlib.Mathlib.Data.Nat.Count
+public import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
+public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Nth`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.Data.Nat.Nth` (see `scripts/mirror.py`). The imports and the 
 checklist of the declarations of `Mathlib.Data.Nat.Nth`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

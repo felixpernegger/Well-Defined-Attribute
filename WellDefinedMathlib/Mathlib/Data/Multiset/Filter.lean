@@ -1,7 +1,10 @@
-import Mathlib.Data.Multiset.Filter
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Multiset.MapFold
-import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
+module
+
+public import Mathlib.Data.Multiset.Filter
+import all Mathlib.Data.Multiset.Filter
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Multiset.MapFold
+public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Multiset.Filter`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Data.Multiset.Filter` (see `scripts/mirror.py`). The imports 
 lines (a checklist of the declarations of `Mathlib.Data.Multiset.Filter`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

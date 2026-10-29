@@ -1,9 +1,12 @@
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
-import WellDefinedMathlib.Mathlib.MeasureTheory.Function.LpSpace.Basic
-import WellDefinedMathlib.Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+module
+
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+import all Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import WellDefinedMathlib.Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Function.L1Space.Integrable`
@@ -13,6 +16,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.Function.L1Space.Integrable`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

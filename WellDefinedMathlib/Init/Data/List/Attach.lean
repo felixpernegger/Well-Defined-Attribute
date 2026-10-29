@@ -1,6 +1,9 @@
-import Init.Data.List.Attach
-import WellDefined
-import WellDefinedMathlib.Init.Data.List.Lemmas
+module
+
+public import Init.Data.List.Attach
+import all Init.Data.List.Attach
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.List.Lemmas
 
 /-!
 # Well-definedness tags for `Init.Data.List.Attach`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.List.Attach` (see `scripts/mirror.py`). The imports and the
 checklist of the declarations of `Init.Data.List.Attach`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

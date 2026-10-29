@@ -1,8 +1,11 @@
-import Init.Data.String.Modify
-import WellDefined
-import WellDefinedMathlib.Init.Data.Fin.Iterate
-import WellDefinedMathlib.Init.Data.Order.Ord
-import WellDefinedMathlib.Init.Data.String.Basic
+module
+
+public import Init.Data.String.Modify
+import all Init.Data.String.Modify
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Fin.Iterate
+public import WellDefinedMathlib.Init.Data.Order.Ord
+public import WellDefinedMathlib.Init.Data.String.Basic
 
 /-!
 # Well-definedness tags for `Init.Data.String.Modify`
@@ -11,6 +14,8 @@ Mirror of `Init.Data.String.Modify` (see `scripts/mirror.py`). The imports and t
 (a checklist of the declarations of `Init.Data.String.Modify`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

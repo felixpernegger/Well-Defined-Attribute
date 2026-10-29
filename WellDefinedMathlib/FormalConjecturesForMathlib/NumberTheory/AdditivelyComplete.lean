@@ -1,10 +1,13 @@
-import FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
-import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
-import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
-import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
+module
+
+public import FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete
+import all FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
+public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
+public import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
+public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete`
@@ -14,6 +17,8 @@ Mirror of `FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete` (see
 `FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

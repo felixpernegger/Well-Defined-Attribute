@@ -1,5 +1,8 @@
-import Mathlib.Order.TypeTags
-import WellDefinedMathlib.Core
+module
+
+public import Mathlib.Order.TypeTags
+import all Mathlib.Order.TypeTags
+public import WellDefinedMathlib.Core
 
 /-!
 # Well-definedness tags for `Mathlib.Order.TypeTags`
@@ -8,6 +11,8 @@ Mirror of `Mathlib.Order.TypeTags` (see `scripts/mirror.py`). The imports and th
 checklist of the declarations of `Mathlib.Order.TypeTags`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

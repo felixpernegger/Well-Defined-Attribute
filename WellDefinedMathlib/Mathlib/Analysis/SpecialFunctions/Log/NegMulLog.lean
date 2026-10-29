@@ -1,9 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.LogDeriv
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+import all Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.LogDeriv
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Log.NegMulLog`
@@ -13,6 +16,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.SpecialFunctions.Log.NegMulLog`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

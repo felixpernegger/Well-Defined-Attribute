@@ -1,9 +1,12 @@
-import Mathlib.Topology.FiberBundle.Trivialization
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
-import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
-import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
-import WellDefinedMathlib.Mathlib.Topology.OpenPartialHomeomorph.Defs
+module
+
+public import Mathlib.Topology.FiberBundle.Trivialization
+import all Mathlib.Topology.FiberBundle.Trivialization
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
+public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
+public import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
+public import WellDefinedMathlib.Mathlib.Topology.OpenPartialHomeomorph.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Topology.FiberBundle.Trivialization`
@@ -13,6 +16,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Topology.FiberBundle.Trivialization`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

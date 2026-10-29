@@ -1,8 +1,11 @@
-import Mathlib.Algebra.Homology.TotalComplex
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Homology.HomologicalComplex
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.Algebra.Homology.TotalComplex
+import all Mathlib.Algebra.Homology.TotalComplex
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Homology.HomologicalComplex
+public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Homology.TotalComplex`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Algebra.Homology.TotalComplex` (see `scripts/mirror.py`). The
 `--|` lines (a checklist of the declarations of `Mathlib.Algebra.Homology.TotalComplex`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

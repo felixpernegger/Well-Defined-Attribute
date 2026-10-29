@@ -1,7 +1,10 @@
-import Mathlib.MeasureTheory.Measure.Restrict
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Comap
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Sum
+module
+
+public import Mathlib.MeasureTheory.Measure.Restrict
+import all Mathlib.MeasureTheory.Measure.Restrict
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Comap
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Sum
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.Restrict`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.MeasureTheory.Measure.Restrict` (see `scripts/mirror.py`). Th
 the `--|` lines (a checklist of the declarations of `Mathlib.MeasureTheory.Measure.Restrict`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

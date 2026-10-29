@@ -1,7 +1,10 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.CycleGraph
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.CycleGraph
+public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree`
@@ -11,6 +14,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedT
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

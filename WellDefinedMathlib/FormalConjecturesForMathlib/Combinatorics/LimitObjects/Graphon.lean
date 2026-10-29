@@ -1,7 +1,10 @@
-import FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Finite
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon
+import all FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Finite
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon`
@@ -11,6 +14,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon` (see
 `FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,10 +1,13 @@
-import Mathlib.Data.Finsupp.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finsupp.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Data.Finset.Preimage
-import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
-import WellDefinedMathlib.Mathlib.Data.PNat.Notation
+module
+
+public import Mathlib.Data.Finsupp.Basic
+import all Mathlib.Data.Finsupp.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finsupp.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Mathlib.Data.Finset.Preimage
+public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+public import WellDefinedMathlib.Mathlib.Data.PNat.Notation
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Finsupp.Basic`
@@ -13,6 +16,8 @@ Mirror of `Mathlib.Data.Finsupp.Basic` (see `scripts/mirror.py`). The imports an
 lines (a checklist of the declarations of `Mathlib.Data.Finsupp.Basic`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

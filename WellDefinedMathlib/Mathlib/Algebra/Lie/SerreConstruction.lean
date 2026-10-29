@@ -1,16 +1,19 @@
-import Mathlib.Algebra.Lie.SerreConstruction
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
-import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
-import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Totient
-import WellDefinedMathlib.Mathlib.GroupTheory.Exponent
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import WellDefinedMathlib.Mathlib.RingTheory.Jacobson.Radical
-import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
+module
+
+public import Mathlib.Algebra.Lie.SerreConstruction
+import all Mathlib.Algebra.Lie.SerreConstruction
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
+public import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
+public import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
+public import WellDefinedMathlib.Mathlib.Data.Nat.Totient
+public import WellDefinedMathlib.Mathlib.GroupTheory.Exponent
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import WellDefinedMathlib.Mathlib.RingTheory.Jacobson.Radical
+public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Lie.SerreConstruction`
@@ -19,6 +22,8 @@ Mirror of `Mathlib.Algebra.Lie.SerreConstruction` (see `scripts/mirror.py`). The
 `--|` lines (a checklist of the declarations of `Mathlib.Algebra.Lie.SerreConstruction`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

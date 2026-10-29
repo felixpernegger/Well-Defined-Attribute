@@ -1,8 +1,11 @@
-import Mathlib.GroupTheory.Perm.Support
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+module
+
+public import Mathlib.GroupTheory.Perm.Support
+import all Mathlib.GroupTheory.Perm.Support
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
+public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
 
 /-!
 # Well-definedness tags for `Mathlib.GroupTheory.Perm.Support`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.GroupTheory.Perm.Support` (see `scripts/mirror.py`). The impo
 `--|` lines (a checklist of the declarations of `Mathlib.GroupTheory.Perm.Support`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

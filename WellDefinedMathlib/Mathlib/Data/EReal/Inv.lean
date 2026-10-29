@@ -1,10 +1,13 @@
-import Mathlib.Data.EReal.Inv
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Data.EReal.Operations
-import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
-import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+module
+
+public import Mathlib.Data.EReal.Inv
+import all Mathlib.Data.EReal.Inv
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Data.EReal.Operations
+public import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
+public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
+public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
 
 /-!
 # Well-definedness tags for `Mathlib.Data.EReal.Inv`
@@ -13,6 +16,8 @@ Mirror of `Mathlib.Data.EReal.Inv` (see `scripts/mirror.py`). The imports and th
 checklist of the declarations of `Mathlib.Data.EReal.Inv`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

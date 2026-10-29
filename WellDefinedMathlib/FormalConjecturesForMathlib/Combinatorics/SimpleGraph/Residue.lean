@@ -1,7 +1,10 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Finite
-import WellDefinedMathlib.Mathlib.Data.Finset.Sort
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Finite
+public import WellDefinedMathlib.Mathlib.Data.Finset.Sort
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue`
@@ -11,6 +14,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue` (see
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

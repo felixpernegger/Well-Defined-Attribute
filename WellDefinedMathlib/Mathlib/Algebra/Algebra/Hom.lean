@@ -1,8 +1,11 @@
-import Mathlib.Algebra.Algebra.Hom
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-import WellDefinedMathlib.Mathlib.Algebra.Module.Submodule.Map
-import WellDefinedMathlib.Mathlib.Algebra.Ring.CharZero
+module
+
+public import Mathlib.Algebra.Algebra.Hom
+import all Mathlib.Algebra.Algebra.Hom
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
+public import WellDefinedMathlib.Mathlib.Algebra.Module.Submodule.Map
+public import WellDefinedMathlib.Mathlib.Algebra.Ring.CharZero
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Algebra.Hom`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Algebra.Algebra.Hom` (see `scripts/mirror.py`). The imports a
 lines (a checklist of the declarations of `Mathlib.Algebra.Algebra.Hom`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

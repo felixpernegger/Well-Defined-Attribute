@@ -1,7 +1,10 @@
-import Init.Data.List.OfFn
-import WellDefined
-import WellDefinedMathlib.Init.Data.Fin.Fold
-import WellDefinedMathlib.Init.Data.List.Lemmas
+module
+
+public import Init.Data.List.OfFn
+import all Init.Data.List.OfFn
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Fin.Fold
+public import WellDefinedMathlib.Init.Data.List.Lemmas
 
 /-!
 # Well-definedness tags for `Init.Data.List.OfFn`
@@ -10,6 +13,8 @@ Mirror of `Init.Data.List.OfFn` (see `scripts/mirror.py`). The imports and the `
 checklist of the declarations of `Init.Data.List.OfFn`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

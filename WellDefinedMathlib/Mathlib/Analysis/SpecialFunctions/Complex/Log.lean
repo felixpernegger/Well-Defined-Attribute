@@ -1,7 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import all Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Complex.Log`
@@ -12,14 +15,15 @@ and the `--|` lines (a checklist of the declarations of
 tag goes below the checklist entry of its head.
 -/
 
+@[expose] public section
+
 open WellDefined
 
 --| def Complex.log (x : ℂ) : ℂ
 --|   Inverse of the `exp` function. Returns values such that `(log x).im > - π` and `(log x).im ≤
 --|   π`. `log 0 = 0`
 declare_well_defined (x : ℂ) : Complex.log x if x ≠ 0 by
-  · exact Complex.normSq_nonneg x
-  · exact norm_pos_iff.2 h_wd
+  all_goals first | exact Complex.normSq_nonneg x | exact norm_pos_iff.2 h_wd
 
 --| def Complex.expOpenPartialHomeomorph : OpenPartialHomeomorph ℂ ℂ
 --|   `Complex.exp` as an `OpenPartialHomeomorph` with `source = {z | -π < im z < π}` and `target =

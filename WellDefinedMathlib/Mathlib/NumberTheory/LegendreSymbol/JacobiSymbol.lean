@@ -1,7 +1,10 @@
-import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.NumberTheory.GaussSum
-import WellDefinedMathlib.Mathlib.NumberTheory.LegendreSymbol.Basic
+module
+
+public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+import all Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.NumberTheory.GaussSum
+public import WellDefinedMathlib.Mathlib.NumberTheory.LegendreSymbol.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol`
@@ -11,6 +14,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

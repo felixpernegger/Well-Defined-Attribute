@@ -1,9 +1,12 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.CycleGraph
-import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.CycleGraph
+public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced`
@@ -13,6 +16,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced` (see
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

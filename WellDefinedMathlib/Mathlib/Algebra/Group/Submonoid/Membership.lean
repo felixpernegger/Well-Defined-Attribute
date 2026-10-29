@@ -1,10 +1,13 @@
-import Mathlib.Algebra.Group.Submonoid.Membership
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Multiset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Group.Prod
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
-import WellDefinedMathlib.Mathlib.Order.SetNotation
-import WellDefinedMathlib.Mathlib.Order.TypeTags
+module
+
+public import Mathlib.Algebra.Group.Submonoid.Membership
+import all Mathlib.Algebra.Group.Submonoid.Membership
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Multiset.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Prod
+public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+public import WellDefinedMathlib.Mathlib.Order.SetNotation
+public import WellDefinedMathlib.Mathlib.Order.TypeTags
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Group.Submonoid.Membership`
@@ -14,6 +17,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Algebra.Group.Submonoid.Membership`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

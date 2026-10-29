@@ -1,9 +1,12 @@
-import FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Attach
-import WellDefinedMathlib.Mathlib.Data.Finset.Erase
-import WellDefinedMathlib.Mathlib.Data.Finset.Filter
-import WellDefinedMathlib.Mathlib.Data.Finset.Range
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB
+import all FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Finset.Attach
+public import WellDefinedMathlib.Mathlib.Data.Finset.Erase
+public import WellDefinedMathlib.Mathlib.Data.Finset.Filter
+public import WellDefinedMathlib.Mathlib.Data.Finset.Range
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB`
@@ -13,6 +16,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB` (see
 `FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

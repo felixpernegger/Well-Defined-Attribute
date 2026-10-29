@@ -1,11 +1,14 @@
-import Mathlib.Data.NNRat.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Data.Rat.Init
-import WellDefinedMathlib.Mathlib.Order.Lex
-import WellDefinedMathlib.Mathlib.Order.SymmDiff
+module
+
+public import Mathlib.Data.NNRat.Defs
+import all Mathlib.Data.NNRat.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
+public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
+public import WellDefinedMathlib.Mathlib.Data.Rat.Init
+public import WellDefinedMathlib.Mathlib.Order.Lex
+public import WellDefinedMathlib.Mathlib.Order.SymmDiff
 
 /-!
 # Well-definedness tags for `Mathlib.Data.NNRat.Defs`
@@ -14,6 +17,8 @@ Mirror of `Mathlib.Data.NNRat.Defs` (see `scripts/mirror.py`). The imports and t
 (a checklist of the declarations of `Mathlib.Data.NNRat.Defs`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

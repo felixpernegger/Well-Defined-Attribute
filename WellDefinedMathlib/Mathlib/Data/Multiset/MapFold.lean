@@ -1,7 +1,10 @@
-import Mathlib.Data.Multiset.MapFold
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Multiset.Count
-import WellDefinedMathlib.Mathlib.Order.SymmDiff
+module
+
+public import Mathlib.Data.Multiset.MapFold
+import all Mathlib.Data.Multiset.MapFold
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Multiset.Count
+public import WellDefinedMathlib.Mathlib.Order.SymmDiff
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Multiset.MapFold`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Data.Multiset.MapFold` (see `scripts/mirror.py`). The imports
 lines (a checklist of the declarations of `Mathlib.Data.Multiset.MapFold`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

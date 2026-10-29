@@ -1,9 +1,12 @@
-import Init.Data.String.Substring
-import WellDefined
-import WellDefinedMathlib.Init.Data.Fin.Iterate
-import WellDefinedMathlib.Init.Data.Order.Ord
-import WellDefinedMathlib.Init.Data.String.Basic
-import WellDefinedMathlib.Init.Data.Vector.Basic
+module
+
+public import Init.Data.String.Substring
+import all Init.Data.String.Substring
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Fin.Iterate
+public import WellDefinedMathlib.Init.Data.Order.Ord
+public import WellDefinedMathlib.Init.Data.String.Basic
+public import WellDefinedMathlib.Init.Data.Vector.Basic
 
 /-!
 # Well-definedness tags for `Init.Data.String.Substring`
@@ -12,6 +15,8 @@ Mirror of `Init.Data.String.Substring` (see `scripts/mirror.py`). The imports an
 lines (a checklist of the declarations of `Init.Data.String.Substring`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

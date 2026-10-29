@@ -1,10 +1,13 @@
-import Mathlib.MeasureTheory.VectorMeasure.WithDensityVec
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
-import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
-import WellDefinedMathlib.Mathlib.MeasureTheory.VectorMeasure.Integral
+module
+
+public import Mathlib.MeasureTheory.VectorMeasure.WithDensityVec
+import all Mathlib.MeasureTheory.VectorMeasure.WithDensityVec
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
+public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
+public import WellDefinedMathlib.Mathlib.MeasureTheory.VectorMeasure.Integral
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.VectorMeasure.WithDensityVec`
@@ -14,6 +17,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.VectorMeasure.WithDensityVec`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,11 +1,14 @@
-import Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finsupp.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership
-import WellDefinedMathlib.Mathlib.Data.ENat.Basic
-import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
-import WellDefinedMathlib.Mathlib.Data.PNat.Basic
+module
+
+public import Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
+import all Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finsupp.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership
+public import WellDefinedMathlib.Mathlib.Data.ENat.Basic
+public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+public import WellDefinedMathlib.Mathlib.Data.PNat.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet`
@@ -15,6 +18,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

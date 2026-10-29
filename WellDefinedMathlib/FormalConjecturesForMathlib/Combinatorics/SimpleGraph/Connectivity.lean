@@ -1,7 +1,10 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity`
@@ -11,6 +14,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity` (
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity`) are generated; everything else
 is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

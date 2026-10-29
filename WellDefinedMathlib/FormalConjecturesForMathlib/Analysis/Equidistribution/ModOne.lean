@@ -1,11 +1,14 @@
-import FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
-import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
-import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Continuum
-import WellDefinedMathlib.Mathlib.Topology.Instances.EReal.Lemmas
+module
+
+public import FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne
+import all FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+public import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
+public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Continuum
+public import WellDefinedMathlib.Mathlib.Topology.Instances.EReal.Lemmas
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne`
@@ -15,6 +18,8 @@ Mirror of `FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne` (see
 `FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

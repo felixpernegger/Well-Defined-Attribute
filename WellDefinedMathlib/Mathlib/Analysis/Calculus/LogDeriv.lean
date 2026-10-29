@@ -1,10 +1,13 @@
-import Mathlib.Analysis.Calculus.LogDeriv
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
-import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
-import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
-import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Sign
+module
+
+public import Mathlib.Analysis.Calculus.LogDeriv
+import all Mathlib.Analysis.Calculus.LogDeriv
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
+public import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
+public import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
+public import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Sign
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Calculus.LogDeriv`
@@ -13,6 +16,8 @@ Mirror of `Mathlib.Analysis.Calculus.LogDeriv` (see `scripts/mirror.py`). The im
 `--|` lines (a checklist of the declarations of `Mathlib.Analysis.Calculus.LogDeriv`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

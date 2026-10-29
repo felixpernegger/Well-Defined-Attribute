@@ -1,7 +1,10 @@
-import FormalConjecturesForMathlib.Data.Real.Constants
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Haar.OfBasis
+module
+
+public import FormalConjecturesForMathlib.Data.Real.Constants
+import all FormalConjecturesForMathlib.Data.Real.Constants
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Data.Real.Constants`
@@ -11,6 +14,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Data.Real.Constants`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

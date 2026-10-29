@@ -1,13 +1,16 @@
-import Mathlib.Combinatorics.Configuration
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
-import WellDefinedMathlib.Mathlib.CategoryTheory.ConcreteCategory.Forget
-import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Products
-import WellDefinedMathlib.Mathlib.Data.Nat.Totient
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
-import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
-import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
+module
+
+public import Mathlib.Combinatorics.Configuration
+import all Mathlib.Combinatorics.Configuration
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
+public import WellDefinedMathlib.Mathlib.CategoryTheory.ConcreteCategory.Forget
+public import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Products
+public import WellDefinedMathlib.Mathlib.Data.Nat.Totient
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
+public import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
+public import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.Configuration`
@@ -16,6 +19,8 @@ Mirror of `Mathlib.Combinatorics.Configuration` (see `scripts/mirror.py`). The i
 `--|` lines (a checklist of the declarations of `Mathlib.Combinatorics.Configuration`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

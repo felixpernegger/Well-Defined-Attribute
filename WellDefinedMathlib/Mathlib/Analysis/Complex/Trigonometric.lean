@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Complex.Trigonometric
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Complex.Exponential
+module
+
+public import Mathlib.Analysis.Complex.Trigonometric
+import all Mathlib.Analysis.Complex.Trigonometric
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Complex.Exponential
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Complex.Trigonometric`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Analysis.Complex.Trigonometric` (see `scripts/mirror.py`). Th
 the `--|` lines (a checklist of the declarations of `Mathlib.Analysis.Complex.Trigonometric`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

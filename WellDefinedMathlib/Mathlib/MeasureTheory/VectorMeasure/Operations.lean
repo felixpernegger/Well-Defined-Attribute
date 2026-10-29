@@ -1,6 +1,9 @@
-import Mathlib.MeasureTheory.VectorMeasure.Operations
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Restrict
+module
+
+public import Mathlib.MeasureTheory.VectorMeasure.Operations
+import all Mathlib.MeasureTheory.VectorMeasure.Operations
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Restrict
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.VectorMeasure.Operations`
@@ -10,6 +13,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.VectorMeasure.Operations`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,16 +1,19 @@
-import Mathlib.Algebra.Polynomial.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
-import WellDefinedMathlib.Mathlib.Algebra.Module.Submodule.Map
-import WellDefinedMathlib.Mathlib.Algebra.MonoidAlgebra.Defs
-import WellDefinedMathlib.Mathlib.Data.DFinsupp.Defs
-import WellDefinedMathlib.Mathlib.Data.Finset.Sort
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs
-import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
-import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
+module
+
+public import Mathlib.Algebra.Polynomial.Basic
+import all Mathlib.Algebra.Polynomial.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+public import WellDefinedMathlib.Mathlib.Algebra.Module.Submodule.Map
+public import WellDefinedMathlib.Mathlib.Algebra.MonoidAlgebra.Defs
+public import WellDefinedMathlib.Mathlib.Data.DFinsupp.Defs
+public import WellDefinedMathlib.Mathlib.Data.Finset.Sort
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs
+public import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
+public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Polynomial.Basic`
@@ -19,6 +22,8 @@ Mirror of `Mathlib.Algebra.Polynomial.Basic` (see `scripts/mirror.py`). The impo
 `--|` lines (a checklist of the declarations of `Mathlib.Algebra.Polynomial.Basic`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

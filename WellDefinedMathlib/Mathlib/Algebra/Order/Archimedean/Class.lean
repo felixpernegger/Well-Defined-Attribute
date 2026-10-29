@@ -1,11 +1,14 @@
-import Mathlib.Algebra.Order.Archimedean.Class
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Lattice
-import WellDefinedMathlib.Mathlib.Algebra.Order.Round
-import WellDefinedMathlib.Mathlib.Data.Finset.Max
-import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-import WellDefinedMathlib.Mathlib.Data.PNat.Basic
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Class
+import all Mathlib.Algebra.Order.Archimedean.Class
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Lattice
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Round
+public import WellDefinedMathlib.Mathlib.Data.Finset.Max
+public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
+public import WellDefinedMathlib.Mathlib.Data.PNat.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Order.Archimedean.Class`
@@ -14,6 +17,8 @@ Mirror of `Mathlib.Algebra.Order.Archimedean.Class` (see `scripts/mirror.py`). T
 the `--|` lines (a checklist of the declarations of `Mathlib.Algebra.Order.Archimedean.Class`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

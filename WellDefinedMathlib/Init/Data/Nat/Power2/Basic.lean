@@ -1,7 +1,10 @@
-import Init.Data.Nat.Power2.Basic
-import WellDefined
-import WellDefinedMathlib.Init.Data.Bool
-import WellDefinedMathlib.Init.Data.Prod
+module
+
+public import Init.Data.Nat.Power2.Basic
+import all Init.Data.Nat.Power2.Basic
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Bool
+public import WellDefinedMathlib.Init.Data.Prod
 
 /-!
 # Well-definedness tags for `Init.Data.Nat.Power2.Basic`
@@ -10,6 +13,8 @@ Mirror of `Init.Data.Nat.Power2.Basic` (see `scripts/mirror.py`). The imports an
 lines (a checklist of the declarations of `Init.Data.Nat.Power2.Basic`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

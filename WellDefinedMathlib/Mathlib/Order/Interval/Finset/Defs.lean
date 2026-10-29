@@ -1,7 +1,10 @@
-import Mathlib.Order.Interval.Finset.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Preimage
-import WellDefinedMathlib.Mathlib.Data.Finset.Prod
+module
+
+public import Mathlib.Order.Interval.Finset.Defs
+import all Mathlib.Order.Interval.Finset.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Finset.Preimage
+public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
 
 /-!
 # Well-definedness tags for `Mathlib.Order.Interval.Finset.Defs`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Order.Interval.Finset.Defs` (see `scripts/mirror.py`). The im
 `--|` lines (a checklist of the declarations of `Mathlib.Order.Interval.Finset.Defs`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

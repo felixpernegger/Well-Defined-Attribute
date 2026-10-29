@@ -1,6 +1,9 @@
-import Mathlib.Data.Nat.Bits
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.List.Defs
+module
+
+public import Mathlib.Data.Nat.Bits
+import all Mathlib.Data.Nat.Bits
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.List.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Bits`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Data.Nat.Bits` (see `scripts/mirror.py`). The imports and the
 checklist of the declarations of `Mathlib.Data.Nat.Bits`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

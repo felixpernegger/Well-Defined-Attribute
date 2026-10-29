@@ -1,12 +1,15 @@
-import Mathlib.Data.Nat.Factors
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Data.List.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Find
-import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
-import WellDefinedMathlib.Mathlib.Data.Set.Operations
-import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
+module
+
+public import Mathlib.Data.Nat.Factors
+import all Mathlib.Data.Nat.Factors
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
+public import WellDefinedMathlib.Mathlib.Data.List.Defs
+public import WellDefinedMathlib.Mathlib.Data.Nat.Find
+public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+public import WellDefinedMathlib.Mathlib.Data.Set.Operations
+public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Factors`
@@ -15,6 +18,8 @@ Mirror of `Mathlib.Data.Nat.Factors` (see `scripts/mirror.py`). The imports and 
 (a checklist of the declarations of `Mathlib.Data.Nat.Factors`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

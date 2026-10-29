@@ -1,7 +1,10 @@
-import FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
-import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
+module
+
+public import FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset
+import all FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
+public import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset`
@@ -11,6 +14,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,7 +1,10 @@
-import Mathlib.Logic.Equiv.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Basic.IsEmpty.Defs
-import WellDefinedMathlib.Mathlib.Logic.Function.Basic
+module
+
+public import Mathlib.Logic.Equiv.Defs
+import all Mathlib.Logic.Equiv.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Basic.IsEmpty.Defs
+public import WellDefinedMathlib.Mathlib.Logic.Function.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Logic.Equiv.Defs`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Logic.Equiv.Defs` (see `scripts/mirror.py`). The imports and 
 (a checklist of the declarations of `Mathlib.Logic.Equiv.Defs`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

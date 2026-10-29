@@ -1,16 +1,19 @@
-import Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-import WellDefinedMathlib.Mathlib.CategoryTheory.ConcreteCategory.Forget
-import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Products
-import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
-import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-import WellDefinedMathlib.Mathlib.Data.Finset.Sort
-import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
-import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
-import WellDefinedMathlib.Mathlib.Data.PNat.Notation
-import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
+module
+
+public import Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms
+import all Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
+public import WellDefinedMathlib.Mathlib.CategoryTheory.ConcreteCategory.Forget
+public import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Products
+public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
+public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
+public import WellDefinedMathlib.Mathlib.Data.Finset.Sort
+public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+public import WellDefinedMathlib.Mathlib.Data.PNat.Notation
+public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms`
@@ -20,6 +23,8 @@ Mirror of `Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalF
 `Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

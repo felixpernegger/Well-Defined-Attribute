@@ -1,9 +1,12 @@
-import Mathlib.RingTheory.RamificationInertia.Ramification
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Category.ModuleCat.Basic
-import WellDefinedMathlib.Mathlib.FieldTheory.Galois.Basic
-import WellDefinedMathlib.Mathlib.NumberTheory.RamificationInertia.Ramification
-import WellDefinedMathlib.Mathlib.Topology.OpenPartialHomeomorph.Defs
+module
+
+public import Mathlib.RingTheory.RamificationInertia.Ramification
+import all Mathlib.RingTheory.RamificationInertia.Ramification
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Category.ModuleCat.Basic
+public import WellDefinedMathlib.Mathlib.FieldTheory.Galois.Basic
+public import WellDefinedMathlib.Mathlib.NumberTheory.RamificationInertia.Ramification
+public import WellDefinedMathlib.Mathlib.Topology.OpenPartialHomeomorph.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.RamificationInertia.Ramification`
@@ -13,6 +16,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.RingTheory.RamificationInertia.Ramification`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

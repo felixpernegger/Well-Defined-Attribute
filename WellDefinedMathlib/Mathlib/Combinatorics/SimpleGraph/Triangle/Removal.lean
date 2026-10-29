@@ -1,8 +1,11 @@
-import Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
-import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Sign
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
+import all Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
+public import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Sign
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Triangle.Removal`
@@ -12,6 +15,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Combinatorics.SimpleGraph.Triangle.Removal`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

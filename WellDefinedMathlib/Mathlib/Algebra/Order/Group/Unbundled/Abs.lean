@@ -1,8 +1,11 @@
-import Mathlib.Algebra.Order.Group.Unbundled.Abs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
-import WellDefinedMathlib.Mathlib.Data.Set.Operations
-import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
+module
+
+public import Mathlib.Algebra.Order.Group.Unbundled.Abs
+import all Mathlib.Algebra.Order.Group.Unbundled.Abs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
+public import WellDefinedMathlib.Mathlib.Data.Set.Operations
+public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Order.Group.Unbundled.Abs`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Algebra.Order.Group.Unbundled.Abs` (see `scripts/mirror.py`).
 the `--|` lines (a checklist of the declarations of `Mathlib.Algebra.Order.Group.Unbundled.Abs`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

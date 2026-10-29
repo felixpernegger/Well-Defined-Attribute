@@ -1,8 +1,11 @@
-import Mathlib.Data.Int.Log
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Log
+module
+
+public import Mathlib.Data.Int.Log
+import all Mathlib.Data.Int.Log
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
+public import WellDefinedMathlib.Mathlib.Data.Nat.Log
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Int.Log`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Data.Int.Log` (see `scripts/mirror.py`). The imports and the 
 checklist of the declarations of `Mathlib.Data.Int.Log`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

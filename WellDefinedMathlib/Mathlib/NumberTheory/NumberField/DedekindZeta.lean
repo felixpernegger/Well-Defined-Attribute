@@ -1,7 +1,10 @@
-import Mathlib.NumberTheory.NumberField.DedekindZeta
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.NumberTheory.LSeries.Basic
-import WellDefinedMathlib.Mathlib.NumberTheory.NumberField.ClassNumber
+module
+
+public import Mathlib.NumberTheory.NumberField.DedekindZeta
+import all Mathlib.NumberTheory.NumberField.DedekindZeta
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.NumberTheory.LSeries.Basic
+public import WellDefinedMathlib.Mathlib.NumberTheory.NumberField.ClassNumber
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.NumberField.DedekindZeta`
@@ -11,6 +14,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.NumberTheory.NumberField.DedekindZeta`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

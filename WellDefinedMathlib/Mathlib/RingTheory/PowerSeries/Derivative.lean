@@ -1,11 +1,14 @@
-import Mathlib.RingTheory.PowerSeries.Derivative
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
-import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
-import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.PiTopology
-import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
+module
+
+public import Mathlib.RingTheory.PowerSeries.Derivative
+import all Mathlib.RingTheory.PowerSeries.Derivative
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
+public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
+public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
+public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.PiTopology
+public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.PowerSeries.Derivative`
@@ -14,6 +17,8 @@ Mirror of `Mathlib.RingTheory.PowerSeries.Derivative` (see `scripts/mirror.py`).
 the `--|` lines (a checklist of the declarations of `Mathlib.RingTheory.PowerSeries.Derivative`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,6 +1,9 @@
-import Mathlib.Algebra.Algebra.Equiv
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Hom
+module
+
+public import Mathlib.Algebra.Algebra.Equiv
+import all Mathlib.Algebra.Algebra.Equiv
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Hom
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Algebra.Equiv`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Algebra.Algebra.Equiv` (see `scripts/mirror.py`). The imports
 lines (a checklist of the declarations of `Mathlib.Algebra.Algebra.Equiv`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,11 +1,14 @@
-import FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.LogDeriv
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
-import WellDefinedMathlib.Mathlib.Data.Nat.Fib.Basic
-import WellDefinedMathlib.Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+module
+
+public import FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic
+import all FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.LogDeriv
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import WellDefinedMathlib.Mathlib.Data.Nat.Fib.Basic
+public import WellDefinedMathlib.Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic`
@@ -15,6 +18,8 @@ Mirror of `FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic` (see
 `FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

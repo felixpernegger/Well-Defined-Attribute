@@ -1,10 +1,13 @@
-import Init.Data.Array.Lemmas
-import WellDefined
-import WellDefinedMathlib.Init.Data.Array.DecidableEq
-import WellDefinedMathlib.Init.Data.Fin.Lemmas
-import WellDefinedMathlib.Init.Data.Function
-import WellDefinedMathlib.Init.Data.List.Impl
-import WellDefinedMathlib.Init.Data.List.Monadic
+module
+
+public import Init.Data.Array.Lemmas
+import all Init.Data.Array.Lemmas
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Array.DecidableEq
+public import WellDefinedMathlib.Init.Data.Fin.Lemmas
+public import WellDefinedMathlib.Init.Data.Function
+public import WellDefinedMathlib.Init.Data.List.Impl
+public import WellDefinedMathlib.Init.Data.List.Monadic
 
 /-!
 # Well-definedness tags for `Init.Data.Array.Lemmas`
@@ -13,6 +16,8 @@ Mirror of `Init.Data.Array.Lemmas` (see `scripts/mirror.py`). The imports and th
 checklist of the declarations of `Init.Data.Array.Lemmas`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

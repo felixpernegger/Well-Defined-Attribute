@@ -1,6 +1,9 @@
-import Mathlib.SetTheory.Ordinal.Arithmetic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Basic
+module
+
+public import Mathlib.SetTheory.Ordinal.Arithmetic
+import all Mathlib.SetTheory.Ordinal.Arithmetic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.SetTheory.Ordinal.Arithmetic`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.SetTheory.Ordinal.Arithmetic` (see `scripts/mirror.py`). The 
 `--|` lines (a checklist of the declarations of `Mathlib.SetTheory.Ordinal.Arithmetic`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

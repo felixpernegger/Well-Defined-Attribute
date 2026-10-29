@@ -1,6 +1,9 @@
-import Mathlib.Algebra.MvPolynomial.Rename
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
+module
+
+public import Mathlib.Algebra.MvPolynomial.Rename
+import all Mathlib.Algebra.MvPolynomial.Rename
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.MvPolynomial.Rename`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Algebra.MvPolynomial.Rename` (see `scripts/mirror.py`). The i
 `--|` lines (a checklist of the declarations of `Mathlib.Algebra.MvPolynomial.Rename`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

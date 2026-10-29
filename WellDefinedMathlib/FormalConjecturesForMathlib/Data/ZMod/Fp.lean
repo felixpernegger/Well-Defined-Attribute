@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.Data.ZMod.Fp
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+module
+
+public import FormalConjecturesForMathlib.Data.ZMod.Fp
+import all FormalConjecturesForMathlib.Data.ZMod.Fp
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Data.ZMod.Fp`
@@ -9,6 +12,8 @@ Mirror of `FormalConjecturesForMathlib.Data.ZMod.Fp` (see `scripts/mirror.py`). 
 the `--|` lines (a checklist of the declarations of `FormalConjecturesForMathlib.Data.ZMod.Fp`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

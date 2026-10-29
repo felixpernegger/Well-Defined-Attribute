@@ -1,9 +1,12 @@
-import Mathlib.Algebra.GCDMonoid.Finset
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Data.Finset.Image
+module
+
+public import Mathlib.Algebra.GCDMonoid.Finset
+import all Mathlib.Algebra.GCDMonoid.Finset
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
+public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
+public import WellDefinedMathlib.Mathlib.Data.Finset.Image
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.GCDMonoid.Finset`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.Algebra.GCDMonoid.Finset` (see `scripts/mirror.py`). The impo
 `--|` lines (a checklist of the declarations of `Mathlib.Algebra.GCDMonoid.Finset`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

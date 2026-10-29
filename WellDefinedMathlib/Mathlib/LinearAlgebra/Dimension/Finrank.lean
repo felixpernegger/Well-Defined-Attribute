@@ -1,6 +1,9 @@
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Basic
+module
+
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+import all Mathlib.LinearAlgebra.Dimension.Finrank
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Dimension.Finrank`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.LinearAlgebra.Dimension.Finrank` (see `scripts/mirror.py`). T
 the `--|` lines (a checklist of the declarations of `Mathlib.LinearAlgebra.Dimension.Finrank`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

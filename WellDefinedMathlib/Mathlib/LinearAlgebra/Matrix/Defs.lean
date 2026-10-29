@@ -1,8 +1,11 @@
-import Mathlib.LinearAlgebra.Matrix.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Order.SymmDiff
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Defs
+import all Mathlib.LinearAlgebra.Matrix.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
+public import WellDefinedMathlib.Mathlib.Order.SymmDiff
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Matrix.Defs`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.LinearAlgebra.Matrix.Defs` (see `scripts/mirror.py`). The imp
 `--|` lines (a checklist of the declarations of `Mathlib.LinearAlgebra.Matrix.Defs`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

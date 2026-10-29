@@ -1,7 +1,10 @@
-import Mathlib.GroupTheory.FreeGroup.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Ker
-import WellDefinedMathlib.Mathlib.Data.List.Defs
+module
+
+public import Mathlib.GroupTheory.FreeGroup.Basic
+import all Mathlib.GroupTheory.FreeGroup.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Ker
+public import WellDefinedMathlib.Mathlib.Data.List.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.GroupTheory.FreeGroup.Basic`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.GroupTheory.FreeGroup.Basic` (see `scripts/mirror.py`). The i
 `--|` lines (a checklist of the declarations of `Mathlib.GroupTheory.FreeGroup.Basic`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

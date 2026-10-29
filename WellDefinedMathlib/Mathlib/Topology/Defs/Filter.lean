@@ -1,8 +1,11 @@
-import Mathlib.Topology.Defs.Filter
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
-import WellDefinedMathlib.Mathlib.Order.Filter.Defs
-import WellDefinedMathlib.Mathlib.Order.SymmDiff
+module
+
+public import Mathlib.Topology.Defs.Filter
+import all Mathlib.Topology.Defs.Filter
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
+public import WellDefinedMathlib.Mathlib.Order.Filter.Defs
+public import WellDefinedMathlib.Mathlib.Order.SymmDiff
 
 /-!
 # Well-definedness tags for `Mathlib.Topology.Defs.Filter`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Topology.Defs.Filter` (see `scripts/mirror.py`). The imports 
 lines (a checklist of the declarations of `Mathlib.Topology.Defs.Filter`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

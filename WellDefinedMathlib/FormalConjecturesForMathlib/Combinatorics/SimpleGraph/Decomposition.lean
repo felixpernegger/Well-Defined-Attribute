@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition`
@@ -10,6 +13,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition` 
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,10 +1,13 @@
-import Mathlib.Probability.Decision.Risk.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Count
-import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
-import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
+module
+
+public import Mathlib.Probability.Decision.Risk.Defs
+import all Mathlib.Probability.Decision.Risk.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Count
+public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
+public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.Decision.Risk.Defs`
@@ -13,6 +16,8 @@ Mirror of `Mathlib.Probability.Decision.Risk.Defs` (see `scripts/mirror.py`). Th
 the `--|` lines (a checklist of the declarations of `Mathlib.Probability.Decision.Risk.Defs`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,8 +1,11 @@
-import Mathlib.NumberTheory.PrimeCounting
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Nat.Nth
-import WellDefinedMathlib.Mathlib.Data.Nat.Totient
-import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
+module
+
+public import Mathlib.NumberTheory.PrimeCounting
+import all Mathlib.NumberTheory.PrimeCounting
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Nat.Nth
+public import WellDefinedMathlib.Mathlib.Data.Nat.Totient
+public import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.PrimeCounting`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.NumberTheory.PrimeCounting` (see `scripts/mirror.py`). The im
 `--|` lines (a checklist of the declarations of `Mathlib.NumberTheory.PrimeCounting`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

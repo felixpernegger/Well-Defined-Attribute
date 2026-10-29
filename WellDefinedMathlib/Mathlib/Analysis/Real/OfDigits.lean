@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Real.OfDigits
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import Mathlib.Analysis.Real.OfDigits
+import all Mathlib.Analysis.Real.OfDigits
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Real.OfDigits`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Analysis.Real.OfDigits` (see `scripts/mirror.py`). The import
 lines (a checklist of the declarations of `Mathlib.Analysis.Real.OfDigits`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

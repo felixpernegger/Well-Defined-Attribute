@@ -1,9 +1,12 @@
-import Mathlib.Data.Finset.Union
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Multiset.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Group.Prod
-import WellDefinedMathlib.Mathlib.Data.Finset.Image
-import WellDefinedMathlib.Mathlib.Order.SetNotation
+module
+
+public import Mathlib.Data.Finset.Union
+import all Mathlib.Data.Finset.Union
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Multiset.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Prod
+public import WellDefinedMathlib.Mathlib.Data.Finset.Image
+public import WellDefinedMathlib.Mathlib.Order.SetNotation
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Union`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.Data.Finset.Union` (see `scripts/mirror.py`). The imports and
 (a checklist of the declarations of `Mathlib.Data.Finset.Union`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

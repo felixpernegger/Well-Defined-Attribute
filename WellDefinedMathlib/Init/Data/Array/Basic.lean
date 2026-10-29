@@ -1,8 +1,11 @@
-import Init.Data.Array.Basic
-import WellDefined
-import WellDefinedMathlib.Init.Data.Array.Set
-import WellDefinedMathlib.Init.Data.List.ToArrayImpl
-import WellDefinedMathlib.Init.GetElem
+module
+
+public import Init.Data.Array.Basic
+import all Init.Data.Array.Basic
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Array.Set
+public import WellDefinedMathlib.Init.Data.List.ToArrayImpl
+public import WellDefinedMathlib.Init.GetElem
 
 /-!
 # Well-definedness tags for `Init.Data.Array.Basic`
@@ -11,6 +14,8 @@ Mirror of `Init.Data.Array.Basic` (see `scripts/mirror.py`). The imports and the
 checklist of the declarations of `Init.Data.Array.Basic`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

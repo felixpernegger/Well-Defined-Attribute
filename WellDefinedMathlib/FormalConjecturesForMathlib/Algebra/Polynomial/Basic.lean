@@ -1,8 +1,11 @@
-import FormalConjecturesForMathlib.Algebra.Polynomial.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+module
+
+public import FormalConjecturesForMathlib.Algebra.Polynomial.Basic
+import all FormalConjecturesForMathlib.Algebra.Polynomial.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
+public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Algebra.Polynomial.Basic`
@@ -12,6 +15,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Algebra.Polynomial.Basic`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

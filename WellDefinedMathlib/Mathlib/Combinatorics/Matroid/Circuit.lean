@@ -1,6 +1,9 @@
-import Mathlib.Combinatorics.Matroid.Circuit
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Closure
+module
+
+public import Mathlib.Combinatorics.Matroid.Circuit
+import all Mathlib.Combinatorics.Matroid.Circuit
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Closure
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.Matroid.Circuit`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Combinatorics.Matroid.Circuit` (see `scripts/mirror.py`). The
 `--|` lines (a checklist of the declarations of `Mathlib.Combinatorics.Matroid.Circuit`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

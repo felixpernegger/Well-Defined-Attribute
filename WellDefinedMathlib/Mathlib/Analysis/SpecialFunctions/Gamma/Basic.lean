@@ -1,9 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import all Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Gamma.Basic`
@@ -13,6 +16,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.SpecialFunctions.Gamma.Basic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

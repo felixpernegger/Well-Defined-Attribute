@@ -1,12 +1,15 @@
-import Mathlib.ModelTheory.Order
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Order.Round
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Data.Finset.Sort
-import WellDefinedMathlib.Mathlib.Data.PNat.Basic
-import WellDefinedMathlib.Mathlib.ModelTheory.Basic
-import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
+module
+
+public import Mathlib.ModelTheory.Order
+import all Mathlib.ModelTheory.Order
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Round
+public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+public import WellDefinedMathlib.Mathlib.Data.Finset.Sort
+public import WellDefinedMathlib.Mathlib.Data.PNat.Basic
+public import WellDefinedMathlib.Mathlib.ModelTheory.Basic
+public import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 
 /-!
 # Well-definedness tags for `Mathlib.ModelTheory.Order`
@@ -15,6 +18,8 @@ Mirror of `Mathlib.ModelTheory.Order` (see `scripts/mirror.py`). The imports and
 (a checklist of the declarations of `Mathlib.ModelTheory.Order`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

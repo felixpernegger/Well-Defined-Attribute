@@ -1,10 +1,13 @@
-import Mathlib.Algebra.Group.Pointwise.Finset.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Scalar
-import WellDefinedMathlib.Mathlib.Data.Finset.Max
-import WellDefinedMathlib.Mathlib.Data.Finset.Preimage
-import WellDefinedMathlib.Mathlib.Data.Finset.Prod
+module
+
+public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+import all Mathlib.Algebra.Group.Pointwise.Finset.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Scalar
+public import WellDefinedMathlib.Mathlib.Data.Finset.Max
+public import WellDefinedMathlib.Mathlib.Data.Finset.Preimage
+public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Group.Pointwise.Finset.Basic`
@@ -14,6 +17,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Algebra.Group.Pointwise.Finset.Basic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,9 +1,12 @@
-import Mathlib.Data.ENat.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Find
-import WellDefinedMathlib.Mathlib.Data.Set.Operations
-import WellDefinedMathlib.Mathlib.Order.TypeTags
+module
+
+public import Mathlib.Data.ENat.Basic
+import all Mathlib.Data.ENat.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
+public import WellDefinedMathlib.Mathlib.Data.Nat.Find
+public import WellDefinedMathlib.Mathlib.Data.Set.Operations
+public import WellDefinedMathlib.Mathlib.Order.TypeTags
 
 /-!
 # Well-definedness tags for `Mathlib.Data.ENat.Basic`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.Data.ENat.Basic` (see `scripts/mirror.py`). The imports and t
 (a checklist of the declarations of `Mathlib.Data.ENat.Basic`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,7 +1,10 @@
-import Mathlib.CategoryTheory.Discrete.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.CategoryTheory.Functor.Basic
-import WellDefinedMathlib.Mathlib.Order.SymmDiff
+module
+
+public import Mathlib.CategoryTheory.Discrete.Basic
+import all Mathlib.CategoryTheory.Discrete.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.CategoryTheory.Functor.Basic
+public import WellDefinedMathlib.Mathlib.Order.SymmDiff
 
 /-!
 # Well-definedness tags for `Mathlib.CategoryTheory.Discrete.Basic`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.CategoryTheory.Discrete.Basic` (see `scripts/mirror.py`). The
 `--|` lines (a checklist of the declarations of `Mathlib.CategoryTheory.Discrete.Basic`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

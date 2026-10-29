@@ -1,10 +1,13 @@
-import Mathlib.GroupTheory.Coset.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Scalar
-import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
-import WellDefinedMathlib.Mathlib.Order.SetNotation
-import WellDefinedMathlib.Mathlib.Order.TypeTags
+module
+
+public import Mathlib.GroupTheory.Coset.Defs
+import all Mathlib.GroupTheory.Coset.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Scalar
+public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
+public import WellDefinedMathlib.Mathlib.Order.SetNotation
+public import WellDefinedMathlib.Mathlib.Order.TypeTags
 
 /-!
 # Well-definedness tags for `Mathlib.GroupTheory.Coset.Defs`
@@ -13,6 +16,8 @@ Mirror of `Mathlib.GroupTheory.Coset.Defs` (see `scripts/mirror.py`). The import
 lines (a checklist of the declarations of `Mathlib.GroupTheory.Coset.Defs`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

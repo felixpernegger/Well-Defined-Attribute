@@ -1,8 +1,11 @@
-import Mathlib.Order.Filter.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
-import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
-import WellDefinedMathlib.Mathlib.Order.SetNotation
+module
+
+public import Mathlib.Order.Filter.Defs
+import all Mathlib.Order.Filter.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
+public import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
+public import WellDefinedMathlib.Mathlib.Order.SetNotation
 
 /-!
 # Well-definedness tags for `Mathlib.Order.Filter.Defs`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Order.Filter.Defs` (see `scripts/mirror.py`). The imports and
 (a checklist of the declarations of `Mathlib.Order.Filter.Defs`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

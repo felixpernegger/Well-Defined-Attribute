@@ -1,7 +1,10 @@
-import Mathlib.Topology.Algebra.InfiniteSum.SummationFilter
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
-import WellDefinedMathlib.Mathlib.Order.LiminfLimsup
+module
+
+public import Mathlib.Topology.Algebra.InfiniteSum.SummationFilter
+import all Mathlib.Topology.Algebra.InfiniteSum.SummationFilter
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
+public import WellDefinedMathlib.Mathlib.Order.LiminfLimsup
 
 /-!
 # Well-definedness tags for `Mathlib.Topology.Algebra.InfiniteSum.SummationFilter`
@@ -11,6 +14,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Topology.Algebra.InfiniteSum.SummationFilter`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

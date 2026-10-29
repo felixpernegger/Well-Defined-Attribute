@@ -1,6 +1,9 @@
-import Mathlib.Order.SetNotation
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Set.Operations
+module
+
+public import Mathlib.Order.SetNotation
+import all Mathlib.Order.SetNotation
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Set.Operations
 
 /-!
 # Well-definedness tags for `Mathlib.Order.SetNotation`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Order.SetNotation` (see `scripts/mirror.py`). The imports and
 (a checklist of the declarations of `Mathlib.Order.SetNotation`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

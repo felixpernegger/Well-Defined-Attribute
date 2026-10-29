@@ -1,7 +1,10 @@
-import Mathlib.Basic.Real.ENatENNReal
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Basic.ENNReal.Basic
-import WellDefinedMathlib.Mathlib.Data.ENat.Basic
+module
+
+public import Mathlib.Basic.Real.ENatENNReal
+import all Mathlib.Basic.Real.ENatENNReal
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Basic.ENNReal.Basic
+public import WellDefinedMathlib.Mathlib.Data.ENat.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Basic.Real.ENatENNReal`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Basic.Real.ENatENNReal` (see `scripts/mirror.py`). The import
 lines (a checklist of the declarations of `Mathlib.Basic.Real.ENatENNReal`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

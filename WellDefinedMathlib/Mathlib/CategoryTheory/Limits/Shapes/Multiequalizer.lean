@@ -1,6 +1,9 @@
-import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Products
+module
+
+public import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import all Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Products
 
 /-!
 # Well-definedness tags for `Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer`
@@ -10,6 +13,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

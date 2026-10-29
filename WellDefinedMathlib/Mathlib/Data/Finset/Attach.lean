@@ -1,7 +1,10 @@
-import Mathlib.Data.Finset.Attach
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Multiset.MapFold
-import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
+module
+
+public import Mathlib.Data.Finset.Attach
+import all Mathlib.Data.Finset.Attach
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Multiset.MapFold
+public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Attach`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Data.Finset.Attach` (see `scripts/mirror.py`). The imports an
 lines (a checklist of the declarations of `Mathlib.Data.Finset.Attach`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

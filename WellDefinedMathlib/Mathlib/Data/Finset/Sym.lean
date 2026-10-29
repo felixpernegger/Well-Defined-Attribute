@@ -1,9 +1,12 @@
-import Mathlib.Data.Finset.Sym
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
-import WellDefinedMathlib.Mathlib.Data.Sym.Sym2
+module
+
+public import Mathlib.Data.Finset.Sym
+import all Mathlib.Data.Finset.Sym
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
+public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+public import WellDefinedMathlib.Mathlib.Data.Sym.Sym2
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Sym`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.Data.Finset.Sym` (see `scripts/mirror.py`). The imports and t
 (a checklist of the declarations of `Mathlib.Data.Finset.Sym`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

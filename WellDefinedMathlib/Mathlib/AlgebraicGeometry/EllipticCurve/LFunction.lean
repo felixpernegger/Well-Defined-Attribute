@@ -1,13 +1,16 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
-import WellDefinedMathlib.Mathlib.NumberTheory.ArithmeticFunction.LFunction
-import WellDefinedMathlib.Mathlib.NumberTheory.LSeries.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Inverse
-import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Inertia
-import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Ramification
-import WellDefinedMathlib.Mathlib.RingTheory.Trace.Defs
+module
+
+public import Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
+import all Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
+public import WellDefinedMathlib.Mathlib.NumberTheory.ArithmeticFunction.LFunction
+public import WellDefinedMathlib.Mathlib.NumberTheory.LSeries.Basic
+public import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Inverse
+public import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Inertia
+public import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Ramification
+public import WellDefinedMathlib.Mathlib.RingTheory.Trace.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.AlgebraicGeometry.EllipticCurve.LFunction`
@@ -17,6 +20,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.AlgebraicGeometry.EllipticCurve.LFunction`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

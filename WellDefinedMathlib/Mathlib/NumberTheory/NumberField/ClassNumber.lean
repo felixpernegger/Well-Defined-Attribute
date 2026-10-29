@@ -1,13 +1,16 @@
-import Mathlib.NumberTheory.NumberField.ClassNumber
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.Base
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
-import WellDefinedMathlib.Mathlib.NumberTheory.NumberField.Discriminant.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Inertia
-import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Ramification
-import WellDefinedMathlib.Mathlib.RingTheory.Spectrum.Prime.FreeLocus
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Continuum
+module
+
+public import Mathlib.NumberTheory.NumberField.ClassNumber
+import all Mathlib.NumberTheory.NumberField.ClassNumber
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.Base
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
+public import WellDefinedMathlib.Mathlib.NumberTheory.NumberField.Discriminant.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Inertia
+public import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Ramification
+public import WellDefinedMathlib.Mathlib.RingTheory.Spectrum.Prime.FreeLocus
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Continuum
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.NumberField.ClassNumber`
@@ -17,6 +20,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.NumberTheory.NumberField.ClassNumber`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

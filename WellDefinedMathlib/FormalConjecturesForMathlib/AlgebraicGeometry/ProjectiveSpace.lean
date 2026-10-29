@@ -1,8 +1,11 @@
-import FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.AlgebraicGeometry.Scheme
-import WellDefinedMathlib.Mathlib.RingTheory.MvPolynomial.Homogeneous
-import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
+module
+
+public import FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace
+import all FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.Scheme
+public import WellDefinedMathlib.Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace`
@@ -12,6 +15,8 @@ Mirror of `FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace` (see
 `FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

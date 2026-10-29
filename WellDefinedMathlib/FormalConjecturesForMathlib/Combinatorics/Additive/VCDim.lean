@@ -1,8 +1,11 @@
-import FormalConjecturesForMathlib.Combinatorics.Additive.VCDim
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Scalar
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.Additive.VCDim
+import all FormalConjecturesForMathlib.Combinatorics.Additive.VCDim
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Scalar
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.Additive.VCDim`
@@ -12,6 +15,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Combinatorics.Additive.VCDim`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

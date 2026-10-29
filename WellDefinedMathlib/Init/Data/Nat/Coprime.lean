@@ -1,6 +1,9 @@
-import Init.Data.Nat.Coprime
-import WellDefined
-import WellDefinedMathlib.Init.Data.Nat.Gcd
+module
+
+public import Init.Data.Nat.Coprime
+import all Init.Data.Nat.Coprime
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Nat.Gcd
 
 /-!
 # Well-definedness tags for `Init.Data.Nat.Coprime`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.Nat.Coprime` (see `scripts/mirror.py`). The imports and the
 checklist of the declarations of `Init.Data.Nat.Coprime`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

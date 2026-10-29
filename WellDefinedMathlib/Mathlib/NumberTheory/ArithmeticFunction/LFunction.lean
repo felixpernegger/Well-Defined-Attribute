@@ -1,12 +1,15 @@
-import Mathlib.NumberTheory.ArithmeticFunction.LFunction
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
-import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
-import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
-import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.PiTopology
-import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
-import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
+module
+
+public import Mathlib.NumberTheory.ArithmeticFunction.LFunction
+import all Mathlib.NumberTheory.ArithmeticFunction.LFunction
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
+public import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
+public import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
+public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.PiTopology
+public import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
+public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.ArithmeticFunction.LFunction`
@@ -16,6 +19,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.NumberTheory.ArithmeticFunction.LFunction`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

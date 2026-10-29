@@ -1,6 +1,9 @@
-import Init.Data.Ord.Basic
-import WellDefined
-import WellDefinedMathlib.Init.Data.Array.GetLit
+module
+
+public import Init.Data.Ord.Basic
+import all Init.Data.Ord.Basic
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Array.GetLit
 
 /-!
 # Well-definedness tags for `Init.Data.Ord.Basic`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.Ord.Basic` (see `scripts/mirror.py`). The imports and the `
 checklist of the declarations of `Init.Data.Ord.Basic`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

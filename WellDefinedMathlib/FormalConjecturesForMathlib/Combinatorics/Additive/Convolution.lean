@@ -1,7 +1,10 @@
-import FormalConjecturesForMathlib.Combinatorics.Additive.Convolution
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.FormalConjecturesForMathlib.Algebra.Group.Indicator
-import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Basic
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.Additive.Convolution
+import all FormalConjecturesForMathlib.Combinatorics.Additive.Convolution
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.FormalConjecturesForMathlib.Algebra.Group.Indicator
+public import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.Additive.Convolution`
@@ -11,6 +14,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.Additive.Convolution` (see
 `FormalConjecturesForMathlib.Combinatorics.Additive.Convolution`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

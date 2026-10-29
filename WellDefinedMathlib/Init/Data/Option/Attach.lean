@@ -1,6 +1,9 @@
-import Init.Data.Option.Attach
-import WellDefined
-import WellDefinedMathlib.Init.Data.Array.Attach
+module
+
+public import Init.Data.Option.Attach
+import all Init.Data.Option.Attach
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Array.Attach
 
 /-!
 # Well-definedness tags for `Init.Data.Option.Attach`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.Option.Attach` (see `scripts/mirror.py`). The imports and t
 (a checklist of the declarations of `Init.Data.Option.Attach`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

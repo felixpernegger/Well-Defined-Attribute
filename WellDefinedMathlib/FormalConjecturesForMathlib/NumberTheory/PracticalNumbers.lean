@@ -1,7 +1,10 @@
-import FormalConjecturesForMathlib.NumberTheory.PracticalNumbers
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete
-import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
+module
+
+public import FormalConjecturesForMathlib.NumberTheory.PracticalNumbers
+import all FormalConjecturesForMathlib.NumberTheory.PracticalNumbers
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete
+public import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.NumberTheory.PracticalNumbers`
@@ -11,6 +14,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.NumberTheory.PracticalNumbers`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

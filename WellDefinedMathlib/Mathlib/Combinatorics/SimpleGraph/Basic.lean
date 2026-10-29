@@ -1,8 +1,11 @@
-import Mathlib.Combinatorics.SimpleGraph.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
-import WellDefinedMathlib.Mathlib.Data.Sym.Sym2
-import WellDefinedMathlib.Mathlib.Order.TypeTags
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Basic
+import all Mathlib.Combinatorics.SimpleGraph.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+public import WellDefinedMathlib.Mathlib.Data.Sym.Sym2
+public import WellDefinedMathlib.Mathlib.Order.TypeTags
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Basic`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Combinatorics.SimpleGraph.Basic` (see `scripts/mirror.py`). T
 the `--|` lines (a checklist of the declarations of `Mathlib.Combinatorics.SimpleGraph.Basic`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,7 +1,10 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Diam
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Diam
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity`
@@ -11,6 +14,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity` (
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity`) are generated; everything else
 is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

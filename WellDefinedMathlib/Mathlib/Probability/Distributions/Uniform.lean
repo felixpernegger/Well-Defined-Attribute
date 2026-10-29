@@ -1,7 +1,10 @@
-import Mathlib.Probability.Distributions.Uniform
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Probability.Distributions.Bernoulli
-import WellDefinedMathlib.Mathlib.Probability.ProbabilityMassFunction.Basic
+module
+
+public import Mathlib.Probability.Distributions.Uniform
+import all Mathlib.Probability.Distributions.Uniform
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Probability.Distributions.Bernoulli
+public import WellDefinedMathlib.Mathlib.Probability.ProbabilityMassFunction.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.Distributions.Uniform`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Probability.Distributions.Uniform` (see `scripts/mirror.py`).
 the `--|` lines (a checklist of the declarations of `Mathlib.Probability.Distributions.Uniform`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

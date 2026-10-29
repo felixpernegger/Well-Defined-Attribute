@@ -1,9 +1,12 @@
-import Init.Data.List.MinMaxIdx
-import WellDefined
-import WellDefinedMathlib.Init.Data.Fin.Lemmas
-import WellDefinedMathlib.Init.Data.Function
-import WellDefinedMathlib.Init.Data.List.Impl
-import WellDefinedMathlib.Init.Data.List.MinMaxOn
+module
+
+public import Init.Data.List.MinMaxIdx
+import all Init.Data.List.MinMaxIdx
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Fin.Lemmas
+public import WellDefinedMathlib.Init.Data.Function
+public import WellDefinedMathlib.Init.Data.List.Impl
+public import WellDefinedMathlib.Init.Data.List.MinMaxOn
 
 /-!
 # Well-definedness tags for `Init.Data.List.MinMaxIdx`
@@ -12,6 +15,8 @@ Mirror of `Init.Data.List.MinMaxIdx` (see `scripts/mirror.py`). The imports and 
 (a checklist of the declarations of `Init.Data.List.MinMaxIdx`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

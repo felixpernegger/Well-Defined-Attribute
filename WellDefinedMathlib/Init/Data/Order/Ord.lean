@@ -1,7 +1,10 @@
-import Init.Data.Order.Ord
-import WellDefined
-import WellDefinedMathlib.Init.Data.Array.DecidableEq
-import WellDefinedMathlib.Init.Data.Ord.Basic
+module
+
+public import Init.Data.Order.Ord
+import all Init.Data.Order.Ord
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Array.DecidableEq
+public import WellDefinedMathlib.Init.Data.Ord.Basic
 
 /-!
 # Well-definedness tags for `Init.Data.Order.Ord`
@@ -10,6 +13,8 @@ Mirror of `Init.Data.Order.Ord` (see `scripts/mirror.py`). The imports and the `
 checklist of the declarations of `Init.Data.Order.Ord`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

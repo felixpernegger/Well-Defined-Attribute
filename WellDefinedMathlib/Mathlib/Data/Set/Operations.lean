@@ -1,6 +1,9 @@
-import Mathlib.Data.Set.Operations
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Logic.Function.Basic
+module
+
+public import Mathlib.Data.Set.Operations
+import all Mathlib.Data.Set.Operations
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Logic.Function.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Set.Operations`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Data.Set.Operations` (see `scripts/mirror.py`). The imports a
 (a checklist of the declarations of `Mathlib.Data.Set.Operations`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

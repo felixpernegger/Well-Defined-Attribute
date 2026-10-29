@@ -1,7 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.LinearPMap
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
-import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LinearPMap
+import all Mathlib.Analysis.InnerProductSpace.LinearPMap
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
+public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.InnerProductSpace.LinearPMap`
@@ -11,6 +14,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.InnerProductSpace.LinearPMap`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

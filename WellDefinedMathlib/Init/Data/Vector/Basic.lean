@@ -1,9 +1,12 @@
-import Init.Data.Vector.Basic
-import WellDefined
-import WellDefinedMathlib.Init.Data.Array.MinMax
-import WellDefinedMathlib.Init.Data.Array.OfFn
-import WellDefinedMathlib.Init.Data.List.MapIdx
-import WellDefinedMathlib.Init.Data.Range.Polymorphic.Basic
+module
+
+public import Init.Data.Vector.Basic
+import all Init.Data.Vector.Basic
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Array.MinMax
+public import WellDefinedMathlib.Init.Data.Array.OfFn
+public import WellDefinedMathlib.Init.Data.List.MapIdx
+public import WellDefinedMathlib.Init.Data.Range.Polymorphic.Basic
 
 /-!
 # Well-definedness tags for `Init.Data.Vector.Basic`
@@ -12,6 +15,8 @@ Mirror of `Init.Data.Vector.Basic` (see `scripts/mirror.py`). The imports and th
 checklist of the declarations of `Init.Data.Vector.Basic`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

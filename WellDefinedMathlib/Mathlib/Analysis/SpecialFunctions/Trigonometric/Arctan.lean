@@ -1,6 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Complex
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import all Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Complex
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan`
@@ -10,6 +13,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

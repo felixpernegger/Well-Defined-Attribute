@@ -1,11 +1,14 @@
-import Mathlib.ModelTheory.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
-import WellDefinedMathlib.Mathlib.Data.Finset.Union
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
-import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Defs
+module
+
+public import Mathlib.ModelTheory.Basic
+import all Mathlib.ModelTheory.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
+public import WellDefinedMathlib.Mathlib.Data.Finset.Union
+public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.ModelTheory.Basic`
@@ -14,6 +17,8 @@ Mirror of `Mathlib.ModelTheory.Basic` (see `scripts/mirror.py`). The imports and
 (a checklist of the declarations of `Mathlib.ModelTheory.Basic`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

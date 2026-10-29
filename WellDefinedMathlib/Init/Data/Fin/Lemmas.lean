@@ -1,6 +1,9 @@
-import Init.Data.Fin.Lemmas
-import WellDefined
-import WellDefinedMathlib.Init.Data.Nat.PowMod
+module
+
+public import Init.Data.Fin.Lemmas
+import all Init.Data.Fin.Lemmas
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Nat.PowMod
 
 /-!
 # Well-definedness tags for `Init.Data.Fin.Lemmas`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.Fin.Lemmas` (see `scripts/mirror.py`). The imports and the 
 checklist of the declarations of `Init.Data.Fin.Lemmas`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

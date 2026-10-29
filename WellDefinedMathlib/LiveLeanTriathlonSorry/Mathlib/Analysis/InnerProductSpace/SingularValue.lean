@@ -1,16 +1,19 @@
-import LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.SingularValue
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
-import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
-import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
-import WellDefinedMathlib.Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
-import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Trace
-import WellDefinedMathlib.Mathlib.RingTheory.Polynomial.Bernstein
+module
+
+public import LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.SingularValue
+import all LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.SingularValue
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
+public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
+public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
+public import WellDefinedMathlib.Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+public import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Trace
+public import WellDefinedMathlib.Mathlib.RingTheory.Polynomial.Bernstein
 
 /-!
 # Well-definedness tags for `LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.SingularValue`
@@ -20,6 +23,8 @@ Mirror of `LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.SingularVal
 `LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.SingularValue`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

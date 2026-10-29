@@ -1,10 +1,13 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.DeleteEdges
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.DeleteEdges
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic`
@@ -14,6 +17,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic` (see
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

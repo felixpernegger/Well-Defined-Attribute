@@ -1,12 +1,15 @@
-import Mathlib.NumberTheory.Height.NumberField
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
-import WellDefinedMathlib.Mathlib.NumberTheory.Height.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.Discriminant
-import WellDefinedMathlib.Mathlib.RingTheory.MvPolynomial.Homogeneous
-import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Inertia
-import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Ramification
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Continuum
+module
+
+public import Mathlib.NumberTheory.Height.NumberField
+import all Mathlib.NumberTheory.Height.NumberField
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
+public import WellDefinedMathlib.Mathlib.NumberTheory.Height.Basic
+public import WellDefinedMathlib.Mathlib.RingTheory.Discriminant
+public import WellDefinedMathlib.Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Inertia
+public import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Ramification
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Continuum
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.Height.NumberField`
@@ -15,6 +18,8 @@ Mirror of `Mathlib.NumberTheory.Height.NumberField` (see `scripts/mirror.py`). T
 the `--|` lines (a checklist of the declarations of `Mathlib.NumberTheory.Height.NumberField`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

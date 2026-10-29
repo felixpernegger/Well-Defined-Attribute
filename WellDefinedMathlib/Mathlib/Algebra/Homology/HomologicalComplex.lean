@@ -1,12 +1,15 @@
-import Mathlib.Algebra.Homology.HomologicalComplex
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Products
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
-import WellDefinedMathlib.Mathlib.Data.Finset.Union
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
-import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+module
+
+public import Mathlib.Algebra.Homology.HomologicalComplex
+import all Mathlib.Algebra.Homology.HomologicalComplex
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Products
+public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+public import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
+public import WellDefinedMathlib.Mathlib.Data.Finset.Union
+public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Homology.HomologicalComplex`
@@ -16,6 +19,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Algebra.Homology.HomologicalComplex`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,10 +1,13 @@
-import Init.Data.Char.Ordinal
-import WellDefined
-import WellDefinedMathlib.Init.Data.Char.Lemmas
-import WellDefinedMathlib.Init.Data.Fin.Iterate
-import WellDefinedMathlib.Init.Data.Fin.OverflowAware
-import WellDefinedMathlib.Init.Data.Int.OfNat
-import WellDefinedMathlib.Init.Data.Ord.Basic
+module
+
+public import Init.Data.Char.Ordinal
+import all Init.Data.Char.Ordinal
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Char.Lemmas
+public import WellDefinedMathlib.Init.Data.Fin.Iterate
+public import WellDefinedMathlib.Init.Data.Fin.OverflowAware
+public import WellDefinedMathlib.Init.Data.Int.OfNat
+public import WellDefinedMathlib.Init.Data.Ord.Basic
 
 /-!
 # Well-definedness tags for `Init.Data.Char.Ordinal`
@@ -13,6 +16,8 @@ Mirror of `Init.Data.Char.Ordinal` (see `scripts/mirror.py`). The imports and th
 checklist of the declarations of `Init.Data.Char.Ordinal`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

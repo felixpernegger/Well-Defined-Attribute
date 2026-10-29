@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Convex.DoublyStochasticMatrix
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
-import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.Convex.DoublyStochasticMatrix
+import all Mathlib.Analysis.Convex.DoublyStochasticMatrix
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
+public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Convex.DoublyStochasticMatrix`
@@ -11,6 +14,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Analysis.Convex.DoublyStochasticMatrix`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

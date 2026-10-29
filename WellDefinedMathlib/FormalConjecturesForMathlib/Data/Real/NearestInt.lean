@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.Data.Real.NearestInt
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
+module
+
+public import FormalConjecturesForMathlib.Data.Real.NearestInt
+import all FormalConjecturesForMathlib.Data.Real.NearestInt
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Data.Real.NearestInt`
@@ -10,6 +13,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Data.Real.NearestInt`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

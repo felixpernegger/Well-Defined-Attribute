@@ -1,8 +1,11 @@
-import Mathlib.Geometry.Euclidean.Angle.Oriented.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
-import WellDefinedMathlib.Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Continuum
+module
+
+public import Mathlib.Geometry.Euclidean.Angle.Oriented.Basic
+import all Mathlib.Geometry.Euclidean.Angle.Oriented.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
+public import WellDefinedMathlib.Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Continuum
 
 /-!
 # Well-definedness tags for `Mathlib.Geometry.Euclidean.Angle.Oriented.Basic`
@@ -12,6 +15,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Geometry.Euclidean.Angle.Oriented.Basic`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

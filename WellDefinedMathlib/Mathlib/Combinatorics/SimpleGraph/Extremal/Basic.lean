@@ -1,7 +1,10 @@
-import Mathlib.Combinatorics.SimpleGraph.Extremal.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Extremal.Basic
+import all Mathlib.Combinatorics.SimpleGraph.Extremal.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Extremal.Basic`
@@ -11,6 +14,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Combinatorics.SimpleGraph.Extremal.Basic`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

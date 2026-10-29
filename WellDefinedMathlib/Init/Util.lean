@@ -1,7 +1,10 @@
-import Init.Util
-import WellDefined
-import WellDefinedMathlib.Init.Data.Int.Basic
-import WellDefinedMathlib.Init.Data.String.Bootstrap
+module
+
+public import Init.Util
+import all Init.Util
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Int.Basic
+public import WellDefinedMathlib.Init.Data.String.Bootstrap
 
 /-!
 # Well-definedness tags for `Init.Util`
@@ -10,6 +13,8 @@ Mirror of `Init.Util` (see `scripts/mirror.py`). The imports and the `--|` lines
 the declarations of `Init.Util`) are generated; everything else is edited by hand. A tag goes below
 the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

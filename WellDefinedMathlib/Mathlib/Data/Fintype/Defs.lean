@@ -1,7 +1,10 @@
-import Mathlib.Data.Fintype.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Filter
-import WellDefinedMathlib.Mathlib.Order.Lex
+module
+
+public import Mathlib.Data.Fintype.Defs
+import all Mathlib.Data.Fintype.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Finset.Filter
+public import WellDefinedMathlib.Mathlib.Order.Lex
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Fintype.Defs`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Data.Fintype.Defs` (see `scripts/mirror.py`). The imports and
 (a checklist of the declarations of `Mathlib.Data.Fintype.Defs`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

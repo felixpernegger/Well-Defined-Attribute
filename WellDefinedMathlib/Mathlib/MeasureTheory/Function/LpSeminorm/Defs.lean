@@ -1,8 +1,11 @@
-import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
-import WellDefinedMathlib.Mathlib.MeasureTheory.Constructions.Pi
-import WellDefinedMathlib.Mathlib.Order.Filter.ENNReal
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
+import all Mathlib.MeasureTheory.Function.LpSeminorm.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Constructions.Pi
+public import WellDefinedMathlib.Mathlib.Order.Filter.ENNReal
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Function.LpSeminorm.Defs`
@@ -12,6 +15,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.Function.LpSeminorm.Defs`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,7 +1,10 @@
-import Mathlib.MeasureTheory.Function.ConditionalLExpectation
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
+module
+
+public import Mathlib.MeasureTheory.Function.ConditionalLExpectation
+import all Mathlib.MeasureTheory.Function.ConditionalLExpectation
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Function.ConditionalLExpectation`
@@ -11,6 +14,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.MeasureTheory.Function.ConditionalLExpectation`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

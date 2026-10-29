@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Analytic.Order
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+module
+
+public import Mathlib.Analysis.Analytic.Order
+import all Mathlib.Analysis.Analytic.Order
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Analytic.Order`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Analysis.Analytic.Order` (see `scripts/mirror.py`). The impor
 lines (a checklist of the declarations of `Mathlib.Analysis.Analytic.Order`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

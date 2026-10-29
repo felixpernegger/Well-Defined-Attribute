@@ -1,6 +1,9 @@
-import Init.Data.Vector.Attach
-import WellDefined
-import WellDefinedMathlib.Init.Data.Vector.Basic
+module
+
+public import Init.Data.Vector.Attach
+import all Init.Data.Vector.Attach
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Vector.Basic
 
 /-!
 # Well-definedness tags for `Init.Data.Vector.Attach`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.Vector.Attach` (see `scripts/mirror.py`). The imports and t
 (a checklist of the declarations of `Init.Data.Vector.Attach`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

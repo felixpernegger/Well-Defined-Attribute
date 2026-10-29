@@ -1,7 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.Permanent
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finsupp.Basic
-import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Permanent
+import all Mathlib.LinearAlgebra.Matrix.Permanent
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finsupp.Basic
+public import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Matrix.Permanent`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.LinearAlgebra.Matrix.Permanent` (see `scripts/mirror.py`). Th
 the `--|` lines (a checklist of the declarations of `Mathlib.LinearAlgebra.Matrix.Permanent`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

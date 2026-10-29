@@ -1,9 +1,12 @@
-import Init.Data.Array.Subarray.Split
-import WellDefined
-import WellDefinedMathlib.Init.Data.Array.Subarray
-import WellDefinedMathlib.Init.Data.Bool
-import WellDefinedMathlib.Init.Data.Int.DivMod.Basic
-import WellDefinedMathlib.Init.Data.Nat.Gcd
+module
+
+public import Init.Data.Array.Subarray.Split
+import all Init.Data.Array.Subarray.Split
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Array.Subarray
+public import WellDefinedMathlib.Init.Data.Bool
+public import WellDefinedMathlib.Init.Data.Int.DivMod.Basic
+public import WellDefinedMathlib.Init.Data.Nat.Gcd
 
 /-!
 # Well-definedness tags for `Init.Data.Array.Subarray.Split`
@@ -12,6 +15,8 @@ Mirror of `Init.Data.Array.Subarray.Split` (see `scripts/mirror.py`). The import
 lines (a checklist of the declarations of `Init.Data.Array.Subarray.Split`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

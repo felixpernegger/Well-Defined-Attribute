@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Basic
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy`
@@ -10,6 +13,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy` (se
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy`) are generated; everything else
 is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

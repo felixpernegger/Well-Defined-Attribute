@@ -1,7 +1,10 @@
-import Mathlib.Logic.Function.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Set.Defs
-import WellDefinedMathlib.Mathlib.Logic.Function.Defs
+module
+
+public import Mathlib.Logic.Function.Basic
+import all Mathlib.Logic.Function.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Set.Defs
+public import WellDefinedMathlib.Mathlib.Logic.Function.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Logic.Function.Basic`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Logic.Function.Basic` (see `scripts/mirror.py`). The imports 
 lines (a checklist of the declarations of `Mathlib.Logic.Function.Basic`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,10 +1,13 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique
-import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
-import WellDefinedMathlib.Mathlib.Algebra.Order.Round
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
-import WellDefinedMathlib.Mathlib.Data.PNat.Basic
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique
+public import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Round
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
+public import WellDefinedMathlib.Mathlib.Data.PNat.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex`
@@ -14,6 +17,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

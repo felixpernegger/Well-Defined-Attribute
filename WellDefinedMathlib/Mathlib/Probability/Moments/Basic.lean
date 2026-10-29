@@ -1,7 +1,10 @@
-import Mathlib.Probability.Moments.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Probability.Density
-import WellDefinedMathlib.Mathlib.Probability.Moments.Variance
+module
+
+public import Mathlib.Probability.Moments.Basic
+import all Mathlib.Probability.Moments.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Probability.Density
+public import WellDefinedMathlib.Mathlib.Probability.Moments.Variance
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.Moments.Basic`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Probability.Moments.Basic` (see `scripts/mirror.py`). The imp
 `--|` lines (a checklist of the declarations of `Mathlib.Probability.Moments.Basic`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 
@@ -33,6 +38,7 @@ declare_well_defined {Ω : Type*} [MeasurableSpace Ω] (X : Ω → ℝ) (p : ℕ
   all_goals first
     | infer_instance
     | exact Filter.Eventually.of_forall fun _ => ⟨inferInstance, h_wd_1⟩
+    | exact Filter.Eventually.of_forall fun _ => ⟨fun _ _ => inferInstance, fun _ _ => h_wd_1⟩
     | exact h_wd_2
 
 --| def ProbabilityTheory.mgf.{u_1} {Ω : Type u_1} {m : MeasurableSpace Ω} (X : Ω → ℝ)

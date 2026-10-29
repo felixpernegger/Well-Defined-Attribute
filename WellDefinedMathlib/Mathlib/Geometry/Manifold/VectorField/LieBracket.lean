@@ -1,6 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Geometry.Manifold.VectorField.Pullback
+module
+
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+import all Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Geometry.Manifold.VectorField.Pullback
 
 /-!
 # Well-definedness tags for `Mathlib.Geometry.Manifold.VectorField.LieBracket`
@@ -10,6 +13,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Geometry.Manifold.VectorField.LieBracket`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

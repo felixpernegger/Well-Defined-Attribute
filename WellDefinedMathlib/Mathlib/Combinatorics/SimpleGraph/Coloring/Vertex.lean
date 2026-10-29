@@ -1,7 +1,10 @@
-import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
-import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
+import all Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
+public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex`
@@ -11,6 +14,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,12 +1,15 @@
-import Mathlib.RingTheory.Ideal.Maps
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic
-import WellDefinedMathlib.Mathlib.Data.DFinsupp.Defs
-import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
-import WellDefinedMathlib.Mathlib.Order.KrullDimension
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Span
+module
+
+public import Mathlib.RingTheory.Ideal.Maps
+import all Mathlib.RingTheory.Ideal.Maps
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic
+public import WellDefinedMathlib.Mathlib.Data.DFinsupp.Defs
+public import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
+public import WellDefinedMathlib.Mathlib.Order.KrullDimension
+public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Span
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.Ideal.Maps`
@@ -15,6 +18,8 @@ Mirror of `Mathlib.RingTheory.Ideal.Maps` (see `scripts/mirror.py`). The imports
 lines (a checklist of the declarations of `Mathlib.RingTheory.Ideal.Maps`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

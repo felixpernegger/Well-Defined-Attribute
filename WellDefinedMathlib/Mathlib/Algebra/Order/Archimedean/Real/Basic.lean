@@ -1,8 +1,11 @@
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Order.Round
-import WellDefinedMathlib.Mathlib.Data.PNat.Basic
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import all Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Round
+public import WellDefinedMathlib.Mathlib.Data.PNat.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Order.Archimedean.Real.Basic`
@@ -12,6 +15,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Algebra.Order.Archimedean.Real.Basic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

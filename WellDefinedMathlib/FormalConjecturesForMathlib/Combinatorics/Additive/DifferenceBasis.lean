@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis
+import all FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis`
@@ -10,6 +13,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis` (
 `FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis`) are generated; everything else
 is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

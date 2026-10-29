@@ -1,7 +1,10 @@
-import Init.Data.Array.OfFn
-import WellDefined
-import WellDefinedMathlib.Init.Data.Array.Attach
-import WellDefinedMathlib.Init.Data.List.FinRange
+module
+
+public import Init.Data.Array.OfFn
+import all Init.Data.Array.OfFn
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Array.Attach
+public import WellDefinedMathlib.Init.Data.List.FinRange
 
 /-!
 # Well-definedness tags for `Init.Data.Array.OfFn`
@@ -10,6 +13,8 @@ Mirror of `Init.Data.Array.OfFn` (see `scripts/mirror.py`). The imports and the 
 checklist of the declarations of `Init.Data.Array.OfFn`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

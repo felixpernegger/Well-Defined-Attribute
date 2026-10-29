@@ -1,9 +1,12 @@
-import Init.Data.Vector.Algebra
-import WellDefined
-import WellDefinedMathlib.Init.Data.Fin.Iterate
-import WellDefinedMathlib.Init.Data.Ord.Basic
-import WellDefinedMathlib.Init.Data.Rat.Lemmas
-import WellDefinedMathlib.Init.Data.Vector.Basic
+module
+
+public import Init.Data.Vector.Algebra
+import all Init.Data.Vector.Algebra
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Fin.Iterate
+public import WellDefinedMathlib.Init.Data.Ord.Basic
+public import WellDefinedMathlib.Init.Data.Rat.Lemmas
+public import WellDefinedMathlib.Init.Data.Vector.Basic
 
 /-!
 # Well-definedness tags for `Init.Data.Vector.Algebra`
@@ -12,6 +15,8 @@ Mirror of `Init.Data.Vector.Algebra` (see `scripts/mirror.py`). The imports and 
 (a checklist of the declarations of `Init.Data.Vector.Algebra`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

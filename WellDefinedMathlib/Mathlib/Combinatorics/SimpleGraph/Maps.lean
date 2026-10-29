@@ -1,7 +1,10 @@
-import Mathlib.Combinatorics.SimpleGraph.Maps
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Basic
-import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Maps
+import all Mathlib.Combinatorics.SimpleGraph.Maps
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Basic
+public import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Maps`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Combinatorics.SimpleGraph.Maps` (see `scripts/mirror.py`). Th
 the `--|` lines (a checklist of the declarations of `Mathlib.Combinatorics.SimpleGraph.Maps`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

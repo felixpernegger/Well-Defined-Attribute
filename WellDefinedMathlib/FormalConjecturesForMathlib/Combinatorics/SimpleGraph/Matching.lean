@@ -1,11 +1,14 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
-import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
-import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching`
@@ -15,6 +18,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching` (see
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

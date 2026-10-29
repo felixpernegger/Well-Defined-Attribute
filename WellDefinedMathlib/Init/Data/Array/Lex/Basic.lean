@@ -1,7 +1,10 @@
-import Init.Data.Array.Lex.Basic
-import WellDefined
-import WellDefinedMathlib.Init.Data.Array.Lemmas
-import WellDefinedMathlib.Init.Data.Range.Polymorphic.Basic
+module
+
+public import Init.Data.Array.Lex.Basic
+import all Init.Data.Array.Lex.Basic
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Array.Lemmas
+public import WellDefinedMathlib.Init.Data.Range.Polymorphic.Basic
 
 /-!
 # Well-definedness tags for `Init.Data.Array.Lex.Basic`
@@ -10,6 +13,8 @@ Mirror of `Init.Data.Array.Lex.Basic` (see `scripts/mirror.py`). The imports and
 (a checklist of the declarations of `Init.Data.Array.Lex.Basic`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

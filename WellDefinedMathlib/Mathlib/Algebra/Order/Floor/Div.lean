@@ -1,9 +1,12 @@
-import Mathlib.Algebra.Order.Floor.Div
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
-import WellDefinedMathlib.Mathlib.Data.Finset.Max
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
-import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+module
+
+public import Mathlib.Algebra.Order.Floor.Div
+import all Mathlib.Algebra.Order.Floor.Div
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
+public import WellDefinedMathlib.Mathlib.Data.Finset.Max
+public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Order.Floor.Div`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.Algebra.Order.Floor.Div` (see `scripts/mirror.py`). The impor
 lines (a checklist of the declarations of `Mathlib.Algebra.Order.Floor.Div`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,5 +1,8 @@
-import Mathlib.Data.Rat.Init
-import WellDefinedMathlib.Core
+module
+
+public import Mathlib.Data.Rat.Init
+import all Mathlib.Data.Rat.Init
+public import WellDefinedMathlib.Core
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Rat.Init`
@@ -8,6 +11,8 @@ Mirror of `Mathlib.Data.Rat.Init` (see `scripts/mirror.py`). The imports and the
 checklist of the declarations of `Mathlib.Data.Rat.Init`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

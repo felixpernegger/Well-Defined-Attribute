@@ -1,8 +1,11 @@
-import Mathlib.RingTheory.Polynomial.Bernstein
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+module
+
+public import Mathlib.RingTheory.Polynomial.Bernstein
+import all Mathlib.RingTheory.Polynomial.Bernstein
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
+public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.Polynomial.Bernstein`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.RingTheory.Polynomial.Bernstein` (see `scripts/mirror.py`). T
 the `--|` lines (a checklist of the declarations of `Mathlib.RingTheory.Polynomial.Bernstein`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

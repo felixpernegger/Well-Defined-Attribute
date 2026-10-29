@@ -1,9 +1,12 @@
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Maps
-import WellDefinedMathlib.Mathlib.Data.Finset.Max
-import WellDefinedMathlib.Mathlib.Data.Finset.Sym
-import WellDefinedMathlib.Mathlib.Data.Set.Card
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+import all Mathlib.Combinatorics.SimpleGraph.Finite
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Maps
+public import WellDefinedMathlib.Mathlib.Data.Finset.Max
+public import WellDefinedMathlib.Mathlib.Data.Finset.Sym
+public import WellDefinedMathlib.Mathlib.Data.Set.Card
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Finite`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.Combinatorics.SimpleGraph.Finite` (see `scripts/mirror.py`). 
 the `--|` lines (a checklist of the declarations of `Mathlib.Combinatorics.SimpleGraph.Finite`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

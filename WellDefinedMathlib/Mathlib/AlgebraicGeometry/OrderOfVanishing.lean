@@ -1,13 +1,16 @@
-import Mathlib.AlgebraicGeometry.OrderOfVanishing
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.AlgebraicGeometry.Scheme
-import WellDefinedMathlib.Mathlib.Basic.NNReal.Defs
-import WellDefinedMathlib.Mathlib.FieldTheory.Galois.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Height
-import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.Trace.Defs
-import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
-import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
+module
+
+public import Mathlib.AlgebraicGeometry.OrderOfVanishing
+import all Mathlib.AlgebraicGeometry.OrderOfVanishing
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.Scheme
+public import WellDefinedMathlib.Mathlib.Basic.NNReal.Defs
+public import WellDefinedMathlib.Mathlib.FieldTheory.Galois.Basic
+public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Height
+public import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Basic
+public import WellDefinedMathlib.Mathlib.RingTheory.Trace.Defs
+public import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
+public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `Mathlib.AlgebraicGeometry.OrderOfVanishing`
@@ -17,6 +20,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.AlgebraicGeometry.OrderOfVanishing`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

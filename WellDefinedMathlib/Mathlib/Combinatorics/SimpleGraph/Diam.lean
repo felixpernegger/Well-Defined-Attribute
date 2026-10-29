@@ -1,6 +1,9 @@
-import Mathlib.Combinatorics.SimpleGraph.Diam
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Metric
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Diam
+import all Mathlib.Combinatorics.SimpleGraph.Diam
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Metric
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Diam`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Combinatorics.SimpleGraph.Diam` (see `scripts/mirror.py`). Th
 the `--|` lines (a checklist of the declarations of `Mathlib.Combinatorics.SimpleGraph.Diam`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,6 +1,9 @@
-import Mathlib.NumberTheory.LucasLehmer
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.NumberTheory.Fermat
+module
+
+public import Mathlib.NumberTheory.LucasLehmer
+import all Mathlib.NumberTheory.LucasLehmer
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.NumberTheory.Fermat
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.LucasLehmer`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.NumberTheory.LucasLehmer` (see `scripts/mirror.py`). The impo
 `--|` lines (a checklist of the declarations of `Mathlib.NumberTheory.LucasLehmer`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

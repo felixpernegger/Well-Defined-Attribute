@@ -1,8 +1,11 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.DeleteEdges
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
-import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.DeleteEdges
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
+public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference`
@@ -12,6 +15,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference` 
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

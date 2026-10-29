@@ -1,8 +1,11 @@
-import Mathlib.Algebra.Group.Pointwise.Set.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Prod
-import WellDefinedMathlib.Mathlib.Order.Lex
-import WellDefinedMathlib.Mathlib.Order.SymmDiff
+module
+
+public import Mathlib.Algebra.Group.Pointwise.Set.Basic
+import all Mathlib.Algebra.Group.Pointwise.Set.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Prod
+public import WellDefinedMathlib.Mathlib.Order.Lex
+public import WellDefinedMathlib.Mathlib.Order.SymmDiff
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Group.Pointwise.Set.Basic`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Algebra.Group.Pointwise.Set.Basic` (see `scripts/mirror.py`).
 the `--|` lines (a checklist of the declarations of `Mathlib.Algebra.Group.Pointwise.Set.Basic`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

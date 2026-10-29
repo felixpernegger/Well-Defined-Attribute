@@ -1,9 +1,12 @@
-import Mathlib.CategoryTheory.Sites.Grothendieck
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
-import WellDefinedMathlib.Mathlib.Data.Finset.Union
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
-import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
+module
+
+public import Mathlib.CategoryTheory.Sites.Grothendieck
+import all Mathlib.CategoryTheory.Sites.Grothendieck
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+public import WellDefinedMathlib.Mathlib.Data.Finset.Union
+public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+public import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.CategoryTheory.Sites.Grothendieck`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.CategoryTheory.Sites.Grothendieck` (see `scripts/mirror.py`).
 the `--|` lines (a checklist of the declarations of `Mathlib.CategoryTheory.Sites.Grothendieck`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

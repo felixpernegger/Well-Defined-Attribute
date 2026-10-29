@@ -1,6 +1,9 @@
-import Init.Data.Fin.OverflowAware
-import WellDefined
-import WellDefinedMathlib.Init.Data.Fin.Lemmas
+module
+
+public import Init.Data.Fin.OverflowAware
+import all Init.Data.Fin.OverflowAware
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Fin.Lemmas
 
 /-!
 # Well-definedness tags for `Init.Data.Fin.OverflowAware`
@@ -9,6 +12,8 @@ Mirror of `Init.Data.Fin.OverflowAware` (see `scripts/mirror.py`). The imports a
 lines (a checklist of the declarations of `Init.Data.Fin.OverflowAware`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

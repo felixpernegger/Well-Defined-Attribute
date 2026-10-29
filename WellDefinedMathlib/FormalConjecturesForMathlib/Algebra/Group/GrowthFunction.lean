@@ -1,9 +1,12 @@
-import FormalConjecturesForMathlib.Algebra.Group.GrowthFunction
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
-import WellDefinedMathlib.Mathlib.Data.Nat.Fib.Basic
-import WellDefinedMathlib.Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+module
+
+public import FormalConjecturesForMathlib.Algebra.Group.GrowthFunction
+import all FormalConjecturesForMathlib.Algebra.Group.GrowthFunction
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import WellDefinedMathlib.Mathlib.Data.Nat.Fib.Basic
+public import WellDefinedMathlib.Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Algebra.Group.GrowthFunction`
@@ -13,6 +16,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Algebra.Group.GrowthFunction`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

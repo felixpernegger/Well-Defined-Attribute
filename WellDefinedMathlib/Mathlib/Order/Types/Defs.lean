@@ -1,7 +1,10 @@
-import Mathlib.Order.Types.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Set.Operations
-import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
+module
+
+public import Mathlib.Order.Types.Defs
+import all Mathlib.Order.Types.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Set.Operations
+public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Order.Types.Defs`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Order.Types.Defs` (see `scripts/mirror.py`). The imports and 
 (a checklist of the declarations of `Mathlib.Order.Types.Defs`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

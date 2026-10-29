@@ -1,6 +1,9 @@
-import Mathlib.Data.EReal.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Basic.ENNReal.Basic
+module
+
+public import Mathlib.Data.EReal.Basic
+import all Mathlib.Data.EReal.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Basic.ENNReal.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Data.EReal.Basic`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Data.EReal.Basic` (see `scripts/mirror.py`). The imports and 
 (a checklist of the declarations of `Mathlib.Data.EReal.Basic`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

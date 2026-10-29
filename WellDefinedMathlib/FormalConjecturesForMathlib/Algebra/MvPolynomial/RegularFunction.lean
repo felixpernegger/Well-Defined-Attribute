@@ -1,9 +1,12 @@
-import FormalConjecturesForMathlib.Algebra.MvPolynomial.RegularFunction
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Data.Matrix.Mul
+module
+
+public import FormalConjecturesForMathlib.Algebra.MvPolynomial.RegularFunction
+import all FormalConjecturesForMathlib.Algebra.MvPolynomial.RegularFunction
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
+public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+public import WellDefinedMathlib.Mathlib.Data.Matrix.Mul
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Algebra.MvPolynomial.RegularFunction`
@@ -13,6 +16,8 @@ Mirror of `FormalConjecturesForMathlib.Algebra.MvPolynomial.RegularFunction` (se
 `FormalConjecturesForMathlib.Algebra.MvPolynomial.RegularFunction`) are generated; everything else
 is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

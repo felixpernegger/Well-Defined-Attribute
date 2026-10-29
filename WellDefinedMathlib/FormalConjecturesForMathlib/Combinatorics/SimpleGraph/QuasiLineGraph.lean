@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph`
@@ -10,6 +13,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph`
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,10 +1,13 @@
-import Mathlib.NumberTheory.Padics.PadicNorm
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Nat.Bits
-import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
-import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
-import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
-import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
+module
+
+public import Mathlib.NumberTheory.Padics.PadicNorm
+import all Mathlib.NumberTheory.Padics.PadicNorm
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Nat.Bits
+public import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
+public import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
+public import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
+public import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.Padics.PadicNorm`
@@ -13,6 +16,8 @@ Mirror of `Mathlib.NumberTheory.Padics.PadicNorm` (see `scripts/mirror.py`). The
 `--|` lines (a checklist of the declarations of `Mathlib.NumberTheory.Padics.PadicNorm`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,9 +1,12 @@
-import FormalConjecturesForMathlib.NumberTheory.SmoothScale
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.Basic
-import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Sign
+module
+
+public import FormalConjecturesForMathlib.NumberTheory.SmoothScale
+import all FormalConjecturesForMathlib.NumberTheory.SmoothScale
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Sign
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.NumberTheory.SmoothScale`
@@ -13,6 +16,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.NumberTheory.SmoothScale`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

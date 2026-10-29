@@ -1,8 +1,11 @@
-import Mathlib.Algebra.BigOperators.Expect
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
-import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic
-import WellDefinedMathlib.Mathlib.Data.Finset.Density
+module
+
+public import Mathlib.Algebra.BigOperators.Expect
+import all Mathlib.Algebra.BigOperators.Expect
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic
+public import WellDefinedMathlib.Mathlib.Data.Finset.Density
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.BigOperators.Expect`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Algebra.BigOperators.Expect` (see `scripts/mirror.py`). The i
 `--|` lines (a checklist of the declarations of `Mathlib.Algebra.BigOperators.Expect`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

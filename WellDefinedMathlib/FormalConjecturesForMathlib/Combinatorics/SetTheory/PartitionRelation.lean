@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelation
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Basic
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelation
+import all FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelation
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelation`
@@ -10,6 +13,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelation
 `FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelation`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,9 +1,12 @@
-import Mathlib.Probability.Moments.Variance
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.MeasureCompProd
-import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.Prod
+module
+
+public import Mathlib.Probability.Moments.Variance
+import all Mathlib.Probability.Moments.Variance
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.MeasureCompProd
+public import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.Prod
 
 /-!
 # Well-definedness tags for `Mathlib.Probability.Moments.Variance`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.Probability.Moments.Variance` (see `scripts/mirror.py`). The 
 `--|` lines (a checklist of the declarations of `Mathlib.Probability.Moments.Variance`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

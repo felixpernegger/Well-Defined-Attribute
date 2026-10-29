@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNumber
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
+module
+
+public import FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNumber
+import all FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNumber
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNumber`
@@ -10,6 +13,8 @@ Mirror of `FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNu
 `FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNumber`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

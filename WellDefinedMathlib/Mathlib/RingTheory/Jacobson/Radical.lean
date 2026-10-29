@@ -1,8 +1,11 @@
-import Mathlib.RingTheory.Jacobson.Radical
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
-import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
+module
+
+public import Mathlib.RingTheory.Jacobson.Radical
+import all Mathlib.RingTheory.Jacobson.Radical
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
+public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
+public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.Jacobson.Radical`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.RingTheory.Jacobson.Radical` (see `scripts/mirror.py`). The i
 `--|` lines (a checklist of the declarations of `Mathlib.RingTheory.Jacobson.Radical`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

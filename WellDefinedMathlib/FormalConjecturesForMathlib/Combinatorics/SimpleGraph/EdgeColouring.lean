@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring`
@@ -10,6 +13,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring` 
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,9 +1,12 @@
-import FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Basic.ENNReal.Basic
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
-import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
+module
+
+public import FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated
+import all FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Basic.ENNReal.Basic
+public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+public import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
+public import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated`
@@ -13,6 +16,8 @@ Mirror of `FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated` (se
 `FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated`) are generated; everything else
 is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

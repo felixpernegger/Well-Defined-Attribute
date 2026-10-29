@@ -1,7 +1,10 @@
-import Mathlib.MeasureTheory.VectorMeasure.Prod
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.VectorMeasure.Integral
+module
+
+public import Mathlib.MeasureTheory.VectorMeasure.Prod
+import all Mathlib.MeasureTheory.VectorMeasure.Prod
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.VectorMeasure.Integral
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.VectorMeasure.Prod`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.MeasureTheory.VectorMeasure.Prod` (see `scripts/mirror.py`). 
 the `--|` lines (a checklist of the declarations of `Mathlib.MeasureTheory.VectorMeasure.Prod`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,9 +1,12 @@
-import Init.Data.Rat.Basic
-import WellDefined
-import WellDefinedMathlib.Init.Data.Int.Bitwise.Basic
-import WellDefinedMathlib.Init.Data.Int.Repr
-import WellDefinedMathlib.Init.Data.Nat.Bitwise.Lemmas
-import WellDefinedMathlib.Init.Data.Nat.Coprime
+module
+
+public import Init.Data.Rat.Basic
+import all Init.Data.Rat.Basic
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.Int.Bitwise.Basic
+public import WellDefinedMathlib.Init.Data.Int.Repr
+public import WellDefinedMathlib.Init.Data.Nat.Bitwise.Lemmas
+public import WellDefinedMathlib.Init.Data.Nat.Coprime
 
 /-!
 # Well-definedness tags for `Init.Data.Rat.Basic`
@@ -12,6 +15,8 @@ Mirror of `Init.Data.Rat.Basic` (see `scripts/mirror.py`). The imports and the `
 checklist of the declarations of `Init.Data.Rat.Basic`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

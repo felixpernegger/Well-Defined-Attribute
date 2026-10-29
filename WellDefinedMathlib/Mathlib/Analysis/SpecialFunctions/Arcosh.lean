@@ -1,10 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Arcosh
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.LogDeriv
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.Basic
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+import all Mathlib.Analysis.SpecialFunctions.Arcosh
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.LogDeriv
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Arcosh`
@@ -13,6 +16,8 @@ Mirror of `Mathlib.Analysis.SpecialFunctions.Arcosh` (see `scripts/mirror.py`). 
 the `--|` lines (a checklist of the declarations of `Mathlib.Analysis.SpecialFunctions.Arcosh`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

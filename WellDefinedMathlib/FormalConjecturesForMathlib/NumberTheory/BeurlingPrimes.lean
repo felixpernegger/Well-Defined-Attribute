@@ -1,11 +1,14 @@
-import FormalConjecturesForMathlib.NumberTheory.BeurlingPrimes
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finsupp.Basic
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
-import WellDefinedMathlib.Mathlib.Data.PNat.Notation
-import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
+module
+
+public import FormalConjecturesForMathlib.NumberTheory.BeurlingPrimes
+import all FormalConjecturesForMathlib.NumberTheory.BeurlingPrimes
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finsupp.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
+public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+public import WellDefinedMathlib.Mathlib.Data.PNat.Notation
+public import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.NumberTheory.BeurlingPrimes`
@@ -15,6 +18,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.NumberTheory.BeurlingPrimes`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

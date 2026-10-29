@@ -1,8 +1,11 @@
-import Mathlib.LinearAlgebra.Matrix.SemiringInverse
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finsupp.Basic
-import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
-import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Sign
+module
+
+public import Mathlib.LinearAlgebra.Matrix.SemiringInverse
+import all Mathlib.LinearAlgebra.Matrix.SemiringInverse
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finsupp.Basic
+public import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
+public import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Sign
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Matrix.SemiringInverse`
@@ -12,6 +15,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.LinearAlgebra.Matrix.SemiringInverse`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

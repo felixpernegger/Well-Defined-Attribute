@@ -1,8 +1,11 @@
-import Init.Data.List.Lemmas
-import WellDefined
-import WellDefinedMathlib.Init.Data.List.BasicAux
-import WellDefinedMathlib.Init.Data.List.Control
-import WellDefinedMathlib.Init.Data.Option.Lemmas
+module
+
+public import Init.Data.List.Lemmas
+import all Init.Data.List.Lemmas
+public import WellDefined
+public import WellDefinedMathlib.Init.Data.List.BasicAux
+public import WellDefinedMathlib.Init.Data.List.Control
+public import WellDefinedMathlib.Init.Data.Option.Lemmas
 
 /-!
 # Well-definedness tags for `Init.Data.List.Lemmas`
@@ -11,6 +14,8 @@ Mirror of `Init.Data.List.Lemmas` (see `scripts/mirror.py`). The imports and the
 checklist of the declarations of `Init.Data.List.Lemmas`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

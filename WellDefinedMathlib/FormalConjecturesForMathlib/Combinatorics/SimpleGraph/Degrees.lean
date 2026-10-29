@@ -1,8 +1,11 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
-import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
+public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees`
@@ -12,6 +15,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees` (see
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

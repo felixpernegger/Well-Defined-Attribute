@@ -1,8 +1,11 @@
-import FormalConjecturesForMathlib.Analysis.SpecialFunctions.AdditiveCharacter
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Complex.Log
-import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
-import WellDefinedMathlib.Mathlib.Topology.FiberBundle.Trivialization
+module
+
+public import FormalConjecturesForMathlib.Analysis.SpecialFunctions.AdditiveCharacter
+import all FormalConjecturesForMathlib.Analysis.SpecialFunctions.AdditiveCharacter
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+public import WellDefinedMathlib.Mathlib.Topology.FiberBundle.Trivialization
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Analysis.SpecialFunctions.AdditiveCharacter`
@@ -12,6 +15,8 @@ Mirror of `FormalConjecturesForMathlib.Analysis.SpecialFunctions.AdditiveCharact
 `FormalConjecturesForMathlib.Analysis.SpecialFunctions.AdditiveCharacter`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

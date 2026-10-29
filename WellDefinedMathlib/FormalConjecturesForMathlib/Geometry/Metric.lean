@@ -1,11 +1,14 @@
-import FormalConjecturesForMathlib.Geometry.Metric
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Basic.ENNReal.Basic
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Data.Finset.Sym
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
-import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
-import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
+module
+
+public import FormalConjecturesForMathlib.Geometry.Metric
+import all FormalConjecturesForMathlib.Geometry.Metric
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Basic.ENNReal.Basic
+public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+public import WellDefinedMathlib.Mathlib.Data.Finset.Sym
+public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+public import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
+public import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Geometry.Metric`
@@ -15,6 +18,8 @@ and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Geometry.Metric`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

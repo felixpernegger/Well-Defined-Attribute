@@ -1,12 +1,15 @@
-import Mathlib.Analysis.Fourier.AddCircle
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Trace
-import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
-import WellDefinedMathlib.Mathlib.Topology.FiberBundle.Trivialization
+module
+
+public import Mathlib.Analysis.Fourier.AddCircle
+import all Mathlib.Analysis.Fourier.AddCircle
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Trace
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
+public import WellDefinedMathlib.Mathlib.Topology.FiberBundle.Trivialization
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Fourier.AddCircle`
@@ -15,6 +18,8 @@ Mirror of `Mathlib.Analysis.Fourier.AddCircle` (see `scripts/mirror.py`). The im
 `--|` lines (a checklist of the declarations of `Mathlib.Analysis.Fourier.AddCircle`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

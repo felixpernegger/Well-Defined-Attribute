@@ -1,7 +1,10 @@
-import Mathlib.GroupTheory.SpecificGroups.Alternating
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Nat.Totient
-import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Fin
+module
+
+public import Mathlib.GroupTheory.SpecificGroups.Alternating
+import all Mathlib.GroupTheory.SpecificGroups.Alternating
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Nat.Totient
+public import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Fin
 
 /-!
 # Well-definedness tags for `Mathlib.GroupTheory.SpecificGroups.Alternating`
@@ -11,6 +14,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.GroupTheory.SpecificGroups.Alternating`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,7 +1,10 @@
-import Mathlib.Dynamics.PeriodicPts.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
-import WellDefinedMathlib.Mathlib.Data.PNat.Notation
+module
+
+public import Mathlib.Dynamics.PeriodicPts.Defs
+import all Mathlib.Dynamics.PeriodicPts.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
+public import WellDefinedMathlib.Mathlib.Data.PNat.Notation
 
 /-!
 # Well-definedness tags for `Mathlib.Dynamics.PeriodicPts.Defs`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Dynamics.PeriodicPts.Defs` (see `scripts/mirror.py`). The imp
 `--|` lines (a checklist of the declarations of `Mathlib.Dynamics.PeriodicPts.Defs`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

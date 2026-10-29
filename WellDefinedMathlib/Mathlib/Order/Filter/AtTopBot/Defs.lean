@@ -1,9 +1,12 @@
-import Mathlib.Order.Filter.AtTopBot.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
-import WellDefinedMathlib.Mathlib.Order.Filter.Defs
-import WellDefinedMathlib.Mathlib.Order.SymmDiff
-import WellDefinedMathlib.Mathlib.Order.TypeTags
+module
+
+public import Mathlib.Order.Filter.AtTopBot.Defs
+import all Mathlib.Order.Filter.AtTopBot.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
+public import WellDefinedMathlib.Mathlib.Order.Filter.Defs
+public import WellDefinedMathlib.Mathlib.Order.SymmDiff
+public import WellDefinedMathlib.Mathlib.Order.TypeTags
 
 /-!
 # Well-definedness tags for `Mathlib.Order.Filter.AtTopBot.Defs`
@@ -12,6 +15,8 @@ Mirror of `Mathlib.Order.Filter.AtTopBot.Defs` (see `scripts/mirror.py`). The im
 `--|` lines (a checklist of the declarations of `Mathlib.Order.Filter.AtTopBot.Defs`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

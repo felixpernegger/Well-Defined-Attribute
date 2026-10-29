@@ -1,8 +1,11 @@
-import Mathlib.RingTheory.Nilpotent.Exp
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
+module
+
+public import Mathlib.RingTheory.Nilpotent.Exp
+import all Mathlib.RingTheory.Nilpotent.Exp
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.Nilpotent.Exp`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.RingTheory.Nilpotent.Exp` (see `scripts/mirror.py`). The impo
 `--|` lines (a checklist of the declarations of `Mathlib.RingTheory.Nilpotent.Exp`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

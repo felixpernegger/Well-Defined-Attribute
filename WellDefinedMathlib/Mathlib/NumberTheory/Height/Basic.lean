@@ -1,7 +1,10 @@
-import Mathlib.NumberTheory.Height.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
-import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
+module
+
+public import Mathlib.NumberTheory.Height.Basic
+import all Mathlib.NumberTheory.Height.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.Height.Basic`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.NumberTheory.Height.Basic` (see `scripts/mirror.py`). The imp
 `--|` lines (a checklist of the declarations of `Mathlib.NumberTheory.Height.Basic`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 
@@ -39,13 +44,12 @@ open WellDefined
 declare_well_defined {K : Type*} [Field K] [Height.AdmissibleAbsValues K] {ι : Type*}
     (x : ι → K) :
     Height.mulHeight x if [Finite ι, x ≠ 0] by
-  · exact (Function.ne_iff.1 h_wd_2).nonempty
-  · exact (Set.finite_range _).bddAbove
-  · exact (Set.finite_range _).bddAbove
-  · exact (Set.finite_range _).bddAbove
-  · have hs : (fun v : Height.AdmissibleAbsValues.nonarchAbsVal (K := K) ↦
-        ⨆ i, v.val (x i)).HasFiniteMulSupport := by fun_prop (disch := exact h_wd_2)
-    exact Set.Finite.preimage PLift.down_injective.injOn hs
+  all_goals first
+    | exact (Function.ne_iff.1 h_wd_2).nonempty
+    | exact (Set.finite_range _).bddAbove
+    | (have hs : (fun v : Height.AdmissibleAbsValues.nonarchAbsVal (K := K) ↦
+          ⨆ i, v.val (x i)).HasFiniteMulSupport := by fun_prop (disch := exact h_wd_2)
+       exact Set.Finite.preimage PLift.down_injective.injOn hs)
 
 --| def Height.logHeight.{u_1, u_2} {K : Type u_1} [Field K] [Height.AdmissibleAbsValues K]
 --|    {ι : Type u_2} (x : ι → K) : ℝ

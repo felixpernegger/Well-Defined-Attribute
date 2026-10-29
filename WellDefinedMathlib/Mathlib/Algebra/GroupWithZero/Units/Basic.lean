@@ -1,7 +1,10 @@
-import Mathlib.Algebra.GroupWithZero.Units.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Basic.IsEmpty.Defs
-import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
+module
+
+public import Mathlib.Algebra.GroupWithZero.Units.Basic
+import all Mathlib.Algebra.GroupWithZero.Units.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Basic.IsEmpty.Defs
+public import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.GroupWithZero.Units.Basic`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Algebra.GroupWithZero.Units.Basic` (see `scripts/mirror.py`).
 the `--|` lines (a checklist of the declarations of `Mathlib.Algebra.GroupWithZero.Units.Basic`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

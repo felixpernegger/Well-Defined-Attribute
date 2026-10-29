@@ -1,8 +1,11 @@
-import FormalConjecturesForMathlib.Combinatorics.YoungDiagram
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Basic
-import WellDefinedMathlib.Mathlib.Data.Finset.Preimage
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.YoungDiagram
+import all FormalConjecturesForMathlib.Combinatorics.YoungDiagram
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Basic
+public import WellDefinedMathlib.Mathlib.Data.Finset.Preimage
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.YoungDiagram`
@@ -12,6 +15,8 @@ The imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.Combinatorics.YoungDiagram`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

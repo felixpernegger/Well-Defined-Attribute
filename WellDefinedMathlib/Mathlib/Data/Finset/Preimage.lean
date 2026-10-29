@@ -1,8 +1,11 @@
-import Mathlib.Data.Finset.Preimage
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
-import WellDefinedMathlib.Mathlib.Data.Finset.Union
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+module
+
+public import Mathlib.Data.Finset.Preimage
+import all Mathlib.Data.Finset.Preimage
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
+public import WellDefinedMathlib.Mathlib.Data.Finset.Union
+public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Preimage`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.Data.Finset.Preimage` (see `scripts/mirror.py`). The imports 
 lines (a checklist of the declarations of `Mathlib.Data.Finset.Preimage`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

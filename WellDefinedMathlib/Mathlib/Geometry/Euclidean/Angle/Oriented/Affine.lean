@@ -1,6 +1,9 @@
-import Mathlib.Geometry.Euclidean.Angle.Oriented.Affine
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
+module
+
+public import Mathlib.Geometry.Euclidean.Angle.Oriented.Affine
+import all Mathlib.Geometry.Euclidean.Angle.Oriented.Affine
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
 
 /-!
 # Well-definedness tags for `Mathlib.Geometry.Euclidean.Angle.Oriented.Affine`
@@ -10,6 +13,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Geometry.Euclidean.Angle.Oriented.Affine`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

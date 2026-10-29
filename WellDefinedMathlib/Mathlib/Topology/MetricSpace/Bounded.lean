@@ -1,7 +1,10 @@
-import Mathlib.Topology.MetricSpace.Bounded
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
-import WellDefinedMathlib.Mathlib.Topology.EMetricSpace.Diam
+module
+
+public import Mathlib.Topology.MetricSpace.Bounded
+import all Mathlib.Topology.MetricSpace.Bounded
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
+public import WellDefinedMathlib.Mathlib.Topology.EMetricSpace.Diam
 
 /-!
 # Well-definedness tags for `Mathlib.Topology.MetricSpace.Bounded`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Topology.MetricSpace.Bounded` (see `scripts/mirror.py`). The 
 `--|` lines (a checklist of the declarations of `Mathlib.Topology.MetricSpace.Bounded`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

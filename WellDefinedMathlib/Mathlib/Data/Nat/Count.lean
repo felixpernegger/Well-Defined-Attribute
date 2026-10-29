@@ -1,6 +1,9 @@
-import Mathlib.Data.Nat.Count
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+module
+
+public import Mathlib.Data.Nat.Count
+import all Mathlib.Data.Nat.Count
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Count`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Data.Nat.Count` (see `scripts/mirror.py`). The imports and th
 checklist of the declarations of `Mathlib.Data.Nat.Count`) are generated; everything else is edited
 by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

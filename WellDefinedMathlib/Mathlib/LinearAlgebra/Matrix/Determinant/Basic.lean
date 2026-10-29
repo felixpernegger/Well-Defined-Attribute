@@ -1,7 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Fin
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.SemiringInverse
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import all Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Fin
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.SemiringInverse
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Matrix.Determinant.Basic`
@@ -11,6 +14,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.LinearAlgebra.Matrix.Determinant.Basic`) are generated; everything else is edited by hand.
 A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

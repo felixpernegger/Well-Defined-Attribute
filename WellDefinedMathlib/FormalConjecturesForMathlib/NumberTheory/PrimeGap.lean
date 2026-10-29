@@ -1,7 +1,10 @@
-import FormalConjecturesForMathlib.NumberTheory.PrimeGap
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Nat.Nth
-import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+module
+
+public import FormalConjecturesForMathlib.NumberTheory.PrimeGap
+import all FormalConjecturesForMathlib.NumberTheory.PrimeGap
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Nat.Nth
+public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.NumberTheory.PrimeGap`
@@ -11,6 +14,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `FormalConjecturesForMathlib.NumberTheory.PrimeGap`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

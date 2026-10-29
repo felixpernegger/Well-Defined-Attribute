@@ -1,7 +1,10 @@
-import Mathlib.MeasureTheory.Measure.Hausdorff
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.MeasureTheory.Constructions.Pi
-import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Haar.OfBasis
+module
+
+public import Mathlib.MeasureTheory.Measure.Hausdorff
+import all Mathlib.MeasureTheory.Measure.Hausdorff
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Constructions.Pi
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.Hausdorff`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.MeasureTheory.Measure.Hausdorff` (see `scripts/mirror.py`). T
 the `--|` lines (a checklist of the declarations of `Mathlib.MeasureTheory.Measure.Hausdorff`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

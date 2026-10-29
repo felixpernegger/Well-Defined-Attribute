@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot
+import all FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot`
@@ -10,6 +13,8 @@ Mirror of `FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot` (see
 `FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,10 +1,13 @@
-import Mathlib.Data.Finset.Lattice.Fold
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Group.Hom.Defs
-import WellDefinedMathlib.Mathlib.Data.Finset.Card
-import WellDefinedMathlib.Mathlib.Data.Nat.Find
-import WellDefinedMathlib.Mathlib.Order.SetNotation
-import WellDefinedMathlib.Mathlib.Order.TypeTags
+module
+
+public import Mathlib.Data.Finset.Lattice.Fold
+import all Mathlib.Data.Finset.Lattice.Fold
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Hom.Defs
+public import WellDefinedMathlib.Mathlib.Data.Finset.Card
+public import WellDefinedMathlib.Mathlib.Data.Nat.Find
+public import WellDefinedMathlib.Mathlib.Order.SetNotation
+public import WellDefinedMathlib.Mathlib.Order.TypeTags
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Lattice.Fold`
@@ -13,6 +16,8 @@ Mirror of `Mathlib.Data.Finset.Lattice.Fold` (see `scripts/mirror.py`). The impo
 `--|` lines (a checklist of the declarations of `Mathlib.Data.Finset.Lattice.Fold`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

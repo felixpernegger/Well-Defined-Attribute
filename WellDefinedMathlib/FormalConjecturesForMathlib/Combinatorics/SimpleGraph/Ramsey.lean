@@ -1,9 +1,12 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
-import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring
+public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey`
@@ -13,6 +16,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey` (see
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey`) are generated; everything else is
 edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

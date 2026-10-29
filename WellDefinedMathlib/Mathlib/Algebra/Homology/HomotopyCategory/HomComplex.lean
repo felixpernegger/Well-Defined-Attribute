@@ -1,10 +1,13 @@
-import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Homology.HomologicalComplex
-import WellDefinedMathlib.Mathlib.CategoryTheory.ConcreteCategory.Forget
-import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
-import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
+import all Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Homology.HomologicalComplex
+public import WellDefinedMathlib.Mathlib.CategoryTheory.ConcreteCategory.Forget
+public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Homology.HomotopyCategory.HomComplex`
@@ -14,6 +17,8 @@ imports and the `--|` lines (a checklist of the declarations of
 `Mathlib.Algebra.Homology.HomotopyCategory.HomComplex`) are generated; everything else is edited by
 hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

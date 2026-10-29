@@ -1,8 +1,11 @@
-import FormalConjecturesForMathlib.Geometry.«2d»
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.FormalConjecturesForMathlib.Data.Set.Triplewise
-import WellDefinedMathlib.FormalConjecturesForMathlib.Geometry.Metric
-import WellDefinedMathlib.Mathlib.Geometry.Euclidean.Angle.Oriented.Affine
+module
+
+public import FormalConjecturesForMathlib.Geometry.«2d»
+import all FormalConjecturesForMathlib.Geometry.«2d»
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.FormalConjecturesForMathlib.Data.Set.Triplewise
+public import WellDefinedMathlib.FormalConjecturesForMathlib.Geometry.Metric
+public import WellDefinedMathlib.Mathlib.Geometry.Euclidean.Angle.Oriented.Affine
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Geometry.2d`
@@ -11,6 +14,8 @@ Mirror of `FormalConjecturesForMathlib.Geometry.2d` (see `scripts/mirror.py`). T
 the `--|` lines (a checklist of the declarations of `FormalConjecturesForMathlib.Geometry.2d`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

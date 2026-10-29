@@ -1,6 +1,9 @@
-import Mathlib.AlgebraicGeometry.Modules.Presheaf
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.AlgebraicGeometry.Scheme
+module
+
+public import Mathlib.AlgebraicGeometry.Modules.Presheaf
+import all Mathlib.AlgebraicGeometry.Modules.Presheaf
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.Scheme
 
 /-!
 # Well-definedness tags for `Mathlib.AlgebraicGeometry.Modules.Presheaf`
@@ -10,6 +13,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.AlgebraicGeometry.Modules.Presheaf`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

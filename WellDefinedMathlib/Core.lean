@@ -1,107 +1,109 @@
-import WellDefined
-import Batteries.Data.List.Basic
-import WellDefinedMathlib.Init.Core
-import WellDefinedMathlib.Init.Data.Array.Attach
-import WellDefinedMathlib.Init.Data.Array.Basic
-import WellDefinedMathlib.Init.Data.Array.BasicAux
-import WellDefinedMathlib.Init.Data.Array.BinSearch
-import WellDefinedMathlib.Init.Data.Array.DecidableEq
-import WellDefinedMathlib.Init.Data.Array.FinRange
-import WellDefinedMathlib.Init.Data.Array.GetLit
-import WellDefinedMathlib.Init.Data.Array.InsertionSort
-import WellDefinedMathlib.Init.Data.Array.Lemmas
-import WellDefinedMathlib.Init.Data.Array.Lex.Basic
-import WellDefinedMathlib.Init.Data.Array.MinMax
-import WellDefinedMathlib.Init.Data.Array.OfFn
-import WellDefinedMathlib.Init.Data.Array.QSort.Basic
-import WellDefinedMathlib.Init.Data.Array.Set
-import WellDefinedMathlib.Init.Data.Array.Sort.Basic
-import WellDefinedMathlib.Init.Data.Array.Subarray.Split
-import WellDefinedMathlib.Init.Data.Array.Subarray
-import WellDefinedMathlib.Init.Data.Bool
-import WellDefinedMathlib.Init.Data.Cast
-import WellDefinedMathlib.Init.Data.Char.Basic
-import WellDefinedMathlib.Init.Data.Char.Lemmas
-import WellDefinedMathlib.Init.Data.Char.Ordinal
-import WellDefinedMathlib.Init.Data.Fin.Basic
-import WellDefinedMathlib.Init.Data.Fin.Fold
-import WellDefinedMathlib.Init.Data.Fin.Iterate
-import WellDefinedMathlib.Init.Data.Fin.Lemmas
-import WellDefinedMathlib.Init.Data.Fin.Log2
-import WellDefinedMathlib.Init.Data.Fin.OverflowAware
-import WellDefinedMathlib.Init.Data.Function
-import WellDefinedMathlib.Init.Data.Int.Basic
-import WellDefinedMathlib.Init.Data.Int.Bitwise.Basic
-import WellDefinedMathlib.Init.Data.Int.DivMod.Basic
-import WellDefinedMathlib.Init.Data.Int.Gcd
-import WellDefinedMathlib.Init.Data.Int.OfNat
-import WellDefinedMathlib.Init.Data.Int.Repr
-import WellDefinedMathlib.Init.Data.List.Attach
-import WellDefinedMathlib.Init.Data.List.Basic
-import WellDefinedMathlib.Init.Data.List.BasicAux
-import WellDefinedMathlib.Init.Data.List.Control
-import WellDefinedMathlib.Init.Data.List.ControlImpl
-import WellDefinedMathlib.Init.Data.List.FinRange
-import WellDefinedMathlib.Init.Data.List.Impl
-import WellDefinedMathlib.Init.Data.List.Lemmas
-import WellDefinedMathlib.Init.Data.List.MapIdx
-import WellDefinedMathlib.Init.Data.List.MinMaxIdx
-import WellDefinedMathlib.Init.Data.List.MinMaxOn
-import WellDefinedMathlib.Init.Data.List.Monadic
-import WellDefinedMathlib.Init.Data.List.OfFn
-import WellDefinedMathlib.Init.Data.List.Scan.Basic
-import WellDefinedMathlib.Init.Data.List.Sort.Basic
-import WellDefinedMathlib.Init.Data.List.Sort.Impl
-import WellDefinedMathlib.Init.Data.List.SplitOn.Basic
-import WellDefinedMathlib.Init.Data.List.ToArrayImpl
-import WellDefinedMathlib.Init.Data.Nat.Basic
-import WellDefinedMathlib.Init.Data.Nat.Bitwise.Basic
-import WellDefinedMathlib.Init.Data.Nat.Bitwise.Lemmas
-import WellDefinedMathlib.Init.Data.Nat.Control
-import WellDefinedMathlib.Init.Data.Nat.Coprime
-import WellDefinedMathlib.Init.Data.Nat.Div.Basic
-import WellDefinedMathlib.Init.Data.Nat.Fold
-import WellDefinedMathlib.Init.Data.Nat.Gcd
-import WellDefinedMathlib.Init.Data.Nat.Lcm
-import WellDefinedMathlib.Init.Data.Nat.Lemmas
-import WellDefinedMathlib.Init.Data.Nat.Log2
-import WellDefinedMathlib.Init.Data.Nat.PowMod
-import WellDefinedMathlib.Init.Data.Nat.Power2.Basic
-import WellDefinedMathlib.Init.Data.Nat.Sqrt.Basic
-import WellDefinedMathlib.Init.Data.Nat.ToString
-import WellDefinedMathlib.Init.Data.Option.Attach
-import WellDefinedMathlib.Init.Data.Option.Basic
-import WellDefinedMathlib.Init.Data.Option.BasicAux
-import WellDefinedMathlib.Init.Data.Option.Instances
-import WellDefinedMathlib.Init.Data.Option.Lemmas
-import WellDefinedMathlib.Init.Data.Ord.Basic
-import WellDefinedMathlib.Init.Data.Order.MinMaxOn
-import WellDefinedMathlib.Init.Data.Order.Ord
-import WellDefinedMathlib.Init.Data.Prod
-import WellDefinedMathlib.Init.Data.Range.Basic
-import WellDefinedMathlib.Init.Data.Range.Polymorphic.Basic
-import WellDefinedMathlib.Init.Data.Range.Polymorphic.PRange
-import WellDefinedMathlib.Init.Data.Rat.Basic
-import WellDefinedMathlib.Init.Data.Rat.Lemmas
-import WellDefinedMathlib.Init.Data.String.Basic
-import WellDefinedMathlib.Init.Data.String.Bootstrap
-import WellDefinedMathlib.Init.Data.String.Defs
-import WellDefinedMathlib.Init.Data.String.Extra
-import WellDefinedMathlib.Init.Data.String.Legacy
-import WellDefinedMathlib.Init.Data.String.Length
-import WellDefinedMathlib.Init.Data.String.Modify
-import WellDefinedMathlib.Init.Data.String.Search
-import WellDefinedMathlib.Init.Data.String.Substring
-import WellDefinedMathlib.Init.Data.String.TakeDrop
-import WellDefinedMathlib.Init.Data.Sum.Basic
-import WellDefinedMathlib.Init.Data.Vector.Algebra
-import WellDefinedMathlib.Init.Data.Vector.Attach
-import WellDefinedMathlib.Init.Data.Vector.Basic
-import WellDefinedMathlib.Init.Data.Vector.FinRange
-import WellDefinedMathlib.Init.Data.Vector.OfFn
-import WellDefinedMathlib.Init.GetElem
-import WellDefinedMathlib.Init.Prelude
-import WellDefinedMathlib.Init.Util
+module
+
+public import WellDefined
+public import Batteries.Data.List.Basic
+public import WellDefinedMathlib.Init.Core
+public import WellDefinedMathlib.Init.Data.Array.Attach
+public import WellDefinedMathlib.Init.Data.Array.Basic
+public import WellDefinedMathlib.Init.Data.Array.BasicAux
+public import WellDefinedMathlib.Init.Data.Array.BinSearch
+public import WellDefinedMathlib.Init.Data.Array.DecidableEq
+public import WellDefinedMathlib.Init.Data.Array.FinRange
+public import WellDefinedMathlib.Init.Data.Array.GetLit
+public import WellDefinedMathlib.Init.Data.Array.InsertionSort
+public import WellDefinedMathlib.Init.Data.Array.Lemmas
+public import WellDefinedMathlib.Init.Data.Array.Lex.Basic
+public import WellDefinedMathlib.Init.Data.Array.MinMax
+public import WellDefinedMathlib.Init.Data.Array.OfFn
+public import WellDefinedMathlib.Init.Data.Array.QSort.Basic
+public import WellDefinedMathlib.Init.Data.Array.Set
+public import WellDefinedMathlib.Init.Data.Array.Sort.Basic
+public import WellDefinedMathlib.Init.Data.Array.Subarray.Split
+public import WellDefinedMathlib.Init.Data.Array.Subarray
+public import WellDefinedMathlib.Init.Data.Bool
+public import WellDefinedMathlib.Init.Data.Cast
+public import WellDefinedMathlib.Init.Data.Char.Basic
+public import WellDefinedMathlib.Init.Data.Char.Lemmas
+public import WellDefinedMathlib.Init.Data.Char.Ordinal
+public import WellDefinedMathlib.Init.Data.Fin.Basic
+public import WellDefinedMathlib.Init.Data.Fin.Fold
+public import WellDefinedMathlib.Init.Data.Fin.Iterate
+public import WellDefinedMathlib.Init.Data.Fin.Lemmas
+public import WellDefinedMathlib.Init.Data.Fin.Log2
+public import WellDefinedMathlib.Init.Data.Fin.OverflowAware
+public import WellDefinedMathlib.Init.Data.Function
+public import WellDefinedMathlib.Init.Data.Int.Basic
+public import WellDefinedMathlib.Init.Data.Int.Bitwise.Basic
+public import WellDefinedMathlib.Init.Data.Int.DivMod.Basic
+public import WellDefinedMathlib.Init.Data.Int.Gcd
+public import WellDefinedMathlib.Init.Data.Int.OfNat
+public import WellDefinedMathlib.Init.Data.Int.Repr
+public import WellDefinedMathlib.Init.Data.List.Attach
+public import WellDefinedMathlib.Init.Data.List.Basic
+public import WellDefinedMathlib.Init.Data.List.BasicAux
+public import WellDefinedMathlib.Init.Data.List.Control
+public import WellDefinedMathlib.Init.Data.List.ControlImpl
+public import WellDefinedMathlib.Init.Data.List.FinRange
+public import WellDefinedMathlib.Init.Data.List.Impl
+public import WellDefinedMathlib.Init.Data.List.Lemmas
+public import WellDefinedMathlib.Init.Data.List.MapIdx
+public import WellDefinedMathlib.Init.Data.List.MinMaxIdx
+public import WellDefinedMathlib.Init.Data.List.MinMaxOn
+public import WellDefinedMathlib.Init.Data.List.Monadic
+public import WellDefinedMathlib.Init.Data.List.OfFn
+public import WellDefinedMathlib.Init.Data.List.Scan.Basic
+public import WellDefinedMathlib.Init.Data.List.Sort.Basic
+public import WellDefinedMathlib.Init.Data.List.Sort.Impl
+public import WellDefinedMathlib.Init.Data.List.SplitOn.Basic
+public import WellDefinedMathlib.Init.Data.List.ToArrayImpl
+public import WellDefinedMathlib.Init.Data.Nat.Basic
+public import WellDefinedMathlib.Init.Data.Nat.Bitwise.Basic
+public import WellDefinedMathlib.Init.Data.Nat.Bitwise.Lemmas
+public import WellDefinedMathlib.Init.Data.Nat.Control
+public import WellDefinedMathlib.Init.Data.Nat.Coprime
+public import WellDefinedMathlib.Init.Data.Nat.Div.Basic
+public import WellDefinedMathlib.Init.Data.Nat.Fold
+public import WellDefinedMathlib.Init.Data.Nat.Gcd
+public import WellDefinedMathlib.Init.Data.Nat.Lcm
+public import WellDefinedMathlib.Init.Data.Nat.Lemmas
+public import WellDefinedMathlib.Init.Data.Nat.Log2
+public import WellDefinedMathlib.Init.Data.Nat.PowMod
+public import WellDefinedMathlib.Init.Data.Nat.Power2.Basic
+public import WellDefinedMathlib.Init.Data.Nat.Sqrt.Basic
+public import WellDefinedMathlib.Init.Data.Nat.ToString
+public import WellDefinedMathlib.Init.Data.Option.Attach
+public import WellDefinedMathlib.Init.Data.Option.Basic
+public import WellDefinedMathlib.Init.Data.Option.BasicAux
+public import WellDefinedMathlib.Init.Data.Option.Instances
+public import WellDefinedMathlib.Init.Data.Option.Lemmas
+public import WellDefinedMathlib.Init.Data.Ord.Basic
+public import WellDefinedMathlib.Init.Data.Order.MinMaxOn
+public import WellDefinedMathlib.Init.Data.Order.Ord
+public import WellDefinedMathlib.Init.Data.Prod
+public import WellDefinedMathlib.Init.Data.Range.Basic
+public import WellDefinedMathlib.Init.Data.Range.Polymorphic.Basic
+public import WellDefinedMathlib.Init.Data.Range.Polymorphic.PRange
+public import WellDefinedMathlib.Init.Data.Rat.Basic
+public import WellDefinedMathlib.Init.Data.Rat.Lemmas
+public import WellDefinedMathlib.Init.Data.String.Basic
+public import WellDefinedMathlib.Init.Data.String.Bootstrap
+public import WellDefinedMathlib.Init.Data.String.Defs
+public import WellDefinedMathlib.Init.Data.String.Extra
+public import WellDefinedMathlib.Init.Data.String.Legacy
+public import WellDefinedMathlib.Init.Data.String.Length
+public import WellDefinedMathlib.Init.Data.String.Modify
+public import WellDefinedMathlib.Init.Data.String.Search
+public import WellDefinedMathlib.Init.Data.String.Substring
+public import WellDefinedMathlib.Init.Data.String.TakeDrop
+public import WellDefinedMathlib.Init.Data.Sum.Basic
+public import WellDefinedMathlib.Init.Data.Vector.Algebra
+public import WellDefinedMathlib.Init.Data.Vector.Attach
+public import WellDefinedMathlib.Init.Data.Vector.Basic
+public import WellDefinedMathlib.Init.Data.Vector.FinRange
+public import WellDefinedMathlib.Init.Data.Vector.OfFn
+public import WellDefinedMathlib.Init.GetElem
+public import WellDefinedMathlib.Init.Prelude
+public import WellDefinedMathlib.Init.Util
 
 /-!
 # Well-definedness tags for declarations outside of the mirrored libraries
@@ -114,6 +116,8 @@ holds the tags whose home (see `WellDefined.Mirror`) is not a module of a mirror
 which only mention declarations of `Lean`, Batteries, …; `#well_defined_home` prints
 `WellDefinedMathlib.Core` for them.
 -/
+
+@[expose] public section
 
 open WellDefined
 

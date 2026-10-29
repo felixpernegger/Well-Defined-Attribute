@@ -1,10 +1,13 @@
-import Mathlib.Algebra.Polynomial.Div
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
-import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
-import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
-import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
-import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
+module
+
+public import Mathlib.Algebra.Polynomial.Div
+import all Mathlib.Algebra.Polynomial.Div
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
+public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Polynomial.Div`
@@ -13,6 +16,8 @@ Mirror of `Mathlib.Algebra.Polynomial.Div` (see `scripts/mirror.py`). The import
 lines (a checklist of the declarations of `Mathlib.Algebra.Polynomial.Div`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

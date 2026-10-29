@@ -1,6 +1,9 @@
-import Mathlib.Algebra.Field.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Data.Rat.Init
+module
+
+public import Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Rat.Init
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Field.Defs`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.Algebra.Field.Defs` (see `scripts/mirror.py`). The imports an
 lines (a checklist of the declarations of `Mathlib.Algebra.Field.Defs`) are generated; everything
 else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

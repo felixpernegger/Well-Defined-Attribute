@@ -1,6 +1,9 @@
-import Mathlib.Combinatorics.SimpleGraph.CycleGraph
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Hasse
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
+import all Mathlib.Combinatorics.SimpleGraph.CycleGraph
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Hasse
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.CycleGraph`
@@ -10,6 +13,8 @@ and the `--|` lines (a checklist of the declarations of
 `Mathlib.Combinatorics.SimpleGraph.CycleGraph`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

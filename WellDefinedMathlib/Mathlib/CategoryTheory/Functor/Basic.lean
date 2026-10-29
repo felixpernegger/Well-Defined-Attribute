@@ -1,6 +1,9 @@
-import Mathlib.CategoryTheory.Functor.Basic
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
+module
+
+public import Mathlib.CategoryTheory.Functor.Basic
+import all Mathlib.CategoryTheory.Functor.Basic
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.CategoryTheory.Functor.Basic`
@@ -9,6 +12,8 @@ Mirror of `Mathlib.CategoryTheory.Functor.Basic` (see `scripts/mirror.py`). The 
 `--|` lines (a checklist of the declarations of `Mathlib.CategoryTheory.Functor.Basic`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

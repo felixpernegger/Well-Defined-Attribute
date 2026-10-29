@@ -1,8 +1,11 @@
-import Mathlib.NumberTheory.Harmonic.Defs
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-import WellDefinedMathlib.Mathlib.Data.Rat.Init
+module
+
+public import Mathlib.NumberTheory.Harmonic.Defs
+import all Mathlib.NumberTheory.Harmonic.Defs
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
+public import WellDefinedMathlib.Mathlib.Data.Rat.Init
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.Harmonic.Defs`
@@ -11,6 +14,8 @@ Mirror of `Mathlib.NumberTheory.Harmonic.Defs` (see `scripts/mirror.py`). The im
 `--|` lines (a checklist of the declarations of `Mathlib.NumberTheory.Harmonic.Defs`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

@@ -1,6 +1,9 @@
-import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Finite
+module
+
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated
+import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Finite
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated`
@@ -10,6 +13,8 @@ Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDomi
 `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated`) are generated;
 everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 

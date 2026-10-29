@@ -1,7 +1,10 @@
-import Mathlib.Combinatorics.SimpleGraph.Hasse
-import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
-import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Prod
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Hasse
+import all Mathlib.Combinatorics.SimpleGraph.Hasse
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Prod
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Hasse`
@@ -10,6 +13,8 @@ Mirror of `Mathlib.Combinatorics.SimpleGraph.Hasse` (see `scripts/mirror.py`). T
 the `--|` lines (a checklist of the declarations of `Mathlib.Combinatorics.SimpleGraph.Hasse`) are
 generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
 -/
+
+@[expose] public section
 
 open WellDefined
 
