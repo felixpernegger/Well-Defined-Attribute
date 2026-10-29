@@ -62,8 +62,7 @@ def a (n : ℕ) : ℕ :=
 
 /-- Auxiliary sequence $b(n) = a(2n-1)$. -/
 @[well_defined if [(1 : ℕ) ≤ (2 : ℕ) * n,
-    (2 : ℕ) ∣ (2 : ℕ) * n - (1 : ℕ)]
-  by all_goals try wd_conds]
+    (2 : ℕ) ∣ (2 : ℕ) * n - (1 : ℕ)]]
 def b (n : ℕ) : ℕ :=
   a (2 * n - 1)
 

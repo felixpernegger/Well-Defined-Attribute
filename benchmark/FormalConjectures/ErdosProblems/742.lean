@@ -51,8 +51,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 /-- A graph is diameter-2-critical if it has diameter $2$ and removing any edge
 increases the diameter beyond $2$. -/
 @[well_defined if [G.ediam ≠ ⊤,
-    G.diam = (2 : ℕ) → ∀ e ∈ G.edgeSet, (G.deleteEdges {e}).ediam ≠ ⊤]
-  by all_goals try wd_conds]
+    G.diam = (2 : ℕ) → ∀ e ∈ G.edgeSet, (G.deleteEdges {e}).ediam ≠ ⊤]]
 def IsDiameter2Critical (G : SimpleGraph V) : Prop :=
   G.diam = 2 ∧ ∀ e ∈ G.edgeSet, (G.deleteEdges {e}).diam ≠ 2
 

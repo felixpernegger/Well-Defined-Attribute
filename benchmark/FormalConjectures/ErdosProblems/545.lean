@@ -83,7 +83,6 @@ theorem erdos_545 : answer(sorry) ↔
 
 #well_defined_obligations erdos_545
 attribute [well_defined by
-  all_goals try wd_eventually
   wd_pointwise
   all_goals wd_lt_tactics
   ] erdos_545

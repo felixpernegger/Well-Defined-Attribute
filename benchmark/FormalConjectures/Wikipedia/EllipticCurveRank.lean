@@ -82,8 +82,7 @@ def toWeierstrass (E : RatEllipticCurve) : Affine ℚ :=
   { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := E.A, a₆ := E.B }
 
 /-- The rank of an elliptic curve over ℚ. -/
-@[well_defined if [Module.rank ℤ E.toWeierstrass.Point < Cardinal.aleph0]
-  by all_goals try wd_conds]
+@[well_defined if [Module.rank ℤ E.toWeierstrass.Point < Cardinal.aleph0]]
 noncomputable abbrev rank (E : RatEllipticCurve) : ℕ := finrank ℤ E.toWeierstrass.Point
 
 open WeierstrassCurve in
@@ -202,8 +201,7 @@ theorem naiveHeight_quadraticTwist (E : RatEllipticCurve) (d : ℤ) :
   ring_nf
 
 /-- The rank of the quadratic twist $E^d$ of an elliptic curve $E$ over $\mathbb{Q}$. -/
-@[well_defined if [Module.rank ℤ (E.quadraticTwist d).Point < Cardinal.aleph0]
-  by all_goals try wd_conds]
+@[well_defined if [Module.rank ℤ (E.quadraticTwist d).Point < Cardinal.aleph0]]
 noncomputable abbrev twistRank (E : RatEllipticCurve) (d : ℤ) : ℕ :=
   finrank ℤ (E.quadraticTwist d).Point
 

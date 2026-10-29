@@ -55,8 +55,7 @@ namespace GaussCircleProblem
 Let $N(r)$ be the number of points $(m, n)$ within a circle of radius $r$,
 where $m$ and $n$ are both integers.
 -/
-@[well_defined if [Set.Finite (α := ℤ × ℤ) {(m, n) : ℤ × ℤ | WithLp.toLp (2 : ENNReal) ![(↑m : ℝ), (↑n : ℝ)] ∈ Metric.closedBall (0 : ℝ^(2 : ℕ)) r}]
-  by all_goals try wd_conds]
+@[well_defined if [Set.Finite (α := ℤ × ℤ) {(m, n) : ℤ × ℤ | WithLp.toLp (2 : ENNReal) ![(↑m : ℝ), (↑n : ℝ)] ∈ Metric.closedBall (0 : ℝ^(2 : ℕ)) r}]]
 noncomputable abbrev N (r : ℝ) : ℕ :=
   { (m, n) : ℤ × ℤ | !₂[↑m, ↑n] ∈ Metric.closedBall (0 : ℝ²) r }.ncard
 
@@ -64,8 +63,7 @@ noncomputable abbrev N (r : ℝ) : ℕ :=
 Let $E(r)$ be the error term between the number of integral points inside the circle and the
 area of the circle; that is $N(r) = \pi r^2 + E(r)$.
 -/
-@[well_defined if [well_defined% (GaussCircleProblem.N r)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (GaussCircleProblem.N r)]]
 noncomputable abbrev E (r : ℝ) : ℝ := N r - π * r ^ 2
 
 /--

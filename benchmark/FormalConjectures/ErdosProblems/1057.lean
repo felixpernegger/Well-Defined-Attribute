@@ -54,8 +54,7 @@ namespace Erdos1057
 /--
 Let $C(x)$ count the number of Carmichael numbers in the interval $[1,x]$.
 -/
-@[well_defined if [Set.Finite (α := ℕ) {n : ℕ | _root_.IsCarmichael n ∧ (↑n : ℝ) ≤ x}]
-  by all_goals try wd_conds]
+@[well_defined if [Set.Finite (α := ℕ) {n : ℕ | _root_.IsCarmichael n ∧ (↑n : ℝ) ≤ x}]]
 noncomputable def carmichaelCounting (x : ℝ) : ℝ :=
   -- ported: `_root_.`, the definition of `FormalConjecturesForMathlib` that upstream uses;
   -- `open Nat` also finds Mathlib's new `Nat.IsCarmichael`.

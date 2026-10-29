@@ -42,8 +42,7 @@ namespace Erdos200
 The length of the longest arithmetic progression of primes in $\{1,\ldots,n\}$.
 -/
 @[well_defined if [Set.Nonempty (α := ℕ) {k : ℕ | ∃ s ⊆ Set.Icc (1 : ℕ) n, s.IsAPOfLength (↑k : ℕ∞) ∧ ∀ m ∈ s, Nat.Prime m},
-    BddAbove (α := ℕ) {k : ℕ | ∃ s ⊆ Set.Icc (1 : ℕ) n, s.IsAPOfLength (↑k : ℕ∞) ∧ ∀ m ∈ s, Nat.Prime m}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {k : ℕ | ∃ s ⊆ Set.Icc (1 : ℕ) n, s.IsAPOfLength (↑k : ℕ∞) ∧ ∀ m ∈ s, Nat.Prime m}]]
 noncomputable def longestPrimeArithmeticProgressions (n : ℕ) : ℕ :=
   sSup {(k : ℕ) | ∃ s ⊆ Set.Icc 1 n, s.IsAPOfLength k ∧ ∀ m ∈ s, m.Prime}
 

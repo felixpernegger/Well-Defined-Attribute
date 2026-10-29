@@ -48,22 +48,19 @@ noncomputable def localCount (n x y : ℕ) : ℕ :=
   ((Finset.Ioo x (x + y)).filter (HasMediumDivisor n)).card
 
 /-- Every window `(x, x+y)` has at most `ε y` integers with a divisor in `(n, 2n)`. -/
-@[well_defined if [∀ (x : ℕ), well_defined% (Erdos450.localCount n x y)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (x : ℕ), well_defined% (Erdos450.localCount n x y)]]
 def UniformlySparse (ε : ℝ) (n y : ℕ) : Prop := ∀ x : ℕ, (localCount n x y : ℝ) ≤ ε * (y : ℝ)
 
 /-- `Y ε n` is a sufficient window length: for every `ε > 0`, all large `n`, and
 every `y ≥ Y ε n`, the window is `ε`-sparse. -/
-@[well_defined if [∀ (ε : ℝ), (0 : ℝ) < ε → ∀ (N n : ℕ), N ≤ n → ∀ (y : ℕ), Y ε n ≤ y → well_defined% (Erdos450.UniformlySparse ε n y)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (ε : ℝ), (0 : ℝ) < ε → ∀ (N n : ℕ), N ≤ n → ∀ (y : ℕ), Y ε n ≤ y → well_defined% (Erdos450.UniformlySparse ε n y)]]
 def IsSufficientScale (Y : ℝ → ℕ → ℕ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ y : ℕ, Y ε n ≤ y → UniformlySparse ε n y
 
 /-- The least window length `y₀` such that every window `(x, x+y)` with `y ≥ y₀` is
 `ε`-sparse, or `⊤` if no such `y₀` exists. -/
 @[well_defined if [∀ (y z : ℕ), z ≥ y → well_defined% (Erdos450.UniformlySparse ε n z),
-    ∀ (y : { y : ℕ // ∀ z ≥ y, Erdos450.UniformlySparse ε n z }) (y z : ℕ), z ≥ y → well_defined% (Erdos450.UniformlySparse ε n z)]
-  by all_goals try wd_conds]
+    ∀ (y : { y : ℕ // ∀ z ≥ y, Erdos450.UniformlySparse ε n z }) (y z : ℕ), z ≥ y → well_defined% (Erdos450.UniformlySparse ε n z)]]
 noncomputable def windowThreshold (ε : ℝ) (n : ℕ) : ℕ∞ :=
   ⨅ y : {y : ℕ // ∀ z ≥ y, UniformlySparse ε n z}, (y.1 : ℕ∞)
 

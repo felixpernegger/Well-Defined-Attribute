@@ -42,8 +42,7 @@ $$a(n) = \sum_{k=0}^n (-4)^k \binom{n}{k}^2 \binom{n-k}{k}^2.$$
 namespace OeisA179524
 
 /-- The sequence $a(n) = \sum_{k=0}^n (-4)^k \binom{n}{k}^2 \binom{n-k}{k}^2$. -/
-@[well_defined if [∀ x ∈ Finset.range (n + (1 : ℕ)), x ≤ n]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.range (n + (1 : ℕ)), x ≤ n]]
 def a (n : ℕ) : ℤ :=
   ∑ k ∈ Finset.range (n + 1), (-4 : ℤ) ^ k * (n.choose k : ℤ) ^ 2 * ((n - k).choose k : ℤ) ^ 2
 

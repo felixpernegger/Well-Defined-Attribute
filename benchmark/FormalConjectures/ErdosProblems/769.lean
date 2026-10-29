@@ -74,8 +74,7 @@ def Admissible (n k : ℕ) : Prop :=
 
 /-- `c` is the minimal cutoff `c(n)`: every `k ≥ c` is admissible, and (when
 `c > 0`) `c - 1` is not. -/
-@[well_defined if [(∀ (k : ℕ), c ≤ k → Erdos769.Admissible n k) → ¬c = (0 : ℕ) → (1 : ℕ) ≤ c]
-  by all_goals try wd_conds]
+@[well_defined if [(∀ (k : ℕ), c ≤ k → Erdos769.Admissible n k) → ¬c = (0 : ℕ) → (1 : ℕ) ≤ c]]
 def IsCutoff (n c : ℕ) : Prop :=
   (∀ k, c ≤ k → Admissible n k) ∧ (c = 0 ∨ ¬Admissible n (c - 1))
 

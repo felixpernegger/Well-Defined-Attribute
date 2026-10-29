@@ -90,8 +90,7 @@ local notation:73 "a_[" n:0 "]" f:72 => modularFormAn n f
 
 /-- We need to reduce a rational modulo `p`, in practice we won't be dividing by zero since the
 conductor of the elliptic curve saves us. -/
-@[well_defined if [IsUnit (M := ZMod p) (↑q.den : ZMod p)]
-  by all_goals try wd_conds]
+@[well_defined if [IsUnit (M := ZMod p) (↑q.den : ZMod p)]]
 def ratRed (q : ℚ) (p : ℕ) : ZMod p :=
   (q.num : ZMod p) * (q.den : ZMod p)⁻¹
 
@@ -125,8 +124,7 @@ noncomputable def WeierstrassCurve.ap (E : WeierstrassCurve ℚ) [E.IsElliptic] 
  Proposition 5.8.5 of [diamondshurman2005]. -/
 @[well_defined if [ModularityConjecture.modularFormAn (1 : ℕ) f = (1 : ℂ) → (∀ (m n : ℕ), m.Coprime n → ModularityConjecture.modularFormAn (n * m) f = ModularityConjecture.modularFormAn n f * ModularityConjecture.modularFormAn m f) → ∀ (p r : ℕ), Nat.Prime p → (2 : ℕ) ≤ r → (↑N : ZMod p) ≠ (0 : ZMod p) → (1 : ℕ) ≤ r,
     ModularityConjecture.modularFormAn (1 : ℕ) f = (1 : ℂ) → (∀ (m n : ℕ), m.Coprime n → ModularityConjecture.modularFormAn (n * m) f = ModularityConjecture.modularFormAn n f * ModularityConjecture.modularFormAn m f) → ∀ (p r : ℕ), Nat.Prime p → (2 : ℕ) ≤ r → (↑N : ZMod p) ≠ (0 : ZMod p) → (↑p : ℂ) = (0 : ℂ) → (0 : ℤ) ≤ k - (1 : ℤ),
-    ModularityConjecture.modularFormAn (1 : ℕ) f = (1 : ℂ) → (∀ (m n : ℕ), m.Coprime n → ModularityConjecture.modularFormAn (n * m) f = ModularityConjecture.modularFormAn n f * ModularityConjecture.modularFormAn m f) → ∀ (p r : ℕ), Nat.Prime p → (2 : ℕ) ≤ r → (↑N : ZMod p) ≠ (0 : ZMod p) → (2 : ℕ) ≤ r]
-  by all_goals try wd_conds]
+    ModularityConjecture.modularFormAn (1 : ℕ) f = (1 : ℂ) → (∀ (m n : ℕ), m.Coprime n → ModularityConjecture.modularFormAn (n * m) f = ModularityConjecture.modularFormAn n f * ModularityConjecture.modularFormAn m f) → ∀ (p r : ℕ), Nat.Prime p → (2 : ℕ) ≤ r → (↑N : ZMod p) ≠ (0 : ZMod p) → (2 : ℕ) ≤ r]]
 def IsNormalisedEigenform {N : ℕ} {k : ℤ} (f : CuspForm (Gamma0 N) k) : Prop :=
   a_[1]f = 1 ∧
   (∀ (m n : ℕ), m.Coprime n → a_[n * m]f = a_[n]f * a_[m]f) ∧
@@ -177,8 +175,7 @@ At primes where the supplied equation has integral coefficients and nonsingular
 reduction, this is the normalized Frobenius trace and lies in $[-1,1]$. -/
 @[well_defined if [well_defined% (ModularityConjecture.WeierstrassCurve.ap E p),
     (0 : ℝ) ≤ (↑p : ℝ),
-    (2 : ℝ) * √(↑p : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    (2 : ℝ) * √(↑p : ℝ) ≠ (0 : ℝ)]]
 noncomputable def normalisedAp
     (E : WeierstrassCurve ℚ) [E.IsElliptic] (p : ℕ) : ℝ :=
   (ModularityConjecture.WeierstrassCurve.ap E p : ℝ) /
@@ -201,8 +198,7 @@ noncomputable def satoTateCDF (t : ℝ) : ℝ :=
 /-- For $a \le b$, the mass assigned to $[a,b]$ by the Sato–Tate distribution.
 This is a real-valued interval mass, not a `MeasureTheory.Measure` object. -/
 @[well_defined if [well_defined% (SatoTateConjecture.satoTateCDF b),
-    well_defined% (SatoTateConjecture.satoTateCDF a)]
-  by all_goals try wd_conds]
+    well_defined% (SatoTateConjecture.satoTateCDF a)]]
 noncomputable def satoTateMeasure (a b : ℝ) : ℝ :=
   satoTateCDF b - satoTateCDF a
 

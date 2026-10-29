@@ -40,8 +40,7 @@ open Filter Real
 
 namespace Erdos945
 
-@[well_defined if [n ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [n ≠ (0 : ℕ)]]
 abbrev τ  := fun (n : ℕ) => n.divisors.card
 
 /--

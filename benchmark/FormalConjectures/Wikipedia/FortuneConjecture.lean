@@ -69,8 +69,7 @@ that $p_{n+1}\\# + m$ is prime.
 product of all primes $\le p$; when $p$ is the $(n+1)$-st prime this equals the
 product of the first $n+1$ primes. Thus `fortunateNumber 0` corresponds to
 $F_1 = 3$ in the OEIS A005235 indexing. -/
-@[well_defined if [∀ (n_1 : ℕ), (1 : ℕ) < n_1 → (↑n : ℕ∞) < (Set.ofPred Nat.Prime).encard]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (n_1 : ℕ), (1 : ℕ) < n_1 → (↑n : ℕ∞) < (Set.ofPred Nat.Prime).encard]]
 noncomputable def fortunateNumber (n : ℕ) : ℕ :=
   Nat.find (exists_one_lt_prime_add (primorial (Nat.nth Nat.Prime n)))
 

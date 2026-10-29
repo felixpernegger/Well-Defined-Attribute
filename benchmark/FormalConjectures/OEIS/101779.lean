@@ -47,8 +47,7 @@ open scoped Nat.Prime
 /--
 A101779: `Ak n k` is true if for all $i$ from $1$ to $n$, $i \cdot k + (i - 1)$ is prime.
 -/
-@[well_defined if [∀ (i : ℕ), (1 : ℕ) ≤ i → i ≤ n → (1 : ℕ) ≤ i]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (i : ℕ), (1 : ℕ) ≤ i → i ≤ n → (1 : ℕ) ≤ i]]
 def Ak (n k : ℕ) : Prop :=
   ∀ (i : ℕ), 1 ≤ i → i ≤ n → (i * k + (i - 1)).Prime
 
@@ -62,8 +61,7 @@ or $0$ if no such $k$ is found.
 -/
 @[well_defined if [∀ (k : ℕ), well_defined% (OeisA101779.Ak n k),
     Set.Nonempty (α := ℕ) {k : ℕ | OeisA101779.Ak n k},
-    BddBelow (α := ℕ) {k : ℕ | OeisA101779.Ak n k}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {k : ℕ | OeisA101779.Ak n k}]]
 noncomputable def a (n : ℕ) : ℕ :=
   sInf { k : ℕ | Ak n k }
 

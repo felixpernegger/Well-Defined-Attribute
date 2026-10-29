@@ -50,8 +50,7 @@ there is a family of at least `k` many sets of vertices whose induced subgraphs 
 non-isomorphic.
 -/
 -- port: some conditions below did not re-elaborate in the old design; check them.
-@[well_defined if [∀ (𝒮 : Set (Set V)), (𝒮.Pairwise fun (s t : Set V) ↦ IsEmpty.{u_1 + 1} (SimpleGraph.induce s G ≃g SimpleGraph.induce t G)) → 𝒮.Finite]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (𝒮 : Set (Set V)), (𝒮.Pairwise fun (s t : Set V) ↦ IsEmpty.{u_1 + 1} (SimpleGraph.induce s G ≃g SimpleGraph.induce t G)) → 𝒮.Finite]]
 def HasManyNonIsomorphicInducedSubgraphs {V : Type*} (G : SimpleGraph V) (k : ℝ) : Prop :=
   ∃ 𝒮 : Set (Set V), (𝒮.Pairwise fun s t => IsEmpty (G.induce s ≃g G.induce t)) ∧
     k ≤ (𝒮.ncard : ℝ)

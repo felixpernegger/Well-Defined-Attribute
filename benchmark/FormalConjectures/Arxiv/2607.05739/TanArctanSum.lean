@@ -50,13 +50,11 @@ namespace Arxiv.«2607.05739»
 def gaussProd (n : ℕ) : GaussianInt := ∏ k ∈ Finset.Icc 1 n, (⟨1, (k : ℤ)⟩ : GaussianInt)
 
 /-- $A_n = \operatorname{Re} Z_n$. -/
-@[well_defined if [well_defined% (Arxiv.«2607.05739».gaussProd n)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (Arxiv.«2607.05739».gaussProd n)]]
 def A (n : ℕ) : ℤ := (gaussProd n).re
 
 /-- $B_n = \operatorname{Im} Z_n$. -/
-@[well_defined if [well_defined% (Arxiv.«2607.05739».gaussProd n)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (Arxiv.«2607.05739».gaussProd n)]]
 def B (n : ℕ) : ℤ := (gaussProd n).im
 
 /-- $x_n = \tan\left(\sum_{k=1}^n \arctan k\right) = B_n / A_n$. -/
@@ -80,8 +78,7 @@ thing if $A_n$ were ever $0$. There $x_n$ is a pole of the tangent rather than a
 `(B n : ℚ) / 0` is `0` in Lean and would count as one. The two agree whenever $A_n \neq 0$,
 which holds for every $n \leq 3000$. -/
 @[well_defined if [well_defined% (Arxiv.«2607.05739».A n),
-    well_defined% (Arxiv.«2607.05739».B n)]
-  by all_goals try wd_conds]
+    well_defined% (Arxiv.«2607.05739».B n)]]
 def IsIntegerValue (n : ℕ) : Prop := A n ∣ B n
 
 instance (n : ℕ) : Decidable (IsIntegerValue n) := by unfold IsIntegerValue; infer_instance
@@ -134,8 +131,7 @@ attribute [well_defined by
 
 /-- $\omega_n = A_n^2 + B_n^2 = \prod_{k=1}^n (1 + k^2)$, the norm of $Z_n$. -/
 @[well_defined if [well_defined% (Arxiv.«2607.05739».A n),
-    well_defined% (Arxiv.«2607.05739».B n)]
-  by all_goals try wd_conds]
+    well_defined% (Arxiv.«2607.05739».B n)]]
 def omega (n : ℕ) : ℕ := (A n).natAbs ^ 2 + (B n).natAbs ^ 2
 
 -- port: `omega_ne_zero` is moved before `kernel`, whose check uses it.

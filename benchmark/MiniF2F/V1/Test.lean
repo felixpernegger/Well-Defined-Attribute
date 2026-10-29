@@ -666,9 +666,7 @@ theorem amc12a_2020_p15 (a b : ℂ) (h₀ : a ^ 3 - 8 = 0) (h₁ : b ^ 3 - 8 * b
     ‖a - b‖ ≤ 2 * Real.sqrt 21 := by sorry -- ported: `Complex.abs` was removed
 
 #well_defined_obligations amc12a_2020_p15
-attribute [well_defined by
-  exact Complex.normSq_nonneg _
-  ] amc12a_2020_p15
+attribute [well_defined] amc12a_2020_p15
 
 /-! ## amc12a_2020_p25 -/
 

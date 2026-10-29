@@ -48,8 +48,7 @@ namespace Erdos394
 Let $t_k(n)$ denote the least $m$ such that $n\mid m(m+1)(m+2)\cdots (m+k-1).$
 -/
 @[well_defined if [Set.Nonempty (α := ℕ) {m : ℕ | (0 : ℕ) < m ∧ n ∣ ∏ i ∈ range k, (m + i)},
-    BddBelow (α := ℕ) {m : ℕ | (0 : ℕ) < m ∧ n ∣ ∏ i ∈ range k, (m + i)}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {m : ℕ | (0 : ℕ) < m ∧ n ∣ ∏ i ∈ range k, (m + i)}]]
 noncomputable def t (k n : ℕ) : ℕ :=
   sInf { m : ℕ | 0 < m ∧ n ∣ ∏ i ∈ range k, (m + i) }
 

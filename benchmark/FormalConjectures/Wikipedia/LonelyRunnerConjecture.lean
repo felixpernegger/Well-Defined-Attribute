@@ -68,8 +68,7 @@ For an $n$-tuple of distinct integer velocities $v_1,\dots,v_n$,
 `deltaTuple v` is the maximal value of $\min_i \|t v_i\|_{\mathbb{R}/\mathbb{Z}}$ over time.
 -/
 @[well_defined if [Set.Nonempty (α := ℝ) {δ : ℝ | ∃ (t : AddCircle (1 : ℝ)), ∀ (i : Fin n), δ ≤ dist (v i • t) (0 : AddCircle (1 : ℝ))},
-    BddAbove (α := ℝ) {δ : ℝ | ∃ (t : AddCircle (1 : ℝ)), ∀ (i : Fin n), δ ≤ dist (v i • t) (0 : AddCircle (1 : ℝ))}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℝ) {δ : ℝ | ∃ (t : AddCircle (1 : ℝ)), ∀ (i : Fin n), δ ≤ dist (v i • t) (0 : AddCircle (1 : ℝ))}]]
 noncomputable def deltaTuple {n : ℕ} (v : Fin n → ℤ) : ℝ :=
   sSup { δ : ℝ | ∃ t : AddCircle (1 : ℝ), ∀ i : Fin n, δ ≤ dist (v i • t : AddCircle (1 : ℝ)) 0 }
 

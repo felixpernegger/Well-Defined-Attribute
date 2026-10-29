@@ -45,8 +45,7 @@ namespace Nat
 A Wagstaff prime is a prime number of the form $(2^p+1)/3$.
 -/
 @[well_defined if [Odd p → (3 : ℕ) ∣ (2 : ℕ) ^ p + (1 : ℕ),
-    Odd p → (3 : ℕ) ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    Odd p → (3 : ℕ) ≠ (0 : ℕ)]]
 def GivesWagstaffPrime (p : ℕ) : Prop :=
   Odd p ∧ Nat.Prime ((2^p + 1) / 3)
 
@@ -54,8 +53,7 @@ def GivesWagstaffPrime (p : ℕ) : Prop :=
 Holds when there is exists a number `k` such that $p = 2^k \\pm 1$ or $p = 4^k \\pm 3$.
 -/
 @[well_defined if [∀ (k : ℕ), ¬p = (2 : ℕ) ^ k + (1 : ℕ) → (1 : ℕ) ≤ (2 : ℕ) ^ k,
-    ∀ (k : ℕ), ¬p = (2 : ℕ) ^ k + (1 : ℕ) → ¬p = (2 : ℕ) ^ k - (1 : ℕ) → ¬p = (4 : ℕ) ^ k + (3 : ℕ) → (3 : ℕ) ≤ (4 : ℕ) ^ k]
-  by all_goals try wd_conds]
+    ∀ (k : ℕ), ¬p = (2 : ℕ) ^ k + (1 : ℕ) → ¬p = (2 : ℕ) ^ k - (1 : ℕ) → ¬p = (4 : ℕ) ^ k + (3 : ℕ) → (3 : ℕ) ≤ (4 : ℕ) ^ k]]
 def IsSpecialForm (p : ℕ) : Prop :=
   ∃ k : ℕ, p = 2^k + 1 ∨ p = 2^k - 1 ∨ p = 4^k + 3 ∨ p = 4^k - 3
 
@@ -88,8 +86,7 @@ then all three must hold:
     (Nat.Prime (mersenne p) ∧ Mersenne.Nat.GivesWagstaffPrime p → Mersenne.Nat.IsSpecialForm p) → Nat.Prime (mersenne p) → well_defined% (Mersenne.Nat.IsSpecialForm p),
     (Nat.Prime (mersenne p) ∧ Mersenne.Nat.GivesWagstaffPrime p → Mersenne.Nat.IsSpecialForm p) → Nat.Prime (mersenne p) ∧ Mersenne.Nat.IsSpecialForm p → well_defined% (Mersenne.Nat.GivesWagstaffPrime p),
     (Nat.Prime (mersenne p) ∧ Mersenne.Nat.GivesWagstaffPrime p → Mersenne.Nat.IsSpecialForm p) → (Nat.Prime (mersenne p) ∧ Mersenne.Nat.IsSpecialForm p → Mersenne.Nat.GivesWagstaffPrime p) → well_defined% (Mersenne.Nat.GivesWagstaffPrime p),
-    (Nat.Prime (mersenne p) ∧ Mersenne.Nat.GivesWagstaffPrime p → Mersenne.Nat.IsSpecialForm p) → (Nat.Prime (mersenne p) ∧ Mersenne.Nat.IsSpecialForm p → Mersenne.Nat.GivesWagstaffPrime p) → Mersenne.Nat.GivesWagstaffPrime p → well_defined% (Mersenne.Nat.IsSpecialForm p)]
-  by all_goals try wd_conds]
+    (Nat.Prime (mersenne p) ∧ Mersenne.Nat.GivesWagstaffPrime p → Mersenne.Nat.IsSpecialForm p) → (Nat.Prime (mersenne p) ∧ Mersenne.Nat.IsSpecialForm p → Mersenne.Nat.GivesWagstaffPrime p) → Mersenne.Nat.GivesWagstaffPrime p → well_defined% (Mersenne.Nat.IsSpecialForm p)]]
 def NewMersenneConjectureStatement (p : ℕ) : Prop :=
   ((mersenne p).Prime ∧ p.GivesWagstaffPrime → p.IsSpecialForm) ∧
   ((mersenne p).Prime ∧ p.IsSpecialForm → p.GivesWagstaffPrime) ∧

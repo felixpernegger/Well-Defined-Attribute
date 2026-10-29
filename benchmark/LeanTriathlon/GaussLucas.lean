@@ -51,9 +51,7 @@ theorem Complex.mem_convexHull_roots_of_mem_derivative_roots.refactored (p : ℂ
     z ∈ convexHull ℝ (p.roots.toFinset : Set ℂ) := sorry
 
 #well_defined_obligations Complex.mem_convexHull_roots_of_mem_derivative_roots.refactored
-attribute [well_defined by
-  all_goals try (rintro rfl; simp_all)
-  ] Complex.mem_convexHull_roots_of_mem_derivative_roots.refactored
+attribute [well_defined] Complex.mem_convexHull_roots_of_mem_derivative_roots.refactored
 
 theorem Complex.mem_convexHull_roots_of_mem_derivative_roots.iff_refactored :
     type_of% Complex.mem_convexHull_roots_of_mem_derivative_roots ↔

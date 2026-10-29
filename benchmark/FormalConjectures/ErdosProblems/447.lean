@@ -45,8 +45,7 @@ namespace Erdos447
 
 /-- The largest size of a union-free collection $\mathcal{F}$ of subsets of $[n]$. -/
 @[well_defined if [Set.Nonempty (α := ℕ) {k : ℕ | ∃ (F : Finset (Finset (Fin n))), F.UnionFree ∧ F.card = k},
-    BddAbove (α := ℕ) {k : ℕ | ∃ (F : Finset (Finset (Fin n))), F.UnionFree ∧ F.card = k}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {k : ℕ | ∃ (F : Finset (Finset (Fin n))), F.UnionFree ∧ F.card = k}]]
 noncomputable def maxUnionFree (n : ℕ) : ℕ :=
   sSup { k | ∃ F : Finset (Finset (Fin n)), F.UnionFree ∧ F.card = k }
 

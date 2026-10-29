@@ -163,8 +163,7 @@ attribute [well_defined] erdos_786.parts.i.example
 /--
 `consecutivePrimesFrom p k` gives the set of `k + 1` consecutive primes that are at least `p` in
 size. If `p` is prime then this is the set of `k + 1` consecutive primes `p, p_1, ..., p_k`-/
-@[well_defined if [∀ x ∈ Finset.range (k + (1 : ℕ)), (↑x : ℕ∞) < Set.encard (α := ℕ) {q : ℕ | Nat.Prime q ∧ p ≤ q}]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.range (k + (1 : ℕ)), (↑x : ℕ∞) < Set.encard (α := ℕ) {q : ℕ | Nat.Prime q ∧ p ≤ q}]]
 noncomputable def consecutivePrimesFrom (p : ℕ) (k : ℕ) : Finset ℕ :=
     (Finset.range (k + 1)).image (Nat.nth (fun q ↦ q.Prime ∧ p ≤ q))
 

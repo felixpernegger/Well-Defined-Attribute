@@ -49,8 +49,7 @@ The sequence is defined for $n \ge 2$.
 @[well_defined if [(1 : ℕ) ≤ n,
     (↑(n - (1 : ℕ)) : ℕ∞) < (Set.ofPred Nat.Prime).encard,
     n.primeCounting ∣ Nat.nth Nat.Prime (n - (1 : ℕ)),
-    n.primeCounting ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    n.primeCounting ≠ (0 : ℕ)]]
 noncomputable def a (n : ℕ) : ℕ :=
   (Nat.nth Nat.Prime (n - 1)) / (Nat.primeCounting n)
 

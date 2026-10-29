@@ -51,8 +51,7 @@ The index $c$ of the antidiagonal containing $n$, i.e., the largest $c$ such tha
 This is derived from $c = \lfloor (\sqrt{8n+1} - 1) / 2 \rfloor$.
 -/
 @[well_defined if [(1 : ℕ) ≤ ((8 : ℕ) * n + (1 : ℕ)).sqrt,
-    (2 : ℕ) ∣ ((8 : ℕ) * n + (1 : ℕ)).sqrt - (1 : ℕ)]
-  by all_goals try wd_conds]
+    (2 : ℕ) ∣ ((8 : ℕ) * n + (1 : ℕ)).sqrt - (1 : ℕ)]]
 def antidiagonalIndex (n : ℕ) : ℕ :=
   (Nat.sqrt (8 * n + 1) - 1) / 2
 
@@ -66,8 +65,7 @@ with $i$ decreasing from $c$ to $0$.
 @[well_defined if [well_defined% (OeisA105020.antidiagonalIndex n),
     OeisA105020.triangularNumber (OeisA105020.antidiagonalIndex n) ≤ n,
     n - OeisA105020.triangularNumber (OeisA105020.antidiagonalIndex n) ≤ OeisA105020.antidiagonalIndex n,
-    (OeisA105020.antidiagonalIndex n - (n - OeisA105020.triangularNumber (OeisA105020.antidiagonalIndex n))) ^ (2 : ℕ) ≤ (OeisA105020.antidiagonalIndex n + (1 : ℕ)) ^ (2 : ℕ)]
-  by all_goals try wd_conds]
+    (OeisA105020.antidiagonalIndex n - (n - OeisA105020.triangularNumber (OeisA105020.antidiagonalIndex n))) ^ (2 : ℕ) ≤ (OeisA105020.antidiagonalIndex n + (1 : ℕ)) ^ (2 : ℕ)]]
 def a (n : ℕ) : ℕ :=
   let c := antidiagonalIndex n
   let k := n - triangularNumber c

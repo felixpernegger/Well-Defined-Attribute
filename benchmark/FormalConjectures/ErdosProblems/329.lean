@@ -47,8 +47,7 @@ This measures how close the set comes to the optimal density for Sidon sets.
 -/
 @[well_defined if [(A ∩ Icc (1 : ℕ) N).Finite,
     (0 : ℝ) ≤ (↑N : ℝ),
-    √(↑N : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    √(↑N : ℝ) ≠ (0 : ℝ)]]
 noncomputable def sqrtPartialDensity (A : Set ℕ) (N : ℕ) : ℝ :=
   (A ∩ Set.Icc 1 N).ncard / (N : ℝ).sqrt
 
@@ -58,7 +57,6 @@ noncomputable def sqrtPartialDensity (A : Set ℕ) (N : ℕ) : ℝ :=
     IsCoboundedUnder (fun (x1 x2 : ℝ) ↦ x1 ≤ x2) atTop fun (N : ℕ) ↦ Erdos329.sqrtPartialDensity A N]
   by
     all_goals try wd_eventually
-    wd_pointwise
     all_goals try wd_conds]
 noncomputable def sidonUpperDensity (A : Set ℕ) : ℝ :=
   limsup (fun N => sqrtPartialDensity A N) atTop

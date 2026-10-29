@@ -54,16 +54,14 @@ def Is45Coloring {n k : ℕ} (C : SimpleGraph.TopEdgeLabeling (Fin n) (Fin k)) :
   ∀ v : Fin 4 ↪ Fin n, 5 ≤ (Finset.univ.image (C.pullback v)).card
 
 /-- `K_n` admits a `(4, 5)`-colouring with `k` colours. -/
-@[well_defined if [∀ (C : SimpleGraph.TopEdgeLabeling (Fin n) (Fin k)), well_defined% (Erdos136.Is45Coloring C)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (C : SimpleGraph.TopEdgeLabeling (Fin n) (Fin k)), well_defined% (Erdos136.Is45Coloring C)]]
 def Colorable (n k : ℕ) : Prop :=
   ∃ C : SimpleGraph.TopEdgeLabeling (Fin n) (Fin k), Is45Coloring C
 
 /-- `f n` is the least number of colours in a `(4, 5)`-colouring of `K_n`. -/
 @[well_defined if [∀ (k : ℕ), well_defined% (Erdos136.Colorable n k),
     Set.Nonempty (α := ℕ) {k : ℕ | Erdos136.Colorable n k},
-    BddBelow (α := ℕ) {k : ℕ | Erdos136.Colorable n k}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {k : ℕ | Erdos136.Colorable n k}]]
 noncomputable def f (n : ℕ) : ℕ :=
   sInf {k | Colorable n k}
 

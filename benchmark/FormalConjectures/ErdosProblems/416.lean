@@ -41,8 +41,7 @@ namespace Erdos416
 
 /-- Let `V(x)` count the number of `n≤x` such that `ϕ(m)=n` is solvable. -/
 @[well_defined if [(0 : ℝ) ≤ x,
-    ∀ (x_1 : ℕ), (0 : ℝ) ≤ x]
-  by all_goals try wd_conds]
+    ∀ (x_1 : ℕ), (0 : ℝ) ≤ x]]
 noncomputable abbrev V (x : ℝ) : ℝ :=
   open scoped Classical in
   (Finset.Icc 1 ⌊x⌋₊ |>.filter (fun n => ∃ (m : ℕ), m.totient = n)).card

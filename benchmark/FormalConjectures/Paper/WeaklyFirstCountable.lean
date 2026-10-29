@@ -72,8 +72,7 @@ def IsCellularFamily (X : Type u) [TopologicalSpace X] (F : Set (Set X)) : Prop 
 cellular families. -/
 -- port: some conditions below did not re-elaborate in the old design; check them.
 @[well_defined if [Nonempty.{u + 1} { F : Set (Set X) // WeaklyFirstCountable.IsCellularFamily X F },
-    BddAbove.{u + 1} (α := Cardinal.{u}) (Set.range fun (F : { F : Set (Set X) // WeaklyFirstCountable.IsCellularFamily X F }) ↦ #(↑(↑F : Set (Set X)) : Type u))]
-  by all_goals try wd_conds]
+    BddAbove.{u + 1} (α := Cardinal.{u}) (Set.range fun (F : { F : Set (Set X) // WeaklyFirstCountable.IsCellularFamily X F }) ↦ #(↑(↑F : Set (Set X)) : Type u))]]
 noncomputable def souslinNumber (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
   ⨆ F : {F : Set (Set X) // IsCellularFamily X F}, #(F : Set (Set X))
 

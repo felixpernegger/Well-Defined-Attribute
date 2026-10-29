@@ -36,7 +36,6 @@ theorem brun : Summable (fun n ↦ if n ∈ TwinPrimes then 1 / (n : ℝ) else 0
 #well_defined_obligations brun
 attribute [well_defined by
   all_goals try wd_eventually
-  wd_pointwise
   ] brun
 
 end Main

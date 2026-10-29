@@ -54,8 +54,7 @@ $a(0) = 1$, $a(1) = 2$, and for each $n \geq 2$, $a(n)$ is the least integer
 greater than $a(n-1)$ that has a unique representation as $a(i) + a(j)$
 with $i < j < n$. -/
 @[well_defined if [a (0 : ℕ) = (1 : ℕ) → a (1 : ℕ) = (2 : ℕ) → ∀ (n : ℕ), (2 : ℕ) ≤ n → (1 : ℕ) ≤ n,
-    a (0 : ℕ) = (1 : ℕ) → a (1 : ℕ) = (2 : ℕ) → ∀ (n : ℕ), (2 : ℕ) ≤ n → a (n - (1 : ℕ)) < a n → Erdos342.UniqueUlamSum a n (a n) → ∀ (m : ℕ), (1 : ℕ) ≤ n]
-  by all_goals try wd_conds]
+    a (0 : ℕ) = (1 : ℕ) → a (1 : ℕ) = (2 : ℕ) → ∀ (n : ℕ), (2 : ℕ) ≤ n → a (n - (1 : ℕ)) < a n → Erdos342.UniqueUlamSum a n (a n) → ∀ (m : ℕ), (1 : ℕ) ≤ n]]
 def IsUlamSequence (a : ℕ → ℕ) : Prop :=
   a 0 = 1 ∧ a 1 = 2 ∧
   ∀ n, 2 ≤ n →

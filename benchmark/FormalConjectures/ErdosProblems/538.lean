@@ -45,14 +45,12 @@ def representations (A : Finset ℕ) (m : ℕ) : Finset (ℕ × ℕ) :=
   (Finset.range (m + 1) ×ˢ A).filter (fun pa => Nat.Prime pa.1 ∧ m = pa.1 * pa.2)
 
 /-- `A ⊆ {1, …, N}` and every `m` has at most `r` representations `m = p a`. -/
-@[well_defined if [(∀ a ∈ A, (1 : ℕ) ≤ a ∧ a ≤ N) → ∀ (m : ℕ), well_defined% (Erdos538.representations A m)]
-  by all_goals try wd_conds]
+@[well_defined if [(∀ a ∈ A, (1 : ℕ) ≤ a ∧ a ≤ N) → ∀ (m : ℕ), well_defined% (Erdos538.representations A m)]]
 def Admissible (r N : ℕ) (A : Finset ℕ) : Prop :=
   (∀ a ∈ A, 1 ≤ a ∧ a ≤ N) ∧ ∀ m : ℕ, (representations A m).card ≤ r
 
 /-- The reciprocal sum `∑_{n ∈ A} 1/n` of the problem. -/
-@[well_defined if [∀ x ∈ A, (↑x : ℚ) ≠ (0 : ℚ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ A, (↑x : ℚ) ≠ (0 : ℚ)]]
 def reciprocalMass (A : Finset ℕ) : ℚ := ∑ a ∈ A, (1 : ℚ) / a
 
 /-- The largest reciprocal sum `∑_{n ∈ A} 1/n` over admissible `A ⊆ {1, …, N}`. -/

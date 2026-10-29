@@ -43,8 +43,7 @@ open Finset EuclideanGeometry Filter
 namespace Erdos91
 
 /-- A set $A$ is 'optimal' if it has $n$ points and achieves the minimum distance count. -/
-@[well_defined if [#A = n → ∃ (points : Finset (ℝ^(2 : ℕ))), #points = n]
-  by all_goals try wd_conds]
+@[well_defined if [#A = n → ∃ (points : Finset (ℝ^(2 : ℕ))), #points = n]]
 noncomputable def IsOptimal (A : Finset ℝ²) (n : ℕ) : Prop :=
   A.card = n ∧ distinctDistances A = minimalDistinctDistances ℝ² n
 
@@ -159,8 +158,7 @@ with $\lvert A\rvert=n = \lvert B\rvert$, which minimise the number of distinct 
 with $n$ elements are similar.
 -/
 @[well_defined if [∀ (A B : Finset (ℝ^(2 : ℕ))), well_defined% (Erdos91.IsOptimal A n),
-    ∀ (A B : Finset (ℝ^(2 : ℕ))), Erdos91.IsOptimal A n → well_defined% (Erdos91.IsOptimal B n)]
-  by all_goals try wd_conds]
+    ∀ (A B : Finset (ℝ^(2 : ℕ))), Erdos91.IsOptimal A n → well_defined% (Erdos91.IsOptimal B n)]]
 def UniqueMinimizer (n : ℕ) : Prop :=
   ∀ A B : Finset ℝ², IsOptimal A n → IsOptimal B n → DilationEquivSimilar A B
 

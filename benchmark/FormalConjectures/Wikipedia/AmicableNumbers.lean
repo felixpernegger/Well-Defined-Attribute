@@ -60,8 +60,7 @@ open scoped Classical in
 Let $A(x)$ count the number of amicable pairs $1\leq a\leq b\leq x$.
 -/
 @[well_defined if [(0 : ℝ) ≤ x,
-    ∀ (x_1 : ℕ × ℕ), (0 : ℝ) ≤ x]
-  by all_goals try wd_conds]
+    ∀ (x_1 : ℕ × ℕ), (0 : ℝ) ≤ x]]
 noncomputable abbrev A (x : ℝ) : ℝ :=
   ((Finset.Icc 1 ⌊x⌋₊ ×ˢ Finset.Icc 1 ⌊x⌋₊).filter fun (a, b) ↦ a ≤ b ∧ IsAmicable a b).card
 

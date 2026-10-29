@@ -66,8 +66,7 @@ namespace Erdos5
 The normalised prime gap $\frac{p_{n+1}-p_n}{\log n}$, where $p_n$ denotes the $n$-th prime.
 -/
 @[well_defined if [(0 : ℝ) < (↑n : ℝ),
-    log (↑n : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    log (↑n : ℝ) ≠ (0 : ℝ)]]
 noncomputable def normalizedGap (n : ℕ) : ℝ := primeGap n / log n
 
 -- junk, benign: `normalizedGap n = primeGap n / log n` is junk only at `n = 0, 1`, and

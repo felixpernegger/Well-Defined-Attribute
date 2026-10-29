@@ -88,8 +88,7 @@ where $\binom{n}{k} = (-1)^k \binom{-n+k-1}{k}$. -/
     ¬(0 : ℤ) ≤ n → (0 : ℤ) ≤ -n,
     ¬(0 : ℤ) ≤ n → ∀ (x : ℕ), (0 : ℤ) ≤ -n,
     ¬(0 : ℤ) ≤ n → ∀ x ∈ Finset.range ((-n).toNat + (1 : ℕ)), (0 : ℤ) ≤ -n → (0 : ℤ) ≤ -n,
-    ¬(0 : ℤ) ≤ n → ∀ x ∈ Finset.range ((-n).toNat + (1 : ℕ)), (0 : ℤ) ≤ -n ∧ (1 : ℕ) ≤ (-n).toNat + x ∧ ∀ x_1 ∈ Finset.range (x + (1 : ℕ)), True]
-  by all_goals try wd_conds]
+    ¬(0 : ℤ) ≤ n → ∀ x ∈ Finset.range ((-n).toNat + (1 : ℕ)), (0 : ℤ) ≤ -n ∧ (1 : ℕ) ≤ (-n).toNat + x ∧ ∀ x_1 ∈ Finset.range (x + (1 : ℕ)), True]]
 def aInt (n : ℤ) : ℤ :=
   if 0 ≤ n then
     let nNat := n.toNat

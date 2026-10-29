@@ -59,8 +59,7 @@ open ConjClasses
 The cardinality of the conjugacy class `c`.
 -/
 -- port: some conditions below did not re-elaborate in the old design; check them.
-@[well_defined if [Finite.{u_1 + 1} (↑c.carrier : Type u_1)]
-  by all_goals try wd_conds]
+@[well_defined if [Finite.{u_1 + 1} (↑c.carrier : Type u_1)]]
 noncomputable def conjClassCard {G : Type*} [Monoid G] (c : ConjClasses G) : ℕ :=
   Nat.card c.carrier
 

@@ -56,8 +56,7 @@ def IsStronglyComplete {α : Type*} [Semiring α] (A : Set α) : Prop :=
       ↑m ∈ { ∑ n ∈ X, n | (X : Finset α) (_ : ↑X ⊆ A \ B) }
 
 /-- The predicate that the rational polynomial `P` has a complete image. -/
-@[well_defined if [well_defined% (Erdos351.IsStronglyComplete (Erdos351.imageSet P))]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (Erdos351.IsStronglyComplete (Erdos351.imageSet P))]]
 def HasCompleteImage (P : ℚ[X]) : Prop := IsStronglyComplete (imageSet P)
 
 /--

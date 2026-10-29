@@ -35,15 +35,13 @@ noncomputable def A002326 (n : ℕ) : ℕ :=
 @[well_defined]
 noncomputable abbrev a := A002326
 
-@[well_defined x0 if [∀ (n : ℕ), x0 = n.succ → ∀ x ∈ Finset.range (a n), (0 : ℕ) < (2 : ℕ) * n + (1 : ℕ) ∧ (0 : ℕ) < (2 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined x0 if [∀ (n : ℕ), x0 = n.succ → ∀ x ∈ Finset.range (a n), (0 : ℕ) < (2 : ℕ) * n + (1 : ℕ) ∧ (0 : ℕ) < (2 : ℕ)]]
 noncomputable def A179382 : ℕ → ℕ
   | 0 => 0
   | 1 => 1
   | n + 1 => ∑ j ∈ Finset.range (a n), (2 ^ j % (2 * n + 1)) % 2
 
-@[well_defined x0 if [well_defined% (A179382 x0)]
-  by all_goals try wd_conds]
+@[well_defined x0 if [well_defined% (A179382 x0)]]
 noncomputable abbrev b := A179382
 
 @[AMS 11]

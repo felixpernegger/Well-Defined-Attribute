@@ -48,8 +48,7 @@ open Nat Function
 def sumDigits (n : ℕ) : ℕ := ((10).digits n).sum
 
 /-- The function $f(n) = n + \text{sum of the digits of } n$. -/
-@[well_defined if [well_defined% (OeisA100800.sumDigits n)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (OeisA100800.sumDigits n)]]
 def f (n : ℕ) : ℕ := n + sumDigits n
 
 open Classical in
@@ -63,8 +62,7 @@ $a(n) = 0$ if no such number exists.
     (∃ (k : ℕ), (fun (k : ℕ) ↦ n ∣ OeisA100800.f^[k + (1 : ℕ)] n) k) → ∀ (i k i : ℕ), i < k + (1 : ℕ) → (∀ (y : ℕ), Membership.mem (γ := Set ℕ) ∅ y → well_defined% (OeisA100800.f y)) → ∀ (y : ℕ), Membership.mem (γ := Set ℕ) ∅ y → well_defined% (OeisA100800.f y),
     (∃ (k : ℕ), (fun (k : ℕ) ↦ n ∣ OeisA100800.f^[k + (1 : ℕ)] n) k) → ∀ (i k i : ℕ), i < k + (1 : ℕ) → (∀ (y : ℕ), Membership.mem (γ := Set ℕ) ∅ y → well_defined% (OeisA100800.f y)) ∧ well_defined% (OeisA100800.f (WellDefined.rawIterate OeisA100800.f i n)),
     ∀ (h : ∃ (k : ℕ), (fun (k : ℕ) ↦ n ∣ OeisA100800.f^[k + (1 : ℕ)] n) k), ∀ i < Nat.find (p := fun (k : ℕ) ↦ n ∣ OeisA100800.f^[k + (1 : ℕ)] n) h + (1 : ℕ), (∀ (y : ℕ), Membership.mem (γ := Set ℕ) ∅ y → well_defined% (OeisA100800.f y)) → ∀ (y : ℕ), Membership.mem (γ := Set ℕ) ∅ y → well_defined% (OeisA100800.f y),
-    ∀ (h : ∃ (k : ℕ), (fun (k : ℕ) ↦ n ∣ OeisA100800.f^[k + (1 : ℕ)] n) k), ∀ i < Nat.find (p := fun (k : ℕ) ↦ n ∣ OeisA100800.f^[k + (1 : ℕ)] n) h + (1 : ℕ), (∀ (y : ℕ), Membership.mem (γ := Set ℕ) ∅ y → well_defined% (OeisA100800.f y)) ∧ well_defined% (OeisA100800.f (WellDefined.rawIterate OeisA100800.f i n))]
-  by all_goals try wd_conds]
+    ∀ (h : ∃ (k : ℕ), (fun (k : ℕ) ↦ n ∣ OeisA100800.f^[k + (1 : ℕ)] n) k), ∀ i < Nat.find (p := fun (k : ℕ) ↦ n ∣ OeisA100800.f^[k + (1 : ℕ)] n) h + (1 : ℕ), (∀ (y : ℕ), Membership.mem (γ := Set ℕ) ∅ y → well_defined% (OeisA100800.f y)) ∧ well_defined% (OeisA100800.f (WellDefined.rawIterate OeisA100800.f i n))]]
 noncomputable def a (n : ℕ) : ℕ :=
   -- P(k) holds if the (k+1)-th iteration of f is a multiple of n.
   -- k=0 corresponds to the first iteration, f(n).

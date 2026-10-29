@@ -62,16 +62,14 @@ namespace Erdos170
 /-- An $N$-perfect ruler is a finite subset $A \subseteq \mathbb{N}$ (the marks), such that each
 positive integer $k \leq N$ can be measured, that is, expressed as a difference $k = a_1 - a_0$
 with $a_0, a_1 \in A$. The set $A$ is then also called a difference basis w.r.t. $N$. -/
-@[well_defined if [∀ k ∈ Finset.range (N + (1 : ℕ)), ∀ a₀ ∈ A, ∀ a₁ ∈ A, a₀ ≤ a₁]
-  by all_goals try wd_conds, reducible]
+@[well_defined if [∀ k ∈ Finset.range (N + (1 : ℕ)), ∀ a₀ ∈ A, ∀ a₁ ∈ A, a₀ ≤ a₁], reducible]
 def PerfectRuler (N : ℕ) (A : Finset ℕ) : Prop :=
   ∀ k ∈ Finset.range (N + 1), ∃ᵉ (a₀ ∈ A) (a₁ ∈ A), k = a₁ - a₀
 
 /-- We define the set of all $N$-perfect rulers $A$ of length $N$, i.e.
 subsets $A \subseteq \{0, \dots, N\}$, s.t. $A$ is $N$-perfect.
 This is also called a restricted difference basis w.r.t. $N$. -/
-@[well_defined if [∀ x ∈ (Finset.range (N + (1 : ℕ))).powerset, well_defined% (Erdos170.PerfectRuler N x)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ (Finset.range (N + (1 : ℕ))).powerset, well_defined% (Erdos170.PerfectRuler N x)]]
 def PerfectRulersLengthN (N : ℕ) :
     Finset (Finset ℕ) := (Finset.range (N + 1)).powerset.filter (PerfectRuler N)
 
@@ -87,8 +85,7 @@ lemma trivial_ruler_is_perfect (N : ℕ) : TrivialRuler N ∈ PerfectRulersLengt
 
 /-- We define a function `F N` as the minimum cardinality of an `N`-perfect ruler of length `N`. -/
 @[well_defined if [well_defined% (Erdos170.PerfectRulersLengthN N),
-    ∀ (x : Finset ℕ), well_defined% (Erdos170.PerfectRulersLengthN N)]
-  by all_goals try wd_conds]
+    ∀ (x : Finset ℕ), well_defined% (Erdos170.PerfectRulersLengthN N)]]
 def F (N : ℕ) : ℕ :=
     Finset.min' (Finset.image Finset.card (PerfectRulersLengthN N))
                 (Finset.image_nonempty.mpr ⟨TrivialRuler N, trivial_ruler_is_perfect N⟩)
@@ -142,31 +139,27 @@ def marks (g : List ℕ) : Finset ℕ :=
 /-- A ruler is *complete* (a perfect ruler) if its marks form a difference basis for
 $\{0, 1, \ldots, L\}$, i.e. every distance $k \le L$ is the difference of two marks. This is
 `Finset.IsDifferenceBasis` applied to the marks. -/
-@[well_defined if [well_defined% (SparseRuler.marks g)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (SparseRuler.marks g)]]
 def IsComplete (g : List ℕ) : Prop :=
   (marks g).IsDifferenceBasis (Finset.range (g.sum + 1))
 
 /-- A complete ruler is *minimal* if no complete ruler of the same length $L$ has fewer marks
 (equivalently, fewer segments). -/
 @[well_defined if [well_defined% (SparseRuler.IsComplete g),
-    SparseRuler.IsComplete g → ∀ (g' : List ℕ), well_defined% (SparseRuler.IsComplete g')]
-  by all_goals try wd_conds]
+    SparseRuler.IsComplete g → ∀ (g' : List ℕ), well_defined% (SparseRuler.IsComplete g')]]
 def IsMinimal (g : List ℕ) : Prop :=
   IsComplete g ∧ ∀ g' : List ℕ, IsComplete g' → g'.sum = g.sum → g.length ≤ g'.length
 
 /-- A complete ruler is *maximal* if no complete ruler with the same number of marks
 (equivalently, the same number of segments) has greater length. -/
 @[well_defined if [well_defined% (SparseRuler.IsComplete g),
-    SparseRuler.IsComplete g → ∀ (g' : List ℕ), well_defined% (SparseRuler.IsComplete g')]
-  by all_goals try wd_conds]
+    SparseRuler.IsComplete g → ∀ (g' : List ℕ), well_defined% (SparseRuler.IsComplete g')]]
 def IsMaximal (g : List ℕ) : Prop :=
   IsComplete g ∧ ∀ g' : List ℕ, IsComplete g' → g'.length = g.length → g'.sum ≤ g.sum
 
 /-- A ruler is *optimal* if it is both minimal and maximal. -/
 @[well_defined if [well_defined% (SparseRuler.IsMinimal g),
-    SparseRuler.IsMinimal g → well_defined% (SparseRuler.IsMaximal g)]
-  by all_goals try wd_conds]
+    SparseRuler.IsMinimal g → well_defined% (SparseRuler.IsMaximal g)]]
 def IsOptimal (g : List ℕ) : Prop := IsMinimal g ∧ IsMaximal g
 
 /-- The *Wichmann ruler* $W(r, s)$ [Wi63], given by its segment-length sequence

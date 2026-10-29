@@ -47,8 +47,7 @@ open scoped Topology
 noncomputable abbrev s (n : ℕ) : ℕ := Nat.nth Squarefree n
 
 /-- Let $A(x)$ denote the set of indices $n$ for which $s_n \leq x$. -/
-@[well_defined if [(0 : ℝ) ≤ x]
-  by all_goals try wd_conds]
+@[well_defined if [(0 : ℝ) ≤ x]]
 noncomputable abbrev A (x : ℝ) : Finset ℕ :=
   (Finset.Icc 0 ⌊x⌋₊).preimage s (Nat.nth_injective Nat.squarefree_infinite).injOn
 

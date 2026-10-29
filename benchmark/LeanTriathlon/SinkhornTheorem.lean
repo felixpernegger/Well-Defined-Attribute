@@ -57,12 +57,10 @@ attribute [well_defined if ∀ i j, 0 < A i j by
   all_goals sorry
   ] RCseq
 
-@[well_defined _ _ x3 if [∀ (i j : Fin N), (0 : ℝ) < A i j]
-  by all_goals try wd_conds]
+@[well_defined _ _ x3 if [∀ (i j : Fin N), (0 : ℝ) < A i j]]
 noncomputable def RCseqLeft (A : RSMatrix N) (n : ℕ) : RVec N := (RCseq A n).1
 
-@[well_defined _ _ x3 if [∀ (i j : Fin N), (0 : ℝ) < A i j]
-  by all_goals try wd_conds]
+@[well_defined _ _ x3 if [∀ (i j : Fin N), (0 : ℝ) < A i j]]
 noncomputable def RCseqRight (A : RSMatrix N) (n : ℕ) : RVec N := (RCseq A n).2
 
 @[well_defined if [∀ (a : Fin N), well_defined% (RCseqLeft A n a),

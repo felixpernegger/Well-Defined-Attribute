@@ -45,8 +45,7 @@ $$
 $$
 contains no non-trivial $k$-term arithmetic progression. -/
 @[well_defined if [Set.Nonempty (α := ℕ) {N : ℕ | ∃ A ⊆ Finset.Icc (1 : ℕ) N, A.card = n ∧ ∀ s ⊆ {x : ℕ | ∃ B ∈ A.powerset, ∑ a ∈ B, a = x}, s.IsAPOfLengthFree (↑k : ℕ∞)},
-    BddBelow (α := ℕ) {N : ℕ | ∃ A ⊆ Finset.Icc (1 : ℕ) N, A.card = n ∧ ∀ s ⊆ {x : ℕ | ∃ B ∈ A.powerset, ∑ a ∈ B, a = x}, s.IsAPOfLengthFree (↑k : ℕ∞)}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {N : ℕ | ∃ A ⊆ Finset.Icc (1 : ℕ) N, A.card = n ∧ ∀ s ⊆ {x : ℕ | ∃ B ∈ A.powerset, ∑ a ∈ B, a = x}, s.IsAPOfLengthFree (↑k : ℕ∞)}]]
 noncomputable
 def g (k : ℕ) (n : ℕ) : ℕ := sInf { N | ∃ A ⊆ Finset.Icc 1 N, A.card = n ∧
     ∀ s, s ⊆ { ∑ a ∈ B, a | B ∈ A.powerset } → s.IsAPOfLengthFree k}

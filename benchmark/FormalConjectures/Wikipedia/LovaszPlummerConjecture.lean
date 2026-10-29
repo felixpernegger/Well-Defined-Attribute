@@ -51,8 +51,7 @@ variable {V : Type*}
 
 /-- The number of perfect matchings of `G`. -/
 -- port: some conditions below did not re-elaborate in the old design; check them.
-@[well_defined if [Set.Finite.{u_1} (α := G.Subgraph) {M : G.Subgraph | M.IsPerfectMatching}]
-  by all_goals try wd_conds]
+@[well_defined if [Set.Finite.{u_1} (α := G.Subgraph) {M : G.Subgraph | M.IsPerfectMatching}]]
 noncomputable def perfectMatchingCount (G : SimpleGraph V) : ℕ :=
   {M : G.Subgraph | M.IsPerfectMatching}.ncard
 

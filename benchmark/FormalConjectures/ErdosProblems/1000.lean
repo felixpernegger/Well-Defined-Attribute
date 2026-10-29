@@ -53,8 +53,7 @@ $$
 $$
 for all $1\leq j<k$.
 -/
-@[well_defined if [∀ x ∈ Finset.Icc (1 : ℕ) (n k), (∀ j < k, x.gcd (n k) ∣ n k) ∧ ∀ j < k, x.gcd (n k) ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.Icc (1 : ℕ) (n k), (∀ j < k, x.gcd (n k) ∣ n k) ∧ ∀ j < k, x.gcd (n k) ≠ (0 : ℕ)]]
 def phiSeq (n : ℕ → ℕ) (k : ℕ) : ℕ :=
   ((Finset.Icc 1 (n k)).filter fun m => ∀ j < k, ¬ (n k / Nat.gcd m (n k)) ∣ n j).card
 
@@ -62,8 +61,7 @@ def phiSeq (n : ℕ → ℕ) (k : ℕ) : ℕ :=
 The average $\frac{1}{N}\sum_{k\leq N}\frac{\phi_A(k)}{n_k}$.
 -/
 @[well_defined if [∀ x ∈ Finset.range N, (well_defined% (Erdos1000.phiSeq n x)) ∧ (↑(n x) : ℝ) ≠ (0 : ℝ),
-    (↑N : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    (↑N : ℝ) ≠ (0 : ℝ)]]
 noncomputable def phiAvg (n : ℕ → ℕ) (N : ℕ) : ℝ :=
   (∑ k ∈ Finset.range N, (phiSeq n k : ℝ) / (n k : ℝ)) / (N : ℝ)
 

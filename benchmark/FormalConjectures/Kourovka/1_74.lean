@@ -80,8 +80,7 @@ A Tarski monster group: an infinite group in which every non-trivial proper
 subgroup has order a fixed prime $p$.
 -/
 -- port: some conditions below did not re-elaborate in the old design; check them.
-@[well_defined if [Infinite G → ∀ (p : ℕ), Nat.Prime p → ∀ (H : Subgroup G), H ≠ ⊥ → H ≠ ⊤ → Finite.{u_1 + 1} ↥H]
-  by all_goals try wd_conds]
+@[well_defined if [Infinite G → ∀ (p : ℕ), Nat.Prime p → ∀ (H : Subgroup G), H ≠ ⊥ → H ≠ ⊤ → Finite.{u_1 + 1} ↥H]]
 def IsTarskiMonster (G : Type*) [Group G] : Prop :=
   Infinite G ∧ ∃ p : ℕ, p.Prime ∧
     ∀ H : Subgroup G, H ≠ ⊥ → H ≠ ⊤ → Nat.card H = p

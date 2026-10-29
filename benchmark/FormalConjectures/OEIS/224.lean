@@ -41,8 +41,7 @@ This is the cardinality of the set $\{k^2 \bmod n \mid k \in \{0, 1, \dots, n-1\
 namespace OeisA224
 
 /-- The number of squares modulo $n$. -/
-@[well_defined if [¬n = (0 : ℕ) → ∀ x ∈ Finset.range n, (0 : ℕ) < n]
-  by all_goals try wd_conds]
+@[well_defined if [¬n = (0 : ℕ) → ∀ x ∈ Finset.range n, (0 : ℕ) < n]]
 def a (n : ℕ) : ℕ :=
   if n = 0 then 1
   else

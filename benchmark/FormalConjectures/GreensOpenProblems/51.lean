@@ -121,8 +121,7 @@ for $A \subseteq \{1, \dots, N\}$ with density $\alpha$.
 @[well_defined if [∀ A ⊆ Finset.Icc (1 : ℕ) N, α * (↑N : ℝ) ≤ (↑A.card : ℝ) → Set.Nonempty (α := ℕ) {l : ℕ | ∃ s ⊆ (↑A : Set ℕ) + (↑A : Set ℕ), s.IsAPOfLength (↑l : ℕ∞)},
     ∀ A ⊆ Finset.Icc (1 : ℕ) N, α * (↑N : ℝ) ≤ (↑A.card : ℝ) → BddAbove (α := ℕ) {l : ℕ | ∃ s ⊆ (↑A : Set ℕ) + (↑A : Set ℕ), s.IsAPOfLength (↑l : ℕ∞)},
     Set.Nonempty (α := ℕ) {x : ℕ | ∃ (A : Finset ℕ) (_ : A ⊆ Finset.Icc (1 : ℕ) N) (_ : α * (↑N : ℝ) ≤ (↑A.card : ℝ)), sSup {l : ℕ | ∃ s ⊆ (↑A : Set ℕ) + (↑A : Set ℕ), s.IsAPOfLength (↑l : ℕ∞)} = x},
-    BddBelow (α := ℕ) {x : ℕ | ∃ (A : Finset ℕ) (_ : A ⊆ Finset.Icc (1 : ℕ) N) (_ : α * (↑N : ℝ) ≤ (↑A.card : ℝ)), sSup {l : ℕ | ∃ s ⊆ (↑A : Set ℕ) + (↑A : Set ℕ), s.IsAPOfLength (↑l : ℕ∞)} = x}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {x : ℕ | ∃ (A : Finset ℕ) (_ : A ⊆ Finset.Icc (1 : ℕ) N) (_ : α * (↑N : ℝ) ≤ (↑A.card : ℝ)), sSup {l : ℕ | ∃ s ⊆ (↑A : Set ℕ) + (↑A : Set ℕ), s.IsAPOfLength (↑l : ℕ∞)} = x}]]
 noncomputable def guaranteedMaxAPLength (N : ℕ) (α : ℝ) : ℕ :=
   sInf { sSup {l : ℕ | ∃ s ⊆ (A + A : Set ℕ), s.IsAPOfLength (l : ℕ∞)}
        | (A : Finset ℕ) (_hA : A ⊆ Finset.Icc 1 N) (_h : α * (N : ℝ) ≤ A.card) }

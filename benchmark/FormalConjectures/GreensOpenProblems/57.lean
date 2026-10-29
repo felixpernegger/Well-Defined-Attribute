@@ -61,8 +61,7 @@ variable (G : Type*) [AddCommGroup G] [Fintype G] [DecidableEq G]
 
 /-- Uniform average over pairs `(x₁, x₂)` in `G × G`, with the third variable determined by
 the relation `x₁ + x₂ + x₃ = g`. The functions `fᵢ` are complex-valued. -/
-@[well_defined _ _ _ _ x6 if [HPow.hPow (α := ℂ) (↑(Fintype.card G) : ℂ) (2 : ℕ) ≠ (0 : ℂ)]
-  by all_goals try wd_conds]
+@[well_defined _ _ _ _ x6 if [HPow.hPow (α := ℂ) (↑(Fintype.card G) : ℂ) (2 : ℕ) ≠ (0 : ℂ)]]
 def tripleKernel (f₁ f₂ f₃ : G × G → ℂ) : G → ℂ := fun g =>
   let cardG : ℂ := Fintype.card G
   (cardG ^ 2)⁻¹ *
@@ -138,8 +137,7 @@ def functional (a : G → ℂ) (φ : G → ℂ) : ℝ :=
   `sup_{φ ∈ S} Re ⟨a, φ⟩`. -/
 @[well_defined if [∀ (φ : G → ℂ), well_defined% (Green57.functional G a φ),
     (Green57.functional G a '' S).Nonempty,
-    BddAbove (Green57.functional G a '' S)]
-  by all_goals try wd_conds]
+    BddAbove (Green57.functional G a '' S)]]
 def supportFn (a : G → ℂ) (S : Set (G → ℂ)) : ℝ :=
   sSup (functional G a '' S)
 

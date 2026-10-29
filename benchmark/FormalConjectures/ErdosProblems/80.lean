@@ -78,8 +78,7 @@ $c \geq 1/2$. The statements below therefore restrict `c` to the feasible range;
 they are false at, say, `c = 2` for reasons unrelated to the question. -/
 -- port: some conditions below did not re-elaborate in the old design; check them.
 @[well_defined if [Set.Nonempty (α := ℕ) {m : ℕ | ∃ (G : SimpleGraph (Fin n)), Erdos80.Admissible c G ∧ Erdos80.bookNumber G = m},
-    BddBelow (α := ℕ) {m : ℕ | ∃ (G : SimpleGraph (Fin n)), Erdos80.Admissible c G ∧ Erdos80.bookNumber G = m}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {m : ℕ | ∃ (G : SimpleGraph (Fin n)), Erdos80.Admissible c G ∧ Erdos80.bookNumber G = m}]]
 noncomputable def f (c : ℝ) (n : ℕ) : ℕ :=
   sInf {m | ∃ G : SimpleGraph (Fin n), Admissible c G ∧ bookNumber G = m}
 

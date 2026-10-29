@@ -67,8 +67,7 @@ namespace Erdos98
 $n$-point set in $\mathbb{R}^2$ in general position (no three collinear, no four
 cocyclic). -/
 @[well_defined if [Set.Nonempty (α := ℕ) {k : ℕ | ∃ (points : Finset (ℝ^(2 : ℕ))), #points = n ∧ InGeneralPosition (↑points : Set (ℝ^(2 : ℕ))) ∧ k = distinctDistances points},
-    BddBelow (α := ℕ) {k : ℕ | ∃ (points : Finset (ℝ^(2 : ℕ))), #points = n ∧ InGeneralPosition (↑points : Set (ℝ^(2 : ℕ))) ∧ k = distinctDistances points}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {k : ℕ | ∃ (points : Finset (ℝ^(2 : ℕ))), #points = n ∧ InGeneralPosition (↑points : Set (ℝ^(2 : ℕ))) ∧ k = distinctDistances points}]]
 noncomputable def h (n : ℕ) : ℕ :=
   sInf {k : ℕ | ∃ points : Finset ℝ², points.card = n ∧
     InGeneralPosition points ∧ k = distinctDistances points}

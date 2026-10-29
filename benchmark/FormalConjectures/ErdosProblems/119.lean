@@ -102,7 +102,7 @@ theorem erdos_119.parts.i :
   sorry
 
 #well_defined_obligations erdos_119.parts.i
-attribute [well_defined by all_goals wd_lt_tactics] erdos_119.parts.i
+attribute [well_defined] erdos_119.parts.i
 
 /--
 Is it true that there exists $c > 0$ such that for infinitely many $n$ we have $M_n > n^c$?
@@ -118,7 +118,7 @@ theorem erdos_119.parts.ii :
 
 #well_defined_obligations erdos_119.parts.ii
 -- port: `Nonempty` and `BddAbove` are proved at the definition of `M` now.
-attribute [well_defined by all_goals wd_lt_tactics] erdos_119.parts.ii
+attribute [well_defined] erdos_119.parts.ii
 
 /--
 Is it true that there exists $c > 0$ such that, for all large $n$, $\sum_{k \leq n} M_k > n^{1 + c}$?
@@ -137,8 +137,6 @@ theorem erdos_119.parts.iii :
 #well_defined_obligations erdos_119.parts.iii
 attribute [well_defined by
   all_goals try wd_eventually
-  wd_pointwise
-  all_goals wd_lt_tactics
   ] erdos_119.parts.iii
 
 end Erdos119

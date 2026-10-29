@@ -71,8 +71,7 @@ $M=\frac{\lvert a_0\rvert+\cdots +\lvert a_d\rvert}{(\lvert a_0\rvert\lvert a_d\
     (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) ((f.coeff : ℕ → ℂ) (0 : ℕ) : ℂ),
     (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) f.leadingCoeff,
     (0 : ℝ) ≤ norm (E := ℂ) ((f.coeff : ℕ → ℂ) (0 : ℕ) : ℂ) * ‖f.leadingCoeff‖,
-    √(norm (E := ℂ) ((f.coeff : ℕ → ℂ) (0 : ℕ) : ℂ) * ‖f.leadingCoeff‖) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    √(norm (E := ℂ) ((f.coeff : ℕ → ℂ) (0 : ℕ) : ℂ) * ‖f.leadingCoeff‖) ≠ (0 : ℝ)]]
 noncomputable def M (f : ℂ[X]) : ℝ :=
   (∑ i ∈ Finset.range (f.natDegree + 1), ‖f.coeff i‖) /
     Real.sqrt (‖f.coeff 0‖ * ‖f.leadingCoeff‖)
@@ -157,7 +156,6 @@ theorem erdos_990.variants.hayman :
 #well_defined_obligations erdos_990.variants.hayman
 attribute [well_defined by
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
-  all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
   all_goals try exact fun h => ‹f.coeff 0 ≠ 0› (by simp [h])
   ] erdos_990.variants.hayman

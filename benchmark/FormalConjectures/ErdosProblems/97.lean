@@ -51,8 +51,7 @@ def HasNEquidistantPointsAt (n : ℕ) (A : Finset ℝ²) (p : ℝ²) : Prop :=
 A set of points $A$ has n equidistant points on a set of points $B$
 if for every point in $B$, there exist at least $n$ other points in $A$ that are equidistant from it.
 -/
-@[well_defined if [∀ p ∈ B, well_defined% (Erdos97.HasNEquidistantPointsAt n A p)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ p ∈ B, well_defined% (Erdos97.HasNEquidistantPointsAt n A p)]]
 def HasNEquidistantPointsOn (n : ℕ) (A : Finset ℝ²) (B : Finset ℝ²) : Prop :=
   ∀ p ∈ B, HasNEquidistantPointsAt n A p
 
@@ -60,8 +59,7 @@ def HasNEquidistantPointsOn (n : ℕ) (A : Finset ℝ²) (B : Finset ℝ²) : Pr
 A set of points $A$ has n equidistant property
 if for every point in $A$, there exist at least $n$ other points in $A$ that are equidistant from it.
 -/
-@[well_defined if [well_defined% (Erdos97.HasNEquidistantPointsOn n A A)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (Erdos97.HasNEquidistantPointsOn n A A)]]
 def HasNEquidistantProperty (n : ℕ) (A : Finset ℝ²) : Prop :=
   HasNEquidistantPointsOn n A A
 
@@ -77,8 +75,7 @@ def HasNUnitDistancePointsAt (n : ℕ) (A : Finset ℝ²) (p : ℝ²) : Prop :=
 A set of points $A$ has n unit distance points on a set of points $B$
 if for every point in $B$, there exist at least $n$ other points in $A$ that are at unit distance from it.
 -/
-@[well_defined if [∀ p ∈ B, well_defined% (Erdos97.HasNUnitDistancePointsAt n A p)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ p ∈ B, well_defined% (Erdos97.HasNUnitDistancePointsAt n A p)]]
 def HasNUnitDistancePointsOn (n : ℕ) (A : Finset ℝ²) (B : Finset ℝ²) : Prop :=
   ∀ p ∈ B, HasNUnitDistancePointsAt n A p
 
@@ -86,8 +83,7 @@ def HasNUnitDistancePointsOn (n : ℕ) (A : Finset ℝ²) (B : Finset ℝ²) : P
 A set of points $A$ has n unit distance property
 if for every point in $A$, there exist at least $n$ other points in $A$ that are at unit distance from it.
 -/
-@[well_defined if [well_defined% (Erdos97.HasNUnitDistancePointsOn n A A)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (Erdos97.HasNUnitDistancePointsOn n A A)]]
 def HasNUnitDistanceProperty (n : ℕ) (A : Finset ℝ²) : Prop :=
   HasNUnitDistancePointsOn n A A
 

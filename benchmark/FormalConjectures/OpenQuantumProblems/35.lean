@@ -238,8 +238,7 @@ noncomputable def reducedDensityFirst {n d : ℕ} (m : ℕ) (hm : m ≤ n) (ψ :
         star (ψ (combineFirst (n := n) (d := d) m hm y z))
 
 /-- The maximally mixed state on $m$ parties. -/
-@[well_defined if [(↑(Fintype.card (OpenQuantumProblem35.Config m d)) : ℂ) ≠ (0 : ℂ)]
-  by all_goals try wd_conds]
+@[well_defined if [(↑(Fintype.card (OpenQuantumProblem35.Config m d)) : ℂ) ≠ (0 : ℂ)]]
 noncomputable def maximallyMixed (m d : ℕ) :
     Matrix (Config m d) (Config m d) ℂ :=
   ((Fintype.card (Config m d) : ℂ)⁻¹) •
@@ -247,8 +246,7 @@ noncomputable def maximallyMixed (m d : ℕ) :
 
 /-- A state has maximally mixed reduction on the first $m$ parties. -/
 -- port: `well_defined% (reducedDensityFirst m hm ψ)` dropped (no conditions any more).
-@[well_defined if [well_defined% (OpenQuantumProblem35.maximallyMixed m d)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (OpenQuantumProblem35.maximallyMixed m d)]]
 def HasMaximallyMixedFirstReduction {n d : ℕ} (m : ℕ) (hm : m ≤ n)
     (ψ : StateVector n d) : Prop :=
   reducedDensityFirst (n := n) (d := d) m hm ψ = maximallyMixed m d
@@ -268,10 +266,7 @@ We also require $\psi$ to be normalized explicitly.
 -/
 -- port: the dumped conditions (`2 ∣ n`, `2 ≠ 0` and `well_defined% (HasMaximallyMixedFirstReduction
 -- (n / 2) …)`, each for normalized `ψ` and every `π`, with an elided proof `⋯`) combined into one.
-@[well_defined if IsNormalized ψ → 2 ∣ n ∧ (Fintype.card (Config (n / 2) d) : ℂ) ≠ 0 by
-  all_goals first
-    | exact (h_wd ‹_›).1
-    | exact (h_wd ‹_›).2]
+@[well_defined if IsNormalized ψ → 2 ∣ n ∧ (Fintype.card (Config (n / 2) d) : ℂ) ≠ 0]
 def IsAME {n d : ℕ} (ψ : StateVector n d) : Prop :=
   IsNormalized ψ ∧
     ∀ π : Equiv.Perm (Fin n),
@@ -333,8 +328,7 @@ lemma maximallyMixed_apply {m d : ℕ} (x y : Config m d) :
 
 /-- The common amplitude of the Bell and GHZ witnesses. -/
 @[well_defined if [(↑d : ℝ) ≠ (0 : ℝ),
-    (0 : ℝ) ≤ (↑d : ℝ)⁻¹]
-  by all_goals try wd_conds]
+    (0 : ℝ) ≤ (↑d : ℝ)⁻¹]]
 noncomputable def uniformCoeff (d : ℕ) : ℂ :=
   (Real.sqrt ((d : ℝ)⁻¹) : ℂ)
 
@@ -369,8 +363,7 @@ theorem not_isConstantConfig_example :
   simp at h01
 
 /-- The diagonal $n$-party state: the uniform superposition over constant computational-basis strings. -/
-@[well_defined if [∀ (x : OpenQuantumProblem35.Config n d), OpenQuantumProblem35.IsConstantConfig x → well_defined% (OpenQuantumProblem35.uniformCoeff d)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (x : OpenQuantumProblem35.Config n d), OpenQuantumProblem35.IsConstantConfig x → well_defined% (OpenQuantumProblem35.uniformCoeff d)]]
 noncomputable def diagonalState (n d : ℕ) : StateVector n d :=
   mkStateVector fun x => if IsConstantConfig x then uniformCoeff d else 0
 
@@ -381,20 +374,17 @@ lemma diagonalState_apply {n d : ℕ} (x : Config n d) :
   rw [diagonalState, mkStateVector_apply]
 
 /-- The standard $d$-dimensional Bell state. -/
-@[well_defined if [well_defined% (OpenQuantumProblem35.diagonalState (2 : ℕ) d)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (OpenQuantumProblem35.diagonalState (2 : ℕ) d)]]
 noncomputable abbrev bellState (d : ℕ) : StateVector 2 d :=
   diagonalState 2 d
 
 /-- The standard $d$-dimensional GHZ state on $3$ parties. -/
-@[well_defined if [well_defined% (OpenQuantumProblem35.diagonalState (3 : ℕ) d)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (OpenQuantumProblem35.diagonalState (3 : ℕ) d)]]
 noncomputable abbrev ghzState (d : ℕ) : StateVector 3 d :=
   diagonalState 3 d
 
 /-- The standard $d$-dimensional GHZ state on $4$ parties. -/
-@[well_defined if [well_defined% (OpenQuantumProblem35.diagonalState (4 : ℕ) d)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (OpenQuantumProblem35.diagonalState (4 : ℕ) d)]]
 noncomputable abbrev ghzState4 (d : ℕ) : StateVector 4 d :=
   diagonalState 4 d
 

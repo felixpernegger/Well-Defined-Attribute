@@ -49,8 +49,7 @@ def repunit (base digits : ℕ) : ℕ :=
   ∑ i ∈ Finset.range digits, base ^ i
 
 /-- A number having repunit representations of at least three digits in two distinct bases. -/
-@[well_defined if [∀ (base₁ base₂ digits₁ digits₂ : ℕ), (2 : ℕ) ≤ base₁ → (2 : ℕ) ≤ base₂ → base₁ ≠ base₂ → (3 : ℕ) ≤ digits₁ → (3 : ℕ) ≤ digits₂ → Goormaghtigh.repunit base₁ digits₁ = N → well_defined% (Goormaghtigh.repunit base₂ digits₂)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (base₁ base₂ digits₁ digits₂ : ℕ), (2 : ℕ) ≤ base₁ → (2 : ℕ) ≤ base₂ → base₁ ≠ base₂ → (3 : ℕ) ≤ digits₁ → (3 : ℕ) ≤ digits₂ → Goormaghtigh.repunit base₁ digits₁ = N → well_defined% (Goormaghtigh.repunit base₂ digits₂)]]
 def IsGoormaghtighNumber (N : ℕ) : Prop :=
   ∃ base₁ base₂ digits₁ digits₂ : ℕ,
     2 ≤ base₁ ∧ 2 ≤ base₂ ∧ base₁ ≠ base₂ ∧

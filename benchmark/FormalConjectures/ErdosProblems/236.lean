@@ -42,8 +42,7 @@ namespace Erdos236
 $f(n)$ counts the number of solutions to $n=p+2^k$ for prime $p$ and $k\geq 0$.
 -/
 @[well_defined if [∀ (k : ℕ), (2 : ℕ) ^ k ≤ n,
-    n ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    n ≠ (0 : ℕ)]]
 def f (n : ℕ) : ℕ :=
   ((List.range (Nat.log2 n + 1)).filter (fun k => Nat.Prime (n - 2^k))).length
 

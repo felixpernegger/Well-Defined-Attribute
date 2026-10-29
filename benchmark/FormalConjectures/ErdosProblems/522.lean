@@ -84,14 +84,12 @@ noncomputable def polynomial (c : KacCoefficients S Ω μ) (n : ℕ) :
 The random multiset of roots associated to a Kac polynomial
 -/
 @[well_defined _ _ x9 if [well_defined% (c.polynomial (S := S) n x9),
-    c.polynomial (S := S) n x9 ≠ (0 : Polynomial k)]
-  by all_goals try wd_conds]
+    c.polynomial (S := S) n x9 ≠ (0 : Polynomial k)]]
 noncomputable def roots (c : KacCoefficients S Ω μ) (n : ℕ) : Ω → Multiset k :=
     fun ω => (c.polynomial n ω).roots
 
 /-- Counts the number of roots of a Kac polynomial in the unit disk with multiplicity. -/
-@[well_defined if [well_defined% (c.roots (S := S) n ω)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (c.roots (S := S) n ω)]]
 noncomputable def numRootsInUnitDisk [PseudoMetricSpace k] (c : KacCoefficients S Ω μ) (n : ℕ)
     (ω : Ω) : ℕ :=
   open scoped Classical in

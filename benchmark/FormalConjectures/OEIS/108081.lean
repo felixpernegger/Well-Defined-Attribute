@@ -47,8 +47,7 @@ open Nat
 /-- The primary defining sequence `a`.
 $a(n) = \sum_{k=0}^n \binom{n+k-1}{k} F(n-k+1)$, where $F(m)$ is the $m$-th Fibonacci number. -/
 -- Only `n + k - 1` at `n = k = 0` truncates (`C(-1, 0) = 1 = C(0, 0)`, the same value).
-@[well_defined if [(1 : ℕ) ≤ n]
-  by all_goals try wd_conds]
+@[well_defined if [(1 : ℕ) ≤ n]]
 def a (n : ℕ) : ℕ :=
   ∑ k ∈ Finset.range (n + 1), (n + k - 1).choose k * fib (n - k + 1)
 

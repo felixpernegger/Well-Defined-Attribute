@@ -61,7 +61,6 @@ $n$-th term $u_n^{1/2^n}$ of the defining sequence is `(u i : ‚Ñù) ^ ((1 / 2 : ‚
 `i = n - 1`. -/
 @[well_defined by
   all_goals try wd_eventually
-  wd_pointwise
   all_goals try first
     | infer_instance
     | (intros; positivity)

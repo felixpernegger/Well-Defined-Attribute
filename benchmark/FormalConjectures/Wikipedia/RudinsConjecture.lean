@@ -45,8 +45,7 @@ namespace RudinsConjecture
 
 /-- $Q(N; q, a)$ is the number of perfect squares among the first $N$ terms of the arithmetic
 progression $\{q n + a : 0 \le n < N\}$. -/
-@[well_defined if [Set.Finite (α := ℕ) {n : ℕ | n < N ∧ IsSquare (q * n + a)}]
-  by all_goals try wd_conds]
+@[well_defined if [Set.Finite (α := ℕ) {n : ℕ | n < N ∧ IsSquare (q * n + a)}]]
 noncomputable abbrev Q (N q a : ℕ) : ℕ := {n : ℕ | n < N ∧ IsSquare (q * n + a)}.ncard
 
 /-- A pair $(q, a)$ describes a *non-trivial* arithmetic progression if $q, a \ge 1$,

@@ -53,8 +53,7 @@ The list chromatic number $\chi_L(G)$, defined to be the minimal $k$ such that $
 $k$-choosable.
 -/
 @[well_defined if [Set.Nonempty (α := ℕ) {k : ℕ | Erdos753.IsKChoosable G k},
-    BddBelow (α := ℕ) {k : ℕ | Erdos753.IsKChoosable G k}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {k : ℕ | Erdos753.IsKChoosable G k}]]
 noncomputable def listChromaticNumber {V : Type*} (G : SimpleGraph V) : ℕ :=
   sInf {k : ℕ | IsKChoosable G k}
 
@@ -84,7 +83,6 @@ theorem erdos_753 : answer(False) ↔
 
 #well_defined_obligations erdos_753
 attribute [well_defined by
-  all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   -- sorry: a graph on `Fin n` is `n`-choosable: colour the vertices in order, each from its list
   -- of `n` colours, avoiding the at most `n - 1` colours already used.
@@ -105,7 +103,6 @@ theorem erdos_753.variants.alon :
 
 #well_defined_obligations erdos_753.variants.alon
 attribute [well_defined by
-  all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   -- sorry: a graph on `Fin n` is `n`-choosable: colour the vertices in order, each from its list
   -- of `n` colours, avoiding the at most `n - 1` colours already used.

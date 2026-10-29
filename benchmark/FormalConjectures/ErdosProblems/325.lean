@@ -42,8 +42,7 @@ namespace Erdos325
 def IsSumThreePower (k n : ℕ) : Prop := ∃ a b c, a ^ k + b ^ k + c ^ k = n
 
 /-- The number of integers $\leq x$ which are the sum of three $k$th powers. -/
-@[well_defined if [Set.Finite (α := ℕ) {n : ℕ | n ∈ Set.Iic x ∧ Erdos325.IsSumThreePower k n}]
-  by all_goals try wd_conds]
+@[well_defined if [Set.Finite (α := ℕ) {n : ℕ | n ∈ Set.Iic x ∧ Erdos325.IsSumThreePower k n}]]
 noncomputable def cardIsSumThreePowerBelow (k x : ℕ) : ℕ :=
   {n ∈ Set.Iic x | IsSumThreePower k n}.ncard
 

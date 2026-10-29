@@ -65,14 +65,12 @@ namespace Erdos206
 -/
 
 /-- The Egyptian fraction sum: `∑_{m ∈ S} 1/m` for a finset of natural numbers. -/
-@[well_defined if [∀ x ∈ S, (↑x : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ S, (↑x : ℝ) ≠ (0 : ℝ)]]
 noncomputable def egyptianSum (S : Finset ℕ) : ℝ :=
   ∑ m ∈ S, (1 : ℝ) / m
 
 /-- `S` is an Egyptian underapproximation of `x`: valid denominators (all positive) and sum < x. -/
-@[well_defined if [(∀ m ∈ S, (0 : ℕ) < m) → well_defined% (Erdos206.egyptianSum S)]
-  by all_goals try wd_conds]
+@[well_defined if [(∀ m ∈ S, (0 : ℕ) < m) → well_defined% (Erdos206.egyptianSum S)]]
 def IsUnderapprox (S : Finset ℕ) (x : ℝ) : Prop :=
   (∀ m ∈ S, 0 < m) ∧ egyptianSum S < x
 
@@ -81,8 +79,7 @@ i.e. `egyptianSum S` realises $R_n(x)$. -/
 @[well_defined if [S.card = n → well_defined% (Erdos206.IsUnderapprox S x),
     S.card = n → Erdos206.IsUnderapprox S x → ∀ (T : Finset ℕ), T.card = n → well_defined% (Erdos206.IsUnderapprox T x),
     S.card = n → Erdos206.IsUnderapprox S x → ∀ (T : Finset ℕ), T.card = n → Erdos206.IsUnderapprox T x → well_defined% (Erdos206.egyptianSum T),
-    S.card = n → Erdos206.IsUnderapprox S x → ∀ (T : Finset ℕ), T.card = n → Erdos206.IsUnderapprox T x → well_defined% (Erdos206.egyptianSum S)]
-  by all_goals try wd_conds]
+    S.card = n → Erdos206.IsUnderapprox S x → ∀ (T : Finset ℕ), T.card = n → Erdos206.IsUnderapprox T x → well_defined% (Erdos206.egyptianSum S)]]
 def IsBestNTerm (S : Finset ℕ) (n : ℕ) (x : ℝ) : Prop :=
   S.card = n ∧ IsUnderapprox S x ∧
     ∀ T : Finset ℕ, T.card = n → IsUnderapprox T x → egyptianSum T ≤ egyptianSum S
@@ -91,8 +88,7 @@ def IsBestNTerm (S : Finset ℕ) (n : ℕ) (x : ℝ) : Prop :=
 `n`-term underapproximations of `x` are the prefixes of a single strictly increasing sequence
 of denominators, so each is obtained from the previous by appending the minimal admissible
 denominator. -/
-@[well_defined if [x > (0 : ℝ) → ∀ (m : ℕ → ℕ), StrictMono m → (∀ (k : ℕ), (0 : ℕ) < m k) → ∀ (n₀ n : ℕ), n ≥ n₀ → well_defined% (Erdos206.IsBestNTerm (Finset.image m (Finset.range n)) n x)]
-  by all_goals try wd_conds]
+@[well_defined if [x > (0 : ℝ) → ∀ (m : ℕ → ℕ), StrictMono m → (∀ (k : ℕ), (0 : ℕ) < m k) → ∀ (n₀ n : ℕ), n ≥ n₀ → well_defined% (Erdos206.IsBestNTerm (Finset.image m (Finset.range n)) n x)]]
 def EventuallyGreedy (x : ℝ) : Prop :=
   x > 0 ∧ ∃ (m : ℕ → ℕ), StrictMono m ∧ (∀ k, 0 < m k) ∧
     ∃ n₀ : ℕ, ∀ n ≥ n₀,
@@ -120,9 +116,7 @@ theorem erdos_206 : answer(False) ↔
 
 #well_defined_obligations erdos_206
 attribute [well_defined by
-  all_goals try wd_eventually
   wd_pointwise
-  all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals
     simp only [ne_eq, Nat.cast_eq_zero]

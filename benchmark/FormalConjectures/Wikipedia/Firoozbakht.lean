@@ -47,8 +47,7 @@ The sequence of $\sqrt[n]{p_n}$ where $p_n$ is the n:th prime number.
     (↑n : ℝ) + (1 : ℝ) ≠ (0 : ℝ),
     (0 : ℝ) ≤ (↑(Nat.nth Prime n) : ℝ),
     (↑(Nat.nth Prime n) : ℝ) = (0 : ℝ) → (↑n : ℝ) + (1 : ℝ) ≠ (0 : ℝ),
-    (↑(Nat.nth Prime n) : ℝ) = (0 : ℝ) → (0 : ℝ) ≤ (1 : ℝ) / ((↑n : ℝ) + (1 : ℝ))]
-  by all_goals try wd_conds]
+    (↑(Nat.nth Prime n) : ℝ) = (0 : ℝ) → (0 : ℝ) ≤ (1 : ℝ) / ((↑n : ℝ) + (1 : ℝ))]]
 noncomputable def firoozbakhtSeq (n : ℕ) : ℝ :=
   (n.nth Prime)^(1/(n + 1) : ℝ)
 
@@ -79,7 +78,6 @@ theorem firoozbakht_conjecture_consequence (n : ℕ) (hn : 3 < n) (P : type_of% 
 attribute [well_defined by
   all_goals try wd_leaves
   all_goals
-    intros
     have h : (Prime : ℕ → Prop) = Nat.Prime := funext fun p => propext Nat.prime_iff.symm
     simp only [h]
     exact_mod_cast (Nat.prime_nth_prime _).pos

@@ -49,7 +49,7 @@ namespace Mandelbrot
 
 /-- The Multibrot set of power `n` is the set of all parameters `c : ℂ` for which `0` does not
 escape to infinity under repeated application of `z ↦ z ^ n + c`. -/
-@[well_defined by all_goals try wd_eventually]
+@[well_defined]
 def multibrotSet (n : ℕ) : Set ℂ :=
   {c | ¬ Tendsto (fun k ↦ (fun z ↦ z ^ n + c)^[k] 0) atTop (cobounded ℂ)}
 
@@ -139,8 +139,7 @@ attribute [well_defined] MLC_general_exponent
 `n`-periodic point (i.e. `f^[n] z = z`), `f^[n]` is differentiable at `z`, `‖deriv f^[n] z‖` is
 strictly less than one, and `n > 0`. -/
 @[well_defined if [(0 : ℕ) < n → IsPeriodicPt f n z → DifferentiableAt ℂ f^[n] z → DifferentiableAt ℂ f^[n] z,
-    (0 : ℕ) < n → IsPeriodicPt f n z → DifferentiableAt ℂ f^[n] z → (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (deriv f^[n] z)]
-  by all_goals try wd_conds]
+    (0 : ℕ) < n → IsPeriodicPt f n z → DifferentiableAt ℂ f^[n] z → (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (deriv f^[n] z)]]
 def IsAttractingCycle (f : ℂ → ℂ) (n : ℕ) (z : ℂ) : Prop :=
   (0 < n) ∧ f.IsPeriodicPt n z ∧ DifferentiableAt ℂ f^[n] z ∧ ‖deriv f^[n] z‖ < 1
 

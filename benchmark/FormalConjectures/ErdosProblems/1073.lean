@@ -41,8 +41,7 @@ namespace Erdos1073
 /--
 Let $A(x)$ count the number of composite $u < x$ such that $n!+1 \equiv 0 (\mod u)$ for some $n$.
 -/
-@[well_defined if [Set.Finite (α := ℕ) {u : ℕ | u.Composite ∧ ∃ (n : ℕ), n ! + (1 : ℕ) ≡ (0 : ℕ) [MOD u] ∧ u < x}]
-  by all_goals try wd_conds]
+@[well_defined if [Set.Finite (α := ℕ) {u : ℕ | u.Composite ∧ ∃ (n : ℕ), n ! + (1 : ℕ) ≡ (0 : ℕ) [MOD u] ∧ u < x}]]
 noncomputable def A (x : ℕ) : ℝ := {u | u.Composite ∧ ∃ n, n ! + 1 ≡ 0 [MOD u] ∧ u < x}.ncard
 
 /-- Is it true that $A(x) \le x^{o(1)}$? -/

@@ -83,8 +83,7 @@ def IsFirstKindChainOfLength (p k : ℕ) : Prop :=
 
 /-- `p` starts a second-kind Cunningham chain of exact positive length `k`. -/
 @[well_defined if [(0 : ℕ) < k → ∀ i < k, (1 : ℕ) ≤ p,
-    (0 : ℕ) < k → (∀ i < k, Nat.Prime (CunninghamChain.secondKindTerm p i)) → (1 : ℕ) ≤ p]
-  by all_goals try wd_conds]
+    (0 : ℕ) < k → (∀ i < k, Nat.Prime (CunninghamChain.secondKindTerm p i)) → (1 : ℕ) ≤ p]]
 def IsSecondKindChainOfLength (p k : ℕ) : Prop :=
   0 < k ∧ (∀ i < k, (secondKindTerm p i).Prime) ∧ ¬(secondKindTerm p k).Prime
 

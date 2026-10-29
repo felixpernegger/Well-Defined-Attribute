@@ -76,8 +76,7 @@ noncomputable def littlewoodPolynomial (ω : ℕ → Bool) (n : ℕ) : ℝ[X] :=
 /-- `R_n`: the number of distinct real roots of `f_n`. -/
 @[well_defined if [well_defined% (Erdos521.littlewoodPolynomial ω n),
     Polynomial.map (algebraMap ℝ ℝ) (Erdos521.littlewoodPolynomial ω n) ≠ (0 : Polynomial ℝ),
-    ((Erdos521.littlewoodPolynomial ω n).rootSet ℝ).Finite]
-  by all_goals try wd_conds]
+    ((Erdos521.littlewoodPolynomial ω n).rootSet ℝ).Finite]]
 noncomputable def realRootCount (ω : ℕ → Bool) (n : ℕ) : ℕ :=
   Set.ncard ((littlewoodPolynomial ω n).rootSet ℝ)
 

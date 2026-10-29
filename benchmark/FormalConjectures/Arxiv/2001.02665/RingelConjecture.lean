@@ -68,7 +68,6 @@ theorem ringel_conjecture_large :
 
 #well_defined_obligations ringel_conjecture_large
 attribute [well_defined by
-  all_goals try wd_eventually
   wd_pointwise
   all_goals exact Set.toFinite _
   ] ringel_conjecture_large

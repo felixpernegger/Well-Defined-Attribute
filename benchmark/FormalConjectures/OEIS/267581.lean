@@ -46,8 +46,7 @@ open Nat Int
 
 /-- The rule function for Rule 167. Inputs must be 0 or 1. -/
 @[well_defined if [(2 : ℕ) ^ ((4 : ℕ) * c_L + (2 : ℕ) * c_C + c_R) ∣ (167 : ℕ),
-    (2 : ℕ) ^ ((4 : ℕ) * c_L + (2 : ℕ) * c_C + c_R) ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    (2 : ℕ) ^ ((4 : ℕ) * c_L + (2 : ℕ) * c_C + c_R) ≠ (0 : ℕ)]]
 def caRule167 (c_L c_C c_R : ℕ) : ℕ :=
   let R : ℕ := 167
   let index : ℕ := 4 * c_L + 2 * c_C + c_R
@@ -83,8 +82,7 @@ The term $a(n)$ is the decimal value of the binary number $C_{0, 0} C_{1, 0} \do
 where $C_{i, 0}$ is the state of the center cell at time $i$.
 $$a(n) = \sum_{k=0}^n C_{k, 0} \cdot 2^{n-k}$$
 -/
-@[well_defined if [∀ x ∈ Finset.range (n + (1 : ℕ)), x ≤ n]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.range (n + (1 : ℕ)), x ≤ n]]
 def a (n : ℕ) : ℕ :=
   Finset.sum (Finset.range (n + 1)) fun k => (middleColumnBit k) * (2^ (n - k))
 
@@ -93,8 +91,7 @@ This term, $\lfloor (1/2)^{(2^{n+1} \bmod n)} \rfloor$, simplifies to 1 if $(2^{
 (i.e., $n \mid 2^{n+1}$), and 0 otherwise.
 Since the recurrence is only stated for $n \ge 2$, the $n=0$ case is irrelevant
 to the conjecture. -/
-@[well_defined if [¬n = (0 : ℕ) → (0 : ℕ) < n]
-  by all_goals try wd_conds]
+@[well_defined if [¬n = (0 : ℕ) → (0 : ℕ) < n]]
 def oeisFloorTerm (n : ℕ) : ℕ :=
   if n = 0 then 0
   else if (2 ^ (n + 1)) % n = 0 then 1 else 0

@@ -50,8 +50,7 @@ are adjacent or have a common neighbour) and is still triangle-free (`CliqueFree
 By the `sInf` convention on `ℕ`, `h2 G = 0` if no such supergraph exists. -/
 -- port: some conditions below did not re-elaborate in the old design; check them.
 @[well_defined if [Set.Nonempty (α := ℕ) {k : ℕ | ∃ (H : SimpleGraph (Fin n)), G ≤ H ∧ H.CliqueFree (3 : ℕ) ∧ (∀ (x y : Fin n), x ≠ y → H.Adj x y ∨ ∃ (z : Fin n), H.Adj x z ∧ H.Adj z y) ∧ (H.edgeFinset \ G.edgeFinset).card = k},
-    BddBelow (α := ℕ) {k : ℕ | ∃ (H : SimpleGraph (Fin n)), G ≤ H ∧ H.CliqueFree (3 : ℕ) ∧ (∀ (x y : Fin n), x ≠ y → H.Adj x y ∨ ∃ (z : Fin n), H.Adj x z ∧ H.Adj z y) ∧ (H.edgeFinset \ G.edgeFinset).card = k}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {k : ℕ | ∃ (H : SimpleGraph (Fin n)), G ≤ H ∧ H.CliqueFree (3 : ℕ) ∧ (∀ (x y : Fin n), x ≠ y → H.Adj x y ∨ ∃ (z : Fin n), H.Adj x z ∧ H.Adj z y) ∧ (H.edgeFinset \ G.edgeFinset).card = k}]]
 noncomputable def h2 {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=
   sInf {k : ℕ | ∃ H : SimpleGraph (Fin n),
     G ≤ H ∧

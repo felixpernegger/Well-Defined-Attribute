@@ -43,8 +43,7 @@ open MeasureTheory AddCircle Filter Topology Asymptotics Finset Real
 
 namespace Erdos996
 
-@[well_defined _ _ x4 if [∀ (x : ℤ), Membership.mem (γ := Finset ℤ) (Icc (-(↑k : ℤ)) (↑k : ℤ)) x → CompleteSpace ℂ ∧ Integrable (↑(↑f : AddCircle T →ₘ[haarAddCircle] ℂ) : AddCircle T → ℂ) haarAddCircle]
-  by all_goals try wd_conds]
+@[well_defined _ _ x4 if [∀ (x : ℤ), Membership.mem (γ := Finset ℤ) (Icc (-(↑k : ℤ)) (↑k : ℤ)) x → CompleteSpace ℂ ∧ Integrable (↑(↑f : AddCircle T →ₘ[haarAddCircle] ℂ) : AddCircle T → ℂ) haarAddCircle]]
 noncomputable def fourierPartial {T : ℝ} [hT : Fact (0 < T)] (f : Lp ℂ 2 (@haarAddCircle T hT))
     (k : ℕ) : AddCircle T → ℂ :=
   fun x => ∑ i ∈ Icc (-k : ℤ) k, fourierCoeff f i • fourier i x

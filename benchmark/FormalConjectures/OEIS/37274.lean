@@ -48,20 +48,17 @@ $$25 \longmapsto 55 \longmapsto 511 \longmapsto 773.$$
 namespace OeisA37274
 
 /-- The number of decimal digits of a natural number, counting zero as one digit. -/
-@[well_defined if [¬n = (0 : ℕ) → (2 : ℕ) ≤ (10 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [¬n = (0 : ℕ) → (2 : ℕ) ≤ (10 : ℕ)]]
 def decimalDigitCount (n : ℕ) : ℕ :=
   if n = 0 then 1 else (Nat.digits 10 n).length
 
 /-- Append the decimal digits of `b` to those of `a`. -/
-@[well_defined if [well_defined% (OeisA37274.decimalDigitCount b)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (OeisA37274.decimalDigitCount b)]]
 def decimalAppend (a b : ℕ) : ℕ :=
   a * 10 ^ decimalDigitCount b + b
 
 /-- Concatenate the prime factors of `n` in nondecreasing order, retaining multiplicity. -/
-@[well_defined if [n ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [n ≠ (0 : ℕ)]]
 def primeFactorSplice (n : ℕ) : ℕ :=
   n.primeFactorsList.foldl decimalAppend 0
 
@@ -84,8 +81,7 @@ theorem two_le_iterate_primeFactorSplice {n : ℕ} (hn : 2 ≤ n) (i : ℕ) :
   | succ i ih => rw [Function.iterate_succ_apply']; exact two_le_primeFactorSplice ih
 
 /-- A starting value reaches a prime after finitely many prime-factor splicing steps. -/
-@[well_defined if [∀ (k i : ℕ), i < k → (∀ (y : ℕ), Membership.mem (γ := Set ℕ) ∅ y → well_defined% (OeisA37274.primeFactorSplice y)) ∧ well_defined% (OeisA37274.primeFactorSplice (WellDefined.rawIterate OeisA37274.primeFactorSplice i n))]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (k i : ℕ), i < k → (∀ (y : ℕ), Membership.mem (γ := Set ℕ) ∅ y → well_defined% (OeisA37274.primeFactorSplice y)) ∧ well_defined% (OeisA37274.primeFactorSplice (WellDefined.rawIterate OeisA37274.primeFactorSplice i n))]]
 def ReachesPrime (n : ℕ) : Prop :=
   ∃ k : ℕ, ((primeFactorSplice^[k]) n).Prime
 

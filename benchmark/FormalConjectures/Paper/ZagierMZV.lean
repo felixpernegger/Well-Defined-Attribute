@@ -60,7 +60,6 @@ For the empty list, `multiZeta [] = 1` (the empty product convention).
     ∀ (s : ℕ) (rest : List ℕ), x0 = s :: rest → Summable (α := ℝ) fun (n : ℕ) ↦ (1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)) ^ s * ZagierMZV.multiZeta.aux rest n]
   by
     all_goals try wd_eventually
-    wd_pointwise
     all_goals try wd_conds]
 noncomputable def multiZeta : List ℕ → ℝ
   | [] => 1
@@ -98,8 +97,7 @@ def mzvSetOfWeight (n : ℕ) : Set ℝ :=
   multiZeta '' {s | AdmissibleIndex s ∧ weight s = n}
 
 /-- The $\mathbb{Q}$-submodule of $\mathbb{R}$ spanned by all MZVs of weight $n$. -/
-@[well_defined if [well_defined% (ZagierMZV.mzvSetOfWeight n)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (ZagierMZV.mzvSetOfWeight n)]]
 noncomputable def mzvSpanOfWeight (n : ℕ) : Submodule ℚ ℝ :=
   Submodule.span ℚ (mzvSetOfWeight n)
 

@@ -66,7 +66,6 @@ theorem erdos_469 :
 
 #well_defined_obligations erdos_469
 attribute [well_defined by
-  all_goals try wd_eventually
   wd_pointwise
   all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves

@@ -46,8 +46,7 @@ open scoped ArithmeticFunction.sigma
 /--
 A number is almost perfect if the sum of its divisors is equal to $2n - 1$.
 -/
-@[well_defined if [n ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [n ≠ (0 : ℕ)]]
 def AlmostPerfect (n : ℕ) : Prop :=
   1 + σ 1 n = 2 * n
 

@@ -55,8 +55,7 @@ A finite group `G` is a **Leinster group** if the sum of the orders of all its n
 equals twice the group's order.
 -/
 -- port: some conditions below did not re-elaborate in the old design; check them.
-@[well_defined if [∀ (x : { H : Subgroup G // H.Normal }), Membership.mem (γ := Finset { H : Subgroup G // H.Normal }) Finset.univ x → Finite.{u_1 + 1} ↥(↑x : Subgroup G)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (x : { H : Subgroup G // H.Normal }), Membership.mem (γ := Finset { H : Subgroup G // H.Normal }) Finset.univ x → Finite.{u_1 + 1} ↥(↑x : Subgroup G)]]
 def IsLeinster (G : Type*) [Group G] [Fintype G] : Prop :=
   ∑ H : {H : Subgroup G // H.Normal}, Nat.card H = 2 * Fintype.card G
 

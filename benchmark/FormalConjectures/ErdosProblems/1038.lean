@@ -54,7 +54,6 @@ theorem erdos_1038.parts.i (n : ℕ) : answer(sorry) =
 #well_defined_obligations erdos_1038.parts.i
 attribute [well_defined by
   all_goals try wd_erdos
-  all_goals (apply Polynomial.Monic.ne_zero; assumption)
   ] erdos_1038.parts.i
 
 /-- The supremum of `|{x ∈ ℝ : |f x| < 1}|` over all monic polynomials `f` such that
@@ -70,7 +69,6 @@ theorem erdos_1038.parts.ii (n : ℕ) : 2 * 2 ^ (1 / 2 : ℝ) =
 #well_defined_obligations erdos_1038.parts.ii
 attribute [well_defined by
   all_goals try wd_erdos
-  all_goals (apply Polynomial.Monic.ne_zero; assumption)
   ] erdos_1038.parts.ii
 
 /-- The infimum of `|{x ∈ ℝ : |f x| < 1}|` over all nonconstant monic polynomials `f` such that
@@ -84,7 +82,6 @@ theorem erdos_1038.variants.inf_upperBound (n : ℕ) : ⨅ f : {f : Polynomial �
 #well_defined_obligations erdos_1038.variants.inf_upperBound
 attribute [well_defined by
   all_goals try wd_erdos
-  all_goals (apply Polynomial.Monic.ne_zero; assumption)
   ] erdos_1038.variants.inf_upperBound
 
 /-- The infimum of `|{x ∈ ℝ : |f x| < 1}|` over all nonconstant monic polynomials `f` such that

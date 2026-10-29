@@ -43,13 +43,11 @@ open Real
 
 namespace Hall
 
-@[well_defined if [∀ (x y : ℤ), y ^ (2 : ℕ) ≠ x ^ (3 : ℕ) → |(↑x : ℝ)| = (0 : ℝ) → (0 : ℝ) ≤ e]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (x y : ℤ), y ^ (2 : ℕ) ≠ x ^ (3 : ℕ) → |(↑x : ℝ)| = (0 : ℝ) → (0 : ℝ) ≤ e]]
 def HallIneq (C : ℝ) (e : ℝ) : Prop :=
   ∀ x y : ℤ, y ^ 2 ≠ x ^ 3 → |y ^ 2 - x ^ 3| > C * (|x| : ℝ) ^ e
 
-@[well_defined if [∀ C > (0 : ℝ), well_defined% (Hall.HallIneq C e)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ C > (0 : ℝ), well_defined% (Hall.HallIneq C e)]]
 def HallConjectureExp (e : ℝ) : Prop := ∃ C : ℝ, C > 0 ∧ HallIneq C e
 
 

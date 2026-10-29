@@ -56,8 +56,7 @@ Divergences from the hosted theorems (details in statements/648/draft.json):
 whose greatest prime factors are strictly decreasing. -/
 @[well_defined if [∀ (t : ℕ) (a : Fin t → ℕ), StrictMono a → (∀ (i : Fin t), a i ∈ Set.Ico (2 : ℕ) n) → ∀ (i : Fin t), (1 : ℕ) < a i,
     Set.Nonempty (α := ℕ) {t : ℕ | ∃ (a : Fin t → ℕ), StrictMono a ∧ (∀ (i : Fin t), a i ∈ Set.Ico (2 : ℕ) n) ∧ StrictAnti (β := ℕ) fun (i : Fin t) ↦ (a i).maxPrimeFac},
-    BddAbove (α := ℕ) {t : ℕ | ∃ (a : Fin t → ℕ), StrictMono a ∧ (∀ (i : Fin t), a i ∈ Set.Ico (2 : ℕ) n) ∧ StrictAnti (β := ℕ) fun (i : Fin t) ↦ (a i).maxPrimeFac}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {t : ℕ | ∃ (a : Fin t → ℕ), StrictMono a ∧ (∀ (i : Fin t), a i ∈ Set.Ico (2 : ℕ) n) ∧ StrictAnti (β := ℕ) fun (i : Fin t) ↦ (a i).maxPrimeFac}]]
 noncomputable def g (n : ℕ) : ℕ :=
   sSup {t | ∃ a : Fin t → ℕ, StrictMono a ∧ (∀ i, a i ∈ Set.Ico 2 n) ∧
     StrictAnti fun i => (a i).maxPrimeFac}

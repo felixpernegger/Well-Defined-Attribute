@@ -49,7 +49,6 @@ theorem kolmogorov_three_series_sufficiency
 
 #well_defined_obligations kolmogorov_three_series_sufficiency
 attribute [well_defined by
-  all_goals try wd_eventually
   all_goals try first | wd_arith | wd_lt_tactics
   -- The truncations are measurable and bounded by `b`, hence integrable.
   · refine Filter.Eventually.of_forall fun _ n _ => ?_

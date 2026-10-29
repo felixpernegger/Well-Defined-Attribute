@@ -54,8 +54,7 @@ $f_k(n)$ is the maximum possible chromatic number of a graph with $n$ vertices
 which contains no $K_k$.
 -/
 @[well_defined if [Set.Nonempty (α := ℕ) {x : ℕ | ∃ (G : SimpleGraph (Fin n)) (_ : G.CliqueFree k), G.chromaticNumber = (↑x : ℕ∞)},
-    BddAbove (α := ℕ) {x : ℕ | ∃ (G : SimpleGraph (Fin n)) (_ : G.CliqueFree k), G.chromaticNumber = (↑x : ℕ∞)}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {x : ℕ | ∃ (G : SimpleGraph (Fin n)) (_ : G.CliqueFree k), G.chromaticNumber = (↑x : ℕ∞)}]]
 noncomputable def f (k n : ℕ) : ℕ :=
   sSup {(G.chromaticNumber) | (G : SimpleGraph (Fin n)) (_ : G.CliqueFree k)}
 

@@ -67,8 +67,7 @@ for all $b$ coprime to $m$, $b^{(m-1)/2} \equiv \pm 1 \pmod m$.
     m > (1 : ℕ) → ¬Nat.Prime m → ∀ (b : ℕ), b.Coprime m → (2 : ℕ) ≠ (0 : ℕ),
     m > (1 : ℕ) → ¬Nat.Prime m → ∀ (b : ℕ), b.Coprime m → ¬HPow.hPow (α := ZMod m) (↑b : ZMod m) ((m - (1 : ℕ)) / (2 : ℕ)) = (1 : ZMod m) → (1 : ℕ) ≤ m,
     m > (1 : ℕ) → ¬Nat.Prime m → ∀ (b : ℕ), b.Coprime m → ¬HPow.hPow (α := ZMod m) (↑b : ZMod m) ((m - (1 : ℕ)) / (2 : ℕ)) = (1 : ZMod m) → (2 : ℕ) ∣ m - (1 : ℕ),
-    m > (1 : ℕ) → ¬Nat.Prime m → ∀ (b : ℕ), b.Coprime m → ¬HPow.hPow (α := ZMod m) (↑b : ZMod m) ((m - (1 : ℕ)) / (2 : ℕ)) = (1 : ZMod m) → (2 : ℕ) ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    m > (1 : ℕ) → ¬Nat.Prime m → ∀ (b : ℕ), b.Coprime m → ¬HPow.hPow (α := ZMod m) (↑b : ZMod m) ((m - (1 : ℕ)) / (2 : ℕ)) = (1 : ZMod m) → (2 : ℕ) ≠ (0 : ℕ)]]
 def IsAbsoluteEulerPseudoprime (m : ℕ) : Prop :=
   m > 1 ∧ ¬ Nat.Prime m ∧
   (∀ b : ℕ, Nat.Coprime b m → (b : ZMod m) ^ ((m - 1) / 2) = 1 ∨ (b : ZMod m) ^ ((m - 1) / 2) = -1)

@@ -51,8 +51,7 @@ $\frac{1}{a} = \frac{1}{b} + \frac{1}{c}$ with $a, b, c$ distinct elements of $A
 -/
 @[well_defined if [∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a ≠ b → a ≠ c → b ≠ c → (↑a : ℚ) ≠ (0 : ℚ),
     ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a ≠ b → a ≠ c → b ≠ c → (↑b : ℚ) ≠ (0 : ℚ),
-    ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a ≠ b → a ≠ c → b ≠ c → (↑c : ℚ) ≠ (0 : ℚ)]
-  by all_goals try wd_conds]
+    ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a ≠ b → a ≠ c → b ≠ c → (↑c : ℚ) ≠ (0 : ℚ)]]
 def NoUnitFractionTriple (A : Finset ℕ) : Prop :=
   ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a ≠ b → a ≠ c → b ≠ c →
     (1 : ℚ) / a ≠ (1 : ℚ) / b + (1 : ℚ) / c

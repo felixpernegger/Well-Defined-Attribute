@@ -65,8 +65,7 @@ The **maximum number of unit distances** determined by the vertices of a convex 
 This function is often denoted as $U_c(n)$ in combinatorics.
 -/
 @[well_defined if [(Erdos96.convexUnitDistanceCounts n).Nonempty,
-    BddAbove (Erdos96.convexUnitDistanceCounts n)]
-  by all_goals try wd_conds]
+    BddAbove (Erdos96.convexUnitDistanceCounts n)]]
 noncomputable def maxConvexUnitDistances (n : ℕ) : ℕ :=
   sSup (convexUnitDistanceCounts n)
 

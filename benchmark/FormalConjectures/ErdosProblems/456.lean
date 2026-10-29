@@ -45,8 +45,7 @@ namespace Erdos456
 Let $p_n$ be the smallest prime $\equiv 1\pmod{n}$.
 -/
 @[well_defined if [Set.Nonempty (α := ℕ) {k : ℕ | Nat.Prime k ∧ k ≡ (1 : ℕ) [MOD n]},
-    BddBelow (α := ℕ) {k : ℕ | Nat.Prime k ∧ k ≡ (1 : ℕ) [MOD n]}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {k : ℕ | Nat.Prime k ∧ k ≡ (1 : ℕ) [MOD n]}]]
 noncomputable def p (n : ℕ) : ℕ :=
   sInf { k | k.Prime ∧ k ≡ 1 [MOD n] }
 
@@ -54,8 +53,7 @@ noncomputable def p (n : ℕ) : ℕ :=
 Let $m_n$ be the smallest integer such that $n\mid \phi(m_n)$.
 -/
 @[well_defined if [Set.Nonempty (α := ℕ) {k : ℕ | (0 : ℕ) < k ∧ n ∣ φ k},
-    BddBelow (α := ℕ) {k : ℕ | (0 : ℕ) < k ∧ n ∣ φ k}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {k : ℕ | (0 : ℕ) < k ∧ n ∣ φ k}]]
 noncomputable def m (n : ℕ) : ℕ :=
   sInf { k | 0 < k ∧ n ∣ totient k }
 

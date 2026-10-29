@@ -44,8 +44,7 @@ namespace OeisA239957
 
 /-- The predicate that $p$ has a primitive root $0 < g < p$ of the form $k^2 + 1$, where $k$ is an integer. -/
 @[well_defined if [∀ (k : ℤ), k ^ (2 : ℕ) + (1 : ℤ) < (↑p : ℤ) → IsOfFinOrder (HPow.hPow (α := ZMod p) (↑k : ZMod p) (2 : ℕ) + (1 : ZMod p)),
-    ∀ (k : ℤ), k ^ (2 : ℕ) + (1 : ℤ) < (↑p : ℤ) → (1 : ℕ) ≤ p]
-  by all_goals try wd_conds]
+    ∀ (k : ℤ), k ^ (2 : ℕ) + (1 : ℤ) < (↑p : ℤ) → (1 : ℕ) ≤ p]]
 def A (p : ℕ) : Prop :=
   ∃ k : ℤ, k ^ 2 + 1 < p ∧ orderOf (k ^ 2 + 1 : ZMod p) = p - 1
 

@@ -172,7 +172,6 @@ theorem erdos_74 : answer(False) ↔ ∀ f : ℕ → ℕ, Tendsto f atTop atTop 
 
 #well_defined_obligations erdos_74
 attribute [well_defined by
-  all_goals try wd_eventually
   -- `χ(G) = ⊤` makes `V` infinite, so it has an induced subgraph on `n` vertices.
   have : Infinite V := by
     by_contra hfin

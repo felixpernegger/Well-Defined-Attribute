@@ -33,8 +33,7 @@ noncomputable def independentSum {α : Type} [AddMonoid α] : List (PMF α) → 
 #well_defined_obligations independentSum
 attribute [well_defined] independentSum
 
-@[well_defined if [(0 : ℝ) ≤ (↑p : ℝ)]
-  by all_goals try wd_conds]
+@[well_defined if [(0 : ℝ) ≤ (↑p : ℝ)]]
 noncomputable def PMF.bernoulliNat_of_unitInterval (p : unitInterval) : PMF ℕ := do
   let x ← PMF.bernoulli p.val.toNNReal (by simp; grind)
   pure (if x = 0 then 0 else 1)

@@ -409,8 +409,7 @@ abbrev BlochVec := EuclideanSpace ℝ (Fin 3)
     ∀ (a : Fin (Nat.succ (2 : ℕ))) (a : Fin (Nat.succ (1 : ℕ))), well_defined% (OpenQuantumProblem13.Qubit.u0 U),
     ∀ (a : Fin (Nat.succ (2 : ℕ))) (a : Fin (Nat.succ (1 : ℕ))), well_defined% (OpenQuantumProblem13.Qubit.u1 U),
     ∀ (a : Fin (Nat.succ (2 : ℕ))) (a : Fin (Nat.succ (1 : ℕ))) (a : Fin (Nat.succ (0 : ℕ))), well_defined% (OpenQuantumProblem13.Qubit.u0 U),
-    ∀ (a : Fin (Nat.succ (2 : ℕ))) (a : Fin (Nat.succ (1 : ℕ))) (a : Fin (Nat.succ (0 : ℕ))), well_defined% (OpenQuantumProblem13.Qubit.u1 U)]
-  by all_goals try wd_conds, category API, AMS 5 15 81 94]
+    ∀ (a : Fin (Nat.succ (2 : ℕ))) (a : Fin (Nat.succ (1 : ℕ))) (a : Fin (Nat.succ (0 : ℕ))), well_defined% (OpenQuantumProblem13.Qubit.u1 U)], category API, AMS 5 15 81 94]
 def bloch (U : UMat 2) : BlochVec :=
   !₂[ 2 * Complex.re (star (u0 U) * u1 U)
     , 2 * Complex.im (star (u0 U) * u1 U)

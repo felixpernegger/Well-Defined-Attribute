@@ -73,8 +73,7 @@ open Nat Finset
 /--
 A005187: the sum of $\lfloor e / 2^k \rfloor$ over $k \ge 0$.
 -/
-@[well_defined if [∀ x ∈ Finset.range (e + (1 : ℕ)), (2 : ℕ) ^ x ∣ e ∧ (2 : ℕ) ^ x ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.range (e + (1 : ℕ)), (2 : ℕ) ^ x ∣ e ∧ (2 : ℕ) ^ x ≠ (0 : ℕ)]]
 noncomputable def a005187 (e : ℕ) : ℕ :=
   Finset.sum (Finset.range (e + 1)) fun k ↦ e / (2 ^ k)
 

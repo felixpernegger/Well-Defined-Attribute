@@ -64,8 +64,7 @@ The OEIS definition implies that the set of k's is non-empty for all n,
 which is legitimate as shown by the theorem `exists_xor_sq_eq` below.
 -/
 @[well_defined if [Set.Nonempty (α := ℕ) {k : ℕ | (k ^ (2 : ℕ)).xor ((k + (1 : ℕ)) ^ (2 : ℕ)) = ((2 : ℕ) * n + (1 : ℕ)) ^ (2 : ℕ)},
-    BddBelow (α := ℕ) {k : ℕ | (k ^ (2 : ℕ)).xor ((k + (1 : ℕ)) ^ (2 : ℕ)) = ((2 : ℕ) * n + (1 : ℕ)) ^ (2 : ℕ)}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {k : ℕ | (k ^ (2 : ℕ)).xor ((k + (1 : ℕ)) ^ (2 : ℕ)) = ((2 : ℕ) * n + (1 : ℕ)) ^ (2 : ℕ)}]]
 noncomputable def a (n : ℕ) : ℕ :=
   -- The term (2*n + 1)^2 is the target value.
   let target_sq : ℕ := (2 * n + 1) ^ 2

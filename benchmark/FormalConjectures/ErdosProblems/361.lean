@@ -53,8 +53,7 @@ instance (n : ℕ) (A : Finset ℕ) : Decidable (AvoidsSubsetSum n A) := by
 The largest cardinality of a set $A \subseteq \{1, \ldots, N\}$ such that no subset of $A$
 sums to $n$.
 -/
-@[well_defined if [∀ x ∈ (Finset.Icc (1 : ℕ) N).powerset, well_defined% (Erdos361.AvoidsSubsetSum n x)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ (Finset.Icc (1 : ℕ) N).powerset, well_defined% (Erdos361.AvoidsSubsetSum n x)]]
 def maxSubsetSumAvoidingCard (N n : ℕ) : ℕ :=
   ((Finset.Icc 1 N).powerset.filter (AvoidsSubsetSum n)).sup Finset.card
 
@@ -63,8 +62,7 @@ For fixed $c$ and $n$, this is the size of the largest set
 $A \subseteq \{1, \ldots, \lfloor cn \rfloor\}$ such that no subset of $A$ sums to $n$.
 -/
 @[well_defined if [(0 : ℝ) ≤ c * (↑n : ℝ),
-    well_defined% (Erdos361.maxSubsetSumAvoidingCard ⌊c * (↑n : ℝ)⌋₊ n)]
-  by all_goals try wd_conds]
+    well_defined% (Erdos361.maxSubsetSumAvoidingCard ⌊c * (↑n : ℝ)⌋₊ n)]]
 noncomputable def subsetSumAvoidanceNumber (c : ℝ) (n : ℕ) : ℕ :=
   maxSubsetSumAvoidingCard ⌊c * n⌋₊ n
 

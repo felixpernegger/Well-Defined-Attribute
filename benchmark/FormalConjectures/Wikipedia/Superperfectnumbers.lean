@@ -47,8 +47,7 @@ namespace Superperfect
 A positive integer $n$ is $(m,k)$-perfect if $\sigma^m(n) = kn$ where $\sigma^m$ is the $m$-th iterate of $σ$.
 -/
 @[well_defined if [(0 : ℕ) < n → ∀ i < m, (∀ (y : ℕ), Membership.mem (γ := Set ℕ) ∅ y → y ≠ (0 : ℕ)) → ∀ (y : ℕ), Membership.mem (γ := Set ℕ) ∅ y → y ≠ (0 : ℕ),
-    (0 : ℕ) < n → ∀ i < m, (∀ (y : ℕ), Membership.mem (γ := Set ℕ) ∅ y → y ≠ (0 : ℕ)) ∧ WellDefined.rawIterate (fun (x : ℕ) ↦ (σ (1 : ℕ) : ℕ → ℕ) x) i n ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    (0 : ℕ) < n → ∀ i < m, (∀ (y : ℕ), Membership.mem (γ := Set ℕ) ∅ y → y ≠ (0 : ℕ)) ∧ WellDefined.rawIterate (fun (x : ℕ) ↦ (σ (1 : ℕ) : ℕ → ℕ) x) i n ≠ (0 : ℕ)]]
 def PerfectFor (n m k : ℕ) : Prop := 0 < n ∧ Nat.iterate (fun x => σ 1 x) m n = k * n
 
 /-- There does not exist a $(2,5)$-perfect number -/

@@ -42,8 +42,7 @@ open Classical in
 /-- $a(n)$ is the smallest natural number $m \ge 1$ such that $n^3 + m^3 + 1$ is prime,
 or `none` if no such $m$ exists. -/
 @[well_defined if [(∃ (m : ℕ), (1 : ℕ) ≤ m ∧ Nat.Prime (n ^ (3 : ℕ) + m ^ (3 : ℕ) + (1 : ℕ))) → Set.Nonempty (α := ℕ) {m : ℕ | (1 : ℕ) ≤ m ∧ Nat.Prime (n ^ (3 : ℕ) + m ^ (3 : ℕ) + (1 : ℕ))},
-    (∃ (m : ℕ), (1 : ℕ) ≤ m ∧ Nat.Prime (n ^ (3 : ℕ) + m ^ (3 : ℕ) + (1 : ℕ))) → BddBelow (α := ℕ) {m : ℕ | (1 : ℕ) ≤ m ∧ Nat.Prime (n ^ (3 : ℕ) + m ^ (3 : ℕ) + (1 : ℕ))}]
-  by all_goals try wd_conds]
+    (∃ (m : ℕ), (1 : ℕ) ≤ m ∧ Nat.Prime (n ^ (3 : ℕ) + m ^ (3 : ℕ) + (1 : ℕ))) → BddBelow (α := ℕ) {m : ℕ | (1 : ℕ) ≤ m ∧ Nat.Prime (n ^ (3 : ℕ) + m ^ (3 : ℕ) + (1 : ℕ))}]]
 noncomputable def a (n : ℕ) : Option ℕ :=
   if ∃ m : ℕ, 1 ≤ m ∧ (n ^ 3 + m ^ 3 + 1).Prime then
     some (sInf {m : ℕ | 1 ≤ m ∧ (n ^ 3 + m ^ 3 + 1).Prime})

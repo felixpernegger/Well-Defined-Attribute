@@ -29,8 +29,7 @@ open Nat
 The least prime in the progression a, a + d, a + 2d, ... (or zero if no such prime exists).
 -/
 @[well_defined if [Set.Nonempty (α := ℕ) ({x : ℕ | ∃ (k : ℕ), a + k * d = x} ∩ {p : ℕ | Nat.Prime p}),
-    BddBelow (α := ℕ) ({x : ℕ | ∃ (k : ℕ), a + k * d = x} ∩ {p : ℕ | Nat.Prime p})]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) ({x : ℕ | ∃ (k : ℕ), a + k * d = x} ∩ {p : ℕ | Nat.Prime p})]]
 noncomputable def p (a d : ℕ) : ℕ := sInf ({a + k * d | k : ℕ} ∩ {p | p.Prime})
 
 @[AMS 11]

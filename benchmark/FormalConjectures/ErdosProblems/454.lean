@@ -45,8 +45,7 @@ namespace Erdos454
     ¬n ≤ (1 : ℕ) → ∀ (i : { i : Fin n // (0 : ℕ) < (↑i : ℕ) }), (↑(↑i : Fin n) : ℕ) ≤ n,
     ¬n ≤ (1 : ℕ) → ∀ (i : { i : Fin n // (0 : ℕ) < (↑i : ℕ) }), (↑(n - (↑(↑i : Fin n) : ℕ)) : ℕ∞) < Set.encard (α := ℕ) (Set.ofPred Prime),
     ¬n ≤ (1 : ℕ) → Nonempty { i : Fin n // (0 : ℕ) < (↑i : ℕ) },
-    ¬n ≤ (1 : ℕ) → BddBelow (α := ℕ) (Set.range fun (i : { i : Fin n // (0 : ℕ) < (↑i : ℕ) }) ↦ Nat.nth Prime (n + (↑(↑i : Fin n) : ℕ)) + Nat.nth Prime (n - (↑(↑i : Fin n) : ℕ)))]
-  by all_goals try wd_conds]
+    ¬n ≤ (1 : ℕ) → BddBelow (α := ℕ) (Set.range fun (i : { i : Fin n // (0 : ℕ) < (↑i : ℕ) }) ↦ Nat.nth Prime (n + (↑(↑i : Fin n) : ℕ)) + Nat.nth Prime (n - (↑(↑i : Fin n) : ℕ)))]]
 noncomputable def f (n : ℕ) : ℕ :=
   if n ≤ 1 then 0 else ⨅ i : {i : Fin n // 0 < (i : ℕ)}, (n + i).nth Prime + (n - i).nth Prime
 

@@ -65,21 +65,18 @@ def rev10 (n : ℕ) : ℕ :=
   Nat.ofDigits base (Nat.digits base n).reverse
 
 /-- A number is a (base-10) palindrome if it equals its digit reversal. -/
-@[well_defined if [well_defined% (LychrelNumbers.rev10 n)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (LychrelNumbers.rev10 n)]]
 def IsPalindrome10 (n : ℕ) : Prop :=
   rev10 n = n
 
 /-- One step of the Lychrel iteration: `n ↦ n + rev10 n`. -/
-@[well_defined if [well_defined% (LychrelNumbers.rev10 n)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (LychrelNumbers.rev10 n)]]
 def lychrelStep (n : ℕ) : ℕ :=
   n + rev10 n
 
 /-- The number $n$ is a (base-10) Lychrel number if no iterate of the Lychrel process is a palindrome. -/
 @[well_defined if [∀ (k i : ℕ), i < k → (∀ (y : ℕ), Membership.mem (γ := Set ℕ) ∅ y → well_defined% (LychrelNumbers.lychrelStep y)) ∧ well_defined% (LychrelNumbers.lychrelStep (WellDefined.rawIterate LychrelNumbers.lychrelStep i n)),
-    ∀ (k : ℕ), well_defined% (LychrelNumbers.IsPalindrome10 (LychrelNumbers.lychrelStep^[k] n))]
-  by all_goals try wd_conds]
+    ∀ (k : ℕ), well_defined% (LychrelNumbers.IsPalindrome10 (LychrelNumbers.lychrelStep^[k] n))]]
 def IsLychrel10 (n : ℕ) : Prop :=
   ∀ k : ℕ, ¬ IsPalindrome10 (lychrelStep^[k] n)
 

@@ -43,8 +43,7 @@ The predicate (on $n$) that there exist $n$ points in $\mathbb{R}^2$,
 no three on a line and no four on a circle,
 such that all pairwise distances are integers.
 -/
-@[well_defined if [∀ (S : Set (ℝ^(2 : ℕ))), S.Finite → S.ncard = n → NonTrilinear S → ∀ Q ⊆ S, Q.Finite]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (S : Set (ℝ^(2 : ℕ))), S.Finite → S.ncard = n → NonTrilinear S → ∀ Q ⊆ S, Q.Finite]]
 def Erdos213For (n : ℕ) : Prop := ∃ S : Set ℝ², S.Finite ∧ S.ncard = n ∧
     NonTrilinear S ∧
     (∀ Q : Set ℝ², Q ⊆ S ∧ Q.ncard = 4 → ¬ EuclideanGeometry.Cospherical Q) ∧

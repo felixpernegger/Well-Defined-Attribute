@@ -60,8 +60,7 @@ A complete set of mutually orthogonal latin squares (MOLS) of order `n` consists
 latin squares of order `n`, pairwise orthogonal to each other.
 -/
 @[well_defined if [(0 : ℕ) < n → (1 : ℕ) ≤ n,
-    (0 : ℕ) < n → ∀ (L : Fin (n - (1 : ℕ)) → LatinSquare n), (1 : ℕ) ≤ n]
-  by all_goals try wd_conds]
+    (0 : ℕ) < n → ∀ (L : Fin (n - (1 : ℕ)) → LatinSquare n), (1 : ℕ) ≤ n]]
 def HasCompleteMOLS (n : ℕ) : Prop :=
   0 < n ∧ ∃ L : Fin (n - 1) → LatinSquare n, MutuallyOrthogonal L
 

@@ -100,7 +100,7 @@ The polynomials under consideration: those of the form $f(z)=\prod_{i=1}^n(z-z_i
 $n\geq 1$, where $\lvert z_i\rvert\leq 1$ for all $i$.
 -/
 -- port: `0 ≤ normSq (z i)` (from `‖z i‖ = √(normSq (z i))`), new: old reported none.
-@[well_defined by all_goals try exact Complex.normSq_nonneg _]
+@[well_defined]
 def IsAdmissible (f : ℂ[X]) : Prop :=
   ∃ n : ℕ, 0 < n ∧ ∃ z : Fin n → ℂ, (∀ i, ‖z i‖ ≤ 1) ∧ f = ∏ i, (X - C (z i))
 
@@ -111,7 +111,7 @@ $1$-dimensional Hausdorff measure.
 -/
 -- port: the trivial dumped conditions `0 ≤ normSq (eval w f)` (from `‖·‖ = √(normSq ·)`) dropped
 -- and proved.
-@[well_defined by all_goals try exact Complex.normSq_nonneg _]
+@[well_defined]
 noncomputable def maxBoundaryLength (f : ℂ[X]) : ℝ≥0∞ :=
   ⨆ z ∈ {w : ℂ | ‖f.eval w‖ < 1},
     Erdos1041.length (frontier (connectedComponentIn {w : ℂ | ‖f.eval w‖ < 1} z))

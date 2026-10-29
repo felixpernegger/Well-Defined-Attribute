@@ -38,8 +38,7 @@ public import WellDefinedBenchmark
 namespace Erdos414
 
 -- The auxiliary function $h(n) = n + τ(n)$ (where $τ(n) counts the number of divisors of $n$)
-@[well_defined if [n ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [n ≠ (0 : ℕ)]]
 def h (n : ℕ) : ℕ := n + n.divisors.card
 
 /--

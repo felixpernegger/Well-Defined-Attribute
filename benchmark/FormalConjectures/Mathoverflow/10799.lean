@@ -128,8 +128,7 @@ theorem boundaryCount_equiv (n : ℕ) (F : Finset (Finset (Fin n))) (S : Finset 
 The edge-boundary of $F$ is the expectation of $h(S)$ (according to $\mu_p$) over all
 subsets $S$ of $X$. It is denoted by $I^p(F)$.
 -/
-@[well_defined if [∀ (x : Finset (Fin n)), Membership.mem (γ := Finset (Finset (Fin n))) Finset.univ x → well_defined% (Mathoverflow10799.boundaryCount n F x)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (x : Finset (Fin n)), Membership.mem (γ := Finset (Finset (Fin n))) Finset.univ x → well_defined% (Mathoverflow10799.boundaryCount n F x)]]
 noncomputable def edgeBoundary (n : ℕ) (p : ℝ) (F : Finset (Finset (Fin n))) : ℝ :=
   ∑ S : Finset (Fin n), μ p S * boundaryCount n F S
 
@@ -161,8 +160,7 @@ $$I^p(\mathcal F) \le \frac{1000}{p} \cdot \mu_p(\mathcal F) \cdot \log \frac{1}
     (0 : ℝ) < (1 : ℝ) / p,
     (0 : ℝ) < p,
     p ≠ (1 : ℝ),
-    (0 : ℝ) < Mathoverflow10799.μFamily p F]
-  by all_goals try wd_conds]
+    (0 : ℝ) < Mathoverflow10799.μFamily p F]]
 noncomputable def IsOptimal {n : ℕ} (p : ℝ) (F : Finset (Finset (Fin n))) : Prop :=
   let m := μFamily p F
   edgeBoundary n p F ≤ 1000 * Real.log (1 / p) * (m * Real.logb p m / p)
@@ -179,8 +177,7 @@ $$I^p(\mathcal F) \le \frac{C}{p} \cdot \mu_p(\mathcal F) \cdot \log \frac{1}{\m
     (0 : ℝ) < (1 : ℝ) / p,
     (0 : ℝ) < p,
     p ≠ (1 : ℝ),
-    (0 : ℝ) < Mathoverflow10799.μFamily p F]
-  by all_goals try wd_conds]
+    (0 : ℝ) < Mathoverflow10799.μFamily p F]]
 noncomputable def IsOptimalWith {n : ℕ} (C p : ℝ) (F : Finset (Finset (Fin n))) : Prop :=
   let m := μFamily p F
   edgeBoundary n p F ≤ C * Real.log (1 / p) * (m * Real.logb p m / p)
@@ -247,7 +244,6 @@ theorem mathoverflow_10799.variants.kahn_kalai_conjecture_7 : answer(False) ↔
 
 #well_defined_obligations mathoverflow_10799.variants.kahn_kalai_conjecture_7
 attribute [well_defined by
-  all_goals wd_split
   all_goals first
     | trivial
     | exact Nat.cast_pos.2 (by omega)

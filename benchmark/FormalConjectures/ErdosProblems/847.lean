@@ -45,8 +45,7 @@ in any subset of $A$ of size $n$ there is a subset of size at least $\epsilon n$
 three-term arithmetic progression.
 -/
 @[well_defined if [∀ ε > (0 : ℝ), ∀ B ⊆ A, Finite (↑B : Type) → ∀ C ⊆ B, C.Finite,
-    ∀ ε > (0 : ℝ), ∀ B ⊆ A, Finite (↑B : Type) → ∀ C ⊆ B, B.Finite]
-  by all_goals try wd_conds]
+    ∀ ε > (0 : ℝ), ∀ B ⊆ A, Finite (↑B : Type) → ∀ C ⊆ B, B.Finite]]
 def HasFew3APs (A : Set ℕ) := ∃ (ε : ℝ), ε > 0 ∧ ∀ (B : Set ℕ), B ⊆ A → Finite B →
   ∃ (C : Set ℕ), C ⊆ B ∧ C.ncard ≥ ε * B.ncard ∧ ThreeAPFree C
 

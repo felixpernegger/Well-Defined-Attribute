@@ -38,8 +38,7 @@ namespace OeisA51903
 
 /-- Maximum exponent in the prime factorization of $n$. -/
 @[well_defined if [∀ (x : ℕ), n ≠ (0 : ℕ),
-    n ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    n ≠ (0 : ℕ)]]
 def a (n : ℕ) : ℕ :=
   (n.primeFactorsList.map (n.primeFactorsList.count ·)).foldr max 0
 

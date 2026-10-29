@@ -45,16 +45,14 @@ def ASet (u : ℕ → ℕ) : Set ℕ :=
 
 /-- The sequence of integers A_u which are not divisible by any u_i
 arranged in a monotonic sequence. -/
-@[well_defined if [(↑n : ℕ∞) < Set.encard (α := ℕ) {a : ℕ | a ∈ Erdos1101.ASet u}]
-  by all_goals try wd_conds]
+@[well_defined if [(↑n : ℕ∞) < Set.encard (α := ℕ) {a : ℕ | a ∈ Erdos1101.ASet u}]]
 noncomputable def A (u : ℕ → ℕ) (n : ℕ) : ℕ :=
   Nat.nth (fun a => a ∈ ASet u) n
 
 /-- t_x such that u_0 ... u_{t_x-1} ≤ x < u_0 ... u_{t_x}.
 -/
 @[well_defined if [Set.Nonempty (α := ℕ) {k : ℕ | ∏ i ∈ Finset.range k, u i ≤ x},
-    BddAbove (α := ℕ) {k : ℕ | ∏ i ∈ Finset.range k, u i ≤ x}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {k : ℕ | ∏ i ∈ Finset.range k, u i ≤ x}]]
 noncomputable def t (u : ℕ → ℕ) (x : ℕ) : ℕ :=
   sSup { k | ∏ i ∈ Finset.range k, u i ≤ x }
 

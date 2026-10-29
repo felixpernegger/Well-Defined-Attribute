@@ -44,8 +44,7 @@ The primary defining sequence `a`.
 $a(n)$ is the ascending descending base exponent transform of factorials.
 $$a(n) = \sum_{i = 1}^n (i!) ^ {(n-i+1)!}$$
 -/
-@[well_defined if [∀ x ∈ Finset.range n, x ≤ n]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.range n, x ≤ n]]
 def a (n : ℕ) : ℕ :=
   ∑ i ∈ Finset.range n, (i + 1)! ^ (n - i)!
 

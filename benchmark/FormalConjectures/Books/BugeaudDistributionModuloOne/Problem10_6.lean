@@ -123,7 +123,6 @@ attribute [well_defined] mSeq
 @[well_defined if [∀ c > (0 : ℝ), ∀ (n : ℕ), (↑(m n) : ℝ) ≠ (0 : ℝ)]
   by
     all_goals try wd_eventually
-    wd_pointwise
     all_goals try wd_conds]
 def IsGenuinelySublacunary (m : ℕ → ℕ) : Prop :=
   ∃ c > 0, ∀ᶠ (n : ℕ) in atTop, (1 + c / Real.log n) ≤ (m (n+1) : ℝ) / m n
@@ -153,7 +152,6 @@ growth when $\alpha > 1$, and stretched-exponential when $0 < \alpha < 1$. -/
 @[well_defined if [∀ (n : ℕ), (↑n : ℝ) = (0 : ℝ) → (0 : ℝ) ≤ α]
   by
     all_goals try wd_eventually
-    wd_pointwise
     all_goals try wd_conds]
 def HasIntermediateGrowth (α : ℝ) (m : ℕ → ℕ) : Prop :=
   ∀ᶠ (n : ℕ) in atTop, Real.exp ((n : ℝ) ^ α) ≤ m n

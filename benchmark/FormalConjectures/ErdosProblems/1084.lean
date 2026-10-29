@@ -55,8 +55,7 @@ points in `ℝ^d` make. -/
     ∀ (s : Finset (ℝ^d)), Nonempty (#s = n),
     ∀ (s : Finset (ℝ^d)), BddAbove (α := ℕ) (Set.range fun (x : #s = n) ↦ ⨆ (_ : IsSeparated' (1 : ENNReal) (↑s : Set (ℝ^d))), unitDistNum s),
     Nonempty (Finset (ℝ^d)),
-    BddAbove (α := ℕ) (Set.range fun (s : Finset (ℝ^d)) ↦ ⨆ (_ : #s = n), ⨆ (_ : IsSeparated' (1 : ENNReal) (↑s : Set (ℝ^d))), unitDistNum s)]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) (Set.range fun (s : Finset (ℝ^d)) ↦ ⨆ (_ : #s = n), ⨆ (_ : IsSeparated' (1 : ENNReal) (↑s : Set (ℝ^d))), unitDistNum s)]]
 noncomputable def f (d n : ℕ) : ℕ :=
   ⨆ (s : Finset (ℝ^ d)) (_ : s.card = n) (_ : IsSeparated' 1 (s : Set (ℝ^ d))), unitDistNum s
 

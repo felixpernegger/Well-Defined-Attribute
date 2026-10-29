@@ -40,8 +40,7 @@ open Filter Finset Real
 
 /-- `leastCongruentPrime a d` is the least prime congruent to `a` modulo `d`. -/
 @[well_defined if [Set.Nonempty (α := ℕ) {p : ℕ | Nat.Prime p ∧ p ≡ a [MOD d]},
-    BddBelow (α := ℕ) {p : ℕ | Nat.Prime p ∧ p ≡ a [MOD d]}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {p : ℕ | Nat.Prime p ∧ p ≡ a [MOD d]}]]
 noncomputable def leastCongruentPrime (a d : ℕ) : ℕ :=
   sInf {p : ℕ | p.Prime ∧ p ≡ a [MOD d]}
 

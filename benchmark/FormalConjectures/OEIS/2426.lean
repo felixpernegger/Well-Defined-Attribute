@@ -42,8 +42,7 @@ namespace OeisA2426
 /-- Central trinomial coefficients:
 $a(n) = \sum_{k=0}^{\lfloor n/2 \rfloor} \binom{n}{2k} \binom{2k}{k}$. -/
 @[well_defined if [(2 : ℕ) ∣ n,
-    ∀ (x : ℕ), (2 : ℕ) ∣ n]
-  by all_goals try wd_conds]
+    ∀ (x : ℕ), (2 : ℕ) ∣ n]]
 def a (n : ℕ) : ℕ :=
   ∑ k ∈ Finset.range (n / 2 + 1), n.choose (2 * k) * (2 * k).choose k
 

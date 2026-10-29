@@ -51,8 +51,7 @@ A prime constellation is a tuple $(p, p + m_1, \dots, p + m_k)$ such that the $m
 all positive even integers and every entry is a prime number.
 -/
 @[well_defined if [nat_lit 0 < k.succ,
-    m (0 : Fin k.succ) = (0 : ℕ) → ∀ (i : Fin k.succ), nat_lit 0 < k.succ]
-  by all_goals try wd_conds]
+    m (0 : Fin k.succ) = (0 : ℕ) → ∀ (i : Fin k.succ), nat_lit 0 < k.succ]]
 def IsPrimeConstellation {k : ℕ} (m : Fin k.succ → ℕ) (p : ℕ) : Prop :=
   m 0 = 0 ∧ (∀ i ≠ 0, 0 < m i) ∧ (∀ i, p + 2 * m i |>.Prime)
 
@@ -60,16 +59,14 @@ def IsPrimeConstellation {k : ℕ} (m : Fin k.succ → ℕ) (p : ℕ) : Prop :=
 A prime constellation is said to be admissible if its elements do not form a complete
 set of residue classes with respect to any prime.
 -/
-@[well_defined if [well_defined% (HardyLittlewood.IsPrimeConstellation m p)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (HardyLittlewood.IsPrimeConstellation m p)]]
 def IsAdmissiblePrimeConstellation {k : ℕ} (m : Fin k.succ → ℕ) (p : ℕ) : Prop :=
   IsPrimeConstellation m p ∧ ∀ (q : ℕ), q.Prime → ¬(fun i => (p + 2 * m i : ZMod q)).Surjective
 
 /--
 The number of distinct residue classes amongst a tuple $(m_0, \dots, m_k)$ for a prime $q$.
 -/
-@[well_defined if [Set.Finite (α := ZMod q) (Set.range fun (i : Fin k.succ) ↦ (↑(m i) : ZMod q))]
-  by all_goals try wd_conds]
+@[well_defined if [Set.Finite (α := ZMod q) (Set.range fun (i : Fin k.succ) ↦ (↑(m i) : ZMod q))]]
 noncomputable def Nat.numResidues (q : ℕ) {k : ℕ} (m : Fin k.succ → ℕ) : ℕ :=
   Set.range (fun i => (m i : ZMod q)) |>.ncard
 
@@ -77,8 +74,7 @@ noncomputable def Nat.numResidues (q : ℕ) {k : ℕ} (m : Fin k.succ → ℕ) :
 For a given tuple $(m_1, \dots, m_k)$, this counts number of admissible
 prime constellations $(p, p + m_1, \dots, p + m_k)$ where $p \leq n$.
 -/
-@[well_defined if [∀ (p : ℕ), well_defined% (HardyLittlewood.IsAdmissiblePrimeConstellation m p)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (p : ℕ), well_defined% (HardyLittlewood.IsAdmissiblePrimeConstellation m p)]]
 noncomputable def Nat.primeTupleCounting {k : ℕ} (m : Fin k.succ → ℕ) (n : ℕ) : ℕ :=
   open scoped Classical in
   Nat.count (IsAdmissiblePrimeConstellation m) n.succ

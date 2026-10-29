@@ -46,8 +46,7 @@ The set $\{k(m-k) : 1\leq k\leq m/2\}$, where `m / 2` is `ℕ` floor division.
 -/
 @[well_defined if [(2 : ℕ) ∣ m,
     ∀ (x : ℕ), (2 : ℕ) ∣ m,
-    ∀ x ∈ Finset.Icc (1 : ℕ) (m / (2 : ℕ)), x ≤ m]
-  by all_goals try wd_conds]
+    ∀ x ∈ Finset.Icc (1 : ℕ) (m / (2 : ℕ)), x ≤ m]]
 def A (m : ℕ) : Finset ℕ := (Finset.Icc 1 (m / 2)).image fun k => k * (m - k)
 
 /--

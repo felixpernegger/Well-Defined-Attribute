@@ -58,8 +58,7 @@ def Erdos688Prop (n : ℕ) (ε : ℝ) : Prop :=
       a p ≡ m [MOD p]
 
 @[well_defined if [Set.Nonempty (α := ℝ) {ε : ℝ | Erdos688.Erdos688Prop n ε},
-    BddAbove (α := ℝ) {ε : ℝ | Erdos688.Erdos688Prop n ε}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℝ) {ε : ℝ | Erdos688.Erdos688Prop n ε}]]
 noncomputable def epsilonFunction (n : ℕ) : ℝ := sSup {ε : ℝ | Erdos688Prop n ε}
 
 /--

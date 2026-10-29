@@ -59,16 +59,14 @@ open scoped Topology
 namespace Erdos785
 
 /-- The counting function $A(x)=\lvert A\cap [1,x]\rvert$. -/
-@[well_defined if [(A ∩ Set.Icc (1 : ℕ) x).Finite]
-  by all_goals try wd_conds]
+@[well_defined if [(A ∩ Set.Icc (1 : ℕ) x).Finite]]
 noncomputable def counting (A : Set ℕ) (x : ℕ) : ℕ :=
   (A ∩ Set.Icc 1 x).ncard
 
 /-- The largest element of $A$ in $[1,x]$, that is $a^*(x)=\max A\cap [1,x]$
 (equal to $0$ when there is no such element). -/
 @[well_defined if [(A ∩ Set.Icc (1 : ℕ) x).Nonempty,
-    BddAbove (A ∩ Set.Icc (1 : ℕ) x)]
-  by all_goals try wd_conds]
+    BddAbove (A ∩ Set.Icc (1 : ℕ) x)]]
 noncomputable def aStar (A : Set ℕ) (x : ℕ) : ℕ :=
   sSup (A ∩ Set.Icc 1 x)
 

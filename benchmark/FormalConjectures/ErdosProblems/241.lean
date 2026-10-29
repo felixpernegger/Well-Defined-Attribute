@@ -130,7 +130,6 @@ The conjecture that the size of the set $A\subseteq \{1,\ldots,N\}$ is asymptoti
     ∀ (N : ℕ), (↑N : ℝ) = (0 : ℝ) → (0 : ℝ) ≤ (1 : ℝ) / (↑r : ℝ)]
   by
     all_goals try wd_eventually
-    wd_pointwise
     all_goals try wd_conds]
 def BoseChowlaConjecture (r : ℕ) : Prop :=
   (fun N ↦ (f N r : ℝ)) ~[atTop] (fun N ↦ (N : ℝ) ^ ((1 : ℝ) / r))

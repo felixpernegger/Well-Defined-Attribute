@@ -42,16 +42,14 @@ namespace OeisA76141
 
 /-- The binary representation of a natural number $n$, most significant bit first.
 For $n = 0$, this is $[0]$. -/
-@[well_defined if [¬n = (0 : ℕ) → (2 : ℕ) ≤ (2 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [¬n = (0 : ℕ) → (2 : ℕ) ≤ (2 : ℕ)]]
 def binaryPattern (n : ℕ) : List ℕ :=
   if n = 0 then [0] else (Nat.digits 2 n).reverse
 
 /-- Number of times the binary pattern of $n$ occurs as an infix of the binary pattern of $n^2$. -/
 @[well_defined if [well_defined% (OeisA76141.binaryPattern n),
     well_defined% (OeisA76141.binaryPattern (n ^ (2 : ℕ))),
-    ∀ (x : List ℕ), well_defined% (OeisA76141.binaryPattern n)]
-  by all_goals try wd_conds]
+    ∀ (x : List ℕ), well_defined% (OeisA76141.binaryPattern n)]]
 def a (n : ℕ) : ℕ :=
   let pat := binaryPattern n
   let tgt := binaryPattern (n ^ 2)

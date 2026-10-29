@@ -67,8 +67,7 @@ $f(n)$ is the minimal $m$ such that if the edges of $K_{2^n+1}$ are coloured wit
 then there must be a monochromatic odd cycle of length at most $m$.
 -/
 @[well_defined if [Set.Nonempty (α := ℕ) {m : ℕ | ∀ (c : Sym2 (Fin ((2 : ℕ) ^ n + (1 : ℕ))) → Fin n), Erdos609.MonochromaticHasOddCycleLe n m c},
-    BddBelow (α := ℕ) {m : ℕ | ∀ (c : Sym2 (Fin ((2 : ℕ) ^ n + (1 : ℕ))) → Fin n), Erdos609.MonochromaticHasOddCycleLe n m c}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {m : ℕ | ∀ (c : Sym2 (Fin ((2 : ℕ) ^ n + (1 : ℕ))) → Fin n), Erdos609.MonochromaticHasOddCycleLe n m c}]]
 noncomputable def f (n : ℕ) : ℕ :=
   sInf {m : ℕ | ∀ (c : Sym2 (Fin (2 ^ n + 1)) → Fin n), MonochromaticHasOddCycleLe n m c}
 

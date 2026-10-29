@@ -54,7 +54,6 @@ $$1=\frac{1}{n_1}+\cdots+\frac{1}{n_k}$$ and $$m=p(n_1)+\cdots+p(n_k)$$?
 -- `n i ≠ 0` for `i ≥ 1` from `n 0 = 0` and `StrictMono n`): true, proved below.
 @[well_defined if [(∀ (n : ℤ), ∃ (z : ℤ), eval (↑n : ℚ) p = (↑z : ℚ)) → p ≠ (0 : ℚ[X])]
   by
-    all_goals try wd_eventually
     wd_pointwise
     all_goals try first
        | wd_conds

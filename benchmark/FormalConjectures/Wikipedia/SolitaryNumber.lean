@@ -46,16 +46,14 @@ Two positive integers $m$ and $n$ are friendly if they have the same abundancy i
 is $\sigma(m) / m = \sigma(n) / n$, expressed via cross-multiplication to avoid rationals.
 -/
 @[well_defined if [(0 : ℕ) < m → (0 : ℕ) < n → m ≠ (0 : ℕ),
-    (0 : ℕ) < m → (0 : ℕ) < n → n ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    (0 : ℕ) < m → (0 : ℕ) < n → n ≠ (0 : ℕ)]]
 def Friendly (m n : ℕ) : Prop := 0 < m ∧ 0 < n ∧ σ 1 m * n = σ 1 n * m
 
 /--
 A positive integer $n$ is solitary if every friend of $n$ is equal to $n$, i.e. its
 abundancy class is the singleton $\{n\}$.
 -/
-@[well_defined if [(0 : ℕ) < n → ∀ (m : ℕ), well_defined% (SolitaryNumber.Friendly m n)]
-  by all_goals try wd_conds]
+@[well_defined if [(0 : ℕ) < n → ∀ (m : ℕ), well_defined% (SolitaryNumber.Friendly m n)]]
 def IsSolitary (n : ℕ) : Prop := 0 < n ∧ ∀ m, Friendly m n → m = n
 
 /--

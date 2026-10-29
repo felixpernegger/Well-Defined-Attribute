@@ -42,15 +42,13 @@ $a(0) = 103$, and $a(n+1) = a(n) + \text{rev}_3(a(n))$.
 namespace OeisA77408
 
 /-- The number whose base-$b$ digits are the reversal of $n$'s base-$b$ digits. -/
-@[well_defined if [(2 : ℕ) ≤ b]
-  by all_goals try wd_conds]
+@[well_defined if [(2 : ℕ) ≤ b]]
 def revBase (b n : ℕ) : ℕ :=
   Nat.ofDigits b (Nat.digits b n).reverse
 
 /-- A natural number $n$ is a base-$b$ palindrome if its base-$b$ digits read the same forwards
 and backwards. -/
-@[well_defined if [well_defined% (OeisA77408.revBase b n)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (OeisA77408.revBase b n)]]
 def IsBasePalindrome (b n : ℕ) : Prop :=
   n = revBase b n
 

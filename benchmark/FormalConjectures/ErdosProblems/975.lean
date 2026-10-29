@@ -56,8 +56,7 @@ dealing with negative values. -/
 @[well_defined if [(0 : ℝ) ≤ x,
     ∀ (x_1 : ℕ), (0 : ℝ) ≤ x,
     ∀ x_1 ∈ Finset.Iic ⌊x⌋₊, (0 : ℤ) ≤ eval (↑x_1 : ℤ) f → (0 : ℤ) ≤ eval (↑x_1 : ℤ) f,
-    ∀ x_1 ∈ Finset.Iic ⌊x⌋₊, (0 : ℤ) ≤ eval (↑x_1 : ℤ) f ∧ ⌊eval (↑x_1 : ℤ) f⌋₊ ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    ∀ x_1 ∈ Finset.Iic ⌊x⌋₊, (0 : ℤ) ≤ eval (↑x_1 : ℤ) f ∧ ⌊eval (↑x_1 : ℤ) f⌋₊ ≠ (0 : ℕ)]]
 noncomputable def Erdos975Sum (f : ℤ[X]) (x : ℝ) : ℝ :=
   ∑ n ≤ ⌊x⌋₊, σ 0 ⌊f.eval ↑n⌋₊
 

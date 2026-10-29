@@ -44,8 +44,7 @@ abbrev Code (σ : Type*) := Finset (List σ)
 def PrefixFree (C : Code σ) : Prop :=
   ∀ w₁ ∈ C, ∀ w₂ ∈ C, w₁.IsPrefix w₂ → w₁ = w₂
 
-@[well_defined if [∀ (l : ℕ), HPow.hPow (α := ℚ) (↑(Fintype.card σ) : ℚ) l ≠ (0 : ℚ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (l : ℕ), HPow.hPow (α := ℚ) (↑(Fintype.card σ) : ℚ) l ≠ (0 : ℚ)]]
 def kraftSum (σ : Type*) [Fintype σ] (ls : List ℕ) : ℚ :=
   (ls.map (fun l => (1 : ℚ) / (Fintype.card σ : ℚ) ^ l)).sum
 

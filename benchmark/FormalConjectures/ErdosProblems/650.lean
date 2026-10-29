@@ -51,8 +51,7 @@ namespace Erdos650
 in `[1, ∞)` of length `2 * N` contains `r` distinct integers `b 0, …, b (r - 1)`, each `b i`
 being divisible by some `a i ∈ A`, where `a 0, …, a (r - 1)` are distinct. -/
 @[well_defined if [Set.Nonempty (α := ℕ) {r : ℕ | ∀ (N : ℕ), ∀ A ⊆ Finset.Icc (1 : ℕ) N, A.card = m → ∀ (x : ℝ), (1 : ℝ) ≤ x → ∃ (a : Fin r → ℕ) (b : Fin r → ℕ), Function.Injective a ∧ Function.Injective b ∧ (∀ (i : Fin r), a i ∈ A) ∧ (∀ (i : Fin r), (↑(b i) : ℝ) ∈ Set.Ioo x (x + (2 : ℝ) * (↑N : ℝ))) ∧ ∀ (i : Fin r), a i ∣ b i},
-    BddAbove (α := ℕ) {r : ℕ | ∀ (N : ℕ), ∀ A ⊆ Finset.Icc (1 : ℕ) N, A.card = m → ∀ (x : ℝ), (1 : ℝ) ≤ x → ∃ (a : Fin r → ℕ) (b : Fin r → ℕ), Function.Injective a ∧ Function.Injective b ∧ (∀ (i : Fin r), a i ∈ A) ∧ (∀ (i : Fin r), (↑(b i) : ℝ) ∈ Set.Ioo x (x + (2 : ℝ) * (↑N : ℝ))) ∧ ∀ (i : Fin r), a i ∣ b i}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {r : ℕ | ∀ (N : ℕ), ∀ A ⊆ Finset.Icc (1 : ℕ) N, A.card = m → ∀ (x : ℝ), (1 : ℝ) ≤ x → ∃ (a : Fin r → ℕ) (b : Fin r → ℕ), Function.Injective a ∧ Function.Injective b ∧ (∀ (i : Fin r), a i ∈ A) ∧ (∀ (i : Fin r), (↑(b i) : ℝ) ∈ Set.Ioo x (x + (2 : ℝ) * (↑N : ℝ))) ∧ ∀ (i : Fin r), a i ∣ b i}]]
 noncomputable def f (m : ℕ) : ℕ :=
   sSup {r : ℕ | ∀ N : ℕ, ∀ A ⊆ Finset.Icc 1 N, A.card = m → ∀ x : ℝ, 1 ≤ x →
     ∃ a b : Fin r → ℕ, (Function.Injective a) ∧ (Function.Injective b) ∧
@@ -80,7 +79,6 @@ theorem erdos_650.parts.i (m : ℕ) : f m = min m ⌈2 * Real.sqrt m⌉₊ := by
 
 #well_defined_obligations erdos_650.parts.i
 attribute [well_defined by
-  all_goals try wd_split
   all_goals try exact ⟨0, fun _ _ _ _ _ _ => ⟨Fin.elim0, Fin.elim0, fun i => i.elim0,
     fun i => i.elim0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0⟩⟩
   all_goals try exact ⟨m, fun r hr => by
@@ -113,7 +111,6 @@ theorem erdos_650.parts.ii : answer(False) ↔ ∀ m : ℕ, (f m : ℝ) ≤ Real
 
 #well_defined_obligations erdos_650.parts.ii
 attribute [well_defined by
-  all_goals try wd_split
   all_goals try exact ⟨0, fun _ _ _ _ _ _ => ⟨Fin.elim0, Fin.elim0, fun i => i.elim0,
     fun i => i.elim0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0⟩⟩
   all_goals try exact ⟨m, fun r hr => by
@@ -133,7 +130,6 @@ theorem erdos_650.variants.erdos_suranyi (m : ℕ) : Real.sqrt m ≤ (f m : ℝ)
 
 #well_defined_obligations erdos_650.variants.erdos_suranyi
 attribute [well_defined by
-  all_goals try wd_split
   all_goals try exact ⟨0, fun _ _ _ _ _ _ => ⟨Fin.elim0, Fin.elim0, fun i => i.elim0,
     fun i => i.elim0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0⟩⟩
   all_goals try exact ⟨m, fun r hr => by
@@ -154,7 +150,6 @@ theorem erdos_650.variants.erdos_selfridge (m : ℕ) : f (m ^ 2) ≤ 2 * m := by
 
 #well_defined_obligations erdos_650.variants.erdos_selfridge
 attribute [well_defined by
-  all_goals try wd_split
   all_goals try exact ⟨0, fun _ _ _ _ _ _ => ⟨Fin.elim0, Fin.elim0, fun i => i.elim0,
     fun i => i.elim0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0⟩⟩
   all_goals try exact ⟨m ^ 2, fun r hr => by

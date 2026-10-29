@@ -53,8 +53,7 @@ def term (k : ℕ) : ℚ :=
   else (1 : ℚ) / k
 
 /-- Denominator of $\sum_{k=1}^n k^{\mu(k)}$. -/
-@[well_defined if [∀ x ∈ Finset.Icc (1 : ℕ) n, x ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.Icc (1 : ℕ) n, x ≠ (0 : ℕ)]]
 def a (n : ℕ) : ℕ :=
   (∑ k ∈ Finset.Icc 1 n, term k).den
 

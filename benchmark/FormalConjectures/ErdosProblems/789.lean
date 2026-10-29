@@ -66,8 +66,7 @@ def IsSubsetSumSeparatingCard (n m : ℕ) : Prop :=
 cardinality of subset sums for $n$. -/
 @[well_defined if [∀ (m : ℕ), well_defined% (Erdos789.IsSubsetSumSeparatingCard n m),
     Set.Nonempty (α := ℕ) {m : ℕ | Erdos789.IsSubsetSumSeparatingCard n m},
-    BddAbove (α := ℕ) {m : ℕ | Erdos789.IsSubsetSumSeparatingCard n m}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {m : ℕ | Erdos789.IsSubsetSumSeparatingCard n m}]]
 noncomputable def subsetSumThreshold (n : ℕ): ℕ :=
   sSup { m | IsSubsetSumSeparatingCard n m }
 

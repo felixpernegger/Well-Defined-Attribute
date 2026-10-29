@@ -41,8 +41,7 @@ namespace OeisA119591
 /-- Least $k \ge 1$ such that $2 \cdot n^k - 1$ is prime, or $0$ if no such $k$ exists. -/
 @[well_defined if [∀ (k : ℕ), (0 : ℕ) < k → (1 : ℕ) ≤ (2 : ℕ) * n ^ k,
     Set.Nonempty (α := ℕ) {k : ℕ | (0 : ℕ) < k ∧ Nat.Prime ((2 : ℕ) * n ^ k - (1 : ℕ))},
-    BddBelow (α := ℕ) {k : ℕ | (0 : ℕ) < k ∧ Nat.Prime ((2 : ℕ) * n ^ k - (1 : ℕ))}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {k : ℕ | (0 : ℕ) < k ∧ Nat.Prime ((2 : ℕ) * n ^ k - (1 : ℕ))}]]
 noncomputable def a (n : ℕ) : ℕ :=
   sInf {k : ℕ | 0 < k ∧ (2 * n ^ k - 1).Prime}
 

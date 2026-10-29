@@ -85,8 +85,7 @@ theorem erdos_865.variants.k2 (N : ℕ) :
 attribute [well_defined] erdos_865.variants.k2
 
 @[well_defined if [Set.Nonempty (α := ℕ) {m : ℕ | ∀ A ⊆ Icc (1 : ℕ) N, #A ≥ m → ∃ S ⊆ A, #S = k ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → x + y ∈ A},
-    BddBelow (α := ℕ) {m : ℕ | ∀ A ⊆ Icc (1 : ℕ) N, #A ≥ m → ∃ S ⊆ A, #S = k ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → x + y ∈ A}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {m : ℕ | ∀ A ⊆ Icc (1 : ℕ) N, #A ≥ m → ∃ S ⊆ A, #S = k ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → x + y ∈ A}]]
 noncomputable def f (N k : ℕ) : ℕ :=
   sInf {m | ∀ A ⊆ Icc 1 N, A.card ≥ m →
     ∃ S ⊆ A, S.card = k ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → x + y ∈ A}

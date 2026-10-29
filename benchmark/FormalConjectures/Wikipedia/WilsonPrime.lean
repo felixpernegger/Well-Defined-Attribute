@@ -44,8 +44,7 @@ $5$, $13$, and $563$. It is conjectured that infinitely many Wilson primes exist
 namespace WilsonPrime
 
 /-- A Wilson prime is a prime $p$ such that $p^2 \mid (p-1)!+1$. -/
-@[well_defined if [Nat.Prime p → (1 : ℕ) ≤ p]
-  by all_goals try wd_conds]
+@[well_defined if [Nat.Prime p → (1 : ℕ) ≤ p]]
 def IsWilsonPrime (p : ℕ) : Prop :=
   p.Prime ∧ p ^ 2 ∣ (p - 1).factorial + 1
 

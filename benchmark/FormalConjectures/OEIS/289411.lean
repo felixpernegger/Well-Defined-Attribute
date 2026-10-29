@@ -53,8 +53,7 @@ $\mathrm{A007953}(n)$ is the digital sum of $n$ in base 10.
 The sequence is non-negative, so the sum over $\mathbb{Z}$ is converted to $\mathbb{N}$.
 -/
 @[well_defined if [∀ x ∈ Finset.range (n + (1 : ℕ)), (2 : ℕ) ≤ (10 : ℕ),
-    (0 : ℤ) ≤ ∑ k ∈ Finset.range (n + (1 : ℕ)), (HSub.hSub (α := ℤ) (↑((fun (m : ℕ) ↦ (Nat.digits (10 : ℕ) m).sum) ((5 : ℕ) * k)) : ℤ) (↑((fun (m : ℕ) ↦ (Nat.digits (10 : ℕ) m).sum) k) : ℤ)).sign]
-  by all_goals try wd_conds]
+    (0 : ℤ) ≤ ∑ k ∈ Finset.range (n + (1 : ℕ)), (HSub.hSub (α := ℤ) (↑((fun (m : ℕ) ↦ (Nat.digits (10 : ℕ) m).sum) ((5 : ℕ) * k)) : ℤ) (↑((fun (m : ℕ) ↦ (Nat.digits (10 : ℕ) m).sum) k) : ℤ)).sign]]
 def a (n : ℕ) : ℕ :=
   let digital_sum_ten (m : ℕ) : ℕ := (Nat.digits 10 m).sum
   (Finset.range (n + 1)).sum (fun k =>

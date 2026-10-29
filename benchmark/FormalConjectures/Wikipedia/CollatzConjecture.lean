@@ -50,8 +50,7 @@ If the number is even, divide it by two.
 If the number is odd, triple it and add one.
 -/
 @[well_defined if [Even n → (2 : ℕ) ∣ n,
-    Even n → (2 : ℕ) ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    Even n → (2 : ℕ) ≠ (0 : ℕ)]]
 def collatzStep (n : ℕ) : ℕ :=
   if Even n then n / 2 else 3 * n + 1
 

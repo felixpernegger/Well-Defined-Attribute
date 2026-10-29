@@ -62,8 +62,7 @@ abbrev snd_gt_half_fst : Filter (ℝ × ℝ) := atTop.comap Prod.fst ⊓ 𝓟 {p
 equalling the largest prime gap before $x$, scaled by a constant $C$.
 -/
 @[well_defined _ x1 if [∀ (x y : ℝ), x1 = (x, y) → (0 : ℝ) ≤ y + C * (↑(Erdos1138.sup_primeGap x) : ℝ),
-    ∀ (x y : ℝ), x1 = (x, y) → (0 : ℝ) ≤ y]
-  by all_goals try wd_conds]
+    ∀ (x y : ℝ), x1 = (x, y) → (0 : ℝ) ≤ y]]
 noncomputable def primeCount_Ioc_mul_const (C : ℝ) : (ℝ × ℝ) → ℝ :=
   fun (x, y) ↦ (primeCounting ⌊y + C * sup_primeGap x⌋₊ - primeCounting ⌊y⌋₊)
 

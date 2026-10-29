@@ -46,15 +46,13 @@ def repCount (A : Finset ℕ) (m : ℕ) : ℕ :=
   ((A ×ˢ A).filter fun a => a.1 < a.2 ∧ a.1 * a.2 = m).card
 
 /-- `A` has at most `k - 1` representations of every `m` (fewer than `k`). -/
-@[well_defined if [∀ (m : ℕ), well_defined% (Erdos796.repCount A m)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (m : ℕ), well_defined% (Erdos796.repCount A m)]]
 def HasRepBound (k : ℕ) (A : Finset ℕ) : Prop := ∀ m : ℕ, repCount A m < k
 
 open scoped Classical in
 /-- `g k n = g_k(n)` is the largest size of a subset `A ⊆ {1, …, n}` in which
 every `m` has fewer than `k` representations `m = a₁ a₂` with `a₁ < a₂ ∈ A`. -/
-@[well_defined if [∀ x ∈ (Finset.Icc (1 : ℕ) n).powerset, well_defined% (Erdos796.HasRepBound k x)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ (Finset.Icc (1 : ℕ) n).powerset, well_defined% (Erdos796.HasRepBound k x)]]
 noncomputable def g (k n : ℕ) : ℕ :=
   ((Finset.Icc 1 n).powerset.filter (HasRepBound k)).sup Finset.card
 
@@ -65,8 +63,7 @@ noncomputable def g (k n : ℕ) : ℕ :=
     (0 : ℝ) < (↑n : ℝ),
     (0 : ℝ) < Real.log (↑n : ℝ),
     Real.log (↑n : ℝ) ≠ (0 : ℝ),
-    (↑n : ℝ) / Real.log (↑n : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    (↑n : ℝ) / Real.log (↑n : ℝ) ≠ (0 : ℝ)]]
 noncomputable def normalizedError (n : ℕ) : ℝ :=
   ((g 3 n : ℝ) - (n : ℝ) * Real.log (Real.log n) / Real.log n) / ((n : ℝ) / Real.log n)
 

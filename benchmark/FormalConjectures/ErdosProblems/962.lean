@@ -56,8 +56,7 @@ def Erdos962Prop (n k : ℕ) : Prop :=
 Let $k(n)$ be the maximal $k$ such that there exists $m \le n$ with
 $m+1, \ldots, m+k$ each divisible by a prime $> k$.
 -/
-@[well_defined if [∃ i ≤ n, Erdos962.Erdos962Prop n i]
-  by all_goals try wd_conds]
+@[well_defined if [∃ i ≤ n, Erdos962.Erdos962Prop n i]]
 noncomputable def k (n : ℕ) : ℕ :=
   open scoped Classical in
   Nat.findGreatest (fun k => Erdos962Prop n k) n

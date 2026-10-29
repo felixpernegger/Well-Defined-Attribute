@@ -60,8 +60,7 @@ so that every $X\subseteq [n]$ with $|X|\geq m$ contains more than $\alpha\binom
 edges of each color.
 -/
 @[well_defined if [Set.Nonempty (α := ℕ) {m : ℕ | ∃ (G : SimpleGraph (Fin n)), Erdos563.HasBalancedSubsets n m α G},
-    BddBelow (α := ℕ) {m : ℕ | ∃ (G : SimpleGraph (Fin n)), Erdos563.HasBalancedSubsets n m α G}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {m : ℕ | ∃ (G : SimpleGraph (Fin n)), Erdos563.HasBalancedSubsets n m α G}]]
 noncomputable def F (n : ℕ) (α : ℝ) : ℕ :=
   sInf {m | ∃ (G : SimpleGraph (Fin n)), HasBalancedSubsets n m α G}
 

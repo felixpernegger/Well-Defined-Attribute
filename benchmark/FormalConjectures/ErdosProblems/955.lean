@@ -58,8 +58,7 @@ namespace Erdos955
 Let $s(n)=\sigma(n)-n=\sum_{\substack{d\mid n\\ d<n}}d$ be the sum of proper divisors function.
 -/
 @[well_defined if [n ≠ (0 : ℕ),
-    n ≤ (σ (1 : ℕ) : ℕ → ℕ) n]
-  by all_goals try wd_conds]
+    n ≤ (σ (1 : ℕ) : ℕ → ℕ) n]]
 def s (n : ℕ) : ℕ := σ 1 n - n
 
 @[category test, AMS 11]

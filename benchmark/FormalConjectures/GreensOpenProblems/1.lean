@@ -49,7 +49,7 @@ theorem green_1 : answer(sorry) ↔ ∃ Ω : ℕ → ℝ, atTop.Tendsto Ω atTop
   sorry
 
 #well_defined_obligations green_1
-attribute [well_defined by all_goals try wd_eventually] green_1
+attribute [well_defined] green_1
 
 -- TODO(firsching): add known/related results here.
 

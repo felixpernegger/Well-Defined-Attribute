@@ -313,8 +313,7 @@ attribute [well_defined] theorem2
 /-- `F n` is the smallest number of vertices of a triangle-free graph
 with chromatic number `n` and `f = 3`. -/
 @[well_defined if [Set.Nonempty (α := ℕ) {p : ℕ | ∃ (G : SimpleGraph (Fin p)) (x : DecidableRel G.Adj), G.CliqueFree (3 : ℕ) ∧ G.chromaticNumber = (↑n : ℕ∞) ∧ G.degreeSequenceMultiplicity = (3 : ℕ)},
-    BddBelow (α := ℕ) {p : ℕ | ∃ (G : SimpleGraph (Fin p)) (x : DecidableRel G.Adj), G.CliqueFree (3 : ℕ) ∧ G.chromaticNumber = (↑n : ℕ∞) ∧ G.degreeSequenceMultiplicity = (3 : ℕ)}]
-  by all_goals try wd_conds, category research solved, AMS 5]
+    BddBelow (α := ℕ) {p : ℕ | ∃ (G : SimpleGraph (Fin p)) (x : DecidableRel G.Adj), G.CliqueFree (3 : ℕ) ∧ G.chromaticNumber = (↑n : ℕ∞) ∧ G.degreeSequenceMultiplicity = (3 : ℕ)}], category research solved, AMS 5]
 noncomputable def F (n : ℕ) : ℕ :=
   sInf { p | ∃ (G : SimpleGraph (Fin p)) (_ : DecidableRel G.Adj),
     G.CliqueFree 3 ∧ G.chromaticNumber = n ∧ degreeSequenceMultiplicity G = 3 }

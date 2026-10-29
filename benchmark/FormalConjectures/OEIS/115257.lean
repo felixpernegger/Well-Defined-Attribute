@@ -68,8 +68,7 @@ def polyP (n : ℕ) : Polynomial ℚ :=
   (Finset.range (n + 1)).sum (fun k => C ((Nat.centralBinom k : ℚ) ^ 2) * X ^ k)
 
 /-- The polynomial $\sum_{k=0}^{n} \frac{\binom{2k}{k}^2}{k+1} x^k$ over $\mathbb{Q}$. -/
-@[well_defined if [∀ x ∈ Finset.range (n + (1 : ℕ)), (↑x : ℚ) + (1 : ℚ) ≠ (0 : ℚ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.range (n + (1 : ℕ)), (↑x : ℚ) + (1 : ℚ) ≠ (0 : ℚ)]]
 noncomputable
 def polyQ (n : ℕ) : Polynomial ℚ :=
   (Finset.range (n + 1)).sum (fun k => C (((Nat.centralBinom k : ℚ) ^ 2) / (k + 1 : ℚ)) * X ^ k)

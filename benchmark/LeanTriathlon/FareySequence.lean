@@ -32,21 +32,18 @@ def FareySet (k : ℕ) : Finset ℚ :=
   (Finset.range (k + 1)).biUnion
     (fun d => (((Finset.range (d+1)).image fun (n : ℕ) => (n : ℚ) / (d : ℚ))))
 
-@[well_defined if [well_defined% (FareySet k)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (FareySet k)]]
 def FareyCard (k : ℕ) : ℕ :=
   (FareySet k).card
 
 @[well_defined if [well_defined% (FareyCard k),
-    well_defined% (FareySet k)]
-  by all_goals try wd_conds]
+    well_defined% (FareySet k)]]
 def FareySequence (k : ℕ) (i : Fin (FareyCard k)) : ℚ :=
   ((FareySet k).sort (fun x y => x ≤ y)).getD i 0
 
 @[well_defined if [well_defined% (FareyCard k),
     well_defined% (FareySequence k i),
-    (↑(FareyCard k) : ℚ) - (1 : ℚ) ≠ (0 : ℚ)]
-  by all_goals try wd_conds]
+    (↑(FareyCard k) : ℚ) - (1 : ℚ) ≠ (0 : ℚ)]]
 def FareyDifference (k : ℕ) (i : Fin (FareyCard k)) : ℚ :=
   let m := FareyCard k
   let f := FareySequence k i

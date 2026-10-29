@@ -48,10 +48,7 @@ section MainTheorem
 theorem weird_squarefree_infinite : ∀ N, ∃ n > N, Weird n ∧ ¬ Squarefree (n.oddPart) := by sorry
 
 #well_defined_obligations weird_squarefree_infinite
-attribute [well_defined by
-  rintro rfl
-  simp [Nat.Weird, Nat.Abundant] at h
-  ] weird_squarefree_infinite
+attribute [well_defined] weird_squarefree_infinite
 
 end MainTheorem
 

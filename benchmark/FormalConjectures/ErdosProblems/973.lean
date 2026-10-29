@@ -67,9 +67,7 @@ theorem erdos_973 :
   sorry
 
 #well_defined_obligations erdos_973
-attribute [well_defined by
-  all_goals wd_lt_tactics
-  ] erdos_973
+attribute [well_defined] erdos_973
 
 /--
 The result of [LYZ26] that settles the problem: for every fixed $\lambda>0$ and all large enough
@@ -88,11 +86,7 @@ theorem erdos_973.variants.luo_yang_zhu (lam : ℝ) (hlam : 0 < lam) :
   sorry
 
 #well_defined_obligations erdos_973.variants.luo_yang_zhu
-attribute [well_defined by
-  all_goals try wd_eventually
-  wd_pointwise
-  all_goals wd_lt_tactics
-  ] erdos_973.variants.luo_yang_zhu
+attribute [well_defined] erdos_973.variants.luo_yang_zhu
 
 /--
 Erdős proved (as described on p.35 of [Tu84b]) that such a sequence does exist with
@@ -108,9 +102,7 @@ theorem erdos_973.variants.le_one :
   sorry
 
 #well_defined_obligations erdos_973.variants.le_one
-attribute [well_defined by
-  all_goals wd_lt_tactics
-  ] erdos_973.variants.le_one
+attribute [well_defined] erdos_973.variants.le_one
 
 /--
 In [Er92f] (a different) Erdős refines this analysis, proving that if
@@ -132,8 +124,6 @@ theorem erdos_973.variants.m2_bounds :
 #well_defined_obligations erdos_973.variants.m2_bounds
 attribute [well_defined by
   all_goals try wd_eventually
-  wd_pointwise
-  all_goals wd_lt_tactics
   ] erdos_973.variants.m2_bounds
 
 /--
@@ -153,7 +143,6 @@ theorem erdos_973.variants.tang :
 
 #well_defined_obligations erdos_973.variants.tang
 attribute [well_defined by
-  all_goals try wd_eventually
   wd_pointwise
   all_goals first | wd_arith | wd_lt_tactics
   ] erdos_973.variants.tang

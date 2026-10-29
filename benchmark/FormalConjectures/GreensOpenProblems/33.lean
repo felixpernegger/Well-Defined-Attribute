@@ -60,7 +60,6 @@ theorem green_33 :
 
 #well_defined_obligations green_33
 attribute [well_defined by
-  all_goals try wd_eventually
   wd_pointwise
   all_goals positivity
   ] green_33

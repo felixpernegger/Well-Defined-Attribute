@@ -55,8 +55,7 @@ namespace Mills
 /--
 Given any real $A$, `IsMills A` encodes the statement that $\lfloor A^{3^n}\rfloor,n > 0$ is prime.
 -/
-@[well_defined if [∀ (n : ℕ+), (0 : ℝ) ≤ A ^ (3 : ℕ) ^ (↑n : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (n : ℕ+), (0 : ℝ) ≤ A ^ (3 : ℕ) ^ (↑n : ℕ)]]
 abbrev IsMills (A : ℝ) : Prop := ∀ (n : ℕ+), Prime ⌊A ^ (3 ^ (n : ℕ))⌋₊
 
 /--

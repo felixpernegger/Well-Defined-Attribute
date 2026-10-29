@@ -58,8 +58,7 @@ def frac (n : ℕ) : ℚ :=
 The primary defining sequence `a`.
 $a(n)$ is the numerator of $\binom{6n-2}{2n} / \left(2 \binom{4n-1}{2n}\right)$.
 -/
-@[well_defined if [(1 : ℕ) ≤ n]
-  by all_goals try wd_conds]
+@[well_defined if [(1 : ℕ) ≤ n]]
 def a (n : ℕ) : ℕ :=
   (frac n).num.natAbs
 

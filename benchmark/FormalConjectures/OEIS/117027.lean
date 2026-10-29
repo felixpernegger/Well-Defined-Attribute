@@ -148,6 +148,6 @@ theorem conjecture :
 by sorry
 
 #well_defined_obligations conjecture
-attribute [well_defined by all_goals try wd_eventually] conjecture
+attribute [well_defined] conjecture
 
 end OeisA117027

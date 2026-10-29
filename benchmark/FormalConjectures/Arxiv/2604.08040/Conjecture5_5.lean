@@ -62,8 +62,7 @@ variable (G : Type*) [Group G] [Fintype G]
 The number of cyclic subgroups of a finite group `G`.
 -/
 -- port: some conditions below did not re-elaborate in the old design; check them.
-@[well_defined if [Finite.{u_1 + 1} { H : Subgroup G // IsCyclic.{u_1} ↥H }]
-  by all_goals try wd_conds]
+@[well_defined if [Finite.{u_1 + 1} { H : Subgroup G // IsCyclic.{u_1} ↥H }]]
 noncomputable def cyc : ℕ :=
   Nat.card {H : Subgroup G // IsCyclic H}
 
@@ -72,8 +71,7 @@ The number of distinct prime divisors of the order of `G`.
 
 This is $\pi(G)$ in the notation of the paper.
 -/
-@[well_defined if [Fintype.card G ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [Fintype.card G ≠ (0 : ℕ)]]
 noncomputable def numPrimeFactors : ℕ :=
   (Fintype.card G).primeFactors.card
 

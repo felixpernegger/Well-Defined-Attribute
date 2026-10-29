@@ -49,8 +49,7 @@ open scoped ArithmeticFunction.sigma
 /-- A composite number $n$ is in the sequence A56777 if it satisfies both
 $\varphi(n+12) = \varphi(n) + 12$ and $\sigma(n+12) = \sigma(n) + 12$. -/
 @[well_defined if [¬Nat.Prime n → (1 : ℕ) < n → (n + (12 : ℕ)).totient = n.totient + (12 : ℕ) → n + (12 : ℕ) ≠ (0 : ℕ),
-    ¬Nat.Prime n → (1 : ℕ) < n → (n + (12 : ℕ)).totient = n.totient + (12 : ℕ) → n ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    ¬Nat.Prime n → (1 : ℕ) < n → (n + (12 : ℕ)).totient = n.totient + (12 : ℕ) → n ≠ (0 : ℕ)]]
 def A (n : ℕ) : Prop :=
   ¬n.Prime ∧ 1 < n ∧ totient (n + 12) = totient n + 12 ∧ σ 1 (n + 12) = σ 1 n + 12
 

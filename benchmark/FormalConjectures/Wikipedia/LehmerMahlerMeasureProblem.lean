@@ -44,13 +44,11 @@ where `f(X)=a(X-α₁)(X-α₂)...(X-αₙ)`.
 -/
 @[well_defined if [f ≠ (0 : Polynomial ℂ),
     (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) f.leadingCoeff,
-    f ≠ (0 : Polynomial ℂ)]
-  by all_goals try first | wd_conds | exact Complex.normSq_nonneg _]
+    f ≠ (0 : Polynomial ℂ)]]
 noncomputable def mahlerMeasure (f : ℂ[X]) : ℝ :=
   ‖f.leadingCoeff‖ * (f.roots.map (max 1 ‖·‖)).prod
 
-@[well_defined if [well_defined% (LehmerMahlerMeasureProblem.mahlerMeasure (Polynomial.map (algebraMap ℤ ℂ) f))]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (LehmerMahlerMeasureProblem.mahlerMeasure (Polynomial.map (algebraMap ℤ ℂ) f))]]
 noncomputable def mahlerMeasureZ (f : ℤ[X]) : ℝ :=
   mahlerMeasure (f.map (algebraMap ℤ ℂ))
 

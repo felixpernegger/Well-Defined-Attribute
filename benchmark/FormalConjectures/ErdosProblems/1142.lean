@@ -52,8 +52,7 @@ Following the OEIS [A039669](https://oeis.org/A039669) convention ("Numbers n > 
 we require $n > 2$ to exclude the trivial cases $n \leq 2$, for which the primality condition
 is vacuously satisfied.
 -/
-@[well_defined if [(2 : ℕ) < n → ∀ (k : ℕ), (0 : ℕ) < k → (2 : ℕ) ^ k < n → (2 : ℕ) ^ k ≤ n]
-  by all_goals try wd_conds]
+@[well_defined if [(2 : ℕ) < n → ∀ (k : ℕ), (0 : ℕ) < k → (2 : ℕ) ^ k < n → (2 : ℕ) ^ k ≤ n]]
 def Erdos1142Prop (n : ℕ) : Prop :=
   2 < n ∧ ∀ k, 0 < k → 2 ^ k < n → (n - 2 ^ k).Prime
 

@@ -41,8 +41,7 @@ Primitive weird numbers are weird numbers such that no proper divisor of $n$ are
 -/
 @[well_defined if [n ≠ (0 : ℕ),
     n.Weird → ∀ (d : ℕ), n ≠ (0 : ℕ),
-    n.Weird → ∀ d ∈ n.properDivisors, d ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    n.Weird → ∀ d ∈ n.properDivisors, d ≠ (0 : ℕ)]]
 def PrimitiveWeird (n : ℕ) := n.Weird ∧ ∀ d ∈ n.properDivisors, ¬d.Weird
 
 /--
@@ -50,8 +49,7 @@ The abundancy index is the sum of the divisors of $n$ divided by $n$.
 -/
 @[well_defined if [n ≠ (0 : ℕ),
     ∀ (x : ℕ), n ≠ (0 : ℕ),
-    (↑n : ℚ) ≠ (0 : ℚ)]
-  by all_goals try wd_conds]
+    (↑n : ℚ) ≠ (0 : ℚ)]]
 def AbundancyIndex (n : ℕ) : ℚ := (∑ d ∈ n.divisors, d) / n
 
 /--

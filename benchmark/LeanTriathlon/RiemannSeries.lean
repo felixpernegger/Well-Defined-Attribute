@@ -27,7 +27,7 @@ universe u
 
 open Filter Function Topology
 
-@[well_defined by all_goals try wd_eventually]
+@[well_defined]
 def convergentSeries {α : Type u} [AddCommMonoid α] [TopologicalSpace α] (f : ℕ → α) : Prop :=
     ∃ l : α, Tendsto (fun n ↦ ∑ k ∈ Finset.range n, f k) atTop (𝓝 l)
 
@@ -37,6 +37,6 @@ theorem riemann_summation_atbot {a : ℕ → ℝ}
     ∃ p : ℕ → ℕ, Bijective p ∧ Tendsto (fun n ↦ ∑ k ∈ Finset.range n, a (p k)) atTop atBot := sorry
 
 #well_defined_obligations riemann_summation_atbot
-attribute [well_defined by all_goals try wd_eventually] riemann_summation_atbot
+attribute [well_defined] riemann_summation_atbot
 
 end Main

@@ -41,8 +41,7 @@ open scoped Real
 
 /-- Maximum chromatic number of a triangle-free graph on `n` vertices. -/
 @[well_defined if [Set.Nonempty (α := ℕ) {χ : ℕ | ∃ (G : SimpleGraph (Fin n)), G.CliqueFree (3 : ℕ) ∧ G.chromaticNumber = (↑χ : ℕ∞)},
-    BddAbove (α := ℕ) {χ : ℕ | ∃ (G : SimpleGraph (Fin n)), G.CliqueFree (3 : ℕ) ∧ G.chromaticNumber = (↑χ : ℕ∞)}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {χ : ℕ | ∃ (G : SimpleGraph (Fin n)), G.CliqueFree (3 : ℕ) ∧ G.chromaticNumber = (↑χ : ℕ∞)}]]
 noncomputable def triangleFreeMaxChromatic (n : ℕ) : ℕ :=
   sSup {χ | ∃ G : SimpleGraph (Fin n), G.CliqueFree 3 ∧ G.chromaticNumber = χ}
 

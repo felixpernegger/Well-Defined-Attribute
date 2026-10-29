@@ -35,8 +35,7 @@ structure GFLP where
 def setOfGFLP (A : GFLP) : Set ℤ :=
   {e | ∃ f : Fin A.dim → ℕ, (∀ i : Fin A.dim, f i < A.L i)
     ∧ e = A.x0 + ∑ i : Fin A.dim, f i * A.x i}
-@[well_defined if [(↑A.card : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+@[well_defined if [(↑A.card : ℝ) ≠ (0 : ℝ)]]
 noncomputable
 def QuotSum (A : Finset ℤ) : ℝ :=
   (A + A).card / (A.card : ℝ)

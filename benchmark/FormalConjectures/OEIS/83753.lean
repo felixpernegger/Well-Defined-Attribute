@@ -52,8 +52,7 @@ instance (m : ℕ) : Decidable (IsDecimalPalindrome m) :=
 open Classical in
 /-- Smallest positive palindrome with exactly $n$ divisors, or $0$ if no such number exists. -/
 @[well_defined if [(∃ (m : ℕ), (0 : ℕ) < m ∧ OeisA83753.IsDecimalPalindrome m ∧ m.divisors.card = n) → ∀ (n : ℕ), (0 : ℕ) < n → well_defined% (OeisA83753.IsDecimalPalindrome n),
-    (∃ (m : ℕ), (0 : ℕ) < m ∧ OeisA83753.IsDecimalPalindrome m ∧ m.divisors.card = n) → ∀ (n : ℕ), (0 : ℕ) < n → OeisA83753.IsDecimalPalindrome n → n ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    (∃ (m : ℕ), (0 : ℕ) < m ∧ OeisA83753.IsDecimalPalindrome m ∧ m.divisors.card = n) → ∀ (n : ℕ), (0 : ℕ) < n → OeisA83753.IsDecimalPalindrome n → n ≠ (0 : ℕ)]]
 noncomputable def a (n : ℕ) : ℕ :=
   if h : ∃ m, 0 < m ∧ IsDecimalPalindrome m ∧ (Nat.divisors m).card = n then
     Nat.find h

@@ -35,8 +35,7 @@ variable {n : ℕ}
 @[well_defined if [(∀ (M₁ M₂ : Matrix (Fin n) (Fin n) ℂ), norm (M₁ * M₂) ≤ norm M₁ * norm M₂) → ∀ (M : Matrix (Fin n) (Fin n) ℂ) (γ : ℂ), Module.End.HasEigenvalue (M := Fin n → ℂ) ((Matrix.toLin' : Matrix (Fin n) (Fin n) ℂ → (Fin n → ℂ) →ₗ[ℂ] Fin n → ℂ) M) γ → (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) γ,
     (∀ (M₁ M₂ : Matrix (Fin n) (Fin n) ℂ), norm (M₁ * M₂) ≤ norm M₁ * norm M₂) → (∀ (M : Matrix (Fin n) (Fin n) ℂ) (γ : ℂ), Module.End.HasEigenvalue (M := Fin n → ℂ) ((Matrix.toLin' : Matrix (Fin n) (Fin n) ℂ → (Fin n → ℂ) →ₗ[ℂ] Fin n → ℂ) M) γ → ‖γ‖ ≤ norm M) → (∀ (M : Matrix (Fin n) (Fin n) ℂ), (0 : ℝ) ≤ norm M) → ∀ (D : Matrix (Fin n) (Fin n) ℂ), D.IsDiag → ∀ (i : Fin n), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (D i i),
     (∀ (M₁ M₂ : Matrix (Fin n) (Fin n) ℂ), norm (M₁ * M₂) ≤ norm M₁ * norm M₂) → (∀ (M : Matrix (Fin n) (Fin n) ℂ) (γ : ℂ), Module.End.HasEigenvalue (M := Fin n → ℂ) ((Matrix.toLin' : Matrix (Fin n) (Fin n) ℂ → (Fin n → ℂ) →ₗ[ℂ] Fin n → ℂ) M) γ → ‖γ‖ ≤ norm M) → (∀ (M : Matrix (Fin n) (Fin n) ℂ), (0 : ℝ) ≤ norm M) → ∀ (D : Matrix (Fin n) (Fin n) ℂ), D.IsDiag → Nonempty (Fin n),
-    (∀ (M₁ M₂ : Matrix (Fin n) (Fin n) ℂ), norm (M₁ * M₂) ≤ norm M₁ * norm M₂) → (∀ (M : Matrix (Fin n) (Fin n) ℂ) (γ : ℂ), Module.End.HasEigenvalue (M := Fin n → ℂ) ((Matrix.toLin' : Matrix (Fin n) (Fin n) ℂ → (Fin n → ℂ) →ₗ[ℂ] Fin n → ℂ) M) γ → ‖γ‖ ≤ norm M) → (∀ (M : Matrix (Fin n) (Fin n) ℂ), (0 : ℝ) ≤ norm M) → ∀ (D : Matrix (Fin n) (Fin n) ℂ), D.IsDiag → BddAbove (α := ℝ) (Set.range fun (i : Fin n) ↦ ‖D i i‖)]
-  by all_goals try wd_conds]
+    (∀ (M₁ M₂ : Matrix (Fin n) (Fin n) ℂ), norm (M₁ * M₂) ≤ norm M₁ * norm M₂) → (∀ (M : Matrix (Fin n) (Fin n) ℂ) (γ : ℂ), Module.End.HasEigenvalue (M := Fin n → ℂ) ((Matrix.toLin' : Matrix (Fin n) (Fin n) ℂ → (Fin n → ℂ) →ₗ[ℂ] Fin n → ℂ) M) γ → ‖γ‖ ≤ norm M) → (∀ (M : Matrix (Fin n) (Fin n) ℂ), (0 : ℝ) ≤ norm M) → ∀ (D : Matrix (Fin n) (Fin n) ℂ), D.IsDiag → BddAbove (α := ℝ) (Set.range fun (i : Fin n) ↦ ‖D i i‖)]]
 def IsSubordinateMatrixNorm (norm : Matrix (Fin n) (Fin n) ℂ → ℝ) : Prop :=
   (∀ M₁ M₂ : Matrix (Fin n) (Fin n) ℂ, norm (M₁ * M₂) ≤ norm M₁ * norm M₂) ∧
   (∀ M : Matrix (Fin n) (Fin n) ℂ, ∀ γ : ℂ, Module.End.HasEigenvalue (toLin' M) γ →
@@ -45,8 +44,7 @@ def IsSubordinateMatrixNorm (norm : Matrix (Fin n) (Fin n) ℂ → ℝ) : Prop :
   (∀ D : Matrix (Fin n) (Fin n) ℂ, D.IsDiag → norm D = ⨆ i : Fin n, ‖D i i‖) ∧
   (norm (1 : Matrix (Fin n) (Fin n) ℂ) = 1)
 
-@[well_defined if [IsUnit V.det]
-  by all_goals try wd_conds]
+@[well_defined if [IsUnit V.det]]
 noncomputable def conditionNumber (norm : Matrix (Fin n) (Fin n) ℂ → ℝ)
     (V : Matrix (Fin n) (Fin n) ℂ) : ℝ :=
   norm V * norm V⁻¹

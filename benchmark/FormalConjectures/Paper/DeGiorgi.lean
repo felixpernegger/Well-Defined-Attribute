@@ -89,8 +89,7 @@ The level sets of $u : ℝ^n → ℝ$ are hyperplanes. This is expressed by stat
 some affine subspace with rank $n - 1$ which coincides with the level set.
 -/
 @[well_defined if [∀ y ∈ range u, ∀ (S : AffineSubspace ℝ (ℝ^n)), u ⁻¹' {y} = (↑S : Set (ℝ^n)) → Module.rank ℝ ↥S.direction < Cardinal.aleph0,
-    ∀ y ∈ range u, ∀ (S : AffineSubspace ℝ (ℝ^n)), u ⁻¹' {y} = (↑S : Set (ℝ^n)) → (1 : ℕ) ≤ n]
-  by all_goals try wd_conds]
+    ∀ y ∈ range u, ∀ (S : AffineSubspace ℝ (ℝ^n)), u ⁻¹' {y} = (↑S : Set (ℝ^n)) → (1 : ℕ) ≤ n]]
 def HasHyperplaneLevelSets (u : ℝ^n → ℝ) : Prop :=
   ∀ y ∈ range u, ∃ S : AffineSubspace ℝ (ℝ^n),
     u⁻¹' {y} = S ∧ Module.finrank ℝ S.direction = n - 1

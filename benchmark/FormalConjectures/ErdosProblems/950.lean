@@ -47,8 +47,7 @@ namespace Erdos950
 /--
 Let $f(n) = \sum_{p<n}\frac{1}{n-p}$.
 -/
-@[well_defined if [∀ x ∈ Finset.filter Prime (Finset.range n), HSub.hSub (α := ℝ) (↑n : ℝ) (↑x : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.filter Prime (Finset.range n), HSub.hSub (α := ℝ) (↑n : ℝ) (↑x : ℝ) ≠ (0 : ℝ)]]
 noncomputable def f (n : ℕ) : ℝ :=
   ∑ p ∈ (Finset.range n).filter Prime, (1 : ℝ) / (n - p : ℝ)
 

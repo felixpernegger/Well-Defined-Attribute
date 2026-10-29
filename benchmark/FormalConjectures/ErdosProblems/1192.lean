@@ -47,8 +47,7 @@ namespace Erdos1192
 For $A\subset \mathbb{N}$ let $f_r(n)$ count the number of solutions to $n=a_1+\cdots+a_r$
 with $a_i\in A$.
 -/
-@[well_defined if [Set.Finite (α := Fin r → ℕ) {v : Fin r → ℕ | (∀ (i : Fin r), v i ∈ A) ∧ ∑ i : Fin r, v i = n}]
-  by all_goals try wd_conds]
+@[well_defined if [Set.Finite (α := Fin r → ℕ) {v : Fin r → ℕ | (∀ (i : Fin r), v i ∈ A) ∧ ∑ i : Fin r, v i = n}]]
 noncomputable def f_r (A : Set ℕ) (r n : ℕ) : ℕ :=
   { v : Fin r → ℕ | (∀ i, v i ∈ A) ∧ ∑ i, v i = n }.ncard
 

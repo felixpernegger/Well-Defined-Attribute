@@ -39,8 +39,7 @@ namespace Erdos379
 open Filter
 
 @[well_defined if [Set.Nonempty (α := ℕ) {s : ℕ | ∀ k ∈ Finset.Ico (1 : ℕ) n, ∃ (p : ℕ), Nat.Prime p ∧ p ^ s ∣ n.choose k},
-    BddAbove (α := ℕ) {s : ℕ | ∀ k ∈ Finset.Ico (1 : ℕ) n, ∃ (p : ℕ), Nat.Prime p ∧ p ^ s ∣ n.choose k}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {s : ℕ | ∀ k ∈ Finset.Ico (1 : ℕ) n, ∃ (p : ℕ), Nat.Prime p ∧ p ^ s ∣ n.choose k}]]
 noncomputable def S (n : ℕ) : ℕ :=
   sSup {s | ∀ k ∈ Finset.Ico 1 n, ∃ p, p.Prime ∧ p^s ∣n.choose k}
 

@@ -110,8 +110,7 @@ def IsWeakGiuga (n : ℕ) : Prop :=
 /--
 A (strong) Giuga number is a composite number $n$ such that
 $$\sum_{i=1}^{n - 1}i^{n - 1} \equiv -1\pmod{n}$$-/
-@[well_defined if [n.Composite → ∀ x ∈ Finset.Ioo (0 : ℕ) n, (1 : ℕ) ≤ n]
-  by all_goals try wd_conds]
+@[well_defined if [n.Composite → ∀ x ∈ Finset.Ioo (0 : ℕ) n, (1 : ℕ) ≤ n]]
 def IsStrongGiuga (n : ℕ) : Prop :=
     n.Composite ∧ n ∣ 1 + ∑ i ∈ Finset.Ioo 0 n, i ^ (n - 1)
 

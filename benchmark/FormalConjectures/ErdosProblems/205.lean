@@ -49,8 +49,7 @@ namespace Erdos205
 `IsRepresentable f n` states that `n` can be written as `2 ^ k + m` for some `k ≥ 0` where the
 number of prime divisors of `m`, counted with multiplicity, is less than `f m`.
 -/
-@[well_defined if [∀ (k m : ℕ), n = (2 : ℕ) ^ k + m → m ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (k m : ℕ), n = (2 : ℕ) ^ k + m → m ≠ (0 : ℕ)]]
 def IsRepresentable (f : ℕ → ℝ) (n : ℕ) : Prop :=
   ∃ k m : ℕ, n = 2 ^ k + m ∧ (Ω m : ℝ) < f m
 

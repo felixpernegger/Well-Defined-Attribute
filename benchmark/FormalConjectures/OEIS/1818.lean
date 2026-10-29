@@ -67,8 +67,7 @@ theorem a_3 : a 3 = 225 := by decide
 theorem a_4 : a 4 = 11025 := by decide
 
 /-- Characteristic function $f(j, k)$ for matrix entries in $\mathbb{Z}/p^2\mathbb{Z}$. -/
-@[well_defined if [¬i = j → IsUnit (M := ZMod (p ^ (2 : ℕ))) (↑(HSub.hSub (α := ℤ) (↑i : ℤ) (↑j : ℤ)) : ZMod (p ^ (2 : ℕ)))]
-  by all_goals try wd_conds]
+@[well_defined if [¬i = j → IsUnit (M := ZMod (p ^ (2 : ℕ))) (↑(HSub.hSub (α := ℤ) (↑i : ℤ) (↑j : ℤ)) : ZMod (p ^ (2 : ℕ)))]]
 noncomputable def fEntry {p : ℕ} (i j : ℕ) : ZMod (p ^ 2) :=
   let R := ZMod (p ^ 2)
   if i = j then

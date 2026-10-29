@@ -53,8 +53,7 @@ variable {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α]
 /-- The radius of $G^2$ (the graph square): the minimum eccentricity over all vertices
 of `graphSquare G`. -/
 @[well_defined if [Nonempty α,
-    G.graphSquare.radius ≠ ⊤]
-  by all_goals try wd_conds]
+    G.graphSquare.radius ≠ ⊤]]
 noncomputable def graphSquareRadius (G : SimpleGraph α) : ℕ :=
   (graphSquare G).radius.toNat
 

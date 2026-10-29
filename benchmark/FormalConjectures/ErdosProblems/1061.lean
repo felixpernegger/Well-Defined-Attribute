@@ -48,8 +48,7 @@ In particular, `(a, b)` and `(b, a)` are counted separately; an unordered varian
 by additionally requiring `a ≤ b`. -/
 @[well_defined if [(0 : ℝ) ≤ x,
     ∀ (x_1 : ℕ × ℕ), (0 : ℝ) ≤ x,
-    ∀ x_1 ∈ Finset.Icc (1 : ℕ) ⌊x⌋₊ ×ˢ Finset.Icc (1 : ℕ) ⌊x⌋₊, (∀ (a b : ℕ), x_1 = (a, b) → HAdd.hAdd (α := ℝ) (↑a : ℝ) (↑b : ℝ) ≤ x → a ≠ (0 : ℕ)) ∧ (∀ (a b : ℕ), x_1 = (a, b) → HAdd.hAdd (α := ℝ) (↑a : ℝ) (↑b : ℝ) ≤ x → b ≠ (0 : ℕ)) ∧ ∀ (a b : ℕ), x_1 = (a, b) → HAdd.hAdd (α := ℝ) (↑a : ℝ) (↑b : ℝ) ≤ x → a + b ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    ∀ x_1 ∈ Finset.Icc (1 : ℕ) ⌊x⌋₊ ×ˢ Finset.Icc (1 : ℕ) ⌊x⌋₊, (∀ (a b : ℕ), x_1 = (a, b) → HAdd.hAdd (α := ℝ) (↑a : ℝ) (↑b : ℝ) ≤ x → a ≠ (0 : ℕ)) ∧ (∀ (a b : ℕ), x_1 = (a, b) → HAdd.hAdd (α := ℝ) (↑a : ℝ) (↑b : ℝ) ≤ x → b ≠ (0 : ℕ)) ∧ ∀ (a b : ℕ), x_1 = (a, b) → HAdd.hAdd (α := ℝ) (↑a : ℝ) (↑b : ℝ) ≤ x → a + b ≠ (0 : ℕ)]]
 noncomputable abbrev S (x : ℝ) : ℝ :=
   ((Finset.Icc 1 ⌊x⌋₊ ×ˢ Finset.Icc 1 ⌊x⌋₊).filter fun (a, b) ↦
       a + b ≤ x ∧ σ 1 a + σ 1 b = σ 1 (a + b)).card

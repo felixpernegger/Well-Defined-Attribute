@@ -46,8 +46,7 @@ namespace Erdos395
 /-- The number of sign patterns $\epsilon \in \{-1,1\}^n$ with
 $\lvert \epsilon_1z_1+\cdots+\epsilon_nz_n\rvert \leq r$. -/
 @[well_defined if [∀ (ε : Fin n → ℤ), (∀ (i : Fin n), ε i = (-1 : ℤ) ∨ ε i = (1 : ℤ)) → (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (∑ i : Fin n, (↑(ε i) : ℂ) * z i),
-    Set.Finite (α := Fin n → ℤ) {ε : Fin n → ℤ | (∀ (i : Fin n), ε i = (-1 : ℤ) ∨ ε i = (1 : ℤ)) ∧ norm (E := ℂ) (∑ i : Fin n, (↑(ε i) : ℂ) * z i) ≤ r}]
-  by all_goals try wd_conds]
+    Set.Finite (α := Fin n → ℤ) {ε : Fin n → ℤ | (∀ (i : Fin n), ε i = (-1 : ℤ) ∨ ε i = (1 : ℤ)) ∧ norm (E := ℂ) (∑ i : Fin n, (↑(ε i) : ℂ) * z i) ≤ r}]]
 noncomputable def signedSumCount {n : ℕ} (z : Fin n → ℂ) (r : ℝ) : ℕ :=
   {ε : Fin n → ℤ | (∀ i, ε i = -1 ∨ ε i = 1) ∧ ‖∑ i, (ε i : ℂ) * z i‖ ≤ r}.ncard
 

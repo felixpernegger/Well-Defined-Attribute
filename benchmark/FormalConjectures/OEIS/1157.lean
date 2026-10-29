@@ -39,8 +39,7 @@ namespace OeisA1157
 
 /-- a n is the sum of squares of divisors of $n$. -/
 @[well_defined if [n ≠ (0 : ℕ),
-    ∀ (x : ℕ), n ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    ∀ (x : ℕ), n ≠ (0 : ℕ)]]
 def a (n : ℕ) : ℕ :=
   n.divisors.sum fun d => d ^ 2
 

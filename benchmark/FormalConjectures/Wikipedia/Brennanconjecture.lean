@@ -44,7 +44,7 @@ namespace BrennanConjecture
 open Complex Filter MeasureTheory Set Topology
 
 -- port: new obligation, `‖z‖` on `ℂ` unfolds to `√(normSq z)`; old reported none.
-@[well_defined by all_goals wd_lt_tactics]
+@[well_defined]
 def unitDisk : Set ℂ := {z | ‖z‖ < 1}
 
 /-- The standard class $\mathcal{S}$ of normalised univalent functions on $\mathbb{D}$. -/

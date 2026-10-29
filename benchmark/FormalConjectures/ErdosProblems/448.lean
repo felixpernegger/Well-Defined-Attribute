@@ -55,8 +55,7 @@ $[2^k, 2^{k+1})$. Equivalently, the number of distinct values $\lfloor \log_2 d 
 ranges over the divisors of $n$: a divisor $d$ lies in $[2^k, 2^{k+1})$ iff `Nat.log 2 d = k`. -/
 @[well_defined if [n ≠ (0 : ℕ),
     ∀ (x : ℕ), n ≠ (0 : ℕ),
-    ∀ x ∈ n.divisors, (1 : ℕ) < (2 : ℕ) ∧ x ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    ∀ x ∈ n.divisors, (1 : ℕ) < (2 : ℕ) ∧ x ≠ (0 : ℕ)]]
 def tauPlus (n : ℕ) : ℕ := (n.divisors.image (Nat.log 2)).card
 
 /-- Sanity check: $\tau^+(6) = 3$. Divisors $1, 2, 3, 6$ lie in dyadic blocks $k = 0, 1, 1, 2$,

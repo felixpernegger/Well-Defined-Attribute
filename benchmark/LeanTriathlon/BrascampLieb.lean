@@ -88,8 +88,7 @@ noncomputable def Datum.AcuityWithin {J : Type*} [Fintype J] {E : Type*} {F : J 
     (D : Datum E F) (α : J → NNReal) (W : Submodule ℝ E) (hm : Module.finrank ℝ W = m) : NNReal :=
   ∑ j, D.weight j * (D.map j).EssentialRankRestrict (α j) W hm
 
-@[well_defined if [∀ (x : J), Membership.mem (γ := Finset J) Finset.univ x → Module.rank ℝ (F x) < Cardinal.aleph0]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (x : J), Membership.mem (γ := Finset J) Finset.univ x → Module.rank ℝ (F x) < Cardinal.aleph0]]
 noncomputable abbrev Datum.Acuity {J : Type*} [Fintype J]
     {E : Type*} [AddCommGroup E] [Module ℝ E]
     {F : J → Type*} [(i : J) → AddCommGroup (F i)] [(i : J) → Module ℝ (F i)]

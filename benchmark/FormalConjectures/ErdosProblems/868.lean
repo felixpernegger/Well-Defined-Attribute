@@ -44,8 +44,7 @@ namespace Erdos868
 
 /-- The number of ways in which a natural `n` can be written as the sum of
 `o` members of the set `A`. -/
-@[well_defined if [Set.Finite (α := Fin o → ℕ) {a : Fin o → ℕ | Set.range a ⊆ A ∧ ∑ i : Fin o, a i = n}]
-  by all_goals try wd_conds]
+@[well_defined if [Set.Finite (α := Fin o → ℕ) {a : Fin o → ℕ | Set.range a ⊆ A ∧ ∑ i : Fin o, a i = n}]]
 noncomputable
 def ncard_add_repr (A : Set ℕ) (o : ℕ) (n : ℕ) : ℕ :=
   { a : Fin o → ℕ | Set.range a ⊆ A ∧ ∑ i, a i = n }.ncard

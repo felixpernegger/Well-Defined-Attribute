@@ -41,8 +41,7 @@ namespace Erdos1072
 
 /-- For any prime $p$, let $f(p)$ be the least integer such that $f(p)! + 1 \equiv 0 \mod p$. -/
 @[well_defined if [Set.Nonempty (α := ℕ) {n : ℕ | n ! + (1 : ℕ) ≡ (0 : ℕ) [MOD p]},
-    BddBelow (α := ℕ) {n : ℕ | n ! + (1 : ℕ) ≡ (0 : ℕ) [MOD p]}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {n : ℕ | n ! + (1 : ℕ) ≡ (0 : ℕ) [MOD p]}]]
 noncomputable def f (p : ℕ) : ℕ := sInf {n | (n)! + 1 ≡ 0 [MOD p]}
 
 /-- Is it true that there are infinitely many $p$ for which $f(p) = p − 1$? -/
@@ -53,7 +52,6 @@ theorem erdos_1072.parts.i : answer(sorry) ↔ Set.Infinite {p | p.Prime ∧ f p
 #well_defined_obligations erdos_1072.parts.i
 attribute [well_defined by
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
-  all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
   haveI := Fact.mk ‹Nat.Prime p›
   refine ⟨p - 1, ?_⟩

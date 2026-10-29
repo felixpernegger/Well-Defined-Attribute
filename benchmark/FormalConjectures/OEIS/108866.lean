@@ -45,8 +45,7 @@ namespace OeisA108866
 The primary defining sequence `a`.
 a n is the numerator of $\sum_{k=1}^n \frac{2^k}{k}$.
 -/
-@[well_defined if [∀ x ∈ Finset.range n, (↑x : ℚ) + (1 : ℚ) ≠ (0 : ℚ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.range n, (↑x : ℚ) + (1 : ℚ) ≠ (0 : ℚ)]]
 noncomputable def a (n : ℕ) : ℕ :=
   (∑ i ∈ Finset.range n, (2 : ℚ) ^ (i + 1) / ((i + 1) : ℚ)).num.natAbs
 

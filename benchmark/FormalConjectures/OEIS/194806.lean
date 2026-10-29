@@ -56,8 +56,7 @@ such that $S \cdot S$ contains $T$,
 where $S \cdot S$ is the set of all products of elements of $S$.
 -/
 @[well_defined if [¬n = (0 : ℕ) → ∀ x ∈ (Finset.Icc (1 : ℕ) n).powerset, well_defined% (OeisA194806.setProd x),
-    ¬n = (0 : ℕ) → ∀ (x x : Finset ℕ), x ∈ (Finset.Icc (1 : ℕ) n).powerset → well_defined% (OeisA194806.setProd x)]
-  by all_goals try wd_conds]
+    ¬n = (0 : ℕ) → ∀ (x x : Finset ℕ), x ∈ (Finset.Icc (1 : ℕ) n).powerset → well_defined% (OeisA194806.setProd x)]]
 def a (n : ℕ) : ℕ :=
   if h : n = 0 then 0
   else

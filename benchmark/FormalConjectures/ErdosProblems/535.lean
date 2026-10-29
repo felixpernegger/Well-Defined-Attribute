@@ -62,16 +62,14 @@ Erdős [Er73] explains that Abbott pointed out the ordinary sunflower conjecture
 does not seem to suffice for Problem 535; the corrected stronger auxiliary
 statement uses $Ω$, not $ω$.
 -/
-@[well_defined if [∀ a ∈ A, (1 : ℕ) ≤ a → a ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ a ∈ A, (1 : ℕ) ≤ a → a ≠ (0 : ℕ)]]
 def AllBigOmega (k : ℕ) (A : Finset ℕ) : Prop :=
   ∀ a ∈ A, 1 ≤ a ∧ Ω a = k
 
 /-- `f r N` is the maximum size of a subset `A ⊆ {1,…,N}` such that no `r`-element
 subset of `A` has constant pairwise GCD. -/
 @[well_defined if [Set.Nonempty (α := ℕ) {k : ℕ | ∃ A ⊆ Finset.Icc (1 : ℕ) N, (∀ S ⊆ A, S.card = r → ¬∃ (d : ℕ), (↑S : Set ℕ).Pairwise fun (a b : ℕ) ↦ a.gcd b = d) ∧ A.card = k},
-    BddAbove (α := ℕ) {k : ℕ | ∃ A ⊆ Finset.Icc (1 : ℕ) N, (∀ S ⊆ A, S.card = r → ¬∃ (d : ℕ), (↑S : Set ℕ).Pairwise fun (a b : ℕ) ↦ a.gcd b = d) ∧ A.card = k}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {k : ℕ | ∃ A ⊆ Finset.Icc (1 : ℕ) N, (∀ S ⊆ A, S.card = r → ¬∃ (d : ℕ), (↑S : Set ℕ).Pairwise fun (a b : ℕ) ↦ a.gcd b = d) ∧ A.card = k}]]
 noncomputable def f (r N : ℕ) : ℕ :=
   sSup {k : ℕ | ∃ A : Finset ℕ, A ⊆ Finset.Icc 1 N ∧
     (∀ S ⊆ A, S.card = r →

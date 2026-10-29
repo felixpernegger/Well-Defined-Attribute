@@ -43,8 +43,7 @@ Let `r(x)` be the smallest even integer `t` such that
 `primeGap = t` has no solutions for `n ≤ x`.
 -/
 @[well_defined if [Set.Nonempty (α := ℕ) {t : ℕ | (0 : ℕ) < t ∧ t % (2 : ℕ) = (0 : ℕ) ∧ ¬∃ n ≤ x, primeGap n = t},
-    BddBelow (α := ℕ) {t : ℕ | (0 : ℕ) < t ∧ t % (2 : ℕ) = (0 : ℕ) ∧ ¬∃ n ≤ x, primeGap n = t}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {t : ℕ | (0 : ℕ) < t ∧ t % (2 : ℕ) = (0 : ℕ) ∧ ¬∃ n ≤ x, primeGap n = t}]]
 noncomputable def r (x : ℕ) : ℕ :=
   sInf { t : ℕ | 0 < t ∧ t % 2 = 0 ∧ ¬ (∃ n ≤ x, primeGap n = t) }
 

@@ -57,8 +57,7 @@ absolute value is taken before the infimum.
     ∀ (x : ℝ) (p : Fin (3 : ℕ) → ℝ^(2 : ℕ)), Function.Injective p → (∀ (i : Fin (3 : ℕ)), p i ∈ S) → nat_lit 1 < (3 : ℕ),
     ∀ (x : ℝ) (p : Fin (3 : ℕ) → ℝ^(2 : ℕ)), Function.Injective p → (∀ (i : Fin (3 : ℕ)), p i ∈ S) → nat_lit 2 < (3 : ℕ),
     Set.Nonempty (α := ℝ) {x : ℝ | ∃ (p : Fin (3 : ℕ) → ℝ^(2 : ℕ)) (_ : Function.Injective p) (_ : ∀ (i : Fin (3 : ℕ)), p i ∈ S), |EuclideanGeometry.triangle_area (p (0 : Fin (3 : ℕ))) (p (1 : Fin (3 : ℕ))) (p (2 : Fin (3 : ℕ)))| = x},
-    BddBelow (α := ℝ) {x : ℝ | ∃ (p : Fin (3 : ℕ) → ℝ^(2 : ℕ)) (_ : Function.Injective p) (_ : ∀ (i : Fin (3 : ℕ)), p i ∈ S), |EuclideanGeometry.triangle_area (p (0 : Fin (3 : ℕ))) (p (1 : Fin (3 : ℕ))) (p (2 : Fin (3 : ℕ)))| = x}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℝ) {x : ℝ | ∃ (p : Fin (3 : ℕ) → ℝ^(2 : ℕ)) (_ : Function.Injective p) (_ : ∀ (i : Fin (3 : ℕ)), p i ∈ S), |EuclideanGeometry.triangle_area (p (0 : Fin (3 : ℕ))) (p (1 : Fin (3 : ℕ))) (p (2 : Fin (3 : ℕ)))| = x}]]
 noncomputable def minTriangleArea (S : Finset ℝ²) : ℝ :=
   sInf {abs (EuclideanGeometry.triangle_area (p 0) (p 1) (p 2)) |
     (p : Fin 3 → ℝ²) (_ : Function.Injective p) (_ : ∀ i, p i ∈ S)}
@@ -84,8 +83,7 @@ noncomputable def α (n : ℕ) : ℝ :=
 Current best lower bound [KPS82].
 -/
 @[well_defined if [(0 : ℝ) < (↑n : ℝ),
-    HPow.hPow (α := ℝ) (↑n : ℝ) (2 : ℕ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    HPow.hPow (α := ℝ) (↑n : ℝ) (2 : ℕ) ≠ (0 : ℝ)]]
 noncomputable def lowerBest (n : ℕ) : ℝ := Real.log n / (n : ℝ) ^ 2
 
 /--
@@ -94,8 +92,7 @@ The "Barrier" function: n^(-7/6) used for the best upper bound [CPZ24].
 @[well_defined if [(0 : ℝ) ≤ (↑n : ℝ),
     (↑n : ℝ) = (0 : ℝ) → (6 : ℝ) ≠ (0 : ℝ),
     (↑n : ℝ) = (0 : ℝ) → (0 : ℝ) ≤ (7 / 6 : ℝ),
-    HPow.hPow (α := ℝ) (↑n : ℝ) (7 / 6 : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    HPow.hPow (α := ℝ) (↑n : ℝ) (7 / 6 : ℝ) ≠ (0 : ℝ)]]
 noncomputable def upperBarrier (n : ℕ) : ℝ := 1 / (n : ℝ) ^ ((7 : ℝ) / 6)
 
 /--

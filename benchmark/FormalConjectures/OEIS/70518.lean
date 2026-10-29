@@ -43,8 +43,7 @@ namespace OeisA70518
 open Polynomial
 
 /-- Value of the $n$-th cyclotomic polynomial at $n$. -/
-@[well_defined if [n ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [n ≠ (0 : ℕ)]]
 noncomputable def a (n : ℕ) : ℕ :=
   ((cyclotomic n ℤ).eval (n : ℤ)).natAbs
 

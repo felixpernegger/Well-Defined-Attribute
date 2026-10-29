@@ -87,8 +87,7 @@ This is available as the notation `∇⬝ v`. If `v` is not differentiable at `x
 -/
 @[well_defined if [DifferentiableAt ℝ v x,
     Module.Free ℝ (ℝ^n),
-    Module.Finite ℝ (ℝ^n)]
-  by all_goals try wd_conds]
+    Module.Finite ℝ (ℝ^n)]]
 noncomputable
 def divergence (v : ℝ^n → ℝ^n) (x : ℝ^n) : ℝ := (fderiv ℝ v x).trace ℝ (ℝ^n)
 

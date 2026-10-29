@@ -114,7 +114,6 @@ theorem ratio_isCoboundedUnder :
 /-- The asymptotic constant $\gamma$ defined in [Aa19] p.579. -/
 @[well_defined by
   all_goals try wd_eventually
-  wd_pointwise
   all_goals try first | exact ratio_isBoundedUnder | exact ratio_isCoboundedUnder]
 noncomputable def gamma : ℝ :=
   limsup (fun n : ℕ => (max013AffineTranslates n : ℝ) / ((n : ℝ)^2)) atTop

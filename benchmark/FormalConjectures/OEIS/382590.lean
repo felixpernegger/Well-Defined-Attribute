@@ -82,8 +82,7 @@ Returns 1 if n has fewer than k distinct prime factors or if n is 0, 1, or -1,
 following the informal convention.
 -/
 -- `primeFactorsList` asks for `n.natAbs ≠ 0` once `k ≠ 0`.
-@[well_defined if [k = (0 : ℕ) ∨ n ≠ (0 : ℤ)]
-  by all_goals try wd_conds]
+@[well_defined if [k = (0 : ℕ) ∨ n ≠ (0 : ℤ)]]
 def kthPrimeFactor (k : ℕ) (n : ℤ) : ℕ :=
   if h₀ : k = 0 then 1 else
   let L := (primeFactorsList n.natAbs).dedup

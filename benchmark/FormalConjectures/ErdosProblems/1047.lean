@@ -46,13 +46,11 @@ open Polynomial
 namespace Erdos1047
 
 /-- The sublevel set $\{ z: \lvert f(z)\rvert\leq c\}$ of a polynomial $f\in\mathbb{C}[x]$. -/
-@[well_defined if [∀ (z : ℂ), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (eval z f)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (z : ℂ), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (eval z f)]]
 def sublevelSet (f : ℂ[X]) (c : ℝ) : Set ℂ := {z : ℂ | ‖f.eval z‖ ≤ c}
 
 /-- The strict sublevel set $\{ z: \lvert f(z)\rvert< c\}$ of a polynomial $f\in\mathbb{C}[x]$. -/
-@[well_defined if [∀ (z : ℂ), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (eval z f)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (z : ℂ), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (eval z f)]]
 def strictSublevelSet (f : ℂ[X]) (c : ℝ) : Set ℂ := {z : ℂ | ‖f.eval z‖ < c}
 
 /-- The connected components of a set `s ⊆ ℂ`, viewed as subsets of `ℂ`. -/

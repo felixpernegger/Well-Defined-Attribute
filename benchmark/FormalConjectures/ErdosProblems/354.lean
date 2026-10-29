@@ -44,8 +44,7 @@ noncomputable def FloorMultiples (a γ : ℝ) (n : ℕ) : ℤ := ⌊γ ^ n * a�
 @[well_defined if [n % (2 : ℕ) = (0 : ℕ) → (2 : ℕ) ∣ n,
     n % (2 : ℕ) = (0 : ℕ) → (2 : ℕ) ≠ (0 : ℕ),
     ¬n % (2 : ℕ) = (0 : ℕ) → (2 : ℕ) ∣ n,
-    ¬n % (2 : ℕ) = (0 : ℕ) → (2 : ℕ) ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    ¬n % (2 : ℕ) = (0 : ℕ) → (2 : ℕ) ≠ (0 : ℕ)]]
 noncomputable def FloorMultiples.interleave (a b γ : ℝ) (n : ℕ) : ℤ :=
   if n % 2 = 0 then
     FloorMultiples a γ (n / 2)

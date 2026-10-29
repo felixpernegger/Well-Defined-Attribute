@@ -49,8 +49,7 @@ def ForkFree (A : Set ℕ) : Prop :=
 `{1,...,n}`. -/
 @[well_defined if [∀ (k : ℕ), ∀ A ⊆ Set.Icc (1 : ℕ) n, Erdos1062.ForkFree A → A.Finite,
     ∀ i ≤ n, ∀ A ⊆ Set.Icc (1 : ℕ) n, Erdos1062.ForkFree A → A.Finite,
-    ∃ i ≤ n, ∃ A ⊆ Set.Icc (1 : ℕ) n, Erdos1062.ForkFree A ∧ A.ncard = i]
-  by all_goals try wd_conds]
+    ∃ i ≤ n, ∃ A ⊆ Set.Icc (1 : ℕ) n, Erdos1062.ForkFree A ∧ A.ncard = i]]
 noncomputable def f (n : ℕ) : ℕ :=
   open scoped Classical in
   Nat.findGreatest (fun k => ∃ A ⊆ Set.Icc 1 n, ForkFree A ∧ A.ncard = k) n

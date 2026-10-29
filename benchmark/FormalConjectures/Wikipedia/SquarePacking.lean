@@ -62,8 +62,7 @@ Not including border, so that squares that touch at the border are disjoint,
 but a square internal to another shape is a subset of that shape.
 -/
 @[well_defined if [∀ (p : ℝ^(2 : ℕ)), (0 : (fun (x : Fin (2 : ℕ)) ↦ ℝ) (0 : Fin (2 : ℕ))) < p.ofLp (0 : Fin (2 : ℕ)) → p.ofLp (0 : Fin (2 : ℕ)) < side → nat_lit 1 < (2 : ℕ),
-    ∀ (p : ℝ^(2 : ℕ)), (0 : (fun (x : Fin (2 : ℕ)) ↦ ℝ) (0 : Fin (2 : ℕ))) < p.ofLp (0 : Fin (2 : ℕ)) → p.ofLp (0 : Fin (2 : ℕ)) < side → (0 : (fun (x : Fin (2 : ℕ)) ↦ ℝ) (1 : Fin (2 : ℕ))) < p.ofLp (1 : Fin (2 : ℕ)) → nat_lit 1 < (2 : ℕ)]
-  by all_goals try wd_conds]
+    ∀ (p : ℝ^(2 : ℕ)), (0 : (fun (x : Fin (2 : ℕ)) ↦ ℝ) (0 : Fin (2 : ℕ))) < p.ofLp (0 : Fin (2 : ℕ)) → p.ofLp (0 : Fin (2 : ℕ)) < side → (0 : (fun (x : Fin (2 : ℕ)) ↦ ℝ) (1 : Fin (2 : ℕ))) < p.ofLp (1 : Fin (2 : ℕ)) → nat_lit 1 < (2 : ℕ)]]
 def Square (side : ℝ) : Set ℝ² :=
   {p : ℝ² | 0 < p 0 ∧ p 0 < side ∧ 0 < p 1 ∧ p 1 < side}
 

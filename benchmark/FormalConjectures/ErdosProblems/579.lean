@@ -71,7 +71,6 @@ theorem erdos_579 : answer(sorry) ↔
 
 #well_defined_obligations erdos_579
 attribute [well_defined by
-  all_goals try wd_eventually
   wd_pointwise
   all_goals wd_erdos
   ] erdos_579
@@ -94,7 +93,6 @@ theorem erdos_579.variants.ehss_large_delta (δ : ℝ) (hδ : 1 / 8 < δ) :
 
 #well_defined_obligations erdos_579.variants.ehss_large_delta
 attribute [well_defined by
-  all_goals try wd_eventually
   wd_pointwise
   all_goals wd_erdos
   ] erdos_579.variants.ehss_large_delta

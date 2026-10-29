@@ -55,8 +55,7 @@ def Erdos600Prop (n : ℕ) (e : ℕ) (r : ℕ) : Prop :=
   ∃ uv ∈ G.edgeFinset, r ≤ (G.trianglesContaining uv).card
 
 @[well_defined if [Set.Nonempty (α := ℕ) {e : ℕ | Erdos600.Erdos600Prop n e r},
-    BddBelow (α := ℕ) {e : ℕ | Erdos600.Erdos600Prop n e r}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {e : ℕ | Erdos600.Erdos600Prop n e r}]]
 noncomputable def eFunction (n : ℕ) (r : ℕ) : ℕ := sInf {e : ℕ | Erdos600Prop n e r}
 
 /--

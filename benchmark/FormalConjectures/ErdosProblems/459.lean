@@ -48,8 +48,7 @@ composed entirely of primes dividing `u * v`.)
 @[well_defined if [∀ (v : ℕ), u < v → v ≠ (0 : ℕ),
     ∀ (v : ℕ), u < v → u ≠ (0 : ℕ),
     Set.Nonempty (α := ℕ) {v : ℕ | u < v ∧ v.primeFactors ⊆ u.primeFactors},
-    BddBelow (α := ℕ) {v : ℕ | u < v ∧ v.primeFactors ⊆ u.primeFactors}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {v : ℕ | u < v ∧ v.primeFactors ⊆ u.primeFactors}]]
 noncomputable def f (u : ℕ) : ℕ := sInf {v | u < v ∧ v.primeFactors ⊆ u.primeFactors}
 
 /--
@@ -66,7 +65,6 @@ theorem erdos_459 {u : ℕ} (hu : 2 ≤ u) : u + 2 ≤ f u ∧ f u ≤ u ^ 2 := 
 
 #well_defined_obligations erdos_459
 attribute [well_defined by
-  all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals first
     | omega

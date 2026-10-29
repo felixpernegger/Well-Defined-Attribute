@@ -45,8 +45,7 @@ namespace Erdos890
 /-- `omegaGt k n` counts the number of distinct prime factors of `n` that are strictly
 greater than `k`. -/
 @[well_defined if [n ≠ (0 : ℕ),
-    ∀ (x : ℕ), n ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    ∀ (x : ℕ), n ≠ (0 : ℕ)]]
 def omegaGt (k n : ℕ) : ℕ :=
   (n.primeFactors.filter (· > k)).card
 

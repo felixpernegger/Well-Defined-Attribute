@@ -144,26 +144,22 @@ def overlapSq {d : ℕ} (φ ψ : StateVector d) : ℝ :=
   Complex.normSq (∑ i : Fin d, star (φ i) * ψ i)
 
 /-- A family has constant pairwise squared overlap $c$ if every two distinct members have squared overlap $c$. -/
-@[well_defined if [∀ (i j : Fin N), well_defined% (OpenQuantumProblem23.overlapSq (Φ i) (Φ j))]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (i j : Fin N), well_defined% (OpenQuantumProblem23.overlapSq (Φ i) (Φ j))]]
 def HasConstantOverlapSq {d N : ℕ} (c : ℝ) (Φ : Fin N → StateVector d) : Prop :=
   Pairwise fun i j => overlapSq (Φ i) (Φ j) = c
 
 /-- The squared overlap value of a SIC family in dimension $d$. -/
-@[well_defined if [(↑d : ℝ) + (1 : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+@[well_defined if [(↑d : ℝ) + (1 : ℝ) ≠ (0 : ℝ)]]
 def sicOverlapSq (d : ℕ) : ℝ := (d + 1 : ℝ)⁻¹
 
 /-- A SIC family in dimension $d$ consists of $d^2$ normalized vectors in $\mathbb{C}^d$ with pairwise squared overlap $(d + 1)^{-1}$. -/
 @[well_defined if [(∀ (i : Fin (d ^ (2 : ℕ))), OpenQuantumProblem23.IsNormalized (Φ i)) → well_defined% (OpenQuantumProblem23.sicOverlapSq d),
-    (∀ (i : Fin (d ^ (2 : ℕ))), OpenQuantumProblem23.IsNormalized (Φ i)) → well_defined% (OpenQuantumProblem23.HasConstantOverlapSq (OpenQuantumProblem23.sicOverlapSq d) Φ)]
-  by all_goals try wd_conds]
+    (∀ (i : Fin (d ^ (2 : ℕ))), OpenQuantumProblem23.IsNormalized (Φ i)) → well_defined% (OpenQuantumProblem23.HasConstantOverlapSq (OpenQuantumProblem23.sicOverlapSq d) Φ)]]
 def IsSICFamily (d : ℕ) (Φ : Fin (d ^ 2) → StateVector d) : Prop :=
   (∀ i, IsNormalized (Φ i)) ∧ HasConstantOverlapSq (sicOverlapSq d) Φ
 
 /-- There exists a SIC-POVM in dimension $d$. -/
-@[well_defined if [∀ (Φ : Fin (d ^ (2 : ℕ)) → OpenQuantumProblem23.StateVector d), well_defined% (OpenQuantumProblem23.IsSICFamily d Φ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (Φ : Fin (d ^ (2 : ℕ)) → OpenQuantumProblem23.StateVector d), well_defined% (OpenQuantumProblem23.IsSICFamily d Φ)]]
 def HasSICPOVM (d : ℕ) : Prop :=
   ∃ Φ : Fin (d ^ 2) → StateVector d, IsSICFamily d Φ
 
@@ -246,8 +242,7 @@ def vec3 (z₀ z₁ z₂ : ℂ) : StateVector 3 := mkStateVector ![z₀, z₁, z
     x0 = (2 : Fin (4 : ℕ)) → well_defined% (OpenQuantumProblem23.ω),
     ∀ (x : Fin (4 : ℕ)), x0 = x → well_defined% (OpenQuantumProblem23.tetraA),
     ∀ (x : Fin (4 : ℕ)), x0 = x → well_defined% (OpenQuantumProblem23.tetraB),
-    ∀ (x : Fin (4 : ℕ)), x0 = x → well_defined% (OpenQuantumProblem23.ω)]
-  by all_goals try wd_conds]
+    ∀ (x : Fin (4 : ℕ)), x0 = x → well_defined% (OpenQuantumProblem23.ω)]]
 def qubitSICFamily : Fin 4 → StateVector 2
   | 0 => vec2 1 0
   | 1 => vec2 (tetraA : ℂ) (tetraB : ℂ)
@@ -269,8 +264,7 @@ def qubitSICFamily : Fin 4 → StateVector 2
     x0 = (7 : Fin (9 : ℕ)) → well_defined% (OpenQuantumProblem23.hesseS),
     x0 = (7 : Fin (9 : ℕ)) → well_defined% (OpenQuantumProblem23.ω),
     ∀ (x : Fin (9 : ℕ)), x0 = x → well_defined% (OpenQuantumProblem23.hesseS),
-    ∀ (x : Fin (9 : ℕ)), x0 = x → well_defined% (OpenQuantumProblem23.ω)]
-  by all_goals try wd_conds]
+    ∀ (x : Fin (9 : ℕ)), x0 = x → well_defined% (OpenQuantumProblem23.ω)]]
 def hesseFamily : Fin 9 → StateVector 3
   | 0 => vec3 0 (hesseS : ℂ) (-(hesseS : ℂ))
   | 1 => vec3 0 (hesseS : ℂ) (-((hesseS : ℂ) * ω))
@@ -284,8 +278,7 @@ def hesseFamily : Fin 9 → StateVector 3
 
 /-- The BB84 family of four qubit states. -/
 @[well_defined x0 if [x0 = (2 : Fin (4 : ℕ)) → well_defined% (OpenQuantumProblem23.hesseS),
-    ∀ (x : Fin (4 : ℕ)), x0 = x → well_defined% (OpenQuantumProblem23.hesseS)]
-  by all_goals try wd_conds]
+    ∀ (x : Fin (4 : ℕ)), x0 = x → well_defined% (OpenQuantumProblem23.hesseS)]]
 def bb84Family : Fin 4 → StateVector 2
   | 0 => vec2 1 0
   | 1 => vec2 0 1

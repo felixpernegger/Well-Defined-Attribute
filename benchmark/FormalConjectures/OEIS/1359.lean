@@ -41,8 +41,7 @@ namespace OeisA1359
 
 /-- The $n$-th lesser twin prime, with $a(0) = 0$. -/
 @[well_defined if [n > (0 : ℕ) → (1 : ℕ) ≤ n,
-    n > (0 : ℕ) → (↑(n - (1 : ℕ)) : ℕ∞) < Set.encard (α := ℕ) {p : ℕ | Nat.Prime p ∧ Nat.Prime (p + (2 : ℕ))}]
-  by all_goals try wd_conds]
+    n > (0 : ℕ) → (↑(n - (1 : ℕ)) : ℕ∞) < Set.encard (α := ℕ) {p : ℕ | Nat.Prime p ∧ Nat.Prime (p + (2 : ℕ))}]]
 noncomputable def a (n : ℕ) : ℕ :=
   if n > 0 then
     Nat.nth (fun p => p.Prime ∧ (p + 2).Prime) (n - 1)

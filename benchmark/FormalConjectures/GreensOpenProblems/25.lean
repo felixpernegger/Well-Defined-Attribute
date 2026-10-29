@@ -56,14 +56,12 @@ def Property25 (k N : ℕ) : Prop :=
 
 /-- The best-known lower bound [ESS89]. -/
 @[well_defined if [(0 : ℝ) < (↑N : ℝ),
-    (0 : ℝ) < Real.log (↑N : ℝ)]
-  by all_goals try wd_conds]
+    (0 : ℝ) < Real.log (↑N : ℝ)]]
 noncomputable def bestLower (N : ℕ) : ℝ := Real.log (Real.log N)
 
 /-- The best-known upper bound [ESS89]. -/
 @[well_defined if [(0 : ℝ) < (↑N : ℝ),
-    Real.log (↑N : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    Real.log (↑N : ℝ) ≠ (0 : ℝ)]]
 noncomputable def bestUpper (N : ℕ) : ℝ := (N : ℝ) / Real.log N
 
 /--

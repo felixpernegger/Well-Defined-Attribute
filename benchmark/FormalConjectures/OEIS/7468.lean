@@ -46,7 +46,6 @@ namespace OeisA7468
 -- `n = 0` the sum is empty anyway).
 @[well_defined if [(0 : ℕ) < n]
   by
-  all_goals try wd_conds
   all_goals try first
     | exact (Nat.even_mul_pred_self n).two_dvd
     | (intro x _

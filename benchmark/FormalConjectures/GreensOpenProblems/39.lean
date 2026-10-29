@@ -110,7 +110,7 @@ theorem green_39 : answer(sorry) ↔
   sorry
 
 #well_defined_obligations green_39
-attribute [well_defined by all_goals try wd_eventually] green_39
+attribute [well_defined] green_39
 
 /--
 "I do not know how to answer this even with 100 replaced by 1.01." [Gr24]"

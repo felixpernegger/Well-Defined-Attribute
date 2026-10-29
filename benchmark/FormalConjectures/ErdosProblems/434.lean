@@ -54,8 +54,7 @@ abbrev Nat.IsRepresentableAs (n : ℕ) (A : Set ℕ) :=
 The number of naturals that cannot be written as the sum of
 finitely many elements of the set $A$, with repetition allowed.
 -/
-@[well_defined if [Set.Finite (α := ℕ) {n : ℕ | ¬Erdos434.Nat.IsRepresentableAs n A}]
-  by all_goals try wd_conds]
+@[well_defined if [Set.Finite (α := ℕ) {n : ℕ | ¬Erdos434.Nat.IsRepresentableAs n A}]]
 noncomputable abbrev Nat.NcardUnrepresentable (A : Set ℕ) :=
     { n : ℕ | ¬n.IsRepresentableAs A }.ncard
 

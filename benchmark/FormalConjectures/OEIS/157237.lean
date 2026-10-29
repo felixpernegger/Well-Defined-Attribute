@@ -44,9 +44,7 @@ namespace OeisA157237
 
 /-- Number of representations of $2n - 1$ as $p + 2^x + 11 \cdot 2^y$ with $p \equiv 1 \pmod 6$. -/
 -- `2 n - 1` is guarded by `n ≠ 0`, and `N - (2 ^ x + 11 · 2 ^ y)` by `2 ^ x + 11 · 2 ^ y < N`.
-@[well_defined by
-  wd_split
-  all_goals omega]
+@[well_defined]
 def a (n : ℕ) : ℕ :=
   if n = 0 then 0
   else

@@ -57,8 +57,7 @@ theorem L_eval : L 1 = 1 ∧ L 2 = 2 ∧ L 3 = 6 ∧ L 4 = 12 := by decide
 /--
 $a_n$ is defined by $\sum_{1\leq k\leq n}\frac{1}{k}=\frac{a_n}{L_n}$.
 -/
-@[well_defined if [∀ x ∈ Finset.Icc (1 : ℕ) n, x ∣ Erdos291.L n ∧ x ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.Icc (1 : ℕ) n, x ∣ Erdos291.L n ∧ x ≠ (0 : ℕ)]]
 def a (n : ℕ) : ℕ :=
   ∑ k ∈ Finset.Icc 1 n, L n / k
 

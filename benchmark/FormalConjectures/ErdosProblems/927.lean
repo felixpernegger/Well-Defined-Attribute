@@ -48,8 +48,7 @@ namespace Erdos927
 
 /-- `g n` is the maximum number of different sizes of cliques (maximal complete subgraphs) of a
 graph on `n` vertices. -/
-@[well_defined if [∀ (G : SimpleGraph (Fin n)), G.cliqueSizes.Finite]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (G : SimpleGraph (Fin n)), G.cliqueSizes.Finite]]
 noncomputable def g (n : ℕ) : ℕ := by
   classical
   exact Finset.sup (Finset.univ (α := SimpleGraph (Fin n)))

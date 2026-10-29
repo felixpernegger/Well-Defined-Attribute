@@ -57,8 +57,7 @@ noncomputable def richDistances (A : Finset ℝ²) (k : ℕ) : Finset ℝ :=
 determine, each of which occurs for more than `n` many pairs of points of the set. -/
 @[well_defined if [∀ (x : ℕ) (A : Finset (ℝ^(2 : ℕ))), A.card = n → well_defined% (Erdos756.richDistances A (n + (1 : ℕ))),
     Set.Nonempty (α := ℕ) {x : ℕ | ∃ (A : Finset (ℝ^(2 : ℕ))) (_ : A.card = n), (Erdos756.richDistances A (n + (1 : ℕ))).card = x},
-    BddAbove (α := ℕ) {x : ℕ | ∃ (A : Finset (ℝ^(2 : ℕ))) (_ : A.card = n), (Erdos756.richDistances A (n + (1 : ℕ))).card = x}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {x : ℕ | ∃ (A : Finset (ℝ^(2 : ℕ))) (_ : A.card = n), (Erdos756.richDistances A (n + (1 : ℕ))).card = x}]]
 noncomputable def maxRichDistances (n : ℕ) : ℕ :=
   sSup {(richDistances A (n + 1)).card | (A : Finset ℝ²) (_ : A.card = n)}
 

@@ -42,8 +42,7 @@ $$a(n) = \sum_{k=0}^n \binom{n}{k}^2 \binom{n-k}{k}^2 (-16)^k.$$
 namespace OeisA179537
 
 /-- The sequence $a(n) = \sum_{k=0}^n \binom{n}{k}^2 \binom{n-k}{k}^2 (-16)^k$. -/
-@[well_defined if [∀ x ∈ Finset.range (n + (1 : ℕ)), x ≤ n]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.range (n + (1 : ℕ)), x ≤ n]]
 def a (n : ℕ) : ℤ :=
   ∑ k ∈ Finset.range (n + 1), (n.choose k : ℤ) ^ 2 * ((n - k).choose k : ℤ) ^ 2 * (-16 : ℤ) ^ k
 

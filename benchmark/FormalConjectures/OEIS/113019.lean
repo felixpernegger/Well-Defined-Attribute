@@ -45,8 +45,7 @@ a n is the (Number of digits of n) raised to the power of (the digital root of n
 with appropriate adjustments for $n=0$.
 -/
 @[well_defined if [¬n = (0 : ℕ) → (1 : ℕ) ≤ n,
-    ¬n = (0 : ℕ) → (0 : ℕ) < (9 : ℕ)]
-  by all_goals try wd_conds]
+    ¬n = (0 : ℕ) → (0 : ℕ) < (9 : ℕ)]]
 def a (n : ℕ) : ℕ :=
   -- The base: number of digits of n (adjusting n=0 to have 1 digit, like n=1).
   let numDigits : ℕ := (Nat.digits 10 (max 1 n)).length

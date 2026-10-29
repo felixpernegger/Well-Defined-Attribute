@@ -56,8 +56,7 @@ TODO: it would probably be clearer to rename the `SimpleGraph.path` invariant to
 something like `pathBound` / `floorAvgDist` to avoid this naming collision. -/
 -- port: some conditions below did not re-elaborate in the old design; check them.
 @[well_defined if [Set.Nonempty (α := ℕ) {n : ℕ | ∃ (s : Finset α), s.card = n ∧ (SimpleGraph.induce (↑s : Set α) G).IsTree ∧ ∀ (v : (↑(↑s : Set α) : Type u_1)), (SimpleGraph.induce (↑s : Set α) G).degree v ≤ (2 : ℕ)},
-    BddAbove (α := ℕ) {n : ℕ | ∃ (s : Finset α), s.card = n ∧ (SimpleGraph.induce (↑s : Set α) G).IsTree ∧ ∀ (v : (↑(↑s : Set α) : Type u_1)), (SimpleGraph.induce (↑s : Set α) G).degree v ≤ (2 : ℕ)}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {n : ℕ | ∃ (s : Finset α), s.card = n ∧ (SimpleGraph.induce (↑s : Set α) G).IsTree ∧ ∀ (v : (↑(↑s : Set α) : Type u_1)), (SimpleGraph.induce (↑s : Set α) G).degree v ≤ (2 : ℕ)}]]
 noncomputable def largestInducedPathSize (G : SimpleGraph α) [DecidableRel G.Adj] : ℕ :=
   sSup { n | ∃ s : Finset α,
               s.card = n ∧

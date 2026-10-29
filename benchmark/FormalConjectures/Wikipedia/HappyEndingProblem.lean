@@ -55,8 +55,7 @@ def cardSet (n : ℕ) := { N | ∀ (pts : Finset ℝ²), pts.card = N → NonTri
 
 /-- The function $f(n)$ specified in `erdos_107`. -/
 @[well_defined if [(Erdos107.cardSet n).Nonempty,
-    BddBelow (Erdos107.cardSet n)]
-  by all_goals try wd_conds]
+    BddBelow (Erdos107.cardSet n)]]
 noncomputable def f (n : ℕ) : ℕ :=
   sInf (cardSet n)
 

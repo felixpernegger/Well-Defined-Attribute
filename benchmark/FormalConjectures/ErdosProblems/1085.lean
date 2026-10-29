@@ -48,8 +48,7 @@ variable {d : ℕ}
 @[well_defined if [∀ (s : Finset (ℝ^d)), Nonempty (s.card = n),
     ∀ (s : Finset (ℝ^d)), BddAbove (α := ℕ) (Set.range fun (x : s.card = n) ↦ unitDistNum s),
     Nonempty (Finset (ℝ^d)),
-    BddAbove (α := ℕ) (Set.range fun (s : Finset (ℝ^d)) ↦ ⨆ (_ : s.card = n), unitDistNum s)]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) (Set.range fun (s : Finset (ℝ^d)) ↦ ⨆ (_ : s.card = n), unitDistNum s)]]
 noncomputable def f (d n : ℕ) : ℕ := ⨆ (s : Finset (ℝ^ d)) (_ : s.card = n), unitDistNum s
 
 -- TODO: Add erdos_1085.

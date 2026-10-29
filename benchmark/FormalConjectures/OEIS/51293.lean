@@ -62,8 +62,7 @@ def a (n : ℕ) : ℕ :=
       S.Nonempty ∧ S.card ∣ S.sum id
   )
 
-@[well_defined if [well_defined% (OeisA51293.a n)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (OeisA51293.a n)]]
 def aReal (n : ℕ) : ℝ := a n
 
 

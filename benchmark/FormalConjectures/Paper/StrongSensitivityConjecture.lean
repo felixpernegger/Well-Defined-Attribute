@@ -80,8 +80,7 @@ def sensitivityAt (f : (Fin n → Bool) → Bool) (x : Fin n → Bool) : ℕ :=
 
 /-- Global sensitivity s(f),
 maximum sensitivity of `f` over all inputs. -/
-@[well_defined if [∀ (x : Fin n → Bool), well_defined% (StrongSensitivityConjecture.sensitivityAt f x)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (x : Fin n → Bool), well_defined% (StrongSensitivityConjecture.sensitivityAt f x)]]
 def sensitivity (f : (Fin n → Bool) → Bool) : ℕ :=
   univ.sup (sensitivityAt f)
 
@@ -103,8 +102,7 @@ noncomputable def blockSensitivityAt (f : (Fin n → Bool) → Bool) (x : Fin n 
 
 /-- Global block sensitivity of `f`,
 maximum block sensitivity of `f` over all inputs. -/
-@[well_defined if [∀ (x : Fin n → Bool), well_defined% (StrongSensitivityConjecture.blockSensitivityAt f x)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (x : Fin n → Bool), well_defined% (StrongSensitivityConjecture.blockSensitivityAt f x)]]
 noncomputable def blockSensitivity (f : (Fin n → Bool) → Bool) : ℕ :=
   univ.sup (blockSensitivityAt f)
 

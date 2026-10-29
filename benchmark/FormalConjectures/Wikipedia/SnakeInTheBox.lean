@@ -61,16 +61,14 @@ def IsSnakeInGraphOfLength {V : Type u} [DecidableEq V] (G : SimpleGraph V) (G' 
 The length of the longest induced path (or 'snake') in a graph `G`.
 -/
 @[well_defined if [Set.Nonempty (α := ℕ) {k : ℕ | ∃ (S : G.Subgraph), SnakeInBox.IsSnakeInGraphOfLength G S k},
-    BddAbove (α := ℕ) {k : ℕ | ∃ (S : G.Subgraph), SnakeInBox.IsSnakeInGraphOfLength G S k}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {k : ℕ | ∃ (S : G.Subgraph), SnakeInBox.IsSnakeInGraphOfLength G S k}]]
 noncomputable def LongestSnakeInGraph {V : Type u} [DecidableEq V] (G : SimpleGraph V) : ℕ :=
   sSup {k | ∃ (S : Subgraph G), IsSnakeInGraphOfLength G S k}
 
 /--
 The length of the longest snake for the `Hypercube n` graph.
 -/
-@[well_defined if [well_defined% (SnakeInBox.LongestSnakeInGraph (SnakeInBox.Hypercube n))]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (SnakeInBox.LongestSnakeInGraph (SnakeInBox.Hypercube n))]]
 noncomputable def LongestSnakeInTheBox (n : ℕ) : ℕ := LongestSnakeInGraph <| Hypercube n
 
 /--

@@ -49,8 +49,7 @@ contains a dissociated set of size $\gg \lvert B\rvert$.
 
 In other words, there is a (global) $c > 0$ such that every finite $B \subset A$
 contains a dissociated set of size $\geq c|B|$. -/
-@[well_defined if [∀ c > (0 : ℝ), ∀ (B : Finset ℕ), (↑B : Set ℕ) ⊆ A → ∀ S ⊆ B, (↑(#S) : ℝ) ≥ c * (↑(#B) : ℝ) → well_defined% ((↑S : Set ℕ).IsDissociated)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ c > (0 : ℝ), ∀ (B : Finset ℕ), (↑B : Set ℕ) ⊆ A → ∀ S ⊆ B, (↑(#S) : ℝ) ≥ c * (↑(#B) : ℝ) → well_defined% ((↑S : Set ℕ).IsDissociated)]]
 def Set.IsProportionatelyDissociated (A : Set ℕ) : Prop :=
   ∃ c > (0 : ℝ), ∀ (B : Finset ℕ), (B : Set ℕ) ⊆ A →
     ∃ S ⊆ B, #S ≥ c * #B ∧ (S : Set ℕ).IsDissociated

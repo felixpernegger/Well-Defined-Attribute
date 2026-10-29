@@ -48,8 +48,7 @@ namespace Arxiv.«2607.03582»
 
 /-- The support function $h_K(u) = \sup_{x \in K} \langle x, u\rangle$. -/
 @[well_defined if [Nonempty (↑K : Type),
-    BddAbove (α := ℝ) (Set.range fun (x : (↑K : Type)) ↦ inner ℝ (↑x : ℝ^(2 : ℕ)) u)]
-  by all_goals try wd_conds]
+    BddAbove (α := ℝ) (Set.range fun (x : (↑K : Type)) ↦ inner ℝ (↑x : ℝ^(2 : ℕ)) u)]]
 noncomputable def supportFunction (K : Set ℝ²) (u : ℝ²) : ℝ := ⨆ x : K, inner ℝ (x : ℝ²) u
 
 /-- The Firey $L_p$-sum $K \oplus_p L$, equation (4) of the source: the body whose support
@@ -84,8 +83,7 @@ def HasCentreOfSymmetry (K : Set ℝ²) : Prop := ∃ c : ℝ², ∀ x, x ∈ K 
 @[well_defined if [q ≠ (0 : ℝ),
     ∀ (n : ℕ), (1 : ℝ) + (1 : ℝ) / q ≠ -(↑n : ℝ),
     ∀ (n : ℕ), (1 : ℝ) + (2 : ℝ) / q ≠ -(↑n : ℝ),
-    Gamma ((1 : ℝ) + (2 : ℝ) / q) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    Gamma ((1 : ℝ) + (2 : ℝ) / q) ≠ (0 : ℝ)]]
 noncomputable def rsConstant (q : ℝ) : ℝ :=
   2 * Real.Gamma (1 + 1 / q) ^ 2 / Real.Gamma (1 + 2 / q) + 2
 

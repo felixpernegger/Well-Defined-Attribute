@@ -223,8 +223,7 @@ def x (α : ℝ) : ℝ :=
     α ≤ Real.pi / (2 : ℝ) - φ → well_defined% (y α),
     α ≤ Real.pi / (2 : ℝ) - φ → well_defined% (x (0 : ℝ)),
     α ≤ Real.pi / (2 : ℝ) - φ → well_defined% (x α),
-    ¬α ≤ Real.pi / (2 : ℝ) - φ → well_defined% (x (0 : ℝ))]
-  by all_goals try wd_conds]
+    ¬α ≤ Real.pi / (2 : ℝ) - φ → well_defined% (x (0 : ℝ))]]
 def p (α : ℝ) : ℝ² :=
   !₂[if α ≤ φ
       then α.cos - 1

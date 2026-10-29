@@ -47,8 +47,7 @@ A helper predicate: $b^n$ is a power with base $>1$ whose decimal representation
 does not contain the digit 0.
 We assume $n$ is the exponent, $n \ge 1$.
 -/
-@[well_defined if [b > (1 : ℕ) → (2 : ℕ) ≤ (10 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [b > (1 : ℕ) → (2 : ℕ) ≤ (10 : ℕ)]]
 def IsValidZerolessPower (n b : ℕ) : Prop :=
   b > 1 ∧ 0 ∉ digits 10 (b ^ n)
 
@@ -62,8 +61,7 @@ If no such base exists, `sInf` of an empty set of naturals returns 0, so `a n = 
 -/
 @[well_defined if [∀ (b : ℕ), well_defined% (OeisA103662.IsValidZerolessPower n b),
     Set.Nonempty (α := ℕ) {b : ℕ | OeisA103662.IsValidZerolessPower n b},
-    BddBelow (α := ℕ) {b : ℕ | OeisA103662.IsValidZerolessPower n b}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {b : ℕ | OeisA103662.IsValidZerolessPower n b}]]
 noncomputable def a (n : ℕ) : ℕ :=
   let smallestBase := sInf { b | IsValidZerolessPower n b }
   smallestBase ^ n

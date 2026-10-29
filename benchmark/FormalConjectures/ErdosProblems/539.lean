@@ -59,8 +59,7 @@ namespace Erdos539
 
 /-- We say that $m$ is a cofactor lower bound for a given $n$ if, for every set $A$ of $n$
 non-negative integers, there are at least $m$ cofactors $a / (a, b)$, where $a, b\in A$.-/
-@[well_defined if [∀ (A : Finset ℕ), #A = n → ∀ x ∈ A ×ˢ A, (∀ (a b : ℕ), x = (a, b) → a.gcd b ∣ a) ∧ ∀ (a b : ℕ), x = (a, b) → a.gcd b ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (A : Finset ℕ), #A = n → ∀ x ∈ A ×ˢ A, (∀ (a b : ℕ), x = (a, b) → a.gcd b ∣ a) ∧ ∀ (a b : ℕ), x = (a, b) → a.gcd b ≠ (0 : ℕ)]]
 def IsCofactorLowerBound (n m : ℕ) : Prop := ∀ A : Finset ℕ, #A = n →
   m ≤ #((A ×ˢ A).image fun (a, b) ↦ a / a.gcd b)
 

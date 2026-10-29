@@ -42,8 +42,7 @@ namespace Erdos296
 open Filter
 
 /-- The reciprocal sum of a finite set of natural numbers, as a rational number. -/
-@[well_defined if [∀ x ∈ A, (↑x : ℚ) ≠ (0 : ℚ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ A, (↑x : ℚ) ≠ (0 : ℚ)]]
 def recipSum (A : Finset ℕ) : ℚ :=
   ∑ n ∈ A, (1 : ℚ) / n
 

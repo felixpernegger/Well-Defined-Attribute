@@ -49,8 +49,7 @@ open scoped BigOperators
 /-  ## Definitions -/
 
 /-- The $n$-th tetrahedral number: $T_n = \frac{n(n+1)(n+2)}{6}$. -/
-@[well_defined if [(6 : ℕ) ∣ n * (n + (1 : ℕ)) * (n + (2 : ℕ))]
-  by all_goals try wd_conds]
+@[well_defined if [(6 : ℕ) ∣ n * (n + (1 : ℕ)) * (n + (2 : ℕ))]]
 def tetrahedral (n : ℕ) : ℕ :=
   n * (n + 1) * (n + 2) / 6
 

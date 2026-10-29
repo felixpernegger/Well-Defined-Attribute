@@ -54,18 +54,15 @@ end Definitions
 section MainTheorem
 
 @[well_defined if [p ≤ (1 : NNReal),
-    (1 : NNReal) - p ≤ p]
-  by all_goals try wd_conds]
+    (1 : NNReal) - p ≤ p]]
 def condorcet_extra (p : NNReal) (n : ℕ) : NNReal :=
   ((2 * n + 1).choose n : ℕ) * (p * (1 - p))^(n+1) * (p - (1 - p))
 
-@[well_defined if [p ≤ (1 : NNReal)]
-  by all_goals try wd_conds]
+@[well_defined if [p ≤ (1 : NNReal)]]
 def B_term (p : NNReal) (n : ℕ) : NNReal :=
   ((2 * n + 1).choose n : ℕ) * p^n * (1 - p)^(n + 1)
 
-@[well_defined if [p ≤ (1 : NNReal)]
-  by all_goals try wd_conds]
+@[well_defined if [p ≤ (1 : NNReal)]]
 def B_term_succ (p : NNReal) (n : ℕ) : NNReal :=
   ((2 * n + 1).choose n : ℕ) * p^(n + 1) * (1 - p)^n
 

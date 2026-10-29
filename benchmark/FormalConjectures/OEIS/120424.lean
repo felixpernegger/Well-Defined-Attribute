@@ -42,8 +42,7 @@ namespace OeisA120424
 
 /-- Halve even numbers, leave odd numbers unchanged. -/
 @[well_defined if [x % (2 : ℕ) = (0 : ℕ) → (2 : ℕ) ∣ x,
-    x % (2 : ℕ) = (0 : ℕ) → (2 : ℕ) ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    x % (2 : ℕ) = (0 : ℕ) → (2 : ℕ) ≠ (0 : ℕ)]]
 def f (x : ℕ) : ℕ := if x % 2 = 0 then x / 2 else x
 
 /-- Half-Fibonacci sequence starting with $1, 3$. -/

@@ -53,8 +53,7 @@ namespace Erdos202
 associated residues $a_i\pmod{n_i}$ whose congruence classes are disjoint.
 -/
 @[well_defined if [Set.Nonempty (α := ℕ) {r : ℕ | ∃ (n : Fin r → ℕ) (a : Fin r → ℤ), StrictMono n ∧ (∀ (i : Fin r), (0 : ℕ) < n i ∧ n i ≤ N) ∧ ∀ (m : ℤ) (i j : Fin r), m ≡ a i [ZMOD (↑(n i) : ℤ)] → m ≡ a j [ZMOD (↑(n j) : ℤ)] → i = j},
-    BddAbove (α := ℕ) {r : ℕ | ∃ (n : Fin r → ℕ) (a : Fin r → ℤ), StrictMono n ∧ (∀ (i : Fin r), (0 : ℕ) < n i ∧ n i ≤ N) ∧ ∀ (m : ℤ) (i j : Fin r), m ≡ a i [ZMOD (↑(n i) : ℤ)] → m ≡ a j [ZMOD (↑(n j) : ℤ)] → i = j}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {r : ℕ | ∃ (n : Fin r → ℕ) (a : Fin r → ℤ), StrictMono n ∧ (∀ (i : Fin r), (0 : ℕ) < n i ∧ n i ≤ N) ∧ ∀ (m : ℤ) (i j : Fin r), m ≡ a i [ZMOD (↑(n i) : ℤ)] → m ≡ a j [ZMOD (↑(n j) : ℤ)] → i = j}]]
 noncomputable def f (N : ℕ) : ℕ :=
   sSup {r : ℕ | ∃ n : Fin r → ℕ, ∃ a : Fin r → ℤ,
     StrictMono n ∧ (∀ i, 0 < n i ∧ n i ≤ N) ∧

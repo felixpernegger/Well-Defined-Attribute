@@ -55,7 +55,6 @@ FormalConjectures/ErdosProblems/263.lean for another possible definition.
     ∀ (b : ℕ → ℤ), BddAbove (Set.range b) → BddBelow (Set.range b) → ((0 : ℤ) ∉ Set.range fun (n : ℕ) ↦ (↑(a n) : ℤ) + b n) → (0 : ℤ) ∉ Set.range b → Summable (α := ℝ) fun (n : ℕ) ↦ (1 : ℝ) / HAdd.hAdd (α := ℝ) (↑(↑(a n) : ℤ) : ℝ) (↑(b n) : ℝ)]
   by
     all_goals try wd_eventually
-    wd_pointwise
     all_goals try wd_conds]
 def IsIrrationalitySequence (a : ℕ → ℕ) : Prop := ∀ b : ℕ → ℤ,
   BddAbove (Set.range b) → BddBelow (Set.range b) →

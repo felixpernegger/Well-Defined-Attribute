@@ -39,8 +39,7 @@ namespace Erdos972
 /--
 The set of primes `p` such that `Nat.floor (α * p)` is also prime.
 -/
-@[well_defined if [∀ (p : ℕ), Nat.Prime p → (0 : ℝ) ≤ α * (↑p : ℝ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (p : ℕ), Nat.Prime p → (0 : ℝ) ≤ α * (↑p : ℝ)]]
 def primeSet (α : ℝ) : Set ℕ :=
   {p : ℕ | Nat.Prime p ∧ Nat.Prime ⌊ (α * p) ⌋₊}
 

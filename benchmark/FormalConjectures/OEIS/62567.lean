@@ -55,8 +55,7 @@ First multiple of $n$ whose reverse is also divisible by $n$,
 or 0 if no such multiple exists.
 -/
 @[well_defined if [¬n = (0 : ℕ) → ∀ k > (0 : ℕ), well_defined% (OeisA62567.reverseNat (k * n)),
-    ¬n = (0 : ℕ) → (∃ (k : ℕ), (fun (k : ℕ) ↦ k > (0 : ℕ) ∧ n ∣ OeisA62567.reverseNat (k * n)) k) → ∀ k > (0 : ℕ), well_defined% (OeisA62567.reverseNat (k * n))]
-  by all_goals try wd_conds]
+    ¬n = (0 : ℕ) → (∃ (k : ℕ), (fun (k : ℕ) ↦ k > (0 : ℕ) ∧ n ∣ OeisA62567.reverseNat (k * n)) k) → ∀ k > (0 : ℕ), well_defined% (OeisA62567.reverseNat (k * n))]]
 noncomputable def a (n : ℕ) : ℕ :=
   if n = 0 then 0
   else

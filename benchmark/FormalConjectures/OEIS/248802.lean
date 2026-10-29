@@ -44,8 +44,7 @@ namespace OeisA248802
 /--
 Smallest prime factor of $2^{2^n+2} + 3$.
 -/
-@[well_defined if [(2 : ℕ) ^ ((2 : ℕ) ^ n + (2 : ℕ)) + (3 : ℕ) ≠ (1 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [(2 : ℕ) ^ ((2 : ℕ) ^ n + (2 : ℕ)) + (3 : ℕ) ≠ (1 : ℕ)]]
 def a (n : ℕ) : ℕ := (2 ^ (2 ^ n + 2) + 3).minFac
 
 /-- An index k is covered by Conjecture 1 if k = 10m + 2 for some m >= 0, predicting a(k)=67. -/
@@ -54,14 +53,12 @@ def CoveredByC1 (k : ℕ) : Prop := ∃ m : ℕ, k = 10 * m + 2
 
 /-- An index k is covered by Conjecture 2 if k = 36m + 16 for some m >= 0,
 and m is not 1 mod 5, predicting a(k)=271. -/
-@[well_defined if [∀ (m : ℕ), k = (36 : ℕ) * m + (16 : ℕ) → (0 : ℕ) < (5 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (m : ℕ), k = (36 : ℕ) * m + (16 : ℕ) → (0 : ℕ) < (5 : ℕ)]]
 def CoveredByC2 (k : ℕ) : Prop := ∃ m : ℕ, k = 36 * m + 16 ∧ m % 5 ≠ 1
 
 /-- An index k is covered by Conjecture 3 if k = 84m + 22 for some m >= 0,
 and m is not 0 mod 5, predicting a(k)=523. -/
-@[well_defined if [∀ (m : ℕ), k = (84 : ℕ) * m + (22 : ℕ) → (0 : ℕ) < (5 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (m : ℕ), k = (84 : ℕ) * m + (22 : ℕ) → (0 : ℕ) < (5 : ℕ)]]
 def CoveredByC3 (k : ℕ) : Prop := ∃ m : ℕ, k = 84 * m + 22 ∧ m % 5 ≠ 0
 
 

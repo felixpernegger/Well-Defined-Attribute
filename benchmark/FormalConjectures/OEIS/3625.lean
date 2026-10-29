@@ -42,8 +42,7 @@ namespace OeisA3625
 /-- A prime $p$ is in A003625 if $p \equiv 3, 5, \text{ or } 6 \pmod 7$. -/
 @[well_defined if [Nat.Prime p → (0 : ℕ) < (7 : ℕ),
     Nat.Prime p → ¬p % (7 : ℕ) = (3 : ℕ) → (0 : ℕ) < (7 : ℕ),
-    Nat.Prime p → ¬p % (7 : ℕ) = (3 : ℕ) → ¬p % (7 : ℕ) = (5 : ℕ) → (0 : ℕ) < (7 : ℕ)]
-  by all_goals try wd_conds]
+    Nat.Prime p → ¬p % (7 : ℕ) = (3 : ℕ) → ¬p % (7 : ℕ) = (5 : ℕ) → (0 : ℕ) < (7 : ℕ)]]
 def A (p : ℕ) : Prop :=
   p.Prime ∧ (p % 7 = 3 ∨ p % 7 = 5 ∨ p % 7 = 6)
 

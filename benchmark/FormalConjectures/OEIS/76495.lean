@@ -46,8 +46,7 @@ open ArithmeticFunction
 open Classical in
 /-- Smallest positive integer $x$ such that $\sigma_1(x) \bmod x = n$, or $0$ if no such $x$ exists. -/
 @[well_defined if [(∃ (x : ℕ), (0 : ℕ) < x ∧ HMod.hMod (α := ℕ) ((ArithmeticFunction.sigma (1 : ℕ) : ℕ → ℕ) x : ℕ) x = n) → ∀ (n : ℕ), (0 : ℕ) < n → n ≠ (0 : ℕ),
-    (∃ (x : ℕ), (0 : ℕ) < x ∧ HMod.hMod (α := ℕ) ((ArithmeticFunction.sigma (1 : ℕ) : ℕ → ℕ) x : ℕ) x = n) → ∀ (n : ℕ), (0 : ℕ) < n → (0 : ℕ) < n]
-  by all_goals try wd_conds]
+    (∃ (x : ℕ), (0 : ℕ) < x ∧ HMod.hMod (α := ℕ) ((ArithmeticFunction.sigma (1 : ℕ) : ℕ → ℕ) x : ℕ) x = n) → ∀ (n : ℕ), (0 : ℕ) < n → (0 : ℕ) < n]]
 noncomputable def a (n : ℕ) : ℕ :=
   if h : ∃ x, 0 < x ∧ (sigma 1 x : ℕ) % x = n then
     Nat.find h

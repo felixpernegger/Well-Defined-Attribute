@@ -47,8 +47,7 @@ namespace Erdos419
 /-- The ratio $\sigma_0((n+1)!)/\sigma_0(n!)$, where $\sigma_0$ is the divisor-counting function. -/
 @[well_defined if [(n + (1 : ℕ)).factorial ≠ (0 : ℕ),
     n.factorial ≠ (0 : ℕ),
-    (↑((σ (0 : ℕ) : ℕ → ℕ) n.factorial) : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    (↑((σ (0 : ℕ) : ℕ → ℕ) n.factorial) : ℝ) ≠ (0 : ℝ)]]
 noncomputable def factorialDivisorRatio (n : ℕ) : ℝ :=
   (σ 0 (n + 1).factorial : ℝ) / (σ 0 n.factorial : ℝ)
 

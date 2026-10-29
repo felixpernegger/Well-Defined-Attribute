@@ -44,8 +44,7 @@ namespace Erdos377
 The sum of the inverses of all primes smaller than $n$, which don't divide the central
 binom coefficient.
 -/
-@[well_defined if [∀ x ∈ {p ∈ Finset.Icc (1 : ℕ) n | Nat.Prime p}, ¬x ∣ n.centralBinom → (↑x : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ {p ∈ Finset.Icc (1 : ℕ) n | Nat.Prime p}, ¬x ∣ n.centralBinom → (↑x : ℝ) ≠ (0 : ℝ)]]
 noncomputable abbrev sumInvPrimesNotDvdCentralBinom (n : ℕ) : ℝ :=
   ∑ p ∈ Finset.Icc 1 n with p.Prime, if p ∣ n.centralBinom then 0 else (1 : ℝ) / p
 

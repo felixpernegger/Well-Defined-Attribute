@@ -56,8 +56,7 @@ noncomputable def sumMultiset (A : Finset ℂ) (k : ℕ) : Multiset ℂ :=
   (A.powersetCard k).val.map fun s => s.sum id
 
 @[well_defined if [∀ (A B : Finset ℂ), A.card = card → B.card = card → well_defined% (Erdos494.sumMultiset A k),
-    ∀ (A B : Finset ℂ), A.card = card → B.card = card → well_defined% (Erdos494.sumMultiset B k)]
-  by all_goals try wd_conds]
+    ∀ (A B : Finset ℂ), A.card = card → B.card = card → well_defined% (Erdos494.sumMultiset B k)]]
 def Erdos494Unique (k : ℕ) (card : ℕ) :=
   ∀ A B : Finset ℂ, A.card = card → B.card = card → sumMultiset A k = sumMultiset B k → A = B
 

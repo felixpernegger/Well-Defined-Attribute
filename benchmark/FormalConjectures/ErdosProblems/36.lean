@@ -159,8 +159,7 @@ private lemma M_eq_image (n : ℕ) :
 
 /-- A computable stand-in for `MaxOverlap`. `Overlap` is already computable; the only obstacle
 is the `iSup`, and `maxOverlap_eq_sup` says it agrees with this `Finset.sup`. -/
-@[well_defined if [∀ (k : ℤ), well_defined% (Erdos36.Overlap A B k)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (k : ℤ), well_defined% (Erdos36.Overlap A B k)]]
 private def maxOverlapC (A B : Finset ℤ) : ℕ :=
   ((A ×ˢ B).image fun p => p.1 - p.2).sup (Overlap A B)
 
@@ -281,8 +280,7 @@ The quotient of the minimum maximum overlap $M(N)$ by $N$. The central question 
 minimum overlap problem is to determine the asymptotic behavior of this quotient as $N \to \infty$.
 -/
 @[well_defined if [well_defined% (Erdos36.M N),
-    (↑N : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    (↑N : ℝ) ≠ (0 : ℝ)]]
 noncomputable def MinOverlapQuotient (N : ℕ) := (M N : ℝ) / N
 
 /--

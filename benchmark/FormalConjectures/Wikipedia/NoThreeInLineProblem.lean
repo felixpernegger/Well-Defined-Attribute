@@ -50,8 +50,7 @@ structure AllowedSet (k : ℕ) (N : ℕ) (s : Finset (ℕ × ℕ)) : Prop where
 
 /-- The maximal size of an allowed set -/
 @[well_defined if [Set.Nonempty (α := ℕ) {r : ℕ | ∃ (s : Finset (ℕ × ℕ)), r = s.card ∧ Green72.AllowedSet k N s},
-    BddAbove (α := ℕ) {r : ℕ | ∃ (s : Finset (ℕ × ℕ)), r = s.card ∧ Green72.AllowedSet k N s}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {r : ℕ | ∃ (s : Finset (ℕ × ℕ)), r = s.card ∧ Green72.AllowedSet k N s}]]
 noncomputable def AllowedSetSize (k : ℕ) (N : ℕ) : ℕ :=
   sSup {r | ∃ s, r = s.card ∧ AllowedSet k N s}
 
@@ -82,8 +81,7 @@ theorem allowedSetSize_le {k : ℕ} {N : ℕ} :
 
 /-- The proposition that the allowed-set size for $k$ and $N$ is $(k - 1) * N$. -/
 @[well_defined if [well_defined% (Green72.AllowedSetSize k N),
-    (1 : ℕ) ≤ k]
-  by all_goals try wd_conds]
+    (1 : ℕ) ≤ k]]
 def NoKInLineFor (k : ℕ) (N : ℕ) : Prop :=
   AllowedSetSize k N = (k - 1) * N
 

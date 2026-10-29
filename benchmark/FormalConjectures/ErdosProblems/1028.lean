@@ -47,8 +47,7 @@ namespace Erdos1028
 
 /-- The imbalance of a finite set `X` under a colouring `f`, that is,
 $\left\lvert \sum_{x<y\in X} f(x,y)\right\rvert$. -/
-@[well_defined if [∀ x ∈ X, (∀ x ∈ X, True) ∧ (∀ (x x : ℕ), x ∈ X → True) ∧ ∀ x_1 ∈ {y ∈ X | x < y}, True]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ X, (∀ x ∈ X, True) ∧ (∀ (x x : ℕ), x ∈ X → True) ∧ ∀ x_1 ∈ {y ∈ X | x < y}, True]]
 def imbalance (f : ℕ → ℕ → ℤ) (X : Finset ℕ) : ℤ :=
   |∑ x ∈ X, ∑ y ∈ X.filter (fun y => x < y), f x y|
 
@@ -56,8 +55,7 @@ def imbalance (f : ℕ → ℕ → ℤ) (X : Finset ℕ) : ℤ :=
 `{-1, 1}`, of the largest imbalance of a subset `X ⊆ {1, …, n}`. -/
 @[well_defined if [∀ (m : ℕ) (f : ℕ → ℕ → ℤ), (∀ (x y : ℕ), f x y = (1 : ℤ) ∨ f x y = (-1 : ℤ)) → ∀ X ⊆ Finset.Icc (1 : ℕ) n, well_defined% (Erdos1028.imbalance f X),
     Set.Nonempty (α := ℕ) {m : ℕ | ∃ (f : ℕ → ℕ → ℤ), (∀ (x y : ℕ), f x y = (1 : ℤ) ∨ f x y = (-1 : ℤ)) ∧ ∀ X ⊆ Finset.Icc (1 : ℕ) n, Erdos1028.imbalance f X ≤ (↑m : ℤ)},
-    BddBelow (α := ℕ) {m : ℕ | ∃ (f : ℕ → ℕ → ℤ), (∀ (x y : ℕ), f x y = (1 : ℤ) ∨ f x y = (-1 : ℤ)) ∧ ∀ X ⊆ Finset.Icc (1 : ℕ) n, Erdos1028.imbalance f X ≤ (↑m : ℤ)}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {m : ℕ | ∃ (f : ℕ → ℕ → ℤ), (∀ (x y : ℕ), f x y = (1 : ℤ) ∨ f x y = (-1 : ℤ)) ∧ ∀ X ⊆ Finset.Icc (1 : ℕ) n, Erdos1028.imbalance f X ≤ (↑m : ℤ)}]]
 noncomputable def H (n : ℕ) : ℕ :=
   sInf {m | ∃ f : ℕ → ℕ → ℤ, (∀ x y, f x y = 1 ∨ f x y = -1) ∧
     ∀ X ⊆ Finset.Icc 1 n, imbalance f X ≤ (m : ℤ)}

@@ -41,8 +41,7 @@ open EuclideanGeometry Filter Asymptotics
 /--
 The set of lines in $\mathbb{R}^2$ containing exactly $k$ points from a given set $S$.
 -/
-@[well_defined if [∀ (L : AffineSubspace ℝ (EuclideanSpace ℝ (Fin (2 : ℕ)))), Membership.mem (γ := Set (AffineSubspace ℝ (EuclideanSpace ℝ (Fin (2 : ℕ))))) {x : AffineSubspace ℝ (EuclideanSpace ℝ (Fin (2 : ℕ))) | ∃ p ∈ S, ∃ q ∈ S, ∃ (_ : p ≠ q), line[ℝ, p, q] = x} L → ((↑L : Set (EuclideanSpace ℝ (Fin (2 : ℕ)))) ∩ S).Finite]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (L : AffineSubspace ℝ (EuclideanSpace ℝ (Fin (2 : ℕ)))), Membership.mem (γ := Set (AffineSubspace ℝ (EuclideanSpace ℝ (Fin (2 : ℕ))))) {x : AffineSubspace ℝ (EuclideanSpace ℝ (Fin (2 : ℕ))) | ∃ p ∈ S, ∃ q ∈ S, ∃ (_ : p ≠ q), line[ℝ, p, q] = x} L → ((↑L : Set (EuclideanSpace ℝ (Fin (2 : ℕ)))) ∩ S).Finite]]
 noncomputable def linesWithPointsFor (k : ℕ) (S : Set ℝ²) : Set (AffineSubspace ℝ ℝ²) :=
   let determined_lines := { affineSpan ℝ {p, q} | (p ∈ S) (q ∈ S) (_ : p ≠ q) }
   { L ∈ determined_lines | (↑L ∩ S).ncard = k }

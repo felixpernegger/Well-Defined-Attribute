@@ -48,8 +48,7 @@ namespace Erdos367
     ∀ x ∈ n.factorization.support, n ≠ (0 : ℕ),
     ∀ (x x : ℕ), n ≠ (0 : ℕ),
     ∀ (x x : ℕ), x ∈ n.factorization.support → n ≠ (0 : ℕ),
-    ∀ x ∈ {i ∈ n.factorization.support | r ≤ (n.factorization : ℕ → ℕ) i}, n ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    ∀ x ∈ {i ∈ n.factorization.support | r ≤ (n.factorization : ℕ → ℕ) i}, n ≠ (0 : ℕ)]]
 def B (r n : ℕ) : ℕ :=
   ∏ i ∈ n.factorization.support with r ≤ n.factorization i, i ^ n.factorization i
 

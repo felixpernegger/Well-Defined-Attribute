@@ -46,8 +46,7 @@ Definition of function $f(n) := \sum_{1\leq k\leq n}\tau(2^k-1)$.
 Here $\tau$ is the divisor counting function, which is `σ 0` in mathlib.
 -/
 @[well_defined if [∀ x ∈ Icc (1 : ℕ) n, (1 : ℕ) ≤ (2 : ℕ) ^ x → (1 : ℕ) ≤ (2 : ℕ) ^ x,
-    ∀ x ∈ Icc (1 : ℕ) n, (1 : ℕ) ≤ (2 : ℕ) ^ x ∧ (2 : ℕ) ^ x - (1 : ℕ) ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    ∀ x ∈ Icc (1 : ℕ) n, (1 : ℕ) ≤ (2 : ℕ) ^ x ∧ (2 : ℕ) ^ x - (1 : ℕ) ≠ (0 : ℕ)]]
 def f (n : ℕ) : ℕ :=  ∑ k ∈ Finset.Icc 1 n, σ 0 (2^k - 1)
 
 /--

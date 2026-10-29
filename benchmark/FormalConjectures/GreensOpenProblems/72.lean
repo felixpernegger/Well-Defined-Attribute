@@ -109,8 +109,7 @@ theorem allowedSetSize_le {k : ℕ} {N : ℕ} :
 attribute [well_defined] allowedSetSize_le
 
 /-- The proposition that the allowed-set size for $k$ and $N$ is $(k - 1) * N$. -/
-@[well_defined if [(1 : ℕ) ≤ k]
-  by all_goals try wd_conds]
+@[well_defined if [(1 : ℕ) ≤ k]]
 def NoKInLineFor (k : ℕ) (N : ℕ) : Prop :=
   AllowedSetSize k N = (k - 1) * N
 

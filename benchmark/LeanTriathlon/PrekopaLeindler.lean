@@ -30,8 +30,7 @@ open ENNReal MeasureTheory Pointwise Real Set Filter MeasurableSet
 @[well_defined if [∀ (x : EuclideanSpace ℝ (Fin (1 : ℕ))), (0 : ℝ) ≤ f x,
     ∀ (x : EuclideanSpace ℝ (Fin (1 : ℕ))), f x = (0 : ℝ) → (0 : ℝ) ≤ (1 : ℝ) - t,
     ∀ (y : EuclideanSpace ℝ (Fin (1 : ℕ))), (0 : ℝ) ≤ g y,
-    ∀ (y : EuclideanSpace ℝ (Fin (1 : ℕ))), g y = (0 : ℝ) → (0 : ℝ) ≤ t]
-  by all_goals try wd_conds]
+    ∀ (y : EuclideanSpace ℝ (Fin (1 : ℕ))), g y = (0 : ℝ) → (0 : ℝ) ≤ t]]
 abbrev PL_dim1_cond (t : ℝ) (f g h : EuclideanSpace ℝ (Fin 1) → ℝ) :=
   (x y : EuclideanSpace ℝ (Fin 1)) → (f x) ^ (1 - t) * (g y) ^ t ≤ h (x + y)
 

@@ -38,15 +38,13 @@ namespace Erdos1052
 
 /-- A proper unitary divisor of $n$ is a divisor $d$ of $n$
 such that $d$ is coprime to $n/d$, and $d < n$. -/
-@[well_defined if [∀ x ∈ Finset.Ico (1 : ℕ) n, (x ∣ n → x ∣ n) ∧ (x ∣ n → x ≠ (0 : ℕ))]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.Ico (1 : ℕ) n, (x ∣ n → x ∣ n) ∧ (x ∣ n → x ≠ (0 : ℕ))]]
 def properUnitaryDivisors (n : ℕ) : Finset ℕ :=
   {d ∈ Finset.Ico 1 n | d ∣ n ∧ d.Coprime (n / d)}
 
 /-- A number $n > 0$ is a unitary perfect number if it is the sum of its proper unitary divisors. -/
 @[well_defined if [well_defined% (Erdos1052.properUnitaryDivisors n),
-    ∀ (x : ℕ), well_defined% (Erdos1052.properUnitaryDivisors n)]
-  by all_goals try wd_conds]
+    ∀ (x : ℕ), well_defined% (Erdos1052.properUnitaryDivisors n)]]
 def IsUnitaryPerfect (n : ℕ) : Prop :=
   ∑ i ∈ properUnitaryDivisors n, i = n ∧ 0 < n
 

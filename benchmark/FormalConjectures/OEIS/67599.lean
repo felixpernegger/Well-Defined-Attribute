@@ -49,8 +49,7 @@ def concatenateNats (a b : ℕ) : ℕ :=
 /-- Decimal encoding of the prime factorization of $n$. -/
 @[well_defined if [¬n < (2 : ℕ) → n ≠ (0 : ℕ),
     ¬n < (2 : ℕ) → ∀ (p : ℕ), n ≠ (0 : ℕ),
-    ¬n < (2 : ℕ) → ∀ (a b : ℕ), well_defined% (OeisA67599.concatenateNats a b)]
-  by all_goals try wd_conds]
+    ¬n < (2 : ℕ) → ∀ (a b : ℕ), well_defined% (OeisA67599.concatenateNats a b)]]
 def a (n : ℕ) : ℕ :=
   if n < 2 then 0
   else

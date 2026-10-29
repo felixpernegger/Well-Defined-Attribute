@@ -46,8 +46,7 @@ This is $m(p)$ in [Be23]: the size of the smallest set $A \subset \mathbb{Z} / p
 at least two elements) for which no element in the sumset $A + A$ has a unique representation.
 -/
 @[well_defined if [Set.Nonempty (α := ℝ) {x : ℝ | ∃ (A : Finset (ZMod p)) (_ : (2 : ℕ) ≤ A.card) (_ : HasNoUniqueRepresentation A), (↑A.card : ℝ) = x},
-    BddBelow (α := ℝ) {x : ℝ | ∃ (A : Finset (ZMod p)) (_ : (2 : ℕ) ≤ A.card) (_ : HasNoUniqueRepresentation A), (↑A.card : ℝ) = x}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℝ) {x : ℝ | ∃ (A : Finset (ZMod p)) (_ : (2 : ℕ) ≤ A.card) (_ : HasNoUniqueRepresentation A), (↑A.card : ℝ) = x}]]
 noncomputable def m (p : ℕ) : ℝ :=
   (sInf { (A.card) | (A : Finset (ZMod p)) (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A) } : ℝ)
 
@@ -61,15 +60,13 @@ def primesAtTop : Filter ℕ := atTop ⊓ 𝓟 {p : ℕ | p.Prime}
     (0 : ℝ) < Real.log (Real.log (↑p : ℝ)),
     (0 : ℝ) ≤ Real.log (Real.log (Real.log (↑p : ℝ))),
     (0 : ℝ) < Real.log (Real.log (Real.log (↑p : ℝ))),
-    Real.log (Real.log (Real.log (Real.log (↑p : ℝ)))) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    Real.log (Real.log (Real.log (Real.log (↑p : ℝ)))) ≠ (0 : ℝ)]]
 noncomputable def lowerBest (p : ℕ) : ℝ :=
   (Real.sqrt (Real.log (Real.log (Real.log (p : ℝ)))) /
    Real.log (Real.log (Real.log (Real.log (p : ℝ))))) * Real.log (p : ℝ)
 
 /-- Best-known upper bound [Be23, Theorem 5]. -/
-@[well_defined if [(0 : ℝ) < (↑p : ℝ)]
-  by all_goals try wd_conds]
+@[well_defined if [(0 : ℝ) < (↑p : ℝ)]]
 noncomputable def upperBest (p : ℕ) : ℝ := (Real.log (p : ℝ)) ^ 2
 
 /--

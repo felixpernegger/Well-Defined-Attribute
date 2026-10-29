@@ -46,8 +46,7 @@ def HasDistinctSums {ι α : Type*} [Preorder ι] [AddCommMonoid α] (a : ι →
 such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct. -/
 @[well_defined if [∀ (k : ℕ) (a : Fin k → ℤ), Set.range a ⊆ Set.Icc (1 : ℤ) (↑n : ℤ) → StrictMono a → well_defined% (Erdos357.HasDistinctSums a),
     Set.Nonempty (α := ℕ) {k : ℕ | ∃ (a : Fin k → ℤ), Set.range a ⊆ Set.Icc (1 : ℤ) (↑n : ℤ) ∧ StrictMono a ∧ Erdos357.HasDistinctSums a},
-    BddAbove (α := ℕ) {k : ℕ | ∃ (a : Fin k → ℤ), Set.range a ⊆ Set.Icc (1 : ℤ) (↑n : ℤ) ∧ StrictMono a ∧ Erdos357.HasDistinctSums a}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {k : ℕ | ∃ (a : Fin k → ℤ), Set.range a ⊆ Set.Icc (1 : ℤ) (↑n : ℤ) ∧ StrictMono a ∧ Erdos357.HasDistinctSums a}]]
 noncomputable def f (n : ℕ) : ℕ :=
   sSup {k : ℕ | ∃ a : Fin k → ℤ, Set.range a ⊆ Set.Icc 1 n ∧ StrictMono a ∧ HasDistinctSums a}
 
@@ -173,7 +172,6 @@ theorem erdos_357.variants.infinite_set_sum (A : ℕ → ℕ) (hA : StrictMono A
 
 #well_defined_obligations erdos_357.variants.infinite_set_sum
 attribute [well_defined by
-  all_goals try wd_eventually
   wd_pointwise
   intro h0
   have h0' : A x = 0 := by exact_mod_cast h0
@@ -188,8 +186,7 @@ attribute [well_defined by
 such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct. -/
 @[well_defined if [∀ (k : ℕ) (a : Fin k → ℕ), Set.range a ⊆ Set.Icc (1 : ℕ) n → well_defined% (Erdos357.HasDistinctSums a),
     Set.Nonempty (α := ℕ) {k : ℕ | ∃ (a : Fin k → ℕ), Set.range a ⊆ Set.Icc (1 : ℕ) n ∧ Erdos357.HasDistinctSums a},
-    BddAbove (α := ℕ) {k : ℕ | ∃ (a : Fin k → ℕ), Set.range a ⊆ Set.Icc (1 : ℕ) n ∧ Erdos357.HasDistinctSums a}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {k : ℕ | ∃ (a : Fin k → ℕ), Set.range a ⊆ Set.Icc (1 : ℕ) n ∧ Erdos357.HasDistinctSums a}]]
 noncomputable def g (n : ℕ) : ℕ :=
   sSup {k : ℕ | ∃ a : Fin k → ℕ, (Set.range a ⊆ Set.Icc 1 n) ∧ HasDistinctSums a}
 
@@ -209,8 +206,7 @@ attribute [well_defined by all_goals try wd_eventually] erdos_357.variants.hegyv
 such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct. -/
 @[well_defined if [∀ (k : ℕ) (a : Fin k → ℤ), Set.range a ⊆ Set.Icc (1 : ℤ) (↑n : ℤ) → Monotone a → well_defined% (Erdos357.HasDistinctSums a),
     Set.Nonempty (α := ℕ) {k : ℕ | ∃ (a : Fin k → ℤ), Set.range a ⊆ Set.Icc (1 : ℤ) (↑n : ℤ) ∧ Monotone a ∧ Erdos357.HasDistinctSums a},
-    BddAbove (α := ℕ) {k : ℕ | ∃ (a : Fin k → ℤ), Set.range a ⊆ Set.Icc (1 : ℤ) (↑n : ℤ) ∧ Monotone a ∧ Erdos357.HasDistinctSums a}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {k : ℕ | ∃ (a : Fin k → ℤ), Set.range a ⊆ Set.Icc (1 : ℤ) (↑n : ℤ) ∧ Monotone a ∧ Erdos357.HasDistinctSums a}]]
 noncomputable def h (n : ℕ) : ℕ :=
   sSup {k : ℕ | ∃ a : Fin k → ℤ, Set.range a ⊆ Set.Icc 1 n ∧ Monotone a ∧ HasDistinctSums a}
 

@@ -56,8 +56,7 @@ theorem erdos_17 : answer(sorry) ↔ {p : ℕ | IsClusterPrime p}.Infinite := by
 attribute [well_defined] erdos_17
 
 /-- The counting function of cluster primes $\le n$. -/
-@[well_defined if [Finite (↑{p : ℕ | p ≤ n ∧ Erdos17.IsClusterPrime p} : Type)]
-  by all_goals try wd_conds]
+@[well_defined if [Finite (↑{p : ℕ | p ≤ n ∧ Erdos17.IsClusterPrime p} : Type)]]
 noncomputable def clusterPrimeCount (n : ℕ) : ℕ :=
   Nat.card {p : ℕ | p ≤ n ∧ IsClusterPrime p}
 

@@ -65,8 +65,7 @@ open scoped Convolution ENNReal
 
 /-- A nonnegative integrable function on $[0,1]$ with total integral $1$. -/
 @[well_defined if [@MeasureTheory.Integrable _ _ _ _ MeasureTheory.MeasureSpace.toMeasurableSpace f MeasureTheory.volume → (∀ (x : ℝ), (0 : ℝ) ≤ f x) → Function.support f ⊆ Set.Icc (0 : ℝ) (1 : ℝ) → CompleteSpace ℝ,
-    @MeasureTheory.Integrable _ _ _ _ MeasureTheory.MeasureSpace.toMeasurableSpace f MeasureTheory.volume → (∀ (x : ℝ), (0 : ℝ) ≤ f x) → Function.support f ⊆ Set.Icc (0 : ℝ) (1 : ℝ) → @MeasureTheory.Integrable ℝ _ _ _ MeasureTheory.MeasureSpace.toMeasurableSpace (fun (x : ℝ) ↦ f x) MeasureTheory.volume]
-  by all_goals try wd_conds]
+    @MeasureTheory.Integrable _ _ _ _ MeasureTheory.MeasureSpace.toMeasurableSpace f MeasureTheory.volume → (∀ (x : ℝ), (0 : ℝ) ≤ f x) → Function.support f ⊆ Set.Icc (0 : ℝ) (1 : ℝ) → @MeasureTheory.Integrable ℝ _ _ _ MeasureTheory.MeasureSpace.toMeasurableSpace (fun (x : ℝ) ↦ f x) MeasureTheory.volume]]
 def IsUnitIntervalDensity (f : ℝ → ℝ) : Prop :=
   Integrable f ∧ (∀ x, 0 ≤ f x) ∧ Function.support f ⊆ .Icc (0 : ℝ) 1 ∧ ∫ x, f x = 1
 

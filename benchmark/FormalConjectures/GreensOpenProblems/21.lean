@@ -70,8 +70,7 @@ finite colouring has no monochromatic solution, so the set below is non-empty an
 a genuine minimum.
 -/
 @[well_defined if [Set.Nonempty (α := ℕ) {r : ℕ | ∃ (col : ℕ → Fin r), ∀ (x : Fin k → ℕ), (∀ (i : Fin k), (0 : ℕ) < x i) → (∀ (i j : Fin k), col (x i) = col (x j)) → ∑ i : Fin k, a i * (↑(x i) : ℤ) ≠ (0 : ℤ)},
-    BddBelow (α := ℕ) {r : ℕ | ∃ (col : ℕ → Fin r), ∀ (x : Fin k → ℕ), (∀ (i : Fin k), (0 : ℕ) < x i) → (∀ (i j : Fin k), col (x i) = col (x j)) → ∑ i : Fin k, a i * (↑(x i) : ℤ) ≠ (0 : ℤ)}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {r : ℕ | ∃ (col : ℕ → Fin r), ∀ (x : Fin k → ℕ), (∀ (i : Fin k), (0 : ℕ) < x i) → (∀ (i j : Fin k), col (x i) = col (x j)) → ∑ i : Fin k, a i * (↑(x i) : ℤ) ≠ (0 : ℤ)}]]
 noncomputable def minColours {k : ℕ} (a : Fin k → ℤ) : ℕ :=
   sInf {r | ∃ col : ℕ → Fin r, ∀ x : Fin k → ℕ, (∀ i, 0 < x i) →
     (∀ i j, col (x i) = col (x j)) → ∑ i, a i * x i ≠ 0}
@@ -171,8 +170,7 @@ canonical representative `ZMod.val`; this is unambiguous because $d$ is capped a
 -/
 @[well_defined if [∀ d ≤ r, ∀ (I : Finset (Fin k)), I.Nonempty → (2 : ℕ) ^ r ≠ (0 : ℕ),
     Set.Nonempty (α := ℕ) {d : ℕ | d ≤ r ∧ ∃ (I : Finset (Fin k)), I.Nonempty ∧ (2 : ℕ) ^ d ∣ ZMod.val (n := (2 : ℕ) ^ r) (∑ i ∈ I, a i)},
-    BddAbove (α := ℕ) {d : ℕ | d ≤ r ∧ ∃ (I : Finset (Fin k)), I.Nonempty ∧ (2 : ℕ) ^ d ∣ ZMod.val (n := (2 : ℕ) ^ r) (∑ i ∈ I, a i)}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {d : ℕ | d ≤ r ∧ ∃ (I : Finset (Fin k)), I.Nonempty ∧ (2 : ℕ) ^ d ∣ ZMod.val (n := (2 : ℕ) ^ r) (∑ i ∈ I, a i)}]]
 noncomputable def maxDepth {k r : ℕ} (a : Fin k → ZMod (2 ^ r)) : ℕ :=
   sSup {d | d ≤ r ∧ ∃ I : Finset (Fin k), I.Nonempty ∧ 2 ^ d ∣ (∑ i ∈ I, a i).val}
 

@@ -61,7 +61,6 @@ denominators are strictly increasing so that reorderings are not counted as diff
 representations. -/
 @[well_defined by
   all_goals try wd_eventually
-  wd_pointwise
   all_goals try exact pow_ne_zero _ two_ne_zero]
 def Erdos261InfiniteRepresentation (x : ℚ) (a : ℕ → ℕ) : Prop :=
   StrictMono a ∧ (1 ≤ a) ∧ Summable (fun k => (a k) / (2 ^ (a k) : ℚ)) ∧
@@ -84,7 +83,6 @@ theorem erdos_261.variants.borwein_loring (m : ℕ) (hm : 0 < m) :
 attribute [well_defined by
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals
-    intros
     have := Nat.lt_two_pow_self (n := m)
     rw [pow_succ]
     omega

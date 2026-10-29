@@ -56,7 +56,6 @@ $\liminf a_n^{\frac{1}{2^n}} > 1$.
     Filter.IsCoboundedUnder (fun (x1 x2 : ℝ) ↦ x1 ≥ x2) Filter.atTop fun (n : ℕ) ↦ HPow.hPow (α := ℝ) (↑(a n) : ℝ) ((1 : ℝ) / (2 : ℝ) ^ n)]
   by
     all_goals try wd_eventually
-    wd_pointwise
     all_goals try first | wd_conds | positivity | (intros; positivity)]
 def GrowthCondition (a : ℕ → ℤ) : Prop :=
   Filter.liminf (fun n => ((a n : ℝ) ^ (1 / 2 ^ n : ℝ))) Filter.atTop > 1
@@ -68,7 +67,6 @@ The series $\sum_{n=0}^\infty \frac{1}{a_n \cdot a_{n+1}}$.
     Summable (α := ℝ) fun (n : ℕ) ↦ (1 : ℝ) / HMul.hMul (α := ℝ) (↑(a n) : ℝ) (↑(a (n + (1 : ℕ))) : ℝ)]
   by
     all_goals try wd_eventually
-    wd_pointwise
     all_goals try wd_conds]
 noncomputable def ErdosSeries (a : ℕ → ℤ) : ℝ :=
   ∑' n : ℕ, 1 / ((a n : ℝ) * (a (n + 1) : ℝ))

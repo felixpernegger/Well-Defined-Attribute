@@ -86,16 +86,14 @@ def IsSolutionOfAlgebraicODE (n : ℕ) (f : PowerSeries ℚ) (g : MvRatFunc (Fin
     q.eval (PowerSeries.constantCoeff ∘ pt) ≠ 0 ∧
     (derivative (R := ℚ))^[n] f * MvPolynomial.aeval pt q = MvPolynomial.aeval pt p
 
-@[well_defined if [(↑N : ℚ) ≠ (0 : ℚ)]
-  by all_goals try wd_conds]
+@[well_defined if [(↑N : ℚ) ≠ (0 : ℚ)]]
 def ℤAdjoinInvNat (N : ℕ) : Subalgebra ℤ ℚ := Algebra.adjoin ℤ {(1 / N : ℚ)}
 
 /--
 There exists $N$ such that for all $n$, the $n$-th coefficient of $f$ is in $\mathbb{Z}[1/N]$.
 -/
 -- port: dropped the dummy binder `∀ n : ℕ` of the dumped condition.
-@[well_defined if [well_defined% (LamLitt.ℤAdjoinInvNat N)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (LamLitt.ℤAdjoinInvNat N)]]
 def IsCoeffIntegralAdjointInvNat (f : PowerSeries ℚ) (N : ℕ) : Prop :=
   ∀ n : ℕ, coeff n f ∈ ℤAdjoinInvNat N
 

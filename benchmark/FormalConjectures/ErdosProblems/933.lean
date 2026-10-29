@@ -43,13 +43,11 @@ open Filter
 namespace Erdos933
 
 /-- The 2-adic valuation of $n(n+1)$. -/
-@[well_defined if [n * (n + (1 : ℕ)) ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [n * (n + (1 : ℕ)) ≠ (0 : ℕ)]]
 def k (n : ℕ) : ℕ := padicValNat 2 (n * (n + 1))
 
 /-- The 3-adic valuation of $n(n+1)$. -/
-@[well_defined if [n * (n + (1 : ℕ)) ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [n * (n + (1 : ℕ)) ≠ (0 : ℕ)]]
 def l (n : ℕ) : ℕ := padicValNat 3 (n * (n + 1))
 
 /--

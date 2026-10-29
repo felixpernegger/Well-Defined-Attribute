@@ -56,8 +56,7 @@ noncomputable def f (n : ℕ) : ℕ :=
   sInf {m | ∃ k, 1 < k ∧ k ≤ n / 2 ∧ m = Nat.gcd n (n.choose k)}
 
 /-- `P n` is the largest prime factor of `n` (and `0` if `n ≤ 1`). -/
-@[well_defined if [n ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [n ≠ (0 : ℕ)]]
 noncomputable def P (n : ℕ) : ℕ := n.primeFactors.sup id
 
 /-- The set whose infimum defines `f`. -/

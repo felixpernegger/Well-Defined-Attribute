@@ -175,8 +175,7 @@ attribute [well_defined] green_31.variants.abelian
 A set of binary vectors is Sidon if its pairwise sums, taken coordinatewise in `ℕ`, determine the
 unordered pair of summands.
 -/
-@[well_defined if [∀ ⦃a b c d : 𝔽₂ n⦄, a ∈ S → b ∈ S → c ∈ S → d ∈ S → ∀ (i : Fin n), (2 : ℕ) ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ ⦃a b c d : 𝔽₂ n⦄, a ∈ S → b ∈ S → c ∈ S → d ∈ S → ∀ (i : Fin n), (2 : ℕ) ≠ (0 : ℕ)]]
 def IsBinarySidon {n : ℕ} (S : Set (𝔽₂ n)) : Prop :=
   ∀ ⦃a b c d : 𝔽₂ n⦄, a ∈ S → b ∈ S → c ∈ S → d ∈ S →
     (fun i ↦ (a i).val + (b i).val) = (fun i ↦ (c i).val + (d i).val) →
@@ -196,8 +195,6 @@ theorem green_31.variants.sidon_01n : answer(sorry) ↔
 #well_defined_obligations green_31.variants.sidon_01n
 attribute [well_defined by
   all_goals try wd_eventually
-  wd_pointwise
-  all_goals positivity
   ] green_31.variants.sidon_01n
 
 /--

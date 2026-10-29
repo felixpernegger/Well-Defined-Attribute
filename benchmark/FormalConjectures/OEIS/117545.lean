@@ -41,8 +41,7 @@ namespace OeisA117545
 
 /-- Least $k > 0$ such that $|\Phi_k(n)|$ is prime, or $0$ if no such $k$ exists. -/
 @[well_defined if [Set.Nonempty (α := ℕ) {k : ℕ | (0 : ℕ) < k ∧ Nat.Prime (Polynomial.eval (↑n : ℤ) (Polynomial.cyclotomic k ℤ)).natAbs},
-    BddBelow (α := ℕ) {k : ℕ | (0 : ℕ) < k ∧ Nat.Prime (Polynomial.eval (↑n : ℤ) (Polynomial.cyclotomic k ℤ)).natAbs}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {k : ℕ | (0 : ℕ) < k ∧ Nat.Prime (Polynomial.eval (↑n : ℤ) (Polynomial.cyclotomic k ℤ)).natAbs}]]
 noncomputable def a (n : ℕ) : ℕ :=
   sInf {k : ℕ | 0 < k ∧ ((Polynomial.cyclotomic k ℤ).eval (n : ℤ)).natAbs.Prime}
 

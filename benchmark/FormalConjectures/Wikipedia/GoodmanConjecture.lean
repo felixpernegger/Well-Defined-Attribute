@@ -85,8 +85,7 @@ theorem isPValent_id_one : IsPValent id 1 where
 
 /-- The $n$-th Taylor coefficient of $f$ at $0$, i.e. $b_n = f^{(n)}(0) / n!$. -/
 @[well_defined if [ContDiffAt ℂ (↑n : WithTop ℕ∞) f (0 : ℂ),
-    (↑n.factorial : ℂ) ≠ (0 : ℂ)]
-  by all_goals try wd_conds]
+    (↑n.factorial : ℂ) ≠ (0 : ℂ)]]
 noncomputable def coeff (f : ℂ → ℂ) (n : ℕ) : ℂ := iteratedDeriv n f 0 / n.factorial
 
 /-- Goodman's normalisation $f(z) = \sum_{n \ge 1} b_n z^n$, i.e. $f(0) = 0$. -/
@@ -101,8 +100,7 @@ the conjectured upper bound for $|b_n|$. -/
     ∀ x ∈ Finset.Icc (1 : ℕ) p, x ≤ p → p ≤ n → (1 : ℕ) ≤ n - p → p ≤ n,
     ∀ x ∈ Finset.Icc (1 : ℕ) p, x ≤ p → p ≤ n → (1 : ℕ) ≤ n - p → (1 : ℕ) ≤ n - p,
     ∀ x ∈ Finset.Icc (1 : ℕ) p, x ≤ p → p ≤ n → (1 : ℕ) ≤ n - p → HMul.hMul (α := ℝ) (↑(p - x).factorial : ℝ) (↑(p + x).factorial : ℝ) * (↑(n - p - (1 : ℕ)).factorial : ℝ) * (HPow.hPow (α := ℝ) (↑n : ℝ) (2 : ℕ) - HPow.hPow (α := ℝ) (↑x : ℝ) (2 : ℕ)) ≠ (0 : ℝ) → (well_defined% (GoodmanConjecture.coeff f x)) → well_defined% (GoodmanConjecture.coeff f x),
-    ∀ x ∈ Finset.Icc (1 : ℕ) p, x ≤ p ∧ p ≤ n ∧ (1 : ℕ) ≤ n - p ∧ HMul.hMul (α := ℝ) (↑(p - x).factorial : ℝ) (↑(p + x).factorial : ℝ) * (↑(n - p - (1 : ℕ)).factorial : ℝ) * (HPow.hPow (α := ℝ) (↑n : ℝ) (2 : ℕ) - HPow.hPow (α := ℝ) (↑x : ℝ) (2 : ℕ)) ≠ (0 : ℝ) ∧ (well_defined% (GoodmanConjecture.coeff f x)) ∧ (0 : ℝ) ≤ (normSq : ℂ → ℝ) (GoodmanConjecture.coeff f x)]
-  by all_goals try wd_conds]
+    ∀ x ∈ Finset.Icc (1 : ℕ) p, x ≤ p ∧ p ≤ n ∧ (1 : ℕ) ≤ n - p ∧ HMul.hMul (α := ℝ) (↑(p - x).factorial : ℝ) (↑(p + x).factorial : ℝ) * (↑(n - p - (1 : ℕ)).factorial : ℝ) * (HPow.hPow (α := ℝ) (↑n : ℝ) (2 : ℕ) - HPow.hPow (α := ℝ) (↑x : ℝ) (2 : ℕ)) ≠ (0 : ℝ) ∧ (well_defined% (GoodmanConjecture.coeff f x)) ∧ (0 : ℝ) ≤ (normSq : ℂ → ℝ) (GoodmanConjecture.coeff f x)]]
 noncomputable def goodmanBound (f : ℂ → ℂ) (p n : ℕ) : ℝ :=
   ∑ k ∈ Finset.Icc 1 p,
     (2 * k * (n + p).factorial : ℝ) /
@@ -122,7 +120,6 @@ theorem goodman_conjecture (f : ℂ → ℂ) (p n : ℕ) (hf : IsPValent f p)
 
 #well_defined_obligations goodman_conjecture
 attribute [well_defined by
-  all_goals try wd_lt_tactics
   -- sorry: `f` is analytic on the unit disk (`IsPValent.analyticOn`), hence `C^n` at `0`; the
   -- factorials are nonzero and `n² ≠ k²` for `k ≤ p < n`.
   all_goals sorry

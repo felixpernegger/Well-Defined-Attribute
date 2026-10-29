@@ -60,8 +60,7 @@ theorem erdos_346 : answer(False) ↔ ∀ {A : ℕ → ℕ}, IsLacunary A → Is
 attribute [well_defined by all_goals try wd_eventually] erdos_346
 
 /-- We define a sequence `f` by the formula `f n = n.fib - (- 1) ^ n`. -/
-@[well_defined if [Even n → (1 : ℕ) ≤ Nat.fib n]
-  by all_goals try wd_conds]
+@[well_defined if [Even n → (1 : ℕ) ≤ Nat.fib n]]
 def f (n : ℕ) : ℕ := if Even n then n.fib - 1 else n.fib + 1
 
 /-- The sequence `f` is lacunary. -/

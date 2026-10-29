@@ -54,8 +54,7 @@ Jacobsthal's function, uniformly parametrized by the maximum number of distinct 
 -/
 @[well_defined if [∀ (m : ℕ), well_defined% (Erdos970.IsJacobsthalBound k m),
     Set.Nonempty (α := ℕ) {m : ℕ | Erdos970.IsJacobsthalBound k m},
-    BddBelow (α := ℕ) {m : ℕ | Erdos970.IsJacobsthalBound k m}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {m : ℕ | Erdos970.IsJacobsthalBound k m}]]
 noncomputable def jacobsthalFunction (k : ℕ) : ℕ :=
   sInf {m : ℕ | IsJacobsthalBound k m}
 
@@ -69,7 +68,6 @@ theorem erdos_970 : answer(sorry) ↔
 
 #well_defined_obligations erdos_970
 attribute [well_defined by
-  all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
   -- sorry: Jacobsthal's bound `j(n) ≤ 2 ^ ω(n)`: every `2 ^ k` consecutive integers contain one
   -- coprime to `n` when `n` has at most `k` prime factors, so `2 ^ k` lies in the set.

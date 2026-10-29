@@ -49,8 +49,7 @@ $a(n) = [x^{2n}] \left(\frac{1 + x}{1 - x}\right)^n$, given by the combinatorial
 $a(n) = \sum_{k = 0}^n \binom{n}{k} \binom{2n+k-1}{n-1}$
 with $a(0) = 1$. -/
 @[well_defined if [¬n = (0 : ℕ) → (1 : ℕ) ≤ n,
-    ¬n = (0 : ℕ) → ∀ x ∈ Finset.range (n + (1 : ℕ)), (1 : ℕ) ≤ (2 : ℕ) * n + x ∧ (1 : ℕ) ≤ n]
-  by all_goals try wd_conds]
+    ¬n = (0 : ℕ) → ∀ x ∈ Finset.range (n + (1 : ℕ)), (1 : ℕ) ≤ (2 : ℕ) * n + x ∧ (1 : ℕ) ≤ n]]
 def a (n : ℕ) : ℕ :=
   if n = 0 then 1
   else
@@ -74,8 +73,7 @@ theorem a_3 : a 3 = 146 := by decide
 theorem a_4 : a 4 = 1408 := by decide
 
 /-- The sequence $b(n) = a(m*n)$ lifted to ℝ -/
-@[well_defined if [well_defined% (OeisA103885.a (m * n))]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (OeisA103885.a (m * n))]]
 noncomputable def aSubsequenceReal (m n : ℕ) : ℝ :=
   (a (m * n) : ℝ)
 

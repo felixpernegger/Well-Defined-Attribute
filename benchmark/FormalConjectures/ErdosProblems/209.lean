@@ -47,14 +47,12 @@ open EuclideanGeometry Affine
 namespace Erdos209
 
 /-- A line in the plane: an affine subspace whose direction is one-dimensional. -/
-@[well_defined if [Module.rank ℝ ↥L.direction < Cardinal.aleph0]
-  by all_goals try wd_conds]
+@[well_defined if [Module.rank ℝ ↥L.direction < Cardinal.aleph0]]
 def IsLine (L : AffineSubspace ℝ ℝ²) : Prop :=
   Module.finrank ℝ L.direction = 1
 
 /-- The number of lines from `A` that pass through the point `p`. -/
-@[well_defined if [Set.Finite (α := AffineSubspace ℝ (ℝ^(2 : ℕ))) {L : AffineSubspace ℝ (ℝ^(2 : ℕ)) | L ∈ (↑A : Set (AffineSubspace ℝ (ℝ^(2 : ℕ)))) ∧ p ∈ L}]
-  by all_goals try wd_conds]
+@[well_defined if [Set.Finite (α := AffineSubspace ℝ (ℝ^(2 : ℕ))) {L : AffineSubspace ℝ (ℝ^(2 : ℕ)) | L ∈ (↑A : Set (AffineSubspace ℝ (ℝ^(2 : ℕ)))) ∧ p ∈ L}]]
 noncomputable def pointMultiplicity (A : Finset (AffineSubspace ℝ ℝ²)) (p : ℝ²) : ℕ :=
   {L ∈ (A : Set (AffineSubspace ℝ ℝ²)) | p ∈ L}.ncard
 
@@ -65,8 +63,7 @@ lines from `A`.
 -/
 @[well_defined if [∀ L₁ ∈ A, ∀ L₂ ∈ A, ∀ L₃ ∈ A, L₁ ≠ L₂ → L₂ ≠ L₃ → L₁ ≠ L₃ → ∀ (p₁ p₂ p₃ : ℝ^(2 : ℕ)), p₁ ≠ p₂ → p₂ ≠ p₃ → p₁ ≠ p₃ → p₁ ∈ L₁ → p₁ ∈ L₂ → p₂ ∈ L₂ → p₂ ∈ L₃ → p₃ ∈ L₃ → p₃ ∈ L₁ → well_defined% (Erdos209.pointMultiplicity A p₁),
     ∀ L₁ ∈ A, ∀ L₂ ∈ A, ∀ L₃ ∈ A, L₁ ≠ L₂ → L₂ ≠ L₃ → L₁ ≠ L₃ → ∀ (p₁ p₂ p₃ : ℝ^(2 : ℕ)), p₁ ≠ p₂ → p₂ ≠ p₃ → p₁ ≠ p₃ → p₁ ∈ L₁ → p₁ ∈ L₂ → p₂ ∈ L₂ → p₂ ∈ L₃ → p₃ ∈ L₃ → p₃ ∈ L₁ → Erdos209.pointMultiplicity A p₁ = (2 : ℕ) → well_defined% (Erdos209.pointMultiplicity A p₂),
-    ∀ L₁ ∈ A, ∀ L₂ ∈ A, ∀ L₃ ∈ A, L₁ ≠ L₂ → L₂ ≠ L₃ → L₁ ≠ L₃ → ∀ (p₁ p₂ p₃ : ℝ^(2 : ℕ)), p₁ ≠ p₂ → p₂ ≠ p₃ → p₁ ≠ p₃ → p₁ ∈ L₁ → p₁ ∈ L₂ → p₂ ∈ L₂ → p₂ ∈ L₃ → p₃ ∈ L₃ → p₃ ∈ L₁ → Erdos209.pointMultiplicity A p₁ = (2 : ℕ) → Erdos209.pointMultiplicity A p₂ = (2 : ℕ) → well_defined% (Erdos209.pointMultiplicity A p₃)]
-  by all_goals try wd_conds]
+    ∀ L₁ ∈ A, ∀ L₂ ∈ A, ∀ L₃ ∈ A, L₁ ≠ L₂ → L₂ ≠ L₃ → L₁ ≠ L₃ → ∀ (p₁ p₂ p₃ : ℝ^(2 : ℕ)), p₁ ≠ p₂ → p₂ ≠ p₃ → p₁ ≠ p₃ → p₁ ∈ L₁ → p₁ ∈ L₂ → p₂ ∈ L₂ → p₂ ∈ L₃ → p₃ ∈ L₃ → p₃ ∈ L₁ → Erdos209.pointMultiplicity A p₁ = (2 : ℕ) → Erdos209.pointMultiplicity A p₂ = (2 : ℕ) → well_defined% (Erdos209.pointMultiplicity A p₃)]]
 def HasGallaiTriangle (A : Finset (AffineSubspace ℝ ℝ²)) : Prop :=
   ∃ L₁ ∈ A, ∃ L₂ ∈ A, ∃ L₃ ∈ A, L₁ ≠ L₂ ∧ L₂ ≠ L₃ ∧ L₁ ≠ L₃ ∧
     ∃ p₁ p₂ p₃ : ℝ², p₁ ≠ p₂ ∧ p₂ ≠ p₃ ∧ p₁ ≠ p₃ ∧
@@ -94,7 +91,6 @@ theorem erdos_209 : answer(False) ↔
 #well_defined_obligations erdos_209
 attribute [well_defined by
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
-  all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   ] erdos_209
 

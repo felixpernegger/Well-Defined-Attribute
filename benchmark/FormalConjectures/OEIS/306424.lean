@@ -51,8 +51,7 @@ open List Finset Nat
 Numbers $k$ such that the base $b$ expansion of $k$ for each
 $b = 3..k-1$ never contains more than two distinct digits.
 -/
-@[well_defined if [∀ (b : ℕ), (3 : ℕ) ≤ b ∧ b < k → (2 : ℕ) ≤ b]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (b : ℕ), (3 : ℕ) ≤ b ∧ b < k → (2 : ℕ) ≤ b]]
 def Condition (k : ℕ) : Prop :=
   -- The bases $b$ range over $3 \le b \le k-1$, expressed as $3 \le b$ and $b < k$.
   ∀ b : ℕ, 3 ≤ b ∧ b < k → ((Nat.digits b k).toFinset.card) ≤ 2
@@ -61,8 +60,7 @@ def Condition (k : ℕ) : Prop :=
 The $n$-th number $k$ such that the base $b$ expansion of $k$ for each
 $b = 3..k-1$ never contains more than two distinct digits.
 -/
-@[well_defined if [(↑n : ℕ∞) < (Set.ofPred OeisA306424.Condition).encard]
-  by all_goals try wd_conds]
+@[well_defined if [(↑n : ℕ∞) < (Set.ofPred OeisA306424.Condition).encard]]
 noncomputable def a (n : ℕ) : ℕ := n.nth Condition
 
 

@@ -53,15 +53,13 @@ def NonSquarefreeProductProp (A : Finset ℕ) : Prop :=
   ∀ a ∈ A, ∀ b ∈ A, ¬Squarefree (a * b + 1)
 
 /-- The candidate extremal set: $\{n ∈ \{0, \dots, N-1\} : n ≡ 7 (mod 25)\}$. -/
-@[well_defined if [∀ x ∈ Finset.range N, (0 : ℕ) < (25 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.range N, (0 : ℕ) < (25 : ℕ)]]
 def A₇ (N : ℕ) : Finset ℕ :=
   (Finset.range N).filter (fun n => n % 25 = 7)
 
 /-- The Erdős Problem 848 statement for a fixed $N$: any set $A ⊆ \{0, \dots, N-1\}$ with
 the non-squarefree product property has cardinality at most $|A₇(N)|$. -/
-@[well_defined if [∀ A ⊆ Finset.range N, Erdos848.NonSquarefreeProductProp A → well_defined% (Erdos848.A₇ N)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ A ⊆ Finset.range N, Erdos848.NonSquarefreeProductProp A → well_defined% (Erdos848.A₇ N)]]
 def Erdos848For (N : ℕ) : Prop :=
   ∀ A : Finset ℕ, A ⊆ Finset.range N → NonSquarefreeProductProp A →
     A.card ≤ (A₇ N).card

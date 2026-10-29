@@ -44,8 +44,7 @@ section Prelims
 /--
 The function $\operatorname{Log} x := \max\{log x, 1\}$.
 -/
-@[well_defined if [(0 : ℝ) < x]
-  by all_goals try wd_conds]
+@[well_defined if [(0 : ℝ) < x]]
 noncomputable def Real.maxLogOne (x : ℝ) := max x.log 1
 
 namespace Set

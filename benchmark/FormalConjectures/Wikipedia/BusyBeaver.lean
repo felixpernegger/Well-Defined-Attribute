@@ -67,8 +67,7 @@ instance {n : ℕ} {M : Candidate n} : Inhabited M.Λ := M.Λ_inhabited
 *This is the maximum shifts function*, not the "number of ones function"
 -/
 @[well_defined if [Set.Nonempty (α := ℕ) {N : ℕ | ∃ (C : BusyBeaver.Candidate n), C.M.haltingNumber = (↑N : ℕ∞)},
-    BddAbove (α := ℕ) {N : ℕ | ∃ (C : BusyBeaver.Candidate n), C.M.haltingNumber = (↑N : ℕ∞)}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {N : ℕ | ∃ (C : BusyBeaver.Candidate n), C.M.haltingNumber = (↑N : ℕ∞)}]]
 noncomputable def BB (n : ℕ) : ℕ :=
   sSup { N | ∃ C : Candidate n, C.M.haltingNumber = N}
 

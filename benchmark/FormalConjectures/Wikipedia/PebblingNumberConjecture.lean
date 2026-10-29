@@ -57,8 +57,7 @@ A pebbling move on a graph consists of choosing a vertex with at least two pebbl
 two pebbles from it, and adding one to an adjacent vertex (the second removed pebble is discarded
 from play).
 -/
-@[well_defined if [∀ (v w : V), A v ≥ (2 : ℕ) → G.Adj v w → ∀ (u : V), ¬u = w → u = v → (2 : ℕ) ≤ A u]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (v w : V), A v ≥ (2 : ℕ) → G.Adj v w → ∀ (u : V), ¬u = w → u = v → (2 : ℕ) ≤ A u]]
 def IsPebblingMove (G : SimpleGraph V) (A B : PebbleDistribution V) : Prop :=
     ∃ v w : V, (A v) ≥ 2 ∧ G.Adj v w ∧
     B = (fun u =>
@@ -94,8 +93,7 @@ def ExistsPebblePath {α : Type} (r : α → α → Prop) (a b : α) : Prop :=
 A pebble distribution `B` is reachable from another pebble distribution `A`, if there exists a
 sequence of pebbling moves transforming the first into the second.
 -/
-@[well_defined if [∀ (A B : PebblingNumberConjecture.PebbleDistribution V), well_defined% (PebblingNumberConjecture.IsPebblingMove G A B)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (A B : PebblingNumberConjecture.PebbleDistribution V), well_defined% (PebblingNumberConjecture.IsPebblingMove G A B)]]
 def IsReachable (G : SimpleGraph V) (A B : PebbleDistribution V) : Prop :=
   ExistsPebblePath (IsPebblingMove G) A B
 
@@ -112,8 +110,7 @@ in which the designated root vertex has one or more pebbles.
 @[well_defined if [∀ (n : ℕ) (D : PebblingNumberConjecture.PebbleDistribution V), well_defined% (PebblingNumberConjecture.NumberOfPebbles D),
     ∀ (n : ℕ) (D : PebblingNumberConjecture.PebbleDistribution V), PebblingNumberConjecture.NumberOfPebbles D = n → ∀ (v : V) (D' : PebblingNumberConjecture.PebbleDistribution V), well_defined% (PebblingNumberConjecture.IsReachable G D D'),
     Set.Nonempty (α := ℕ) {n : ℕ | ∀ (D : PebblingNumberConjecture.PebbleDistribution V), PebblingNumberConjecture.NumberOfPebbles D = n → ∀ (v : V), ∃ (D' : PebblingNumberConjecture.PebbleDistribution V), PebblingNumberConjecture.IsReachable G D D' ∧ (1 : ℕ) ≤ D' v},
-    BddBelow (α := ℕ) {n : ℕ | ∀ (D : PebblingNumberConjecture.PebbleDistribution V), PebblingNumberConjecture.NumberOfPebbles D = n → ∀ (v : V), ∃ (D' : PebblingNumberConjecture.PebbleDistribution V), PebblingNumberConjecture.IsReachable G D D' ∧ (1 : ℕ) ≤ D' v}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {n : ℕ | ∀ (D : PebblingNumberConjecture.PebbleDistribution V), PebblingNumberConjecture.NumberOfPebbles D = n → ∀ (v : V), ∃ (D' : PebblingNumberConjecture.PebbleDistribution V), PebblingNumberConjecture.IsReachable G D D' ∧ (1 : ℕ) ≤ D' v}]]
 noncomputable def PebblingNumber [Fintype V] (G : SimpleGraph V) : ℕ :=
   sInf { n | ∀ D, NumberOfPebbles D = n → ∀ v, ∃ D', IsReachable G D D' ∧ 1 ≤ D' v }
 

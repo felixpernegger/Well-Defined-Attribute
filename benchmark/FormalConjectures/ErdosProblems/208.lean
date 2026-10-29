@@ -38,8 +38,7 @@ open Filter Real
 namespace Erdos208
 
 /-- The sequence of squarefree numbers, denoted by `s` as in Erdős problem 208. -/
-@[well_defined x0 if [(↑x0 : ℕ∞) < Set.encard (α := ℕ) (Set.ofPred Squarefree)]
-  by all_goals try wd_conds]
+@[well_defined x0 if [(↑x0 : ℕ∞) < Set.encard (α := ℕ) (Set.ofPred Squarefree)]]
 noncomputable def erdos208.s : ℕ → ℕ := Nat.nth Squarefree
 
 open erdos208

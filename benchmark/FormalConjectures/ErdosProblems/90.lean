@@ -79,8 +79,7 @@ The **maximum number of unit distances** determined by any set of $n$ points in 
 This function is often denoted as $u(n)$ in combinatorics.
 -/
 @[well_defined if [(Erdos90.unitDistanceCounts n).Nonempty,
-    BddAbove (Erdos90.unitDistanceCounts n)]
-  by all_goals try wd_conds]
+    BddAbove (Erdos90.unitDistanceCounts n)]]
 noncomputable def maxUnitDistances (n : ℕ) : ℕ :=
   sSup (unitDistanceCounts n)
 
@@ -121,7 +120,6 @@ theorem erdos_90.variants.polynomial_lower_bound :
 
 #well_defined_obligations erdos_90.variants.polynomial_lower_bound
 attribute [well_defined by
-  all_goals wd_split
   · obtain ⟨s, hs⟩ := Infinite.exists_subset_card_eq ℝ² n
     exact ⟨_, s, hs, rfl⟩
   · exact unitDistanceCounts_BddAbove n
@@ -140,7 +138,6 @@ theorem erdos_90.variants.sawin_explicit :
 
 #well_defined_obligations erdos_90.variants.sawin_explicit
 attribute [well_defined by
-  all_goals wd_split
   · obtain ⟨s, hs⟩ := Infinite.exists_subset_card_eq ℝ² n
     exact ⟨_, s, hs, rfl⟩
   · exact unitDistanceCounts_BddAbove n

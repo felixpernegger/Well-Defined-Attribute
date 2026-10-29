@@ -76,8 +76,7 @@ def linearFactor (zw : ℂ × ℂ) : MvPolynomial (Fin 2) ℂ :=
   C zw.1 * X 0 - C zw.2 * X 1
 
 /-- The polynomial associated to point `i` in a finite configuration `x`. -/
-@[well_defined if [∀ x_1 ∈ Finset.erase Finset.univ i, well_defined% (AtiyahSutcliffe.linearFactor (AtiyahSutcliffe.directionLift (x x_1 - x i)))]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x_1 ∈ Finset.erase Finset.univ i, well_defined% (AtiyahSutcliffe.linearFactor (AtiyahSutcliffe.directionLift (x x_1 - x i)))]]
 def pointPolynomial {n : ℕ} (x : Fin n → Point) (i : Fin n) :
     MvPolynomial (Fin 2) ℂ :=
   ∏ j ∈ Finset.univ.erase i, linearFactor (directionLift (x j - x i))

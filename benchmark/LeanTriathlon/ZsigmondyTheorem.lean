@@ -24,8 +24,7 @@ source and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the
 section Main
 
 @[well_defined if [b ^ n ≤ a ^ n,
-    Nat.Prime p → p ∣ a ^ n - b ^ n → ∀ (k : ℕ), (1 : ℕ) ≤ k → k < n → b ^ k ≤ a ^ k]
-  by all_goals try wd_conds]
+    Nat.Prime p → p ∣ a ^ n - b ^ n → ∀ (k : ℕ), (1 : ℕ) ≤ k → k < n → b ^ k ≤ a ^ k]]
 def IsPrimitivePrimeDivisor (a b n p : Nat) : Prop :=
   Nat.Prime p
     ∧ p ∣ a ^ n - b ^ n

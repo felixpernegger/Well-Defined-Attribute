@@ -48,8 +48,7 @@ with itself, multiplied by $10$ plus $1$, is prime, or $0$ if no such prime exis
     ¬n = (0 : ℕ) → ∀ (r x : ℕ), x ∈ Finset.range r → (2 : ℕ) ≤ (10 : ℕ),
     ¬n = (0 : ℕ) → ∀ (r : ℕ), (0 : ℕ) < r → ∀ x ∈ Finset.range r, (2 : ℕ) ≤ (10 : ℕ),
     ¬n = (0 : ℕ) → Set.Nonempty (α := ℕ) {r : ℕ | (0 : ℕ) < r ∧ Nat.Prime ((fun (r : ℕ) ↦ (fun (r : ℕ) ↦ n * ∑ i ∈ Finset.range r, ((10 : ℕ) ^ (Nat.digits (10 : ℕ) n).length) ^ i) r * (10 : ℕ) + (1 : ℕ)) r)},
-    ¬n = (0 : ℕ) → BddBelow (α := ℕ) {r : ℕ | (0 : ℕ) < r ∧ Nat.Prime ((fun (r : ℕ) ↦ (fun (r : ℕ) ↦ n * ∑ i ∈ Finset.range r, ((10 : ℕ) ^ (Nat.digits (10 : ℕ) n).length) ^ i) r * (10 : ℕ) + (1 : ℕ)) r)}]
-  by all_goals try wd_conds]
+    ¬n = (0 : ℕ) → BddBelow (α := ℕ) {r : ℕ | (0 : ℕ) < r ∧ Nat.Prime ((fun (r : ℕ) ↦ (fun (r : ℕ) ↦ n * ∑ i ∈ Finset.range r, ((10 : ℕ) ^ (Nat.digits (10 : ℕ) n).length) ^ i) r * (10 : ℕ) + (1 : ℕ)) r)}]]
 noncomputable def a (n : ℕ) : ℕ :=
   if n = 0 then 0
   else

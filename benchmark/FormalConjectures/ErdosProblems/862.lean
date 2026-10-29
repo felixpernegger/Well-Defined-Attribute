@@ -46,8 +46,7 @@ namespace Erdos862
 /--
 $A_1(N)$, the number of maximal Sidon subsets of $\{1, \dots, N\}$.
 -/
-@[well_defined if [Set.Finite (α := Finset ℕ) {A : Finset ℕ | A ⊆ Icc (1 : ℕ) N ∧ (↑A : Set ℕ).IsMaximalSidonSetIn N}]
-  by all_goals try wd_conds]
+@[well_defined if [Set.Finite (α := Finset ℕ) {A : Finset ℕ | A ⊆ Icc (1 : ℕ) N ∧ (↑A : Set ℕ).IsMaximalSidonSetIn N}]]
 noncomputable def numMaximalSidonSets (N : ℕ) : ℕ :=
   {A : Finset ℕ | A ⊆ Icc 1 N ∧ Set.IsMaximalSidonSetIn (A : Set ℕ) N}.ncard
 

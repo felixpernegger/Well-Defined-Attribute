@@ -133,8 +133,7 @@ namespace ArtinPrimitiveRootsConjecture
 /-- `Z` is a Dedekind zeta function of the number field `K`: it is holomorphic away from $s = 1$
 and agrees with the Dedekind zeta series of `K` on $\operatorname{Re} s > 1$, where that series
 converges. Such a `Z` is uniquely determined on $\mathbb{C} \setminus \{1\}$. -/
-@[well_defined if [DifferentiableOn ℂ Z {(1 : ℂ)}ᶜ → ∀ (s : ℂ), (1 : ℝ) < s.re → (1 : ℝ) < s.re]
-  by all_goals try wd_conds]
+@[well_defined if [DifferentiableOn ℂ Z {(1 : ℂ)}ᶜ → ∀ (s : ℂ), (1 : ℝ) < s.re → (1 : ℝ) < s.re]]
 def IsDedekindZeta (K : Type*) [Field K] [NumberField K] (Z : ℂ → ℂ) : Prop :=
   DifferentiableOn ℂ Z {1}ᶜ ∧ ∀ s : ℂ, 1 < s.re → Z s = NumberField.dedekindZeta K s
 
@@ -142,8 +141,7 @@ def IsDedekindZeta (K : Type*) [Field K] [NumberField K] (Z : ℂ → ℂ) : Pro
 every zero of (the analytic continuation of) $\zeta_K$ in the critical strip
 $0 < \operatorname{Re} s < 1$ has real part $\frac{1}{2}$. -/
 @[well_defined if [∀ (Z : ℂ → ℂ), well_defined% (ArtinPrimitiveRootsConjecture.IsDedekindZeta K Z),
-    ∀ (Z : ℂ → ℂ), ArtinPrimitiveRootsConjecture.IsDedekindZeta K Z → ∀ (s : ℂ), (0 : ℝ) < s.re → s.re < (1 : ℝ) → Z s = (0 : ℂ) → (2 : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    ∀ (Z : ℂ → ℂ), ArtinPrimitiveRootsConjecture.IsDedekindZeta K Z → ∀ (s : ℂ), (0 : ℝ) < s.re → s.re < (1 : ℝ) → Z s = (0 : ℂ) → (2 : ℝ) ≠ (0 : ℝ)]]
 def DedekindZetaRH (K : Type*) [Field K] [NumberField K] : Prop :=
   ∀ Z : ℂ → ℂ, IsDedekindZeta K Z → ∀ s : ℂ, 0 < s.re → s.re < 1 → Z s = 0 → s.re = 1 / 2
 
@@ -155,8 +153,7 @@ Artin's conjecture. -/
 -- port: the condition needs the `NumberField` instance of the body's `letI`.
 @[well_defined if [∀ (k : ℕ), Squarefree k →
     letI := NumberField.of_module_finite ℚ (X ^ k - C (a : ℚ)).SplittingField
-    well_defined% (DedekindZetaRH (X ^ k - C (a : ℚ)).SplittingField)]
-  by all_goals try wd_conds]
+    well_defined% (DedekindZetaRH (X ^ k - C (a : ℚ)).SplittingField)]]
 def HooleyHypothesis (a : ℤ) : Prop :=
   ∀ k : ℕ, Squarefree k →
     letI := NumberField.of_module_finite ℚ (X ^ k - C (a : ℚ)).SplittingField
@@ -194,8 +191,7 @@ $$\prod_{p \mid m} \frac{p(p - 2)}{p^2 - p - 1}.$$
 -/
 -- Eq. (1.2) of https://arxiv.org/pdf/1112.4816
 @[well_defined if [m ≠ (0 : ℕ),
-    ∀ x ∈ m.primeFactors, HPow.hPow (α := ℝ) (↑x : ℝ) (2 : ℕ) - (↑x : ℝ) - (1 : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    ∀ x ∈ m.primeFactors, HPow.hPow (α := ℝ) (↑x : ℝ) (2 : ℕ) - (↑x : ℝ) - (1 : ℝ) ≠ (0 : ℝ)]]
 noncomputable def powCorrectionFactor (m : ℕ) : ℝ :=
   ∏ p ∈ m.primeFactors, p * (p - 2 : ℝ) / (p ^ 2 - p - 1)
 
@@ -213,8 +209,7 @@ $$ 1 - \prod_{p \mid \gcd(b_0, m)} \frac{1}{2 - p}
     ∀ x ∈ (b.squarefreePart.gcd m).primeFactors, (2 : ℝ) - (↑x : ℝ) ≠ (0 : ℝ),
     b.squarefreePart ≠ (0 : ℕ),
     m ≠ (0 : ℕ),
-    ∀ x ∈ b.squarefreePart.primeFactors \ m.primeFactors, (1 : ℝ) + (↑x : ℝ) - HPow.hPow (α := ℝ) (↑x : ℝ) (2 : ℕ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    ∀ x ∈ b.squarefreePart.primeFactors \ m.primeFactors, (1 : ℝ) + (↑x : ℝ) - HPow.hPow (α := ℝ) (↑x : ℝ) (2 : ℕ) ≠ (0 : ℝ)]]
 noncomputable def entanglementFactor (b : ℕ) (m : ℕ) : ℝ :=
   (1 - (∏ p ∈ (b.squarefreePart.gcd m).primeFactors, 1 / (2 - p : ℝ)) *
     (∏ p ∈ b.squarefreePart.primeFactors \ m.primeFactors, 1 / (1 + p - p ^ 2 : ℝ)))

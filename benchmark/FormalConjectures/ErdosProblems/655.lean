@@ -40,8 +40,7 @@ namespace Erdos655
 
 /-- A collection $x_1, \dots, x_n\in\mathbb{R}^2$ is _valid_ if
 no circle whose centre is one of the $x_i$ contains three other points. -/
-@[well_defined if [∀ x ∈ X, ∀ r > (0 : ℝ), (Metric.sphere x r ∩ (↑X : Set (ℝ^(2 : ℕ)))).Finite]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ X, ∀ r > (0 : ℝ), (Metric.sphere x r ∩ (↑X : Set (ℝ^(2 : ℕ)))).Finite]]
 def IsValid (X : Finset ℝ²) : Prop :=
   ∀ᵉ (x ∈ X) (r > 0), ¬3 ≤ (Metric.sphere x r ∩ X).ncard
 
@@ -67,7 +66,6 @@ theorem erdos_655 :
 
 #well_defined_obligations erdos_655
 attribute [well_defined by
-  all_goals try wd_eventually
   wd_pointwise
   all_goals wd_lt_tactics
   ] erdos_655
@@ -88,7 +86,6 @@ theorem erdos_655.variants.general_position :
 
 #well_defined_obligations erdos_655.variants.general_position
 attribute [well_defined by
-  all_goals try wd_eventually
   wd_pointwise
   all_goals wd_lt_tactics
   ] erdos_655.variants.general_position

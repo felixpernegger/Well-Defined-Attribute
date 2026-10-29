@@ -55,8 +55,7 @@ $\forall k \in \mathbb{N}$, $(k+T)^3 \equiv k^3 \pmod n$.
 -/
 @[well_defined if [¬n = (0 : ℕ) → ∀ (T : ℕ), (0 : ℕ) < T → ∀ (k : ℕ), (0 : ℕ) < n,
     ¬n = (0 : ℕ) → Set.Nonempty (α := ℕ) {T : ℕ | (0 : ℕ) < T ∧ ∀ (k : ℕ), (k + T) ^ (3 : ℕ) % n = k ^ (3 : ℕ) % n},
-    ¬n = (0 : ℕ) → BddBelow (α := ℕ) {T : ℕ | (0 : ℕ) < T ∧ ∀ (k : ℕ), (k + T) ^ (3 : ℕ) % n = k ^ (3 : ℕ) % n}]
-  by all_goals try wd_conds]
+    ¬n = (0 : ℕ) → BddBelow (α := ℕ) {T : ℕ | (0 : ℕ) < T ∧ ∀ (k : ℕ), (k + T) ^ (3 : ℕ) % n = k ^ (3 : ℕ) % n}]]
 noncomputable def a (n : ℕ) : ℕ :=
   if n = 0 then 0 -- Handle the non-sequence index n=0
   else

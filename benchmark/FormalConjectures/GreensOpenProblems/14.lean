@@ -58,8 +58,7 @@ The set of natural numbers $N$ such that any 2-coloring of ${1, ..., N}$ contain
 arithmetic progression of length $k$ (color 0) or length $r$ (color 1).
 -/
 @[well_defined if [∀ (N : ℕ) (coloring : (↑(Icc (1 : ℕ) N) : Type) → Fin (2 : ℕ)) (s : Finset (↑(Icc (1 : ℕ) N) : Type)), IsAPOfLength (α := ℕ) {x : ℕ | ∃ s' ∈ s, (↑s' : ℕ) = x} (↑k : ℕ∞) → ∀ x ∈ s, nat_lit 0 < (2 : ℕ),
-    ∀ (N : ℕ) (coloring : (↑(Icc (1 : ℕ) N) : Type) → Fin (2 : ℕ)), (¬∃ (s : Finset (↑(Icc (1 : ℕ) N) : Type)), IsAPOfLength (α := ℕ) {x : ℕ | ∃ s' ∈ s, (↑s' : ℕ) = x} (↑k : ℕ∞) ∧ ∀ x ∈ s, coloring x = (0 : Fin (2 : ℕ))) → ∀ (s : Finset (↑(Icc (1 : ℕ) N) : Type)), IsAPOfLength (α := ℕ) {x : ℕ | ∃ s' ∈ s, (↑s' : ℕ) = x} (↑r : ℕ∞) → ∀ x ∈ s, nat_lit 1 < (2 : ℕ)]
-  by all_goals try wd_conds]
+    ∀ (N : ℕ) (coloring : (↑(Icc (1 : ℕ) N) : Type) → Fin (2 : ℕ)), (¬∃ (s : Finset (↑(Icc (1 : ℕ) N) : Type)), IsAPOfLength (α := ℕ) {x : ℕ | ∃ s' ∈ s, (↑s' : ℕ) = x} (↑k : ℕ∞) ∧ ∀ x ∈ s, coloring x = (0 : Fin (2 : ℕ))) → ∀ (s : Finset (↑(Icc (1 : ℕ) N) : Type)), IsAPOfLength (α := ℕ) {x : ℕ | ∃ s' ∈ s, (↑s' : ℕ) = x} (↑r : ℕ∞) → ∀ x ∈ s, nat_lit 1 < (2 : ℕ)]]
 def mixedMonoAPGuaranteeSet (k r : ℕ) : Set ℕ :=
   { N | ∀ coloring : Icc 1 N → Fin 2,
     (∃ s : Finset (Icc 1 N), ({(s' : ℕ) | s' ∈ s}).IsAPOfLength k ∧ ∀ x ∈ s, coloring x = 0) ∨

@@ -35,8 +35,7 @@ noncomputable def stdNormalCDF (z : ℝ) : ℝ :=
     (0 : ℝ) < Real.log (↑n : ℝ),
     n ≠ (0 : ℕ),
     (0 : ℝ) ≤ Real.log (Real.log (↑n : ℝ)),
-    √(Real.log (Real.log (↑n : ℝ))) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    √(Real.log (Real.log (↑n : ℝ))) ≠ (0 : ℝ)]]
 noncomputable def normalizedOmega (n : ℕ) : ℝ :=
   let ll := Real.log (Real.log (n : ℝ))
   ((ω n : ℝ) - ll) / Real.sqrt ll

@@ -72,8 +72,7 @@ attribute [well_defined] exists_p
 $2$ or $3$. In general, a prime $p$ is in class $r$ if every prime factor
 of $p+1$ is in some class $\leq r-1$, with equality for at least one prime factor.
 Let $p_r$ is the least prime in class $r$. -/
-@[well_defined if [∀ (n : ℕ), Nat.Prime n → well_defined% (Erdos1055.IsOfClass r n)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (n : ℕ), Nat.Prime n → well_defined% (Erdos1055.IsOfClass r n)]]
 noncomputable def p (r : ℕ+) : ℕ :=
   open scoped Classical in
   Nat.find (exists_p r)

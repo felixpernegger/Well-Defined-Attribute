@@ -49,8 +49,7 @@ def cardSet (n : ℕ) := { N | ∀ (pts : Finset ℝ²), pts.card = N → NonTri
 
 /-- The function $f(n)$ specified in `erdos_107`. -/
 @[well_defined if [(Erdos107.cardSet n).Nonempty,
-    BddBelow (Erdos107.cardSet n)]
-  by all_goals try wd_conds]
+    BddBelow (Erdos107.cardSet n)]]
 noncomputable def f (n : ℕ) : ℕ :=
   sInf (cardSet n)
 
@@ -65,7 +64,6 @@ theorem erdos_107 : answer(sorry) ↔ ∀ n ≥ 3, f n = 2^(n - 2) + 1 := by
 
 #well_defined_obligations erdos_107
 attribute [well_defined by
-  all_goals wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics
   -- sorry: nonempty by the Erdős–Szekeres theorem (`nonempty_cardSet`, stated below).
   all_goals sorry
@@ -166,7 +164,6 @@ theorem ersz_bounds :
 
 #well_defined_obligations ersz_bounds
 attribute [well_defined by
-  all_goals wd_split
   all_goals first | exact nonempty_cardSet n ‹_› | wd_arith | wd_erdos | wd_lt_tactics
   ] ersz_bounds
 

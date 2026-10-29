@@ -45,7 +45,6 @@ where $p_i$ is the $i$-th prime (0-indexed). -/
 -- There are infinitely many primes and `nth` is monotone; only `n - 1` asks for `1 ≤ n`.
 @[well_defined if [(1 : ℕ) ≤ n]
   by
-  all_goals try wd_conds
   all_goals try first
     | wd_erdos
     | exact Nat.nth_monotone Nat.infinite_setOfPred_prime (Nat.sub_le _ _)]

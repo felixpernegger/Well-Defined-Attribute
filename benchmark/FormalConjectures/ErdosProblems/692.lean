@@ -67,8 +67,7 @@ The set of local maxima of the sequence `f` on `(a, ∞)`. Each local maximum is
 first index `m` of a maximal interval `[m, b]` on which `f` is constant, with `f` strictly smaller
 at `m - 1` and at `b + 1`.
 -/
-@[well_defined if [∀ (m : ℕ), a < m → (1 : ℕ) ≤ m]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (m : ℕ), a < m → (1 : ℕ) ≤ m]]
 def localMaxima (f : ℕ → ℝ) (a : ℕ) : Set ℕ :=
   {m | a < m ∧ f (m - 1) < f m ∧ ∃ b, m ≤ b ∧ (∀ j ∈ Set.Icc m b, f j = f m) ∧ f (b + 1) < f m}
 
@@ -150,7 +149,6 @@ theorem erdos_692.variants.cambie_local_maxima (k : ℕ) :
 #well_defined_obligations erdos_692.variants.cambie_local_maxima
 attribute [well_defined by
   all_goals try wd_eventually
-  wd_pointwise
   all_goals wd_lt_tactics
   ] erdos_692.variants.cambie_local_maxima
 

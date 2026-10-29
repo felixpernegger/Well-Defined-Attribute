@@ -67,8 +67,7 @@ variable [DecidableEq V]
 /--
 Each two non-adjacent vertices have exactly two common neighbors.
 -/
-@[well_defined if [∀ (i j : V), ¬G.Adj i j → (G.neighborSet i ∩ G.neighborSet j).Finite]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (i j : V), ¬G.Adj i j → (G.neighborSet i ∩ G.neighborSet j).Finite]]
 def NonEdgesAreDiagonals (G : SimpleGraph V) : Prop :=
    Pairwise fun i j => ¬ G.Adj i j → (G.neighborSet i ∩ G.neighborSet j).ncard = 2
 

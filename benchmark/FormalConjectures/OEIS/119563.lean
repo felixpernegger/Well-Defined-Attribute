@@ -40,8 +40,7 @@ number). Then $a(n) = F(n) + M(n) - 1 = 2^{2^n} + 2^n - 1$.
 namespace OeisA119563
 
 /-- $a(n) = 2^{2^n} + 2^n - 1$. -/
-@[well_defined if [(1 : ℕ) ≤ (2 : ℕ) ^ (2 : ℕ) ^ n + (2 : ℕ) ^ n]
-  by all_goals try wd_conds]
+@[well_defined if [(1 : ℕ) ≤ (2 : ℕ) ^ (2 : ℕ) ^ n + (2 : ℕ) ^ n]]
 def a (n : ℕ) : ℕ := 2 ^ (2 ^ n) + 2 ^ n - 1
 
 /-- Value of the sequence `a` at 0. -/

@@ -60,17 +60,13 @@ noncomputable def distanceMatrix (X : Type*) [Fintype X] [MetricSpace X] : Matri
 `Matrix.inv` is `0` on singular matrices, so this is only the intended vector where `Z t` is
 invertible. The analytic function `t ↦ det (Z t)` tends to `1` as `t → ∞`, so its zeros are
 isolated. Hence `Z t` is invertible for all small enough `t > 0`, as required below. -/
-@[well_defined _ _ x5 if [IsUnit (Arxiv.«2607.05349».similarityMatrix X t).det]
-  by all_goals try wd_conds]
+@[well_defined _ _ x5 if [IsUnit (Arxiv.«2607.05349».similarityMatrix X t).det]]
 noncomputable def weighting (X : Type*) [Fintype X] [DecidableEq X] [MetricSpace X] (t : ℝ) :
     X → ℝ :=
   (similarityMatrix X t)⁻¹ *ᵥ 1
 
 /-- `X` admits a *microscopic weighting* when $\vec{w}(t)$ converges as $t \to 0^+$. -/
-@[well_defined if [∀ (w : X → ℝ) (t : ℝ) (a : X), well_defined% (Arxiv.«2607.05349».weighting X t a)]
-  by
-    all_goals try wd_eventually
-    all_goals try wd_conds]
+@[well_defined if [∀ (w : X → ℝ) (t : ℝ) (a : X), well_defined% (Arxiv.«2607.05349».weighting X t a)]]
 def HasMicroscopicWeighting (X : Type*) [Fintype X] [DecidableEq X] [MetricSpace X] : Prop :=
   ∃ w : X → ℝ, Tendsto (weighting X) (𝓝[>] 0) (𝓝 w)
 
@@ -104,8 +100,7 @@ Definition 2.4 sets $\mathrm{con}(M)$ to the concentration of any gauging, and t
 there is none, so `con(M) ≠ ∞` is exactly this. Stating it as existence keeps the value of
 $\mathrm{con}$ out of the statement; `concentration_unique` above is what makes that value
 well defined in the first place. -/
-@[well_defined if [∀ (g : X → ℝ) (c : ℝ), well_defined% (Arxiv.«2607.05349».IsGauging M g c)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (g : X → ℝ) (c : ℝ), well_defined% (Arxiv.«2607.05349».IsGauging M g c)]]
 def HasFiniteConcentration (M : Matrix X X ℝ) : Prop :=
   ∃ g c, IsGauging M g c
 

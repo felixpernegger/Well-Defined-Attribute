@@ -46,7 +46,7 @@ with the `(n / 2)`th roots of some other point `c` on the unit circle.
 -/
 -- port: the dumped conditions (`0 ≤ normSq c`, `2 ∣ n` for even `n`, `2 ≠ 0`) hold for every `z`;
 -- proved instead of being conditions.
-@[well_defined by all_goals exact Complex.normSq_nonneg _]
+@[well_defined]
 def IsTuranConfiguration {n : ℕ} (z : Fin n → ℂ) : Prop :=
   (Odd n → Set.range z = {ζ : ℂ | ζ ^ n = 1}) ∧
     (Even n → ∃ c : ℂ, ‖c‖ = 1 ∧ c ≠ 1 ∧

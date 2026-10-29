@@ -44,8 +44,7 @@ A square matrix $M$ with $±1$-entries that satisfies the equality $|M| ≤ n^\f
 @[well_defined if [(∀ (i j : Fin n), Membership.mem (γ := Finset ℝ) {(1 : ℝ), (-1 : ℝ)} (M i j)) → (2 : ℝ) ≠ (0 : ℝ),
     (∀ (i j : Fin n), Membership.mem (γ := Finset ℝ) {(1 : ℝ), (-1 : ℝ)} (M i j)) → (0 : ℝ) ≤ (↑n : ℝ),
     (∀ (i j : Fin n), Membership.mem (γ := Finset ℝ) {(1 : ℝ), (-1 : ℝ)} (M i j)) → (↑n : ℝ) = (0 : ℝ) → (2 : ℝ) ≠ (0 : ℝ),
-    (∀ (i j : Fin n), Membership.mem (γ := Finset ℝ) {(1 : ℝ), (-1 : ℝ)} (M i j)) → (↑n : ℝ) = (0 : ℝ) → (0 : ℝ) ≤ (↑n : ℝ) / (2 : ℝ)]
-  by all_goals try wd_conds]
+    (∀ (i j : Fin n), Membership.mem (γ := Finset ℝ) {(1 : ℝ), (-1 : ℝ)} (M i j)) → (↑n : ℝ) = (0 : ℝ) → (0 : ℝ) ≤ (↑n : ℝ) / (2 : ℝ)]]
 def IsHadamard {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) : Prop :=
     (∀ (i j : Fin n), M i j ∈ ({1, -1} : Finset ℝ)) ∧
     |M.det| = n ^ ((n : ℝ) / 2)

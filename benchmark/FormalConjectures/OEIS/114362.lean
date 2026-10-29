@@ -50,8 +50,7 @@ open Complex
 The primary defining sequence `a`.
 Numerator of $\zeta(4n)/\zeta(2n)^2$ (with $a(0)=2$ instead of $-2$).
 -/
-@[well_defined if [¬n = (0 : ℕ) → bernoulli ((2 : ℕ) * n) * bernoulli ((2 : ℕ) * n) * (↑(((4 : ℕ) * n).choose ((2 : ℕ) * n)) : ℚ) ≠ (0 : ℚ)]
-  by all_goals try wd_conds]
+@[well_defined if [¬n = (0 : ℕ) → bernoulli ((2 : ℕ) * n) * bernoulli ((2 : ℕ) * n) * (↑(((4 : ℕ) * n).choose ((2 : ℕ) * n)) : ℚ) ≠ (0 : ℚ)]]
 noncomputable def a (n : ℕ) : ℕ :=
   if n = 0 then
     2
@@ -112,8 +111,7 @@ attribute [well_defined by
 /-- `t n` is used in the second conjecture. -/
 @[well_defined if [(2 : ℂ) * (↑n : ℂ) ≠ (1 : ℂ),
     (↑n : ℂ) ≠ (1 : ℂ),
-    (riemannZeta (↑n : ℂ)).re ^ (2 : ℕ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    (riemannZeta (↑n : ℂ)).re ^ (2 : ℕ) ≠ (0 : ℝ)]]
 noncomputable def t (n : ℕ) : ℝ :=
   (riemannZeta (2 * (n : ℂ))).re / ((riemannZeta (n : ℂ)).re ^ 2)
 

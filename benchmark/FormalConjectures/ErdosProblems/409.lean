@@ -258,8 +258,6 @@ theorem erdos_409.variants.sigma_prime_termination :
 
 #well_defined_obligations erdos_409.variants.sigma_prime_termination
 attribute [well_defined by
-  all_goals try wd_eventually
-  wd_pointwise
   all_goals
     have hσ : ∀ x, 1 < x → x + 1 ≤ σ 1 x := fun x hx => by
       rw [ArithmeticFunction.sigma_one_apply, Nat.sum_divisors_eq_sum_properDivisors_add_self]

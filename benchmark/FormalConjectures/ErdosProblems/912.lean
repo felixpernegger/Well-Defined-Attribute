@@ -43,8 +43,7 @@ namespace Erdos912
 
 /-- If $n! = \prod_{i}p_i^{k_i}$ is the factorization into distinct primes, then we define $h(n)$
 to be the number of distinct exponents $k_i$. -/
-@[well_defined if [n ! ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [n ! ≠ (0 : ℕ)]]
 noncomputable def h (n : ℕ) : ℕ := (n !).factorization.frange.card
 
 /-- Erdős and Selfridge prove in [Er82c] that $h(n) \asymp \left(\frac{n}{\log n}\right)^{1/2}$. -/

@@ -79,7 +79,7 @@ theorem green_40 : answer(sorry) ↔ Tendsto f atTop (𝓝 ⊤) := by
   sorry
 
 #well_defined_obligations green_40
-attribute [well_defined by all_goals try wd_eventually] green_40
+attribute [well_defined] green_40
 
 /-- The only value known is $f(1) = 1$, which follows from the existence of the Hamming code [Gr24]. -/
 @[category research solved, AMS 5 94]
@@ -133,8 +133,7 @@ attribute [well_defined] green_40.upper_bound_f_two
 def hammingBallFinset (n r : ℕ) : Finset (𝔽₂ n) :=
   Finset.univ.filter (fun x => hammingNorm x ≤ r)
 
-@[well_defined if [well_defined% (Green40.hammingBallFinset n r)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (Green40.hammingBallFinset n r)]]
 def IsCoveringFinset (n r : ℕ) (V : Finset (𝔽₂ n)) : Prop :=
   V + hammingBallFinset n r = Finset.univ
 
@@ -154,7 +153,7 @@ theorem green_40.variants.arbitrary_subsets : answer(sorry) ↔ Tendsto f_tilde 
   sorry
 
 #well_defined_obligations green_40.variants.arbitrary_subsets
-attribute [well_defined by all_goals try wd_eventually] green_40.variants.arbitrary_subsets
+attribute [well_defined] green_40.variants.arbitrary_subsets
 
 /-- It is known that $\tilde{f}(2) = 1$ [St94]. -/
 @[category research solved, AMS 5 94]
@@ -212,6 +211,6 @@ theorem green_40.variants.all_n : answer(sorry) ↔ Tendsto f_all atTop (𝓝 �
   sorry
 
 #well_defined_obligations green_40.variants.all_n
-attribute [well_defined by all_goals try wd_eventually] green_40.variants.all_n
+attribute [well_defined] green_40.variants.all_n
 
 end Green40

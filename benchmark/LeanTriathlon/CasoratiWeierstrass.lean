@@ -29,8 +29,7 @@ def IsolatedUnremovableSingularity (f : ℂ → ℂ) (c : ℂ) : Prop :=
   ∃ s ∈ 𝓝 c, DifferentiableOn ℂ f (s \ {c})
     ∧ (¬∃ g : ℂ → ℂ, EqOn f g (s \ {c}) ∧ DifferentiableAt ℂ g c)
 
-@[well_defined if [IsolatedUnremovableSingularity f c → ∀ ε > (0 : ℝ), ∀ (z : ℂ), z ≠ c → dist z c < ε → (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (f z)]
-  by all_goals try wd_conds]
+@[well_defined if [IsolatedUnremovableSingularity f c → ∀ ε > (0 : ℝ), ∀ (z : ℂ), z ≠ c → dist z c < ε → (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (f z)]]
 def EssentialSingularity (f : ℂ → ℂ) (c : ℂ) : Prop :=
   IsolatedUnremovableSingularity f c ∧ ¬∀ M, ∃ ε > 0, ∀ z, z ≠ c → dist z c < ε → M ≤ ‖f z‖
 

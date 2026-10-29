@@ -64,8 +64,7 @@ noncomputable def maxY (x : ℕ) : ℝ :=
 @[well_defined if [(0 : ℝ) < (↑x : ℝ),
     (0 : ℝ) < Real.log (↑x : ℝ),
     (0 : ℝ) < Real.log (Real.log (↑x : ℝ)),
-    Real.log (Real.log (↑x : ℝ)) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    Real.log (Real.log (↑x : ℝ)) ≠ (0 : ℝ)]]
 noncomputable def bestLower (x : ℕ) : ℝ :=
   (x : ℝ) * Real.log (x : ℝ) * Real.log (Real.log (Real.log (x : ℝ))) / Real.log (Real.log (x : ℝ))
 

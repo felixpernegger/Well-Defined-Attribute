@@ -47,23 +47,20 @@ def indexPairs (n : ℕ) : Finset (Fin n × Fin n) :=
 
 /-- The finite set of distinct distances determined by a configuration. -/
 @[well_defined if [well_defined% (Erdos959.indexPairs n),
-    ∀ (x : Fin n × Fin n), well_defined% (Erdos959.indexPairs n)]
-  by all_goals try wd_conds]
+    ∀ (x : Fin n × Fin n), well_defined% (Erdos959.indexPairs n)]]
 def distanceValues {n : ℕ} (P : Fin n → ℝ²) : Finset ℝ :=
   (indexPairs n).image fun ij => dist (P ij.1) (P ij.2)
 
 /-- $f(d)$: the number of unordered pairs in $P$ determining distance $d$. -/
 @[well_defined if [well_defined% (Erdos959.indexPairs n),
-    ∀ (x : Fin n × Fin n), well_defined% (Erdos959.indexPairs n)]
-  by all_goals try wd_conds]
+    ∀ (x : Fin n × Fin n), well_defined% (Erdos959.indexPairs n)]]
 def frequency {n : ℕ} (P : Fin n → ℝ²) (d : ℝ) : ℕ :=
   ((indexPairs n).filter fun ij => dist (P ij.1) (P ij.2) = d).card
 
 /-- For a fixed distance $d$, the largest multiplicity among all *other*
 represented distances (`Finset.sup` returns $0$ when there is no other value). -/
 @[well_defined if [well_defined% (Erdos959.distanceValues P),
-    ∀ (d : ℝ), well_defined% (Erdos959.frequency P d)]
-  by all_goals try wd_conds]
+    ∀ (d : ℝ), well_defined% (Erdos959.frequency P d)]]
 def runnerUpFrequency {n : ℕ} (P : Fin n → ℝ²) (d : ℝ) : ℕ :=
   ((distanceValues P).erase d).sup (frequency P)
 
@@ -74,23 +71,20 @@ contribute $0$. -/
 @[well_defined if [well_defined% (Erdos959.distanceValues P),
     ∀ (d : ℝ), well_defined% (Erdos959.frequency P d),
     ∀ (d : ℝ), well_defined% (Erdos959.runnerUpFrequency P d),
-    ∀ (d : ℝ), Erdos959.runnerUpFrequency P d ≤ Erdos959.frequency P d]
-  by all_goals try wd_conds]
+    ∀ (d : ℝ), Erdos959.runnerUpFrequency P d ≤ Erdos959.frequency P d]]
 def multiplicityGap {n : ℕ} (P : Fin n → ℝ²) : ℕ :=
   (distanceValues P).sup fun d => frequency P d - runnerUpFrequency P d
 
 /-- A configuration represents a set of size $n$ (injective) and has at least
 two distinct distances, so that $d_2$ exists. -/
-@[well_defined if [Function.Injective P → well_defined% (Erdos959.distanceValues P)]
-  by all_goals try wd_conds]
+@[well_defined if [Function.Injective P → well_defined% (Erdos959.distanceValues P)]]
 def Admissible {n : ℕ} (P : Fin n → ℝ²) : Prop :=
   Function.Injective P ∧ 2 ≤ (distanceValues P).card
 
 /-- A natural number occurs as the top-two multiplicity gap of some admissible
 $n$-point configuration. -/
 @[well_defined if [∀ (P : Fin n → EuclideanSpace ℝ (Fin (2 : ℕ))), well_defined% (Erdos959.Admissible P),
-    ∀ (P : Fin n → EuclideanSpace ℝ (Fin (2 : ℕ))), Erdos959.Admissible P → well_defined% (Erdos959.multiplicityGap P)]
-  by all_goals try wd_conds]
+    ∀ (P : Fin n → EuclideanSpace ℝ (Fin (2 : ℕ))), Erdos959.Admissible P → well_defined% (Erdos959.multiplicityGap P)]]
 def AttainableGap (n g : ℕ) : Prop :=
   ∃ P : Fin n → ℝ², Admissible P ∧ multiplicityGap P = g
 
@@ -98,8 +92,7 @@ def AttainableGap (n g : ℕ) : Prop :=
 are `Nat.choose n 2` unordered pairs, so this is a valid finite search interval. -/
 @[well_defined if [∀ (g : ℕ), well_defined% (Erdos959.AttainableGap n g),
     ∀ i ≤ n.choose (2 : ℕ), well_defined% (Erdos959.AttainableGap n i),
-    ∃ i ≤ n.choose (2 : ℕ), Erdos959.AttainableGap n i]
-  by all_goals try wd_conds]
+    ∃ i ≤ n.choose (2 : ℕ), Erdos959.AttainableGap n i]]
 def extremalGap (n : ℕ) : ℕ := by
   classical
   exact Nat.findGreatest (AttainableGap n) (Nat.choose n 2)

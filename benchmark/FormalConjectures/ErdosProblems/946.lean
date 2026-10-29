@@ -78,8 +78,7 @@ attribute [well_defined] erdos_946.variants.spiro_5040
 /-- Number of $n \le x$ with $τ(n) = τ(n+1)$. -/
 @[well_defined if [(0 : ℝ) ≤ x,
     ∀ (x_1 : ℕ), (0 : ℝ) ≤ x,
-    ∀ x_1 ∈ Finset.range (⌊x⌋₊ + (1 : ℕ)), x_1 ≠ (0 : ℕ) ∧ x_1 + (1 : ℕ) ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    ∀ x_1 ∈ Finset.range (⌊x⌋₊ + (1 : ℕ)), x_1 ≠ (0 : ℕ) ∧ x_1 + (1 : ℕ) ≠ (0 : ℕ)]]
 noncomputable def erdos946Count (x : ℝ) : ℝ :=
   ((Finset.range (⌊x⌋₊ + 1)).filter (fun n => σ 0 n = σ 0 (n + 1))).card
 

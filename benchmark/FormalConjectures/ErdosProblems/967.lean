@@ -46,8 +46,7 @@ namespace Erdos967
 
 /-- The summand $\frac{1}{n^{1+it}}$, for a natural number $n$ and $t\in\mathbb{R}$. -/
 @[well_defined if [(↑n : ℂ) = (0 : ℂ) → (1 : ℂ) + (↑t : ℂ) * Complex.I = (0 : ℂ) ∨ (0 : ℝ) < ((1 : ℂ) + (↑t : ℂ) * Complex.I).re,
-    HPow.hPow (α := ℂ) (↑n : ℂ) ((1 : ℂ) + (↑t : ℂ) * Complex.I) ≠ (0 : ℂ)]
-  by all_goals try wd_conds]
+    HPow.hPow (α := ℂ) (↑n : ℂ) ((1 : ℂ) + (↑t : ℂ) * Complex.I) ≠ (0 : ℂ)]]
 noncomputable def summand (t : ℝ) (n : ℕ) : ℂ := 1 / (n : ℂ) ^ (1 + t * Complex.I : ℂ)
 
 /--
@@ -70,7 +69,6 @@ theorem erdos_967 : answer(False) ↔
 
 #well_defined_obligations erdos_967
 attribute [well_defined by
-  all_goals try wd_eventually
   wd_pointwise
   all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
@@ -95,7 +93,6 @@ theorem erdos_967.variants.yip (t : ℝ) (ht : t ≠ 0) :
 
 #well_defined_obligations erdos_967.variants.yip
 attribute [well_defined by
-  all_goals try wd_eventually
   wd_pointwise
   all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot

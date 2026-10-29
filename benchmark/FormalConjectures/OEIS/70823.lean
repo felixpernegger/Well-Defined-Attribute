@@ -43,14 +43,12 @@ namespace OeisA70823
 
 /-- Number of digits of a natural number $n$ in base 10 (with 1 digit for 0). -/
 @[well_defined if [¬n = (0 : ℕ) → (1 : ℕ) < (10 : ℕ),
-    ¬n = (0 : ℕ) → n ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    ¬n = (0 : ℕ) → n ≠ (0 : ℕ)]]
 def numDigitsBase10 (n : ℕ) : ℕ :=
   if n = 0 then 1 else Nat.log 10 n + 1
 
 /-- Concatenate $x$ followed by $y$ in base 10. -/
-@[well_defined if [well_defined% (OeisA70823.numDigitsBase10 y)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (OeisA70823.numDigitsBase10 y)]]
 def concatenate (x y : ℕ) : ℕ :=
   x * 10 ^ (numDigitsBase10 y) + y
 

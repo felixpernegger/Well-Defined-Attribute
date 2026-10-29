@@ -42,8 +42,7 @@ so that every four-term arithmetic progression must contain at least three disti
 -/
 @[well_defined if [∀ (k : ℕ) (colouring : ↥(Finset.Icc (1 : ℕ) n) → Fin k) (progression : Set ℕ), progression ⊆ (↑(Finset.Icc (1 : ℕ) n) : Set ℕ) ∧ progression.IsAPOfLength (4 : ℕ∞) → (colouring '' {k : ↥(Finset.Icc (1 : ℕ) n) | (↑k : ℕ) ∈ progression}).Finite,
     Set.Nonempty (α := ℕ) {k : ℕ | ∃ (colouring : ↥(Finset.Icc (1 : ℕ) n) → Fin k), ∀ (progression : Set ℕ), progression ⊆ (↑(Finset.Icc (1 : ℕ) n) : Set ℕ) ∧ progression.IsAPOfLength (4 : ℕ∞) → (3 : ℕ) ≤ (colouring '' {k : ↥(Finset.Icc (1 : ℕ) n) | (↑k : ℕ) ∈ progression}).ncard},
-    BddBelow (α := ℕ) {k : ℕ | ∃ (colouring : ↥(Finset.Icc (1 : ℕ) n) → Fin k), ∀ (progression : Set ℕ), progression ⊆ (↑(Finset.Icc (1 : ℕ) n) : Set ℕ) ∧ progression.IsAPOfLength (4 : ℕ∞) → (3 : ℕ) ≤ (colouring '' {k : ↥(Finset.Icc (1 : ℕ) n) | (↑k : ℕ) ∈ progression}).ncard}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {k : ℕ | ∃ (colouring : ↥(Finset.Icc (1 : ℕ) n) → Fin k), ∀ (progression : Set ℕ), progression ⊆ (↑(Finset.Icc (1 : ℕ) n) : Set ℕ) ∧ progression.IsAPOfLength (4 : ℕ∞) → (3 : ℕ) ≤ (colouring '' {k : ↥(Finset.Icc (1 : ℕ) n) | (↑k : ℕ) ∈ progression}).ncard}]]
 noncomputable def erdos_160.h (n : ℕ) : ℕ :=
     sInf {k | ∃ (colouring : Finset.Icc 1 n → Fin k), ∀ (progression : Set ℕ),
     (progression ⊆ Finset.Icc 1 n ∧ progression.IsAPOfLength 4) →
@@ -79,7 +78,6 @@ theorem erdos_160.better_upper :
 
 #well_defined_obligations erdos_160.better_upper
 attribute [well_defined by
-  all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   -- sorry: an injective colouring (`k = n` colours) gives every 4-term AP 4 distinct colours.
   all_goals sorry
@@ -101,7 +99,6 @@ theorem erdos_160.better_lower:
 attribute [well_defined by
   all_goals try wd_eventually
   wd_pointwise
-  all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   -- sorry: an injective colouring (`k = n` colours) gives every 4-term AP 4 distinct colours.
   all_goals try (show Set.Nonempty _; sorry)

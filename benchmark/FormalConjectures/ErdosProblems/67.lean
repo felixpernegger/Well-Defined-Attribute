@@ -68,9 +68,7 @@ theorem erdos_67.variants.complex (f : ℕ → Metric.sphere (0 : ℂ) 1) (C : �
   sorry
 
 #well_defined_obligations erdos_67.variants.complex
-attribute [well_defined by
-  all_goals wd_lt_tactics
-  ] erdos_67.variants.complex
+attribute [well_defined] erdos_67.variants.complex
 
 
 end Erdos67

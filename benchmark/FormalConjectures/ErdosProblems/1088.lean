@@ -64,8 +64,7 @@ The least `m` such that every `m`-point subset of `ℝ^d` contains an `n`-point 
 pairwise distances distinct.
 -/
 @[well_defined if [(Erdos1088.cardSet d n).Nonempty,
-    BddBelow (Erdos1088.cardSet d n)]
-  by all_goals try wd_conds]
+    BddBelow (Erdos1088.cardSet d n)]]
 noncomputable def f (d n : ℕ) : ℕ := sInf (cardSet d n)
 
 /-- `f d n` is the least cardinality with the required distinct-distance property. -/

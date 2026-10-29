@@ -32,8 +32,6 @@ theorem carlson {f : ℂ → ℂ} (f_diff : Differentiable ℂ f)
     (f_nat : ∀ n : ℕ, f n = 0): f = 0 := by sorry
 
 #well_defined_obligations carlson
-attribute [well_defined by
-  all_goals wd_lt_tactics
-  ] carlson
+attribute [well_defined] carlson
 
 end Main

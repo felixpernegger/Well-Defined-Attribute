@@ -46,8 +46,7 @@ def encode (C : Code σ) (ws : List C) : List σ :=
 def UniquelyDecodable (C : Code σ) : Prop :=
   Function.Injective (encode C)
 
-@[well_defined if [∀ x ∈ C, HPow.hPow (α := ℚ) (↑(Fintype.card σ) : ℚ) x.length ≠ (0 : ℚ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ C, HPow.hPow (α := ℚ) (↑(Fintype.card σ) : ℚ) x.length ≠ (0 : ℚ)]]
 def kraftSum (C : Code σ) : ℚ :=
   ∑ w ∈ C, (1 : ℚ) / ((Fintype.card σ : ℚ) ^ w.length)
 

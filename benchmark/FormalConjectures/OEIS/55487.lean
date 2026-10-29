@@ -73,8 +73,7 @@ def isFactorialPrime (n : ℕ) : Prop :=
     ∀ (p : ℕ), Nat.Prime p → n.factorial.sqrt < p → p - (1 : ℕ) ∣ n.factorial → p - (1 : ℕ) ∣ n.factorial,
     ∀ (p : ℕ), Nat.Prime p → n.factorial.sqrt < p → p - (1 : ℕ) ∣ n.factorial → p - (1 : ℕ) ≠ (0 : ℕ),
     Set.Nonempty (α := ℕ) {p : ℕ | Nat.Prime p ∧ n.factorial.sqrt < p ∧ p - (1 : ℕ) ∣ n.factorial ∧ Nat.Prime (n.factorial / (p - (1 : ℕ)) + (1 : ℕ))},
-    BddBelow (α := ℕ) {p : ℕ | Nat.Prime p ∧ n.factorial.sqrt < p ∧ p - (1 : ℕ) ∣ n.factorial ∧ Nat.Prime (n.factorial / (p - (1 : ℕ)) + (1 : ℕ))}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {p : ℕ | Nat.Prime p ∧ n.factorial.sqrt < p ∧ p - (1 : ℕ) ∣ n.factorial ∧ Nat.Prime (n.factorial / (p - (1 : ℕ)) + (1 : ℕ))}]]
 noncomputable def p (n : ℕ) : ℕ :=
   sInf {p : ℕ | Nat.Prime p ∧ Nat.sqrt n.factorial < p ∧ (p - 1) ∣ n.factorial ∧
     Nat.Prime (n.factorial / (p - 1) + 1)}
@@ -83,8 +82,7 @@ noncomputable def p (n : ℕ) : ℕ :=
 @[well_defined if [well_defined% (OeisA55487.p n),
     (1 : ℕ) ≤ OeisA55487.p n,
     OeisA55487.p n - (1 : ℕ) ∣ n.factorial,
-    OeisA55487.p n - (1 : ℕ) ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    OeisA55487.p n - (1 : ℕ) ≠ (0 : ℕ)]]
 noncomputable def q (n : ℕ) : ℕ :=
   n.factorial / (p n - 1) + 1
 

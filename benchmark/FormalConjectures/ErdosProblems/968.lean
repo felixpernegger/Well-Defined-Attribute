@@ -57,8 +57,7 @@ This corresponds to the classical sequence `(p₁/1, p₂/2, p₃/3, ...)` while
 `0`-based indexing; in particular, the denominator is always positive.
 -/
 @[well_defined if [(↑n : ℕ∞) < (Set.ofPred Nat.Prime).encard,
-    (↑n : ℝ) + (1 : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    (↑n : ℝ) + (1 : ℝ) ≠ (0 : ℝ)]]
 noncomputable def u (n : ℕ) : ℝ :=
   (n.nth Nat.Prime : ℝ) / (n + 1)
 

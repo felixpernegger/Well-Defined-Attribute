@@ -53,8 +53,7 @@ $$a(n) = \frac{(12n + 6)! \cdot (6n + 9)!}{108 \cdot (4n + 2)! \cdot
 It is conjectured that $a(n)$ are integers.
 -/
 @[well_defined if [(108 : ℕ) * (((4 : ℕ) * n + (2 : ℕ)).factorial * ((2 : ℕ) * n + (3 : ℕ)).factorial * ((6 : ℕ) * n + (5 : ℕ)).factorial ^ (2 : ℕ)) ∣ ((12 : ℕ) * n + (6 : ℕ)).factorial * ((6 : ℕ) * n + (9 : ℕ)).factorial,
-    (108 : ℕ) * (((4 : ℕ) * n + (2 : ℕ)).factorial * ((2 : ℕ) * n + (3 : ℕ)).factorial * ((6 : ℕ) * n + (5 : ℕ)).factorial ^ (2 : ℕ)) ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    (108 : ℕ) * (((4 : ℕ) * n + (2 : ℕ)).factorial * ((2 : ℕ) * n + (3 : ℕ)).factorial * ((6 : ℕ) * n + (5 : ℕ)).factorial ^ (2 : ℕ)) ≠ (0 : ℕ)]]
 def a (n : ℕ) : ℕ :=
   let num : ℕ := (12 * n + 6)! * (6 * n + 9)!
   let den_base : ℕ := (4 * n + 2)! * (2 * n + 3)! * ((6 * n + 5)!)^2

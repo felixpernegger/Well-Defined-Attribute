@@ -52,8 +52,7 @@ variable {n q : ℕ}
 
 /-- The suffix of a word `w : Fin n → Fin q` of length `k + 1` (the last `k + 1` characters). -/
 @[well_defined _ _ x4 if [(↑k : ℕ) ≤ n,
-    (1 : ℕ) ≤ n - (↑k : ℕ)]
-  by all_goals try wd_conds]
+    (1 : ℕ) ≤ n - (↑k : ℕ)]]
 def wordSuffix (w : Fin n → Fin q) (k : Fin n) : Fin (k + 1) → Fin q :=
   fun i => w ⟨n - k - 1 + i, by omega⟩
 
@@ -64,8 +63,7 @@ def wordPrefix (w : Fin n → Fin q) (k : Fin n) : Fin (k + 1) → Fin q :=
 
 /-- Two sets of words $A, B$ over `Fin q` of length `n` are suffix-prefix avoiding if no
 nonempty suffix of any word in $A$ equals any prefix of any word in $B$ of the same length. -/
-@[well_defined if [∀ a ∈ A, ∀ b ∈ B, ∀ (k : Fin n) (a_3 : Fin ((↑k : ℕ) + (1 : ℕ))), well_defined% (SuffixPrefixAvoidance.wordSuffix a k a_3)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ a ∈ A, ∀ b ∈ B, ∀ (k : Fin n) (a_3 : Fin ((↑k : ℕ) + (1 : ℕ))), well_defined% (SuffixPrefixAvoidance.wordSuffix a k a_3)]]
 def IsSuffixPrefixAvoiding (A B : Finset (Fin n → Fin q)) : Prop :=
   ∀ a ∈ A, ∀ b ∈ B, ∀ k : Fin n, wordSuffix a k ≠ wordPrefix b k
 

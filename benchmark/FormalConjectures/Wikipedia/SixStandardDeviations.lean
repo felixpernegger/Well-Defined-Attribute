@@ -102,7 +102,6 @@ theorem six_standard_deviations.variants.random_bound :
 #well_defined_obligations six_standard_deviations.variants.random_bound
 attribute [well_defined by
   all_goals
-    intros
     exact mul_nonneg (Nat.cast_nonneg _)
       (Real.log_nonneg ((le_add_of_nonneg_left (Nat.cast_nonneg _)).trans' (by norm_num)))
   ] six_standard_deviations.variants.random_bound

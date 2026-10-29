@@ -58,8 +58,7 @@ recorded here so the `assuming` clause on that theorem can name them. -/
 /-- The cutoff $m^{1/4 + \varepsilon}$ of Theorem 1.3 of [Po17]. -/
 @[well_defined if [(0 : ℝ) ≤ (↑m : ℝ),
     (↑m : ℝ) = (0 : ℝ) → (4 : ℝ) ≠ (0 : ℝ),
-    (↑m : ℝ) = (0 : ℝ) → (0 : ℝ) ≤ (1 / 4 : ℝ) + ε]
-  by all_goals try wd_conds]
+    (↑m : ℝ) = (0 : ℝ) → (0 : ℝ) ≤ (1 / 4 : ℝ) + ε]]
 noncomputable def residuePrimeUpperBound (m : ℕ) (ε : ℝ) : ℝ := (m : ℝ) ^ ((1 / 4 : ℝ) + ε)
 
 /--
@@ -70,8 +69,7 @@ does in the paper.
 -/
 @[well_defined if [well_defined% (Erdos1141.residuePrimeUpperBound m ε),
     ∀ (x : ℕ), well_defined% (Erdos1141.residuePrimeUpperBound m ε),
-    ∀ x ∈ Finset.range (⌈Erdos1141.residuePrimeUpperBound m ε⌉₊ + (1 : ℕ)), Nat.Prime x → well_defined% (Erdos1141.residuePrimeUpperBound m ε)]
-  by all_goals try wd_conds]
+    ∀ x ∈ Finset.range (⌈Erdos1141.residuePrimeUpperBound m ε⌉₊ + (1 : ℕ)), Nat.Prime x → well_defined% (Erdos1141.residuePrimeUpperBound m ε)]]
 noncomputable def residuePrimesUpTo (m : ℕ) (χ : DirichletCharacter ℂ m) (ε : ℝ) : Finset ℕ := by
   classical
   exact (Finset.range (⌈residuePrimeUpperBound m ε⌉₊ + 1)).filter fun ℓ =>
@@ -117,8 +115,7 @@ attribute [well_defined by
 /--
 The property that $n-k^2$ is prime for all $k$ with $(n,k)=1$ and $k^2 < n$.
 -/
-@[well_defined if [∀ (k : ℕ), k ^ (2 : ℕ) < n → n.Coprime k → k ^ (2 : ℕ) ≤ n]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (k : ℕ), k ^ (2 : ℕ) < n → n.Coprime k → k ^ (2 : ℕ) ≤ n]]
 def Erdos1141Prop (n : ℕ) : Prop :=
   ∀ k, k ^ 2 < n → Coprime n k → (n - k ^ 2).Prime
 

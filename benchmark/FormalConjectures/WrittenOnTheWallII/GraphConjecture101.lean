@@ -53,8 +53,7 @@ variable {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α]
 /-- The independence number of the subgraph induced on $V \setminus \{v\}$
 (i.e., the graph $G - v$). -/
 -- port: some conditions below did not re-elaborate in the old design; check them.
-@[well_defined if [BddAbove (α := ℕ) {n : ℕ | ∃ (s : Finset (↑(Set.univ \ {v}) : Type u_1)), SimpleGraph.IsNIndepSet (SimpleGraph.induce (Set.univ \ {v}) G) n s}]
-  by all_goals try wd_conds]
+@[well_defined if [BddAbove (α := ℕ) {n : ℕ | ∃ (s : Finset (↑(Set.univ \ {v}) : Type u_1)), SimpleGraph.IsNIndepSet (SimpleGraph.induce (Set.univ \ {v}) G) n s}]]
 noncomputable def indepNumDeleteVertex (G : SimpleGraph α) (v : α) : ℕ :=
   (G.induce (Set.univ \ {v})).indepNum
 

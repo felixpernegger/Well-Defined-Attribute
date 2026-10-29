@@ -48,8 +48,7 @@ $a(n)$ = greatest prime of the form $k(n-k)-1$, or $0$ if no such prime exists.
     ∀ x ∈ Finset.Icc (1 : ℕ) (n / (2 : ℕ)), x ≤ n ∧ (1 : ℕ) ≤ x * (n - x),
     ∀ (x x : ℕ), (2 : ℕ) ∣ n,
     ∀ (x x : ℕ), x ∈ Finset.Icc (1 : ℕ) (n / (2 : ℕ)) → x ≤ n → x ≤ n,
-    ∀ (x x : ℕ), x ∈ Finset.Icc (1 : ℕ) (n / (2 : ℕ)) → x ≤ n ∧ (1 : ℕ) ≤ x * (n - x)]
-  by all_goals try wd_conds]
+    ∀ (x x : ℕ), x ∈ Finset.Icc (1 : ℕ) (n / (2 : ℕ)) → x ≤ n ∧ (1 : ℕ) ≤ x * (n - x)]]
 def a (n : ℕ) : ℕ :=
   (Finset.Icc 1 (n / 2))
   |>.image (fun k => k * (n - k) - 1)

@@ -42,8 +42,7 @@ namespace Erdos428
 The density ratio of set $A$ up to $n$ relative to the prime counting function $\pi(n)$.
 -/
 @[well_defined if [(A ∩ Icc (1 : ℕ) n).Finite,
-    (↑n.primeCounting : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    (↑n.primeCounting : ℝ) ≠ (0 : ℝ)]]
 noncomputable def primeDensityRatio (A : Set ℕ) (n : ℕ) : ℝ :=
   (A ∩ Icc 1 n).ncard / (primeCounting n)
 

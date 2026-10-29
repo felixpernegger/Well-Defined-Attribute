@@ -56,7 +56,6 @@ FormalConjectures/ErdosProblems/264.lean for another possible definition.
     (∀ (n : ℕ), a n > (0 : ℕ)) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > (0 : ℕ)) ∧ Tendsto (fun (n : ℕ) ↦ HDiv.hDiv (α := ℝ) (↑(a n) : ℝ) (↑(b n) : ℝ)) atTop (𝓝 (1 : ℝ)) → ∀ (n : ℕ), (↑(b n) : ℝ) ≠ (0 : ℝ),
     (∀ (n : ℕ), a n > (0 : ℕ)) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > (0 : ℕ)) ∧ Tendsto (fun (n : ℕ) ↦ HDiv.hDiv (α := ℝ) (↑(a n) : ℝ) (↑(b n) : ℝ)) atTop (𝓝 (1 : ℝ)) → Summable (α := ℝ) fun (n : ℕ) ↦ (1 : ℝ) / (↑(b n) : ℝ)]
   by
-    all_goals try wd_eventually
     -- `b n > 0` for all `n` (`Tendsto` and `Summable` only need it eventually).
     wd_pointwise
     all_goals try wd_conds]
@@ -74,7 +73,6 @@ reciprocal sum. -/
     (∀ (n : ℕ), a n > (0 : ℕ)) → Monotone a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > (0 : ℕ)) ∧ Tendsto (fun (n : ℕ) ↦ HDiv.hDiv (α := ℝ) (↑(a n) : ℝ) (↑(b n) : ℝ)) atTop (𝓝 (1 : ℝ)) → ∀ (n : ℕ), (↑(b n) : ℝ) ≠ (0 : ℝ),
     (∀ (n : ℕ), a n > (0 : ℕ)) → Monotone a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > (0 : ℕ)) ∧ Tendsto (fun (n : ℕ) ↦ HDiv.hDiv (α := ℝ) (↑(a n) : ℝ) (↑(b n) : ℝ)) atTop (𝓝 (1 : ℝ)) → Summable (α := ℝ) fun (n : ℕ) ↦ (1 : ℝ) / (↑(b n) : ℝ)]
   by
-    all_goals try wd_eventually
     -- `b n > 0` for all `n` (`Tendsto` and `Summable` only need it eventually).
     wd_pointwise
     all_goals try wd_conds]

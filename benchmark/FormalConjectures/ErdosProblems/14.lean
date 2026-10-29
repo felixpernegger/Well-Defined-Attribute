@@ -45,20 +45,17 @@ The number of integers in $\{1,\ldots,N\}$ which are not representable in exactl
 as the sum of two elements from $A$ (either because they are not representable at all, or
 because they are representable in more than one way).
 -/
-@[well_defined if [(Set.Icc (1 : ℕ) N \ allUniqueSums A).Finite]
-  by all_goals try wd_conds]
+@[well_defined if [(Set.Icc (1 : ℕ) N \ allUniqueSums A).Finite]]
 noncomputable def nonUniqueSumCount (A : Set ℕ) (N : ℕ) : ℝ :=
   ((Set.Icc 1 N) \ (allUniqueSums A)).ncard
 
 @[well_defined if [(0 : ℝ) ≤ (↑N : ℝ),
     (↑N : ℝ) = (0 : ℝ) → (2 : ℝ) ≠ (0 : ℝ),
-    (↑N : ℝ) = (0 : ℝ) → (0 : ℝ) ≤ (1 / 2 : ℝ) - ε]
-  by all_goals try wd_conds]
+    (↑N : ℝ) = (0 : ℝ) → (0 : ℝ) ≤ (1 / 2 : ℝ) - ε]]
 noncomputable def almostSquareRoot (ε : ℝ) (N : ℕ) : ℝ :=
   N ^ (1/2 - ε)
 
-@[well_defined if [(0 : ℝ) ≤ (↑N : ℝ)]
-  by all_goals try wd_conds]
+@[well_defined if [(0 : ℝ) ≤ (↑N : ℝ)]]
 noncomputable def squareRoot (N : ℕ) : ℝ :=
   Real.sqrt N
 

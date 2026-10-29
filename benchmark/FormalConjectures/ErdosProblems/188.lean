@@ -46,7 +46,7 @@ The set of numbers $k$ such that $\mathbb{R}^2$ can be red/blue coloured with no
 points unit distance apart, and no $k$-term arithmetic progression of blue points with distance 1.
 -/
 -- port: the proof of `‖d‖` (`0 ≤ normSq d`) moved here from the statements using `s`.
-@[well_defined by all_goals wd_lt_tactics]
+@[well_defined]
 def s := { k : ℕ | ∃ blue : Set ℂ,
   (Set.univ \ blue).Pairwise (fun c₁ c₂ => dist c₁ c₂ ≠ 1) ∧
     ¬ (∃ᵉ (bs ⊆ blue) (z) (d), ‖d‖ = 1 ∧ bs.IsAPOfLengthWith k z d) }

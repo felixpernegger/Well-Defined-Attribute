@@ -161,8 +161,7 @@ private lemma M_eq_image (n : ℕ) :
 
 /-- A computable stand-in for `MaxOverlap`. `Overlap` is already computable; the only obstacle
 is the `iSup`, and `maxOverlap_eq_sup` says it agrees with this `Finset.sup`. -/
-@[well_defined if [∀ (k : ℤ), well_defined% (Erdos36.Overlap A B k)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (k : ℤ), well_defined% (Erdos36.Overlap A B k)]]
 private def maxOverlapC (A B : Finset ℤ) : ℕ :=
   ((A ×ˢ B).image fun p => p.1 - p.2).sup (Overlap A B)
 

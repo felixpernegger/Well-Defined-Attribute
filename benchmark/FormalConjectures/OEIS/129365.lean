@@ -41,16 +41,14 @@ namespace OeisA129365
 
 /-- $a(n) = \frac{\prod_{j=1}^n \prod_{k=1}^n \gcd(j,k)}{\prod_{k=1}^n (\lfloor n/k \rfloor!)^k}$. -/
 @[well_defined if [∀ x ∈ Finset.Icc (1 : ℕ) n, x ∣ n ∧ x ≠ (0 : ℕ),
-    ∏ k ∈ Finset.Icc (1 : ℕ) n, HPow.hPow (α := ℚ) (↑(n / k).factorial : ℚ) k ≠ (0 : ℚ)]
-  by all_goals try wd_conds]
+    ∏ k ∈ Finset.Icc (1 : ℕ) n, HPow.hPow (α := ℚ) (↑(n / k).factorial : ℚ) k ≠ (0 : ℚ)]]
 def a (n : ℕ) : ℚ :=
   let num : ℚ := (Finset.Icc 1 n).prod fun j => (Finset.Icc 1 n).prod fun k => Nat.gcd j k
   let den : ℚ := (Finset.Icc 1 n).prod fun k => (n / k).factorial ^ k
   num / den
 
 /-- Sequence A004125: sum of remainders $n \bmod k$ for $1 \le k \le n$. -/
-@[well_defined if [∀ x ∈ Finset.Icc (1 : ℕ) n, (0 : ℕ) < x]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.Icc (1 : ℕ) n, (0 : ℕ) < x]]
 def b (n : ℕ) : ℕ :=
   ∑ k ∈ Finset.Icc 1 n, (n % k)
 

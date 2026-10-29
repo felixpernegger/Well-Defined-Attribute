@@ -48,8 +48,7 @@ def lcmMatrix (n : ℕ) : Matrix (Fin n) (Fin n) ℚ :=
 
 /-- Numerator of $1/\det(M)$ where $M$ is the $n \times n$ matrix with
 $M[i,j] = 1/\operatorname{lcm}(i+1,j+1)$. -/
-@[well_defined if [(OeisA60841.lcmMatrix n).det ≠ (0 : ℚ)]
-  by all_goals try wd_conds]
+@[well_defined if [(OeisA60841.lcmMatrix n).det ≠ (0 : ℚ)]]
 def a (n : ℕ) : ℤ :=
   ((lcmMatrix n).det)⁻¹.num
 

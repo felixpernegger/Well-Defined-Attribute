@@ -93,8 +93,7 @@ noncomputable def countA (x v : ℕ) : ℕ :=
 
 /-- $v_0$ is a most frequent value among $a(1), \dots, a(x)$. -/
 @[well_defined if [∀ (v : ℕ), well_defined% (OeisA182126.countA x v),
-    ∀ (v : ℕ), well_defined% (OeisA182126.countA x v₀)]
-  by all_goals try wd_conds]
+    ∀ (v : ℕ), well_defined% (OeisA182126.countA x v₀)]]
 def IsMostFrequent (x v₀ : ℕ) : Prop :=
   ∀ v : ℕ, countA x v ≤ countA x v₀
 

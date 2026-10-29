@@ -56,8 +56,7 @@ Let $g(k)>k+1$ be the smallest $n$ such that all prime factors of $\binom{n}{k}$
 -/
 @[well_defined if [∀ (m : ℕ), k + (1 : ℕ) < m → m.choose k ≠ (1 : ℕ),
     Set.Nonempty (α := ℕ) {m : ℕ | k + (1 : ℕ) < m ∧ k < (m.choose k).minFac},
-    BddBelow (α := ℕ) {m : ℕ | k + (1 : ℕ) < m ∧ k < (m.choose k).minFac}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {m : ℕ | k + (1 : ℕ) < m ∧ k < (m.choose k).minFac}]]
 noncomputable def g (k : ℕ) : ℕ := sInf {m | k + 1 < m ∧ k < (m.choose k).minFac}
 
 -- TODO: Add erdos_1095.

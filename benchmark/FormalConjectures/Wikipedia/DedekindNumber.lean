@@ -241,8 +241,7 @@ attribute [well_defined] toSperner_fromSperner
   The set of monotone Boolean functions on `n` variables is in bijection
   with the set of Sperner families of subsets of `Fin n`.
 -/
-@[well_defined if [∀ (x : { f : (Fin n → Bool) → Bool // Monotone f }) (f : (Fin n → Bool) → Bool) (hf : Monotone f), x = ⟨f, hf⟩ → well_defined% (DedekindNumber.toSperner f)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (x : { f : (Fin n → Bool) → Bool // Monotone f }) (f : (Fin n → Bool) → Bool) (hf : Monotone f), x = ⟨f, hf⟩ → well_defined% (DedekindNumber.toSperner f)]]
 def equivMonotoneSperner (n : ℕ) :
     {f : (Fin n → Bool) → Bool // Monotone f} ≃
     {A : Finset (Finset (Fin n)) // IsSperner A} where

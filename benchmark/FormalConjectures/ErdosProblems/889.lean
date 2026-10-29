@@ -43,8 +43,7 @@ $v(n,k)$ counts the prime factors of $n+k$ which do not divide $n+i$
 for all $0 \le i < k$.
 -/
 @[well_defined if [n + k ≠ (0 : ℕ),
-    ∀ (x : ℕ), n + k ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    ∀ (x : ℕ), n + k ≠ (0 : ℕ)]]
 def v (n k : ℕ) : ℕ :=
   ((n + k).primeFactors.filter (fun p =>
     ∀ i ∈ range k, ¬ p ∣ n + i)).card
@@ -52,8 +51,7 @@ def v (n k : ℕ) : ℕ :=
 /--
 $v_0(n)$ is the supremum of $v(n,k)$ for all $k \ge 0$.
 -/
-@[well_defined if [∀ (k : ℕ), well_defined% (Erdos889.v n k)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (k : ℕ), well_defined% (Erdos889.v n k)]]
 noncomputable def v₀ (n : ℕ) : ℕ∞ :=
   ⨆ k, (v n k : ℕ∞)
 
@@ -85,8 +83,7 @@ attribute [well_defined] erdos_889.variants.v0_gt_1
 /--
 $v_l(n)$ is the supremum of $v(n,k)$ for all $k \ge l$
 -/
-@[well_defined if [∀ k ≥ l, well_defined% (Erdos889.v n k)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ k ≥ l, well_defined% (Erdos889.v n k)]]
 noncomputable def v_l (l n : ℕ) : ℕ∞ :=
   ⨆ k ≥ l, (v n k : ℕ∞)
 
@@ -125,8 +122,7 @@ where $\alpha$ is the multiplicity of $p$ in the factorization of $n+k$.
 -/
 @[well_defined if [n + k ≠ (0 : ℕ),
     ∀ (x : ℕ), n + k ≠ (0 : ℕ),
-    ∀ x ∈ (n + k).primeFactors, ∀ i ∈ range k, n + k ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    ∀ x ∈ (n + k).primeFactors, ∀ i ∈ range k, n + k ≠ (0 : ℕ)]]
 def V (n k : ℕ) : ℕ :=
   ((n + k).primeFactors.filter (fun p =>
     ∀ i ∈ range k, ¬ p ^ ((n + k).factorization p) ∣ n + i)).card
@@ -134,8 +130,7 @@ def V (n k : ℕ) : ℕ :=
 /--
 $V_l(n)$ is the supremum of $V(n,k)$ for all $k \ge l$
 -/
-@[well_defined if [∀ k ≥ l, well_defined% (Erdos889.V n k)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ k ≥ l, well_defined% (Erdos889.V n k)]]
 noncomputable def V_l (l n : ℕ) : ℕ∞ :=
   ⨆ k ≥ l, (V n k : ℕ∞)
 

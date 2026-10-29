@@ -48,7 +48,7 @@ open MeasureTheory Polynomial
 /-- The set $\{ z \in \mathbb{C} : \lvert f(z)\rvert\leq 1\}$ -/
 -- port: the trivial dumped condition `0 ≤ normSq (eval z f)` (from `‖·‖ = √(normSq ·)`) dropped
 -- and proved.
-@[well_defined by all_goals try exact Complex.normSq_nonneg _]
+@[well_defined]
 def levelSet (f : Polynomial ℂ) : Set ℂ :=
   {z : ℂ | ‖f.eval z‖ ≤ 1}
 
@@ -95,7 +95,7 @@ open Polynomial Erdos1043
 /-- The set $\{ z \in \mathbb{C} : \lvert f(z)\rvert < 1\}$ -/
 -- port: the trivial dumped condition `0 ≤ normSq (eval z f)` (from `‖·‖ = √(normSq ·)`) dropped
 -- and proved.
-@[well_defined by all_goals try exact Complex.normSq_nonneg _]
+@[well_defined]
 def openLevelSet (f : Polynomial ℂ) : Set ℂ :=
   {z : ℂ | ‖f.eval z‖ < 1}
 

@@ -56,8 +56,7 @@ def OfFiniteOrder {E F: Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     (0 : ℝ) < ⨅ (z : { z : ℂ // ‖z‖ = r }), ‖f (↑z : ℂ)‖,
     BddAbove (α := ℝ) (range fun (z : { z : ℂ // ‖z‖ = r }) ↦ ‖f (↑z : ℂ)‖),
     (0 : ℝ) < ⨆ (z : { z : ℂ // ‖z‖ = r }), ‖f (↑z : ℂ)‖,
-    log (⨆ (z : { z : ℂ // ‖z‖ = r }), ‖f (↑z : ℂ)‖) ≠ (0 : ℝ)]
-  by all_goals try first | wd_conds | exact Complex.normSq_nonneg _]
+    log (⨆ (z : { z : ℂ // ‖z‖ = r }), ‖f (↑z : ℂ)‖) ≠ (0 : ℝ)]]
 noncomputable def ratio (r : ℝ) (f : ℂ → ℂ) : ℝ :=
   (⨅ z : {z : ℂ // ‖z‖ = r}, ‖f z‖).log / (⨆ z : {z : ℂ // ‖z‖ = r}, ‖f z‖).log
 

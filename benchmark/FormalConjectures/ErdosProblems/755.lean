@@ -81,8 +81,7 @@ noncomputable def anySizeEquilateralTriangleCount (d : ℕ)
 /-- Maximum number of unit equilateral triangles spanned by $n$ points in $\mathbb{R}^d$. -/
 @[well_defined if [∀ (m : ℕ) (P : Finset (ℝ^d)), P.card = n → well_defined% (Erdos755.unitEquilateralTriangleCount d P),
     Set.Nonempty (α := ℕ) {m : ℕ | ∃ (P : Finset (ℝ^d)), P.card = n ∧ Erdos755.unitEquilateralTriangleCount d P = m},
-    BddAbove (α := ℕ) {m : ℕ | ∃ (P : Finset (ℝ^d)), P.card = n ∧ Erdos755.unitEquilateralTriangleCount d P = m}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {m : ℕ | ∃ (P : Finset (ℝ^d)), P.card = n ∧ Erdos755.unitEquilateralTriangleCount d P = m}]]
 noncomputable def TUnit (d n : ℕ) : ℕ :=
   sSup {m : ℕ | ∃ P : Finset (EuclideanSpace ℝ (Fin d)),
     P.card = n ∧ unitEquilateralTriangleCount d P = m}
@@ -90,8 +89,7 @@ noncomputable def TUnit (d n : ℕ) : ℕ :=
 /-- Maximum number of equilateral triangles of any size spanned by $n$ points in $\mathbb{R}^d$. -/
 @[well_defined if [∀ (m : ℕ) (P : Finset (ℝ^d)), P.card = n → well_defined% (Erdos755.anySizeEquilateralTriangleCount d P),
     Set.Nonempty (α := ℕ) {m : ℕ | ∃ (P : Finset (ℝ^d)), P.card = n ∧ Erdos755.anySizeEquilateralTriangleCount d P = m},
-    BddAbove (α := ℕ) {m : ℕ | ∃ (P : Finset (ℝ^d)), P.card = n ∧ Erdos755.anySizeEquilateralTriangleCount d P = m}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {m : ℕ | ∃ (P : Finset (ℝ^d)), P.card = n ∧ Erdos755.anySizeEquilateralTriangleCount d P = m}]]
 noncomputable def TAnySize (d n : ℕ) : ℕ :=
   sSup {m : ℕ | ∃ P : Finset (EuclideanSpace ℝ (Fin d)),
     P.card = n ∧ anySizeEquilateralTriangleCount d P = m}

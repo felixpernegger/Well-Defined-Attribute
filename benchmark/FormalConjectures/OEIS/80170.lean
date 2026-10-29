@@ -68,7 +68,6 @@ Then $k / P > P$.
 -- prime power divisor and `P` is the junk `getD … 0 = 0`.
 @[well_defined if [(2 : ℕ) ≤ k]
   by
-  all_goals try wd_conds
   all_goals try
     obtain ⟨p, hp, hpk⟩ := Nat.exists_prime_and_dvd (show k ≠ 1 by omega)
     have hmem : p ∈ k.divisors.filter IsPrimePow :=

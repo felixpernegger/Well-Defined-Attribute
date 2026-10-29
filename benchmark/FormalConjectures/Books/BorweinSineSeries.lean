@@ -64,7 +64,6 @@ theorem borwein_sine_series :
 
 #well_defined_obligations borwein_sine_series
 attribute [well_defined by
-  all_goals try wd_eventually
   wd_pointwise
   all_goals positivity
   ] borwein_sine_series

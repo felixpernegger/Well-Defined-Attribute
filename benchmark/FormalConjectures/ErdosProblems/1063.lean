@@ -51,8 +51,7 @@ $0 \le i < k$ divide $\binom{n}{k}$.
 @[well_defined if [∀ (m : ℕ), (2 : ℕ) * k ≤ m → ∀ i0 < k, i0 ≤ m,
     ∀ (m : ℕ), (2 : ℕ) * k ≤ m → ∀ i0 < k, ¬m - i0 ∣ m.choose k → ∀ i < k, i ≠ i0 → i ≤ m,
     Set.Nonempty (α := ℕ) {m : ℕ | (2 : ℕ) * k ≤ m ∧ ∃ i0 < k, ¬m - i0 ∣ m.choose k ∧ ∀ i < k, i ≠ i0 → m - i ∣ m.choose k},
-    BddBelow (α := ℕ) {m : ℕ | (2 : ℕ) * k ≤ m ∧ ∃ i0 < k, ¬m - i0 ∣ m.choose k ∧ ∀ i < k, i ≠ i0 → m - i ∣ m.choose k}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {m : ℕ | (2 : ℕ) * k ≤ m ∧ ∃ i0 < k, ¬m - i0 ∣ m.choose k ∧ ∀ i < k, i ≠ i0 → m - i ∣ m.choose k}]]
 noncomputable def n (k : ℕ) : ℕ :=
   sInf {m | 2 * k ≤ m ∧ ∃ i0 < k, ¬ (m - i0) ∣ m.choose k ∧
     ∀ i < k, i ≠ i0 → (m - i) ∣ m.choose k}
@@ -132,9 +131,7 @@ theorem erdos_1063.variants.small_values :
 
 #well_defined_obligations erdos_1063.variants.small_values
 attribute [well_defined by
-  all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
-  all_goals try omega
   · exact ⟨4, by decide⟩
   · exact ⟨6, by decide⟩
   · exact ⟨9, by decide⟩
@@ -152,9 +149,7 @@ theorem erdos_1063.variants.monier_upper_bound {k : ℕ} (hk : 3 ≤ k) :
 
 #well_defined_obligations erdos_1063.variants.monier_upper_bound
 attribute [well_defined by
-  all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
-  all_goals try omega
   -- sorry: `k!` lies in the set for `k ≥ 3` (Monier): `C(k!, k) = ∏_{1 ≤ i < k} (k! - i)` is
   -- divisible by each `k! - i`, but `≡ ±(k - 1)! ≢ 0 (mod k!)`, so `i0 = 0` works.
   sorry
@@ -175,9 +170,7 @@ theorem erdos_1063.variants.cambie_upper_bound {k : ℕ} (hk : 3 ≤ k) :
 
 #well_defined_obligations erdos_1063.variants.cambie_upper_bound
 attribute [well_defined by
-  all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
-  all_goals try omega
   -- sorry: `k!` lies in the set for `k ≥ 3` (Monier): `C(k!, k) = ∏_{1 ≤ i < k} (k! - i)` is
   -- divisible by each `k! - i`, but `≡ ±(k - 1)! ≢ 0 (mod k!)`, so `i0 = 0` works.
   sorry

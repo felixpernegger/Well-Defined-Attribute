@@ -42,8 +42,7 @@ open Filter
 prime divisor of $m$. -/
 @[well_defined if [∀ (x m : ℕ), m < n → m.Composite → m ≠ (1 : ℕ),
     Set.Nonempty (α := ℕ) {x : ℕ | ∃ m < n, ∃ (_ : m.Composite), m + m.minFac = x},
-    BddAbove (α := ℕ) {x : ℕ | ∃ m < n, ∃ (_ : m.Composite), m + m.minFac = x}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {x : ℕ | ∃ m < n, ∃ (_ : m.Composite), m + m.minFac = x}]]
 noncomputable def F (n : ℕ) : ℕ := sSup {m + m.minFac | (m < n) (_ : m.Composite)}
 
 /-- Note that trivially $F(n) \leq n + \sqrt{n}$. -/

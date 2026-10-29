@@ -47,16 +47,14 @@ def HasPrimeFactorsIn (P : Set ℕ) (n : ℕ) : Prop :=
 The infinite, strictly increasing sequence $\{a_0, a_1, \dots\}$ of integers
 whose prime factors all belong to $P$.
 -/
-@[well_defined _ x1 if [(↑x1 : ℕ∞) < (Set.ofPred (Erdos269.HasPrimeFactorsIn P)).encard]
-  by all_goals try wd_conds]
+@[well_defined _ x1 if [(↑x1 : ℕ∞) < (Set.ofPred (Erdos269.HasPrimeFactorsIn P)).encard]]
 noncomputable def a (P : Set ℕ) : ℕ → ℕ := Nat.nth <| HasPrimeFactorsIn P
 
 /--
 The $n$-th partial least common multiple, $[a_0, \dots, a_{n-1}]$, which is
 the LCM of the first $n$ integers in the sequence.
 -/
-@[well_defined if [∀ (a : ℕ), well_defined% (Erdos269.a P a)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (a : ℕ), well_defined% (Erdos269.a P a)]]
 noncomputable def partialLcm (P : Set ℕ) (n : ℕ) : ℕ :=
   -- We take the LCM of `{a P 0, ..., a P n}`.
   (Finset.range n).lcm (a P)
@@ -69,7 +67,6 @@ The sum $\sum_{n=1}^\infty \frac{1}{[a_0,\ldots,a_{n - 1}]}$.
     Summable (α := ℝ) fun (n : ℕ) ↦ (1 : ℝ) / (↑(Erdos269.partialLcm P n) : ℝ)]
   by
     all_goals try wd_eventually
-    wd_pointwise
     all_goals try wd_conds]
 noncomputable def series (P : Set ℕ) : ℝ :=  ∑' n, (1 : ℝ) / (partialLcm P n)
 

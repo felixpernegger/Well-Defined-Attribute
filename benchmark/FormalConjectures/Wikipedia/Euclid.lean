@@ -39,8 +39,7 @@ namespace EuclidNumbers
 /--
 The n-th Euclid number is the product of the first n prime numbers plus one.
 -/
-@[well_defined if [∀ x ∈ Finset.range n, (↑x : ℕ∞) < (Set.ofPred Nat.Prime).encard]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.range n, (↑x : ℕ∞) < (Set.ofPred Nat.Prime).encard]]
 noncomputable def Euclid (n : ℕ) : ℕ := 1 + ∏ i ∈ Finset.range n, i.nth Nat.Prime
 
 /--

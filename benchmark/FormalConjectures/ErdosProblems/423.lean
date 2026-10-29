@@ -65,8 +65,7 @@ $\{a(1), \ldots, a(k-1)\}$. The sequence begins $1, 2, 3, 5, 6, 8, 10, 11, \ldot
 @[well_defined if [a (1 : ℕ) = (1 : ℕ) → a (2 : ℕ) = (2 : ℕ) → ∀ (k : ℕ), (3 : ℕ) ≤ k → well_defined% (Erdos423.IsConsecutiveBlockSum a k (a k)),
     a (1 : ℕ) = (1 : ℕ) → a (2 : ℕ) = (2 : ℕ) → ∀ (k : ℕ), (3 : ℕ) ≤ k → Erdos423.IsConsecutiveBlockSum a k (a k) → (1 : ℕ) ≤ k,
     a (1 : ℕ) = (1 : ℕ) → a (2 : ℕ) = (2 : ℕ) → ∀ (k : ℕ), (3 : ℕ) ≤ k → Erdos423.IsConsecutiveBlockSum a k (a k) → a (k - (1 : ℕ)) < a k → ∀ (m : ℕ), (1 : ℕ) ≤ k,
-    a (1 : ℕ) = (1 : ℕ) → a (2 : ℕ) = (2 : ℕ) → ∀ (k : ℕ), (3 : ℕ) ≤ k → Erdos423.IsConsecutiveBlockSum a k (a k) → a (k - (1 : ℕ)) < a k → ∀ (m : ℕ), a (k - (1 : ℕ)) < m → m < a k → well_defined% (Erdos423.IsConsecutiveBlockSum a k m)]
-  by all_goals try wd_conds]
+    a (1 : ℕ) = (1 : ℕ) → a (2 : ℕ) = (2 : ℕ) → ∀ (k : ℕ), (3 : ℕ) ≤ k → Erdos423.IsConsecutiveBlockSum a k (a k) → a (k - (1 : ℕ)) < a k → ∀ (m : ℕ), a (k - (1 : ℕ)) < m → m < a k → well_defined% (Erdos423.IsConsecutiveBlockSum a k m)]]
 def IsHofstadterSeq (a : ℕ → ℕ) : Prop :=
   a 1 = 1 ∧ a 2 = 2 ∧
   ∀ k : ℕ, 3 ≤ k →

@@ -91,8 +91,7 @@ theorem two_dvd_d : ∀ n, (2 : ℤ) ∣ d n
 
 /-- $b(2n) = -c(2n+1)$, $b(2n+1) = c(2n)$ -/
 -- Sign corrected (even branch): see https://github.com/google-deepmind/formal-conjectures/issues/5025
-@[well_defined if [¬n % (2 : ℕ) = (0 : ℕ) → (1 : ℕ) ≤ n]
-  by all_goals try wd_conds]
+@[well_defined if [¬n % (2 : ℕ) = (0 : ℕ) → (1 : ℕ) ≤ n]]
 def b (n : ℕ) : ℤ :=
   if n % 2 = 0 then -c (n + 1)
   else c (n - 1)
@@ -111,7 +110,6 @@ def e (n : ℕ) : ℤ :=
 -- `n / 2` asks for `2 ∣ n`; the terms of `d` are even (`two_dvd_d`).
 @[well_defined if [(2 : ℕ) ∣ n]
   by
-  all_goals try wd_conds
   all_goals try exact two_dvd_d _]
 def f (n : ℕ) : ℤ :=
   let m := n / 2

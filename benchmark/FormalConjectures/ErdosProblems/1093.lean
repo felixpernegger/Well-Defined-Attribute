@@ -45,8 +45,7 @@ that is, divisible only by primes $\le k$.
 `Nat.smoothNumbers m` is the set of positive naturals all of whose prime factors are
 $< m$, so "$k$-smooth" in the sense above is `Nat.smoothNumbers (k + 1)`.
 -/
-@[well_defined if [∀ x ∈ Finset.range k, x ≤ n]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.range k, x ≤ n]]
 noncomputable def deficiency (n k : ℕ) : ℕ :=
   #{i ∈ range k | n - i ∈ smoothNumbers (k + 1)}
 

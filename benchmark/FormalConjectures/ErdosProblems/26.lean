@@ -47,7 +47,6 @@ $$-/
 @[well_defined if [∀ (i : ι), (↑(A i) : ℝ) ≠ (0 : ℝ)]
   by
     all_goals try wd_eventually
-    wd_pointwise
     all_goals try wd_conds]
 def IsThick {ι : Type*} (A : ι → ℕ) : Prop := ¬Summable (fun i ↦ (1 : ℝ) / A i)
 

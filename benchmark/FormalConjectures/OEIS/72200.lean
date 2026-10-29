@@ -42,8 +42,7 @@ namespace OeisA72200
 
 open Classical in
 /-- Smallest $k$ such that $k!$ contains exactly $n$ 6's in base 10, or 0 if no such $k$ exists. -/
-@[well_defined if [(∃ (k : ℕ), List.count (6 : ℕ) (Nat.digits (10 : ℕ) k.factorial) = n) → ∀ (n : ℕ), (2 : ℕ) ≤ (10 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [(∃ (k : ℕ), List.count (6 : ℕ) (Nat.digits (10 : ℕ) k.factorial) = n) → ∀ (n : ℕ), (2 : ℕ) ≤ (10 : ℕ)]]
 noncomputable def a (n : ℕ) : ℕ :=
   if h : ∃ k, (Nat.digits 10 k.factorial).count 6 = n then
     Nat.find h

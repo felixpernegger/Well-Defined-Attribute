@@ -52,8 +52,7 @@ def ForcesMonochromaticTriangle (n k : ℕ) : Prop :=
 /-- $R(3;k)$, the minimal `n` such that every `k`-colouring of the edges of `K_n` contains a
 monochromatic triangle. -/
 @[well_defined if [Set.Nonempty (α := ℕ) {n : ℕ | Erdos183.ForcesMonochromaticTriangle n k},
-    BddBelow (α := ℕ) {n : ℕ | Erdos183.ForcesMonochromaticTriangle n k}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {n : ℕ | Erdos183.ForcesMonochromaticTriangle n k}]]
 noncomputable def multicolourTriangleRamsey (k : ℕ) : ℕ :=
   sInf {n : ℕ | ForcesMonochromaticTriangle n k}
 
@@ -90,7 +89,6 @@ theorem erdos_183.variants.explicit_lower_bound :
 
 #well_defined_obligations erdos_183.variants.explicit_lower_bound
 attribute [well_defined by
-  all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   · exact (Real.log_pos (by exact_mod_cast (by omega : 1 < k))).ne'
   -- sorry: Ramsey's theorem for `k` colours: some `n` forces a monochromatic triangle.

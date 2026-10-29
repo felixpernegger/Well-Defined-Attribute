@@ -56,8 +56,7 @@ attribute [well_defined] wolstenholme_theorem
 A prime $p > 7$ is called a *Wolstenholme prime* if $\binom{2p-1}{p-1} \equiv 1 (\pmod{p^4})$.
 -/
 @[well_defined if [p > (7 : ℕ) → Nat.Prime p → (1 : ℕ) ≤ (2 : ℕ) * p,
-    p > (7 : ℕ) → Nat.Prime p → (1 : ℕ) ≤ p]
-  by all_goals try wd_conds]
+    p > (7 : ℕ) → Nat.Prime p → (1 : ℕ) ≤ p]]
 def IsWolstenholmePrime (p : ℕ) : Prop :=
   p > 7 ∧ p.Prime ∧ (2 * p - 1).choose (p - 1) ≡ 1 [MOD p ^ 4]
 

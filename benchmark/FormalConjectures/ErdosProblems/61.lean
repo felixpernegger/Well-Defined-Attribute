@@ -48,7 +48,6 @@ has a clique or independent set of size $\ge f(n)$ for sufficiently large $n$.
 @[well_defined if [∀ (n : ℕ) (G : SimpleGraph (Fin n)), (¬∃ (g : α ↪ Fin n), H = SimpleGraph.comap (⇑g : α → Fin n) G) → BddAbove (α := ℕ) {n_1 : ℕ | ∃ (s : Finset (Fin n)), G.IsNIndepSet n_1 s},
     ∀ (n : ℕ) (G : SimpleGraph (Fin n)), (¬∃ (g : α ↪ Fin n), H = SimpleGraph.comap (⇑g : α → Fin n) G) → ¬(↑α(G) : ℝ) ≥ f n → BddAbove (α := ℕ) {n_1 : ℕ | ∃ (s : Finset (Fin n)), G.IsNClique n_1 s}]
   by
-    all_goals try wd_eventually
     wd_pointwise
     all_goals try wd_conds]
 def IsErdosHajnalLowerBound {α : Type*} [Fintype α] [DecidableEq α]

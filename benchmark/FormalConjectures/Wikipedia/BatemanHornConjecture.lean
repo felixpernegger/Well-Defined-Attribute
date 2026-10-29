@@ -44,14 +44,12 @@ open Polynomial Asymptotics Filter Topology
 namespace BatemanHornConjecture
 
 /-- `OmegaP S p` counts the number of residue classes mod `p` where at least one polynomial in `S` vanishes. -/
-@[well_defined if [Set.Finite (α := ZMod p) {n : ZMod p | ∃ f ∈ polys, eval n (Polynomial.map (Int.castRingHom (ZMod p)) f) = (0 : ZMod p)}]
-  by all_goals try wd_conds]
+@[well_defined if [Set.Finite (α := ZMod p) {n : ZMod p | ∃ f ∈ polys, eval n (Polynomial.map (Int.castRingHom (ZMod p)) f) = (0 : ZMod p)}]]
 noncomputable def OmegaP (polys : Finset ℤ[X]) (p : ℕ) : ℕ :=
   {n : ZMod p | ∃ f ∈ polys, (f.map (Int.castRingHom (ZMod p))).eval n = 0}.ncard
 
 /-- The product of degrees of polynomials in a finite set. -/
-@[well_defined if [∀ x ∈ polys, x ≠ (0 : ℤ[X])]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ polys, x ≠ (0 : ℤ[X])]]
 def DegreesProduct (polys : Finset ℤ[X]) : ℕ :=
   polys.prod (fun f => f.natDegree)
 
@@ -64,15 +62,13 @@ vanishes. The Bateman-Horn constant is the limit of these partial products as $N
 the product is only conditionally convergent, so the order of the factors matters.
 -/
 @[well_defined if [∀ x ∈ N.primesBelow, (↑x : ℝ) ≠ (0 : ℝ) → (↑x : ℝ) ≠ (0 : ℝ),
-    ∀ x ∈ N.primesBelow, (↑x : ℝ) ≠ (0 : ℝ) ∧ ((1 : ℝ) - (1 : ℝ) / (↑x : ℝ) = (0 : ℝ) → (0 : ℤ) ≤ -(↑polys.card : ℤ)) ∧ well_defined% (BatemanHornConjecture.OmegaP polys x)]
-  by all_goals try wd_conds]
+    ∀ x ∈ N.primesBelow, (↑x : ℝ) ≠ (0 : ℝ) ∧ ((1 : ℝ) - (1 : ℝ) / (↑x : ℝ) = (0 : ℝ) → (0 : ℤ) ≤ -(↑polys.card : ℤ)) ∧ well_defined% (BatemanHornConjecture.OmegaP polys x)]]
 noncomputable def BatemanHornPartialProduct (polys : Finset ℤ[X]) (N : ℕ) : ℝ :=
   ∏ p ∈ Nat.primesBelow N,
     (1 - (1 : ℝ) / p) ^ (-polys.card : ℤ) * (1 - (OmegaP polys p : ℝ) / p)
 
 /-- `CountSimultaneousPrimes S x` counts the number of `n ≤ x` at which all polynomials in `S` attain a prime value. -/
-@[well_defined if [(0 : ℝ) ≤ x]
-  by all_goals try wd_conds]
+@[well_defined if [(0 : ℝ) ≤ x]]
 noncomputable def CountSimultaneousPrimes (polys : Finset ℤ[X]) (x : ℝ) : ℕ :=
   Finset.card (Finset.filter
     (fun n : ℕ => ∀ f ∈ polys, (f.eval ↑n).natAbs.Prime)

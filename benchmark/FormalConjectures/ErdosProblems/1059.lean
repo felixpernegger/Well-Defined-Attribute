@@ -44,8 +44,7 @@ def IsFactorial (d : ℕ) : Prop :=
 def factorialsLessThanN (n : ℕ) : Set ℕ :=
   { d | d < n ∧ IsFactorial d }
 
-@[well_defined if [∀ d ∈ Erdos1059.factorialsLessThanN n, d ≤ n]
-  by all_goals try wd_conds]
+@[well_defined if [∀ d ∈ Erdos1059.factorialsLessThanN n, d ≤ n]]
 def AllFactorialSubtractionsComposite (n : ℕ) : Prop :=
   ∀d ∈ factorialsLessThanN n, (n - d).Composite
 
@@ -66,14 +65,12 @@ attribute [well_defined by
 abbrev DecidableIsFactorial (d : ℕ) : Prop :=
   ((Finset.Icc 0 d).filter (λ k => Nat.factorial k = d)).Nonempty
 
-@[well_defined if [∀ x ∈ Finset.range n, well_defined% (Erdos1059.DecidableIsFactorial x)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.range n, well_defined% (Erdos1059.DecidableIsFactorial x)]]
 def decidableFactorialsLessThanN (n : ℕ) : Finset ℕ :=
   (Finset.range n).filter DecidableIsFactorial
 
 @[well_defined if [∀ (d : ℕ), well_defined% (Erdos1059.decidableFactorialsLessThanN n),
-    ∀ d ∈ Erdos1059.decidableFactorialsLessThanN n, d ≤ n]
-  by all_goals try wd_conds]
+    ∀ d ∈ Erdos1059.decidableFactorialsLessThanN n, d ≤ n]]
 def DecidableAllFactorialSubtractionsComposite (n : ℕ) : Prop :=
   ∀ d ∈ decidableFactorialsLessThanN n, (n - d).Composite
 

@@ -51,8 +51,7 @@ open Filter Asymptotics Real
 namespace PowerfulNumbersDensity
 
 /-- $Q(x)$ is the number of powerful integers $n$ with $1 \le n \le x$. -/
-@[well_defined if [Set.Finite (α := ℕ) {n : ℕ | (0 : ℕ) < n ∧ n.Powerful ∧ (↑n : ℝ) ≤ x}]
-  by all_goals try wd_conds]
+@[well_defined if [Set.Finite (α := ℕ) {n : ℕ | (0 : ℕ) < n ∧ n.Powerful ∧ (↑n : ℝ) ≤ x}]]
 noncomputable abbrev Q (x : ℝ) : ℕ := {n : ℕ | 0 < n ∧ n.Powerful ∧ (n : ℝ) ≤ x}.ncard
 
 /-- The leading constant $\zeta(3/2)/\zeta(3) = 2.173\ldots$ -/

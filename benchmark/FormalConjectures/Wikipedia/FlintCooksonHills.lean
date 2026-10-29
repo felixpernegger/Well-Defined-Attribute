@@ -53,7 +53,6 @@ theorem flint_hills_series_converges :
 
 #well_defined_obligations flint_hills_series_converges
 attribute [well_defined by
-  all_goals try wd_eventually
   wd_pointwise
   apply mul_ne_zero (by positivity)
   apply pow_ne_zero
@@ -82,7 +81,6 @@ theorem cookson_hills_series_converges :
 
 #well_defined_obligations cookson_hills_series_converges
 attribute [well_defined by
-  all_goals try wd_eventually
   wd_pointwise
   apply mul_ne_zero (by positivity)
   apply pow_ne_zero

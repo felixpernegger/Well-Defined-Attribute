@@ -56,8 +56,7 @@ attribute [well_defined] exists_k
 Let $k(N)$ denote the smallest $k$ such that there exists
 $N ≤ n_1 < ⋯ < n_k$ with $\frac 1 {n_1} + ... + \frac 1 {n_k} = 1$.
 -/
-@[well_defined if [∀ (n : ℕ) (n_1 : Fin n → ℕ), (∀ (i : Fin n), N ≤ n_1 i) → StrictMono n_1 → ∀ (x : Fin n), Membership.mem (γ := Finset (Fin n)) Finset.univ x → (↑(n_1 x) : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (n : ℕ) (n_1 : Fin n → ℕ), (∀ (i : Fin n), N ≤ n_1 i) → StrictMono n_1 → ∀ (x : Fin n), Membership.mem (γ := Finset (Fin n)) Finset.univ x → (↑(n_1 x) : ℝ) ≠ (0 : ℝ)]]
 noncomputable abbrev k (N : ℕ) : ℕ :=
   open scoped Classical in
   Nat.find (exists_k N)

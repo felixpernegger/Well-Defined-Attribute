@@ -49,7 +49,6 @@ namespace Erdos270
     Summable (α := ℝ) fun (n : ℕ) ↦ (∏ i ∈ Finset.Icc (n + (2 : ℕ)) (n + (1 : ℕ) + f (n + (1 : ℕ))), (↑i : ℝ))⁻¹]
   by
     all_goals try wd_eventually
-    wd_pointwise
     all_goals try wd_conds]
 noncomputable def series (f : ℕ → ℕ) : ℝ :=
   ∑' n : ℕ, (∏ i ∈ Finset.Icc (n + 2) (n + 1 + f (n + 1)), (i : ℝ))⁻¹

@@ -53,8 +53,7 @@ namespace Erdos485
 /-- The minimum number of terms of the square of a rational polynomial with exactly `k` nonzero
 terms, where the number of terms of `P` is `P.support.card`. -/
 @[well_defined if [Set.Nonempty (α := ℕ) {m : ℕ | ∃ (P : ℚ[X]), P.support.card = k ∧ (P ^ (2 : ℕ)).support.card = m},
-    BddBelow (α := ℕ) {m : ℕ | ∃ (P : ℚ[X]), P.support.card = k ∧ (P ^ (2 : ℕ)).support.card = m}]
-  by all_goals try wd_conds]
+    BddBelow (α := ℕ) {m : ℕ | ∃ (P : ℚ[X]), P.support.card = k ∧ (P ^ (2 : ℕ)).support.card = m}]]
 noncomputable def f (k : ℕ) : ℕ :=
   sInf {m | ∃ P : ℚ[X], P.support.card = k ∧ (P ^ 2).support.card = m}
 

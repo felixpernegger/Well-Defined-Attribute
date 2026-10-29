@@ -40,8 +40,7 @@ namespace ABC
 The radical of `n` denoted is the product of the distinct prime factors of `n`.
 -/
 @[well_defined if [n ≠ (0 : ℕ),
-    ∀ (x : ℕ), n ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+    ∀ (x : ℕ), n ≠ (0 : ℕ)]]
 def radical (n : ℕ) : ℕ := n.primeFactors.prod id
 
 @[category test, AMS 11]
@@ -69,8 +68,7 @@ Quality `q(a, b, c)` of the triple `(a, b, c)` is defined as `q(a,b,c) = log (c)
 @[well_defined if [(0 : ℝ) < (↑c : ℝ),
     well_defined% (ABC.radical (a * b * c)),
     (0 : ℝ) < (↑(ABC.radical (a * b * c)) : ℝ),
-    Real.log (↑(ABC.radical (a * b * c)) : ℝ) ≠ (0 : ℝ)]
-  by all_goals try wd_conds]
+    Real.log (↑(ABC.radical (a * b * c)) : ℝ) ≠ (0 : ℝ)]]
 noncomputable def quality (a b c : ℕ) : ℝ := (c : ℝ).log / (radical <| a * b * c : ℝ).log
 
 /--

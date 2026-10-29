@@ -63,8 +63,7 @@ theorem erdos_413.parts.i :
 attribute [well_defined] erdos_413.parts.i
 
 /-- `expProd n` is `∏ kᵢ` when `n = ∏ pᵢ ^ kᵢ`, i.e. the product of the prime exponents of `n`. -/
-@[well_defined if [n ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [n ≠ (0 : ℕ)]]
 def expProd (n : ℕ) : ℕ :=
   n.factorization.prod fun _ e => e
 

@@ -74,8 +74,7 @@ The **van der Waerden number**, is the smallest integer `N` such that any `r`-co
 length `k`. It is defined as the infimum of the (non-empty) set of all such numbers `N`.
 -/
 @[well_defined if [(monoAP_guarantee_set r k).Nonempty,
-    BddBelow (monoAP_guarantee_set r k)]
-  by all_goals try wd_conds]
+    BddBelow (monoAP_guarantee_set r k)]]
 noncomputable def monoAPNumber (r k : ℕ) : ℕ := sInf (monoAP_guarantee_set r k)
 
 /--
@@ -83,8 +82,7 @@ An abbreviation for the van der Waerden number for 2 colors, commonly written as
 This represents the smallest integer `N` such that any 2-coloring of `{1, ..., N}`
 must contain a monochromatic arithmetic progression of length `k`.
 -/
-@[well_defined x0 if [well_defined% (monoAPNumber (2 : ℕ) x0)]
-  by all_goals try wd_conds]
+@[well_defined x0 if [well_defined% (monoAPNumber (2 : ℕ) x0)]]
 noncomputable abbrev W : ℕ → ℕ := monoAPNumber 2
 
 @[category test, AMS 11,

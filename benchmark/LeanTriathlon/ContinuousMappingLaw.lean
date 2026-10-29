@@ -47,7 +47,6 @@ theorem ProbabilityMeasure.tendsto_map_of_forall_continuousAt
 
 #well_defined_obligations ProbabilityMeasure.tendsto_map_of_forall_continuousAt
 attribute [well_defined by
-  all_goals try wd_eventually
   all_goals first
     | exact g_mble.aemeasurable
     | exact Filter.Eventually.of_forall fun _ => g_mble.aemeasurable

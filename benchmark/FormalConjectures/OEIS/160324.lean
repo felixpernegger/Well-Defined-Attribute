@@ -41,24 +41,20 @@ namespace OeisA160324
 /-- $p_k(x) = \frac{(k-2)x(x-1)}{2} + x$ is the $x$-th $k$-gonal number. -/
 @[well_defined if [(2 : ℕ) ≤ k,
     (1 : ℕ) ≤ x,
-    (2 : ℕ) ∣ x * (x - (1 : ℕ))]
-  by all_goals try wd_conds]
+    (2 : ℕ) ∣ x * (x - (1 : ℕ))]]
 def polygonalNumber (k x : ℕ) : ℕ :=
   (k - 2) * (x * (x - 1) / 2) + x
 
 /-- $p_5(y) = \frac{3y^2 - y}{2}$ is the $y$-th pentagonal number. -/
-@[well_defined if [well_defined% (OeisA160324.polygonalNumber (5 : ℕ) y)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (OeisA160324.polygonalNumber (5 : ℕ) y)]]
 def pentagonal (y : ℕ) : ℕ := polygonalNumber 5 y
 
 /-- $p_6(z) = 2z^2 - z$ is the $z$-th hexagonal number. -/
-@[well_defined if [well_defined% (OeisA160324.polygonalNumber (6 : ℕ) z)]
-  by all_goals try wd_conds]
+@[well_defined if [well_defined% (OeisA160324.polygonalNumber (6 : ℕ) z)]]
 def hexagonal (z : ℕ) : ℕ := polygonalNumber 6 z
 
 /-- Number of representations of $n$ as sum of square, pentagonal, and hexagonal numbers. -/
-@[well_defined if [∀ x ∈ Finset.range (n.sqrt + (2 : ℕ)), ∀ x ∈ Finset.range (n.sqrt + (2 : ℕ)), ∀ x_1 ∈ Finset.range (n.sqrt + (2 : ℕ)), (well_defined% (OeisA160324.pentagonal x)) ∧ well_defined% (OeisA160324.hexagonal x_1)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.range (n.sqrt + (2 : ℕ)), ∀ x ∈ Finset.range (n.sqrt + (2 : ℕ)), ∀ x_1 ∈ Finset.range (n.sqrt + (2 : ℕ)), (well_defined% (OeisA160324.pentagonal x)) ∧ well_defined% (OeisA160324.hexagonal x_1)]]
 def a (n : ℕ) : ℕ :=
   let max_coord_bound := n.sqrt + 2
   ∑ x ∈ Finset.range max_coord_bound,

@@ -68,8 +68,7 @@ lemma empty_iff_weaklyDivisible_zero {A : _} : WeaklyDivisible 0 A ↔ A = ∅ :
 `MaxWeaklyDivisible N k` is the size of the largest k-weakly divisible subset of `{1,..., N}`
 -/
 @[well_defined if [Set.Nonempty (α := ℕ) {x : ℕ | ∃ (A : Finset ℕ) (_ : A ⊆ Finset.Icc (1 : ℕ) N) (_ : Erdos56.WeaklyDivisible k A), #A = x},
-    BddAbove (α := ℕ) {x : ℕ | ∃ (A : Finset ℕ) (_ : A ⊆ Finset.Icc (1 : ℕ) N) (_ : Erdos56.WeaklyDivisible k A), #A = x}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {x : ℕ | ∃ (A : Finset ℕ) (_ : A ⊆ Finset.Icc (1 : ℕ) N) (_ : Erdos56.WeaklyDivisible k A), #A = x}]]
 noncomputable def MaxWeaklyDivisible (N : ℕ) (k : ℕ) : ℕ :=
   sSup {#A | (A : Finset ℕ) (_ : A ⊆ Finset.Icc 1 N) (_ : WeaklyDivisible k A)}
 
@@ -95,8 +94,7 @@ theorem maxWeaklyDivisible_zero_k (N : ℕ) : MaxWeaklyDivisible N 0 = 0 := by
 `FirstPrimesMultiples N k` is the set of numbers in `{1,..., N}` that are
 a multiple of one of the first `k` primes.
 -/
-@[well_defined if [∀ x ∈ Finset.Icc (1 : ℕ) N, ∀ j < k, (↑j : ℕ∞) < (Set.ofPred Nat.Prime).encard]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.Icc (1 : ℕ) N, ∀ j < k, (↑j : ℕ∞) < (Set.ofPred Nat.Prime).encard]]
 noncomputable def FirstPrimesMultiples (N k : ℕ) : Finset ℕ :=
     (Finset.Icc 1 N).filter fun i => ∃ j < k, (j.nth Nat.Prime ∣ i)
 

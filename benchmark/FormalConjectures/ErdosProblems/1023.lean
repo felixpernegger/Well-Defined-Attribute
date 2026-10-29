@@ -48,8 +48,7 @@ namespace Erdos1023
 family is the union of other members of the family.
 -/
 @[well_defined if [Set.Nonempty (α := ℕ) {m : ℕ | ∃ S ⊆ (Finset.Icc (1 : ℕ) n).powerset, S.SubfamilyUnionFree ∧ S.card = m},
-    BddAbove (α := ℕ) {m : ℕ | ∃ S ⊆ (Finset.Icc (1 : ℕ) n).powerset, S.SubfamilyUnionFree ∧ S.card = m}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {m : ℕ | ∃ S ⊆ (Finset.Icc (1 : ℕ) n).powerset, S.SubfamilyUnionFree ∧ S.card = m}]]
 noncomputable def F (n : ℕ) : ℕ :=
   sSup {m | ∃ S ⊆ (Finset.Icc 1 n).powerset, S.SubfamilyUnionFree ∧ S.card = m}
 

@@ -58,8 +58,7 @@ def coveringCopies (ε : ℝ) : Set ℕ :=
 
 /-- The minimal number of rotated copies of the pyjama set of width ε needed to cover the plane. -/
 @[well_defined if [(Green41.coveringCopies ε).Nonempty,
-    BddBelow (Green41.coveringCopies ε)]
-  by all_goals try wd_conds]
+    BddBelow (Green41.coveringCopies ε)]]
 noncomputable def minCopies (ε : ℝ) : ℕ :=
   sInf (coveringCopies ε)
 

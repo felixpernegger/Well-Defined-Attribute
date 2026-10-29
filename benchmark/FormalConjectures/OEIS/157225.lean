@@ -45,11 +45,7 @@ namespace OeisA157225
 
 /-- Number of representations of $2n - 1$ as $p + 2^x + 7 \cdot 2^y$ with $p \equiv 5 \pmod 6$. -/
 -- Guarded by `n ≠ 0` and `2 ^ x + 7 · 2 ^ y < N`.
-@[well_defined by
-  wd_split
-  all_goals first
-    | omega
-    | trivial]
+@[well_defined]
 def a (n : ℕ) : ℕ :=
   if n = 0 then 0
   else

@@ -58,8 +58,7 @@ the set $\{f(A) : A \subseteq Y\}$ covers $X$.
 -/
 @[well_defined if [(0 : ℕ) < n → ∀ (m : ℕ), well_defined% (Erdos624.ExistsEventuallySurjective n m),
     (0 : ℕ) < n → Set.Nonempty (α := ℕ) {m : ℕ | Erdos624.ExistsEventuallySurjective n m},
-    (0 : ℕ) < n → BddBelow (α := ℕ) {m : ℕ | Erdos624.ExistsEventuallySurjective n m}]
-  by all_goals try wd_conds]
+    (0 : ℕ) < n → BddBelow (α := ℕ) {m : ℕ | Erdos624.ExistsEventuallySurjective n m}]]
 noncomputable def H (n : ℕ) : ℕ :=
   if 0 < n then
     sInf {m : ℕ | ExistsEventuallySurjective n m}

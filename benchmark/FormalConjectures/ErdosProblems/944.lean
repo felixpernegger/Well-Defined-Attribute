@@ -45,8 +45,7 @@ open Erdos944
 The predicate that graph $G$ with chromatic number $k$ is such that every vertex is critical, yet
 every critical set of edges has size $>r$
 -/
-@[well_defined if [G.IsCritical k → ∀ (edges : Set (Sym2 V)), G.IsCriticalEdges edges → edges.Finite]
-  by all_goals try wd_conds]
+@[well_defined if [G.IsCritical k → ∀ (edges : Set (Sym2 V)), G.IsCriticalEdges edges → edges.Finite]]
 def SimpleGraph.IsErdos944 (G : SimpleGraph V) (k r : ℕ) : Prop :=  G.IsCritical k ∧
     (∀ (edges : Set (Sym2 V)), G.IsCriticalEdges edges → r < edges.ncard)
 

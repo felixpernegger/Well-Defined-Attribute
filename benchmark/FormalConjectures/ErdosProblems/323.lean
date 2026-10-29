@@ -43,8 +43,7 @@ namespace Erdos323
 Let $1\leq m\leq k$ and $f_{k,m}(x)$ denote the number of integers $\leq x$ which are the sum of
 $m$ many nonnegative $k$th powers.
 -/
-@[well_defined if [Set.Finite (α := ℕ) {n : ℕ | n ≤ x ∧ ∃ (v : Fin m → ℕ), n = ∑ i : Fin m, v i ^ k}]
-  by all_goals try wd_conds]
+@[well_defined if [Set.Finite (α := ℕ) {n : ℕ | n ≤ x ∧ ∃ (v : Fin m → ℕ), n = ∑ i : Fin m, v i ^ k}]]
 noncomputable def f (k m x : ℕ) : ℕ :=
   { n : ℕ | n ≤ x ∧ ∃ (v : Fin m → ℕ), n = ∑ i, v i ^ k }.ncard
 

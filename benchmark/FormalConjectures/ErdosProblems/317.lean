@@ -69,7 +69,6 @@ theorem erdos_317.variants.claim2 : answer(sorry) ↔
 
 #well_defined_obligations erdos_317.variants.claim2
 attribute [well_defined by
-  all_goals try wd_eventually
   wd_pointwise
   all_goals wd_arith
   ] erdos_317.variants.claim2
@@ -86,7 +85,6 @@ lemma claim2_inequality : ∀ᶠ n in atTop,
 
 #well_defined_obligations claim2_inequality
 attribute [well_defined by
-  all_goals try wd_eventually
   wd_pointwise
   all_goals wd_arith
   ] claim2_inequality

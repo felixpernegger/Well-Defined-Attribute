@@ -50,8 +50,7 @@ def IsArithInterSet (N : ℕ) (A : Finset (Finset ℕ)) : Prop :=
 /-- For each $N > 0$, let $t$ be the largest size of an arithmetic
 intersection set. -/
 @[well_defined if [Set.Nonempty (α := ℕ) {x : ℕ | ∃ (A : Finset (Finset ℕ)) (_ : Erdos272.IsArithInterSet N A), #A = x},
-    BddAbove (α := ℕ) {x : ℕ | ∃ (A : Finset (Finset ℕ)) (_ : Erdos272.IsArithInterSet N A), #A = x}]
-  by all_goals try wd_conds]
+    BddAbove (α := ℕ) {x : ℕ | ∃ (A : Finset (Finset ℕ)) (_ : Erdos272.IsArithInterSet N A), #A = x}]]
 noncomputable def maxArithInterCard (N : ℕ) : ℕ :=
   sSup {#A | (A : _) (_ : IsArithInterSet N A)}
 
@@ -67,7 +66,6 @@ theorem erdos_272 :
 
 #well_defined_obligations erdos_272
 attribute [well_defined by
-  all_goals try wd_split
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   · exact ⟨0, ∅, ⟨by simp, by simp⟩, rfl⟩
   · refine ⟨2 ^ N, ?_⟩

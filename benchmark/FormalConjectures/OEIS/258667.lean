@@ -62,8 +62,7 @@ $$\sum_{\max(k-n+5, 0) \le j \le \min(k,4)} \binom{8-j}{j}\binom{2n-k+j-10}{k-j}
 -/
 @[well_defined if [n ≤ k + (5 : ℕ),
     ∀ (x : ℕ), n ≤ k + (5 : ℕ),
-    ∀ x ∈ Finset.Icc (max (0 : ℕ) (k + (5 : ℕ) - n)) (min k (4 : ℕ)), x ≤ (8 : ℕ) ∧ k + (10 : ℕ) ≤ (2 : ℕ) * n + x ∧ x ≤ k]
-  by all_goals try wd_conds]
+    ∀ x ∈ Finset.Icc (max (0 : ℕ) (k + (5 : ℕ) - n)) (min k (4 : ℕ)), x ≤ (8 : ℕ) ∧ k + (10 : ℕ) ≤ (2 : ℕ) * n + x ∧ x ≤ k]]
 def inner_sum (n k : ℕ) : ℤ :=
   let L : ℕ := max 0 (k + 5 - n)
   let U : ℕ := min k 4
@@ -101,8 +100,7 @@ def a (n : ℕ) : ℕ :=
 noncomputable def natFacToReal (n : ℕ) : ℝ := (Nat.factorial n : ℝ)
 
 /-- The denominator term $k! (n-1)_k$ represented as a Real number. -/
-@[well_defined if [(1 : ℕ) ≤ n]
-  by all_goals try wd_conds]
+@[well_defined if [(1 : ℕ) ≤ n]]
 noncomputable def menageDenomTerm (n k : ℕ) : ℝ :=
   let k_fac_R := natFacToReal k
   -- (n-1)_k is the falling factorial. Nat.descFactorial (n-1) k is (n-1)!/(n-1-k)!
@@ -114,8 +112,7 @@ $\sum_{k \ge 1} \frac{(-1)^k}{k!(n-1)_k}$. -/
 @[well_defined if [∀ x ∈ Finset.range n, (¬x = (0 : ℕ) → well_defined% (OeisA258667.menageDenomTerm n x)) → ¬x = (0 : ℕ) → well_defined% (OeisA258667.menageDenomTerm n x),
     ∀ x ∈ Finset.range n, (¬x = (0 : ℕ) → well_defined% (OeisA258667.menageDenomTerm n x)) → (¬x = (0 : ℕ) → ¬OeisA258667.menageDenomTerm n x = (0 : ℝ) → well_defined% (OeisA258667.menageDenomTerm n x)) → ¬x = (0 : ℕ) → well_defined% (OeisA258667.menageDenomTerm n x),
     ∀ x ∈ Finset.range n, (¬x = (0 : ℕ) → well_defined% (OeisA258667.menageDenomTerm n x)) → (¬x = (0 : ℕ) → ¬OeisA258667.menageDenomTerm n x = (0 : ℝ) → well_defined% (OeisA258667.menageDenomTerm n x)) → ¬x = (0 : ℕ) → ¬OeisA258667.menageDenomTerm n x = (0 : ℝ) → well_defined% (OeisA258667.menageDenomTerm n x),
-    ∀ x ∈ Finset.range n, (¬x = (0 : ℕ) → well_defined% (OeisA258667.menageDenomTerm n x)) ∧ (¬x = (0 : ℕ) → ¬OeisA258667.menageDenomTerm n x = (0 : ℝ) → well_defined% (OeisA258667.menageDenomTerm n x)) ∧ (¬x = (0 : ℕ) → ¬OeisA258667.menageDenomTerm n x = (0 : ℝ) → OeisA258667.menageDenomTerm n x ≠ (0 : ℝ))]
-  by all_goals try wd_conds]
+    ∀ x ∈ Finset.range n, (¬x = (0 : ℕ) → well_defined% (OeisA258667.menageDenomTerm n x)) ∧ (¬x = (0 : ℕ) → ¬OeisA258667.menageDenomTerm n x = (0 : ℝ) → well_defined% (OeisA258667.menageDenomTerm n x)) ∧ (¬x = (0 : ℕ) → ¬OeisA258667.menageDenomTerm n x = (0 : ℝ) → OeisA258667.menageDenomTerm n x ≠ (0 : ℝ))]]
 noncomputable def asymptoticSumPart (n : ℕ) : ℝ :=
   -- The sum is effectively finite since (n-1)_k is 0 for k >= n.
   Finset.sum (Finset.range n) fun k =>

@@ -53,8 +53,7 @@ Let $a$ be an infinite sequence of integers. Let $f(n)$ count the number of
 solutions to $$n=\sum_{u\leq i\leq v}a_i.$$
 -/
 @[well_defined if [well_defined% (Erdos358.intervalRepresentations A n),
-    Finite (↑(Erdos358.intervalRepresentations A n) : Type)]
-  by all_goals try wd_conds]
+    Finite (↑(Erdos358.intervalRepresentations A n) : Type)]]
 noncomputable def f (A : ℕ → ℕ) (n : ℕ) : ℕ :=
   Nat.card (intervalRepresentations A n)
 
@@ -71,8 +70,7 @@ Let $a$ be an infinite sequence of integers. Let $g(n)$ count the number of
 solutions to $$n=\sum_{u\leq i\leq v}a_i.$$ such that the sum has at least two terms.
 -/
 @[well_defined if [well_defined% (Erdos358.intervalRepresentationsNonTrivial A n),
-    Finite (↑(Erdos358.intervalRepresentationsNonTrivial A n) : Type)]
-  by all_goals try wd_conds]
+    Finite (↑(Erdos358.intervalRepresentationsNonTrivial A n) : Type)]]
 noncomputable def g (A : ℕ → ℕ) (n : ℕ) : ℕ :=
   Nat.card (intervalRepresentationsNonTrivial A n)
 
@@ -139,7 +137,6 @@ theorem erdos_358.variants.prime_set :
 
 #well_defined_obligations erdos_358.variants.prime_set
 attribute [well_defined by
-  all_goals try wd_erdos
   -- sorry: as `erdos_358.parts.i` (the primes are strictly increasing).
   sorry
   ] erdos_358.variants.prime_set

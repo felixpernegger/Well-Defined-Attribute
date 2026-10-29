@@ -57,8 +57,6 @@ theorem erdos_228 :
 #well_defined_obligations erdos_228
 attribute [well_defined by
   all_goals try wd_eventually
-  wd_pointwise
-  all_goals wd_lt_tactics
   ] erdos_228
 
 end Erdos228

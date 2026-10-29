@@ -41,8 +41,7 @@ namespace OeisA103151
 The primary defining sequence `a`.
 `a n` is the number of decompositions of `2n+1` into `2p+q`, where `p` and `q` are both odd primes.
 -/
-@[well_defined if [∀ x ∈ Finset.range (n + (1 : ℕ)), Nat.Prime x → x ≠ (2 : ℕ) → (2 : ℕ) * x < (2 : ℕ) * n + (1 : ℕ) → (2 : ℕ) * x ≤ (2 : ℕ) * n + (1 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.range (n + (1 : ℕ)), Nat.Prime x → x ≠ (2 : ℕ) → (2 : ℕ) * x < (2 : ℕ) * n + (1 : ℕ) → (2 : ℕ) * x ≤ (2 : ℕ) * n + (1 : ℕ)]]
 def a (n : ℕ) : ℕ :=
   -- We count the number of odd primes $p$ that satisfy the constraints.
   -- The range $p \le n$ is sufficient, as larger $p$ would make $q \le 1$, which is not prime.

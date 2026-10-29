@@ -46,8 +46,7 @@ namespace Erdos1043
 open MeasureTheory Polynomial
 
 /-- The set $\{ z \in \mathbb{C} : \lvert f(z)\rvert\leq 1\}$ -/
-@[well_defined if [∀ (z : ℂ), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (Polynomial.eval z f)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ (z : ℂ), (0 : ℝ) ≤ (Complex.normSq : ℂ → ℝ) (Polynomial.eval z f)]]
 def levelSet (f : Polynomial ℂ) : Set ℂ :=
   {z : ℂ | ‖f.eval z‖ ≤ 1}
 

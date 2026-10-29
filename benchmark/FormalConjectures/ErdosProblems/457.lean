@@ -62,8 +62,7 @@ attribute [well_defined by
 /-- Let $q(n, k)$ denote the least prime which does not divide
 $\prod_{1 \le i \le k}(n + i)$. -/
 @[well_defined if [∀ (n : ℕ), Nat.Prime n → (0 : ℝ) ≤ k,
-    ∀ (n : ℕ), Nat.Prime n → ∀ (x : ℕ), (0 : ℝ) ≤ k]
-  by all_goals try wd_conds]
+    ∀ (n : ℕ), Nat.Prime n → ∀ (x : ℕ), (0 : ℝ) ≤ k]]
 noncomputable abbrev q (n : ℕ) (k : ℝ) : ℕ :=
     Nat.find (Nat.exists_prime_not_dvd (n := ∏ i ∈ Finset.Icc 1 ⌊k⌋₊, (n + i))
       (Finset.prod_ne_zero_iff.2 fun a ha => by aesop))

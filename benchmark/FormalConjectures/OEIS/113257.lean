@@ -40,8 +40,7 @@ a n is $\sum_{i=1}^n (i^2)^((n-i+1)^2)$.
 namespace OeisA113257
 
 /-- a n is the ascending descending base exponent transform of squares -/
-@[well_defined if [∀ x ∈ Finset.Icc (1 : ℕ) n, x ≤ n]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.Icc (1 : ℕ) n, x ≤ n]]
 def a (n : ℕ) : ℕ :=
   ∑ i ∈ Finset.Icc 1 n, (i ^ 2) ^ ((n - i + 1) ^ 2)
 

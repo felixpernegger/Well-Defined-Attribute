@@ -147,8 +147,7 @@ section FermatNumbers
 The number of distinct prime factors of nth Fermat number.
 Known terms: 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 4, 5
 -/
-@[well_defined if [n.fermatNumber ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [n.fermatNumber ≠ (0 : ℕ)]]
 def fermatFactors (n : ℕ) : ℕ := n.fermatNumber.primeFactors.card
 
 /--
@@ -162,7 +161,6 @@ theorem selfridge_seq_conjecture : ¬ Monotone fermatFactors := by
 #well_defined_obligations selfridge_seq_conjecture
 attribute [well_defined by
   all_goals
-    intros
     exact (Nat.lt_trans (by norm_num) (Nat.two_lt_fermatNumber _)).ne'
   ] selfridge_seq_conjecture
 
@@ -187,7 +185,6 @@ theorem selfridge_seq_conjecture.variants.sufficient_condition (n : ℕ) (hn : P
 #well_defined_obligations selfridge_seq_conjecture.variants.sufficient_condition
 attribute [well_defined by
   all_goals
-    intros
     exact (Nat.lt_trans (by norm_num) (Nat.two_lt_fermatNumber _)).ne'
   ] selfridge_seq_conjecture.variants.sufficient_condition
 

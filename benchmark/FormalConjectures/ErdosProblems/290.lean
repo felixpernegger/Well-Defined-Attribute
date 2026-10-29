@@ -43,8 +43,7 @@ namespace Erdos290
 
 /-- The denominator (in lowest terms) of the partial harmonic sum
 $\sum_{a \leq n \leq b}\frac{1}{n}$. -/
-@[well_defined if [a ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [a ≠ (0 : ℕ)]]
 noncomputable def harmonicDen (a b : ℕ) : ℕ := (harmonicBlock a b).den
 
 /--

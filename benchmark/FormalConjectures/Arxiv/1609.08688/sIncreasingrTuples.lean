@@ -296,8 +296,6 @@ theorem maximalLength_le_isBigO : ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
 #well_defined_obligations maximalLength_le_isBigO
 attribute [well_defined by
   all_goals try wd_eventually
-  wd_pointwise
-  all_goals positivity
   ] maximalLength_le_isBigO
 
 /-- We define the product of two triples $(a, b, c)$ and $(d, e, f)$ by
@@ -351,7 +349,6 @@ theorem maximalLength_pow {n : ℕ} {e : ℝ} (hn : 1 < n) (h : F n = (n : ℝ) 
 #well_defined_obligations maximalLength_pow
 attribute [well_defined by
   all_goals try wd_eventually
-  wd_pointwise
   all_goals intro h0
   all_goals first
     | exact absurd (by exact_mod_cast h0 : n = 0) (by omega)
@@ -369,7 +366,6 @@ theorem maximalLength_pow_eventually {n : ℕ} {e : ℝ} (hn : 1 < n) (h : F n =
 #well_defined_obligations maximalLength_pow_eventually
 attribute [well_defined by
   all_goals try wd_eventually
-  wd_pointwise
   all_goals intro h0
   all_goals try first
     | exact absurd (by exact_mod_cast h0 : n = 0) (by omega)

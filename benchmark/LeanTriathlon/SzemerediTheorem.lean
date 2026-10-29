@@ -30,7 +30,6 @@ open Nat Filter Set
     Filter.IsCoboundedUnder (fun (x1 x2 : ℝ) ↦ x1 ≤ x2) Filter.atTop fun (n : ℕ) ↦ HDiv.hDiv (α := ℝ) (↑(A ∩ Set.Icc (0 : ℕ) n).ncard : ℝ) (↑n : ℝ)]
   by
     all_goals try wd_eventually
-    wd_pointwise
     all_goals try wd_conds]
 noncomputable def upperDensity (A : Set ℕ) : ℝ :=
   limsup (fun (n : ℕ) ↦ (A ∩ Icc 0 n).ncard / (↑n : ℝ)) atTop

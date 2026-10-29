@@ -42,14 +42,12 @@ namespace Erdos280
 open Filter
 
 /-- The integer `m` is covered by one of the first `k` chosen congruence classes. -/
-@[well_defined if [∀ i ∈ Finset.Icc (1 : ℕ) k, (0 : ℕ) < n i]
-  by all_goals try wd_conds]
+@[well_defined if [∀ i ∈ Finset.Icc (1 : ℕ) k, (0 : ℕ) < n i]]
 def isCoveredBy (n a : ℕ → ℕ) (m k : ℕ) : Prop :=
   ∃ i ∈ Finset.Icc 1 k, m % n i = a i
 
 /-- The number of integers below `n k` not covered by the first `k` congruence classes. -/
-@[well_defined if [∀ x ∈ Finset.range (n k), well_defined% (Erdos280.isCoveredBy n a x k)]
-  by all_goals try wd_conds]
+@[well_defined if [∀ x ∈ Finset.range (n k), well_defined% (Erdos280.isCoveredBy n a x k)]]
 noncomputable def uncoveredCount (n a : ℕ → ℕ) (k : ℕ) : ℕ := by
   classical
   exact ((Finset.range (n k)).filter (fun m => ¬ isCoveredBy n a m k)).card

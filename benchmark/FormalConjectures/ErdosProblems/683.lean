@@ -117,8 +117,7 @@ open Filter Real Erdos961
 /--
 Let $P(n, k)$ be the largest prime factor of $\binom{n}{k}$.
 -/
-@[well_defined if [n.choose k ≠ (0 : ℕ)]
-  by all_goals try wd_conds]
+@[well_defined if [n.choose k ≠ (0 : ℕ)]]
 def P (n k : ℕ) : ℕ := (n.choose k).primeFactors.sup id
 
 /--

@@ -51,8 +51,7 @@ namespace Erdos821
 /--
 Let $g(n)$ count the number of $m$ such that $\phi(m)=n$.
 -/
-@[well_defined if [Set.Finite (α := ℕ) {m : ℕ | φ m = n}]
-  by all_goals try wd_conds]
+@[well_defined if [Set.Finite (α := ℕ) {m : ℕ | φ m = n}]]
 noncomputable def g (n : ℕ) : ℕ :=
   { m : ℕ | totient m = n }.ncard
 
@@ -93,7 +92,6 @@ theorem erdos_821.variants.erdos :
 
 #well_defined_obligations erdos_821.variants.erdos
 attribute [well_defined by
-  all_goals try wd_split
   -- sorry: `φ m ≥ √(m / 2)`, so `φ m → ∞` and each fibre `{m | φ m = n}` is finite.
   all_goals sorry
   ] erdos_821.variants.erdos
@@ -112,7 +110,6 @@ theorem erdos_821.variants.lichtman :
 
 #well_defined_obligations erdos_821.variants.lichtman
 attribute [well_defined by
-  all_goals try wd_split
   -- sorry: `φ m ≥ √(m / 2)`, so `φ m → ∞` and each fibre `{m | φ m = n}` is finite.
   all_goals sorry
   ] erdos_821.variants.lichtman

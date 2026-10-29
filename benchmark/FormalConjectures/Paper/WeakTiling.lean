@@ -70,7 +70,6 @@ def IsFiniteUnionOfIntervals (A : Set ℝ) : Prop :=
     This is Definition 1.1 from [the paper](https://arxiv.org/abs/2506.23631). -/
 -- `t ↦ 1_Ω (x - t)` is the indicator of the bounded set `x - Ω`, of finite `ν`-measure.
 @[well_defined by
-  all_goals try wd_eventually
   wd_pointwise
   all_goals first
     | infer_instance
