@@ -51,7 +51,7 @@ theorem schanuel_conjecture (n : ℕ) (z : Fin n → ℂ) (h : LinearIndependent
 
 #well_defined_obligations schanuel_conjecture
 attribute [well_defined by
-  all_goals (intros; exact (algebraMap ℚ _).injective)
+  all_goals exact (algebraMap ℚ _).injective
   ] schanuel_conjecture
 
 end Schanuel

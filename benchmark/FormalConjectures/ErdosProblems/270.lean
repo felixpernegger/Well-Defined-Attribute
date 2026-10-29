@@ -48,8 +48,7 @@ namespace Erdos270
 @[well_defined if [∀ (n : ℕ), ∏ i ∈ Finset.Icc (n + (2 : ℕ)) (n + (1 : ℕ) + f (n + (1 : ℕ))), (↑i : ℝ) ≠ (0 : ℝ),
     Summable (α := ℝ) fun (n : ℕ) ↦ (∏ i ∈ Finset.Icc (n + (2 : ℕ)) (n + (1 : ℕ) + f (n + (1 : ℕ))), (↑i : ℝ))⁻¹]
   by
-    all_goals try wd_eventually
-    all_goals try wd_conds]
+    all_goals try wd_eventually]
 noncomputable def series (f : ℕ → ℕ) : ℝ :=
   ∑' n : ℕ, (∏ i ∈ Finset.Icc (n + 2) (n + 1 + f (n + 1)), (i : ℝ))⁻¹
 
@@ -115,7 +114,6 @@ theorem erdos_270.variants.linear : answer(sorry) ↔ Irrational (series id) := 
 attribute [well_defined by
   wd_pointwise
   all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   -- port: the product obligation comes twice now.
   all_goals try
     refine Finset.prod_ne_zero_iff.mpr fun i hi => ?_

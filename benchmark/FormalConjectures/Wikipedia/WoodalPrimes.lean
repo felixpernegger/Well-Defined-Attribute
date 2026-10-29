@@ -45,7 +45,7 @@ theorem infinitely_many_woodall_primes : {k : ℕ | 1 < k ∧ (k * 2 ^ k - 1).Pr
 
 #well_defined_obligations infinitely_many_woodall_primes
 attribute [well_defined by
-  all_goals (intros; exact Nat.mul_pos (by omega) (Nat.two_pow_pos _))
+  all_goals exact Nat.mul_pos (by omega) (Nat.two_pow_pos _)
   ] infinitely_many_woodall_primes
 
 end WoodallPrimes

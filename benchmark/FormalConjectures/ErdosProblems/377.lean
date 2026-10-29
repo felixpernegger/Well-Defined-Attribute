@@ -63,7 +63,6 @@ theorem erdos_377 : answer(sorry) ↔
 #well_defined_obligations erdos_377
 attribute [well_defined by
   all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals (rename_i x hx _; exact_mod_cast (Finset.mem_filter.1 hx).2.ne_zero)
   ] erdos_377
 

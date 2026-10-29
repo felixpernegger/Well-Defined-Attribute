@@ -66,7 +66,6 @@ theorem erdos_272 :
 
 #well_defined_obligations erdos_272
 attribute [well_defined by
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   · exact ⟨0, ∅, ⟨by simp, by simp⟩, rfl⟩
   · refine ⟨2 ^ N, ?_⟩
     rintro _ ⟨A, hA, rfl⟩

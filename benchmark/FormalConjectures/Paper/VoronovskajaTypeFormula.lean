@@ -297,7 +297,7 @@ Gaussian measure.
   by all_goals try first
     | wd_conds
     | infer_instance
-    | (intros; exact ProbabilityTheory.cdf_nonneg _ _)
+    | exact ProbabilityTheory.cdf_nonneg _ _
     | exact Filter.Eventually.of_forall fun t => ⟨inferInstance,
         sub_nonneg.2 (ProbabilityTheory.cdf_le_one _ _), h_wd_1 t,
         ProbabilityTheory.cdf_nonneg _ _, h_wd_2 t⟩

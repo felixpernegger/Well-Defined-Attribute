@@ -56,7 +56,7 @@ theorem lonely_runner_conjecture (n : ℕ)
 
 #well_defined_obligations lonely_runner_conjecture
 attribute [well_defined by
-  all_goals (intros; exact Nat.cast_ne_zero.2 (Fin.pos ‹Fin _›).ne')
+  all_goals exact Nat.cast_ne_zero.2 (Fin.pos ‹Fin _›).ne'
   ] lonely_runner_conjecture
 
 /-

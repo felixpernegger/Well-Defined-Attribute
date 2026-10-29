@@ -70,7 +70,7 @@ cardinality of its carrier is injective, i.e. distinct conjugacy classes have di
 Such a group is called an *anti-homogeneous group* (or *ah-group*).
 -/
 -- Every conjugacy class of a finite group is finite.
-@[well_defined by all_goals (intros; exact Set.toFinite _)]
+@[well_defined by all_goals exact Set.toFinite _]
 def HasDistinctConjClassSizes (G : Type*) [Group G] [Fintype G] : Prop :=
   Function.Injective (conjClassCard (G := G))
 

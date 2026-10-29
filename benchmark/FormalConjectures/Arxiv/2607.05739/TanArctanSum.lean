@@ -150,7 +150,7 @@ lemma omega_ne_zero (n : ℕ) : omega n ≠ 0 := by
 /-- The squarefree kernel $K_n$ of $\omega_n$: the product of the primes dividing it to an
 odd power, so `1` when there are none. -/
 -- `ω n ≠ 0` (`omega_ne_zero`).
-@[well_defined by all_goals (intros; exact omega_ne_zero _)]
+@[well_defined by all_goals exact omega_ne_zero _]
 def kernel (n : ℕ) : ℕ :=
   ∏ p ∈ (omega n).primeFactors.filter (fun p => Odd ((omega n).factorization p)), p
 

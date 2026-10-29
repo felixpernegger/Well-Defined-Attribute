@@ -69,8 +69,7 @@ def IsCyclicFamily (family : Finset FiniteGraph) : Prop :=
 @[well_defined if [∀ forbidden ∈ family, ∀ (C : ℝ), (0 : ℝ) < C → ∀ (n : ℕ), forbidden.graph.Free (V := Fin n) ⊥,
     ∀ forbidden ∈ family, ∀ (C : ℝ), (0 : ℝ) < C → ∀ (n : ℕ), well_defined% (Erdos180.familyExtremal family n)]
   by
-    all_goals try wd_eventually
-    all_goals try wd_conds]
+    all_goals try wd_eventually]
 def IsCompactFamily (family : Finset FiniteGraph) : Prop :=
   ∃ forbidden ∈ family, ∃ C : ℝ, 0 < C ∧
     ∀ᶠ n : ℕ in atTop,
@@ -117,7 +116,6 @@ theorem erdos_180.variants.counterexample :
 #well_defined_obligations erdos_180.variants.counterexample
 attribute [well_defined by
   all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   apply SimpleGraph.free_bot
   intro hbot
   exact (h _ ‹_›).2.2 (hbot ▸ SimpleGraph.isAcyclic_bot)

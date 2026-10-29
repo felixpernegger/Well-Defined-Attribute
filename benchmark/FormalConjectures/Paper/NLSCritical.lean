@@ -69,7 +69,7 @@ The Hamiltonian of the energy-critical NLS in $ℝ^3$.
   by all_goals try first
     | wd_conds
     | infer_instance
-    | (intros; exact Complex.normSq_nonneg _)
+    | exact Complex.normSq_nonneg _
     | exact Filter.Eventually.of_forall fun x =>
         ⟨two_ne_zero, h_wd_1 x, by norm_num, Complex.normSq_nonneg _⟩
     | exact Filter.Eventually.of_forall fun x => ⟨two_ne_zero, h_wd_1 x, by norm_num⟩]
@@ -86,7 +86,7 @@ The space-time $L^10$ norm, restricted to the time interval $[-l,l]$.
   by all_goals try first
     | wd_conds
     | infer_instance
-    | (intros; exact Complex.normSq_nonneg _)
+    | exact Complex.normSq_nonneg _
     | exact Filter.Eventually.of_forall fun _ => Complex.normSq_nonneg _
     | exact Filter.Eventually.of_forall fun t =>
         ⟨inferInstance, Filter.Eventually.of_forall fun _ => Complex.normSq_nonneg _, h_wd_1 t⟩

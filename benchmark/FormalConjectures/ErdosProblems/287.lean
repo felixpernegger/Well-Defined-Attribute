@@ -61,7 +61,6 @@ theorem erdos_287 : answer(sorry) ↔
 #well_defined_obligations erdos_287
 attribute [well_defined by
   all_goals try wd_split
-  all_goals try first | omega | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals first
     | exact ‹StrictMono s›.monotone (Fin.mk_le_mk.2 (by omega))
     | (rename_i x _
@@ -87,7 +86,6 @@ theorem erdos_287.variants.gap_at_least_two :
 #well_defined_obligations erdos_287.variants.gap_at_least_two
 attribute [well_defined by
   all_goals try wd_split
-  all_goals try first | omega | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals first
     | exact ‹StrictMono s›.monotone (Fin.mk_le_mk.2 (by omega))
     | (rename_i x _

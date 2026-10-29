@@ -292,7 +292,7 @@ theorem unbounded_rank_conjecture (n : ℕ) : ∃ E : RatEllipticCurve, n ≤ E.
 #well_defined_obligations unbounded_rank_conjecture
 attribute [well_defined by
   -- sorry: Mordell–Weil (`mordell_weil`, sorried upstream) makes the rank finite.
-  all_goals (intros; exact @Module.rank_lt_aleph0 ℤ _ _ _ _ _ (mordell_weil _))
+  all_goals exact @Module.rank_lt_aleph0 ℤ _ _ _ _ _ (mordell_weil _)
   ] unbounded_rank_conjecture
 
 /-- From [PPVW2016], Section 8.2:
@@ -307,7 +307,7 @@ theorem finite_twentyone_lt_finrank : {E : RatEllipticCurve | 21 < E.rank}.Finit
 #well_defined_obligations finite_twentyone_lt_finrank
 attribute [well_defined by
   -- sorry: Mordell–Weil (`mordell_weil`, sorried upstream) makes the rank finite.
-  all_goals (intros; exact @Module.rank_lt_aleph0 ℤ _ _ _ _ _ (mordell_weil _))
+  all_goals exact @Module.rank_lt_aleph0 ℤ _ _ _ _ _ (mordell_weil _)
   ] finite_twentyone_lt_finrank
 
 /-- [PPVW2016] 8.2(b): for 1 ≤ r ≤ 20, the number of elliptic curves over ℚ with rank at least
@@ -362,7 +362,7 @@ theorem exists_rank_ge_thirtyone : ∃ E : RatEllipticCurve, 31 ≤ E.rank := by
 #well_defined_obligations exists_rank_ge_thirtyone
 attribute [well_defined by
   -- sorry: Mordell–Weil (`mordell_weil`, sorried upstream) makes the rank finite.
-  all_goals (intros; exact @Module.rank_lt_aleph0 ℤ _ _ _ _ _ (mordell_weil _))
+  all_goals exact @Module.rank_lt_aleph0 ℤ _ _ _ _ _ (mordell_weil _)
   ] exists_rank_ge_thirtyone
 
 /-- Is there an elliptic curve over ℚ of rank at least 32?
@@ -376,7 +376,7 @@ theorem exists_rank_ge_thirtytwo : ∃ E : RatEllipticCurve, 32 ≤ E.rank := by
 #well_defined_obligations exists_rank_ge_thirtytwo
 attribute [well_defined by
   -- sorry: Mordell–Weil (`mordell_weil`, sorried upstream) makes the rank finite.
-  all_goals (intros; exact @Module.rank_lt_aleph0 ℤ _ _ _ _ _ (mordell_weil _))
+  all_goals exact @Module.rank_lt_aleph0 ℤ _ _ _ _ _ (mordell_weil _)
   ] exists_rank_ge_thirtytwo
 
 end RatEllipticCurve

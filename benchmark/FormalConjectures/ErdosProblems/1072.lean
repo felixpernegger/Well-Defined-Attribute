@@ -52,7 +52,6 @@ theorem erdos_1072.parts.i : answer(sorry) ↔ Set.Infinite {p | p.Prime ∧ f p
 #well_defined_obligations erdos_1072.parts.i
 attribute [well_defined by
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
   haveI := Fact.mk ‹Nat.Prime p›
   refine ⟨p - 1, ?_⟩
   rw [Set.mem_setOf_eq, ← ZMod.natCast_eq_natCast_iff]

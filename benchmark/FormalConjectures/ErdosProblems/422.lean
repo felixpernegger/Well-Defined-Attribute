@@ -97,7 +97,6 @@ theorem erdos_422 : answer(sorry) ↔
 #well_defined_obligations erdos_422
 attribute [well_defined by
   all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals exact lt_trans (show (1 : ℕ+) < 2 by decide) ‹2 < _›
   ] erdos_422
 
@@ -112,7 +111,6 @@ theorem erdos_422.variants.surjective : answer(sorry) ↔
 #well_defined_obligations erdos_422.variants.surjective
 attribute [well_defined by
   all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals exact lt_trans (show (1 : ℕ+) < 2 by decide) ‹2 < _›
   ] erdos_422.variants.surjective
 

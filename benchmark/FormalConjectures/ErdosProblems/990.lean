@@ -156,7 +156,6 @@ theorem erdos_990.variants.hayman :
 #well_defined_obligations erdos_990.variants.hayman
 attribute [well_defined by
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
   all_goals try exact fun h => ‹f.coeff 0 ≠ 0› (by simp [h])
   ] erdos_990.variants.hayman
 

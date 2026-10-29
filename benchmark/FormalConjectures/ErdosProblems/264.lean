@@ -54,8 +54,7 @@ FormalConjectures/ErdosProblems/263.lean for another possible definition.
 @[well_defined if [∀ (b : ℕ → ℤ), BddAbove (Set.range b) → BddBelow (Set.range b) → ((0 : ℤ) ∉ Set.range fun (n : ℕ) ↦ (↑(a n) : ℤ) + b n) → (0 : ℤ) ∉ Set.range b → ∀ (n : ℕ), HAdd.hAdd (α := ℝ) (↑(↑(a n) : ℤ) : ℝ) (↑(b n) : ℝ) ≠ (0 : ℝ),
     ∀ (b : ℕ → ℤ), BddAbove (Set.range b) → BddBelow (Set.range b) → ((0 : ℤ) ∉ Set.range fun (n : ℕ) ↦ (↑(a n) : ℤ) + b n) → (0 : ℤ) ∉ Set.range b → Summable (α := ℝ) fun (n : ℕ) ↦ (1 : ℝ) / HAdd.hAdd (α := ℝ) (↑(↑(a n) : ℤ) : ℝ) (↑(b n) : ℝ)]
   by
-    all_goals try wd_eventually
-    all_goals try wd_conds]
+    all_goals try wd_eventually]
 def IsIrrationalitySequence (a : ℕ → ℕ) : Prop := ∀ b : ℕ → ℤ,
   BddAbove (Set.range b) → BddBelow (Set.range b) →
   0 ∉ Set.range (fun n ↦ (a n : ℤ) + b n) → 0 ∉ Set.range b →
@@ -72,7 +71,6 @@ theorem erdos_264.parts.i : ¬IsIrrationalitySequence (2 ^ ·) := by sorry
 #well_defined_obligations erdos_264.parts.i
 attribute [well_defined by
   all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals first
     | (rename_i n
        intro h0
@@ -90,7 +88,6 @@ theorem erdos_264.parts.ii : answer(sorry) ↔ IsIrrationalitySequence Nat.facto
 #well_defined_obligations erdos_264.parts.ii
 attribute [well_defined by
   all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals first
     | (rename_i n
        intro h0
@@ -108,7 +105,6 @@ theorem erdos_264.variants.example : IsIrrationalitySequence (fun n ↦ 2 ^ (2 ^
 #well_defined_obligations erdos_264.variants.example
 attribute [well_defined by
   all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals first
     | (rename_i n
        intro h0

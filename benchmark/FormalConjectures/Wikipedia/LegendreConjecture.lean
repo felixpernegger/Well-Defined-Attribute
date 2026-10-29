@@ -69,7 +69,7 @@ theorem bounded_gap_legendre
 attribute [well_defined by
   wd_pointwise
   all_goals try wd_erdos
-  all_goals (intros; exact absurd ‹_› (Nat.cast_ne_zero.2 (Nat.prime_nth_prime _).ne_zero))
+  all_goals exact absurd ‹_› (Nat.cast_ne_zero.2 (Nat.prime_nth_prime _).ne_zero)
   ] bounded_gap_legendre
 
 /--

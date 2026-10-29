@@ -56,8 +56,7 @@ noncomputable def sqrtPartialDensity (A : Set ℕ) (N : ℕ) : ℝ :=
     IsBoundedUnder (fun (x1 x2 : ℝ) ↦ x1 ≤ x2) atTop fun (N : ℕ) ↦ Erdos329.sqrtPartialDensity A N,
     IsCoboundedUnder (fun (x1 x2 : ℝ) ↦ x1 ≤ x2) atTop fun (N : ℕ) ↦ Erdos329.sqrtPartialDensity A N]
   by
-    all_goals try wd_eventually
-    all_goals try wd_conds]
+    all_goals try wd_eventually]
 noncomputable def sidonUpperDensity (A : Set ℕ) : ℝ :=
   limsup (fun N => sqrtPartialDensity A N) atTop
 

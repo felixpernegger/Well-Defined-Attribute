@@ -63,7 +63,7 @@ $n$-th term $u_n^{1/2^n}$ of the defining sequence is `(u i : ℝ) ^ ((1 / 2 : �
   all_goals try wd_eventually
   all_goals try first
     | infer_instance
-    | (intros; positivity)
+    | positivity
     -- sorry: `u i ^ (1 / 2 ^ (i + 1))` converges (to Vardi's constant `1.264…`): it is
     -- eventually monotone and bounded, as `u (i + 1) = u i * (u i + 1)`.
     | (show ∃ _, _; sorry)]

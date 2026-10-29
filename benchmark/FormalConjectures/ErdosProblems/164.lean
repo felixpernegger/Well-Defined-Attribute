@@ -90,7 +90,6 @@ theorem erdos_164 : answer(True) ↔
 
 #well_defined_obligations erdos_164
 attribute [well_defined by
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals first
     | (have h2 : (2 : ℝ) ≤ ((a : ℕ) : ℝ) := by exact_mod_cast ‹∀ a ∈ A, 2 ≤ a› a a.2
        first | linarith | exact (mul_pos (by linarith) (Real.log_pos (by linarith))).ne')

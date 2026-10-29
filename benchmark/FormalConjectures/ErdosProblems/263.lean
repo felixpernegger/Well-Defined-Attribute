@@ -93,7 +93,6 @@ theorem erdos_263.parts.i : answer(sorry) ↔ IsIrrationalitySequence (fun n : �
 #well_defined_obligations erdos_263.parts.i
 attribute [well_defined by
   all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals first
     | exact Nat.cast_ne_zero.2 (‹∀ n, _ > 0› _).ne'
     | exact Nat.cast_ne_zero.2 (‹(∀ n, _ > 0) ∧ _›.1 _).ne'

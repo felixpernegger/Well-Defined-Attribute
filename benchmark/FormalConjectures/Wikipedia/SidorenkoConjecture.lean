@@ -265,9 +265,6 @@ theorem tournament_anti_sidorenko_spider234 {V : Type*} [Fintype V] [DecidableEq
 attribute [well_defined by
   all_goals
     intros
-    repeat' first
-      | (apply And.intro)
-      | (fail_if_no_progress intros)
     all_goals exact (‹SimpleGraph.IsTree _›).isConnected.preconnected _ _
   ] tournament_anti_sidorenko_spider234
 

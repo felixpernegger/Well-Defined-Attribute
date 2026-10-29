@@ -76,8 +76,7 @@ large integers and $A(x)B(x)\sim x$. -/
     IsAdditiveComplement A B → ∀ (x : ℕ), well_defined% (Erdos785.counting B x),
     IsAdditiveComplement A B → ∀ (x : ℕ), (↑x : ℝ) ≠ (0 : ℝ)]
   by
-    all_goals try wd_eventually
-    all_goals try wd_conds]
+    all_goals try wd_eventually]
 def IsExactAdditiveComplement (A B : Set ℕ) : Prop :=
   IsAdditiveComplement A B ∧
     Tendsto (fun x : ℕ => (counting A x * counting B x : ℝ) / (x : ℝ)) atTop (𝓝 1)

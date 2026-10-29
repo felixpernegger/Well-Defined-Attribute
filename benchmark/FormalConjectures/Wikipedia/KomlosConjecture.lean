@@ -94,7 +94,7 @@ theorem komlos_conjecture.variants.banaszczyk :
 
 #well_defined_obligations komlos_conjecture.variants.banaszczyk
 attribute [well_defined by
-  all_goals (intros; exact Real.log_nonneg ((le_add_of_nonneg_left (Nat.cast_nonneg _)).trans' (by norm_num)))
+  all_goals exact Real.log_nonneg ((le_add_of_nonneg_left (Nat.cast_nonneg _)).trans' (by norm_num))
   ] komlos_conjecture.variants.banaszczyk
 
 /--

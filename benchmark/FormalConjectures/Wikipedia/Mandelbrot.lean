@@ -171,9 +171,6 @@ theorem density_of_hyperbolicity :
 attribute [well_defined by
   all_goals
     intros
-    repeat' first
-      | (apply And.intro)
-      | (fail_if_no_progress intros)
     all_goals first
       | (simp at *; done)
       | (apply Differentiable.differentiableAt; apply Differentiable.iterate; fun_prop)
@@ -192,9 +189,6 @@ theorem density_of_hyperbolicity_general_exponent {n : ℕ} (hn : 2 ≤ n) :
 attribute [well_defined by
   all_goals
     intros
-    repeat' first
-      | (apply And.intro)
-      | (fail_if_no_progress intros)
     all_goals first
       | (simp at *; done)
       | (apply Differentiable.differentiableAt; apply Differentiable.iterate; fun_prop)

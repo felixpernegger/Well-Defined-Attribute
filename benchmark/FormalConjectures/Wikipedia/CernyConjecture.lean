@@ -73,7 +73,7 @@ theorem cerny_conjecture :
 
 #well_defined_obligations cerny_conjecture
 attribute [well_defined by
-  all_goals (intros; exact Fintype.card_pos_iff.2 ⟨(‹DFA _ _› : DFA _ _).start⟩)
+  all_goals exact Fintype.card_pos_iff.2 ⟨(‹DFA _ _› : DFA _ _).start⟩
   ] cerny_conjecture
 
 /-- **Shitov's bound (2019)**: Every synchronizing DFA with $n$ states admits a synchronizing

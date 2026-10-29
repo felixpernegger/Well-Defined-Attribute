@@ -120,7 +120,7 @@ theorem rudins_conjecture :
 #well_defined_obligations rudins_conjecture
 attribute [well_defined by
   all_goals first
-    | (intros; exact (Set.finite_lt_nat _).subset fun n hn => hn.1)
+    | exact (Set.finite_lt_nat _).subset fun n hn => hn.1
     -- sorry: `Qmax N` is a `sSup` in `ℕ` of values `Q N q a ≤ N`, and `(q, a) = (2, 1)` is
     -- nontrivial.
     | sorry

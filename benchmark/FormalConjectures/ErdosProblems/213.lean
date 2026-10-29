@@ -59,7 +59,6 @@ theorem erdos_213 : answer(sorry) ↔ ∀ n : ℕ, n ≥ 4 → Erdos213For n := 
 #well_defined_obligations erdos_213
 attribute [well_defined by
   all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   exact ‹Set.Finite _›.subset ‹_›
   ] erdos_213
 
@@ -72,7 +71,6 @@ theorem erdos_213.variants.KK08 : Erdos213For 7 := by sorry
 #well_defined_obligations erdos_213.variants.KK08
 attribute [well_defined by
   all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   exact ‹Set.Finite _›.subset ‹_›
   ] erdos_213.variants.KK08
 

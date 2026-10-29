@@ -124,7 +124,7 @@ theorem conjecture322 (G : SimpleGraph α) [DecidableRel G.Adj] (_hG : G.Connect
 
 #well_defined_obligations conjecture322
 attribute [well_defined by
-  all_goals (intros; exact Set.toFinite _)
+  all_goals exact Set.toFinite _
   ] conjecture322
 
 -- Sanity checks

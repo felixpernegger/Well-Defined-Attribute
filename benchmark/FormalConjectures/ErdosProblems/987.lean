@@ -156,7 +156,6 @@ theorem erdos_987.variants.linear_upper_bound_clunie :
 #well_defined_obligations erdos_987.variants.linear_upper_bound_clunie
 attribute [well_defined by
   all_goals try wd_split
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot
   all_goals first | exact EReal.coe_ne_bot 1 | exact EReal.coe_ne_top 1
   ] erdos_987.variants.linear_upper_bound_clunie
 

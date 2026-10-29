@@ -59,8 +59,7 @@ For the empty list, `multiZeta [] = 1` (the empty product convention).
 @[well_defined x0 if [∀ (s : ℕ) (rest : List ℕ), x0 = s :: rest → ∀ (n : ℕ), ((↑n : ℝ) + (1 : ℝ)) ^ s ≠ (0 : ℝ),
     ∀ (s : ℕ) (rest : List ℕ), x0 = s :: rest → Summable (α := ℝ) fun (n : ℕ) ↦ (1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)) ^ s * ZagierMZV.multiZeta.aux rest n]
   by
-    all_goals try wd_eventually
-    all_goals try wd_conds]
+    all_goals try wd_eventually]
 noncomputable def multiZeta : List ℕ → ℝ
   | [] => 1
   | s :: rest => ∑' n : ℕ, (1 / (n + 1 : ℝ) ^ s) * multiZeta.aux rest n

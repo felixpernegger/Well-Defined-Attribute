@@ -117,7 +117,6 @@ theorem erdos_206 : answer(False) ↔
 #well_defined_obligations erdos_206
 attribute [well_defined by
   wd_pointwise
-  all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals
     simp only [ne_eq, Nat.cast_eq_zero]
     first

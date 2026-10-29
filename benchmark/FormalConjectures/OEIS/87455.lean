@@ -64,8 +64,7 @@ relative frequency of terms whose decimal significand is at most $t$ equals $\lo
 @[well_defined if [∀ t ∈ Set.Ico (1 : ℝ) (10 : ℝ), ∀ (N x : ℕ), x ∈ Finset.range N →
     well_defined% (OeisA87455.significand (s x))]
   by
-    all_goals try wd_eventually
-    all_goals try wd_conds]
+    all_goals try wd_eventually]
 def SatisfiesBenford (s : ℕ → ℤ) : Prop :=
   ∀ t ∈ Set.Ico (1 : ℝ) 10,
     Filter.Tendsto

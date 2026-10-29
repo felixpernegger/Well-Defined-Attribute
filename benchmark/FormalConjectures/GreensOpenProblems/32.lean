@@ -84,8 +84,7 @@ $\lfloor 100p/\omega(p) \rfloor$?
 -/
 -- `100 < ω p` is assumed before `⌊ω p⌋₊` and `100 * p / ω p` are used.
 @[well_defined by
-  all_goals try wd_eventually
-  all_goals exact div_nonneg (by positivity) (by linarith)]
+  all_goals try wd_eventually]
 def HasLargeGapDilate (ω : ℕ → ℝ) : Prop :=
   ∀ᶠ p in atTop, p.Prime →
     100 < ω p ∧ ω p < p ∧

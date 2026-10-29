@@ -198,8 +198,6 @@ theorem erdos_283.variants.van_doorn_linear :
 #well_defined_obligations erdos_283.variants.van_doorn_linear
 attribute [well_defined by
   all_goals try wd_split
-  all_goals try first
-    | (norm_num; omega) | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals first
     | exact Polynomial.X_add_C_ne_zero _
     | (have key : ∀ {k : ℕ} (n : Fin (k + 1) → ℤ), k ≥ 1 → 0 = n 0 → StrictMono n →
@@ -231,8 +229,6 @@ theorem erdos_283.variants.van_doorn_quadratic :
 #well_defined_obligations erdos_283.variants.van_doorn_quadratic
 attribute [well_defined by
   all_goals try wd_split
-  all_goals try first
-    | (norm_num; omega) | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves
   all_goals first
     | exact Polynomial.X_pow_add_C_ne_zero (by norm_num) _
     | (have key : ∀ {k : ℕ} (n : Fin (k + 1) → ℤ), k ≥ 1 → 0 = n 0 → StrictMono n →
