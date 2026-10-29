@@ -8,7 +8,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 100	erdos_100.variants.strong	other	false	true	?	∀ᶠ (x : ℕ) in atTop, ∀ (A : Finset ℝ²), A.card = x → DistancesSeparated A → Bornology.IsBounded ↑A
 100	erdos_100.variants.kanold	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (A : Finset ℝ²), A.card = x → DistancesSeparated A → Bornology.IsBounded ↑A) ∧ (∀ (A : Finset ℝ²), A.card = x → DistancesSeparated A → 4 ≠ 0) ∧ (∀ (A : Finset ℝ²), A.card = x →
 100	erdos_100.variants.guth_katz	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (A : Finset ℝ²), A.card = x → DistancesSeparated A → Bornology.IsBounded ↑A) ∧ (∀ (A : Finset ℝ²), A.card = x → DistancesSeparated A → 0 < ↑x) ∧ ∀ (A : Finset ℝ²), A.card = x →
-1000	erdos_1000	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ Finset.range x, (∀ x ∈ Finset.Icc 1 (n x_1), (∀ j < x_1, x.gcd (n x_1) ∣ n x_1) ∧ ∀ j < x_1, x.gcd (n x_1) ≠ 0) ∧ ↑(n x_1) ≠ 0) ∧ ↑x ≠ 0 well-definedness obligations of '
+1000	erdos_1000	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ Finset.range x, (∀ x ∈ Finset.Icc 1 (n x_1), (∀ j < x_1, x.gcd (n x_1) ∣ n x_1) ∧ ∀ j < x_1, x.gcd (n x_1) ≠ 0) ∧ ↑(n x_1) ≠ 0) ∧ ↑x ≠ 0 erdos_1000.variants.totient_le n 
 1000	erdos_1000.variants.liminf_eq_zero	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ Finset.range x, (∀ x ∈ Finset.Icc 1 (n x_1), (∀ j < x_1, x.gcd (n x_1) ∣ n x_1) ∧ ∀ j < x_1, x.gcd (n x_1) ≠ 0) ∧ ↑(n x_1) ≠ 0) ∧ ↑x ≠ 0
 1000	erdos_1000.variants.liminf_eq_zero	limsup	true	true	?	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop (phiAvg n)
 1000	erdos_1000.variants.liminf_eq_zero	limsup	true	true	?	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop (phiAvg n)
@@ -19,15 +19,13 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 1000	erdos_1000.variants.limsup_eq_one	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ Finset.Icc 1 (n x), (∀ j < x, x_1.gcd (n x) ∣ n x) ∧ ∀ j < x, x_1.gcd (n x) ≠ 0) ∧ ↑(n x) ≠ 0
 1000	erdos_1000.variants.limsup_eq_one	limsup	true	true	?	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun k ↦ ↑(phiSeq n k) / ↑(n k)
 1000	erdos_1000.variants.limsup_eq_one	limsup	true	true	?	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun k ↦ ↑(phiSeq n k) / ↑(n k)
-1002	erdos_1002	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ α ∈ Set.Ioo 0 1, 0 < ↑x) ∧ (∀ α ∈ Set.Ioo 0 1, log ↑x ≠ 0) ∧ (∀ α ∈ Set.Ioo 0 1, ∀ x_1 ∈ Finset.Icc 1 x, 2 ≠ 0) ∧ volume {α | α ∈ Set.Ioo 0 1 ∧ (fun α n ↦ 1 / log ↑n * ∑ k ∈ Fi
+1002	erdos_1002	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ α ∈ Set.Ioo 0 1, 0 < ↑x) ∧ (∀ α ∈ Set.Ioo 0 1, log ↑x ≠ 0) ∧ (∀ α ∈ Set.Ioo 0 1, ∀ x_1 ∈ Finset.Icc 1 x, 2 ≠ 0) ∧ volume {α | α ∈ Set.Ioo 0 1 ∧ 1 / log ↑x * ∑ k ∈ Finset.Icc 1 
 1002	erdos_1002.variants.kesten	ne_zero	true	true	?	π ≠ 0
-1002	erdos_1002.variants.kesten	ne_zero	true	true	?	1 + t ^ 2 ≠ 0
 1002	erdos_1002.variants.kesten	other	true	true	?	CompleteSpace ℝ
+1002	erdos_1002.variants.kesten	ne_zero	true	true	?	∀ᵐ (x : ℝ) ∂volume.restrict (Set.Iic (ρ * c)), 1 + x ^ 2 ≠ 0
 1002	erdos_1002.variants.kesten	integral	true	true	?	Integrable (fun t ↦ 1 / (1 + t ^ 2)) (volume.restrict (Set.Iic (ρ * c)))
 1002	erdos_1002.variants.kesten	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, SFinite volume ∧ (∀ (p : ℝ × ℝ) (α β : ℝ), p = (α, β) → α ∈ Set.Icc 0 1 → β ∈ Set.Icc 0 1 → 0 < ↑x) ∧ (∀ (p : ℝ × ℝ) (α β : ℝ), p = (α, β) → α ∈ Set.Icc 0 1 → β ∈ Set.Icc 0 1 → lo
 1003	erdos_1003.variants.eps87	finite	false	true	?	∀ᶠ (x : ℝ) in atTop, {n | ↑n ≤ x ∧ φ n = φ (n + 1)}.Finite ∧ 0 < x ∧ 3 ≠ 0 ∧ 0 ≤ Real.log x ∧ (Real.log x = 0 → 3 ≠ 0) ∧ (Real.log x = 0 → 0 ≤ 1 / 3) ∧ Real.exp (Real.log x ^ (1 / 3)) ≠ 0
-1004	erdos_1004	pos	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ n ≤ x, 0 < ↑x) ∧ (∀ n ≤ x, 0 ≤ Real.log ↑x) ∧ (∀ n ≤ x, Real.log ↑x = 0 → 0 ≤ c) ∧ ∀ n ≤ x, 0 ≤ Real.log ↑x ^ c
-1004	erdos_1004.variants.le_of_isDistinctTotientRun	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (K : ℕ), IsDistinctTotientRun x K → 0 < ↑x) ∧ (∀ (K : ℕ), IsDistinctTotientRun x K → 3 ≠ 0) ∧ (∀ (K : ℕ), IsDistinctTotientRun x K → 0 ≤ Real.log ↑x) ∧ (∀ (K : ℕ), IsDistinctTo
 1005	erdos_1005	nonempty	true	true	?	∀ᶠ (x : ℕ) in atTop, {k | ∃ x_1 y, IsFarey x x_1 ∧ IsFarey x y ∧ x_1 < y ∧ (x_1.num - y.num) * (↑x_1.den - ↑y.den) < 0 ∧ betweenCount x x_1 y = k}.Nonempty ∧ ↑x ≠ 0
 1005	erdos_1005.variants.constant	nonempty	false	true	?	∀ᶠ (x : ℕ) in atTop, {k | ∃ x_1 y, IsFarey x x_1 ∧ IsFarey x y ∧ x_1 < y ∧ (x_1.num - y.num) * (↑x_1.den - ↑y.den) < 0 ∧ betweenCount x x_1 y = k}.Nonempty ∧ ↑x ≠ 0
 1009	erdos_1009	other	true	false	?	4 ∣ n ^ 2
@@ -73,7 +71,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 1051	erdos_1051.variants.rapid_growth	tsum	true	false	?	Summable fun n ↦ 1 / (↑(a n) * ↑(a (n + 1)))
 1054	f	ne_zero	true	false	?	∀ x ∈ Finset.Iio k, (∀ (x : ℕ), m ≠ 0) ∧ ↑x < {x | x ∈ m.divisors}.encard
 1054	f	ne_zero	true	false	?	∀ x ∈ Finset.Iio k, (∀ (x : ℕ), n ≠ 0) ∧ ↑x < {x | x ∈ n.divisors}.encard
-1054	erdos_1054.parts.iii	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, ↑x ≠ 0 ∧ (↑(f x) = ⊤ ∨ ↑(f x) = ⊥ → ↑x ≠ ⊤ ∧ ↑x ≠ ⊥) 'f_undefined_at_2' has no well-definedness obligations 'f_undefined_at_3' has no well-definedness obligations
+1054	erdos_1054.parts.iii	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, ↑x ≠ 0 ∧ (↑(f x) = ⊤ ∨ ↑(f x) = ⊥ → ↑x ≠ ⊤ ∧ ↑x ≠ ⊥) f_undefined_at_2 is always well defined f_undefined_at_3 is always well defined
 1057	erdos_1057	finite	false	true	?	∀ᶠ (x : ℝ) in atTop, {n | _root_.IsCarmichael n ∧ ↑n ≤ x}.Finite ∧ 0 < carmichaelCounting x ∧ 0 < x ∧ Real.log x ≠ 0
 1057	erdos_1057.variants.upper_bound	finite	true	true	?	∀ᶠ (x : ℝ) in atTop, {n | _root_.IsCarmichael n ∧ ↑n ≤ x}.Finite ∧ 0 < x ∧ 0 < Real.log x ∧ 0 < Real.log (Real.log x) ∧ Real.log (Real.log x) ≠ 0
 1057	erdos_1057.variants.pomerance	finite	false	true	?	∀ᶠ (x : ℝ) in atTop, {n | _root_.IsCarmichael n ∧ ↑n ≤ x}.Finite ∧ x ≠ 0 ∧ 0 < carmichaelCounting x / x ∧ 0 < x ∧ 0 < Real.log x ∧ 0 < Real.log (Real.log x) ∧ Real.log x * Real.log (Real.log (Real.log
@@ -83,7 +81,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 1057	erdos_1057.variants.lichtman_lower_bound	finite	false	true	?	∀ᶠ (x : ℝ) in atTop, {n | _root_.IsCarmichael n ∧ ↑n ≤ x}.Finite ∧ 0 ≤ x ∧ (x = 0 → 0 ≤ 0.3389)
 1060	erdos_1060.parts.i	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ Iic x, x_1 ≠ 0) ∧ 0 ≤ ↑x ∧ (↑x = 0 → 0 ≤ h✝ x)
 1060	erdos_1060.parts.ii	ne_zero	false	true	?	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Iic x, x_1 ≠ 0
-1062	erdos_1062.parts.ii	finite	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ), ∀ A ⊆ Set.Icc 1 x, ForkFree A → A.Finite) ∧ (∀ i ≤ x, ∀ A ⊆ Set.Icc 1 x, ForkFree A → A.Finite) ∧ (∃ i ≤ x, ∃ A ⊆ Set.Icc 1 x, ForkFree A ∧ A.ncard = i) ∧ ↑x ≠ 0 well-
+1062	erdos_1062.parts.ii	finite	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ), ∀ A ⊆ Set.Icc 1 x, ForkFree A → A.Finite) ∧ (∀ i ≤ x, ∀ A ⊆ Set.Icc 1 x, ForkFree A → A.Finite) ∧ (∃ i ≤ x, ∃ A ⊆ Set.Icc 1 x, ForkFree A ∧ A.ncard = i) ∧ ↑x ≠ 0 erdos
 1062	erdos_1062.variants.lebensold_bounds	finite	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ), ∀ A ⊆ Set.Icc 1 x, ForkFree A → A.Finite) ∧ (∀ i ≤ x, ∀ A ⊆ Set.Icc 1 x, ForkFree A → A.Finite) ∧ (∃ i ≤ x, ∃ A ⊆ Set.Icc 1 x, ForkFree A ∧ A.ncard = i) ∧ (0.6725 * ↑x
 1063	erdos_1063.better_upper	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), 2 * x ≤ m → ∀ i0 < x, i0 ≤ m) ∧ (∀ (m : ℕ), 2 * x ≤ m → ∀ i0 < x, ¬m - i0 ∣ m.choose x → ∀ i < x, i ≠ i0 → i ≤ m) ∧ {m | 2 * x ≤ m ∧ ∃ i0 < x, ¬m - i0 ∣ m.choose x ∧ ∀
 1063	erdos_1063.variants.exp_upper_bound	nonempty	true	true	?	{m | 2 * k ≤ m ∧ ∃ i0 < k, ¬m - i0 ∣ m.choose k ∧ ∀ i < k, i ≠ i0 → m - i ∣ m.choose k}.Nonempty
@@ -218,8 +216,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 1150	erdos_1150	bdd	true	true	?	∀ᶠ (x : ℕ) in Filter.atTop, (∀ (P : ℂ[X]) (i : ℕ), P ≠ 0) ∧ (∀ (P : ℂ[X]), (∀ i ≤ P.natDegree, P.coeff i = -1 ∨ P.coeff i = 1) → P ≠ 0) ∧ (∀ (P : ℂ[X]), (∀ i ≤ P.natDegree, P.coeff i = -1 ∨ P.coeff i 
 1150	erdos_1150.variants.parseval_lower_bound	ne_zero	false	false	?	P ≠ 0
 1150	erdos_1150.variants.parseval_lower_bound	bdd	true	false	?	BddAbove (Set.range fun z ↦ ‖Polynomial.eval (↑z) P‖)
-116	erdos_116.variants.upper	pos	true	false	?	0 ≤ Complex.normSq (z i)
-116	erdos_116.variants.upper	pos	true	false	?	0 ≤ Complex.normSq (∏ i, (w - z i))
 116	erdos_116.variants.upper	pos	true	false	?	0 < ↑n
 116	erdos_116.variants.upper	pos	true	false	?	0 < Real.log ↑n
 116	erdos_116.variants.upper	ne_zero	true	false	?	Real.log (Real.log ↑n) ≠ 0
@@ -376,8 +372,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 214	k	bdd	false	false	?	BddAbove {n | HasRedCopies n}
 22	erdos_22.variants.fox_loh_zhao	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (G : SimpleGraph (Fin x)), G.CliqueFree 4 → BddAbove {n | ∃ s, G.IsNIndepSet n s}) ∧ (∀ (G : SimpleGraph (Fin x)), G.CliqueFree 4 → 0 < ↑x) ∧ (∀ (G : SimpleGraph (Fin x)), G.Cl
 221	erdos_221	finite	true	true	?	∀ᶠ (x : ℕ) in atTop, {a | a ∈ A ∧ a ≤ x}.Finite
-230	erdos_230.variants.ultraflat	pos	true	true	?	0 ≤ Complex.normSq (a n k)
-230	erdos_230.variants.ultraflat	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (z : ↑(Metric.sphere 0 1)), 0 ≤ Complex.normSq (∑ k, a x k * ↑z ^ (↑k + 1))) ∧ (∀ (z : ↑(Metric.sphere 0 1)), 0 ≤ ↑x) ∧ (∀ (z : ↑(Metric.sphere 0 1)), √↑x ≠ 0) ∧ Nonempty ↑(Met
+230	erdos_230.variants.ultraflat	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (z : ↑(Metric.sphere 0 1)), 0 ≤ ↑x) ∧ (∀ (z : ↑(Metric.sphere 0 1)), √↑x ≠ 0) ∧ Nonempty ↑(Metric.sphere 0 1) ∧ BddAbove (Set.range fun z ↦ |‖∑ k, a x k * ↑z ^ (↑k + 1)‖ / √↑x 
 234	erdos_234	pos	true	true	?	0 < ↑n
 234	erdos_234	ne_zero	true	true	?	log ↑n ≠ 0
 236	erdos_236	ne_zero	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ), 2 ^ k ≤ x) ∧ x ≠ 0
@@ -427,8 +422,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 263	erdos_263.parts.ii	ne_zero	true	true	?	(∀ (n : ℕ), a n > 0) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > 0) ∧ Tendsto (fun n ↦ ↑(a n) / ↑(b n)) atTop (𝓝 1) → ∀ (n : ℕ), ↑(b n) ≠ 0
 263	erdos_263.parts.ii	ne_zero	true	true	?	∀ᶠ (x : ℕ) in cofinite, ↑(b x) ≠ 0
 263	erdos_263.parts.ii	tsum	true	true	?	(∀ (n : ℕ), a n > 0) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > 0) ∧ Tendsto (fun n ↦ ↑(a n) / ↑(b n)) atTop (𝓝 1) → Summable fun n ↦ 1 / ↑(b n)
-263	erdos_263.parts.ii	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, ↑x ≠ 0 ∧ 0 ≤ ↑(a x) ∧ (↑(a x) = 0 → ↑x ≠ 0) ∧ (↑(a x) = 0 → 0 ≤ 1 / ↑x)
-263	erdos_263.variants.folklore	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, 2 ^ x ≠ 0 ∧ 0 ≤ ↑(a x) ∧ (↑(a x) = 0 → 2 ^ x ≠ 0) ∧ (↑(a x) = 0 → 0 ≤ 1 / 2 ^ x)
 263	erdos_263.variants.folklore	ne_zero	true	true	?	↑(a n) ≠ 0
 263	erdos_263.variants.folklore	tsum	true	true	?	Summable fun n ↦ 1 / ↑(a n)
 263	erdos_263.variants.sub_doubly_exponential	ne_zero	true	true	?	∀ᶠ (x : ℕ) in cofinite, ↑(a x) ≠ 0
@@ -538,7 +531,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 314	erdos_314	limsup	false	true	?	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun n ↦ ↑n ^ 2 * epsilon n
 315	erdos_315	ne_zero	true	true	?	↑(a i) ≠ 0
 315	erdos_315	tsum	true	true	?	Summable fun i ↦ 1 / ↑(a i)
-315	erdos_315	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, 2 ≠ 0 ∧ 0 ≤ ↑(a x) ∧ (↑(a x) = 0 → 2 ≠ 0) ∧ (↑(a x) = 0 → 0 ≤ (1 / 2) ^ (x + 1))
 315	erdos_315	limsup	true	true	?	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun i ↦ ↑(a i) ^ (1 / 2) ^ (i + 1)
 315	erdos_315	limsup	true	true	?	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun i ↦ ↑(a i) ^ (1 / 2) ^ (i + 1)
 316	erdos_316.variants.multiset	ne_zero	true	false	?	x✝ ≠ 0
@@ -552,9 +544,9 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 32	erdos_32.variants.ruzsa	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, 0 < ↑x ∧ ↑(Real.log ↑x) ≠ 0 ∧ (↑{x ∈ Finset.Icc 1 x | x ∈ A}.card = ⊤ ∨ ↑{x ∈ Finset.Icc 1 x | x ∈ A}.card = ⊥ → 0 < ↑x) ∧ (↑{x ∈ Finset.Icc 1 x | x ∈ A}.card = ⊤ ∨ ↑{x ∈ Finset.I
 321	erdos_321	ne_zero	true	false	?	↑x✝ ≠ 0
 321	erdos_321	ne_zero	true	false	?	↑x✝ ≠ 0
-321	erdos_321.variants.isTheta	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (x_1 : ℕ), ∀ A ⊆ Finset.Icc 1 x, ∀ (S : Finset ℕ), ∀ x ∈ S, ↑x ≠ 0) ∧ (∀ (x_1 : ℕ), ∀ A ⊆ Finset.Icc 1 x, ∀ (S : Finset ℕ), ∀ x ∈ S, ↑x ≠ 0) ∧ {x_1 | ∃ A, ∃ (_ : A ⊆ Finset.Icc
-321	erdos_321.variants.isBigO	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (x_1 : ℕ), ∀ A ⊆ Finset.Icc 1 x, ∀ (S : Finset ℕ), ∀ x ∈ S, ↑x ≠ 0) ∧ (∀ (x_1 : ℕ), ∀ A ⊆ Finset.Icc 1 x, ∀ (S : Finset ℕ), ∀ x ∈ S, ↑x ≠ 0) ∧ {x_1 | ∃ A, ∃ (_ : A ⊆ Finset.Icc
-321	erdos_321.variants.isLittleO	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (x_1 : ℕ), ∀ A ⊆ Finset.Icc 1 x, ∀ (S : Finset ℕ), ∀ x ∈ S, ↑x ≠ 0) ∧ (∀ (x_1 : ℕ), ∀ A ⊆ Finset.Icc 1 x, ∀ (S : Finset ℕ), ∀ x ∈ S, ↑x ≠ 0) ∧ {x_1 | ∃ A, ∃ (_ : A ⊆ Finset.Icc
+321	erdos_321.variants.isTheta	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (x_1 : ℕ), ∀ A ⊆ Finset.Icc 1 x, ∀ (S : Finset ℕ), ∀ x ∈ S, ↑x ≠ 0) ∧ (∀ (x_1 : ℕ), ∀ A ⊆ Finset.Icc 1 x, ∀ x ∈ ↑A.powerset, ∀ x_2 ∈ x, ↑x_2 ≠ 0) ∧ {x_1 | ∃ A, ∃ (_ : A ⊆ Finse
+321	erdos_321.variants.isBigO	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (x_1 : ℕ), ∀ A ⊆ Finset.Icc 1 x, ∀ (S : Finset ℕ), ∀ x ∈ S, ↑x ≠ 0) ∧ (∀ (x_1 : ℕ), ∀ A ⊆ Finset.Icc 1 x, ∀ x ∈ ↑A.powerset, ∀ x_2 ∈ x, ↑x_2 ≠ 0) ∧ {x_1 | ∃ A, ∃ (_ : A ⊆ Finse
+321	erdos_321.variants.isLittleO	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (x_1 : ℕ), ∀ A ⊆ Finset.Icc 1 x, ∀ (S : Finset ℕ), ∀ x ∈ S, ↑x ≠ 0) ∧ (∀ (x_1 : ℕ), ∀ A ⊆ Finset.Icc 1 x, ∀ x ∈ ↑A.powerset, ∀ x_2 ∈ x, ↑x_2 ≠ 0) ∧ {x_1 | ∃ A, ∃ (_ : A ⊆ Finse
 321	erdos_321.variants.lower	pos	true	false	?	0 < WellDefined.rawIterate log i✝ ↑N
 321	erdos_321.variants.lower	pos	true	false	?	0 < WellDefined.rawIterate log i✝ ↑N
 321	erdos_321.variants.lower	ne_zero	true	false	?	↑x✝ ≠ 0
@@ -667,7 +659,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 36	erdos_36.variants.lower	limsup	true	true	?	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop MinOverlapQuotient
 36	erdos_36.variants.upper	limsup	true	true	?	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop MinOverlapQuotient
 36	erdos_36.variants.upper	limsup	true	true	?	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop MinOverlapQuotient
-361	erdos_361.asymptotic	pos	true	true	?	∀ᶠ (x : ℕ) in atTop, 0 ≤ c * ↑x ∧ (0 ≤ c * ↑x → (∀ (x_1 : Finset ℕ), 0 ≤ c * ↑x) → ∀ (x_1 : Finset ℕ), 0 ≤ c * ↑x) ∧ 0 ≤ c * ↑x ∧ (∀ (x_1 : Finset ℕ), 0 ≤ c * ↑x) ∧ ∀ x_1 ∈ (Finset.Icc 1 ⌊c * ↑x⌋₊).po
 369	erdos_369	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (a : ℕ), 2 ∣ x) ∧ (∀ (a : ℕ), 2 ≠ 0) ∧ (∀ (a : ℕ), x / 2 ≤ a + 1 → a + k ≤ x → ∀ j < k, ∀ (p : ℕ), a + 1 + j ≠ 0) ∧ (∀ (a : ℕ), x / 2 ≤ a + 1 → a + k ≤ x → ∀ j < k, ∀ p ∈ (a + 
 370	erdos_370	le	false	false	?	1 < n
 370	erdos_370	le	true	false	?	1 < n + 1
@@ -701,7 +692,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 386	erdos_386	le	false	true	?	∀ᶠ (x : ℕ) in Filter.atTop, (∀ k ≥ 2, 2 ≤ x) ∧ ∀ k ≥ 2, k ≤ x - 2 → ∀ (p q x : ℕ), x ∈ Finset.Ico p q → ↑x < (Set.ofPred Nat.Prime).encard
 386	erdos_386.variants.forall	le	true	true	?	∀ᶠ (x : ℕ) in Filter.atTop, 2 ≤ x ∧ (k ≤ x - 2 → ∀ (p q x : ℕ), x ∈ Finset.Ico p q → ↑x < (Set.ofPred Nat.Prime).encard)
 386	erdos_386.variants.two	le	false	true	?	∀ᶠ (x : ℕ) in Filter.atTop, 2 ≤ x ∧ (2 ≤ x - 2 → ∀ (p q x : ℕ), x ∈ Finset.Ico p q → ↑x < (Set.ofPred Nat.Prime).encard)
-387	erdos_387.variants.schinzel	ne_zero	false	true	?	∀ᶠ (x : ℕ) in atTop, ¬IsPrimePow x → ∀ (n i : ℕ), i < x → i ≤ n well-definedness obligations of 'erdos_387.variants.easy': ✗ ∀ {n k : ℕ}, 1 ≤ n → k ≤ n → ∀ (d : ℕ), ↑k ≠ 0
+387	erdos_387.variants.schinzel	ne_zero	false	true	?	∀ᶠ (x : ℕ) in atTop, ¬IsPrimePow x → ∀ (n i : ℕ), i < x → i ≤ n erdos_387.variants.easy {n} {k} hn hk is well defined if 1 ≤ n → k ≤ n → ∀ (d : ℕ), ↑k ≠ 0
 387	erdos_387.variants.easy	ne_zero	true	false	?	↑k ≠ 0
 39	erdos_39	finite	true	true	?	∀ᶠ (x : ℕ) in atTop, (Set.Icc 1 x ∩ A).Finite
 390	erdos_390.variants.theta	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (m k : ℕ) (f : ℕ → ℕ), StrictMono f → x < f 0 → 1 ≤ k) ∧ {m | ∃ k f, StrictMono f ∧ x < f 0 ∧ f (k - 1) = m ∧ ∏ i < k, f i = x !}.Nonempty ∧ BddBelow {m | ∃ k f, StrictMono f ∧
@@ -718,7 +709,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 4	Erdos4For	pos	false	false	?	0 < log (log (log ↑n))
 4	Erdos4For	ne_zero	false	false	?	log (log (log ↑n)) ^ 2 ≠ 0
 40	erdos_40	ne_zero	true	true	?	∀ (A : Set ℕ) (N : ℕ), g N ≠ 0
-40	erdos_40.variants.weaker	ne_zero	true	true	?	∀ (A : Set ℕ) (N : ℕ), g N ≠ 0 well-definedness obligations of 'erdos_40.variants.implies_erdos_28': ✗ ∀ (g : ℕ → ℝ), Tendsto g atTop atTop → ∀ (A : Set ℕ) (N : ℕ), g N ≠ 0
+40	erdos_40.variants.weaker	ne_zero	true	true	?	∀ (A : Set ℕ) (N : ℕ), g N ≠ 0 erdos_40.variants.implies_erdos_28 g hg h_erdos_40 A h is well defined if Tendsto g atTop atTop → ∀ (A : Set ℕ) (N : ℕ), g N ≠ 0
 40	erdos_40.variants.implies_erdos_28	ne_zero	true	true	?	∀ (A : Set ℕ) (N : ℕ), g N ≠ 0
 400	erdos_400.parts.i	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Icc 1 x, (∀ (x : ℕ) (a : Fin k → ℕ), ∏ i, (a i)! ∣ x_1 ! → x_1 ≤ ∑ i, a i) ∧ {x | ∃ a, ∃ (_ : ∏ i, (a i)! ∣ x_1 !), ∑ i, a i - x_1 = x}.Nonempty ∧ BddAbove {x | ∃ a, ∃ (_ 
 400	erdos_400.parts.ii	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ Icc 1 x, (∀ (x : ℕ) (a : Fin k → ℕ), ∏ i, (a i)! ∣ x_1 ! → x_1 ≤ ∑ i, a i) ∧ {x | ∃ a, ∃ (_ : ∏ i, (a i)! ∣ x_1 !), ∑ i, a i - x_1 = x}.Nonempty ∧ BddAbove {x | ∃ a, ∃ (_
@@ -793,7 +784,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 448	erdos_448.variants.hall_tenenbaum_distribution	ne_zero	true	true	?	↑n.divisors.card ≠ 0
 448	erdos_448.variants.ford	ne_zero	false	true	?	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Finset.Icc 1 x, x_1 ≠ 0 ∧ (∀ (x : ℕ), x_1 ≠ 0) ∧ ∀ x ∈ x_1.divisors, 1 < 2 ∧ x ≠ 0
 45	erdos_45	ne_zero	true	false	?	n ≠ 0
-45	erdos_45	ne_zero	true	false	?	n ≠ 0
 452	erdos_452	pos	true	false	?	0 < ↑n✝
 452	erdos_452	pos	true	false	?	0 < Real.log ↑n✝
 452	erdos_452	ne_zero	true	false	?	n✝ ≠ 0
@@ -810,9 +800,9 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 456	erdos_456.parts.i	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (n : ℕ), {k | 0 < k ∧ n ∣ φ k}.Nonempty) ∧ (∀ (n : ℕ), BddBelow {k | 0 < k ∧ n ∣ φ k}) ∧ (∀ (n : ℕ), {k | Nat.Prime k ∧ k ≡ 1 [MOD n]}.Nonempty) ∧ (∀ (n : ℕ), BddBelow {k | Nat
 456	erdos_456.parts.ii	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop ⊓ 𝓟 A, {k | Nat.Prime k ∧ k ≡ 1 [MOD x]}.Nonempty ∧ BddBelow {k | Nat.Prime k ∧ k ≡ 1 [MOD x]} ∧ {k | 0 < k ∧ x ∣ φ k}.Nonempty ∧ BddBelow {k | 0 < k ∧ x ∣ φ k} ∧ ↑(m x) ≠ 0
 456	erdos_456.parts.iii	nonempty	true	false	?	{k | 0 < k ∧ n ∣ φ k}.Nonempty
-456	erdos_456.variants.linniks_theorem	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, {k | Nat.Prime k ∧ k ≡ 1 [MOD x]}.Nonempty ∧ BddBelow {k | Nat.Prime k ∧ k ≡ 1 [MOD x]} well-definedness obligations of 'erdos_456.variants.mn_leq_pn': ✗ ∀ (n : ℕ), {k | 0 < k ∧ n
+456	erdos_456.variants.linniks_theorem	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, {k | Nat.Prime k ∧ k ≡ 1 [MOD x]}.Nonempty ∧ BddBelow {k | Nat.Prime k ∧ k ≡ 1 [MOD x]} erdos_456.variants.mn_leq_pn n is well defined if {k | 0 < k ∧ n ∣ φ k}.Nonempty BddBelow {
 456	erdos_456.variants.mn_leq_pn	nonempty	false	false	?	{k | 0 < k ∧ n ∣ φ k}.Nonempty
-456	erdos_456.variants.mn_leq_pn	bdd	false	false	?	{k | Nat.Prime k ∧ k ≡ 1 [MOD n]}.Nonempty well-definedness obligations of 'erdos_456.variants.infinitely_many_n': ✗ ∀ (n : ℕ), {k | 0 < k ∧ n ∣ φ k}.Nonempty ✗ ∀ (n : ℕ), BddBelow {k | 0 < k ∧ n ∣ φ 
+456	erdos_456.variants.mn_leq_pn	bdd	false	false	?	{k | Nat.Prime k ∧ k ≡ 1 [MOD n]}.Nonempty erdos_456.variants.infinitely_many_n is well defined if ∀ (n : ℕ), {k | 0 < k ∧ n ∣ φ k}.Nonempty ∀ (n : ℕ), BddBelow {k | 0 < k ∧ n ∣ φ k} ∀ (n : ℕ), {k | N
 456	erdos_456.variants.infinitely_many_n	nonempty	false	false	?	{k | 0 < k ∧ n ∣ φ k}.Nonempty
 456	erdos_456.variants.infinitely_many_n	nonempty	false	false	?	{k | Nat.Prime k ∧ k ≡ 1 [MOD n]}.Nonempty
 456	erdos_456.variants.m_div_n	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop ⊓ 𝓟 A, {k | 0 < k ∧ x ∣ φ k}.Nonempty ∧ BddBelow {k | 0 < k ∧ x ∣ φ k} ∧ ↑x ≠ 0
@@ -862,47 +852,47 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 503	erdos_503.variants.lower_bound	finite	true	false	?	A.Finite
 503	erdos_503.variants.lower_bound	nonempty	false	false	?	{x | ∃ A, ∃ (_ : A.IsIsosceles), A.ncard = x}.Nonempty
 503	erdos_503.variants.lower_bound	bdd	false	false	?	BddAbove {x | ∃ A, ∃ (_ : A.IsIsosceles), A.ncard = x}
-507	α	nonempty	true	false	?	{x | ∃ p, ∃ (_ : Function.Injective p) (_ : ∀ (i : Fin 3), p i ∈ S), |EuclideanGeometry.triangle_area (p 0) (p 1) (p 2)| = x}.Nonempty
-507	α	nonempty	true	false	?	{x | ∃ p, ∃ (_ : Function.Injective p) (_ : ∀ (i : Fin 3), p i ∈ S), |EuclideanGeometry.triangle_area (p 0) (p 1) (p 2)| = x}.Nonempty
-507	α	nonempty	true	false	?	{x | ∃ p, ∃ (_ : Function.Injective p) (_ : ∀ (i : Fin 3), p i ∈ S), |EuclideanGeometry.triangle_area (p 0) (p 1) (p 2)| = x}.Nonempty
-507	erdos_507.equivalent	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (S : Finset ℝ²) (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ S) → 0 < 3) ∧ (∀ (S : Finset ℝ²) (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i :
-507	erdos_507.lower	nonempty	true	true	?	{x | ∃ p, ∃ (_ : Function.Injective p) (_ : ∀ (i : Fin 3), p i ∈ S), |EuclideanGeometry.triangle_area (p 0) (p 1) (p 2)| = x}.Nonempty
+507	α	bdd	false	false	?	∀ x ∈ {S | S.card = n ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x) → 0 < 3) ∧ (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function
+507	α	bdd	true	false	?	∀ x ∈ {S | S.card = n ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x) → 0 < 3) ∧ (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function
+507	α	bdd	true	false	?	∀ x ∈ {S | S.card = n ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x) → 0 < 3) ∧ (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function
+507	erdos_507.equivalent	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x_1) → 0 < 3) ∧ (∀ (x : ℝ) (p :
+507	erdos_507.lower	nonempty	true	true	?	{x_1 | ∃ p, ∃ (_ : Function.Injective p) (_ : ∀ (i : Fin 3), p i ∈ x), |EuclideanGeometry.triangle_area (p 0) (p 1) (p 2)| = x_1}.Nonempty
 507	erdos_507.lower	nonempty	true	true	?	(minTriangleArea '' {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}).Nonempty
 507	erdos_507.lower	bdd	true	true	?	BddAbove (minTriangleArea '' {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S})
-507	erdos_507.upper	nonempty	true	true	?	{x | ∃ p, ∃ (_ : Function.Injective p) (_ : ∀ (i : Fin 3), p i ∈ S), |EuclideanGeometry.triangle_area (p 0) (p 1) (p 2)| = x}.Nonempty
+507	erdos_507.upper	nonempty	true	true	?	{x_1 | ∃ p, ∃ (_ : Function.Injective p) (_ : ∀ (i : Fin 3), p i ∈ x), |EuclideanGeometry.triangle_area (p 0) (p 1) (p 2)| = x_1}.Nonempty
 507	erdos_507.upper	nonempty	false	true	?	(minTriangleArea '' {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}).Nonempty
 507	erdos_507.upper	bdd	false	true	?	BddAbove (minTriangleArea '' {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S})
-507	erdos_507.variants.upper_trivial	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (S : Finset ℝ²) (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ S) → 0 < 3) ∧ (∀ (S : Finset ℝ²) (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i :
-507	erdos_507.variants.lower_erdos	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (S : Finset ℝ²) (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ S) → 0 < 3) ∧ (∀ (S : Finset ℝ²) (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i :
-507	erdos_507.variants.lower_kps82	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (S : Finset ℝ²) (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ S) → 0 < 3) ∧ (∀ (S : Finset ℝ²) (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i :
-507	erdos_507.variants.upper_cpz24	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (S : Finset ℝ²) (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ S) → 0 < 3) ∧ (∀ (S : Finset ℝ²) (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i :
+507	erdos_507.variants.upper_trivial	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x_1) → 0 < 3) ∧ (∀ (x : ℝ) (p :
+507	erdos_507.variants.lower_erdos	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x_1) → 0 < 3) ∧ (∀ (x : ℝ) (p :
+507	erdos_507.variants.lower_kps82	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x_1) → 0 < 3) ∧ (∀ (x : ℝ) (p :
+507	erdos_507.variants.upper_cpz24	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x_1) → 0 < 3) ∧ (∀ (x : ℝ) (p :
 51	erdos_51	ne_zero	true	true	?	∀ᶠ (x : ↑A) in atTop, ↑↑x ≠ 0
 512	erdos_512	pos	true	false	?	0 < ↑N
-513	erdos_513	bdd	true	true	?	∀ᶠ (x : ℝ) in atTop, (∀ (n : ℕ), ContDiffAt ℂ (↑n) (↑f) 0) ∧ (∀ (n : ℕ), ContDiffAt ℂ (↑n) (↑f) 0) ∧ (∀ (n : ℕ), ↑n ! ≠ 0) ∧ (∀ (n : ℕ), 0 ≤ Complex.normSq (iteratedDeriv n (↑f) 0 * ↑(↑n !)⁻¹ * ↑x ^ n
+513	erdos_513	bdd	true	true	?	∀ᶠ (x : ℝ) in atTop, (∀ (n : ℕ), ContDiffAt ℂ (↑n) (↑f) 0) ∧ (∀ (n : ℕ), ContDiffAt ℂ (↑n) (↑f) 0) ∧ (∀ (n : ℕ), ↑n ! ≠ 0) ∧ BddAbove (Set.range fun n ↦ ‖iteratedDeriv n (↑f) 0 * ↑(↑n !)⁻¹ * ↑x ^ n‖) 
 513	erdos_513	limsup	true	true	?	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun r ↦ ratio r ↑f
 513	erdos_513	limsup	true	true	?	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun r ↦ ratio r ↑f
 513	erdos_513	nonempty	false	true	?	Nonempty { f // Transcendental ℂ[X] f ∧ Differentiable ℂ f }
 513	erdos_513	bdd	false	true	?	BddAbove (Set.range fun f ↦ liminf (fun r ↦ ratio r ↑f) atTop)
-513	erdos_513.variants.upper_bound	bdd	true	true	?	∀ᶠ (x : ℝ) in atTop, (∀ (n : ℕ), ContDiffAt ℂ (↑n) (↑f) 0) ∧ (∀ (n : ℕ), ContDiffAt ℂ (↑n) (↑f) 0) ∧ (∀ (n : ℕ), ↑n ! ≠ 0) ∧ (∀ (n : ℕ), 0 ≤ Complex.normSq (iteratedDeriv n (↑f) 0 * ↑(↑n !)⁻¹ * ↑x ^ n
+513	erdos_513.variants.upper_bound	bdd	true	true	?	∀ᶠ (x : ℝ) in atTop, (∀ (n : ℕ), ContDiffAt ℂ (↑n) (↑f) 0) ∧ (∀ (n : ℕ), ContDiffAt ℂ (↑n) (↑f) 0) ∧ (∀ (n : ℕ), ↑n ! ≠ 0) ∧ BddAbove (Set.range fun n ↦ ‖iteratedDeriv n (↑f) 0 * ↑(↑n !)⁻¹ * ↑x ^ n‖) 
 513	erdos_513.variants.upper_bound	limsup	true	true	?	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun r ↦ ratio r ↑f
 513	erdos_513.variants.upper_bound	limsup	true	true	?	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun r ↦ ratio r ↑f
 513	erdos_513.variants.upper_bound	nonempty	true	true	?	Nonempty { f // Transcendental ℂ[X] f ∧ Differentiable ℂ f }
 513	erdos_513.variants.upper_bound	bdd	true	true	?	BddAbove (Set.range fun f ↦ liminf (fun r ↦ ratio r ↑f) atTop)
 513	erdos_513.variants.upper_bound	ne_zero	true	true	?	π ≠ 0
-513	erdos_513.variants.lower_bound	bdd	true	true	?	∀ᶠ (x : ℝ) in atTop, (∀ (n : ℕ), ContDiffAt ℂ (↑n) (↑f) 0) ∧ (∀ (n : ℕ), ContDiffAt ℂ (↑n) (↑f) 0) ∧ (∀ (n : ℕ), ↑n ! ≠ 0) ∧ (∀ (n : ℕ), 0 ≤ Complex.normSq (iteratedDeriv n (↑f) 0 * ↑(↑n !)⁻¹ * ↑x ^ n
+513	erdos_513.variants.lower_bound	bdd	true	true	?	∀ᶠ (x : ℝ) in atTop, (∀ (n : ℕ), ContDiffAt ℂ (↑n) (↑f) 0) ∧ (∀ (n : ℕ), ContDiffAt ℂ (↑n) (↑f) 0) ∧ (∀ (n : ℕ), ↑n ! ≠ 0) ∧ BddAbove (Set.range fun n ↦ ‖iteratedDeriv n (↑f) 0 * ↑(↑n !)⁻¹ * ↑x ^ n‖) 
 513	erdos_513.variants.lower_bound	limsup	true	true	?	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun r ↦ ratio r ↑f
 513	erdos_513.variants.lower_bound	limsup	true	true	?	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun r ↦ ratio r ↑f
 513	erdos_513.variants.lower_bound	nonempty	false	true	?	Nonempty { f // Transcendental ℂ[X] f ∧ Differentiable ℂ f }
 513	erdos_513.variants.lower_bound	bdd	false	true	?	BddAbove (Set.range fun f ↦ liminf (fun r ↦ ratio r ↑f) atTop)
-516	erdos_516	bdd	true	true	?	∀ᶠ (x : ℝ) in atTop, (∀ (z : ℂ), 0 ≤ Complex.normSq z) ∧ Nonempty { z // ‖z‖ = x } ∧ (∀ (z : { z // ‖z‖ = x }) (z : ℂ), 0 ≤ Complex.normSq z) ∧ (∀ (z : { z // ‖z‖ = x }), 0 ≤ Complex.normSq (f ↑z)) ∧ 
+516	erdos_516	bdd	true	true	?	∀ᶠ (x : ℝ) in atTop, Nonempty { z // ‖z‖ = x } ∧ BddBelow (range fun z ↦ ‖f ↑z‖) ∧ 0 < ⨅ z, ‖f ↑z‖ ∧ BddAbove (range fun z ↦ ‖f ↑z‖) ∧ 0 < ⨆ z, ‖f ↑z‖ ∧ log (⨆ z, ‖f ↑z‖) ≠ 0
 516	erdos_516	limsup	true	true	?	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun r ↦ ratio r f
 516	erdos_516	limsup	true	true	?	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun r ↦ ratio r f
 516	erdos_516.variants.limsup_ratio_eq_one	pos	true	true	?	0 < ↑k
 516	erdos_516.variants.limsup_ratio_eq_one	pos	true	true	?	0 ≤ log ↑k
-516	erdos_516.variants.limsup_ratio_eq_one	bdd	true	true	?	∀ᶠ (x : ℝ) in atTop, (∀ (z : ℂ), 0 ≤ Complex.normSq z) ∧ Nonempty { z // ‖z‖ = x } ∧ (∀ (z : { z // ‖z‖ = x }) (z : ℂ), 0 ≤ Complex.normSq z) ∧ (∀ (z : { z // ‖z‖ = x }), 0 ≤ Complex.normSq (f ↑z)) ∧ 
+516	erdos_516.variants.limsup_ratio_eq_one	bdd	true	true	?	∀ᶠ (x : ℝ) in atTop, Nonempty { z // ‖z‖ = x } ∧ BddBelow (range fun z ↦ ‖f ↑z‖) ∧ 0 < ⨅ z, ‖f ↑z‖ ∧ BddAbove (range fun z ↦ ‖f ↑z‖) ∧ 0 < ⨆ z, ‖f ↑z‖ ∧ log (⨆ z, ‖f ↑z‖) ≠ 0
 516	erdos_516.variants.limsup_ratio_eq_one	limsup	true	true	?	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun r ↦ ratio r f
 516	erdos_516.variants.limsup_ratio_eq_one	limsup	true	true	?	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun r ↦ ratio r f
-516	erdos_516.variants.limsup_ratio_eq_one_of_hasFejerGaps	bdd	true	true	?	∀ᶠ (x : ℝ) in atTop, (∀ (z : ℂ), 0 ≤ Complex.normSq z) ∧ Nonempty { z // ‖z‖ = x } ∧ (∀ (z : { z // ‖z‖ = x }) (z : ℂ), 0 ≤ Complex.normSq z) ∧ (∀ (z : { z // ‖z‖ = x }), 0 ≤ Complex.normSq (f ↑z)) ∧ 
+516	erdos_516.variants.limsup_ratio_eq_one_of_hasFejerGaps	bdd	true	true	?	∀ᶠ (x : ℝ) in atTop, Nonempty { z // ‖z‖ = x } ∧ BddBelow (range fun z ↦ ‖f ↑z‖) ∧ 0 < ⨅ z, ‖f ↑z‖ ∧ BddAbove (range fun z ↦ ‖f ↑z‖) ∧ 0 < ⨆ z, ‖f ↑z‖ ∧ log (⨆ z, ‖f ↑z‖) ≠ 0
 516	erdos_516.variants.limsup_ratio_eq_one_of_hasFejerGaps	limsup	true	true	?	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun r ↦ ratio r f
 516	erdos_516.variants.limsup_ratio_eq_one_of_hasFejerGaps	limsup	true	true	?	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun r ↦ ratio r f
 520	erdos_520	limsup	true	true	?	∀ᵐ (x : Ω), (∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Finset.Iic x, 0 < ↑x ∧ 0 < Real.log ↑x ∧ 0 ≤ ↑x * Real.log (Real.log ↑x) ∧ √(↑x * Real.log (Real.log ↑x)) ≠ 0) ∧ (IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop f
@@ -921,7 +911,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 535	erdos_535.variants.erdos_upper_bound	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, {k | ∃ A ⊆ Finset.Icc 1 x, (∀ S ⊆ A, S.card = r → ¬∃ d, (↑S).Pairwise fun a b ↦ a.gcd b = d) ∧ A.card = k}.Nonempty ∧ BddAbove {k | ∃ A ⊆ Finset.Icc 1 x, (∀ S ⊆ A, S.card = r → ¬∃
 535	erdos_535.variants.lower_bound	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, 0 < ↑x ∧ 0 < Real.log ↑x ∧ Real.log (Real.log ↑x) ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → 0 < ↑x) ∧ (↑x = 0 → 0 < Real.log ↑x) ∧ (↑x = 0 → Real.log (Real.log ↑x) ≠ 0) ∧ (↑x = 0 → 0 ≤ c / Real.lo
 535	erdos_535.variants.abbott_hanson	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, {k | ∃ A ⊆ Finset.Icc 1 x, (∀ S ⊆ A, S.card = r → ¬∃ d, (↑S).Pairwise fun a b ↦ a.gcd b = d) ∧ A.card = k}.Nonempty ∧ BddAbove {k | ∃ A ⊆ Finset.Icc 1 x, (∀ S ⊆ A, S.card = r → ¬∃
-538	maxMass	ne_zero	true	false	?	∀ x ∈ A, ↑x ≠ 0
+538	maxMass	ne_zero	false	false	?	∀ x ∈ {A | Admissible r N A}, ∀ x_1 ∈ x, ↑x_1 ≠ 0
 539	erdos_539	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ) (A : Finset ℕ), #A = x → ∀ x ∈ A ×ˢ A, (∀ (a b : ℕ), x = (a, b) → a.gcd b ∣ a) ∧ ∀ (a b : ℕ), x = (a, b) → a.gcd b ≠ 0) ∧ {m | IsCofactorLowerBound x m}.Nonempty ∧ BddA
 539	erdos_539.variants.sq	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ) (A : Finset ℕ), #A = x → ∀ x ∈ A ×ˢ A, (∀ (a b : ℕ), x = (a, b) → a.gcd b ∣ a) ∧ ∀ (a b : ℕ), x = (a, b) → a.gcd b ≠ 0) ∧ {m | IsCofactorLowerBound x m}.Nonempty ∧ BddA
 539	erdos_539.variants.sq_isBigO	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ) (A : Finset ℕ), #A = x → ∀ x ∈ A ×ˢ A, (∀ (a b : ℕ), x = (a, b) → a.gcd b ∣ a) ∧ ∀ (a b : ℕ), x = (a, b) → a.gcd b ≠ 0) ∧ {m | IsCofactorLowerBound x m}.Nonempty ∧ BddA
@@ -992,10 +982,8 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 688	erdos_688.parts.ii	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, {ε | Erdos688Prop x ε}.Nonempty ∧ BddAbove {ε | Erdos688Prop x ε}
 688	erdos_688.variants.lglglg_over_lglg_is_big_o	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, {ε | Erdos688Prop x ε}.Nonempty ∧ BddAbove {ε | Erdos688Prop x ε}
 692	erdos_692.variants.erdos_upper_bound	finite	true	true	?	∀ (x : ℕ), {d | d ∈ Set.Ioo a b ∧ d ∣ x}.Finite
-692	erdos_692.variants.erdos_upper_bound	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), 0 < ↑x) ∧ (∀ (m : ℕ), 0 ≤ Real.log ↑x) ∧ (∀ (m : ℕ), Real.log ↑x = 0 → 0 ≤ c) ∧ ∀ (m : ℕ), Real.log ↑x ^ c ≠ 0
 694	erdos_694	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (x_1 : ℝ), ∀ n ≤ x, (∃ m, m.totient = n) → ↑(fmin n) ≠ 0) ∧ {x_1 | ∃ n, ∃ (_ : n ≤ x) (_ : ∃ m, m.totient = n), ↑(fmax n) / ↑(fmin n) = x_1}.Nonempty ∧ BddAbove {x_1 | ∃ n, ∃ (
 695	erdos_695	pos	true	true	?	0 < q i
-695	erdos_695	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, ↑x ≠ 0 ∧ 0 ≤ ↑(q x) ∧ (↑(q x) = 0 → ↑x ≠ 0) ∧ (↑(q x) = 0 → 0 ≤ 1 / ↑x)
 695	erdos_695.variants.upperBound	pos	true	true	?	0 < q i
 695	erdos_695.variants.upperBound	pos	true	true	?	0 ≤ log (↑k + 1)
 695	erdos_695.variants.upperBound	pos	true	true	?	log (↑k + 1) = 0 → 0 ≤ 1 + o k
@@ -1010,8 +998,8 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 699	erdos_szekeres_strengthening	other	true	false	?	2 ∣ n
 700	erdos_700.parts.i	other	true	false	?	2 ∣ n
 700	erdos_700.parts.ii	other	true	false	?	2 ∣ n
-700	erdos_700.parts.iii	bdd	true	false	?	2 ∣ n well-definedness obligations of 'erdos_700.variants.prime_pow': ✗ ∀ (p a : ℕ), Nat.Prime p → 2 ≤ a → ∀ (m k : ℕ), 1 < k → 2 ∣ p ^ a ✓ ∀ (p a : ℕ), Nat.Prime p → 2 ≤ a → ∀ (m k : ℕ), 1 < k → 2 ≠ 
-700	erdos_700.variants.prime_pow	bdd	true	false	?	2 ∣ p ^ a well-definedness obligations of 'erdos_700.variants.prime_mul': ✗ ∀ (p q : ℕ), Nat.Prime p → Nat.Prime q → p < q → ∀ (m k : ℕ), 1 < k → 2 ∣ p * q ✓ ∀ (p q : ℕ), Nat.Prime p → Nat.Prime q → p
+700	erdos_700.parts.iii	bdd	true	false	?	2 ∣ n erdos_700.variants.prime_pow p a hp ha is well defined if Nat.Prime p → 2 ≤ a → ∀ (m k : ℕ), 1 < k → 2 ∣ p ^ a Nat.Prime p → 2 ≤ a → ∀ (m k : ℕ), 1 < k → 2 ≠ 0 Nat.Prime p → 2 ≤ a → {m | ∃ k, 1 
+700	erdos_700.variants.prime_pow	bdd	true	false	?	2 ∣ p ^ a erdos_700.variants.prime_mul p q hp hq hpq is well defined if Nat.Prime p → Nat.Prime q → p < q → ∀ (m k : ℕ), 1 < k → 2 ∣ p * q Nat.Prime p → Nat.Prime q → p < q → ∀ (m k : ℕ), 1 < k → 2 ≠ 
 700	erdos_700.variants.prime_mul	other	true	false	?	2 ∣ p * q
 705	erdos_705	other	true	false	?	¬(UnitDistancePlaneGraph V).IsAcyclic
 707	erdos_707.variants.perfect_difference_set_size_bound	finite	true	false	?	B.Finite
@@ -1055,9 +1043,8 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 760	erdos_760.variants.erdos_gimbel	ne_zero	true	false	?	Real.log ↑m ≠ 0
 760	erdos_760.variants.erdos_gimbel	pos	true	false	?	0 ≤ ↑m / Real.log ↑m
 769	erdos_769.variants.growth_rate	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, 0 < ↑(c x) ∧ 0 < ↑x ∧ ↑x * Real.log ↑x ≠ 0
-77	erdos_77	ne_zero	false	true	?	∀ᶠ (x : ℕ) in Filter.atTop, ↑x ≠ 0 ∧ 0 ≤ ↑(SimpleGraph.diagonalRamsey x) ∧ (↑(SimpleGraph.diagonalRamsey x) = 0 → ↑x ≠ 0) ∧ (↑(SimpleGraph.diagonalRamsey x) = 0 → 0 ≤ 1 / ↑x)
 770	h	other	true	false	?	m ≠ ⊤
-770	erdos_770.variants.odd_h_unbounded	other	false	false	?	a✝ ≠ ⊤
+770	erdos_770.variants.odd_h_unbounded	other	false	false	?	∀ x ∈ h '' Odd, x ≠ ⊤
 770	erdos_770.parts.iii	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), Nat.Prime m → 1 ≤ m) ∧ {m | Nat.Prime m ∧ m - 1 ∣ x}.Nonempty ∧ BddAbove {m | Nat.Prime m ∧ m - 1 ∣ x} ∧ 0 ≤ ↑x ∧ (↑x = 0 → 0 ≤ ε) ∧ (↑(sSup {m | Nat.Prime m ∧ m - 1 ∣
 775	erdos_775	finite	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (H : ThreeUniformHypergraph (Fin x)), C ≤ x) ∧ ∀ (H : ThreeUniformHypergraph (Fin x)), H.cliqueSizes.Finite
 775	erdos_775.variants.gao	finite	true	true	?	∀ᶠ (x : ℕ) in atTop, ∀ (H : ThreeUniformHypergraph (Fin x)), H.cliqueSizes.Finite
@@ -1140,7 +1127,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 853	erdos_853.parts.ii	bdd	false	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (t : ℕ), 0 < t → 0 < 2) ∧ {t | 0 < t ∧ t % 2 = 0 ∧ ¬∃ n ≤ x, primeGap n = t}.Nonempty ∧ BddBelow {t | 0 < t ∧ t % 2 = 0 ∧ ¬∃ n ≤ x, primeGap n = t} ∧ 0 < ↑x ∧ Real.log ↑x ≠ 0
 857	erdos_857	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (t : ℕ) (F : Set (Set (Fin x))), F.Finite) ∧ (∀ (t : ℕ) (F : Set (Set (Fin x))), t ≤ F.ncard → ∀ S ⊆ F, S.Finite) ∧ {t | ∀ (F : Set (Set (Fin x))), t ≤ F.ncard → ∃ S ⊆ F, S.nca
 859	DivisorSumSet	ne_zero	true	false	?	n ≠ 0
-859	erdos_859.variants.erdos_upper_lower_bounds	ne_zero	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (dₜ : ℝ), (DivisorSumSet x).HasDensity dₜ → 0 < ↑x) ∧ (∀ (dₜ : ℝ), (DivisorSumSet x).HasDensity dₜ → 0 ≤ Real.log ↑x) ∧ (∀ (dₜ : ℝ), (DivisorSumSet x).HasDensity dₜ → Real.log 
 86	erdos_86	finite	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ H ≤ hypercube x, 2 ≠ 0) ∧ (∀ H ≤ hypercube x, 1 ≤ x) ∧ (∀ H ≤ hypercube x, H.edgeSet.Finite) ∧ ∀ H ≤ hypercube x, (1 / 2 + ε) * ↑x * 2 ^ (x - 1) ≤ ↑H.edgeSet.ncard → 3 ≤ 4
 862	erdos_862.parts.i	finite	false	true	?	∀ᶠ (x : ℕ) in atTop, {A | A ⊆ Icc 1 x ∧ (↑A).IsMaximalSidonSetIn x}.Finite ∧ 0 < 2 ∧ 2 ≠ 1 ∧ 0 < ↑(numMaximalSidonSets x)
 862	erdos_862.parts.ii	finite	true	true	?	∀ᶠ (x : ℕ) in atTop, 0 ≤ ↑x ∧ (↑x = 0 → 0 ≤ c) ∧ 0 ≤ 2 ∧ (2 = 0 → 0 ≤ ↑x) ∧ (2 = 0 → ↑x = 0 → 0 ≤ c) ∧ (2 = 0 → 0 ≤ ↑x ^ c) ∧ {A | A ⊆ Icc 1 x ∧ (↑A).IsMaximalSidonSetIn x}.Finite
@@ -1188,8 +1174,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 899	erdos_899	finite	true	true	?	∀ᶠ (x : ℕ) in atTop, ((A - A) ∩ Icc 1 x).Finite ∧ (A ∩ Icc 1 x).Finite ∧ ↑(A ∩ Icc 1 x).ncard ≠ 0 ∧ (¬↑((A - A) ∩ Icc 1 x).ncard = ⊤ → ((A - A) ∩ Icc 1 x).Finite) ∧ (↑((A - A) ∩ Icc 1 x).ncard = ⊤ ∨ ↑
 90	erdos_90	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, (unitDistanceCounts x).Nonempty ∧ BddAbove (unitDistanceCounts x)
 913	erdos_913	ne_zero	false	false	?	n * (n + 1) ≠ 0
-913	erdos_913	ne_zero	false	false	?	n * (n + 1) ≠ 0
-913	erdos_913.variants.conditional	ne_zero	true	false	?	n * (n + 1) ≠ 0
 913	erdos_913.variants.conditional	ne_zero	true	false	?	n * (n + 1) ≠ 0
 92	erdos_92.variants.weak	other	true	true	?	n ≠ 1
 92	erdos_92.variants.weak	nonempty	true	true	?	(possible_f_values n).Nonempty
@@ -1221,7 +1205,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 944	erdos_944.variants.dirac_conjecture.k_ge_five	finite	true	false	?	G.IsCritical k → ∀ (edges : Set (Sym2 V)), G.IsCriticalEdges edges → edges.Finite
 944	erdos_944.variants.dirac_conjecture.k_eq_four	finite	true	false	?	G.IsCritical 4 → ∀ (edges : Set (Sym2 V)), G.IsCriticalEdges edges → edges.Finite
 944	erdos_944.variants.large_k_for_any_r	finite	true	true	?	∀ᶠ (x : ℕ) in Filter.atTop, ∀ (V : Type u) (G : SimpleGraph V), G.IsCritical x → ∀ (edges : Set (Sym2 V)), G.IsCriticalEdges edges → edges.Finite
-945	F	ne_zero	true	false	?	n ≠ 0
 945	F	nonempty	false	false	?	{k | ∃ n, ↑n + ↑k ≤ x ∧ Set.InjOn τ (Set.Ioc n (n + k))}.Nonempty
 945	F	bdd	false	false	?	BddAbove {k | ∃ n, ↑n + ↑k ≤ x ∧ Set.InjOn τ (Set.Ioc n (n + k))}
 945	Erdos945Constant	ne_zero	true	false	?	∀ᶠ (x : ℝ) in atTop, (∀ (a b : ℕ), a ≠ b → 0 < x) ∧ (∀ (a b : ℕ), a ≠ b → 0 ≤ log x) ∧ (∀ (a b : ℕ), a ≠ b → log x = 0 → 0 ≤ C) ∧ (∀ (a b : ℕ), a ≠ b → ↑a ∈ Set.Icc x (x + log x ^ C) → 0 < x) ∧ (∀ (a 
@@ -1243,8 +1226,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 951	erdos_951.variants.beurling	le	true	true	?	↑a✝ < (Set.ofPred Nat.Prime).encard
 955	erdos_955	ne_zero	true	true	?	x ≠ 0
 955	erdos_955	le	true	true	?	x ≤ (σ 1) x
-955	erdos_955.variants.positive_density	ne_zero	true	true	?	n ≠ 0
-955	erdos_955.variants.positive_density	le	true	true	?	n ≤ (σ 1) n
+955	erdos_955.variants.positive_density	ne_zero	true	true	?	∀ x ∈ A, x ≠ 0 ∧ x ≤ (σ 1) x
 955	erdos_955.variants.empty_preimage	ne_zero	true	true	?	x ≠ 0
 955	erdos_955.variants.empty_preimage	le	true	true	?	x ≤ (σ 1) x
 955	erdos_955.variants.pollack_primes	ne_zero	false	true	?	x ≠ 0
@@ -1314,9 +1296,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 985	erdos_985.variants.two_three_five_primitive_root	order	true	false	?	IsOfFinOrder 5
 985	erdos_985.variants.two_three_five_primitive_root	le	true	false	?	1 ≤ p
 99	erdos_99	other	false	true	?	∀ᶠ (x : ℕ) in Filter.atTop, ∀ (A : Finset ℝ²), A.card = x → HasMinDist1 A → ∀ (B : Finset ℝ²), Bornology.IsBounded ↑B
-990	rootArgCount	ne_zero	true	false	?	z ≠ 0
-990	rootArgCount	ne_zero	true	false	?	z ≠ 0
-990	rootArgCount	ne_zero	true	false	?	z ≠ 0
+990	rootArgCount	ne_zero	true	false	?	∀ x ∈ f.roots, x ≠ 0 ∧ (x.arg < 0 → x ≠ 0) ∧ (¬x.arg < 0 → x ≠ 0)
 990	erdos_990	ne_zero	true	false	?	√(‖f.coeff 0‖ * ‖f.leadingCoeff‖) ≠ 0
 990	erdos_990	pos	true	false	?	0 < M f
 990	erdos_990	pos	true	false	?	0 ≤ ↑f.support.card * Real.log (M f)

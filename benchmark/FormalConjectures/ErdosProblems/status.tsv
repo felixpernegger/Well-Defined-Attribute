@@ -564,7 +564,7 @@ problem	status	wd_failures	sorries	first_other_error
 762	pass	0	0	
 765	pass	0	0	
 769	fail	1	0	
-77	fail	1	0	
+77	pass	0	0	
 770	fail	3	0	
 773	pass	0	0	
 774	pass	0	0	

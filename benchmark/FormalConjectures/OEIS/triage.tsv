@@ -36,13 +36,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 110475	conjecture	le	true	false	?	2 ≤ x
 110475	conjecture	le	true	false	?	2 ≤ y
 110854	a	le	false	false	?	1 ≤ k
-111114	conjecture	le	false	true	?	1 ≤ n
-111114	conjecture	le	false	true	?	↑(n - 1) < (Set.ofPred Nat.Prime).encard
-111114	conjecture	other	false	true	?	n.primeCounting ∣ nth Nat.Prime (n - 1)
-111114	conjecture	ne_zero	false	true	?	n.primeCounting ≠ 0
-111114	conjecture	le	false	true	?	↑(n + 1 - 1) < (Set.ofPred Nat.Prime).encard
-111114	conjecture	other	false	true	?	(n + 1).primeCounting ∣ nth Nat.Prime (n + 1 - 1)
-111114	conjecture	ne_zero	false	true	?	(n + 1).primeCounting ≠ 0
+111114	conjecture	ne_zero	false	true	?	∀ᶠ (x : ℕ) in atTop, 1 ≤ x ∧ ↑(x - 1) < (Set.ofPred Nat.Prime).encard ∧ x.primeCounting ∣ nth Nat.Prime (x - 1) ∧ x.primeCounting ≠ 0 ∧ 1 ≤ x + 1 ∧ ↑(x + 1 - 1) < (Set.ofPred Nat.Prime).encard ∧ (x + 
 112521	T	le	true	false	?	2 ≤ k
 112521	T	le	true	false	?	2 ≤ n
 112521	conjecture	pos	true	false	?	0 ≤ ∑ j ∈ Finset.range n, have c1 := (2 * j).choose j; have c2Top := 2 * n - (j + 2); have c2Bot := n - (j + 1); have c2 := c2Top.choose c2Bot; have termMagnitude := ↑c1 * ↑c2; if j % 2 = 0 then termM
@@ -117,31 +111,31 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 2426	conjecture	other	true	false	?	2 ∣ n
 2426	conjecture	other	true	false	?	∀ (x : ℕ), 2 ∣ n
 258667	a_is_equivalent_asymptoticTerm	pos	false	true	?	∀ᶠ (x : ℕ) in atTop, (¬x ≤ 5 → ∀ x_1 ∈ Finset.range x, 0 < 2 → 1 ≤ x → 1 ≤ x) ∧ (¬x ≤ 5 → ∀ x_1 ∈ Finset.range x, 0 < 2 → 1 ≤ x → x_1 ≤ x - 1 → x ≤ x_1 + 5 → (∀ (x_2 : ℕ), x ≤ x_1 + 5) → ∀ (x_2 : ℕ), 
-267581	caState	other	true	false	?	2 ^ (4 * (fun y ↦ caState t' y) (x - 1) + 2 * (fun y ↦ caState t' y) x + (fun y ↦ caState t' y) (x + 1)) ∣ 167
+267581	caState	other	true	false	?	2 ^ (4 * caState t' (x - 1) + 2 * caState t' x + caState t' (x + 1)) ∣ 167
 278070	a_modeq	pos	false	false	?	0 < n + k
 278070	a_modeq	pos	false	false	?	0 < n
-289411	a_symm	pos	true	false	?	0 ≤ ∑ k ∈ Finset.range (10 ^ k / 2 - 1 - i + 1), (↑((fun m ↦ (digits 10 m).sum) (5 * k)) - ↑((fun m ↦ (digits 10 m).sum) k)).sign
-289411	a_symm	pos	true	false	?	0 ≤ ∑ k ∈ Finset.range (10 ^ k / 2 - 1 + i + 1), (↑((fun m ↦ (digits 10 m).sum) (5 * k)) - ↑((fun m ↦ (digits 10 m).sum) k)).sign
+289411	a_symm	pos	true	false	?	0 ≤ ∑ k ∈ Finset.range (10 ^ k / 2 - 1 - i + 1), (↑(digits 10 (5 * k)).sum - ↑(digits 10 k).sum).sign
+289411	a_symm	pos	true	false	?	0 ≤ ∑ k ∈ Finset.range (10 ^ k / 2 - 1 + i + 1), (↑(digits 10 (5 * k)).sum - ↑(digits 10 k).sum).sign
 300997	a	other	true	false	?	2 ∣ m + 1
 300997	a	other	true	false	?	2 ∣ m
 300997	a	other	true	false	?	2 ∣ m + 1
 300997	a	other	true	false	?	2 ∣ m
 300997	a_succ_eq	other	true	false	?	¬n + 1 = 0 → ∀ (t : ℕ) (acc : List ℕ) (x m : ℕ), 2 ∣ m + 1
 300997	a_succ_eq	other	true	false	?	¬n + 1 = 0 → ∀ (t : ℕ) (acc : List ℕ) (x m : ℕ), 2 ∣ m
-300997	a_succ_eq	nonempty	true	false	?	¬n + 1 = 0 → {k | (fun t ↦ foldl (fun acc x ↦ (fun config ↦ have base_masses := map (fun m ↦ (m + 1) / 2) config ++ [0]; have received_masses := 0 :: map (fun m ↦ m / 2) config; have next_config_long 
-300997	a_succ_eq	bdd	true	false	?	¬n + 1 = 0 → BddBelow {k | (fun t ↦ foldl (fun acc x ↦ (fun config ↦ have base_masses := map (fun m ↦ (m + 1) / 2) config ++ [0]; have received_masses := 0 :: map (fun m ↦ m / 2) config; have next_con
+300997	a_succ_eq	nonempty	true	false	?	¬n + 1 = 0 → {k | foldl (fun acc x ↦ have base_masses := map (fun m ↦ (m + 1) / 2) acc ++ [0]; have received_masses := 0 :: map (fun m ↦ m / 2) acc; have next_config_long := zipWith Nat.add base_masse
+300997	a_succ_eq	bdd	true	false	?	¬n + 1 = 0 → BddBelow {k | foldl (fun acc x ↦ have base_masses := map (fun m ↦ (m + 1) / 2) acc ++ [0]; have received_masses := 0 :: map (fun m ↦ m / 2) acc; have next_config_long := zipWith Nat.add b
 300997	a_succ_eq	other	true	false	?	¬n = 0 → ∀ (t : ℕ) (acc : List ℕ) (x m : ℕ), 2 ∣ m + 1
 300997	a_succ_eq	other	true	false	?	¬n = 0 → ∀ (t : ℕ) (acc : List ℕ) (x m : ℕ), 2 ∣ m
-300997	a_succ_eq	nonempty	true	false	?	¬n = 0 → {k | (fun t ↦ foldl (fun acc x ↦ (fun config ↦ have base_masses := map (fun m ↦ (m + 1) / 2) config ++ [0]; have received_masses := 0 :: map (fun m ↦ m / 2) config; have next_config_long := z
-300997	a_succ_eq	bdd	true	false	?	¬n = 0 → BddBelow {k | (fun t ↦ foldl (fun acc x ↦ (fun config ↦ have base_masses := map (fun m ↦ (m + 1) / 2) config ++ [0]; have received_masses := 0 :: map (fun m ↦ m / 2) config; have next_config_
+300997	a_succ_eq	nonempty	true	false	?	¬n = 0 → {k | foldl (fun acc x ↦ have base_masses := map (fun m ↦ (m + 1) / 2) acc ++ [0]; have received_masses := 0 :: map (fun m ↦ m / 2) acc; have next_config_long := zipWith Nat.add base_masses re
+300997	a_succ_eq	bdd	true	false	?	¬n = 0 → BddBelow {k | foldl (fun acc x ↦ have base_masses := map (fun m ↦ (m + 1) / 2) acc ++ [0]; have received_masses := 0 :: map (fun m ↦ m / 2) acc; have next_config_long := zipWith Nat.add base_
 300997	a_succ_eq	other	true	false	?	¬n + 1 = 0 → ∀ (t : ℕ) (acc : List ℕ) (x m : ℕ), 2 ∣ m + 1
 300997	a_succ_eq	other	true	false	?	¬n + 1 = 0 → ∀ (t : ℕ) (acc : List ℕ) (x m : ℕ), 2 ∣ m
-300997	a_succ_eq	nonempty	true	false	?	¬n + 1 = 0 → {k | (fun t ↦ foldl (fun acc x ↦ (fun config ↦ have base_masses := map (fun m ↦ (m + 1) / 2) config ++ [0]; have received_masses := 0 :: map (fun m ↦ m / 2) config; have next_config_long 
-300997	a_succ_eq	bdd	true	false	?	¬n + 1 = 0 → BddBelow {k | (fun t ↦ foldl (fun acc x ↦ (fun config ↦ have base_masses := map (fun m ↦ (m + 1) / 2) config ++ [0]; have received_masses := 0 :: map (fun m ↦ m / 2) config; have next_con
+300997	a_succ_eq	nonempty	true	false	?	¬n + 1 = 0 → {k | foldl (fun acc x ↦ have base_masses := map (fun m ↦ (m + 1) / 2) acc ++ [0]; have received_masses := 0 :: map (fun m ↦ m / 2) acc; have next_config_long := zipWith Nat.add base_masse
+300997	a_succ_eq	bdd	true	false	?	¬n + 1 = 0 → BddBelow {k | foldl (fun acc x ↦ have base_masses := map (fun m ↦ (m + 1) / 2) acc ++ [0]; have received_masses := 0 :: map (fun m ↦ m / 2) acc; have next_config_long := zipWith Nat.add b
 300997	a_succ_eq	other	true	false	?	¬n = 0 → ∀ (t : ℕ) (acc : List ℕ) (x m : ℕ), 2 ∣ m + 1
 300997	a_succ_eq	other	true	false	?	¬n = 0 → ∀ (t : ℕ) (acc : List ℕ) (x m : ℕ), 2 ∣ m
-300997	a_succ_eq	nonempty	true	false	?	¬n = 0 → {k | (fun t ↦ foldl (fun acc x ↦ (fun config ↦ have base_masses := map (fun m ↦ (m + 1) / 2) config ++ [0]; have received_masses := 0 :: map (fun m ↦ m / 2) config; have next_config_long := z
-300997	a_succ_eq	bdd	true	false	?	¬n = 0 → BddBelow {k | (fun t ↦ foldl (fun acc x ↦ (fun config ↦ have base_masses := map (fun m ↦ (m + 1) / 2) config ++ [0]; have received_masses := 0 :: map (fun m ↦ m / 2) config; have next_config_
+300997	a_succ_eq	nonempty	true	false	?	¬n = 0 → {k | foldl (fun acc x ↦ have base_masses := map (fun m ↦ (m + 1) / 2) acc ++ [0]; have received_masses := 0 :: map (fun m ↦ m / 2) acc; have next_config_long := zipWith Nat.add base_masses re
+300997	a_succ_eq	bdd	true	false	?	¬n = 0 → BddBelow {k | foldl (fun acc x ↦ have base_masses := map (fun m ↦ (m + 1) / 2) acc ++ [0]; have received_masses := 0 :: map (fun m ↦ m / 2) acc; have next_config_long := zipWith Nat.add base_
 3161	conjecture	le	true	false	?	1 ≤ 2 * (n * p ^ k)
 3161	conjecture	other	true	false	?	2 ∣ 2 * (n * p ^ k) - 1
 3161	conjecture	le	true	false	?	1 ≤ 2 * (n * p ^ (k - 1))
@@ -152,7 +146,7 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 3162	conjecture	le	true	false	?	1 ≤ 2 * (n * p ^ (k - 1))
 3162	conjecture	other	true	false	?	2 ∣ 2 * (n * p ^ (k - 1)) - 1
 317940	a046644	ne_zero	true	false	?	∀ x ∈ range (e + 1), 2 ^ x ∣ e ∧ 2 ^ x ≠ 0
-325046	a	ne_zero	false	false	?	∀ x ∈ range (N + 1), (∀ x_1 ∈ range (x + 1), x * (x_1 + 1) ≤ N → (x * (x_1 + 1) ≤ N → x * (x_1 + 1) ≤ N) → (x * (x_1 + 1) ≤ N → 0 < x + 1) → x * (x_1 + 1) ≤ N → x * (x_1 + 1) ≤ N) ∧ (∀ x_1 ∈ range (x 
+325046	a	ne_zero	false	false	?	∀ x ∈ range (N + 1), ∀ x_1 ∈ range (x + 1), x * (x_1 + 1) ≤ N ∧ (x * (x_1 + 1) ≤ N → x * (x_1 + 1) ≤ N) ∧ (x * (x_1 + 1) ≤ N → 0 < x + 1) ∧ (x * (x_1 + 1) ≤ N ∧ (N - x * (x_1 + 1)) % (x + 1) = 0 → x *
 340737	a	pos	true	false	?	0 ≤ Int.ofNat ((n' + 3 + 2) / 2) * Int.ofNat (a (n' + 3 - 1)) - Int.ofNat (a (n' + 3 - 2)) - Int.ofNat ((n' + 3 - 2) / 2) * Int.ofNat (a (n' + 3 - 3))
 340737	b	pos	true	false	?	0 ≤ Int.ofNat ((n' + 3 + 2) / 2) * Int.ofNat (b (n' + 3 - 1)) - Int.ofNat (b (n' + 3 - 2)) - Int.ofNat ((n' + 3 - 2) / 2) * Int.ofNat (b (n' + 3 - 3))
 340737	tendsto_exp_one	ne_zero	false	true	?	∀ᶠ (x : ℕ) in Filter.atTop, ↑(b x) ≠ 0
@@ -164,8 +158,13 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 363102	a_eq_one_or_prime	le	true	false	?	4 ≤ n
 382590	kthPrimeFactor_periodic	ne_zero	true	false	?	k = 0 ∨ a (n + p) ≠ 0
 382590	kthPrimeFactor_periodic	ne_zero	true	false	?	k = 0 ∨ a n ≠ 0
-38771	conjecture1	limsup	false	true	?	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun n ↦ ↑(a n) / (fun n ↦ ↑(Nat.nth Nat.Prime n) ^ 2) n
-38771	conjecture1	limsup	true	true	?	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun n ↦ ↑(a n) / (fun n ↦ ↑(Nat.nth Nat.Prime n) ^ 2) n
+38771	conjecture1	ne_zero	false	true	?	↑(Nat.nth Nat.Prime n) ^ 2 ≠ 0
+38771	conjecture1	ne_zero	false	true	?	↑(Nat.nth Nat.Prime x) ^ 2 ≠ 0
+38771	conjecture1	limsup	false	true	?	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun n ↦ ↑(a n) / ↑(Nat.nth Nat.Prime n) ^ 2
+38771	conjecture1	limsup	false	true	?	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun n ↦ ↑(a n) / ↑(Nat.nth Nat.Prime n) ^ 2
+38771	conjecture1	ne_zero	true	true	?	↑(Nat.nth Nat.Prime x) ^ 2 ≠ 0
+38771	conjecture1	limsup	true	true	?	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun n ↦ ↑(a n) / ↑(Nat.nth Nat.Prime n) ^ 2
+38771	conjecture1	limsup	true	true	?	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun n ↦ ↑(a n) / ↑(Nat.nth Nat.Prime n) ^ 2
 4290	conjecture	ne_zero	true	false	?	n ≠ 0
 48153	conjecture	other	true	false	?	2 ∣ n ^ 2 - 1
 55487	conjecture	nonempty	true	false	?	{p | Nat.Prime p ∧ n.factorial.sqrt < p ∧ p - 1 ∣ n.factorial ∧ Nat.Prime (n.factorial / (p - 1) + 1)}.Nonempty
@@ -177,12 +176,12 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 78590	a	ne_zero	true	false	?	a (n + 1) ≠ 0
 84046	conjecture	nonempty	false	false	?	{p | Nat.Prime p ∧ ∃ k_1, k_1 ^ k = p + k}.Nonempty
 84046	conjecture	bdd	false	false	?	BddBelow {p | Nat.Prime p ∧ ∃ k_1, k_1 ^ k = p + k}
-86766	conjecture1	nonempty	true	false	?	¬10 ^ m = 0 → {r | 0 < r ∧ Nat.Prime ((fun r ↦ (fun r ↦ 10 ^ m * ∑ i ∈ Finset.range r, (10 ^ (Nat.digits 10 (10 ^ m)).length) ^ i) r * 10 + 1) r)}.Nonempty
-86766	conjecture1	bdd	true	false	?	¬10 ^ m = 0 → BddBelow {r | 0 < r ∧ Nat.Prime ((fun r ↦ (fun r ↦ 10 ^ m * ∑ i ∈ Finset.range r, (10 ^ (Nat.digits 10 (10 ^ m)).length) ^ i) r * 10 + 1) r)}
-86766	conjecture1	nonempty	true	false	?	¬10 ^ m = 0 → {r | 0 < r ∧ Nat.Prime ((fun r ↦ (fun r ↦ 10 ^ m * ∑ i ∈ Finset.range r, (10 ^ (Nat.digits 10 (10 ^ m)).length) ^ i) r * 10 + 1) r)}.Nonempty
-86766	conjecture1	bdd	true	false	?	¬10 ^ m = 0 → BddBelow {r | 0 < r ∧ Nat.Prime ((fun r ↦ (fun r ↦ 10 ^ m * ∑ i ∈ Finset.range r, (10 ^ (Nat.digits 10 (10 ^ m)).length) ^ i) r * 10 + 1) r)}
-86766	conjecture2	nonempty	true	false	?	¬n = 0 → {r | 0 < r ∧ Nat.Prime ((fun r ↦ (fun r ↦ n * ∑ i ∈ Finset.range r, (10 ^ (Nat.digits 10 n).length) ^ i) r * 10 + 1) r)}.Nonempty
-86766	conjecture2	bdd	true	false	?	¬n = 0 → BddBelow {r | 0 < r ∧ Nat.Prime ((fun r ↦ (fun r ↦ n * ∑ i ∈ Finset.range r, (10 ^ (Nat.digits 10 n).length) ^ i) r * 10 + 1) r)}
+86766	conjecture1	nonempty	true	false	?	¬10 ^ m = 0 → {r | 0 < r ∧ Nat.Prime ((10 ^ m * ∑ i ∈ Finset.range r, (10 ^ (Nat.digits 10 (10 ^ m)).length) ^ i) * 10 + 1)}.Nonempty
+86766	conjecture1	bdd	true	false	?	¬10 ^ m = 0 → BddBelow {r | 0 < r ∧ Nat.Prime ((10 ^ m * ∑ i ∈ Finset.range r, (10 ^ (Nat.digits 10 (10 ^ m)).length) ^ i) * 10 + 1)}
+86766	conjecture1	nonempty	true	false	?	¬10 ^ m = 0 → {r | 0 < r ∧ Nat.Prime ((10 ^ m * ∑ i ∈ Finset.range r, (10 ^ (Nat.digits 10 (10 ^ m)).length) ^ i) * 10 + 1)}.Nonempty
+86766	conjecture1	bdd	true	false	?	¬10 ^ m = 0 → BddBelow {r | 0 < r ∧ Nat.Prime ((10 ^ m * ∑ i ∈ Finset.range r, (10 ^ (Nat.digits 10 (10 ^ m)).length) ^ i) * 10 + 1)}
+86766	conjecture2	nonempty	true	false	?	¬n = 0 → {r | 0 < r ∧ Nat.Prime ((n * ∑ i ∈ Finset.range r, (10 ^ (Nat.digits 10 n).length) ^ i) * 10 + 1)}.Nonempty
+86766	conjecture2	bdd	true	false	?	¬n = 0 → BddBelow {r | 0 < r ∧ Nat.Prime ((n * ∑ i ∈ Finset.range r, (10 ^ (Nat.digits 10 n).length) ^ i) * 10 + 1)}
 87207	conjecture	ne_zero	false	false	?	∀ i < k, (∀ y ∈ ∅, y ≠ 0) ∧ WellDefined.rawIterate OeisA87207.a i n ≠ 0
 87571	conjecture	le	true	false	?	∀ (k i : ℕ), i ≤ n
 87719	a_exists	other	false	false	?	∀ x ∈ Finset.Icc 1 m, x ≠ 1

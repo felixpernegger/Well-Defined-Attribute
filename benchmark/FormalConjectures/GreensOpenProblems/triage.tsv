@@ -52,9 +52,9 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 64	green_64	le	true	false	?	2 ≤ p
 64	green_64	ne_zero	true	false	?	p - 2 ≠ 0
 72	allowedSetSize_le	le	false	false	?	1 ≤ k
-77	α	nonempty	true	false	?	{x | ∃ p, ∃ (_ : Function.Injective p) (_ : ∀ (i : Fin 3), p i ∈ S), |EuclideanGeometry.triangle_area (p 0) (p 1) (p 2)| = x}.Nonempty
-77	α	nonempty	true	false	?	{x | ∃ p, ∃ (_ : Function.Injective p) (_ : ∀ (i : Fin 3), p i ∈ S), |EuclideanGeometry.triangle_area (p 0) (p 1) (p 2)| = x}.Nonempty
-77	α	nonempty	true	false	?	{x | ∃ p, ∃ (_ : Function.Injective p) (_ : ∀ (i : Fin 3), p i ∈ S), |EuclideanGeometry.triangle_area (p 0) (p 1) (p 2)| = x}.Nonempty
-77	green_77	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (S : Finset ℝ²) (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ S) → 0 < 3) ∧ (∀ (S : Finset ℝ²) (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i :
+77	α	bdd	false	false	?	∀ x ∈ {S | S.card = n ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x) → 0 < 3) ∧ (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function
+77	α	bdd	true	false	?	∀ x ∈ {S | S.card = n ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x) → 0 < 3) ∧ (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function
+77	α	bdd	true	false	?	∀ x ∈ {S | S.card = n ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x) → 0 < 3) ∧ (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function
+77	green_77	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x_1) → 0 < 3) ∧ (∀ (x : ℝ) (p :
 82	green_82_lower_bound	finite	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (A : Finset ℤ), #A = x → 0 < ↑x) ∧ (∀ (A : Finset ℤ), #A = x → 0 < log ↑x) ∧ (∀ (A : Finset ℤ), #A = x → 0 ≤ log (log ↑x)) ∧ (∀ (A : Finset ℤ), #A = x → log (log ↑x) = 0 → 0 ≤ 
 85	green_85_loose	nonempty	true	true	?	∀ᶠ (x : ℝ) in 𝓝[>] 0, (∀ (A : Set (ℝ × ℝ)), IsOpen A → A ⊆ Icc 0 1 ×ˢ Icc 0 1 → A.Nonempty → SFinite volume) ∧ (∀ (A : Set (ℝ × ℝ)), IsOpen A → A ⊆ Icc 0 1 ×ˢ Icc 0 1 → A.Nonempty → volume A ≠ ⊤) ∧ (∀

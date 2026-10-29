@@ -140,8 +140,10 @@ generated port (all marked `-- port:`):
 6. **`wd_split` splits `<` on `Cardinal`** (`apply And.intro` unfolds `a < b` to
    `a ≤ b ∧ ¬b ≤ a`), and `wd_conds`/`intros` introduce `≠`; `BrascampLieb` therefore closes
    leaves before splitting (`repeat' first | leaf | refine ⟨?_, ?_⟩ | intro _`).
-7. **Context pruning** is still switched off for `upperBound` (and `BergeTheorem`), as in old.
-   Switching it off for `EssRankAux` made `grind` run for minutes without finishing.
+7. **Context pruning** was switched off for `upperBound` (and `BergeTheorem`), as in old;
+   switching it off for `EssRankAux` made `grind` run for minutes without finishing. Since
+   2026-10-29 there is no pruning; the full run kept every verdict (`PrekopaLeindler`'s proof
+   covers the obligations that no longer coincide).
 
 ## Tagging the asymptotic notations and `limsup` (2026-10-28)
 
