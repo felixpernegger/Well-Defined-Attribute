@@ -101,7 +101,12 @@ declare_well_defined (a : Rat) : Rat.inv a if a ≠ 0
 
 --| def Rat.zpow (q : Rat) (i : Int) : Rat
 -- A negative power of `0` is `0⁻¹ = 0`.
-declare_well_defined trusted (q : Rat) (i : Int) : Rat.zpow q i if q ≠ 0 ∨ 0 ≤ i
+declare_well_defined (q : Rat) (i : Int) : Rat.zpow q i if q ≠ 0 ∨ 0 ≤ i by
+  have hq : q ≠ 0 := h_wd.resolve_right (by omega)
+  clear h
+  induction n with
+  | zero => simpa [Rat.pow_succ, Rat.pow_zero, Rat.one_mul] using hq
+  | succ k ih => rw [Rat.pow_succ]; exact fun e => (Rat.mul_eq_zero.1 e).elim ih hq
 
 --| instance Rat.instPowInt : Pow Rat Int
 

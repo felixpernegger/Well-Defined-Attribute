@@ -369,6 +369,8 @@ declare_well_defined {α : Type _} (l : List α) (start stop : Nat) :
 --|   * `["tea"].dropLast = []`
 --|   * `["tea", "coffee", "juice"].dropLast = ["tea", "coffee"]`
 -- Questionable: on `[]` this documentedly returns `[]`.
+-- trusted: false obligation, overlapping `match` arms of `dropLast` give `as ≠ []` in the arm `a ::
+-- as` (also reached for `[a]`)
 declare_well_defined trusted {α : Type _} (l : List α) : l.dropLast if l ≠ []
 
 --| def List.Subset.{u} {α : Type u} (l₁ l₂ : List α) : Prop
@@ -568,6 +570,8 @@ declare_well_defined {α : Type _} (f : α → α) (l : List α) : l.modifyHead 
 --|   * `[1, 2, 3].modify 2 (· * 10) = [1, 2, 30]`
 --|   * `[1, 2, 3].modify 3 (· * 10) = [1, 2, 3]`
 -- Questionable: an out-of-bounds index documentedly leaves the list unchanged.
+-- trusted: false obligation, overlapping `match` arms of `modify` give a goal `l ≠ []` that no
+-- condition implies
 declare_well_defined trusted {α : Type _} (l : List α) (i : Nat) (f : α → α) :
     l.modify i f if i < l.length
 
@@ -699,6 +703,8 @@ declare_well_defined {α : Type _} (p : α → Bool) (l : List α) : l.findIdx p
 --|   * `["carrot", "potato", "broccoli"].idxOf "tomato" = 3`
 --|   * `["carrot", "potato", "broccoli"].idxOf "anything else" = 3`
 -- `l.length` if `a` does not occur.
+-- trusted: false obligation, `contains` tests `a == x` but the body `idxOf` tests `x == a`; equal
+-- only for a symmetric `BEq`
 declare_well_defined trusted {α : Type _} [BEq α] (a : α) (l : List α) : l.idxOf a if
     l.contains a
 

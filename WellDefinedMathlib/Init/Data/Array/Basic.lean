@@ -55,7 +55,10 @@ open WellDefined
 --|   * `#["orange", "yellow"].pop = #["orange"]`
 --|   * `(#[] : Array String).pop = #[]`
 -- Questionable: on `#[]` this documentedly returns `#[]`.
-declare_well_defined trusted {α : Type _} (xs : Array α) : xs.pop if xs.size ≠ 0
+declare_well_defined {α : Type _} (xs : Array α) : xs.pop if xs.size ≠ 0 by
+  · intro h'
+    apply h_wd
+    simp [Array.size, h']
 
 --| def Array.markLinear.{u} {α : Type u} (xs : Array α) : Array α
 --|   Marks an array as linear, which is a no-op logically.
@@ -748,6 +751,8 @@ declare_well_defined {α : Type _} (p : α → Bool) (as : Array α) : as.findId
 --|   * `#["carrot", "potato", "broccoli"].idxOf "tomato" = 3`
 --|   * `#["carrot", "potato", "broccoli"].idxOf "anything else" = 3`
 -- `as.size` if `a` does not occur.
+-- trusted: false obligation, `contains` tests `a == x` but `idxOf` tests `x == a`; equal only for a
+-- symmetric `BEq`
 declare_well_defined trusted {α : Type _} [BEq α] (a : α) (as : Array α) : as.idxOf a if
     as.contains a
 

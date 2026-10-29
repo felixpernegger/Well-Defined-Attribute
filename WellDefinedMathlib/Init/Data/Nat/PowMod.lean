@@ -22,6 +22,7 @@ open WellDefined
 --|   `powMod` is not definitionally equal to `b ^ e % m`. Concrete exponents reduce in `O(log e)`
 --|   …
 -- Questionable: `b ^ e % m`, with the junk value of `%` at `m = 0`.
+-- trusted: false obligation, the body needs `2 ∣ e` (via `Nat.div`), not just `m ≠ 0`
 declare_well_defined trusted (b e m : Nat) : Nat.powMod b e m if m ≠ 0
 
 /-! ## Tags of operations not declared in this module -/

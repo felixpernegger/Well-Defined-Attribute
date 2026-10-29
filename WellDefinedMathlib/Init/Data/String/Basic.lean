@@ -38,7 +38,9 @@ open WellDefined
 --|   into the corresponding string, or panics if the array is not a valid UTF-8 encoding of a
 --|   string.
 -- Panics on bytes that are not UTF-8.
-declare_well_defined trusted (a : ByteArray) : String.fromUTF8! a if String.fromUTF8? a ≠ none
+declare_well_defined (a : ByteArray) : String.fromUTF8! a if String.fromUTF8? a ≠ none by
+  · unfold String.fromUTF8? at h_wd
+    simp [h] at h_wd
 
 --| def String.Internal.toArray (b : String) : Array Char
 -- skip: runtime implementation
@@ -214,7 +216,10 @@ declare_well_defined {s : String.Slice} (pos : s.Pos) : pos.get! if pos ≠ s.en
 --|
 --|   This function is overridden with an efficient implementation in runtime code.
 -- Panics (value `default`) at the past-the-end position.
-declare_well_defined trusted {s : String} (pos : s.Pos) : pos.get! if pos ≠ s.endPos
+declare_well_defined {s : String} (pos : s.Pos) : pos.get! if pos ≠ s.endPos by
+  · intro h'
+    apply h_wd
+    simpa using h'
 
 --| def String.Pos.byte {s : String} (pos : s.Pos) (h : pos ≠ s.endPos) : UInt8
 --|   Returns the byte at the position `pos` of a string.
@@ -321,7 +326,10 @@ declare_well_defined {s : String.Slice} (pos : s.Pos) : pos.next! if pos ≠ s.e
 --|   Advances a valid position on a string to the next valid position, or panics if the given
 --|   position is the past-the-end position.
 -- Panics (value `default`) at the past-the-end position.
-declare_well_defined trusted {s : String} (pos : s.Pos) : pos.next! if pos ≠ s.endPos
+declare_well_defined {s : String} (pos : s.Pos) : pos.next! if pos ≠ s.endPos by
+  · intro h'
+    apply h_wd
+    simpa using h'
 
 --| def String.pos (s : String) (off : String.Pos.Raw) (h : String.Pos.Raw.IsValid s off) :
 --|    s.Pos
@@ -452,7 +460,8 @@ declare_well_defined (s : String) (p : String.Pos.Raw) : String.get! s p if
 --|   Given a string and two valid positions within the string, obtain a slice on the string formed
 --|   by the new bounds, or panic if the given end is strictly less than the given start.
 -- Panics if the end is before the start.
-declare_well_defined trusted (s : String) (p₁ p₂ : s.Pos) : s.slice! p₁ p₂ if p₁ ≤ p₂
+declare_well_defined (s : String) (p₁ p₂ : s.Pos) : s.slice! p₁ p₂ if p₁ ≤ p₂ by
+  · simpa using h_wd
 
 --| def String.replaceStartEnd! (s : String) (p₁ p₂ : s.Pos) : String.Slice
 -- total
