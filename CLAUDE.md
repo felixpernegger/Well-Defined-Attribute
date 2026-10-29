@@ -50,8 +50,9 @@ binder types, conditions, and the value of `p` (the definition at its head, or t
 projection at its head unfolded); `declare_well_defined trusted …` skips the check (linter
 `linter.wellDefined.trusted`). `attribute [well_defined by tac] X` certifies the theorem `X` of the
 current module; `#well_defined_obligations X [args]` shows when `X args ys` is well defined in
-terms of the remaining parameters (conditions + obligations not following directly from them; no
-discharger); `well_defined% (bar x)` elaborates to the conditions of `bar` at `x`; `h_wd` names
+terms of the remaining parameters (for a definition the conditions of its tag, for a theorem the
+obligations of its statement not following directly from its hypotheses, plus those of the
+supplied arguments; no discharger); `well_defined% (bar x)` elaborates to the conditions of `bar` at `x`; `h_wd` names
 the conditions inside `by`. Junk in a definition (a constant, a condition independent of the
 arguments) is therefore reported once, at the definition.
 Compared with `Archive/` there is no `for body`/`foo.WellDefinedAt`, `well_defined_iff`,

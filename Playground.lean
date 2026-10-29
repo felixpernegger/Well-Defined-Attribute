@@ -122,7 +122,7 @@ error: could not prove that 'uncovered' is well defined assuming its conditions,
 a b : ℕ
 h_wd : a < 100
 ⊢ b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations uncovered` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined if a < 100]
@@ -132,8 +132,9 @@ def uncovered (a b : ℕ) : ℕ := a / b
 def a (x y : ℕ) := x - y
 
 -- `#well_defined_obligations foo` shows when `foo` is well defined, in terms of its parameters:
--- its conditions, and the obligations of its definition that do not follow directly from them
--- (`uncovered`: `b ≠ 0`). Arguments may be supplied.
+-- for a definition, the conditions of its tag (`uncovered`: `a < 100`; that they do not cover its
+-- value is reported by its check), for a theorem, the obligations of its statement. Arguments may
+-- be supplied.
 #well_defined_obligations a          -- `a x y` if `y ≤ x`
 #well_defined_obligations a 1        -- `a 1 y` if `y ≤ 1`
 #well_defined_obligations uncovered
@@ -216,12 +217,11 @@ several). -/
 
 def Good (b : ℕ) : Prop := b ≠ 0
 
--- `#well_defined_obligations` does not run the discharger: `b ≠ 0` is listed since it is not
--- literally a condition, although `exact h_wd` proves it.
+-- `b ≠ 0` is not literally a condition, but `exact h_wd` proves it; the certificate records it.
 @[well_defined if Good b by exact h_wd]
 def goodDiv (a b : ℕ) : ℕ := a / b
 
-#well_defined_obligations goodDiv
+#check goodDiv.well_defined
 
 -- Several remaining goals; switch the discharger off to prove everything by hand.
 set_option well_defined.autoDischarge false in
@@ -258,7 +258,7 @@ attribute [well_defined] pos_div
 error: could not prove that 'or_bad' is well defined assuming its conditions, unsolved obligations:
 a b : ℕ
 ⊢ b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations or_bad` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined] def or_bad (a b : ℕ) : Prop := a / b ≤ a ∨ b = 0
@@ -303,7 +303,6 @@ theorem map_ok : ([1, 2].map (10 / ·)).length = 2 := rfl
 theorem comp_ok (b : ℕ) (hb : b ≠ 0) : ((· / b) ∘ (· + 1)) 3 = 4 / b := rfl
 
 -- The conditions themselves have to be well defined (each may assume the previous ones).
-#well_defined_obligations safeDiv   -- nothing to check for `b ≠ 0`
 @[well_defined if [d ≠ 0, 0 < 10 / d]]
 def goodCond (d : ℕ) : ℕ := d
 
@@ -312,7 +311,7 @@ def goodCond (d : ℕ) : ℕ := d
 error: could not prove that 'dep' is well defined assuming its conditions, unsolved obligations:
 n : ℕ
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations dep` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined] def dep (n : ℕ) : Fin (10 / n + 1) := 0

@@ -75,9 +75,10 @@ attribute [well_defined] RiemannHypothesis
 def RiemannHypothesisWD : Prop :=
   ∀ (s : ℂ) (_ : s ≠ 1) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)), s.re = 1 / 2
 
+-- The tag defines it as always well defined, and its check proves the obligations of its value
+-- (the certificate `RiemannHypothesisWD.well_defined`).
 /--
-info: RiemannHypothesisWD is declared always well defined, but its definition needs
-  ∀ (s : ℂ), s ≠ 1 → riemannZeta s = 0 → (¬∃ n, s = -2 * (↑n + 1)) → 2 ≠ 0
+info: RiemannHypothesisWD is always well defined
 -/
 #guard_msgs in
 #well_defined_obligations RiemannHypothesisWD

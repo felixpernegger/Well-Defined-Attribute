@@ -72,7 +72,7 @@ error: could not prove that 'uncovered' is well defined assuming its conditions,
 a b : Nat
 h_wd : a < 100
 ⊢ b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations uncovered` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined if [a < 100]]
@@ -92,8 +92,6 @@ run_meta if (← getEnv).contains `uncovered.well_defined then throwError "certi
 /--
 info: uncovered a b is well defined if
   a < 100
-but its definition also needs
-  b ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations uncovered
@@ -163,7 +161,7 @@ def Stmt : Prop := ∀ n : Nat, 10 / (n + 1) ≤ 10
 error: could not prove that 'BadStmt' is well defined assuming its conditions, unsolved obligations:
 n : Nat
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations BadStmt` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined]
@@ -188,7 +186,7 @@ theorem thmCond (a : Nat) (h : a ≠ 0) : a / a = 1 := Nat.div_self (Nat.pos_of_
 error: could not prove that 'vec' is well defined assuming its conditions, unsolved obligations:
 n : Nat
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations vec` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined]
@@ -199,7 +197,7 @@ def vec (n : Nat) : Fin (10 / n) → Nat := fun _ => 0
 error: could not prove that 'typeJunk' is well defined assuming its conditions, unsolved obligations:
 n : Nat
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations typeJunk` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined if n ≠ 0]
@@ -218,7 +216,7 @@ n : Nat
 n : Nat
 x : Fin (10 / n + 1)
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations paramJunk` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined]
@@ -246,7 +244,7 @@ def trusted (a b : Nat) : Nat := a / b
 error: could not prove that 'trustedType' is well defined assuming its conditions, unsolved obligations:
 n : Nat
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations trustedType` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 set_option well_defined.checkValues false in

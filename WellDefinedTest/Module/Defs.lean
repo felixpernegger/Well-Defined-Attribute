@@ -22,7 +22,7 @@ def pubDiv (n : Nat) : Nat := 10 / n
 error: could not prove that 'uncovered' is well defined assuming its conditions, unsolved obligations:
 n : Nat
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations uncovered` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 /-- Junk at `0`, but not tagged so. -/

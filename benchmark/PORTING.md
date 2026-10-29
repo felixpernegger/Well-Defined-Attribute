@@ -22,9 +22,11 @@ file equally complete in the new design.
   with binders introduced. `all_goals try wd_conds` is what the generator put on ported
   definitions: it closes obligations that follow from the conditions themselves.
 - Statements: `attribute [well_defined by tac] X` checks the theorem `X` of this file.
-  `#well_defined_obligations X` shows when `X` is well defined in terms of its parameters (its
-  conditions and the obligations not following directly from them; no discharger is run, so it
-  does not say what `grind` proves: the error of the attribute lists the unsolved goals).
+  `#well_defined_obligations X` shows when `X` is well defined in terms of its parameters (the
+  obligations of its statement not following directly from its hypotheses; no discharger is run,
+  so it does not say what `grind` proves: the error of the attribute lists the unsolved goals).
+  For a definition it shows the conditions of its tag; what the tag's check is missing is listed
+  by its error.
 - An untagged definition is always well defined. `linter.wellDefined.untagged` warns (at the end
   of the file) about untagged definitions that directly use tagged terms (with or without
   conditions): tag them (`@[well_defined if …]`, or `@[well_defined]` to check totality).

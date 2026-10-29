@@ -39,7 +39,7 @@ declare_well_defined (n : Nat) : pubDiv n if [n ≠ 0]
 error: could not prove that 'usePub' is well defined assuming its conditions, unsolved obligations:
 n : Nat
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations usePub` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 /-- Uses `pubDiv` without establishing its condition. -/

@@ -76,7 +76,7 @@ declare_well_defined trusted (n : Nat) : p0 n if p1 n = n
 error: could not prove that 'p8'' is well defined assuming its conditions, unsolved obligations:
 n : Nat
 ⊢ False
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations p8'` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined if p9 n = n] def p8' (n : Nat) : Nat := n
@@ -160,7 +160,7 @@ error: could not prove that 'gb' is well defined assuming its conditions, unsolv
 a✝ n : Nat
 h : a✝ = n.succ
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations gb` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 mutual
@@ -182,7 +182,7 @@ local macro_rules | `(tactic| wd_discharger) => `(tactic| sorry)
 error: could not prove that 'sd' is well defined assuming its conditions, unsolved obligations:
 a b : Nat
 ⊢ b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations sd` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined] def sd (a b : Nat) : Nat := a / b
@@ -258,7 +258,7 @@ abbrev NatFn := Nat → Nat
 error: could not prove that 'aliasBody' is well defined assuming its conditions, unsolved obligations:
 a✝ : Nat
 ⊢ a✝ ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations aliasBody` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined]
@@ -273,7 +273,7 @@ error: could not prove that 'aliasNamed' is well defined assuming its conditions
 n : Nat
 h_wd : n < 5
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations aliasNamed` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined n if n < 5]
@@ -314,12 +314,10 @@ info: vg k n is well defined if
 @[well_defined]
 def cb (a b : Nat) : Nat := bif b == 0 then 0 else a / b
 
-/--
-info: cb a b is declared always well defined, but its definition needs
-  (b == 0) = false → b ≠ 0
--/
+-- The certificate shows the obligation of the `else` branch, which assumes `(b == 0) = false`.
+/-- info: cb.well_defined (a b : Nat) (h : (b == 0) = false) : b ≠ 0 -/
 #guard_msgs in
-#well_defined_obligations cb
+#check cb.well_defined
 
 /-! ## The conditions of a term may depend on the local instances
 

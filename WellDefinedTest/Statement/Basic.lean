@@ -118,7 +118,7 @@ Warning: Parts of the definition of f3 a b are tagged.
 error: could not prove that 'f3' is well defined assuming its conditions, unsolved obligations:
 a b : Nat
 ⊢ b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations f3` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 attribute [well_defined] f3
@@ -157,7 +157,7 @@ h_wd : 0 < n
 k : Nat
 h : n = k.succ
 ⊢ 0 < k
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations bad` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined if [0 < n]]
@@ -169,8 +169,6 @@ def bad (n : Nat) : Nat :=
 /--
 info: bad n is well defined if
   0 < n
-but its definition also needs
-  ∀ (k : Nat), n = k.succ → 0 < k
 -/
 #guard_msgs in
 #well_defined_obligations bad

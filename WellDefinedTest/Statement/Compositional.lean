@@ -133,7 +133,7 @@ Warning: Parts of the definition of helper x are tagged.
 error: could not prove that 'helper'' is well defined assuming its conditions, unsolved obligations:
 x : Nat
 ⊢ x ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations helper'` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined]
@@ -170,9 +170,6 @@ def sumBelow (f : Nat → Nat) (n : Nat) : Nat :=
 /--
 info: sumBelow f n is well defined if
   ∀ (m : Nat), m < n → DefinedAt (f m)
-but its definition also needs
-  ∀ (k : Nat), n = k.succ → DefinedAt (f k)
-  ∀ (k : Nat), n = k.succ → ∀ (m : Nat), m < k → DefinedAt (f m)
 -/
 #guard_msgs in
 #well_defined_obligations sumBelow
@@ -184,7 +181,7 @@ f : Nat → Nat
 n : Nat
 h_wd : ∀ (m : Nat), m < n → DefinedAt (f m)
 ⊢ DefinedAt (f n)
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations sumUpTo` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined if ∀ m, m < n → DefinedAt (f m)]
@@ -198,7 +195,7 @@ n : Nat
 h_wd : ∀ (m : Nat), m < n → DefinedAt (f m)
 a✝ : Nat
 ⊢ DefinedAt (f a✝)
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations mapAll` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined if ∀ m, m < n → DefinedAt (f m)]
@@ -215,7 +212,7 @@ def useSum : Nat := sumBelow (fun m => safeDiv 10 (m + 1)) 5
 /--
 error: could not prove that 'useSumBad' is well defined assuming its conditions, unsolved obligations:
 ⊢ ∀ (m : Nat), m < 5 → m ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations useSumBad` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined]
@@ -266,8 +263,6 @@ def diffs (f : Nat → Nat → Nat) (n : Nat) : Nat := f (n + 1) n
 /--
 info: diffs f n is well defined if
   ∀ (a b : Nat), b ≤ a → DefinedAt (f a b)
-but its definition also needs
-  DefinedAt (f (n + 1) n)
 -/
 #guard_msgs in
 #well_defined_obligations diffs
@@ -278,7 +273,7 @@ f : Nat → Nat → Nat
 n : Nat
 h_wd : ∀ (a b : Nat), b ≤ a → DefinedAt (f a b)
 ⊢ DefinedAt (f n (n + 1))
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations diffsBad` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined if ∀ a b, b ≤ a → DefinedAt (f a b)]
@@ -291,7 +286,7 @@ def useDiffs : Nat := diffs Nat.sub 4 + diffs (fun a b => a - b) 4
 /--
 error: could not prove that 'useDiffsBad' is well defined assuming its conditions, unsolved obligations:
 ⊢ ∀ (a b : Nat), b ≤ a → b ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations useDiffsBad` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined]
@@ -305,19 +300,17 @@ def m1 (n : Nat) : Nat :=
   | 0 => 0
   | k + 1 => 10 / n
 
-/--
-info: m1 n is declared always well defined, but its definition needs
-  ∀ (k : Nat), n = k.succ → n ≠ 0
--/
+-- The certificate shows the obligation of the second alternative, which knows its pattern.
+/-- info: m1.well_defined (n k : Nat) (h : n = k.succ) : n ≠ 0 -/
 #guard_msgs in
-#well_defined_obligations m1
+#check m1.well_defined
 
 /--
 error: could not prove that 'm2' is well defined assuming its conditions, unsolved obligations:
 n : Nat
 h : n = 0
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations m2` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined]
@@ -326,9 +319,9 @@ def m2 (n : Nat) : Nat :=
   | 0 => 10 / n
   | k + 1 => 0
 
+-- The tag still says what uses need (nothing), although its check failed.
 /--
-info: m2 n is declared always well defined, but its definition needs
-  n = 0 → n ≠ 0
+info: m2 n is always well defined
 -/
 #guard_msgs in
 #well_defined_obligations m2

@@ -51,7 +51,7 @@ def conjDiv : Prop := ∀ n : Nat, 10 / n = 2
 error: could not prove that 'conjDiv' is well defined assuming its conditions, unsolved obligations:
 n : Nat
 ⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations conjDiv` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 attribute [well_defined] conjDiv
@@ -114,21 +114,19 @@ info: ob1 1 y is well defined if
 /--
 info: ob1 (5 / 0) 2 is well defined if
   2 ≤ 5 / 0
-but its definition also needs
   0 ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations ob1 (5 / 0) 2
 
--- Obligations that are not literally among the conditions are listed.
+-- A definition shows the conditions of its tag only: its check proves that they cover its value
+-- (here `1 ≤ n`, from `n ≠ 0`).
 @[well_defined if n ≠ 0]
 def ob2 (n : Nat) : Nat := n - 1
 
 /--
 info: ob2 n is well defined if
   n ≠ 0
-but its definition also needs
-  1 ≤ n
 -/
 #guard_msgs in
 #well_defined_obligations ob2
@@ -171,8 +169,6 @@ def ob6 (f : Nat → Nat → Nat) (n : Nat) : Nat := f (n + 1) n
 /--
 info: ob6 f n is well defined if
   ∀ (a b : Nat), b ≤ a → DefinedAt (f a b)
-but its definition also needs
-  DefinedAt (f (n + 1) n)
 -/
 #guard_msgs in
 #well_defined_obligations ob6
@@ -180,8 +176,6 @@ but its definition also needs
 /--
 info: ob6 (fun x1 x2 ↦ x1 - x2) n is well defined if
   ∀ (a b : Nat), b ≤ a → b ≤ a
-but its definition also needs
-  n ≤ n + 1
 -/
 #guard_msgs in
 #well_defined_obligations ob6 (· - ·)
@@ -213,7 +207,7 @@ info: p2 a b c h hc is well defined if
 error: could not prove that 'q' is well defined assuming its conditions, unsolved obligations:
 d : Nat
 ⊢ d ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations q` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined if [0 < 10 / d]]
@@ -238,7 +232,7 @@ def q' (d : Nat) : Nat := d
 error: could not prove that 'q''' is well defined assuming its conditions, unsolved obligations:
 d : Nat
 ⊢ d ≠ 0
-(prove them with `@[well_defined … by tac]`; `#well_defined_obligations q''` shows what is missing)
+(prove them with `@[well_defined … by tac]`)
 -/
 #guard_msgs in
 @[well_defined if [0 < 10 / d, d ≠ 0]]
