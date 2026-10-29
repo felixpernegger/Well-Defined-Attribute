@@ -100,9 +100,11 @@ fixes found with the benchmarks and ported from old); check it before reporting 
 (`Pattern`, `Resolve`) may still apply here and were not re-checked: F18 (conflicting patterns from
 sibling modules combine without a warning), F20 (overlapping `match` arms give false obligations),
 F21 (duplicated binder handling, `stx[i]` indexing, silent fuel limits). Seen in the benchmarks
-(`benchmark/**/RESULTS.md`, "Findings"): guards of `Set.image`, `countP`, `Set.InjOn` domains
-and `∀ᶠ n in atTop` are not used, so obligations arrive for every argument; a `let` before its
-guard gets the obligations of its value unguarded.
+(`benchmark/**/RESULTS.md`, "Findings"): a `let` before its guard gets the obligations of its
+value unguarded. A function argument of an operation is checked everywhere unless the operation's
+tag delegates it with `DefinedAt` (`∀ x ∈ s` for `∑`, `''`, `InjOn`, `countP`; `∀ᶠ` for filters;
+`∀ᵐ` for integrals, since 2026-10-29); untagged consumers still get obligations for every
+argument.
 
 ## Conventions
 

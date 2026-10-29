@@ -47,9 +47,9 @@ open scoped Real
 namespace Erdos990
 
 open scoped Classical in
--- junk, benign: the root-argument predicate is checked for all `z`, and `Complex.arg` is junk at
--- `z = 0` only, which is a root only if `f.coeff 0 = 0` (excluded in `erdos_990` and its variants;
--- old verdict of these statements).
+-- junk, benign: the root-argument predicate is checked for the roots of `f` (the tag of
+-- `Multiset.countP`), and `Complex.arg` is junk at `z = 0` only, which is a root only if
+-- `f.coeff 0 = 0` (excluded in `erdos_990` and its variants; old verdict of these statements).
 /--
 The number of roots of `f`, counted with multiplicity, whose argument lies in `I`. The argument
 is normalised to `[0, 2π)`.
@@ -103,9 +103,10 @@ theorem erdos_990 : answer(False) ↔
         C * Real.sqrt ((f.support.card : ℝ) * Real.log (M f)) := by
   sorry
 
--- junk, benign: the root-argument predicate is checked for all `z`, and `Complex.arg` is junk at
--- `z = 0` only, which is never a root since `f.coeff 0 ≠ 0`. The rest holds: `f ≠ 0`, and `M f ≥ 1`
--- (`|a₀| + |a_d| ≥ 2 √(|a₀| |a_d|)`, or `M f = 1` for constant `f`), so `log (M f) ≥ 0`.
+-- junk, benign: the root-argument predicate is checked for the roots of `f`, and `Complex.arg` is
+-- junk at `z = 0` only, which is never a root since `f.coeff 0 ≠ 0`. The rest holds: `f ≠ 0`, and
+-- `M f ≥ 1` (`|a₀| + |a_d| ≥ 2 √(|a₀| |a_d|)`, or `M f = 1` for constant `f`), so
+-- `log (M f) ≥ 0`.
 #well_defined_obligations erdos_990
 attribute [well_defined by
   all_goals try first | wd_arith | wd_erdos | wd_lt_tactics | wd_free_bot | wd_leaves

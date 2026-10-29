@@ -20,6 +20,8 @@ import WellDefinedBenchmark
 
 -- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.
 set_option well_defined.pruneContext false
+-- tool: the delegations of integrals nest the checks of conditions deeper than the default 8.
+set_option well_defined.maxConditionDepth 16
 
 
 /-!

@@ -205,8 +205,8 @@ This is a real-valued interval mass, not a `MeasureTheory.Measure` object. -/
 noncomputable def satoTateMeasure (a b : ℝ) : ℝ :=
   satoTateCDF b - satoTateCDF a
 
--- junk, benign: `√(1 - x ^ 2)` for the integration variable `x` (any real, `0 ≤ 1 - x ^ 2`) is
--- `0` for `|x| > 1`, which is the Sato–Tate density extended by `0`, as intended; its only use
+-- junk, benign: `√(1 - x ^ 2)` for the integration variable `x` (a.e. in `a..b`, `0 ≤ 1 - x ^ 2`)
+-- is `0` for `|x| > 1`, which is the Sato–Tate density extended by `0`, as intended; its only use
 -- (`satoTateMeasure_eq_satoTateIntegral`) has `-1 ≤ a ≤ b ≤ 1`. (New check: old never checked
 -- `satoTateIntegral`, it only occurs in a test statement.)
 /-- For $a \le b$, the mass assigned to $[a,b]$ by the Sato–Tate distribution, written in its

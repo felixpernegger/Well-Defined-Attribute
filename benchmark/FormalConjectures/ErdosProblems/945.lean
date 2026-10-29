@@ -48,9 +48,9 @@ Let $F(x)$ be the maximal $k$ such that there exist $n+1, \dots, n+k \le x$
 with $τ(n+1), \dots, τ(n+k)$ all distinct, where $τ(m)$ counts the divisors of $m$. -/
 -- port: the dumped conditions were `∀ n, τ n` well defined (`n ≠ 0` for every `n`: false), the
 -- `Nonempty` of the set (false for `x < 0`) and its `BddAbove` (`k ≤ x`); dropped, so `F` is usable.
--- junk, benign: `τ` is only applied on `Ioc n (n + k)`, never at `0` (the checker does not see the
--- `InjOn` domain), and `F x = sSup ∅ = 0` only for `x < 0`, which every use (`∀ᶠ x in atTop`)
--- ignores (old verdict of `erdos_945` and its variants).
+-- junk, benign: `F x = sSup ∅ = 0` only for `x < 0`, which every use (`∀ᶠ x in atTop`) ignores
+-- (old verdict of `erdos_945` and its variants). `τ` is only applied on `Ioc n (n + k)`, never at
+-- `0`, which the check sees through the tag of `Set.InjOn`.
 @[well_defined]
 noncomputable def F (x : ℝ) : ℕ :=
   sSup {k | ∃ (n : ℕ), n + k ≤ x ∧ (Set.Ioc n (n + k)).InjOn τ}

@@ -64,7 +64,12 @@ The Hamiltonian of the energy-critical NLS in $ℝ^3$.
 -- port: the dumped condition `∀ x, 0 ≤ Complex.normSq (u x)` (of `‖u x‖`) is proved, not assumed.
 @[well_defined if [∀ (x : ℝ^(3 : ℕ)), DifferentiableAt ℝ u x,
     @Integrable ℝ _ _ _ MeasureSpace.toMeasurableSpace (fun (x : ℝ^(3 : ℕ)) ↦ (1 / 2 : ℝ) * Norm.norm (E := ℝ^(3 : ℕ) →L[ℝ] ℂ) (fderiv ℝ u x) ^ (2 : ℕ) + (1 / 6 : ℝ) * ‖u x‖ ^ (6 : ℕ)) volume]
-  by all_goals try first | wd_conds | infer_instance | (intros; exact Complex.normSq_nonneg _)]
+  by all_goals try first
+    | wd_conds
+    | infer_instance
+    | (intros; exact Complex.normSq_nonneg _)
+    | exact Filter.Eventually.of_forall fun x =>
+        ⟨two_ne_zero, h_wd_1 x, by norm_num, Complex.normSq_nonneg _⟩]
 noncomputable def energy (u : ℝ^3 → ℂ) : ℝ :=
   ∫ x, (1 / 2) * ‖fderiv ℝ u x‖^2 + (1 / 6) * ‖u x‖^6
 
@@ -75,7 +80,13 @@ The space-time $L^10$ norm, restricted to the time interval $[-l,l]$.
 -- assumed.
 @[well_defined if [∀ (t : ℝ), @Integrable ℝ _ _ _ MeasureSpace.toMeasurableSpace (fun (x : ℝ^(3 : ℕ)) ↦ ‖u t x‖ ^ (10 : ℕ)) volume,
     @Integrable ℝ _ _ _ MeasureSpace.toMeasurableSpace (fun (t : ℝ) ↦ @integral _ _ _ _ MeasureSpace.toMeasurableSpace volume fun (x : ℝ^(3 : ℕ)) ↦ ‖u t x‖ ^ (10 : ℕ)) (Measure.restrict volume (Icc (-l) l))]
-  by all_goals try first | wd_conds | infer_instance | (intros; exact Complex.normSq_nonneg _)]
+  by all_goals try first
+    | wd_conds
+    | infer_instance
+    | (intros; exact Complex.normSq_nonneg _)
+    | exact Filter.Eventually.of_forall fun _ => Complex.normSq_nonneg _
+    | exact Filter.Eventually.of_forall fun t =>
+        ⟨inferInstance, Filter.Eventually.of_forall fun _ => Complex.normSq_nonneg _, h_wd_1 t⟩]
 noncomputable def L10_local (l : ℝ) (u : ℝ → ℝ^3 → ℂ) :=
   ∫ t in Icc (-l) l, (∫ x, ‖u t x‖^10)
 

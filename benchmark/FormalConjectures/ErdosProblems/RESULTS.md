@@ -87,7 +87,9 @@ in all (old: 75).
    (92, 497, 884, 886) were replaced by hand.
 4. **Guards the checker does not see**: `Set.image`, `countP`, `Set.InjOn` domains (507, 945,
    990), `Finite` guards after `ncard` (74), and `∀ᶠ n in atTop` (85, 770, 1026: obligations
-   arrive for every `n`). Old behaves the same.
+   arrive for every `n`). Old behaves the same. Since 2026-10-29 `''`, `Set.InjOn`, `countP` and
+   integrals delegate to their domains: 945 lost its false obligation, 507 and 990 now get the
+   true, restricted ones (still not discharged automatically).
 5. **Discharger gaps**: `wd_conds` and `grind` miss conditions under dummy `∀` binders (433) or
    with binders not determined by the goal (1101), `0 ≤ normSq`, `Nonempty (Fin (n + 1))`.
 6. `attribute [well_defined by sorry]` closes only the first goal (`all_goals sorry`); inside

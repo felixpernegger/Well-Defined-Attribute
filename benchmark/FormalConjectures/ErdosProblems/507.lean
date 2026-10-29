@@ -62,10 +62,11 @@ noncomputable def minTriangleArea (S : Finset ℝ²) : ℝ :=
   sInf {abs (EuclideanGeometry.triangle_area (p 0) (p 1) (p 2)) |
     (p : Fin 3 → ℝ²) (_ : Function.Injective p) (_ : ∀ i, p i ∈ S)}
 
--- junk, benign: `minTriangleArea S` is junk (`sInf ∅ = 0`) for `#S < 3`, but the image only
--- applies it to non-collinear `S`, which have at least `3` points; the checker does not see the
--- membership guard of `''` (old verdict of `erdos_507.lower`, `erdos_507.upper`: junk only at single
--- values, invisible to `=o[atTop]` and `≪`). `BddBelow` (areas are `≥ 0`) is proved.
+-- junk, benign: `minTriangleArea S` is junk (`sInf ∅ = 0`) for `#S < 3`, but the image only applies
+-- it to non-collinear `S`, which have at least `3` points (the obligation is restricted to them
+-- through the tag of `''`, but not discharged automatically; old verdict of `erdos_507.lower`,
+-- `erdos_507.upper`: junk only at single values, invisible to `=o[atTop]` and `≪`). `BddBelow`
+-- (areas are `≥ 0`) is proved.
 /--
 $\alpha(n)$ is the supremum of `minTriangleArea S` over all sets `S` of $n$ points in the unit disk.
 -/
