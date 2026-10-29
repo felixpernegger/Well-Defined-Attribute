@@ -50,9 +50,10 @@ declare_well_defined {α : Sort _} [Inhabited α] : (outOfBounds : α) if False
 --| def List.get!Internal.{u_1} {α : Type u_1} [Inhabited α] (as : List α) (i : Nat) : α
 --|   Internal implementation of `as[i]!`. Do not use directly.
 -- What `as[i]!` unfolds to; panics (value `default`) out of bounds.
--- trusted: hard, the fallthrough match arm of `get!Internal` carries no negated hypotheses
-declare_well_defined trusted {α : Type _} [Inhabited α] (as : List α) (i : Nat) :
-    as.get!Internal i if i < as.length
+declare_well_defined {α : Type _} [Inhabited α] (as : List α) (i : Nat) :
+    as.get!Internal i if i < as.length by
+  -- The fallthrough arm: the other arms did not match.
+  cases as <;> cases i <;> subst_vars <;> simp_all
 
 --| instance List.instGetElem?NatLtLength.{u_1} {α : Type u_1} :
 --|    GetElem? (List α) Nat α fun as i ↦ i < as.length

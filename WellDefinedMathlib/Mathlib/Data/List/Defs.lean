@@ -36,9 +36,7 @@ declare_well_defined {α : Type*} [Inhabited α] (l : List α) : l.headI if l �
 --|   The last element of a list, with the default if list empty
 -- Questionable: `default` for `[]` is documented, but `[]` has no last element
 -- (as `headI`).
--- trusted: false obligation, the check does not know `l ≠ []` in the last arm of the overlapping
--- `match`
-declare_well_defined trusted {α : Type*} [Inhabited α] (l : List α) : l.getLastI if l ≠ []
+declare_well_defined {α : Type*} [Inhabited α] (l : List α) : l.getLastI if l ≠ []
 
 --| def List.takeI.{u_1} {α : Type u_1} [Inhabited α] (n : ℕ) (l : List α) : List α
 --|   "Inhabited" `take` function: Take `n` elements from a list `l`. If `l` has less than `n`

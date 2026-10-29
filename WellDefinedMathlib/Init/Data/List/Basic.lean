@@ -374,9 +374,7 @@ declare_well_defined {α : Type _} (l : List α) (start stop : Nat) :
 --|   * `["tea"].dropLast = []`
 --|   * `["tea", "coffee", "juice"].dropLast = ["tea", "coffee"]`
 -- Questionable: on `[]` this documentedly returns `[]`.
--- trusted: false obligation, overlapping `match` arms of `dropLast` give `as ≠ []` in the arm `a ::
--- as` (also reached for `[a]`)
-declare_well_defined trusted {α : Type _} (l : List α) : l.dropLast if l ≠ []
+declare_well_defined {α : Type _} (l : List α) : l.dropLast if l ≠ []
 
 --| def List.Subset.{u} {α : Type u} (l₁ l₂ : List α) : Prop
 --|   `l₁ ⊆ l₂` means that every element of `l₁` is also an element of `l₂`, ignoring multiplicity.
@@ -575,8 +573,8 @@ declare_well_defined {α : Type _} (f : α → α) (l : List α) : l.modifyHead 
 --|   * `[1, 2, 3].modify 2 (· * 10) = [1, 2, 30]`
 --|   * `[1, 2, 3].modify 3 (· * 10) = [1, 2, 3]`
 -- Questionable: an out-of-bounds index documentedly leaves the list unchanged.
--- trusted: false obligation, overlapping `match` arms of `modify` give a goal `l ≠ []` that no
--- condition implies
+-- trusted: false obligation, the body passes `modifyHead f` (tagged `l ≠ []`) to `modifyTailIdx`,
+-- which applies it only to the nonempty tail at `i`; it is checked on every list
 declare_well_defined trusted {α : Type _} (l : List α) (i : Nat) (f : α → α) :
     l.modify i f if i < l.length
 
