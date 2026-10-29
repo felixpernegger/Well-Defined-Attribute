@@ -261,6 +261,29 @@ def withConditionGuard {α : Type} (c : Expr) (k : CollectM α) : CollectM α :=
   withReader (fun ctx => { ctx with
     condDepth := ctx.condDepth + 1, activeConds := ctx.activeConds.push c }) k
 
+/-- Whether `e` is a class projection applied to more arguments than its type has binders, e.g.
+`HDiv.hDiv f g x` for functions `f g`: an operation on functions applied to a point. -/
+def isOverAppliedProj (e : Expr) : MetaM Bool := do
+  let .const c _ := e.getAppFn | return false
+  let some { fromClass := true, .. } ← getProjectionFnInfo? c | return false
+  return e.getAppNumArgs > (← getFunInfo e.getAppFn).paramInfo.size
+
+/-- A pointwise operation on functions applied to points, unfolded to the operation at the points:
+`(f / g) x` (`HDiv.hDiv f g x`) to `f x / g x`, by unfolding instance projections (at most `fuel`
+times) until a class projection that is not over-applied remains (see `isOverAppliedProj`).
+`none` otherwise, e.g. for a coercion `⇑f x`, which unfolds to a structure field. -/
+def unfoldPointwise? (e : Expr) (fuel := 8) : MetaM (Option Expr) := do
+  unless ← isOverAppliedProj e do return none
+  let mut e := e
+  for _ in [0:fuel] do
+    let some e' ← unfoldProjInst? e | return none
+    e := e'
+    unless ← isOverAppliedProj e do
+      let .const c _ := e.getAppFn | return none
+      let some { fromClass := true, .. } ← getProjectionFnInfo? c | return none
+      return some e
+  return none
+
 mutual
 
 /-- Collect the well-definedness obligations of `e`. -/
@@ -354,6 +377,10 @@ partial def collectGeneric (e : Expr) : CollectM Unit := do
         return ← collect (← etaExpand e)
       for arg in args do collectArg arg
       return ← addObligation (← mkAppM ``DefinedAt #[mkAppN f (args.extract 0 n)])
+  -- An operation on functions applied to points (without a pattern of its own) is checked at the
+  -- points, so that the functions are only needed there (see `unfoldPointwise?`).
+  if (← patternConditionsAt? e).isNone then
+    if let some e' ← unfoldPointwise? e then return ← collect e'
   let conds? ← resolveConditions? e
   if conds?.isSome then modify fun s => { s with usesTagged := true }
   let conds := conds?.getD #[]
@@ -389,7 +416,34 @@ partial def collectGeneric (e : Expr) : CollectM Unit := do
         (collectCondition expanded)
     addObligation expanded
 
-/-- A `match`: each alternative may assume that the discriminants are equal to its patterns. -/
+/-- The hypotheses of each alternative of the `match` `m` that the earlier, overlapping patterns
+did not match, as `fun ys => h` over the alternative's fields `ys`: they are the extra hypotheses
+of the alternatives of the matcher's splitter (see `Lean.Meta.Match.getEquationsFor`). None for an
+alternative whose fields are a `Unit` thunk, or if the splitter is not available. -/
+partial def matchOverlaps (m : MatcherApp) : MetaM (Array (Array Expr)) := do
+  let none := m.alts.map fun _ => #[]
+  try
+    let eqns ← Match.getEquationsFor m.matcherName
+    let splitter := mkAppN (.const eqns.splitterName m.matcherLevels.toList) m.params
+    withLocalDeclD `motive (← inferType m.motive) fun motive => do
+      let type ← inferType (mkAppN (mkApp splitter motive) m.discrs)
+      forallBoundedTelescope type m.alts.size fun altVars _ => do
+        if altVars.size != m.alts.size then return none
+        altVars.mapIdxM fun j altVar => do
+          let some info := eqns.splitterMatchInfo.altInfos[j]? | return #[]
+          if info.hasUnitThunk || info.numOverlaps == 0 then return #[]
+          let k := info.numFields + info.numOverlaps
+          forallBoundedTelescope (← inferType altVar) k fun ys _ => do
+            if ys.size != k then return #[]
+            let fields := ys.extract 0 info.numFields
+            (ys.extract info.numFields k).filterMapM fun h => do
+              let t ← inferType h
+              if t.containsFVar motive.fvarId! then return Option.none
+              return some (← mkLambdaFVars fields t)
+  catch _ => return none
+
+/-- A `match`: each alternative may assume that the discriminants are equal to its patterns, and
+that the earlier, overlapping patterns did not match (see `matchOverlaps`). -/
 partial def collectMatcher (m : MatcherApp) : CollectM Unit := do
   for d in m.discrs do collect d
   -- The alternatives' types `∀ ys, motive pats`, computed with an abstract motive; for each
@@ -403,9 +457,15 @@ partial def collectMatcher (m : MatcherApp) : CollectM Unit := do
         if pats.size != m.discrs.size || pats.any (·.containsFVar motive.fvarId!) then
           return none
         return some (ys.size, pats)
-  for alt in m.alts, pats? in pats do
+  let overlaps ← matchOverlaps m
+  for alt in m.alts, pats? in pats, ovs in overlaps do
     let some (n, pats) := pats? | collect alt; continue
     collectAlt alt n #[] fun ys => do
+      let rec assumeOverlaps (i : Nat) : CollectM Unit := do
+        if h : i < ovs.size then
+          withGuard (ovs[i].beta ys) fun _ => assumeOverlaps (i + 1)
+        else
+          collect (alt.beta ys)
       let rec assume (j : Nat) : CollectM Unit := do
         if h : j < pats.size then
           let d := m.discrs[j]!
@@ -415,7 +475,7 @@ partial def collectMatcher (m : MatcherApp) : CollectM Unit := do
           else
             assume (j + 1)
         else
-          collect (alt.beta ys)
+          assumeOverlaps 0
       assume 0
   for r in m.remaining do collectArg r
 

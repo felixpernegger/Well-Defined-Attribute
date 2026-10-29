@@ -617,3 +617,56 @@ obligation `d ≠ 0` of the body: its `d` is bound (found in the benchmarks, e.g
 @[well_defined if [x > 0 → ∀ d : Nat, d % 2 = 0 → d ≠ 0]]
 def evenDiv (x : Nat) : Prop := x > 0 → ∀ d : Nat, d % 2 = 0 → 7 / d = 0
 
+
+/-! ## Overlapping `match` arms know that the earlier patterns did not match
+
+An alternative of a `match` only assumed that the discriminants equal its patterns, not that the
+earlier, overlapping patterns did not match, so a recursive call `lastOf l` in the arm `_ :: l`
+(after `[a]`) needed `l ≠ []` without knowing it, and a fallthrough arm `_, _` could not use that
+the other arms did not apply (finding F20 of the old audit; seen in the mirror's `List.dropLast`,
+`List.getLastI` and `List.get!Internal`). The hypotheses come from the matcher's splitter. -/
+
+section
+
+#guard_msgs in
+/-- The last element, by recursion with overlapping arms. -/
+@[well_defined l if l ≠ []]
+def lastOf : List Nat → Nat
+  | [a] => a
+  | _ :: l => lastOf l
+  | [] => 0
+
+/-- Never reached when called correctly. -/
+def stuck (n : Nat) : Nat := n
+
+declare_well_defined (n : Nat) : stuck n if False
+
+#guard_msgs in
+/-- The `i`-th element; the fallthrough arm is unreachable for `i < l.length`: the other arms did
+not match. -/
+@[well_defined if i < l.length by cases l <;> cases i <;> subst_vars <;> simp_all]
+def getOr (l : List Nat) (i : Nat) : Nat :=
+  match l, i with
+  | a :: _, 0 => a
+  | _ :: l, i + 1 => getOr l i
+  | _, _ => stuck 0
+
+end
+
+/-! ## Pointwise operations on functions are checked at the point
+
+`(f * g) x` (an operation on functions, applied to a point) was checked like any application: its
+function arguments `f`, `g` had to be well defined everywhere, not only at `x` (seen in the mirror's
+`logDeriv f x`, which unfolds to `(deriv f / f) x`). It is unfolded to `f x * g x`. -/
+
+section
+
+/-- Pointwise multiplication of functions. -/
+local instance : Mul (Nat → Nat) := ⟨fun f g x => f x * g x⟩
+
+#guard_msgs in
+/-- `10 / x`, written pointwise. -/
+@[well_defined if x ≠ 0]
+def tenDivAt (x : Nat) : Nat := ((fun y => 10 / y : Nat → Nat) * (id : Nat → Nat) : Nat → Nat) x
+
+end

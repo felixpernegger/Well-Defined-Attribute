@@ -100,14 +100,16 @@ Tags for Mathlib live in the sparse mirror `WellDefinedMathlib/`, maintained wit
 fixes found with the benchmarks and ported from old); check it before reporting something as new.
 `Archive/AUDIT.md` audits the old design (F1–F21, line numbers stale); findings in the shared parts
 (`Pattern`, `Resolve`) may still apply here and were not re-checked: F18 (conflicting patterns from
-sibling modules combine without a warning), F20 (overlapping `match` arms give false obligations),
-F21 (duplicated binder handling, `stx[i]` indexing, silent fuel limits). Seen in the benchmarks
+sibling modules combine without a warning), F21 (duplicated binder handling, `stx[i]` indexing,
+silent fuel limits); F20 (overlapping `match` arms) is fixed here: each alternative assumes that the
+earlier patterns did not match (from the matcher's splitter). Seen in the benchmarks
 (`benchmark/**/RESULTS.md`, "Findings"): a `let` before its guard gets the obligations of its value
 unguarded; obligations keep their whole context since 2026-10-29 (pruning it to the hypotheses
 sharing a variable dropped those implying an obligation only through a `∀`). A function argument of an
 operation is checked everywhere unless the operation's tag delegates it with `DefinedAt` (`∀ x ∈ s`
 for `∑`, `''`, `InjOn`, `countP`; `∀ᶠ` for filters; `∀ᵐ` for integrals, since 2026-10-29); untagged
-consumers still get obligations for every argument.
+consumers still get obligations for every argument. An operation on functions applied to a point
+(`(f / g) x`) is checked at the point (`f x / g x`).
 
 ## Modules
 
