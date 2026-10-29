@@ -1,7 +1,0 @@
-problem	theorem	kind	guarded	asymptotic	verdict	goal
-1	lam_litt.variants.eisenstein	def	true	false	?	IsCoeffIntegralAdjointInvNat.WellDefinedAt f N well-definedness obligations of 'lam_litt.variants.integrality_implies_omega_integrality': ✗ ∀ (f : ℚ⟦X⟧) (N : ℕ), IsCoeffIntegralAdjointInvNat.WellDefin
-1	lam_litt.variants.integrality_implies_omega_integrality	def	false	false	?	IsCoeffIntegralAdjointInvNat.WellDefinedAt f N
-1	lam_litt.variants.omega_integrality_implies_algebraicity	def	true	false	?	IsSolutionOfAlgebraicODE.WellDefinedAt n f g
-1	lam_litt.variants.omega_integrality_implies_algebraicity	def	true	false	?	IsCoeffIntegralAdjointInvNat.WellDefinedAt f N
-1	lam_litt.variants.integrality_implies_algebraicity	def	true	false	?	IsSolutionOfAlgebraicODE.WellDefinedAt n f g
-1	lam_litt.variants.integrality_implies_algebraicity	def	true	false	?	IsCoeffIntegralAdjointInvNat.WellDefinedAt f N

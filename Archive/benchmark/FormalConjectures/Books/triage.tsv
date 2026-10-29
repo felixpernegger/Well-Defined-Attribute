@@ -1,7 +1,0 @@
-problem	theorem	kind	guarded	asymptotic	verdict	goal
-BugeaudDistributionModuloOne/Problem10_6	mSeq	pos	true	false	?	0 < ↑n
-BugeaudDistributionModuloOne/Problem10_6	mSeq	ne_zero	true	false	?	Real.log ↑n ≠ 0
-BugeaudDistributionModuloOne/Problem10_6	problem_10_6_variant_1	def	true	false	?	IsGenuinelySublacunary.WellDefinedAt m
-BugeaudDistributionModuloOne/Problem10_7	problem_10_7	ne_zero	true	false	?	α ≠ 0
-BugeaudDistributionModuloOne/Problem10_8	problem_10_8.variants.quadratic	other	true	false	?	IsIntegral ℚ ξ
-BugeaudDistributionModuloOne/Problem10_8	problem_10_8.variants.quadratic	ne_zero	true	false	?	minpoly ℚ ξ ≠ 0
