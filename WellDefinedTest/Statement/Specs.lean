@@ -65,7 +65,8 @@ def noNeed (a b : Nat) : Nat := a + b
 
 /--
 error: could not prove that 'uncovered' is well defined assuming its conditions, unsolved obligations:
-b : Nat
+a b : Nat
+h_wd : a < 100
 ⊢ b ≠ 0
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations uncovered` shows what is missing)
 -/
@@ -208,6 +209,10 @@ def typeOk (n : Nat) (h : n ≠ 0) : Fin (10 / n + 1) := 0
 /--
 error: could not prove that 'paramJunk' is well defined assuming its conditions, unsolved obligations:
 n : Nat
+⊢ n ≠ 0
+
+n : Nat
+x : Fin (10 / n + 1)
 ⊢ n ≠ 0
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations paramJunk` shows what is missing)
 -/

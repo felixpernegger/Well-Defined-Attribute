@@ -351,12 +351,6 @@ set_option well_defined.checkValues false in
 @[well_defined]
 def trusted (a b : ℕ) : ℕ := a / b
 
--- `well_defined.pruneContext false`: keep unrelated binders and hypotheses in the obligations.
-theorem prune (a b c : ℕ) (hc : c = 1) (h : 0 < b) : a / b ≤ a := Nat.div_le_self _ _
-#well_defined_obligations prune
-set_option well_defined.pruneContext false in
-#well_defined_obligations prune
-
 -- `well_defined.autoDischarge false` (see above) and `well_defined.maxConditionDepth` (how
 -- deeply conditions of conditions are checked, default 8) are rarely needed.
 

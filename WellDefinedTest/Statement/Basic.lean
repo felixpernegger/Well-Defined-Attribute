@@ -15,7 +15,7 @@ theorem t1 (a b : Nat) (h : b ≠ 0) : a / b * b ≤ a := Nat.div_mul_le_self a 
 
 attribute [well_defined] t1
 
-/-- info: t1.well_defined (b : Nat) (h : b ≠ 0) : b ≠ 0 -/
+/-- info: t1.well_defined (a b : Nat) (h : b ≠ 0) : b ≠ 0 -/
 #guard_msgs in
 #check t1.well_defined
 
@@ -23,7 +23,7 @@ theorem t2 (a b : Nat) : a / b * b ≤ a := Nat.div_mul_le_self a b
 
 /--
 error: could not prove that 't2' is well defined assuming its conditions, unsolved obligations:
-b : Nat
+a b : Nat
 ⊢ b ≠ 0
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations t2` shows what is missing)
 -/
@@ -42,7 +42,7 @@ theorem t3 (a b : Nat) (h : a / b = 1) (hb : b ≠ 0) : True := trivial
 
 /--
 error: could not prove that 't3' is well defined assuming its conditions, unsolved obligations:
-b : Nat
+a b : Nat
 ⊢ b ≠ 0
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations t3` shows what is missing)
 -/
@@ -68,7 +68,7 @@ theorem t6' : ∀ a b : Nat, a / b ≤ a ∨ b = 0 := fun _ _ => .inl (Nat.div_l
 
 /--
 error: could not prove that 't6'' is well defined assuming its conditions, unsolved obligations:
-b : Nat
+a b : Nat
 ⊢ b ≠ 0
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations t6'` shows what is missing)
 -/
@@ -112,7 +112,7 @@ Warning: Parts of the definition of f3 a b are tagged.
 
 /--
 error: could not prove that 'f3' is well defined assuming its conditions, unsolved obligations:
-b : Nat
+a b : Nat
 ⊢ b ≠ 0
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations f3` shows what is missing)
 -/
@@ -195,7 +195,7 @@ theorem t10 (a b : Nat) (h : Good b) : a / b ≤ a := Nat.div_le_self _ _
 
 /--
 error: could not prove that 't10' is well defined assuming its conditions, unsolved obligations:
-b : Nat
+a b : Nat
 h : Good b
 ⊢ b ≠ 0
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations t10` shows what is missing)
@@ -241,11 +241,13 @@ theorem t13 (a b c : Nat) (hb : b ≠ 0) (hc : c ≤ a) : a / b + (a - c) ≤ 2 
 -- Without the discharger, every obligation must be proven by hand ...
 /--
 error: could not prove that 't13' is well defined assuming its conditions, unsolved obligations:
-b : Nat
+a b c : Nat
 hb : b ≠ 0
+hc : c ≤ a
 ⊢ b ≠ 0
 
-a c : Nat
+a b c : Nat
+hb : b ≠ 0
 hc : c ≤ a
 ⊢ c ≤ a
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations t13` shows what is missing)
@@ -260,7 +262,9 @@ attribute [well_defined by
   · exact hb
   · exact hc] t13
 
-/-- info: t13.well_defined : (∀ (b : Nat), b ≠ 0 → b ≠ 0) ∧ ∀ (a c : Nat), c ≤ a → c ≤ a -/
+/--
+info: t13.well_defined : (∀ (a b c : Nat), b ≠ 0 → c ≤ a → b ≠ 0) ∧ ∀ (a b c : Nat), b ≠ 0 → c ≤ a → c ≤ a
+-/
 #guard_msgs in
 #check t13.well_defined
 

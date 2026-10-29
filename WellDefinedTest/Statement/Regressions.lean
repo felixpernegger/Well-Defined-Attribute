@@ -70,6 +70,7 @@ declare_well_defined trusted (n : Nat) : p0 n if p1 n = n
 -- The tag checks that the conditions are well defined.
 /--
 error: could not prove that 'p8'' is well defined assuming its conditions, unsolved obligations:
+n : Nat
 ⊢ False
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations p8'` shows what is missing)
 -/
@@ -175,7 +176,7 @@ local macro_rules | `(tactic| wd_discharger) => `(tactic| sorry)
 
 /--
 error: could not prove that 'sd' is well defined assuming its conditions, unsolved obligations:
-b : Nat
+a b : Nat
 ⊢ b ≠ 0
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations sd` shows what is missing)
 -/
@@ -428,7 +429,7 @@ info: loopDiv a b hb is always well defined
 
 /--
 error: could not prove that 'loopDiv' is well defined assuming its conditions, unsolved obligations:
-b : Nat
+a b : Nat
 hb : b ≠ 0
 ⊢ b ≠ 0
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations loopDiv` shows what is missing)
@@ -445,10 +446,10 @@ end
 
 /-! ## An obligation mentioning no variable keeps the branch conditions it lies in
 
-Pruning keeps the hypotheses sharing a variable with an obligation. An obligation like `False`
-(the condition of `panic!`) shares none, so all branch conditions used to be dropped, leaving the
-unprovable `False` even in an unreachable branch (found in the old design, tagging `panic` in the
-mirror of core). -/
+Pruning the context of obligations (removed since) kept the hypotheses sharing a variable with an
+obligation. An obligation like `False` (the condition of `panic!`) shares none, so all branch
+conditions used to be dropped, leaving the unprovable `False` even in an unreachable branch (found
+in the old design, tagging `panic` in the mirror of core). -/
 
 section
 
@@ -512,12 +513,12 @@ info: reachableIf n is well defined if
 #guard_msgs in
 #well_defined_obligations reachableIf
 
--- Outside of branches, an obligation mentioning no variable stays as it is.
+-- Outside of branches, an obligation mentioning no variable keeps its context too.
 theorem closedDiv (n : Nat) (h : 0 < n) : n / 2 ≤ n := Nat.div_le_self n 2
 
 /--
 info: closedDiv n h is well defined if
-  2 ≠ 0
+  0 < n → 2 ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations closedDiv
@@ -575,11 +576,12 @@ info: firstOfDiv is well defined if
 
 end
 
-/-! ## Pruning the context of an obligation keeps the instances
+/-! ## Obligations keep the instances of the context
 
-Pruning kept only the hypotheses (propositions) sharing a variable with an obligation, so
-instances like `[LocallyFiniteOrderBot β]` were dropped from the goal although proving it needs
-them (found proving the mirror's `trusted` tags, e.g. `Set.partialDensity`). -/
+Pruning the context of obligations (removed since) kept only the hypotheses (propositions) sharing
+a variable with an obligation, so instances like `[LocallyFiniteOrderBot β]` were dropped from the
+goal although proving it needs them (found proving the mirror's `trusted` tags, e.g.
+`Set.partialDensity`). -/
 
 section
 
@@ -600,3 +602,16 @@ declare_well_defined (n : Nat) : junkAtZero n if 0 < n
 def junkAtZeroPos (n : Nat) [PosNat n] : Nat := junkAtZero n
 
 end
+
+/-! ## Obligations keep the hypotheses that imply them only through a `∀`
+
+Pruning the context of obligations (removed since) kept only the hypotheses sharing a free
+variable with an obligation, so a condition `x > 0 → ∀ d, … → d ≠ 0` was dropped from the
+obligation `d ≠ 0` of the body: its `d` is bound (found in the benchmarks, e.g. Erdős 206, where
+34 files switched pruning off). -/
+
+#guard_msgs in
+/-- Junk at even `d`: only the condition rules them out. -/
+@[well_defined if [x > 0 → ∀ d : Nat, d % 2 = 0 → d ≠ 0]]
+def evenDiv (x : Nat) : Prop := x > 0 → ∀ d : Nat, d % 2 = 0 → 7 / d = 0
+

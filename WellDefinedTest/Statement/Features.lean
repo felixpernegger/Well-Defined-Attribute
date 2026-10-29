@@ -1,8 +1,8 @@
 import WellDefined
 
-/-! Tests for the `@[well_defined]` attribute, certificates, `#well_defined_obligations`, context
-pruning, mutual definitions, well-definedness of conditions, more kinds of tagged declarations, and pattern matching
-(specificity, extra arguments, `local`/`scoped`). -/
+/-! Tests for the `@[well_defined]` attribute, certificates, `#well_defined_obligations`, the
+context of obligations, mutual definitions, well-definedness of conditions, more kinds of tagged
+declarations, and pattern matching (specificity, extra arguments, `local`/`scoped`). -/
 
 set_option linter.unusedVariables false
 -- Untagged definitions are tested on purpose (the linter has its own tests in `Linter.lean`).
@@ -20,13 +20,13 @@ declare_well_defined (a b : Nat) : a - b if [b ≤ a]
 @[well_defined]
 theorem a1 (a b : Nat) (h : b ≠ 0) : a / b ≤ a := Nat.div_le_self _ _
 
-/-- info: a1.well_defined (b : Nat) (h : b ≠ 0) : b ≠ 0 -/
+/-- info: a1.well_defined (a b : Nat) (h : b ≠ 0) : b ≠ 0 -/
 #guard_msgs in
 #check a1.well_defined
 
 /--
 error: could not prove that 'a2' is well defined assuming its conditions, unsolved obligations:
-b : Nat
+a b : Nat
 ⊢ b ≠ 0
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations a2` shows what is missing)
 -/
@@ -182,26 +182,18 @@ but its definition also needs
 #guard_msgs in
 #well_defined_obligations ob6 (· - ·)
 
-/-! ## Context pruning -/
+/-! ## Obligations keep the whole context -/
 
+-- Hypotheses unrelated to the obligation are kept too.
 theorem p1 (a b c : Nat) (hc : c = 1) (h : 0 < b) : a / b ≤ a := Nat.div_le_self _ _
-
-/--
-info: p1 a b c hc h is well defined if
-  0 < b → b ≠ 0
--/
-#guard_msgs in
-#well_defined_obligations p1
 
 /--
 info: p1 a b c hc h is well defined if
   c = 1 → 0 < b → b ≠ 0
 -/
 #guard_msgs in
-set_option well_defined.pruneContext false in
 #well_defined_obligations p1
 
--- Hypotheses are kept when connected to the obligation through shared variables.
 theorem p2 (a b c : Nat) (h : b = c) (hc : c ≠ 0) : a / b ≤ a := Nat.div_le_self _ _
 
 /--

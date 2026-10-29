@@ -18,10 +18,6 @@ import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/GreensOpenProblems/21.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
--- tool: context pruning drops hypotheses that the obligations or their proofs need (e.g. a
--- condition implying an obligation through a `∀`, or names used by `intro`).
-set_option well_defined.pruneContext false
-
 
 /-!
 # Ben Green's Open Problem 21

@@ -21,6 +21,7 @@ theorem h1 (l : List Nat) : (l.map (safeDiv 10)).length = l.length := List.lengt
 
 /--
 error: could not prove that 'h1' is well defined assuming its conditions, unsolved obligations:
+l : List Nat
 b : Nat
 ⊢ b ≠ 0
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations h1` shows what is missing)
@@ -32,6 +33,7 @@ theorem h2 (l : List Nat) : (l.map (10 / ·)).length = l.length := List.length_m
 
 /--
 error: could not prove that 'h2' is well defined assuming its conditions, unsolved obligations:
+l : List Nat
 x✝ : Nat
 ⊢ x✝ ≠ 0
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations h2` shows what is missing)

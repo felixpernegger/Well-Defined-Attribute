@@ -47,11 +47,8 @@ For every declaration, `checkWellDefined` checks
   `def X : Prop := …` (the statement) is checked, and explicit conditions `@[well_defined if …]`
   are verified to cover the body. `set_option well_defined.checkValues false` skips the value.
 
-Every obligation is a goal in the local context in which it arises, pruned to the binders,
-hypotheses and instances related to it through shared variables (hypotheses mentioning no binder
-are kept). An obligation mentioning no binder (e.g. `False` for `panic!`) keeps the conditions of
-the branches of `if`, `cond`, `dite` and `match` it lies in: it can only hold if they are
-contradictory, i.e. if the branch is unreachable. `set_option well_defined.pruneContext false` keeps the whole context.
+Every obligation is a goal in the whole local context in which it arises: the binders, the
+conditions, and the conditions of the branches of `if`, `cond`, `dite` and `match` it lies in.
 Identical obligations are merged.
 
 `wd_discharger` is tried on each obligation; `@[well_defined … by tac]` then runs `tac` on the
@@ -87,12 +84,6 @@ register_option well_defined.checkValues : Bool := {
     definition (assuming its conditions), not only its parameters, type and conditions"
 }
 
-register_option well_defined.pruneContext : Bool := {
-  defValue := true
-  descr := "whether well-definedness obligations only keep the binders and hypotheses that are \
-    related to them (through shared variables)"
-}
-
 register_option well_defined.maxConditionDepth : Nat := {
   defValue := 8
   descr := "how deeply the well-definedness checks of conditions (whose conditions are checked in \
@@ -113,9 +104,6 @@ structure Obligation where
 structure CollectContext where
   /-- The local context introduced so far (binders and assumptions, outermost first). -/
   fvars : Array Expr := #[]
-  /-- The hypotheses among `fvars` that are conditions of the branches of `if`, `cond`, `dite` and
-  `match` (see `withGuard`). -/
-  guards : Array Expr := #[]
   /-- How deeply nested in the well-definedness check of conditions we are. -/
   condDepth : Nat := 0
   /-- The conditions whose well-definedness is being checked (to detect cycles). -/
@@ -129,7 +117,7 @@ structure CollectContext where
   condition of `tsum f`, asks nothing more of `f`). -/
   checkedFns : Array Expr := #[]
   /-- Elements of `fvars` that stay free in the obligations instead of being quantified (the
-  parameters shown by `#well_defined_obligations`); they are still used for pruning. -/
+  parameters shown by `#well_defined_obligations`). -/
   openFVars : Array Expr := #[]
 
 /-- The state of `CollectM`. -/
@@ -167,56 +155,18 @@ def withBinder {α : Type} (n : Name) (bi : BinderInfo) (t : Expr) (k : Expr →
   withLocalDecl n bi t fun x => withReader (fun c => { c with fvars := c.fvars.push x }) (k x)
 
 /-- Run `k` with the branch condition `t` (of an `if`, `cond`, `dite` or `match`) added to the
-context of the obligations, as a guard (see `relevantContext`). -/
+context of the obligations. -/
 def withGuard {α : Type} (t : Expr) (k : Expr → CollectM α) : CollectM α :=
-  withBinder `h .default t fun h => withReader (fun c => { c with guards := c.guards.push h }) (k h)
+  withBinder `h .default t k
 
-/-- The elements of `ctx` relevant for `cond`: the variables occurring in `cond`, the hypotheses
-and instances sharing a variable with a relevant element (or mentioning none of `ctx`; an
-instance like `[LocallyFiniteOrderBot β]` is needed to prove facts about `β`), and everything the
-types of relevant elements depend on. If `cond` mentions none of `ctx` (e.g. `False`), sharing
-variables says nothing: it can only be proven from a contradiction, so the `guards` (the
-conditions of the branches it lies in) are relevant. -/
-def relevantContext (ctx : Array Expr) (cond : Expr) (guards : Array Expr := #[]) :
-    MetaM (Array Expr) := do
-  let ctxIds : FVarIdSet := ctx.foldl (fun s x => s.insert x.fvarId!) {}
-  let fvarsOf (e : Expr) : FVarIdSet :=
-    (collectFVars {} e).fvarSet.foldl (fun s x => if ctxIds.contains x then s.insert x else s) {}
-  let mut keep := fvarsOf cond
-  if keep.isEmpty then
-    keep := guards.foldl (fun s g => if ctxIds.contains g.fvarId! then s.insert g.fvarId! else s) {}
-  let mut changed := true
-  while changed do
-    changed := false
-    for x in ctx.reverse do
-      let id := x.fvarId!
-      let type ← instantiateMVars (← id.getType)
-      let deps := fvarsOf type
-      if keep.contains id then
-        for d in deps do
-          unless keep.contains d do keep := keep.insert d; changed := true
-      else if (← isProp type) || (← isClass? type).isSome then
-        if deps.isEmpty || deps.any keep.contains then
-          keep := keep.insert id; changed := true
-  return ctx.filter (keep.contains ·.fvarId!)
-
-/-- Record the obligation `cond` in the current context (unless it is already recorded). The
-context is pruned to the relevant part (see `relevantContext`). -/
+/-- Record the obligation `cond` in the current context (unless it is already recorded). -/
 def addObligation (cond : Expr) : CollectM Unit := do
   let ctx := (← read).fvars
-  let kept ← if well_defined.pruneContext.get (← getOptions) then
-      relevantContext ctx cond (← read).guards
-    else pure ctx
   let open_ := (← read).openFVars
-  let abstracted := kept.filter (!open_.contains ·)
+  let abstracted := ctx.filter (!open_.contains ·)
   let type ← mkForallFVars abstracted cond
   if (← get).obligations.any (·.type == type) then return
-  -- The goal lives in the local context without the dropped elements.
-  let dropped := ctx.filter (!kept.contains ·)
-  let isDropped (x : Expr) := dropped.any (· == x)
-  let lctx := dropped.foldl (fun lctx x => lctx.erase x.fvarId!) (← getLCtx)
-  let insts := (← getLocalInstances).filter (!isDropped ·.fvar)
-  let goal ← withLCtx lctx insts (mkFreshExprSyntheticOpaqueMVar cond)
+  let goal ← mkFreshExprSyntheticOpaqueMVar cond
   let proof ← mkLambdaFVars abstracted goal
   modify fun s => { s with obligations := s.obligations.push { goal := goal.mvarId!, type, proof } }
 

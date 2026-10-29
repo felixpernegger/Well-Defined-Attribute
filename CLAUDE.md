@@ -101,8 +101,8 @@ fixes found with the benchmarks and ported from old); check it before reporting 
 sibling modules combine without a warning), F20 (overlapping `match` arms give false obligations),
 F21 (duplicated binder handling, `stx[i]` indexing, silent fuel limits). Seen in the benchmarks
 (`benchmark/**/RESULTS.md`, "Findings"): a `let` before its guard gets the obligations of its value
-unguarded; context pruning drops hypotheses that imply an obligation only through a `∀` (34
-benchmark files keep `set_option well_defined.pruneContext false` for it). A function argument of an
+unguarded; obligations keep their whole context since 2026-10-29 (pruning it to the hypotheses
+sharing a variable dropped those implying an obligation only through a `∀`). A function argument of an
 operation is checked everywhere unless the operation's tag delegates it with `DefinedAt` (`∀ x ∈ s`
 for `∑`, `''`, `InjOn`, `countP`; `∀ᶠ` for filters; `∀ᵐ` for integrals, since 2026-10-29); untagged
 consumers still get obligations for every argument.
