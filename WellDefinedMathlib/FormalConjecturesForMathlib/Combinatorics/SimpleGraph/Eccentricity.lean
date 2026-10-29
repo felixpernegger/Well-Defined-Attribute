@@ -27,8 +27,14 @@ open WellDefined
 -- eccentricities. Undocumented: `(G.eccent v).toNat` is the `ENat.toNat` junk `0` for the
 -- infinite eccentricities of a disconnected graph. `G.Connected` (which includes `Nonempty α`)
 -- is exact.
-declare_well_defined trusted {α : Type*} [Fintype α] (G : SimpleGraph α) :
-  G.averageEccentricity if G.Connected
+declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) :
+  G.averageEccentricity if G.Connected by
+  · intro x _
+    obtain ⟨v, hv⟩ := G.exists_edist_eq_eccent_of_finite x
+    rw [← hv]
+    exact SimpleGraph.edist_ne_top_iff_reachable.2 (h_wd.preconnected x v)
+  · have := h_wd.nonempty
+    exact Nat.cast_ne_zero.2 Fintype.card_ne_zero
 
 --| def SimpleGraph.computable_ediam.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α]
 --|    (G : SimpleGraph α) [DecidableRel G.Adj] : ℕ
@@ -36,9 +42,10 @@ declare_well_defined trusted {α : Type*} [Fintype α] (G : SimpleGraph α) :
 --|   (`computable_dist`) over all ordered pairs of vertices.
 -- `computable_dist` (= `G.dist`) is `0` for unreachable pairs, so a disconnected graph gets a
 -- finite value instead of the diameter `⊤`; exact for finite graphs.
-declare_well_defined trusted {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph α)
+declare_well_defined {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph α)
     [DecidableRel G.Adj] :
-  G.computable_ediam if G.Preconnected
+  G.computable_ediam if G.Preconnected by
+  · exact h_wd p.1 p.2
 
 --| def SimpleGraph.computable_eccent.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α]
 --|    (G : SimpleGraph α) [DecidableRel G.Adj] (u : α) : ℕ
@@ -46,9 +53,10 @@ declare_well_defined trusted {α : Type*} [Fintype α] [DecidableEq α] (G : Sim
 --|   BFS distance (`computable_dist`) from `u` to any vertex.
 -- As `computable_ediam`: unreachable vertices contribute the junk `0` instead of making the
 -- eccentricity `⊤`. Exact (`u` reaches every vertex iff `G` is preconnected).
-declare_well_defined trusted {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph α)
+declare_well_defined {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph α)
     [DecidableRel G.Adj] (u : α) :
-  G.computable_eccent u if G.Preconnected
+  G.computable_eccent u if G.Preconnected by
+  · exact h_wd u v
 
 --| def SimpleGraph.computable_radius.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α]
 --|    (G : SimpleGraph α) [DecidableRel G.Adj] [Nonempty α] : ℕ

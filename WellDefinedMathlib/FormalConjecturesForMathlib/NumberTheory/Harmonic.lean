@@ -27,6 +27,9 @@ open WellDefined
 --|   `harmonic`, see `harmonicBlock_one`.
 -- `(0 : ℚ)⁻¹ = 0` for the term `k = 0`, which lies in `Icc 0 m` for every `m`. (The empty
 -- block `m < n` is honestly `0`.)
-declare_well_defined trusted (n m : ℕ) : harmonicBlock n m if n ≠ 0
+declare_well_defined (n m : ℕ) : harmonicBlock n m if n ≠ 0 by
+  · intro x hx
+    have := (Finset.mem_Icc.1 hx).1
+    exact Nat.cast_ne_zero.2 (by omega)
 
 /-! ## Tags of operations not declared in this module -/

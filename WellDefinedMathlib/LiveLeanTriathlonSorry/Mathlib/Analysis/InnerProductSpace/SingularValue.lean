@@ -29,6 +29,8 @@ open WellDefined
 --|    [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F] (l : E →ₗ[𝕜] F) : Fin n → ℝ
 -- `√` of the eigenvalues of `l† ∘ l`, which are nonnegative (`isPositive_adjoint_comp_self`).
 -- port: `for body` + `well_defined_iff` in the old design; here the simplified conditions are trusted.
+-- trusted: hard, the obligations lose the `FiniteDimensional` instances from their context
+-- (`Module.rank 𝕜 E < ℵ₀`)
 declare_well_defined trusted {𝕜 E F : Type*} {n : ℕ} [RCLike 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] (hn : Module.finrank 𝕜 E = n) [FiniteDimensional 𝕜 E]
     [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F] (l : E →ₗ[𝕜] F)

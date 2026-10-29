@@ -24,6 +24,8 @@ open WellDefined
 --| def Finset.reciprocalSum (A : Finset ℕ) : ℝ
 --|   The reciprocal sum of a finite set of natural numbers.
 -- `1 / 0 = 0` for the term `a = 0`.
-declare_well_defined trusted (A : Finset ℕ) : A.reciprocalSum if 0 ∉ A
+declare_well_defined (A : Finset ℕ) : A.reciprocalSum if 0 ∉ A by
+  · intro x hx hx0
+    exact h_wd (by simpa [Nat.cast_eq_zero.1 hx0] using hx)
 
 /-! ## Tags of operations not declared in this module -/

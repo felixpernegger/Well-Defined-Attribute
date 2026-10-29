@@ -20,8 +20,10 @@ open WellDefined
 --|   `largestInducedForestSize G` is the size of a largest induced forest of `G`.
 -- `sSup` in `ℕ`: `0` if there are induced forests of every size. The `Fintype α` of the
 -- section is not a parameter (unused), so `α` may be infinite. As `cliqueNum`.
-declare_well_defined trusted {α : Type*} (G : SimpleGraph α) :
-  G.largestInducedForestSize if BddAbove {n | ∃ s : Finset α, (G.induce s).IsAcyclic ∧ s.card = n}
+declare_well_defined {α : Type*} (G : SimpleGraph α) :
+  G.largestInducedForestSize if
+    BddAbove {n | ∃ s : Finset α, (G.induce s).IsAcyclic ∧ s.card = n} by
+  · exact ⟨0, ∅, fun v _ => absurd v.2 (by simp), rfl⟩
 
 --| def SimpleGraph.largestInducedBipartiteSubgraphSize.{u_1} {α : Type u_1}
 --|    (G : SimpleGraph α) : ℕ
@@ -29,9 +31,11 @@ declare_well_defined trusted {α : Type*} (G : SimpleGraph α) :
 --|   `G`.
 -- `sSup` in `ℕ`: `0` if there are induced bipartite subgraphs of every size; `α` may be
 -- infinite (no `Fintype` parameter). As `cliqueNum`.
-declare_well_defined trusted {α : Type*} (G : SimpleGraph α) :
+declare_well_defined {α : Type*} (G : SimpleGraph α) :
   G.largestInducedBipartiteSubgraphSize if
-    BddAbove {n | ∃ s : Finset α, (G.induce s).IsBipartite ∧ s.card = n}
+    BddAbove {n | ∃ s : Finset α, (G.induce s).IsBipartite ∧ s.card = n} by
+  · exact ⟨0, ∅, ⟨SimpleGraph.Coloring.mk (fun v => absurd v.2 (by simp))
+      fun {v} => absurd v.2 (by simp)⟩, rfl⟩
 
 --| def SimpleGraph.computableLargestInducedBipartiteSubgraphSize.{u_1} {α : Type u_1}
 --|    [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj] : ℕ

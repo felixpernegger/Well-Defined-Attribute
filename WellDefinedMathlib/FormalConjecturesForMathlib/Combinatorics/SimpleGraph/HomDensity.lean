@@ -41,8 +41,12 @@ open WellDefined
 --|   The **homomorphism density** `t(H, G)` of a simple graph `H` in a simple graph `G` with finite
 --|   vertex sets is `#Hom(H, G) / |V(G)|^{|V(H)|}`.
 -- `0 / 0` when `W` is empty and `V` is not; for empty `V` it is the honest `1 / 1`.
-declare_well_defined trusted {V W : Type*} [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W]
+declare_well_defined {V W : Type*} [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W]
     (H : SimpleGraph V) (G : SimpleGraph W) [DecidableRel H.Adj] [DecidableRel G.Adj] :
-  SimpleGraph.homDensity H G if Nonempty V → Nonempty W
+  SimpleGraph.homDensity H G if Nonempty V → Nonempty W by
+  · rcases isEmpty_or_nonempty V with hV | hV
+    · simp [Fintype.card_eq_zero]
+    · have := h_wd hV
+      exact pow_ne_zero _ (by exact_mod_cast (Fintype.card_pos (α := W)).ne')
 
 /-! ## Tags of operations not declared in this module -/

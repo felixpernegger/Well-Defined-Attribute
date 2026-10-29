@@ -19,8 +19,10 @@ open WellDefined
 --|    [DecidableRel G.Adj] : ℚ
 --|   The average degree of `G`.
 -- `0 / 0` for the graph without vertices.
-declare_well_defined trusted {α : Type*} [Fintype α] (G : SimpleGraph α) [DecidableRel G.Adj] :
-  SimpleGraph.averageDegree G if Nonempty α
+declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) [DecidableRel G.Adj] :
+  SimpleGraph.averageDegree G if Nonempty α by
+  · have := h_wd
+    exact Nat.cast_ne_zero.2 Fintype.card_ne_zero
 
 --| def SimpleGraph.degreeMultiset.{u_1} {α : Type u_1} [Fintype α] (G : SimpleGraph α)
 --|    [DecidableRel G.Adj] : Multiset ℕ

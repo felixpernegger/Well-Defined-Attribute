@@ -33,6 +33,8 @@ open WellDefined
 -- Compares `computable_dist` (`= dist`, junk `0` for unreachable vertices): if `u` and `v`
 -- lie in different components, vertices of `v`'s component count as closer to `u`.
 -- `szeged_aux` (with `edist`) gives the honest count.
+-- trusted: false obligation, the body compares `dist w u < dist w v` for every `w`, needing `w`
+-- reachable from `u` and `v`, not only `u` reachable to `v`
 declare_well_defined trusted {α : Type*} [Fintype α] [DecidableEq α] (G : SimpleGraph α)
     [DecidableRel G.Adj] (u v : α) :
   G.computable_szeged_aux u v if G.Reachable u v
