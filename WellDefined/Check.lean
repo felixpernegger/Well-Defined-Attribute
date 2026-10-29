@@ -1,4 +1,6 @@
-import WellDefined.Resolve
+module
+
+public import WellDefined.Resolve
 
 /-!
 # Checking that declarations are well defined
@@ -60,6 +62,8 @@ is well defined in terms of its remaining parameters: its conditions and the obl
 not follow directly from them (for a theorem without conditions, just the obligations; an
 untagged definition is always well defined). It does not run `wd_discharger`.
 -/
+
+public meta section
 
 namespace WellDefined
 
@@ -452,13 +456,27 @@ partial def expandDefinedAt (c : Expr) : CollectM Expr := do
 
 end
 
+/-- Fail if `c` is a definition whose value is not visible: in the module system, the value of a
+definition that its module does not expose (`@[expose]`) is only visible in that module and with
+`import all`. Its check would otherwise silently be skipped. -/
+def checkValueVisible (c : Name) : MetaM Unit := do
+  let env ← getEnv
+  unless wasOriginallyDefn env c && !((env.setExporting false).find? c matches some (.defnInfo _))
+    do return
+  let mod := (env.getModuleIdxFor? c).map (env.header.moduleNames[·]!)
+  throwError "the value of '{.ofConstName c}' is not visible here (its module does not expose \
+    it); add `import all {mod.getD .anonymous}` to check it"
+
 /-- The value of the definition `decl` (at the universe levels `us`, by default its own level
 parameters) applied to `ys` (taken from the unfolding equation `foo.eq_def`, so that recursive
-calls are visible), unless `decl` is a proof (whose value does not matter). -/
+calls are visible), unless `decl` is a proof (whose value does not matter). In the module system,
+the value is taken from the private view (see `checkValueVisible`). -/
 def valueOf? (info : ConstantInfo) (ys : Array Expr)
-    (us : List Level := info.levelParams.map mkLevelParam) : MetaM (Option Expr) := do
-  let .defnInfo _ := info | return none
+    (us : List Level := info.levelParams.map mkLevelParam) : MetaM (Option Expr) :=
+  withoutExporting do
   if ← isProp info.type then return none
+  checkValueVisible info.name
+  let info@(.defnInfo _) ← getConstInfo info.name | return none
   let v ← unfoldDefinitionApp? info us ys
   return v.getD ((info.value!.instantiateLevelParams info.levelParams us).beta ys)
 
@@ -592,6 +610,12 @@ def proveObligations (obls : Array Obligation)
     throwError "could not prove that {subject}is well defined assuming its conditions, unsolved \
       obligations:\n{goalsToMessageData remaining.toList}{if tac?.isSome then m!"" else hint}"
   let type := certificateType obls
+  -- The certificate of a public declaration whose obligations mention constants that are not
+  -- public is private (it lives in their scope).
+  let env ← getEnv
+  let certName := if env.header.isModule && !isPrivateName certName &&
+      (type.find? fun | .const c _ => !(env.setExporting true).contains c | _ => false).isSome
+    then mkPrivateName env certName else certName
   let value ← instantiateMVars <| ← match obls.back? with
     | none => pure (Lean.mkConst ``True.intro)
     | some last => obls.pop.foldrM (fun o pf => mkAppM ``And.intro #[o.proof, pf]) last.proof
@@ -604,7 +628,7 @@ def proveObligations (obls : Array Obligation)
 add the certificate `decl.well_defined`: the obligations are closed with `wd_discharger` (unless
 `well_defined.autoDischarge` is `false`), then with `tac?`. -/
 def checkWellDefined (decl : Name) (tac? : Option (TSyntax ``Lean.Parser.Tactic.tacticSeq)) :
-    TermElabM Unit := withoutErrToSorry do
+    TermElabM Unit := withoutExporting <| withoutErrToSorry do
   let info ← getConstInfo decl
   proveObligations (← obligationsOf decl) tac? m!"'{.ofConstName decl}' "
     m!"\n(prove them with `@[well_defined … by tac]`; `#well_defined_obligations \
@@ -620,6 +644,7 @@ def patternValue? (p : Expr) : MetaM (Option Expr) := do
   if let some p' ← unfoldProjInst? p then return some p'
   let .const c us := p.getAppFn | return none
   if (← getProjectionFnInfo? c).isSome then return none
+  checkValueVisible c
   try valueOf? (← getConstInfo c) p.getAppArgs us catch _ => return none
 
 /-- Collect the obligations of `fun xs => p` (the rest of the pattern of `entry` with the variables
@@ -651,7 +676,7 @@ does for a definition: the types of its variables, its conditions and its value 
 `patternValue?`). The obligations are closed with `wd_discharger`, then with `tac?`; the certificate
 is named by `patternCertificateName`. -/
 def checkPattern (entry : PatternEntry) (tac? : Option (TSyntax ``Lean.Parser.Tactic.tacticSeq)) :
-    TermElabM Unit := withoutErrToSorry do
+    TermElabM Unit := withoutExporting <| withoutErrToSorry do
   let us := entry.levelParams.map mkLevelParam
   let ((), s) ← (collectPatternFrom entry us
     (entry.pattern.instantiateLevelParams entry.levelParams us) #[]).run {} |>.run {}

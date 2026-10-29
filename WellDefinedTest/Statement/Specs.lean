@@ -1,9 +1,13 @@
-import WellDefined
+module
+
+public import WellDefined
 
 /-! Tests for how the conditions of a declaration are specified with `@[well_defined if …]` and
 tied to its value: the tag defines the conditions and checks that they make the declaration well
 defined (its parameters' types, its type, the conditions themselves, its value), for definitions,
 statement-like definitions `def foo : Prop := …` and theorems. -/
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 -- Untagged definitions are tested on purpose (the linter has its own tests in `Linter.lean`).

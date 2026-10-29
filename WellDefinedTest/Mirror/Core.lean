@@ -1,4 +1,6 @@
-import WellDefinedMathlib.Core
+module
+
+public import WellDefinedMathlib.Core
 
 /-!
 # Tags of core in the mirror
@@ -7,6 +9,8 @@ One representative term per shape of tag in the mirror of core (`WellDefinedMath
 notation that resolves to a tagged function by unfolding its instance, the generic `xs[i]!`, plain
 functions, and `panic!`, which is always junk.
 -/
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 

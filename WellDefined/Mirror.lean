@@ -1,4 +1,6 @@
-import WellDefined.Resolve
+module
+
+public import WellDefined.Resolve
 
 /-!
 # Homes of well-definedness tags
@@ -19,6 +21,8 @@ The *home* of a tag is a minimal module importing every module that declares a c
 pattern, its conditions or its binders' types; e.g. `a / b` for a `DivisionRing` belongs where
 `DivisionRing` is declared. `#well_defined_home (xs) : p if [c₁, …]` prints it.
 -/
+
+public meta section
 
 namespace WellDefined
 
@@ -65,7 +69,7 @@ partial def constantModules (env : Environment) (cs : Array Name) : NameSet := I
     match mod? with
     | some mod => if !isLibraryModule mod then mods := mods.insert mod; continue
     | none => pure ()
-    let some info := env.find? c | continue
+    let some info := (env.setExporting false).find? c | continue
     todo := info.type.getUsedConstants.toList ++
       (info.value?.map (·.getUsedConstants.toList)).getD [] ++ todo
   return mods

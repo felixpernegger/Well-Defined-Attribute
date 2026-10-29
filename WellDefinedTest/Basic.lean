@@ -1,6 +1,10 @@
-import WellDefined
+module
+
+public import WellDefined
 
 /-! Tests for the `well_defined` attribute and `declare_well_defined` that only need core Lean. -/
+
+@[expose] public section
 
 open Lean Elab Command Meta in
 /-- Test helper: print the result of `wellDefinedConditionsAt?` on a term. -/

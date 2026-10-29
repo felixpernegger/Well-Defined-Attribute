@@ -1,8 +1,12 @@
-import WellDefined
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import WellDefined
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.Complex.Basic
 
 /-! Approach C: conditions on term patterns with `declare_well_defined`. -/
+
+@[expose] public section
 
 declare_well_defined (a b : ℕ) : a / b if [b ≠ 0]
 declare_well_defined (a b : ℕ) : a - b if [b ≤ a]

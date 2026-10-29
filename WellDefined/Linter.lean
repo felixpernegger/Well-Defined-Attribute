@@ -1,4 +1,6 @@
-import WellDefined.Attribute
+module
+
+public import WellDefined.Attribute
 
 /-!
 # The linter for untagged definitions
@@ -16,6 +18,8 @@ untagged then; the warning is reported at the definition. Whether the linter is 
 at the definition (so `set_option linter.wellDefined.untagged false in def foo …` silences `foo`)
 and at the end of the file.
 -/
+
+public meta section
 
 namespace WellDefined
 
@@ -44,7 +48,7 @@ def untaggedCandidates (stx : Syntax) : CommandElabM (Array (Name × Syntax)) :=
   let mut out := #[]
   unless getLinterValue linter.wellDefined.untagged (← getLinterOptions) do return out
   if (← get).messages.hasErrors then return out
-  let env ← getEnv
+  let env := (← getEnv).setExporting false
   for t in ← getInfoTrees do
     for decl in getDeclsByBody t do
       let some info := env.find? decl | continue

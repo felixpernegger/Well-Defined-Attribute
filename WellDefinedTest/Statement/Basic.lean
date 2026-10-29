@@ -1,6 +1,10 @@
-import WellDefined
+module
+
+public import WellDefined
 
 /-! Tests for the checks of `@[well_defined]` that only need core Lean. -/
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 -- Untagged definitions are tested on purpose (the linter has its own tests in `Linter.lean`).

@@ -1,9 +1,13 @@
-import WellDefined
-import WellDefined.Mirror
-import Mathlib.NumberTheory.LSeries.RiemannZeta
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import WellDefined
+public import WellDefined.Mirror
+public import Mathlib.NumberTheory.LSeries.RiemannZeta
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-! Tests for well-definedness conditions on Mathlib definitions with junk values. -/
+
+@[expose] public section
 
 /-! ## The Riemann zeta function (pole at `s = 1`, defined point-free in Mathlib) -/
 

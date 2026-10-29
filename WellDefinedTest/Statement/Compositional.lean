@@ -1,7 +1,11 @@
-import WellDefined
+module
+
+public import WellDefined
 
 /-! Tests for the checks of `@[well_defined]` on functions as arguments (also with `DefinedAt`),
 untagged definitions, and `match`. -/
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 -- Untagged definitions are tested on purpose (the linter has its own tests in `Linter.lean`).

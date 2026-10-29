@@ -1,9 +1,13 @@
-import WellDefined
+module
+
+public import WellDefined
 
 /-! Tests for the linter `linter.wellDefined.untagged`: an untagged definition (always well
 defined) that directly uses terms with a tag, with or without conditions. The linter checks at the
 end of the file; here the check is run early (`lintUntaggedNow`), and the linter is switched off at
 the end so that the warnings are not repeated. -/
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 

@@ -1,7 +1,11 @@
-import WellDefinedTest.Mathlib
+module
+
+public import WellDefinedTest.Mathlib
 
 /-! Tests for the checks of `@[well_defined]` on Mathlib statements, notably the Riemann hypothesis.
 `riemannZeta`, `Real.log` and `Real.sqrt` are tagged in `WellDefinedTest.Mathlib`. -/
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 -- Untagged definitions are tested on purpose (the linter has its own tests in `Linter.lean`).
@@ -30,7 +34,7 @@ attribute [well_defined] rh
 /--
 info: rh x h is well defined if
   x ≠ 1
-  2 ≠ 0
+  riemannZeta x = 0 → 2 ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations rh
@@ -43,7 +47,7 @@ theorem rh' (x : ℂ) (h₁ : x ≠ 1) (h : riemannZeta x = 0) :
 attribute [well_defined] rh'
 
 /--
-info: rh'.well_defined : (∀ (x : ℂ), x ≠ 1 → x ≠ 1) ∧ 2 ≠ 0
+info: rh'.well_defined : (∀ (x : ℂ), x ≠ 1 → x ≠ 1) ∧ ∀ (x : ℂ), x ≠ 1 → riemannZeta x = 0 → 2 ≠ 0
 -/
 #guard_msgs in
 #check rh'.well_defined
@@ -73,7 +77,7 @@ def RiemannHypothesisWD : Prop :=
 
 /--
 info: RiemannHypothesisWD is declared always well defined, but its definition needs
-  2 ≠ 0
+  ∀ (s : ℂ), s ≠ 1 → riemannZeta s = 0 → (¬∃ n, s = -2 * (↑n + 1)) → 2 ≠ 0
 -/
 #guard_msgs in
 #well_defined_obligations RiemannHypothesisWD
@@ -122,6 +126,8 @@ theorem zeta_diff (s : ℂ) (hs : s ≠ 1) : DifferentiableAt ℂ riemannZeta s 
 
 /--
 error: could not prove that 'zeta_diff' is well defined assuming its conditions, unsolved obligations:
+s : ℂ
+hs : s ≠ 1
 a : ℂ
 ⊢ a ≠ 1
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations zeta_diff` shows what is missing)

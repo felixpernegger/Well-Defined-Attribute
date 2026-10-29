@@ -1,4 +1,6 @@
-import WellDefined.Check
+module
+
+public import WellDefined.Check
 
 /-!
 # The `well_defined` attribute
@@ -40,6 +42,8 @@ see `WellDefined.Linter`).
 
 `#well_defined foo` prints the conditions of `foo`.
 -/
+
+public meta section
 
 namespace WellDefined
 
@@ -116,7 +120,9 @@ remaining obligations with `tac?`). -/
 def addWellDefined (decl : Name) (names : Array Syntax) (conds? : Option (Array Term))
     (tac? : Option (TSyntax ``Lean.Parser.Tactic.tacticSeq)) (kind : AttributeKind) :
     AttrM Unit := do
-  let info ← getConstInfo decl
+  -- The handler runs in the public view for a public `decl`, where a theorem or a definition
+  -- that is not exposed is an axiom.
+  let info ← withoutExporting <| getConstInfo decl
   unless info matches .defnInfo _ | .thmInfo _ | .opaqueInfo _ | .axiomInfo _ | .ctorInfo _ do
     throwError "`well_defined` can only be applied to a `def`, `abbrev`, `theorem`, `opaque`, \
       `axiom` or constructor, but '{.ofConstName decl}' is not one"
@@ -145,7 +151,7 @@ def addWellDefined (decl : Name) (names : Array Syntax) (conds? : Option (Array 
           mkPatternEntry xs (mkAppN (.const decl us) xs) (← elabConditions (conds?.getD #[])) ref
       addPattern entry kind
     let checkValues := well_defined.checkValues.get (← getOptions)
-    if checkValues then checkMutualPartners info
+    if checkValues then withoutExporting <| checkMutualPartners info
     checkWellDefined decl tac?
     if !checkValues && info matches .defnInfo _ && !(← isProp info.type) then
       Linter.logLintIf linter.wellDefined.uncheckedValue ref m!"'{.ofConstName decl}' is tagged \
@@ -206,7 +212,7 @@ def elabDeclareWellDefined : CommandElab := fun stx => do
   else
     -- A definition of this module whose value uses mutual partners without conditions would be
     -- checked as if they were always well defined.
-    if let some info := (← getEnv).find? entry.head then
+    if let some info := ((← getEnv).setExporting false).find? entry.head then
       if ((← getEnv).getModuleIdxFor? entry.head).isNone &&
           well_defined.checkValues.get (← getOptions) then
         liftTermElabM <| checkMutualPartners info

@@ -1,4 +1,6 @@
-import WellDefined.MirrorDump
+module
+
+public import WellDefined.MirrorDump
 
 /-!
 # The scan of `mirror.py`
@@ -17,6 +19,8 @@ with `decls`: for each declaration of Mathlib that would be in the review checkl
 `mirror.py plan` ranks the modules of Mathlib from it (and from the statements of
 formal-conjectures, `scripts/StatementUsage.lean`) for tagging.
 -/
+
+public meta section
 
 namespace WellDefined.MirrorScan
 

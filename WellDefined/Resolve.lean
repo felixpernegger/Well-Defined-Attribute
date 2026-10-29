@@ -1,4 +1,6 @@
-import WellDefined.Pattern
+module
+
+public import WellDefined.Pattern
 
 /-!
 # Looking up the well-definedness conditions of a term
@@ -10,6 +12,8 @@ notation using it.
 
 `#well_defined_at e` prints the result, `#well_defined foo` prints the conditions of `foo`.
 -/
+
+public meta section
 
 namespace WellDefined
 

@@ -1,4 +1,6 @@
-import Lean
+module
+
+public meta import Lean
 
 /-!
 # Well-definedness conditions on term patterns
@@ -32,11 +34,11 @@ well defined, unless it is marked `trusted` (see `WellDefined.Attribute`, where 
 declared).
 -/
 
+public section
+
 namespace WellDefined
 
-universe u v
-
-open Lean Meta Elab Term Command
+universe u
 
 /-- `DefinedAt e` may be used in well-definedness conditions to require that the expression `e`
 is well defined, typically a *function argument* `f` applied to some points, e.g.
@@ -53,8 +55,18 @@ everywhere it mentions. Outside of conditions it is just `True` (irreducible, so
 discharger cannot prove it by unfolding). A function *parameter* `f` of a definition may be
 constrained by `DefinedAt (f x₁ … xₙ)` in the definition's own conditions; its value is then
 checked to apply `f` only where `DefinedAt (f a₁ … aₙ)` holds. -/
-@[irreducible] def DefinedAt {α : Sort u} (_e : α) : Prop :=
+@[expose, irreducible] def DefinedAt {α : Sort u} (_e : α) : Prop :=
   True
+
+end WellDefined
+
+end
+
+public meta section
+
+namespace WellDefined
+
+open Lean Meta Elab Term Command
 
 /-- Elaborate `conds` as propositions. -/
 def elabConditions (conds : Array Term) : TermElabM (Array Expr) :=
@@ -96,7 +108,9 @@ structure PatternEntry where
   deriving Inhabited, BEq
 
 /-- Environment extension storing the well-definedness patterns. It is scoped, so that patterns
-can be `local` or `scoped`. -/
+can be `local` or `scoped`. The conditions of a declaration live in its scope: in the module system,
+a pattern whose head is private is only exported to the importers with `import all` (see also
+`checkPatternScope`). -/
 initialize wellDefinedPatternExt :
     SimpleScopedEnvExtension PatternEntry (NameMap (Array PatternEntry)) ←
   registerSimpleScopedEnvExtension {
@@ -104,6 +118,9 @@ initialize wellDefinedPatternExt :
       let es := (m.find? e.head).getD #[]
       if es.contains e then m else m.insert e.head (es.push e)
     initial := {}
+    exportEntry? := fun _ e =>
+      if isPrivateName e.head then { exported := none, server := none, «private» := some e }
+      else .uniform (some e)
   }
 
 /-- The patterns with head constant `c`. -/
@@ -162,11 +179,27 @@ def usedSectionVars (vars : Array Expr) (es : Array Expr) : MetaM (Array Expr) :
             used := used.insert w.fvarId!; changed := true
   return vars.filter (used.contains ·.fvarId!)
 
-/-- Register a pattern. Warns if the same pattern is already registered with different
-conditions (both then apply). -/
+/-- In a module, the conditions of a public declaration live in its scope: a pattern whose head is
+public and that is exported (not `local`) may only mention public constants, since every importer
+gets it (see `wellDefinedPatternExt`). -/
+def checkPatternScope {m : Type → Type} [Monad m] [MonadEnv m] [MonadError m]
+    (entry : PatternEntry) (kind : AttributeKind) : m Unit := do
+  let env ← getEnv
+  unless env.header.isModule && kind != .local && !isPrivateName entry.head do return
+  let pub := env.setExporting true
+  for e in #[entry.pattern] ++ entry.conds do
+    if let some (.const c _) := e.find? fun | .const c _ => !pub.contains c | _ => false then
+      throwError "the pattern{indentExpr entry.pattern}
+of the public '{.ofConstName entry.head}' \
+        or its conditions mention '{.ofConstName c}', which is not public; make it public or \
+        the conditions `local`"
+
+/-- Register a pattern (see `checkPatternScope`). Warns if the same pattern is already registered
+with different conditions (both then apply). -/
 def addPattern {m : Type → Type} [Monad m] [MonadEnv m] [MonadResolveName m] [MonadLog m]
-    [AddMessageContext m] [MonadOptions m] (entry : PatternEntry) (kind : AttributeKind) :
-    m Unit := do
+    [AddMessageContext m] [MonadOptions m] [MonadError m] (entry : PatternEntry)
+    (kind : AttributeKind) : m Unit := do
+  checkPatternScope entry kind
   let others := (patternsFor (← getEnv) entry.head).filter fun e =>
     e.pattern == entry.pattern && e.conds != entry.conds
   unless others.isEmpty do

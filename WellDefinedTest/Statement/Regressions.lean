@@ -1,10 +1,14 @@
-import WellDefined
+module
+
+public import WellDefined
 
 /-!
 # Regression tests
 
 Tests for bugs found in audits of the library.
 -/
+
+@[expose] public section
 
 open WellDefined Lean
 

@@ -1,4 +1,6 @@
-import WellDefined.Mirror
+module
+
+public import WellDefined.Mirror
 
 /-!
 # The dump of `mirror.py`
@@ -12,6 +14,8 @@ separated by spaces) and `WD_MIRROR_OUT` (the output file). It writes a JSON obj
   each with signals of junk values for `mirror.py triage`,
 * `mirror`: for each module of `WellDefinedMathlib`, its tags with their heads and homes.
 -/
+
+public meta section
 
 namespace WellDefined.MirrorDump
 

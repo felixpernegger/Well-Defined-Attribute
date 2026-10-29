@@ -1,8 +1,12 @@
-import WellDefined
+module
+
+public import WellDefined
 
 /-! Tests for the `@[well_defined]` attribute, certificates, `#well_defined_obligations`, the
 context of obligations, mutual definitions, well-definedness of conditions, more kinds of tagged
 declarations, and pattern matching (specificity, extra arguments, `local`/`scoped`). -/
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 -- Untagged definitions are tested on purpose (the linter has its own tests in `Linter.lean`).

@@ -1,7 +1,11 @@
-import WellDefined
+module
+
+public import WellDefined
 
 /-! Conditions on the function implementing an instance also cover the notation: it is unfolded
 through the instances (`a / b` ~> `Div.div a b` ~> `Nat.div a b`) until a pattern matches. -/
+
+@[expose] public section
 
 declare_well_defined (x y : Nat) : Nat.div x y if [y ≠ 0]
 declare_well_defined (x y : Nat) : Nat.sub x y if [y ≤ x]
