@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/OEIS/67720.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -31,6 +33,8 @@ $k + 1$ is prime. The conjecture states that $k = 8$ is the only exception.
 *References:*
 - [A067720](https://oeis.org/A067720)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/OEIS/67720.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

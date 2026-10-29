@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/BeckFialaConjecture.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -49,6 +51,8 @@ produces vectors of Euclidean norm at most $1$.
 - [W. Banaszczyk, *Balancing vectors and Gaussian measures of n-dimensional convex bodies*,
   Random Structures & Algorithms **12** (1998), 351–360](https://doi.org/10.1002/(SICI)1098-2418(199807)12:4%3C351::AID-RSA3%3E3.0.CO;2-S)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Wikipedia/BeckFialaConjecture.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

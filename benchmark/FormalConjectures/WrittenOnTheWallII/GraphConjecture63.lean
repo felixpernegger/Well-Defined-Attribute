@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/WrittenOnTheWallII/GraphConjecture63.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -32,6 +34,8 @@ has minimum even-distance count $9$, while its largest induced forest and
 largest induced bipartite subgraph both have order $4$. The conjectured lower
 bound is therefore $\lceil(9 + 4 + 1)/3\rceil = 5 > 4$.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/WrittenOnTheWallII/GraphConjecture63.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

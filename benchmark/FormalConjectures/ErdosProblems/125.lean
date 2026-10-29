@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/125.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -30,6 +32,8 @@ There are four possibilities for the density of $A+B$:
 3. $A+B$ has positive upper and lower density that are equal (and hence positive density).
 4. $A+B$ has positive upper and lower density that are unequal (and hence no density).
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/125.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

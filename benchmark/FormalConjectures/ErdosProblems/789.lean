@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/789.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -37,6 +39,8 @@ $O((n\log(n))^{1/3})$ respectively for each, so further variants are provided fo
 - [Er62c] Erdős, Pál, _Some remarks on number theory_. {III}. Mat. Lapok (1962), 28--38.
 - [Ch74b] Choi, S. L. G., _On an extremal problem in number theory_. J. Number Theory (1974), 105--111.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/789.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

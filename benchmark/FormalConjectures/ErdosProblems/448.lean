@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/448.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -36,6 +38,8 @@ import WellDefinedBenchmark
 - [Te13] Tenenbaum, Gérald, *Some of Erdős' unconventional problems in number theory, thirty-four
   years later.* Erdős Centennial, Bolyai Soc. Math. Stud. **25** (2013), 651–681.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/448.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

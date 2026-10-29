@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/22.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -42,6 +44,8 @@ and Zhao [FLZ15].
 * [FLZ15] Fox, J., Loh, P.-S., and Zhao, Y., *The critical window for the classical
   Ramsey-Turán problem*. Combinatorica 35 (2015), 435--476.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/22.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

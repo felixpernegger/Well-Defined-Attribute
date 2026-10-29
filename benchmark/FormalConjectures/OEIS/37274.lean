@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/OEIS/37274.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -35,6 +37,8 @@ $$25 \longmapsto 55 \longmapsto 511 \longmapsto 773.$$
 * M. Herman and J. Schiffman, *Investigating home primes and their families*,
   Mathematics Teacher 107 (2014), 606–614
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/OEIS/37274.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

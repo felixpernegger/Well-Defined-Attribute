@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/LittProblems/1.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -49,6 +51,8 @@ TODO:
 - Lam-Litt conjecture implies Grothendieck p-curvature conjecture.
 - Examples in Remark 1.1.3 and 1.1.5 on the conditions of the conjecture.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/LittProblems/1.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

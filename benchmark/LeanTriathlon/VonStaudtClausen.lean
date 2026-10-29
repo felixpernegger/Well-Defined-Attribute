@@ -3,14 +3,15 @@ Copyright (c) 2026 Project Numina. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Numina Team
 -/
+module
 
-import Mathlib.NumberTheory.Multiplicity
-import Mathlib
-import LiveLeanTriathlonSorry.Mathlib.Data.ZMod.Basic
-import LiveLeanTriathlonSorry.Mathlib.RingTheory.Localization.Integer
-import LiveLeanTriathlonSorry.Util.Attributes
-import LiveLeanTriathlonSorry.Mathlib.Logic.IsEmpty
-import WellDefinedBenchmark
+public import Mathlib.NumberTheory.Multiplicity
+public import Mathlib
+public import LiveLeanTriathlonSorry.Mathlib.Data.ZMod.Basic
+public import LiveLeanTriathlonSorry.Mathlib.RingTheory.Localization.Integer
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import LiveLeanTriathlonSorry.Mathlib.Logic.IsEmpty
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/VonStaudtClausen.lean` by
 -- `scripts/benchmark.py port`; see `benchmark/README.md`.
@@ -21,6 +22,8 @@ Mirrored from `LiveLeanTriathlonSorry/VonStaudtClausen/All.lean` by `scripts/ben
 then maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the
 source and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
+
+@[expose] public section
 
 section Main
 

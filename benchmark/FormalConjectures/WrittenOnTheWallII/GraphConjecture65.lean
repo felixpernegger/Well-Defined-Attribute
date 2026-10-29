@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/WrittenOnTheWallII/GraphConjecture65.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -38,6 +40,8 @@ Every induced forest must omit at least one vertex from each of the two vertex-d
 triangles, so it has at most $15$ vertices. Conversely, deleting one non-path vertex
 from each triangle leaves a tree on $15$ vertices.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/WrittenOnTheWallII/GraphConjecture65.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

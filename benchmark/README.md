@@ -10,7 +10,9 @@ collection's `RESULTS.md` here states its counts and every verdict that differs 
 
 ## Setup
 
-- `import WellDefinedBenchmark` (`WellDefinedBenchmark.lean`): Mathlib, `WellDefined`,
+- Every file is a module, like upstream (`module`, `public import …`,
+  `@[expose] public section`; see "Modules" in the root `CLAUDE.md`).
+- `public import WellDefinedBenchmark` (`WellDefinedBenchmark.lean`): Mathlib, `WellDefined`,
   the tags of `WellDefinedMathlib`, and the named tactics of `Archive/WellDefinedOldBenchmark.lean`
   (without `wd_unfold`), plus `wd_conds`. miniF2F imports `WellDefined` and
   `WellDefinedMathlib` directly and keeps its local `wd_discharger` extensions, as in old.

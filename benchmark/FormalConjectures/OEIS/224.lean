@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/OEIS/224.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -28,6 +30,8 @@ This is the cardinality of the set $\{k^2 \bmod n \mid k \in \{0, 1, \dots, n-1\
 *References:*
 - [A000224](https://oeis.org/A000224)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/OEIS/224.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

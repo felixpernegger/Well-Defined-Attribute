@@ -13,9 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/869.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -32,6 +33,8 @@ import WellDefinedBenchmark
 - [La26] Larsen, D., *Three questions of Erdős–Nathanson on asymptotic bases of order 2*.
   [arXiv:2603.03472](https://arxiv.org/abs/2603.03472) (2026).
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/869.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/GreensOpenProblems/32.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -27,6 +29,8 @@ import WellDefinedBenchmark
 - [Sh20] Shakan, George. "A Large Gap in a Dilate of a Set." SIAM Journal on Discrete Mathematics
   34.4 (2020): 2553-2555.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/GreensOpenProblems/32.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

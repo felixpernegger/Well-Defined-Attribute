@@ -3,11 +3,12 @@ Copyright (c) 2025 Project Numina. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Numina Team
 -/
+module
 
-import Mathlib.Data.Real.StarOrdered
-import Mathlib.Geometry.Euclidean.Triangle
-import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+public import Mathlib.Data.Real.StarOrdered
+public import Mathlib.Geometry.Euclidean.Triangle
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/Hinge.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -17,6 +18,8 @@ Mirrored from `LiveLeanTriathlonSorry/Hinge/All.lean` by `scripts/benchmark.py`,
 maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
 and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
+
+@[expose] public section
 
 section Main
 

@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/OEIS/113257.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -27,6 +29,8 @@ a n is $\sum_{i=1}^n (i^2)^((n-i+1)^2)$.
 *References:*
 - [A113257](https://oeis.org/A113257)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/OEIS/113257.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

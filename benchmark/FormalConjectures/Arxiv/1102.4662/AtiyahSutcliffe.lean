@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/1102.4662/AtiyahSutcliffe.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -32,6 +34,8 @@ conjecture says that these polynomials are always linearly independent.
 - Marcin Mazur and Bogdan V. Petrenko,
   [On the conjectures of Atiyah and Sutcliffe](https://arxiv.org/abs/1102.4662)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Arxiv/1102.4662/AtiyahSutcliffe.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/447.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -29,6 +31,8 @@ import WellDefinedBenchmark
 - [Kl71] Kleitman, Daniel, *Collections of subsets containing no two sets and their union*.
   Proceedings of the LA Meeting AMS (1971), 153-155.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/447.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

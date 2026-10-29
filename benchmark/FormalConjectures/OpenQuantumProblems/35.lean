@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/OpenQuantumProblems/35.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -83,6 +85,8 @@ then the reduced state on the first $m$ parties is maximally mixed.
 As demonstration, we show that the Bell states with $n=2$ and GHZ states with $n=3$ are
 AME states, and the GHZ state with $n=4$ is not an AME state.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/OpenQuantumProblems/35.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

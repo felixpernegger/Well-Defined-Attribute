@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/WrittenOnTheWallII/GraphConjecture291.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -55,6 +57,8 @@ The conjecture is **false**: on July 23, 2026, Zyad Tamimi sent a 12-vertex
 counterexample with $\gamma_t(G) = 4$, $\mathrm{frequency}(t_{\min}(v)) = 1$ and $k = 2$,
 and the source now lists Conjecture 291 as refuted.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/WrittenOnTheWallII/GraphConjecture291.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

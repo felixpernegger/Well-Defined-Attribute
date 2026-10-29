@@ -76,9 +76,10 @@ Tags for Mathlib live in the sparse mirror `WellDefinedMathlib/`, maintained wit
   The `-D` is required: `lake env lean` ignores the lakefile's `leanOptions`, and the expected
   messages use `↦`. `lake build WellDefinedTest.Basic` (module name) applies the options itself.
 - Core-only test files: `Basic`, `Instances/Unfold`,
-  `Statement/{Basic,Compositional,Features,Linter,Regressions,Specs}`, `Mirror/Core` (the core
-  tags; needs `python3 scripts/mirror.py sync --core` or `lake build WellDefinedMathlib.Core`
-  first).
+  `Statement/{Basic,Compositional,Features,Linter,Regressions,Specs}`,
+  `Module/{Defs,Use,UseAll}` (build with `lake build WellDefinedTest.Module.Use…`, they import each
+  other), `Mirror/Core` (the core tags; needs `python3 scripts/mirror.py sync --core` or
+  `lake build WellDefinedMathlib.Core` first).
   Mathlib ones (`Mathlib`, `Instances/Pattern`, `Statement/Mathlib`): one at a time, ~15 s each.
 - `sync`, `bump`, `dump` and `scan` each run one Mathlib-sized Lean process at a time; do not
   build `WellDefinedMathlib` or `FormalConjecturesForMathlib` with plain `lake build` when they
@@ -106,6 +107,21 @@ sharing a variable dropped those implying an obligation only through a `∀`). A
 operation is checked everywhere unless the operation's tag delegates it with `DefinedAt` (`∀ x ∈ s`
 for `∑`, `''`, `InjOn`, `countP`; `∀ᶠ` for filters; `∀ᵐ` for integrals, since 2026-10-29); untagged
 consumers still get obligations for every argument.
+
+## Modules
+
+Every Lean file outside `Archive/`, `WellDefinedConjectures/` and the drivers in `scripts/` (which
+need the full environment; a non-module may import modules) is a module, laid out as lean4's
+`scripts/Modulize.lean` makes them and as upstream formal-conjectures does: `module`, `public import`,
+`@[expose] public section` (`WellDefined/` itself: `public meta section` for the metaprograms,
+`DefinedAt` public and exposed). New files start that way
+(`lake env lean --run scripts/Modulize.lean FILE`). The conditions of a declaration live in its
+scope: the tag of a private declaration is exported only to `import all`, and a global tag of a
+public declaration may only mention public constants (else an error). A value that its module does
+not expose (`@[expose]`) is visible only there and with `import all M`; a check that needs it fails
+with an error naming `M` instead of being skipped. Mirror modules therefore `import all` their
+mirrored module (generated); a benchmark proof that unfolds such a value gets `import all M` with a
+`-- tool:` comment. Tests: `WellDefinedTest/Module/`.
 
 ## Conventions
 

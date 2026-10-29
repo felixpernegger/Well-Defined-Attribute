@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/1104.1579/CunninghamChain.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -37,6 +39,8 @@ primes start a chain of exact length $k$, for each of the two kinds.
 - [OEIS A181697](https://oeis.org/A181697), first-kind chain lengths
 - [OEIS A181715](https://oeis.org/A181715), second-kind chain lengths
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Arxiv/1104.1579/CunninghamChain.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

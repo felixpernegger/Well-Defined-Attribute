@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/CollatzConjecture.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -32,6 +34,8 @@ import WellDefinedBenchmark
 * [La85] Lagarias, Jeffrey C., The {$3x+1$} problem and its generalizations. Amer. Math. Monthly
   (1985), 3--23.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Wikipedia/CollatzConjecture.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

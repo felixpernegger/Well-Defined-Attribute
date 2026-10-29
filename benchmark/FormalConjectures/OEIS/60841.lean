@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/OEIS/60841.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -26,6 +28,8 @@ $M[i,j] = 1/\operatorname{lcm}(i,j)$.
 
 *References:*
 - [A060841](https://oeis.org/A060841)-/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/OEIS/60841.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

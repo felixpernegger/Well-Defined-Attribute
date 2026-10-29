@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Kourovka/1_35c.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -26,6 +28,8 @@ by A. I. Mal'cev and L. Fuchs
 
 *Reference:* [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v46)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Kourovka/1_35c.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

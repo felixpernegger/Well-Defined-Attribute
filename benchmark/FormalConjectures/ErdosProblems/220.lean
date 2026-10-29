@@ -13,9 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/220.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -35,6 +36,8 @@ import WellDefinedBenchmark
   Math. (2) (1986), 311-333.
 - [Gu04] Guy, Richard K., *Unsolved problems in number theory*. (2004), xviii+437.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/220.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

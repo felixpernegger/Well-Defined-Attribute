@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/GreensOpenProblems/5.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -33,6 +35,8 @@ import WellDefinedBenchmark
 - [Go08] Gowers, W. T., *Quasirandom groups*, Combin. Probab. Comput. 17 (2008), no. 3,
   363–387.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/GreensOpenProblems/5.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

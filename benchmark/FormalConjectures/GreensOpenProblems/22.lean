@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/GreensOpenProblems/22.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -37,6 +39,8 @@ import WellDefinedBenchmark
 - [Al23] Alweiss, Ryan. "Monochromatic Sums and Products over $\mathbb {Q} $." arXiv preprint
   arXiv:2307.08901 (2023).
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/GreensOpenProblems/22.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

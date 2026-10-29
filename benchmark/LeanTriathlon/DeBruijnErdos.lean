@@ -3,14 +3,15 @@ Copyright (c) 2025 Project Numina. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Numina Team
 -/
+module
 
-import Mathlib.Combinatorics.SimpleGraph.Coloring.VertexColoring
-import Mathlib.Topology.NoetherianSpace
-import Mathlib.Combinatorics.SimpleGraph.Basic
-import Mathlib.Topology.Connected.Separation
-import Mathlib.Topology.GDelta.MetrizableSpace
-import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+public import Mathlib.Combinatorics.SimpleGraph.Coloring.VertexColoring
+public import Mathlib.Topology.NoetherianSpace
+public import Mathlib.Combinatorics.SimpleGraph.Basic
+public import Mathlib.Topology.Connected.Separation
+public import Mathlib.Topology.GDelta.MetrizableSpace
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/DeBruijnErdos.lean` by
 -- `scripts/benchmark.py port`; see `benchmark/README.md`.
@@ -21,6 +22,8 @@ Mirrored from `LiveLeanTriathlonSorry/DeBruijnErdos/All.lean` by `scripts/benchm
 then maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the
 source and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
+
+@[expose] public section
 
 section Background
 

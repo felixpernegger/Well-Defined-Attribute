@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/867.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -29,6 +31,8 @@ import WellDefinedBenchmark
 - [Fr93] Freud, R., *Adding numbers - on a problem of P. Erdős*. James Cook Mathematical
   Notes (1993), 6199-6202.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/867.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

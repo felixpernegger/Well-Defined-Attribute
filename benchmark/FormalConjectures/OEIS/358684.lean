@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/OEIS/358684.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -29,6 +31,8 @@ $n$-th Fermat number exceeds $2^{2^n - k}$.
 - [A358684](https://oeis.org/A358684)
 - [SA22](https://doi.org/10.26493/2590-9770.1473.ec5) Lorenzo Sauras-Altuzarra, *Some properties of the factors of Fermat numbers*, Art Discrete Appl. Math. (2022).
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/OEIS/358684.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

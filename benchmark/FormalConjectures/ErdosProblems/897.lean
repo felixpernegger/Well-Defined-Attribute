@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/897.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -31,6 +33,8 @@ import WellDefinedBenchmark
 - [Wi81] E. Wirsing, Additive and completely additive functions with restricted growth.
   Recent progress in analytic number theory, Vol. 2 (Durham, 1979), 231--280 (1981).
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/897.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

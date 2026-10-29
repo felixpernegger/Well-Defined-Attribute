@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/1212.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -30,6 +32,8 @@ This file also records machine-checked cores of verified partial results (2026):
 a composite-anchor sufficient reduction and an impossibility theorem for periodic
 certificates; see the corresponding lemmas below.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/1212.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

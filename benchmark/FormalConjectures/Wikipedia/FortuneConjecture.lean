@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/FortuneConjecture.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -39,6 +41,8 @@ The first few Fortunate numbers are $3, 5, 7, 13, 23, 17, 19, 23, 37, 61, \ldots
 - [PrimePages glossary entry](https://primes.utm.edu/glossary/xpage/FortunateNumber.html)
 - [PlanetMath: Fortune's conjecture](https://planetmath.org/fortunesconjecture)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Wikipedia/FortuneConjecture.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

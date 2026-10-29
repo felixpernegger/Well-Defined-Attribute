@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/GreensOpenProblems/35.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -48,6 +50,8 @@ supported on `[0,1]`, and has total integral `1`.
 The constants of [CS17], [MV10], [AE25] and [GGTW25] are stated for functions supported on
 $[-1/4, 1/4]$; rescaling to $[0, 1]$ halves them.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/GreensOpenProblems/35.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

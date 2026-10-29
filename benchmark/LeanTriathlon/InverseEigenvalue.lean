@@ -3,13 +3,14 @@ Copyright (c) 2025 Project Numina. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Numina Team
 -/
+module
 
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.Data.Nat.Totient
-import Mathlib.Data.Sym.Sym2
-import Mathlib.Tactic.NormNum.GCD
-import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Sym.Sym2
+public import Mathlib.Tactic.NormNum.GCD
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/InverseEigenvalue.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -19,6 +20,8 @@ Mirrored from `LiveLeanTriathlonSorry/InverseEigenvalue/All.lean` by `scripts/be
 maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
 and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
+
+@[expose] public section
 
 section Main
 assert_not_exists Module.End.inv_eigenvalue_iff Matrix.GeneralLinearGroup.inv_eigenvalue

@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/313.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -26,6 +28,8 @@ import WellDefinedBenchmark
 - [erdosproblems.com/313](https://www.erdosproblems.com/313)
 - [A54377](https://oeis.org/A54377) (Primary pseudoperfect numbers)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/313.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

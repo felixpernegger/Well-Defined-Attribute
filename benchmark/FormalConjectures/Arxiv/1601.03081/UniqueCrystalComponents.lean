@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/1601.03081/UniqueCrystalComponents.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -26,6 +28,8 @@ import WellDefinedBenchmark
 **The Biharmonic mean**
 by *Marco Abrate, Stefano Barbero, Umberto Cerruti, Nadir Murru*
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Arxiv/1601.03081/UniqueCrystalComponents.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

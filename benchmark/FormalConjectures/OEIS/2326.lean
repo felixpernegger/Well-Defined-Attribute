@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/OEIS/2326.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -27,6 +29,8 @@ In other words, the least $m > 0$ such that $2n+1$ divides $2^m - 1$.
 
 *References:*
 - [A002326](https://oeis.org/A002326)-/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/OEIS/2326.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/OEIS/382590.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -31,6 +33,8 @@ where $b(n) = a(n-1)b(n-2) - a(n-2)b(n-1)$, with $a(0) = b(0) = b(1) = 1$ and $a
   recurrence formula where for $n>1$ if you take the $n$-th prime factor of each term, you get an
   eventually periodic sequence", Mar. 31, 2025.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/OEIS/382590.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

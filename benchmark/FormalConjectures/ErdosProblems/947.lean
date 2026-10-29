@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/947.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -29,6 +31,8 @@ import WellDefinedBenchmark
 - [Er50] Erdős, P., *On integers of the form $2^k+p$ and some related problems*. Summa Brasil.
   Math. (1950), 113-123.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/947.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

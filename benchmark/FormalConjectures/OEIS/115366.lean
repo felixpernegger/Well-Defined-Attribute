@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/OEIS/115366.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -28,6 +30,8 @@ $a(n) = \#\{k \in \mathbb{N} \mid 1 \le k \le 10^n \land (k^2 + 3k + 1) \text{ i
 *References:*
 - [A115366](https://oeis.org/A115366)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/OEIS/115366.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

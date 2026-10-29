@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Other/GerstenhaberThreeMatrices.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -37,6 +39,8 @@ commuting matrices. The bound fails for four or more pairwise commuting matrices
   *A computing strategy and programs to resolve the Gerstenhaber Problem for
   commuting triples of matrices*.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Other/GerstenhaberThreeMatrices.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

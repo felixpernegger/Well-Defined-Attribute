@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/2605.02731/DeanCycles.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -34,6 +36,8 @@ import WellDefinedBenchmark
 - [LuMaZh26] Luo, Yufan and Ma, Jie and Zhao, Ziyuan, Dean's conjecture and cycles modulo k.
   [arXiv:2601.13552](https://arxiv.org/abs/2601.13552) (2026).
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Arxiv/2605.02731/DeanCycles.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

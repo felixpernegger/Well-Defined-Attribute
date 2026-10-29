@@ -1,5 +1,7 @@
-import WellDefined
-import Mathlib
+module
+
+public import WellDefined
+public import Mathlib
 
 /-!
 # Playground: the well-definedness library by example
@@ -15,6 +17,8 @@ Run `lake env lean Playground.lean` or open it in the editor and read the infovi
 7. `DefinedAt` on function parameters
 8. Options and the linters
 -/
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 set_option linter.style.longLine false
@@ -115,7 +119,8 @@ def gap (a b : ℕ) : ℕ := a - b
 -- have to establish them).
 /--
 error: could not prove that 'uncovered' is well defined assuming its conditions, unsolved obligations:
-b : ℕ
+a b : ℕ
+h_wd : a < 100
 ⊢ b ≠ 0
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations uncovered` shows what is missing)
 -/
@@ -181,7 +186,7 @@ theorem div_mul_le (a b : ℕ) (hb : b ≠ 0) : a / b * b ≤ a := Nat.div_mul_l
 -- Junk is found: here `b = 0` is allowed.
 /--
 error: could not prove that 'div_mul_le'' is well defined assuming its conditions, unsolved obligations:
-b : ℕ
+a b : ℕ
 ⊢ b ≠ 0
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations div_mul_le'` shows what is missing)
 -/
@@ -251,7 +256,7 @@ attribute [well_defined] pos_div
 @[well_defined] def or_ok (a b : ℕ) : Prop := b = 0 ∨ a / b ≤ a
 /--
 error: could not prove that 'or_bad' is well defined assuming its conditions, unsolved obligations:
-b : ℕ
+a b : ℕ
 ⊢ b ≠ 0
 (prove them with `@[well_defined … by tac]`; `#well_defined_obligations or_bad` shows what is missing)
 -/

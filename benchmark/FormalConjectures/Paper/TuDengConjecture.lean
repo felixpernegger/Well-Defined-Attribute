@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Paper/TuDengConjecture.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -39,6 +41,8 @@ Boolean functions (a bent class and a balanced class) achieve optimal algebraic 
 which is the motivation for the conjecture. They verified the conjecture numerically for
 $k \le 29$ (Remark 3.1 of the ePrint version).
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Paper/TuDengConjecture.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

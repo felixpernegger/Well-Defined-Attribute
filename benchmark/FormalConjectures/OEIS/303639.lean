@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/OEIS/303639.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -36,6 +38,8 @@ $a, b, c, d$ nonnegative integers, $a \le b$ and $c \le d$.
   [DOI 10.5281/zenodo.21863025](https://doi.org/10.5281/zenodo.21863025). The counterexample is
   recorded as an approved comment on the OEIS entry (Aug 10 2026).
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/OEIS/303639.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

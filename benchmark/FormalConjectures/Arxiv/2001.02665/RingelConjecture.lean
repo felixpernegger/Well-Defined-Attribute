@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/2001.02665/RingelConjecture.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -33,6 +35,8 @@ Montgomery–Pokrovskiy–Sudakov actually prove the strictly stronger statement
 Kotzig: the decomposition can always be realized by cyclic shifts of a single copy of $T$.
 Kotzig's conjecture (all $n$) remains open; see `Paper/KotzigConjecture.lean`.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Arxiv/2001.02665/RingelConjecture.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

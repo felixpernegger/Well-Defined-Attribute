@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/GreensOpenProblems/29.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -32,6 +34,8 @@ import WellDefinedBenchmark
 - [CrSi10] Croot, Ernie, and Olof Sisask. "A probabilistic technique for finding almost-periods of
   convolutions." Geometric and functional analysis 20.6 (2010): 1367-1396.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/GreensOpenProblems/29.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

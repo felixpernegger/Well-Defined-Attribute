@@ -3,20 +3,21 @@ Copyright (c) 2026 Project Numina. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Numina Team
 -/
+module
 
-import Mathlib.Analysis.Normed.Operator.LinearIsometry
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.UnitInterval
-import Mathlib.Analysis.Normed.Module.WeakDual
-import Mathlib.Topology.Metrizable.Basic
-import Mathlib.Topology.MetricSpace.PiNat
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
-import Mathlib.Topology.Instances.CantorSet
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
-import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+public import Mathlib.Analysis.Normed.Operator.LinearIsometry
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.Analysis.Normed.Module.WeakDual
+public import Mathlib.Topology.Metrizable.Basic
+public import Mathlib.Topology.MetricSpace.PiNat
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
+public import Mathlib.Topology.Instances.CantorSet
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/BanachMazur.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -26,6 +27,8 @@ Mirrored from `LiveLeanTriathlonSorry/BanachMazur/All.lean` by `scripts/benchmar
 maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
 and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
+
+@[expose] public section
 
 section Main
 noncomputable section

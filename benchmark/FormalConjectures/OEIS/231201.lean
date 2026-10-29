@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/OEIS/231201.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -33,6 +35,8 @@ Zhi-Wei Sun has offered a \$1000 prize for the first proof.
   "On a^n+ bn modulo m", arXiv:1312.1166 [math.NT], 2013-2014,
   "Problems on combinatorial properties of primes", arXiv:1402.6641 [math.NT], 2014-2015.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/OEIS/231201.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

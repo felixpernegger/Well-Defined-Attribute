@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/BorsukConjecture.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -66,6 +68,8 @@ Erdős Problem 505 (`FormalConjectures.ErdosProblems.«505»`) points to this fi
 - [Ka15] Kalai, G. (2015). *Some old and new problems in combinatorial geometry I: Around
   Borsuk's problem*. https://arxiv.org/abs/1505.04952
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Wikipedia/BorsukConjecture.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

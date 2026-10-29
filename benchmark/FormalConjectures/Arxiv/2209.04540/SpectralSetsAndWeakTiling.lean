@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/2209.04540/SpectralSetsAndWeakTiling.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -32,6 +34,8 @@ This file formalizes Problems 7.1 and 7.2 from Kolountzakis, Lev, and Matolcsi.
 - [GL20] Rachel Greenfeld and Nir Lev, Spectrality of product domains and Fuglede's conjecture
   for convex polytopes, *Journal d'Analyse Mathématique* 140 (2020), 409–441.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Arxiv/2209.04540/SpectralSetsAndWeakTiling.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

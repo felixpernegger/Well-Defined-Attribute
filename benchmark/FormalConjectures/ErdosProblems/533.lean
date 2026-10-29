@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/533.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -35,6 +37,8 @@ import WellDefinedBenchmark
   *Geometric constructions for Ramsey–Turán theory*,
   [arXiv:2103.10423](https://arxiv.org/abs/2103.10423) (2021).
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/533.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

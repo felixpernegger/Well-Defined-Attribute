@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/OEIS/113255.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -31,6 +33,8 @@ Initial values are $a(0) = -1, a(1) = 4, a(2) = 227, a(3) = 5329$.
 *References:*
 - [A113255](https://oeis.org/A113255)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/OEIS/113255.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

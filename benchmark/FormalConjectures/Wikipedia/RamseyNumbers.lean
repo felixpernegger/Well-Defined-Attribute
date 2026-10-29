@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/RamseyNumbers.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -42,6 +44,8 @@ $2$-subsets, as `Combinatorics.hypergraphRamsey 2 n` (see `FormalConjecturesForM
 - [OEIS A212954](https://oeis.org/A212954)
 - [MathWorld: Ramsey Number](https://mathworld.wolfram.com/RamseyNumber.html)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Wikipedia/RamseyNumbers.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

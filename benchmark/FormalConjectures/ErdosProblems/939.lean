@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/939.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -33,6 +35,8 @@ import WellDefinedBenchmark
 - [LaPa67] Lander, L. J. and Parkin, T. R., _A counterexample to Euler's sum of powers
   conjecture_. Math. Comp. (1967), 101-103.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/939.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

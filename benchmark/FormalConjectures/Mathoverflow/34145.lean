@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Mathoverflow/34145.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -32,6 +34,8 @@ $1 / (n + 2)$, so that the first rectangle is $1/1$ by $1/2$, the second is $1/2
 *Reference:* [mathoverflow/34145](https://mathoverflow.net/q/34145)
 asked by user [*Kaveh*](https://mathoverflow.net/users/7507/kaveh)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Mathoverflow/34145.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

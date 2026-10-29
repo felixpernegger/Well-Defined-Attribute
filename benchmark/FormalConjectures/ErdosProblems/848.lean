@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/848.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -34,6 +36,8 @@ squarefree (for all $a, b \in A$) achieved by taking those $n \equiv 7 \pmod{25}
    https://www.math.columbia.edu/~msawhney/Problem_848.pdf
  - Full formal proof of asymptotic result: https://github.com/The-Obstacle-Is-The-Way/erdos-banger
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/848.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

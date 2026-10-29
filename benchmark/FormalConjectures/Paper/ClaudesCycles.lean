@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Paper/ClaudesCycles.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -55,6 +57,8 @@ explicit solutions in [Kn26], whose header gives even `m ≥ 4`.
 - [KM26] K. Morrison, a Lean formalisation of the odd case,
   <https://github.com/kim-em/KnuthClaudeLean>
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Paper/ClaudesCycles.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

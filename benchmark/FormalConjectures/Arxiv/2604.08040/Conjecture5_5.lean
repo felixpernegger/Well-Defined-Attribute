@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/2604.08040/Conjecture5_5.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -44,6 +46,8 @@ if $\mathrm{cyc}(G) < 2^{t+2}$, then $G$ is solvable.
   ([PDF page 15](https://arxiv.org/pdf/2604.08040v1#page=15))
 * **OpenConjecture ID:** 1512
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Arxiv/2604.08040/Conjecture5_5.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

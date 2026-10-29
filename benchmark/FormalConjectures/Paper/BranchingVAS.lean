@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Paper/BranchingVAS.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -56,6 +58,8 @@ Branching vector addition systems are distinguished from ordinary vector additio
   Grégoire Sutre* (2026), a recent preprint claiming a positive resolution to the conjecture:
   reachability for branching vector addition systems is decidable.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Paper/BranchingVAS.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

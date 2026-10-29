@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/1609.08688/sIncreasingrTuples.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -32,6 +34,8 @@ including Conjecture 1.8.
   **The length of an $s$-increasing sequence of $r$-tuples**
   by *W. T. Gowers, J. Long*, Combinatorics, Probability and Computing (2021), 686-721
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Arxiv/1609.08688/sIncreasingrTuples.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

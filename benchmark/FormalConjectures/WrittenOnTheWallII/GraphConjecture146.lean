@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/WrittenOnTheWallII/GraphConjecture146.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -34,6 +36,8 @@ most $2$.
 The **radius of $G^2$** is the minimum eccentricity of any vertex in $G^2$, i.e.,
 $$\mathrm{rad}(G^2) = \min_{v \in V} \max_{u \in V} \mathrm{dist}_{G^2}(u, v).$$
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/WrittenOnTheWallII/GraphConjecture146.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

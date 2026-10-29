@@ -3,15 +3,16 @@ Copyright (c) 2025 Kalle Kytölä. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kalle Kytölä, Bolton Bailey, ...
 -/
+module
 
-import Mathlib.Order.CompletePartialOrder
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
-import Mathlib.MeasureTheory.Covering.Besicovitch
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import LiveLeanTriathlonSorry.Mathlib.Data.Set.Lattice
-import LiveLeanTriathlonSorry.Mathlib.Topology.Connected.Basic
-import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import LiveLeanTriathlonSorry.Mathlib.Data.Set.Lattice
+public import LiveLeanTriathlonSorry.Mathlib.Topology.Connected.Basic
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/DifferenceSetContainsInterval.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -21,6 +22,8 @@ Mirrored from `LiveLeanTriathlonSorry/DifferenceSetContainsInterval/All.lean` by
 maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
 and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
+
+@[expose] public section
 
 section Main
 

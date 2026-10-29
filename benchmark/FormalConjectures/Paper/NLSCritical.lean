@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Paper/NLSCritical.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -22,6 +24,8 @@ import WellDefinedBenchmark
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
 `Archive/benchmark/README.md` for the source and the markers, and
 `Archive/benchmark/FormalConjectures/Paper/RESULTS.md` for the triage. -/
+
+@[expose] public section
 
 /-!
 # Energy-critical NLS in three dimensions.
@@ -67,7 +71,8 @@ The Hamiltonian of the energy-critical NLS in $ℝ^3$.
     | infer_instance
     | (intros; exact Complex.normSq_nonneg _)
     | exact Filter.Eventually.of_forall fun x =>
-        ⟨two_ne_zero, h_wd_1 x, by norm_num, Complex.normSq_nonneg _⟩]
+        ⟨two_ne_zero, h_wd_1 x, by norm_num, Complex.normSq_nonneg _⟩
+    | exact Filter.Eventually.of_forall fun x => ⟨two_ne_zero, h_wd_1 x, by norm_num⟩]
 noncomputable def energy (u : ℝ^3 → ℂ) : ℝ :=
   ∫ x, (1 / 2) * ‖fderiv ℝ u x‖^2 + (1 / 6) * ‖u x‖^6
 
@@ -84,7 +89,8 @@ The space-time $L^10$ norm, restricted to the time interval $[-l,l]$.
     | (intros; exact Complex.normSq_nonneg _)
     | exact Filter.Eventually.of_forall fun _ => Complex.normSq_nonneg _
     | exact Filter.Eventually.of_forall fun t =>
-        ⟨inferInstance, Filter.Eventually.of_forall fun _ => Complex.normSq_nonneg _, h_wd_1 t⟩]
+        ⟨inferInstance, Filter.Eventually.of_forall fun _ => Complex.normSq_nonneg _, h_wd_1 t⟩
+    | exact Filter.Eventually.of_forall fun t => ⟨inferInstance, h_wd_1 t⟩]
 noncomputable def L10_local (l : ℝ) (u : ℝ → ℝ^3 → ℂ) :=
   ∫ t in Icc (-l) l, (∫ x, ‖u t x‖^10)
 

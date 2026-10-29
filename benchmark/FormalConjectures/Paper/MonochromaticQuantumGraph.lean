@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Paper/MonochromaticQuantumGraph.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -74,6 +76,8 @@ coefficient domains (e.g. `ℂ`, `ℝ`, `ℤ`, and restricted integer weights).
 * [Chandran2024] [Krenn–Gu conjecture for sparse graphs](https://arxiv.org/abs/2407.00303)
   by *N. Chandran, S. Gajjala, S. Illickan, M. Krenn*, MFCS 2024.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Paper/MonochromaticQuantumGraph.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

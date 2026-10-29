@@ -3,14 +3,15 @@ Copyright (c) 2026 Project Numina. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Numina Team
 -/
+module
 
-import Mathlib.NumberTheory.DiophantineApproximation.ContinuedFractions
-import Mathlib.NumberTheory.Real.GoldenRatio
-import Mathlib.Algebra.ContinuedFractions.Determinant
-import Mathlib.Algebra.ContinuedFractions.Computation.TerminatesIffRat
-import Mathlib.Tactic.Attr.Register
-import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+public import Mathlib.NumberTheory.DiophantineApproximation.ContinuedFractions
+public import Mathlib.NumberTheory.Real.GoldenRatio
+public import Mathlib.Algebra.ContinuedFractions.Determinant
+public import Mathlib.Algebra.ContinuedFractions.Computation.TerminatesIffRat
+public import Mathlib.Tactic.Attr.Register
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/HurwitzApproximation.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -20,6 +21,8 @@ Mirrored from `LiveLeanTriathlonSorry/HurwitzApproximation/All.lean` by `scripts
 maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
 and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
+
+@[expose] public section
 
 section Main
 

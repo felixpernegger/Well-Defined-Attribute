@@ -13,8 +13,12 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
+
+@[expose] public section
 
 -- port: ported from `Archive/benchmark/FormalConjectures/GreensOpenProblems/51.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 

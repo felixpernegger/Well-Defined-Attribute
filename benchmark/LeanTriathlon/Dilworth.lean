@@ -3,19 +3,20 @@ Copyright (c) 2025 Project Numina. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Numina Team
 -/
+module
 
-import Mathlib.Order.Antichain
-import Mathlib.Order.Preorder.Chain
-import Mathlib.Data.Finset.Card
-import Mathlib.Order.CompletePartialOrder
-import Mathlib.Data.Int.Star
-import Mathlib.Algebra.Order.Ring.Star
-import Mathlib.Analysis.Normed.Ring.Lemmas
-import Mathlib.Tactic.Attr.Register
-import LiveLeanTriathlonSorry.Util.Attributes
-import LiveLeanTriathlonSorry.Mathlib.Order.Antichain.Width
-import LiveLeanTriathlonSorry.Mathlib.Classical.Choose
-import WellDefinedBenchmark
+public import Mathlib.Order.Antichain
+public import Mathlib.Order.Preorder.Chain
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Data.Int.Star
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Analysis.Normed.Ring.Lemmas
+public import Mathlib.Tactic.Attr.Register
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import LiveLeanTriathlonSorry.Mathlib.Order.Antichain.Width
+public import LiveLeanTriathlonSorry.Mathlib.Classical.Choose
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/Dilworth.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -25,6 +26,8 @@ Mirrored from `LiveLeanTriathlonSorry/Dilworth/All.lean` by `scripts/benchmark.p
 maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
 and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
+
+@[expose] public section
 
 section Background
 

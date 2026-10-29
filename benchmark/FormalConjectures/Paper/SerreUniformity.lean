@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Paper/SerreUniformity.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -39,6 +41,8 @@ of rational CM $j$-invariants.
 - [Lem17] P. Lemos, *Serre's uniformity conjecture for elliptic curves with rational
   cyclic isogenies*, introduction. https://arxiv.org/abs/1702.01985
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Paper/SerreUniformity.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

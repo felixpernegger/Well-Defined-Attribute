@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Paper/PrimeTuples.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -25,6 +27,8 @@ import WellDefinedBenchmark
 *Reference:* [FLC07] Friedlander, J. B. and Luca, F. and Stoiciu, M., On the irrationality of a
 divisor function series. Integers (2007).
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Paper/PrimeTuples.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

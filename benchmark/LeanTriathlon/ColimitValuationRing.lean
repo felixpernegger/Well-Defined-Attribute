@@ -3,11 +3,12 @@ Copyright (c) 2026 Project Numina. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Numina Team
 -/
+module
 
-import Mathlib.RingTheory.Valuation.ValuationRing
-import Mathlib.Algebra.Colimit.Ring
-import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+public import Mathlib.RingTheory.Valuation.ValuationRing
+public import Mathlib.Algebra.Colimit.Ring
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/ColimitValuationRing.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -17,6 +18,8 @@ Mirrored from `LiveLeanTriathlonSorry/ColimitValuationRing/All.lean` by `scripts
 maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
 and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
+
+@[expose] public section
 
 section Background
 

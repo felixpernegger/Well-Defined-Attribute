@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_4.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -26,6 +28,8 @@ import WellDefinedBenchmark
   - [Men73] Mendès France, Michel. "Les ensembles de Bésineau."
     Séminaire Delange-Pisot-Poitou 15.1 (1973): 1-6.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_4.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

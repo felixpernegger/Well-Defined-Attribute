@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/OpenQuantumProblems/13.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -121,6 +123,8 @@ The dimension-six case is not known to be solved. At present, the best-known gen
 
 This is why the theorem `mutuallyUnbiasedBases_dim6` is marked as an open research statement.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/OpenQuantumProblems/13.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

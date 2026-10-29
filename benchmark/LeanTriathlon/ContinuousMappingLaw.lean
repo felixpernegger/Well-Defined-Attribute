@@ -3,14 +3,15 @@ Copyright (c) 2025 Kalle Kytölä. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kalle Kytölä and Numina team
 -/
+module
 
-import Mathlib.Algebra.Order.Ring.Star
-import Mathlib.Topology.Metrizable.Basic
-import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.MeasureTheory.Measure.Portmanteau
-import LiveLeanTriathlonSorry.Util.Attributes
-import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import WellDefinedBenchmark
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Topology.Metrizable.Basic
+public import Mathlib.Topology.Compactness.Lindelof
+public import Mathlib.MeasureTheory.Measure.Portmanteau
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/ContinuousMappingLaw.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -20,6 +21,8 @@ Mirrored from `LiveLeanTriathlonSorry/ContinuousMappingLaw/All.lean` by `scripts
 maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
 and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
+
+@[expose] public section
 
 section Main
 

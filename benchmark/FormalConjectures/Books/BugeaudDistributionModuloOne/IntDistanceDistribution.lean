@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Books/BugeaudDistributionModuloOne/IntDistanceDistribution.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -40,6 +42,8 @@ Chapter 10 of the book collects open questions. This file formalizes Problems 10
     Diophantine Approximation: Lectures given at the CIME Summer School held in Cetraro, Italy,
     June 28–July 6, 2000. Berlin, Heidelberg: Springer Berlin Heidelberg, 2003. 249-344.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Books/BugeaudDistributionModuloOne/IntDistanceDistribution.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

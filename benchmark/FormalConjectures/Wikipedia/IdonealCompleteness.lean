@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/IdonealCompleteness.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -35,6 +37,8 @@ The Idoneal Numbers Completeness Conjecture asserts that the following list of
 - [Wikipedia: Idoneal number](https://en.wikipedia.org/wiki/Idoneal_number)
 - [OEIS A000926](https://oeis.org/A000926)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Wikipedia/IdonealCompleteness.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

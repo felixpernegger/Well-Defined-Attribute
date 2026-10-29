@@ -3,14 +3,16 @@ Copyright (c) 2026 Project Numina. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Numina Team
 -/
-import Mathlib.Algebra.Category.Grp.Zero
-import Mathlib.Algebra.Homology.ShortComplex.Ab
-import Mathlib.CategoryTheory.Abelian.FunctorCategory
-import LiveLeanTriathlonSorry.Mathlib.CategoryTheory.CofilteredSystem
-import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
-import Mathlib.CategoryTheory.Limits.Shapes.Countable
-import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+module
+
+public import Mathlib.Algebra.Category.Grp.Zero
+public import Mathlib.Algebra.Homology.ShortComplex.Ab
+public import Mathlib.CategoryTheory.Abelian.FunctorCategory
+public import LiveLeanTriathlonSorry.Mathlib.CategoryTheory.CofilteredSystem
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
+public import Mathlib.CategoryTheory.Limits.Shapes.Countable
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/MittagLeffler.lean` by
 -- `scripts/benchmark.py port`; see `benchmark/README.md`.
@@ -21,6 +23,8 @@ Mirrored from `LiveLeanTriathlonSorry/MittagLeffler/All.lean` by `scripts/benchm
 then maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the
 source and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
+
+@[expose] public section
 
 open CategoryTheory Limits Functor
 

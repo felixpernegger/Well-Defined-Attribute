@@ -3,16 +3,17 @@ Copyright (c) 2025 Project Numina. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Numina Team
 -/
+module
 
-import Mathlib.Order.CompletePartialOrder
-import Mathlib.RingTheory.PicardGroup
-import Mathlib.Analysis.CStarAlgebra.Classes
-import Mathlib.Data.ENat.Lattice
-import Mathlib.LinearAlgebra.Eigenspace.Zero
-import Mathlib.LinearAlgebra.Matrix.IsDiag
-import LiveLeanTriathlonSorry.Util.Attributes
-import LiveLeanTriathlonSorry.Mathlib.LinearAlgebra.Eigenspace.Basic
-import WellDefinedBenchmark
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.RingTheory.PicardGroup
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Data.ENat.Lattice
+public import Mathlib.LinearAlgebra.Eigenspace.Zero
+public import Mathlib.LinearAlgebra.Matrix.IsDiag
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import LiveLeanTriathlonSorry.Mathlib.LinearAlgebra.Eigenspace.Basic
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/BauerFike.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -22,6 +23,8 @@ Mirrored from `LiveLeanTriathlonSorry/BauerFike/All.lean` by `scripts/benchmark.
 maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
 and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
+
+@[expose] public section
 
 section Background
 

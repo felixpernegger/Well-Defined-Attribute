@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Other/SuffixPrefixAvoidance.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -34,6 +36,8 @@ $$|A| \cdot |B| \leq \frac{q^{2n}}{en}.$$
 - [An isoperimetric inequality for word overlap](https://arxiv.org/abs/2602.20143)
   by *Dmitrii Zakharov* (2026)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Other/SuffixPrefixAvoidance.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

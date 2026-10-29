@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Paper/CatchUpConjecture.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -50,6 +52,8 @@ A. Isaksen, M. Ismail, S. J. Brams, A. Nealen,
 *Catch-Up: A Game in Which the Lead Alternates,* Game & Puzzle Design 1(2), 38–49 (2015).
 
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Paper/CatchUpConjecture.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

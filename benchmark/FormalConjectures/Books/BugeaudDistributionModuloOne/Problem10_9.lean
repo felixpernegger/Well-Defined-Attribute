@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_9.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -32,6 +34,8 @@ See also FormalConjectures/Wikipedia/Mahler32.lean.
     "On the range of fractional parts $\{\xi(p/q)^n\}$."
     Acta Arithmetica 70.2 (1995): 125-147.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_9.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

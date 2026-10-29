@@ -3,17 +3,18 @@ Copyright (c) 2026 Project Numina. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Numina Team
 -/
+module
 
-import Mathlib
-import LiveLeanTriathlonSorry.Util.Attributes
-import Mathlib.Tactic.Attr.Register
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.MeasureTheory.Integral.Layercake
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.Pointwise
-import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.InnerRegular
-import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.IsEssBdd
-import WellDefinedBenchmark
+public import Mathlib
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import Mathlib.Tactic.Attr.Register
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.MeasureTheory.Integral.Layercake
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.Pointwise
+public import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.InnerRegular
+public import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.IsEssBdd
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/AndersonTheorem.lean` by
 -- `scripts/benchmark.py port`; see `benchmark/README.md`.
@@ -24,6 +25,8 @@ Mirrored from `LiveLeanTriathlonSorry/AndersonTheorem/All.lean` by `scripts/benc
 then maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the
 source and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
+
+@[expose] public section
 
 -- ported: the upstream file imports `LiveLeanTriathlonSorry.BrunnMinkowski.All`; its imports are inlined above.
 

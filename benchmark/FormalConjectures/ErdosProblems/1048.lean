@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/1048.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -29,6 +31,8 @@ import WellDefinedBenchmark
 - [Po61] Pommerenke, Ch., *On metric properties of complex polynomials*. Michigan Math. J.
   (1961), 97-115.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/1048.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
@@ -230,12 +234,12 @@ theorem erdos_1048.variants.diam_gt_two_sub_sq (r : ℝ) (hr₀ : (Real.sqrt 5 -
 -- by hand.
 set_option well_defined.autoDischarge false in
 attribute [well_defined by
-  · norm_num
-  · norm_num
-  · exact hmonic.ne_zero
-  · exact Complex.normSq_nonneg _
-  · have := Real.le_sqrt_of_sq_le (show (1 : ℝ) ^ 2 ≤ 5 by norm_num)
-    nlinarith
+  all_goals first
+    | exact hmonic.ne_zero
+    | exact Complex.normSq_nonneg _
+    | (norm_num; done)
+    | (have := Real.le_sqrt_of_sq_le (show (1 : ℝ) ^ 2 ≤ 5 by norm_num)
+       nlinarith)
   ] erdos_1048.variants.diam_gt_two_sub_sq
 
 end Erdos1048

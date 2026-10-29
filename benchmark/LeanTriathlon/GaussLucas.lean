@@ -3,13 +3,14 @@ Copyright (c) 2025 Project Numina. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Numina Team
 -/
+module
 
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.CStarAlgebra.Classes
-import Mathlib.RingTheory.SimpleRing.Principal
-import LiveLeanTriathlonSorry.Util.Attributes
-import LiveLeanTriathlonSorry.Mathlib.Data.Multiset.Fintype
-import WellDefinedBenchmark
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import LiveLeanTriathlonSorry.Mathlib.Data.Multiset.Fintype
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/GaussLucas.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -19,6 +20,8 @@ Mirrored from `LiveLeanTriathlonSorry/GaussLucas/All.lean` by `scripts/benchmark
 maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
 and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
+
+@[expose] public section
 
 section Main
 

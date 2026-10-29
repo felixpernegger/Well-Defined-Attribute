@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/PompeiuProblem.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -49,6 +51,8 @@ independent proofs of this negative conclusion are referenced below.
 - [CS26] Colbrook, M. J. and Stepaniants, G., *A computer-assisted counterexample to the planar
   Pompeiu and Schiffer conjectures*, [arXiv:2608.01579](https://arxiv.org/abs/2608.01579) (2026).
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Wikipedia/PompeiuProblem.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

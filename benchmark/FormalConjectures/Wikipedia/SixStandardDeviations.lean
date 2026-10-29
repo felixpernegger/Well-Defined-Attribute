@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/SixStandardDeviations.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -49,6 +51,8 @@ not just $n$ of them.
 - [S. Lovett and R. Meka, *Constructive discrepancy minimization by walking on the edges*,
   SIAM J. Comput. **44** (2015), 1573–1582](https://doi.org/10.1137/130929400)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Wikipedia/SixStandardDeviations.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

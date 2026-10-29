@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Paper/WeaklyFirstCountable.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -33,6 +35,8 @@ around those.
   Doklady Akademii Nauk. Vol. 229. No. 6. Russian Academy of Sciences, 1976.
   https://www.mathnet.ru/links/016f74007f9f96fa3aadae05cbd98457/dan40570.pdf (in Russian)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Paper/WeaklyFirstCountable.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

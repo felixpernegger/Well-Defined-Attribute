@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Paper/ConjugacyClassSizes.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -41,6 +43,8 @@ up to isomorphism, $S_3$ is the only nontrivial finite ah-group. The conjecture 
 for all solvable groups (independently by Zhang and by Knörr–Lempken–Thielcke), but the general
 non-solvable case remains open.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Paper/ConjugacyClassSizes.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

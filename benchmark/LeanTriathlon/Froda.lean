@@ -3,12 +3,13 @@ Copyright (c) 2025 Project Numina. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Numina Team
 -/
+module
 
-import Mathlib.Data.Rat.Encodable
-import Mathlib.Analysis.RCLike.Basic
-import LiveLeanTriathlonSorry.Mathlib.Classical
-import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+public import Mathlib.Data.Rat.Encodable
+public import Mathlib.Analysis.RCLike.Basic
+public import LiveLeanTriathlonSorry.Mathlib.Classical
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/Froda.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -18,6 +19,8 @@ Mirrored from `LiveLeanTriathlonSorry/Froda/All.lean` by `scripts/benchmark.py`,
 maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
 and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
+
+@[expose] public section
 
 section Main
 

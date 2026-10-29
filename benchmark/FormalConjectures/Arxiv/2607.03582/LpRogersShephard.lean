@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/2607.03582/LpRogersShephard.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -30,6 +32,8 @@ Corollary 29 bounds $|K \oplus_p -K|$ against $|K|$ for planar convex bodies wit
 symmetry containing the origin, and notes that parallelograms with a vertex at the origin
 attain it. Conjecture 5 asks whether they are the only bodies that do.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Arxiv/2607.03582/LpRogersShephard.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/math.0608009/PoissonConjecture.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -57,6 +59,8 @@ Indexing note: we index the $2n$ variables of $P_n(K)$ by `Fin n ⊕ Fin n`, wit
 so that the canonical bracket reads $\{X_i, X_{i+n}\} = 1$; see
 `MvPolynomial.poissonBracket`.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Arxiv/math.0608009/PoissonConjecture.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

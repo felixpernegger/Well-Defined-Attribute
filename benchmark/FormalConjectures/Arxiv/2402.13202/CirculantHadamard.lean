@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/2402.13202/CirculantHadamard.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -29,6 +31,8 @@ also attributed to Ryser, says that no circulant Hadamard matrix has order great
 * S. Steinerberger,
   [A note on approximate Hadamard matrices](https://arxiv.org/abs/2402.13202)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Arxiv/2402.13202/CirculantHadamard.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

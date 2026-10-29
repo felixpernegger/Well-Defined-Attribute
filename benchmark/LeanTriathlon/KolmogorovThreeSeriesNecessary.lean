@@ -3,22 +3,23 @@ Copyright (c) 2025 Kalle Kytölä. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kalle Kytölä and Numina team
 -/
+module
 
-import Mathlib.MeasureTheory.Order.Group.Lattice
-import Mathlib.Probability.Martingale.Convergence
-import Mathlib.Algebra.Order.Ring.Star
-import Mathlib.Data.Int.Star
-import Mathlib.Probability.Independence.Basic
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Data.Real.StarOrdered
-import Mathlib.Probability.BorelCantelli
-import LiveLeanTriathlonSorry.Mathlib.Analysis.Normed.Group.EventuallyEqSum
-import LiveLeanTriathlonSorry.Mathlib.Probability.Moments.VarianceALittleMore
-import LiveLeanTriathlonSorry.Util.Attributes
-import Mathlib.Tactic.Attr.Register
-import LiveLeanTriathlonSorry.Mathlib.Probability.Moments.Variance
-import LiveLeanTriathlonSorry.Mathlib.Probability.Martingale.Basic
-import WellDefinedBenchmark
+public import Mathlib.MeasureTheory.Order.Group.Lattice
+public import Mathlib.Probability.Martingale.Convergence
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Data.Int.Star
+public import Mathlib.Probability.Independence.Basic
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Data.Real.StarOrdered
+public import Mathlib.Probability.BorelCantelli
+public import LiveLeanTriathlonSorry.Mathlib.Analysis.Normed.Group.EventuallyEqSum
+public import LiveLeanTriathlonSorry.Mathlib.Probability.Moments.VarianceALittleMore
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import Mathlib.Tactic.Attr.Register
+public import LiveLeanTriathlonSorry.Mathlib.Probability.Moments.Variance
+public import LiveLeanTriathlonSorry.Mathlib.Probability.Martingale.Basic
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/KolmogorovThreeSeriesNecessary.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -28,6 +29,8 @@ Mirrored from `LiveLeanTriathlonSorry/KolmogorovThreeSeriesNecessary/All.lean` b
 maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
 and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
+
+@[expose] public section
 
 -- ported: the upstream file imports `LiveLeanTriathlonSorry.KolmogorovThreeSeriesSufficient.All`; its imports are inlined above.
 

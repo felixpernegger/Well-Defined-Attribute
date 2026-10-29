@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Other/BeaverMathOlympiad.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -40,6 +42,8 @@ Turing machine non-termination has been formally proved in Rocq, we indicate it 
 - [Antihydra web page](https://bbchallenge.org/antihydra)
 - [Antihydra wiki page](https://wiki.bbchallenge.org/wiki/Antihydra)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Other/BeaverMathOlympiad.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

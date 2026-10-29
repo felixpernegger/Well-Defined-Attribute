@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/CernyConjecture.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -48,6 +50,8 @@ We use Mathlib's `DFA α σ` (from `Mathlib.Computability.DFA`), together with t
 - Y. Shitov, *An improvement to a recent upper bound for synchronizing words of finite automata*,
   J. Autom. Lang. Comb. Vol. 24 (2019), 367--373.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Wikipedia/CernyConjecture.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

@@ -3,23 +3,24 @@ Copyright (c) 2026 Project Numina. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Numina Team
 -/
+module
 
-import Mathlib.LinearAlgebra.FreeModule.Determinant
-import Mathlib.Tactic.Attr.Register
-import Mathlib.Analysis.Matrix.LDL
-import Mathlib.Order.Interval.Finset.Fin
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import LiveLeanTriathlonSorry.Mathlib.Analysis.Normed.Operator.LinearIsometry
-import LiveLeanTriathlonSorry.Util.Attributes
-import LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.PosDef
-import LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.SingularValue
-import LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.GramMatrix
-import LiveLeanTriathlonSorry.Mathlib.LinearAlgebra.Matrix.Hermitian
-import LiveLeanTriathlonSorry.Mathlib.Order.Interval.Finset.Defs
-import LiveLeanTriathlonSorry.Mathlib.Algebra.BigOperators.Fin
-import LiveLeanTriathlonSorry.Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.PiL2
-import WellDefinedBenchmark
+public import Mathlib.LinearAlgebra.FreeModule.Determinant
+public import Mathlib.Tactic.Attr.Register
+public import Mathlib.Analysis.Matrix.LDL
+public import Mathlib.Order.Interval.Finset.Fin
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import LiveLeanTriathlonSorry.Mathlib.Analysis.Normed.Operator.LinearIsometry
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.PosDef
+public import LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.SingularValue
+public import LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.GramMatrix
+public import LiveLeanTriathlonSorry.Mathlib.LinearAlgebra.Matrix.Hermitian
+public import LiveLeanTriathlonSorry.Mathlib.Order.Interval.Finset.Defs
+public import LiveLeanTriathlonSorry.Mathlib.Algebra.BigOperators.Fin
+public import LiveLeanTriathlonSorry.Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.PiL2
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/BrascampLieb.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -29,6 +30,8 @@ Mirrored from `LiveLeanTriathlonSorry/BrascampLieb/All.lean` by `scripts/benchma
 maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
 and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
+
+@[expose] public section
 
 section Background
 

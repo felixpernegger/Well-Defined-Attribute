@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/DedekindNumber.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -48,6 +50,8 @@ In particular, the value of $M(10)$ is currently unknown.
 - [Oeis/A372](https://oeis.org/A000372)
 
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Wikipedia/DedekindNumber.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

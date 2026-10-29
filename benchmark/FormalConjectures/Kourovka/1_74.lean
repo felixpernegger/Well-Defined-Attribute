@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Kourovka/1_74.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -40,6 +42,8 @@ Tarski monsters exist by a theorem of Klyachko, Olshanskii and Osin.
   non-topologizable groups*, Topology Appl. 160 (2013), 2104–2120,
   [arXiv:1210.7895](https://arxiv.org/abs/1210.7895), Theorem 1.4.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Kourovka/1_74.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

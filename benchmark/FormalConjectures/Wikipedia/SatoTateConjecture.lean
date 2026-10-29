@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/SatoTateConjecture.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -64,6 +66,8 @@ $\overline{\mathbb{Q}}$.
   https://doi.org/10.2977/PRIMS/31
 - [Wikipedia](https://en.wikipedia.org/wiki/Sato%E2%80%93Tate_conjecture)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Wikipedia/SatoTateConjecture.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

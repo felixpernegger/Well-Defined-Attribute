@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/2104.00502/BarkerSequence.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -31,6 +33,8 @@ has length greater than $13$.
 * [Barker code](https://en.wikipedia.org/wiki/Barker_code)
 * [OEIS A091704](https://oeis.org/A091704)
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/Arxiv/2104.00502/BarkerSequence.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

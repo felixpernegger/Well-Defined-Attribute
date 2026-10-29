@@ -3,13 +3,15 @@ Copyright (c) 2025 Project Numina. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Numina Team
 -/
-import Mathlib.MeasureTheory.Integral.Layercake
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.Pointwise
-import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.InnerRegular
-import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.IsEssBdd
-import LiveLeanTriathlonSorry.Util.Attributes
-import WellDefinedBenchmark
+module
+
+public import Mathlib.MeasureTheory.Integral.Layercake
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.Pointwise
+public import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.InnerRegular
+public import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.IsEssBdd
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/LeanTriathlon/PrekopaLeindler.lean` by
 -- `scripts/benchmark.py port`; see `benchmark/README.md`.
@@ -20,6 +22,8 @@ Mirrored from `LiveLeanTriathlonSorry/PrekopaLeindler/All.lean` by `scripts/benc
 then maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the
 source and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
+
+@[expose] public section
 
 open ENNReal MeasureTheory Pointwise Real Set Filter MeasurableSet
 
@@ -60,6 +64,9 @@ attribute [well_defined by
   all_goals first
     | infer_instance
     | exact ‹0 ≤ f› _
+    | exact ‹0 ≤ g› _
+    | exact ‹0 ≤ h› _
     | exact integral_nonneg ‹0 ≤ f›
     | exact integral_nonneg ‹0 ≤ g›
+    | exact integral_nonneg ‹0 ≤ h›
   ] prekopa_leindler_dim1

@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
-import WellDefinedBenchmark
+module
+
+public import FormalConjecturesUtil
+public import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/246.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
@@ -36,6 +38,8 @@ import WellDefinedBenchmark
 - [Yu24] Yu, Wang-Xing, *On the representation of an exponential type sequence*.
   Publ. Math. Debrecen (2024), 253--261.
 -/
+
+@[expose] public section
 
 /-! Mirrored from `FormalConjectures/ErdosProblems/246.lean` (formal-conjectures) by
 `scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See

@@ -1,6 +1,9 @@
-import Mathlib
-import WellDefined
-import WellDefinedMathlib
+module
+
+public import Mathlib
+public import WellDefined
+public import WellDefinedMathlib
+public meta import Lean.Elab.Tactic.Basic
 
 /-! # Shared setup of the benchmarks of the new design
 
@@ -11,6 +14,8 @@ Obligations it leaves open are closed explicitly, in `@[well_defined … by …]
 `attribute [well_defined by …] X`, with these tactics or by hand. Conditions of definitions are
 explicit in the new design, so the tactics do not unfold predicates (old's `wd_unfold`).
 -/
+
+@[expose] public section
 
 /-- Numeric side conditions (`Real.log 2 ≠ 0`, `0 < √3`, …) and hypothesis-aware arithmetic
 (`∧`-hypotheses, `Finset` membership, casts). The miniF2F files keep their own copy. -/
@@ -135,7 +140,12 @@ macro "wd_eventually" : tactic => `(tactic| (
        and_intros <;> first
          | positivity | linarith | (norm_cast; omega) | (apply ne_of_gt; assumption)
          | (apply ne_of_gt; positivity) | (apply ne_of_gt; apply Real.rpow_pos_of_pos; assumption)
-         | grind)
+         | grind
+         -- Conjuncts under binders of the context (`∀ n ≤ x, 0 < ↑x`).
+         | (intros; first
+           | positivity | linarith | (norm_cast; omega) | (apply ne_of_gt; assumption)
+           | (apply ne_of_gt; positivity)
+           | (apply ne_of_gt; apply Real.rpow_pos_of_pos; assumption) | grind))
     | (show ∀ᶠ (_ : ℝ) in Filter.atTop, _
        filter_upwards [Filter.eventually_ge_atTop (16 : ℝ)] with n h16
        have h1 : (1 : ℝ) < n := by linarith
@@ -147,13 +157,16 @@ macro "wd_eventually" : tactic => `(tactic| (
        and_intros <;> first
          | positivity | linarith | (apply ne_of_gt; assumption)
          | (apply ne_of_gt; positivity) | (apply ne_of_gt; apply Real.rpow_pos_of_pos; assumption)
-         | grind)))
+         | grind
+         | (intros; first
+           | positivity | linarith | (apply ne_of_gt; assumption) | (apply ne_of_gt; positivity)
+           | (apply ne_of_gt; apply Real.rpow_pos_of_pos; assumption) | grind))))
 
 open Lean Meta Elab Tactic in
 /-- The goals left after opening the `∀ᶠ` goal `g` pointwise (`Filter.Eventually.of_forall`, also
 nested ones), splitting `∧` and introducing `∀`/`→` binders (syntactically, so `≠` and `¬` stay):
 variables keep their names, hypotheses are inaccessible. -/
-partial def wdOpenPointwise (g : MVarId) : MetaM (List MVarId) := g.withContext do
+meta partial def wdOpenPointwise (g : MVarId) : MetaM (List MVarId) := g.withContext do
   let t := (← instantiateMVars (← g.getType)).headBeta
   if t.isAppOfArity ``Filter.Eventually 3 then
     let n := match t.getArg! 1 with | .lam n .. => n | _ => `x
