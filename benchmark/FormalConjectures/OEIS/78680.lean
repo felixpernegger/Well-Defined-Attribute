@@ -18,9 +18,6 @@ import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/OEIS/78680.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
--- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.
-set_option well_defined.pruneContext false
-
 
 /-!
 # Smallest $m > 0$ such that $n \cdot 2^m + 1$ is prime

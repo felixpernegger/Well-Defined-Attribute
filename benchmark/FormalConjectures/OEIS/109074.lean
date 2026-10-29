@@ -18,9 +18,6 @@ import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/OEIS/109074.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
--- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.
-set_option well_defined.pruneContext false
-
 /-!
 # Numerator of $\binom{6n-2}{2n} / \left(2 \binom{4n-1}{2n}\right)$
 

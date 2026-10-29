@@ -18,9 +18,6 @@ import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/OEIS/372761.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
--- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.
-set_option well_defined.pruneContext false
-
 /-!
 # Unique realization of odd primes $p \notin \{3, 5\}$ by continued fraction values
 

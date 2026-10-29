@@ -18,9 +18,6 @@ import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/0911.2077/Conjecture6_3.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
--- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.
-set_option well_defined.pruneContext false
-
 
 /-!
 # Central Binomial Tail Bounds, Conjecture 6.3

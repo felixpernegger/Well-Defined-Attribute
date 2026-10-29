@@ -18,9 +18,6 @@ import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/OEIS/179537.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
--- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.
-set_option well_defined.pruneContext false
-
 
 /-!
 # Central binomial sum $a(n) = \sum_{k=0}^n \binom{n}{k}^2 \binom{n-k}{k}^2 (-16)^k$

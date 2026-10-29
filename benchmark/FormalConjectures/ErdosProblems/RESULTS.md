@@ -5,9 +5,9 @@ The 702 files of `Archive/benchmark/FormalConjectures/ErdosProblems/`, ported to
 definitions), and every local definition checked against its explicit conditions where it is
 declared. `status.tsv` is the last run, `triage.tsv` lists every unsolved obligation.
 
-**1175 of the 1898 checks are certified, 723 fail; 28 definitions fail their own check.** Old:
+**1179 of the 1898 checks are certified, 719 fail; 28 definitions fail their own check.** Old:
 1008 certified, 890 failing. As in old, every failing check is triaged except the asymptotic ones
-(532 here, 647 in old), and every old triage verdict of a still-failing check is unchanged (no
+(528 here, 647 in old), and every old triage verdict of a still-failing check is unchanged (no
 bucket changed, none lost). The statements old found false, weaker or stronger than intended, or
 missing a hypothesis (the table in the old `RESULTS.md`) keep their verdicts.
 
@@ -95,6 +95,16 @@ in all (old: 75).
 6. `attribute [well_defined by sorry]` closes only the first goal (`all_goals sorry`); inside
    `first | exact foo (by …) | …` an error of the nested `by` is reported although a later
    alternative exists.
+
+## Context pruning without the workaround (2026-10-29)
+
+Context pruning keeps instances since 2026-10-29, so `set_option well_defined.pruneContext false`
+was removed from every benchmark file. A full run then certified `erdos_1004`, its
+`variants.le_…`, `erdos_361.asymptotic` and an `erdos_859` variant (their eventual obligations
+are now discharged), but 34 files of all collections got worse: pruning also drops hypotheses that
+share no variable with an obligation but imply it through a `∀` (a definition's condition
+`x > 0 → ∀ m, … → well_defined% …` in 206), and hand proofs that `intro` names of the full
+context. Those 34 files keep the workaround, with that reason.
 
 ## Tagging `Filter.Tendsto` (2026-10-27)
 

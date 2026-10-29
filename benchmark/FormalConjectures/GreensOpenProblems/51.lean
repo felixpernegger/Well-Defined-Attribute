@@ -18,9 +18,6 @@ import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/GreensOpenProblems/51.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
--- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.
-set_option well_defined.pruneContext false
-
 -- ported: Mathlib v4.35.0-rc2 does not synthesize `Module (ZMod 2) (𝔽₂ n)` over the
 -- semiring of `ZMod 2` as a field (`DivisionRing`, `FiniteDimensional`) without this.
 set_option backward.isDefEq.respectTransparency false

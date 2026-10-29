@@ -18,9 +18,6 @@ import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/990.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
--- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.
-set_option well_defined.pruneContext false
-
 
 /-!
 # Erdős Problem 990
@@ -103,9 +100,9 @@ theorem erdos_990 : answer(False) ↔
         C * Real.sqrt ((f.support.card : ℝ) * Real.log (M f)) := by
   sorry
 
--- junk, benign: the root-argument predicate is checked for the roots of `f`, and `Complex.arg` is
--- junk at `z = 0` only, which is never a root since `f.coeff 0 ≠ 0`. The rest holds: `f ≠ 0`, and
--- `M f ≥ 1` (`|a₀| + |a_d| ≥ 2 √(|a₀| |a_d|)`, or `M f = 1` for constant `f`), so
+-- junk, benign: the root-argument predicate is checked for the roots of `f`, and `Complex.arg`
+-- is junk at `z = 0` only, which is never a root since `f.coeff 0 ≠ 0`. The rest holds: `f ≠ 0`,
+-- and `M f ≥ 1` (`|a₀| + |a_d| ≥ 2 √(|a₀| |a_d|)`, or `M f = 1` for constant `f`), so
 -- `log (M f) ≥ 0`.
 #well_defined_obligations erdos_990
 attribute [well_defined by

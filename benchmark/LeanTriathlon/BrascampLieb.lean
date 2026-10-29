@@ -223,8 +223,6 @@ theorem upperBound {J E : Type*} [Fintype J] [NormedAddCommGroup E] [InnerProduc
       ‖(D.loc.equivOfDetNeZero D.pos_loc.2).symm.toContinuousLinearMap‖₊^(β.toReal / 2) := by sorry
 
 #well_defined_obligations upperBound
--- tool: context pruning drops the `FiniteDimensional` instances, which the obligations need.
-set_option well_defined.pruneContext false in
 attribute [well_defined by
   -- Everything is finite-dimensional. (The `iSup` in `ℝ≥0∞` is total since the complete-lattice
   -- tags, so its nonemptiness and boundedness are no longer obligations.)

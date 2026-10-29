@@ -18,7 +18,8 @@ import WellDefinedBenchmark
 
 -- port: ported from `Archive/benchmark/FormalConjectures/Kourovka/1_74.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 
--- tool: context pruning drops instance binders (`[Fintype V]`, …) that obligations need.
+-- tool: context pruning drops hypotheses that the obligations or their proofs need (e.g. a
+-- condition implying an obligation through a `∀`, or names used by `intro`).
 set_option well_defined.pruneContext false
 
 

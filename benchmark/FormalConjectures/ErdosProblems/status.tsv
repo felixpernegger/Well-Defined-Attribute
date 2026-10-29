@@ -5,7 +5,7 @@ problem	status	wd_failures	sorries	first_other_error
 1000	fail	4	0	
 1002	fail	2	0	
 1003	fail	1	0	
-1004	fail	2	0	
+1004	pass	0	0	
 1005	fail	2	0	
 1007	pass	0	0	
 1008	pass	0	0	
@@ -310,7 +310,7 @@ problem	status	wd_failures	sorries	first_other_error
 358	sorry	0	5	
 359	pass	0	0	
 36	fail	11	0	
-361	fail	1	0	
+361	pass	0	0	
 363	pass	0	0	
 364	pass	0	0	
 366	pass	0	0	
@@ -606,7 +606,7 @@ problem	status	wd_failures	sorries	first_other_error
 853	fail	2	0	
 855	pass	0	0	
 857	fail	1	0	
-859	fail	2	0	
+859	fail	1	0	
 86	fail	1	0	
 862	fail	3	0	
 865	fail	2	0	
