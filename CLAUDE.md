@@ -84,6 +84,10 @@ Tags for Mathlib live in the sparse mirror `WellDefinedMathlib/`, maintained wit
   build `WellDefinedMathlib` or `FormalConjecturesForMathlib` with plain `lake build` when they
   are not up to date (Lake builds in parallel), use `mirror.py build`. A change to `WellDefined`
   invalidates the whole mirror (a rebuild of ~40 min).
+- **Do not rebuild the mirror to verify a change.** Verify edits to `WellDefined` or the mirror by
+  checking the affected files with `lake env lean -Dpp.unicode.fun=true FILE` (an out-of-date
+  build of the imports is fine). Rebuild (`mirror.py build`) only when the user asks, or before
+  something that needs an up-to-date build: benchmark runs, `lake test`, `mirror.py dump`/`check`.
 - `lake test` builds all of `WellDefinedTest`; at most once per task, in the background.
 - Benchmarks: `python3 scripts/benchmark.py run SUITE [-j 3] [NAME…]`, `buckets SUITE`,
   `triaged SUITE [--list]` (`benchmark/README.md`); `-j 3` is the most that fits.
