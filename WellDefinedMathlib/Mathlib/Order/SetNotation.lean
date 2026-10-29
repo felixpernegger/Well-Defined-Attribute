@@ -1,6 +1,6 @@
 import Mathlib.Order.SetNotation
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Logic.Function.Basic
+import WellDefinedMathlib.Mathlib.Data.Set.Operations
 
 /-!
 # Well-definedness tags for `Mathlib.Order.SetNotation`

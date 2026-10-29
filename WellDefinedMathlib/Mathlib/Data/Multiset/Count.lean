@@ -15,7 +15,11 @@ open WellDefined
 --| def Multiset.countP.{u_1} {α : Type u_1} (p : α → Prop) [DecidablePred p]
 --|    (s : Multiset α) : ℕ
 --|   `countP p s` counts the number of elements of `s` (with multiplicity) that satisfy `p`.
--- total
+-- `p` is only applied to the elements of `s`.
+-- trusted: delegation, the body lifts `List.countP p` to the quotient, which needs `p` on every
+-- list, not only on the elements of `s`
+declare_well_defined trusted {α : Type*} (p : α → Prop) [DecidablePred p] (s : Multiset α) :
+  Multiset.countP p s if ∀ x ∈ s, DefinedAt (p x)
 
 --| def Multiset.count.{u_1} {α : Type u_1} [DecidableEq α] (a : α) : Multiset α → ℕ
 --|   `count a s` is the multiplicity of `a` in `s`.

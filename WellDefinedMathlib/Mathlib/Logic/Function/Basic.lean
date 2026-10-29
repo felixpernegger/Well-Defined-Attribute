@@ -1,5 +1,6 @@
 import Mathlib.Logic.Function.Basic
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Data.Set.Defs
 import WellDefinedMathlib.Mathlib.Logic.Function.Defs
 
 /-!

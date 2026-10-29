@@ -1,5 +1,6 @@
 import Mathlib.Order.Types.Defs
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Data.Set.Operations
 import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 
 /-!

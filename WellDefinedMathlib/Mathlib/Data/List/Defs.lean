@@ -1,5 +1,6 @@
 import Mathlib.Data.List.Defs
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Data.Set.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Data.List.Defs`

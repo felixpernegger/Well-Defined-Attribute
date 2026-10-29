@@ -1,9 +1,6 @@
 import Mathlib.MeasureTheory.Integral.SetToL1.Function
 import WellDefinedMathlib.Core
-import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
-import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
-import WellDefinedMathlib.Mathlib.MeasureTheory.Function.LpSpace.Basic
-import WellDefinedMathlib.Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import WellDefinedMathlib.Mathlib.MeasureTheory.Function.L1Space.Integrable
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Integral.SetToL1.Function`

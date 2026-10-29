@@ -17,10 +17,14 @@ open WellDefined
 --|    [NormedSpace ℝ G] {x✝ : MeasurableSpace α} (μ : MeasureTheory.Measure α)
 --|    (f : α → G) : G
 --|   The Bochner integral
--- `0` for non-integrable functions and for incomplete codomains (`integral_undef`).
-declare_well_defined {α G : Type*} [MeasurableSpace α] [NormedAddCommGroup G]
+-- `0` for non-integrable functions and for incomplete codomains (`integral_undef`). Only depends
+-- on `f` almost everywhere.
+-- trusted: delegation, the body needs `DefinedAt (f x)` for all `x`, the tag gives it almost
+-- everywhere
+declare_well_defined trusted {α G : Type*} [MeasurableSpace α] [NormedAddCommGroup G]
     [NormedSpace ℝ G] (μ : MeasureTheory.Measure α) (f : α → G) :
-  MeasureTheory.integral μ f if [CompleteSpace G, MeasureTheory.Integrable f μ]
+  MeasureTheory.integral μ f if
+    [CompleteSpace G, ∀ᶠ x in MeasureTheory.ae μ, DefinedAt (f x), MeasureTheory.Integrable f μ]
 
 --| def MeasureTheory.SimpleFunc.toLargerSpace.{u_6, u_7} {β : Type u_6} {γ : Type u_7}
 --|    {m m0 : MeasurableSpace β} (hm : m ≤ m0) (f : MeasureTheory.SimpleFunc β γ) :

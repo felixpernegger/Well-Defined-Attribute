@@ -35,7 +35,7 @@ declare_well_defined {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (f :
     (c : ℂ)
     (R : ℝ) :
   circleIntegral f c R if [CompleteSpace E, CircleIntegrable f c R] by
-  · exact (hasDerivAt_circleMap c R θ).differentiableAt
+  · exact Filter.Eventually.of_forall fun θ => (hasDerivAt_circleMap c R θ).differentiableAt
   · refine IntervalIntegrable.continuousOn_smul h_wd_2 ?_
     have : deriv (circleMap c R) = fun θ => circleMap 0 R θ * Complex.I :=
       funext (deriv_circleMap c R)

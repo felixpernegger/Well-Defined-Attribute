@@ -29,6 +29,7 @@ declare_well_defined {Ω : Type*} {m₀ : MeasurableSpace Ω} (m : MeasurableSpa
   ProbabilityTheory.condVar m X μ if
     [∃ hm : m ≤ m₀, MeasureTheory.SigmaFinite (μ.trim hm), MeasureTheory.Integrable X μ,
       MeasureTheory.Integrable (fun ω => (X ω - MeasureTheory.condExp m μ X ω) ^ 2) μ] by
+  · exact Filter.Eventually.of_forall fun _ => ⟨h_wd_1, h_wd_2⟩
   · exact h_wd_3
 
 /-! ## Tags of operations not declared in this module -/

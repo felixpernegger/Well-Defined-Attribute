@@ -3,6 +3,7 @@ import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
 import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
 import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
+import WellDefinedMathlib.Mathlib.Data.Set.Operations
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Int.Cast.Lemmas`

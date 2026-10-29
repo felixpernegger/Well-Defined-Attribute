@@ -760,11 +760,17 @@ declare_well_defined {α : Type _} [BEq α] (a : α) (l : List α) : l.idxOf a i
 --|   * `[1, 2, 3, 4, 5].countP (· % 2 == 0) = 2`
 --|   * `[1, 2, 3, 4, 5].countP (· < 5) = 4`
 --|   * `[1, 2, 3, 4, 5].countP (· > 5) = 0`
--- total
+-- Tagged below `countP.go`, whose tag its check needs.
 
 --| def List.countP.go.{u} {α : Type u} (p : α → Bool) : List α → Nat → Nat
 --|   Auxiliary for `countP`: `countP.go p l acc = countP p l + acc`.
--- total
+-- `p` is only applied to the elements of `l`.
+declare_well_defined {α : Type _} (p : α → Bool) (l : List α) (acc : Nat) :
+  List.countP.go p l acc if ∀ x ∈ l, DefinedAt (p x)
+
+-- As `countP.go`.
+declare_well_defined {α : Type _} (p : α → Bool) (l : List α) :
+  l.countP p if ∀ x ∈ l, DefinedAt (p x)
 
 --| def List.count.{u} {α : Type u} [BEq α] (a : α) : List α → Nat
 --|   Counts the number of times an element occurs in a list.

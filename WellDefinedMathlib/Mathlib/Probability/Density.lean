@@ -2,6 +2,7 @@ import Mathlib.Probability.Density
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
 import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
+import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
 import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.MeasureCompProd
 import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.Prod

@@ -328,6 +328,8 @@ import WellDefinedMathlib.Mathlib.Data.PNat.Basic
 import WellDefinedMathlib.Mathlib.Data.PNat.Notation
 import WellDefinedMathlib.Mathlib.Data.Rat.Init
 import WellDefinedMathlib.Mathlib.Data.Set.Card
+import WellDefinedMathlib.Mathlib.Data.Set.Defs
+import WellDefinedMathlib.Mathlib.Data.Set.Operations
 import WellDefinedMathlib.Mathlib.Data.Sym.Sym2
 import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 import WellDefinedMathlib.Mathlib.Dynamics.Newton
@@ -392,6 +394,7 @@ import WellDefinedMathlib.Mathlib.MeasureTheory.Function.AEEqFun
 import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1
 import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalLExpectation
+import WellDefinedMathlib.Mathlib.MeasureTheory.Function.L1Space.Integrable
 import WellDefinedMathlib.Mathlib.MeasureTheory.Function.LpSeminorm.Defs
 import WellDefinedMathlib.Mathlib.MeasureTheory.Function.LpSpace.Basic
 import WellDefinedMathlib.Mathlib.MeasureTheory.Function.SimpleFunc
@@ -399,6 +402,7 @@ import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
 import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleAverage
 import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
 import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
+import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
 import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.SetToL1.Function

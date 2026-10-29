@@ -1,6 +1,7 @@
 import Mathlib.Data.Multiset.Defs
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.List.Defs
+import WellDefinedMathlib.Mathlib.Data.Set.Operations
 import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
 import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
 

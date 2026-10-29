@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Order.Group.Unbundled.Abs
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
+import WellDefinedMathlib.Mathlib.Data.Set.Operations
 import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 
 /-!

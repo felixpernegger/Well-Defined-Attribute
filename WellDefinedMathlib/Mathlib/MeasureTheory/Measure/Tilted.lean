@@ -4,6 +4,7 @@ import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
 import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
 import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
+import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
 import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 
 /-!

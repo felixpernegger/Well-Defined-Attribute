@@ -5,6 +5,7 @@ import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
 import WellDefinedMathlib.Mathlib.Data.List.Defs
 import WellDefinedMathlib.Mathlib.Data.Nat.Find
 import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+import WellDefinedMathlib.Mathlib.Data.Set.Operations
 import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 
 /-!

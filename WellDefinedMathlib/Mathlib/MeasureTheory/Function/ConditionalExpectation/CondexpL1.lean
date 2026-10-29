@@ -6,6 +6,7 @@ import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.ContinuousFunctional
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
 import WellDefinedMathlib.Mathlib.LinearAlgebra.Trace
 import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
+import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1`

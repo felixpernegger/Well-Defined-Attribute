@@ -1,6 +1,7 @@
 import Mathlib.Data.Nat.Choose.Basic
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Data.Nat.Factorial.Basic
+import WellDefinedMathlib.Mathlib.Data.Set.Operations
 import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
 
 /-!

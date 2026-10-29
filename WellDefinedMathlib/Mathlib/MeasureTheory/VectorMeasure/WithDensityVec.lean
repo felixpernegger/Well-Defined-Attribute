@@ -3,6 +3,7 @@ import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
 import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
+import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
 import WellDefinedMathlib.Mathlib.MeasureTheory.VectorMeasure.Integral
 
 /-!

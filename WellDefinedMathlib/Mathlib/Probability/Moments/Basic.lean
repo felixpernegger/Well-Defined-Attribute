@@ -30,8 +30,10 @@ declare_well_defined {Ω : Type*} [MeasurableSpace Ω] (X : Ω → ℝ) (p : ℕ
     (μ : MeasureTheory.Measure Ω) :
   ProbabilityTheory.centralMoment X p μ if [MeasureTheory.Integrable X μ,
     MeasureTheory.Integrable (fun ω => (X ω - MeasureTheory.integral μ X) ^ p) μ] by
-  · infer_instance
-  · exact h_wd_2
+  all_goals first
+    | infer_instance
+    | exact Filter.Eventually.of_forall fun _ => ⟨inferInstance, h_wd_1⟩
+    | exact h_wd_2
 
 --| def ProbabilityTheory.mgf.{u_1} {Ω : Type u_1} {m : MeasurableSpace Ω} (X : Ω → ℝ)
 --|    (μ : MeasureTheory.Measure Ω) (t : ℝ) : ℝ

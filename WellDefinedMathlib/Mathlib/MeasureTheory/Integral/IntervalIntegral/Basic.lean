@@ -2,6 +2,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import WellDefinedMathlib.Core
 import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
 import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
+import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
 import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 /-!
@@ -21,7 +22,13 @@ open WellDefined
 --|   interval `a..b` if it is integrable on both intervals `(a, b]` and `(b, a]`. One of these
 --|   intervals is always empty, so this property is equivalent to `f` being integrable on `(min a
 --|   b, max a b]`.
--- total
+-- Only depends on `f` almost everywhere on `Ι a b`.
+declare_well_defined {ε : Type*} [TopologicalSpace ε] [ENormedAddMonoid ε] (f : ℝ → ε)
+    (μ : MeasureTheory.Measure ℝ) (a b : ℝ) :
+  IntervalIntegrable f μ a b if
+    ∀ᶠ x in MeasureTheory.ae (μ.restrict (Set.uIoc a b)), DefinedAt (f x) by
+  · exact MeasureTheory.ae_restrict_of_ae_restrict_of_subset Set.Ioc_subset_uIoc h_wd
+  · exact MeasureTheory.ae_restrict_of_ae_restrict_of_subset Set.Ioc_subset_uIoc' h_wd
 
 --| def intervalIntegral.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E]
 --|    (f : ℝ → E) (a b : ℝ) (μ : MeasureTheory.Measure ℝ) : E
@@ -32,8 +39,12 @@ open WellDefined
 declare_well_defined {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : ℝ → E)
     (a b : ℝ)
     (μ : MeasureTheory.Measure ℝ) :
-  intervalIntegral f a b μ if [CompleteSpace E, IntervalIntegrable f μ a b] by
-  · exact h_wd_2.1
-  · exact h_wd_2.2
+  intervalIntegral f a b μ if
+    [CompleteSpace E, ∀ᶠ x in MeasureTheory.ae (μ.restrict (Set.uIoc a b)), DefinedAt (f x),
+     IntervalIntegrable f μ a b] by
+  · exact MeasureTheory.ae_restrict_of_ae_restrict_of_subset Set.Ioc_subset_uIoc h_wd_2
+  · exact h_wd_3.1
+  · exact MeasureTheory.ae_restrict_of_ae_restrict_of_subset Set.Ioc_subset_uIoc' h_wd_2
+  · exact h_wd_3.2
 
 /-! ## Tags of operations not declared in this module -/

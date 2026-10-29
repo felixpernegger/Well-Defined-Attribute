@@ -23,15 +23,17 @@ open WellDefined
 --|   See `Complex.GammaIntegral_convergent` for a proof of the convergence of the integral for `0 <
 --|   re s`.
 -- Euler's integral converges only for `0 < s.re` (`GammaIntegral_convergent`).
--- trusted: false obligation, `x ^ (s - 1)` at `x = 0` needs `s = 1` or `0 < (s - 1).re`; the
--- integral is over `x > 0`, which the check does not use as a guard
-declare_well_defined trusted (s : ℂ) : Complex.GammaIntegral s if 0 < s.re
+declare_well_defined (s : ℂ) : Complex.GammaIntegral s if 0 < s.re by
+  · infer_instance
+  · filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with x hx h0
+    exact absurd (by exact_mod_cast h0) (ne_of_gt hx)
+  · exact Complex.GammaIntegral_convergent h_wd
 
 --| def Complex.partialGamma (s : ℂ) (X : ℝ) : ℂ
 --|   The indefinite version of the `Γ` function, `Γ(s, X) = ∫ x ∈ 0..X, exp(-x) x ^ (s - 1)`.
 -- The integrand is not integrable at `0` for `s.re ≤ 0` (Bochner junk).
--- trusted: false obligation, `x ^ (s - 1)` at `x = 0` needs `s = 1` or `0 < (s - 1).re`; `x = 0`
--- is a null set of the integral
+-- trusted: hard, the integrand is interval integrable on `0..X`, but Mathlib proves it only for
+-- `0 ≤ X` (privately)
 declare_well_defined trusted (s : ℂ) (X : ℝ) : Complex.partialGamma s X if 0 < s.re
 
 --| def Complex.Gamma (s : ℂ) : ℂ

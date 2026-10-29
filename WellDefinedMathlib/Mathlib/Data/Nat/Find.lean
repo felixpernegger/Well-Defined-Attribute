@@ -1,5 +1,6 @@
 import Mathlib.Data.Nat.Find
 import WellDefinedMathlib.Core
+import WellDefinedMathlib.Mathlib.Data.Set.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Find`
