@@ -43,10 +43,12 @@ maintained here now, with `scripts/mirror.py` (Lean side: `WellDefined.Mirror`, 
 - Prefer tagging the function over the notation (`Nat.sub a b`, not `a - b`): `a - b` resolves by
   unfolding the instance. `xs[i]!` has one generic `GetElem?` tag.
 - Mirror tags are checked like any `declare_well_defined` (binder types, conditions, the value of
-  the head definition or unfolded instance). The 254 tags whose check failed when the check was
-  introduced (2026-10-28) are `declare_well_defined trusted` (mostly obligations `grind` does not
-  close, some delegations such as `∀ᶠ x in l, DefinedAt (p x)` that no body shows); a new tag is
-  checked, and is only marked `trusted` with a reason. Replacing `trusted` by `by tac` is welcome.
+  the head definition or unfolded instance). Of the 254 tags whose check failed when the check was
+  introduced (2026-10-28), 89 are still `declare_well_defined trusted`, each below a line
+  `-- trusted: <reason>`: *false obligation* (the conditions are deliberately or wrongly weaker
+  than what the body needs, or the check sees overlapping `match` arms), *delegation* (e.g.
+  `∀ᶠ x in l, DefinedAt (p x)`, which no body shows) or *hard* (true, but real math); the rest
+  are proved with `by`. A new tag is checked, and is only marked `trusted` with such a reason.
 - Questionable tags get a comment starting `-- Questionable:` and an entry in
   `Questionable/<Core|Mathlib|FormalConjecturesForMathlib>.md` (format in its `README.md`);
   stated conventions of core (`a % 0 = a`, `Nat.pred 0 = 0`, `[].tail = []`) are tagged as such.
