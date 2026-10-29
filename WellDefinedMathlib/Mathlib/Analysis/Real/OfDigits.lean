@@ -30,7 +30,7 @@ open WellDefined
 -- The docstring restricts to `x ∈ [0, 1)`; outside, the digits of the fractional part
 -- of `x` (up to clamping of `⌊⌋₊`) are junk (`ofDigits_digits` needs `x ∈ Set.Ico 0 1`).
 -- trusted: false obligation, `Fin.ofNat` wraps `⌊x * b ^ (i + 1)⌋₊` mod `b` (needs `< b`, false for
--- `i ≥ 1`)
+-- `i ≥ 1`); the remainder mod `b` is exactly the digit, so the wrap is intended
 declare_well_defined trusted (x : ℝ) (b : ℕ) [NeZero b] (i : ℕ) : Real.digits x b i if
     [0 ≤ x, x < 1]
 

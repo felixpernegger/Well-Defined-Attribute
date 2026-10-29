@@ -23,7 +23,8 @@ open WellDefined
 -- `μ[X] = 0` for non-integrable `X`. For finite `μ` and a.e. strongly measurable `X` that case has
 -- the honest value `∞` (`evariance_eq_top`); otherwise (`L² \ L¹` under an infinite measure, or
 -- non-measurable `X`) the value is meaningless.
--- trusted: false obligation, the body integrates `X` (needs `Integrable X μ`)
+-- trusted: false obligation, the body integrates `X` (needs `Integrable X μ`); deliberately not a
+-- condition, see the comment above
 declare_well_defined trusted {Ω : Type*} [MeasurableSpace Ω] (X : Ω → ℝ)
     (μ : MeasureTheory.Measure Ω) :
   ProbabilityTheory.evariance X μ if

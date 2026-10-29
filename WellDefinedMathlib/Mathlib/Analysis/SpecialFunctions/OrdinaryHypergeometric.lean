@@ -53,11 +53,12 @@ declare_well_defined {𝕂 : Type*} (𝔸 : Type*) [Field 𝕂] [Ring 𝔸] [Alg
 -- "Inside the radius of convergence" is read as summability of the series (it is summed with
 -- `tsum`, in a general topological algebra); the pole condition excludes every `c ∈ -ℕ`, even
 -- when `a` or `b` terminates the series earlier.
--- trusted: false obligation, `CharZero 𝕂` (for the coefficients) is not among the conditions
-declare_well_defined trusted {𝕂 𝔸 : Type*} [Field 𝕂] [Ring 𝔸] [Algebra 𝕂 𝔸] [TopologicalSpace 𝔸]
+-- `CharZero 𝕂`, as for the coefficients: the series divides by `n!`.
+declare_well_defined {𝕂 𝔸 : Type*} [Field 𝕂] [Ring 𝔸] [Algebra 𝕂 𝔸] [TopologicalSpace 𝔸]
     [IsTopologicalRing 𝔸] (a b c : 𝕂) (x : 𝔸) :
     ordinaryHypergeometric a b c x if
-      [∀ n : ℕ, c ≠ -(n : 𝕂),
-       Summable fun n : ℕ => ordinaryHypergeometricSeries 𝔸 a b c n (fun _ => x)]
+      [CharZero 𝕂, ∀ n : ℕ, c ≠ -(n : 𝕂),
+       Summable fun n : ℕ => ordinaryHypergeometricSeries 𝔸 a b c n (fun _ => x)] by
+  · exact Filter.Eventually.of_forall fun _ => ⟨h_wd_1, h_wd_2⟩
 
 /-! ## Tags of operations not declared in this module -/

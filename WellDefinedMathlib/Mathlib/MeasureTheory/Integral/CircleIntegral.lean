@@ -52,10 +52,12 @@ declare_well_defined {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (f :
 --|   to the Cauchy integral for `f`.
 -- Its coefficients are circle integrals of `(z - c)⁻¹ ^ (n + 1) • f z`, junk `0` as for
 -- `circleIntegral` (for `R ≠ 0` they are circle integrable iff `f` is).
--- trusted: false obligation, the body needs `z - c ≠ 0` for every `z` (no `R ≠ 0`)
+-- Questionable: `R ≠ 0`: for `R = 0` the series is `0` whatever `f` is (the integrand's junk
+-- `0⁻¹` is integrated over a point), not a power series of `f`; Mathlib's results need `0 < R`.
+-- trusted: false obligation, the body needs `z - c ≠ 0` for every `z`, not only on the circle
 declare_well_defined trusted {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℂ → E)
     (c : ℂ)
     (R : ℝ) :
-  cauchyPowerSeries f c R if [CompleteSpace E, CircleIntegrable f c R]
+  cauchyPowerSeries f c R if [R ≠ 0, CompleteSpace E, CircleIntegrable f c R]
 
 /-! ## Tags of operations not declared in this module -/

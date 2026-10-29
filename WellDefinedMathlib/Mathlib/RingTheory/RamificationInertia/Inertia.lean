@@ -32,8 +32,8 @@ open WellDefined
 --|   When `q` is not prime, we use a junk value of `0`.
 --|
 --|   This will eventually replace the existing definition of `Ideal.inertiaDeg'`.
--- Only the documented junk is excluded; the inherited `finrank` junk (infinite residue field
--- extension) is not, since the needed `Algebra` instance is only a local `letI`.
+-- Questionable: only the documented junk is excluded; the inherited `finrank` junk (infinite
+-- residue field extension) is not, since the needed `Algebra` instance is only a local `letI`.
 -- trusted: false obligation, `Module.rank … < ℵ₀` (finite residue extension) is not implied by
 -- `q.IsPrime`
 declare_well_defined trusted {S : Type*} [CommRing S] (q : Ideal S) (R : Type*) [CommRing R]

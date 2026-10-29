@@ -751,10 +751,9 @@ declare_well_defined {α : Type _} (p : α → Bool) (as : Array α) : as.findId
 --|   * `#["carrot", "potato", "broccoli"].idxOf "tomato" = 3`
 --|   * `#["carrot", "potato", "broccoli"].idxOf "anything else" = 3`
 -- `as.size` if `a` does not occur.
--- trusted: false obligation, `contains` tests `a == x` but `idxOf` tests `x == a`; equal only for a
--- symmetric `BEq`
-declare_well_defined trusted {α : Type _} [BEq α] (a : α) (as : Array α) : as.idxOf a if
-    as.contains a
+-- The body tests `x == a`, `contains` tests `a == x`: they agree only for a symmetric `BEq`.
+declare_well_defined {α : Type _} [BEq α] (a : α) (as : Array α) : as.idxOf a if
+    as.any (· == a)
 
 --| def Array.idxOf?.{u} {α : Type u} [BEq α] (xs : Array α) (v : α) : Option Nat
 --|   Returns the index of the first element equal to `a`, or `none` if no element is equal to `a`.

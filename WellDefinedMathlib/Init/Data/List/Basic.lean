@@ -703,10 +703,9 @@ declare_well_defined {α : Type _} (p : α → Bool) (l : List α) : l.findIdx p
 --|   * `["carrot", "potato", "broccoli"].idxOf "tomato" = 3`
 --|   * `["carrot", "potato", "broccoli"].idxOf "anything else" = 3`
 -- `l.length` if `a` does not occur.
--- trusted: false obligation, `contains` tests `a == x` but the body `idxOf` tests `x == a`; equal
--- only for a symmetric `BEq`
-declare_well_defined trusted {α : Type _} [BEq α] (a : α) (l : List α) : l.idxOf a if
-    l.contains a
+-- The body tests `x == a`, `contains` tests `a == x`: they agree only for a symmetric `BEq`.
+declare_well_defined {α : Type _} [BEq α] (a : α) (l : List α) : l.idxOf a if
+    l.any (· == a)
 
 --| def List.findIdx?.{u} {α : Type u} (p : α → Bool) (l : List α) : Option Nat
 --|   Returns the index of the first element for which `p` returns `true`, or `none` if there is no

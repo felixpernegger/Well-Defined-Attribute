@@ -2,6 +2,10 @@
 
 See `README.md` for the rule and the entry format.
 
+- `SimpleGraph.largestInducedTreeSize` ([mirror](../WellDefinedMathlib/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/LargestInducedTree.lean)):
+  tagged `Finite α, Nonempty α`. Without vertices there is no induced tree (a tree is nonempty),
+  so `0` is the `sSup ∅` junk, not the size of a largest tree. Drop `Nonempty α` to read `0` as
+  the size of the largest induced tree of the empty graph.
 - `SimpleGraph.averageEccentricity` ([mirror](../WellDefinedMathlib/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Eccentricity.lean)):
   tagged `G.Connected`. The docstring documents `0` for the graph without vertices, where there is
   no average; disconnected graphs (`toNat ⊤ = 0`) are undocumented junk. Weaken the tag to

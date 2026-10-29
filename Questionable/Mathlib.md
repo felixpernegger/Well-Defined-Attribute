@@ -407,6 +407,15 @@ of the mirror when this folder was created.
 - `Real.circleAverage` ([mirror](../WellDefinedMathlib/Mathlib/MeasureTheory/Integral/CircleAverage.lean)):
   keeps `CompleteSpace E`. The definition does not need it, but the docstring names it as the
   junk case.
+- `Height.mulHeight`, `Height.logHeight` ([mirror](../WellDefinedMathlib/Mathlib/NumberTheory/Height/Basic.lean)):
+  add `Finite ι`. The docstring speaks of tuples, and Mathlib's lemmas assume `[Finite ι]`; for
+  infinite `ι` the sups `⨆ i, v (x i)` can be unbounded (junk `0`). Bounded families, e.g.
+  finitely supported ones (`Finsupp.logHeight` uses `mulHeight ⇑x` over all of `α`), are honest
+  without it; drop it to accept them.
+- `cauchyPowerSeries` ([mirror](../WellDefinedMathlib/Mathlib/MeasureTheory/Integral/CircleIntegral.lean)):
+  adds `R ≠ 0`. For `R = 0` the series is `0` whatever `f` is (the integrand's junk `0⁻¹` is
+  integrated over a point), not a power series of `f`; Mathlib's results need `0 < R`. Unlike
+  `circleIntegral`, whose value `0` over a point is honest. Drop it to accept the zero series.
 
 ## Missing hypotheses (weaker than the true domain)
 
@@ -425,6 +434,13 @@ of the mirror when this folder was created.
   `f` is only needed cofinitely (`∀ᶠ x in cofinite, DefinedAt f x`). Finitely many terms do not
   change summability in topological groups (`Summable.congr_cofinite`), but they can in a
   general topological monoid. The alternative is the old behaviour: `f` everywhere.
+- `Ideal.inertiaDeg` ([mirror](../WellDefinedMathlib/Mathlib/RingTheory/RamificationInertia/Inertia.lean)):
+  only `q.IsPrime`, the documented junk. The `finrank` junk `0` of an infinite residue field
+  extension is not excluded: the `Algebra` instance between the residue fields is a local `letI`
+  of the definition, so the condition is awkward to state.
+- `Ideal.ramificationIdx` ([mirror](../WellDefinedMathlib/Mathlib/RingTheory/RamificationInertia/Ramification.lean)):
+  only `q.IsPrime`, the documented junk. The `ENat.toNat` junk `0` of an infinite length is not
+  excluded: the length is of a localization at `q` that needs `q.IsPrime` as an instance.
 
 ## Guessed or quantified conditions
 

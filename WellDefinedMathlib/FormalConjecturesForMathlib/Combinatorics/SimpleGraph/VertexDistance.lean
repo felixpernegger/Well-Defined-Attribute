@@ -96,7 +96,8 @@ declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) (S : Set α)
 --|   from arbitrary vertices *to* the set.
 -- The documented `0` for empty or singleton `S` is honest (`⊥` of no values, resp. `dist u u`).
 -- The `G.dist` junk `0` for unreachable pairs hides the honest `⊤` (exact condition).
--- trusted: false obligation, needs `G.Reachable p.1 p.2` for all pairs `p`, not only in `S`
+-- trusted: false obligation, needs `G.Reachable p.1 p.2` for all pairs `p`: the guard of the
+-- `Finset.sup` over `members ×ˢ members` (pairs in `S`) is not used (the tag is exact)
 declare_well_defined trusted {α : Type*} [Fintype α] (G : SimpleGraph α) (S : Set α) :
   G.distMaxSet S if ∀ u ∈ S, ∀ v ∈ S, G.Reachable u v
 

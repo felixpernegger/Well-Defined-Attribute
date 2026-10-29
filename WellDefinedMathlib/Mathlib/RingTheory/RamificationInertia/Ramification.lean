@@ -26,7 +26,8 @@ open WellDefined
 --|   When `q` is not prime, we use a junk value of `0`.
 --|
 --|   This will eventually replace the existing definition of `Ideal.ramificationIdx'`.
--- Only the documented junk is excluded; the `ENat.toNat` junk for infinite length is not.
+-- Questionable: only the documented junk is excluded; the `ENat.toNat` junk for infinite length
+-- is not (the length is of a localization built inside the definition).
 -- trusted: false obligation, `length ≠ ⊤` (the `ENat.toNat` junk) is not implied by `q.IsPrime`
 declare_well_defined trusted {S : Type*} [CommRing S] (q : Ideal S) (R : Type*) [CommRing R]
     [Algebra R S] :
