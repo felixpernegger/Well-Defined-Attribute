@@ -96,8 +96,8 @@ declare_well_defined trusted {V : Type*} (G : SimpleGraph V) (k : ℕ) :
 -- `sSup` in `ℕ` (bounded by the number of edges of `K_n`): the set of admissible colour counts
 -- is empty, giving the junk `0`, exactly when `H` has at most one edge and fits into `K_n`
 -- (then every copy of `H` is rainbow).
--- trusted: hard, the obligations lose the `Fintype α` instance (`H.edgeSet.Finite`) and need a
--- rainbow-free edge colouring to exist and be bounded
+-- trusted: hard, needs a rainbow-free edge colouring to exist and the numbers of colours of such
+-- colourings to be bounded
 declare_well_defined trusted {α : Type*} [Fintype α] (H : SimpleGraph α) (n : ℕ) :
   H.antiRamseyNum n if 1 < H.edgeSet.ncard ∨ n < Fintype.card α
 

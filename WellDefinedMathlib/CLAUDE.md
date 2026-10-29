@@ -44,7 +44,7 @@ maintained here now, with `scripts/mirror.py` (Lean side: `WellDefined.Mirror`, 
   unfolding the instance. `xs[i]!` has one generic `GetElem?` tag.
 - Mirror tags are checked like any `declare_well_defined` (binder types, conditions, the value of
   the head definition or unfolded instance). Of the 254 tags whose check failed when the check was
-  introduced (2026-10-28), 89 are still `declare_well_defined trusted`, each below a line
+  introduced (2026-10-28), 88 are still `declare_well_defined trusted`, each below a line
   `-- trusted: <reason>`: *false obligation* (the conditions are deliberately or wrongly weaker
   than what the body needs, or the check sees overlapping `match` arms), *delegation* (e.g.
   `∀ᶠ x in l, DefinedAt (p x)`, which no body shows) or *hard* (true, but real math); the rest

@@ -24,12 +24,13 @@ open WellDefined
 --|
 --|   This definition was inspired from https://github.com/b-mehta/unit-fractions
 -- `0 / 0 = 0` if no element of `A` lies below `b` (no proportion to take).
--- trusted: hard, the obligations (finiteness of the sets below `b`) lost the `LocallyFiniteOrderBot
--- β`
--- instance from their context, so they are not provable as stated
-declare_well_defined trusted {β : Type*} [Preorder β] [LocallyFiniteOrderBot β] (S A : Set β)
+declare_well_defined {β : Type*} [Preorder β] [LocallyFiniteOrderBot β] (S A : Set β)
     (b : β) :
-  S.partialDensity A b if (A ∩ Set.Iio b).Nonempty
+  S.partialDensity A b if (A ∩ Set.Iio b).Nonempty by
+  · exact (Set.finite_Iio b).subset fun _ hx => hx.2
+  · exact (Set.finite_Iio b).subset fun _ hx => hx.2
+  · exact Nat.cast_ne_zero.2
+      ((Set.ncard_pos ((Set.finite_Iio b).subset fun _ hx => hx.2)).2 h_wd).ne'
 
 --| def Set.upperDensity.{u_1} {β : Type u_1} [Preorder β] [LocallyFiniteOrderBot β]
 --|    (S : Set β) (A : Set β := Set.univ) : ℝ
