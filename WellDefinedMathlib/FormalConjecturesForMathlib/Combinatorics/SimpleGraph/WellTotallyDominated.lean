@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Finite
 

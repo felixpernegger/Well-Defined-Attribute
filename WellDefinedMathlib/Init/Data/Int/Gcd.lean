@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Int.Gcd
-import all Init.Data.Int.Gcd
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Nat.Lcm
 

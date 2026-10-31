@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
-import all Mathlib.MeasureTheory.Measure.Haar.OfBasis
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Prod

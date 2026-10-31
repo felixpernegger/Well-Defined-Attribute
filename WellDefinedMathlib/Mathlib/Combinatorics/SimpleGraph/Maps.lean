@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Maps
-import all Mathlib.Combinatorics.SimpleGraph.Maps
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Basic
 public import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold

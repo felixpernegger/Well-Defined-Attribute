@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Order.Filter.Defs
-import all Mathlib.Order.Filter.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
 public import WellDefinedMathlib.Mathlib.Logic.Function.Iterate

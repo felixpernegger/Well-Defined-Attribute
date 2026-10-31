@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.GroupTheory.Exponent
-import all Mathlib.GroupTheory.Exponent
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
 public import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement

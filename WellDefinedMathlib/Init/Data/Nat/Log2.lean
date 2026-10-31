@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Nat.Log2
-import all Init.Data.Nat.Log2
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Array.GetLit
 

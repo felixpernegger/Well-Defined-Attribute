@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.HahnSeries.Summable
-import all Mathlib.RingTheory.HahnSeries.Summable
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 

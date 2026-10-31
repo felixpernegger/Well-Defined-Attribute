@@ -1,7 +1,6 @@
 module
 
 public import LiveLeanTriathlonSorry.Mathlib.Data.Nat.Lcm
-import all LiveLeanTriathlonSorry.Mathlib.Data.Nat.Lcm
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Expect
@@ -9,6 +8,7 @@ public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 public import WellDefinedMathlib.Mathlib.Data.EReal.Operations
 public import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
+public import WellDefinedMathlib.Mathlib.Data.Int.ConditionallyCompleteOrder
 public import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
 public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs

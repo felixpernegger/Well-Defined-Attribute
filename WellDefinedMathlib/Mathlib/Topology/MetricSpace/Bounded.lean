@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Topology.MetricSpace.Bounded
-import all Mathlib.Topology.MetricSpace.Bounded
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
 public import WellDefinedMathlib.Mathlib.Topology.EMetricSpace.Diam

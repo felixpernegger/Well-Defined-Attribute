@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.Additive.Basis
-import all FormalConjecturesForMathlib.Combinatorics.Additive.Basis
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic

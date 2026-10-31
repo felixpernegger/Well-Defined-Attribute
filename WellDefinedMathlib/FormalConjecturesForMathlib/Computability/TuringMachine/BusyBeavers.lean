@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers
-import all FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 

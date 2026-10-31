@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset
-import all FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
 

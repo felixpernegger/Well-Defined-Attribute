@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Topology.EMetricSpace.Diam
-import all Mathlib.Topology.EMetricSpace.Diam
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Basic.ENNReal.Basic

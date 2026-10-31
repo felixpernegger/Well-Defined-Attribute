@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.CycleGraph

@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.NumberTheory.NormalNumber
-import all FormalConjecturesForMathlib.NumberTheory.NormalNumber
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Basic.ENNReal.Basic
 public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation

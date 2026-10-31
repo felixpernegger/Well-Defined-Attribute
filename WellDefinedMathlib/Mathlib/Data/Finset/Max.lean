@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Finset.Max
-import all Mathlib.Data.Finset.Max
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
 

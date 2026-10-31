@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.PowerSeries.Basic
-import all Mathlib.RingTheory.PowerSeries.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Scalar
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename

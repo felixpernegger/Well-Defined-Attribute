@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.List.Basic
-import all Init.Data.List.Basic
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Nat.Basic
 

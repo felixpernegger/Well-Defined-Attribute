@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import all Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge

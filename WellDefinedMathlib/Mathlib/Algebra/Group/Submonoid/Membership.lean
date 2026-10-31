@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Group.Submonoid.Membership
-import all Mathlib.Algebra.Group.Submonoid.Membership
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Multiset.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Prod

@@ -299,6 +299,7 @@ public import WellDefinedMathlib.Mathlib.Data.Fintype.Defs
 public import WellDefinedMathlib.Mathlib.Data.Fintype.Sets
 public import WellDefinedMathlib.Mathlib.Data.Holor
 public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+public import WellDefinedMathlib.Mathlib.Data.Int.ConditionallyCompleteOrder
 public import WellDefinedMathlib.Mathlib.Data.Int.Log
 public import WellDefinedMathlib.Mathlib.Data.List.Defs
 public import WellDefinedMathlib.Mathlib.Data.List.Intervals

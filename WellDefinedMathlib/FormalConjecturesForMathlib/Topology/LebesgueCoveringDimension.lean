@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension
-import all FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Set.Card
 

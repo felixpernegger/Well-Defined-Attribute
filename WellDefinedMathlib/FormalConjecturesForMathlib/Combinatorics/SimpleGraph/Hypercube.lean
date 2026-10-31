@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Hypercube
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Hypercube
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Basic
 

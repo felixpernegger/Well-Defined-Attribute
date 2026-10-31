@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Vector.FinRange
-import all Init.Data.Vector.FinRange
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Vector.OfFn
 

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Analytic.Order
-import all Mathlib.Analysis.Analytic.Order
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 

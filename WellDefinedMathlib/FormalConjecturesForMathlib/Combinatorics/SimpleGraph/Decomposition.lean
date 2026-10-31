@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
 

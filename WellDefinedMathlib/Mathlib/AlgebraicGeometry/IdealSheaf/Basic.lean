@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
-import all Mathlib.AlgebraicGeometry.IdealSheaf.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.Scheme
 public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Height

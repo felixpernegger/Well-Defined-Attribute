@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital
-import all Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
 

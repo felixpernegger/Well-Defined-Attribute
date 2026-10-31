@@ -1,7 +1,6 @@
 module
 
 public import LiveLeanTriathlonSorry.Mathlib.Algebra.Lie.HumphreysLemma
-import all LiveLeanTriathlonSorry.Mathlib.Algebra.Lie.HumphreysLemma
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Round

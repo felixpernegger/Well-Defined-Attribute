@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB
-import all FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Attach
 public import WellDefinedMathlib.Mathlib.Data.Finset.Erase

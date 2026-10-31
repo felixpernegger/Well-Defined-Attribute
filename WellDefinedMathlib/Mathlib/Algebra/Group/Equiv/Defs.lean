@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Group.Equiv.Defs
-import all Mathlib.Algebra.Group.Equiv.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Hom.Defs
 public import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs

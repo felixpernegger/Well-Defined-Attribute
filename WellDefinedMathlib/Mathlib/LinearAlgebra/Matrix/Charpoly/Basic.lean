@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import all Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 

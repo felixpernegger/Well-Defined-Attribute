@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets
-import all FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic

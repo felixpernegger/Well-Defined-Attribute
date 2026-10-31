@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph
-import all FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
 public import WellDefinedMathlib.Mathlib.Data.Nat.Log

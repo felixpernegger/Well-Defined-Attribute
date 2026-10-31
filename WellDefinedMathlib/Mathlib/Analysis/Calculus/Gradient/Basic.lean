@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
-import all Mathlib.Analysis.Calculus.Gradient.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2

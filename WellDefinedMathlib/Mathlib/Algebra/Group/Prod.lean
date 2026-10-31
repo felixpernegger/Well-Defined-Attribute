@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Group.Prod
-import all Mathlib.Algebra.Group.Prod
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
 

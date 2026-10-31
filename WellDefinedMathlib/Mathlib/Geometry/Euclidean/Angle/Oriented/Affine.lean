@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Geometry.Euclidean.Angle.Oriented.Affine
-import all Mathlib.Geometry.Euclidean.Angle.Oriented.Affine
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
 

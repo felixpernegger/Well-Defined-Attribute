@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Convex.Gauge
-import all Mathlib.Analysis.Convex.Gauge
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
 public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt

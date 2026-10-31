@@ -1,7 +1,6 @@
 module
 
 public import LiveLeanTriathlonSorry.Mathlib.LinearAlgebra.Matrix.QuadraticForm
-import all LiveLeanTriathlonSorry.Mathlib.LinearAlgebra.Matrix.QuadraticForm
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Matrix.Mul
 

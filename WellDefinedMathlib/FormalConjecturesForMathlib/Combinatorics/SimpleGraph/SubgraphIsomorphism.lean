@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SubgraphIsomorphism
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SubgraphIsomorphism
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Maps
 public import WellDefinedMathlib.Mathlib.Data.Set.Card

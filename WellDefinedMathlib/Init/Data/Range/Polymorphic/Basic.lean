@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Range.Polymorphic.Basic
-import all Init.Data.Range.Polymorphic.Basic
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Range.Polymorphic.PRange
 

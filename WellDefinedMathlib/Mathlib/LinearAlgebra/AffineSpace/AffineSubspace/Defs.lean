@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
-import all Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs
 public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic

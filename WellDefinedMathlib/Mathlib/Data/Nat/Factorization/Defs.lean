@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Nat.Factorization.Defs
-import all Mathlib.Data.Nat.Factorization.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
 public import WellDefinedMathlib.Mathlib.Data.Nat.PadicValNat

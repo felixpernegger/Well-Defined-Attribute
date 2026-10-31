@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.GroupTheory.OrderOfElement
-import all Mathlib.GroupTheory.OrderOfElement
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
 public import WellDefinedMathlib.Mathlib.Data.PNat.Basic

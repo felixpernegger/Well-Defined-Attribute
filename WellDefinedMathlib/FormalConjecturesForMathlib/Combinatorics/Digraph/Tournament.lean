@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.Digraph.Tournament
-import all FormalConjecturesForMathlib.Combinatorics.Digraph.Tournament
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Finite

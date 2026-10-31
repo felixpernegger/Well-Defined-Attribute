@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
 

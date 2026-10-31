@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Finset.Range
-import all Mathlib.Data.Finset.Range
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Dedup
 

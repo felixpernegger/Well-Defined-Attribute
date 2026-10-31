@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Combinatorics.Configuration
-import all Mathlib.Combinatorics.Configuration
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
 public import WellDefinedMathlib.Mathlib.CategoryTheory.ConcreteCategory.Forget

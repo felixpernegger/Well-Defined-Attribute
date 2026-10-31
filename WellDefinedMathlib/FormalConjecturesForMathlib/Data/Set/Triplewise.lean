@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Data.Set.Triplewise
-import all FormalConjecturesForMathlib.Data.Set.Triplewise
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice

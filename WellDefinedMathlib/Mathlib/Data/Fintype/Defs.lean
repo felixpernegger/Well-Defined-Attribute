@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Fintype.Defs
-import all Mathlib.Data.Fintype.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Filter
 public import WellDefinedMathlib.Mathlib.Order.Lex

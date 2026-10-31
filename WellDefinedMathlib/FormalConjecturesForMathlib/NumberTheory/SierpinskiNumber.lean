@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber
-import all FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.FormalConjecturesForMathlib.Data.Nat.Prime.Composite
 

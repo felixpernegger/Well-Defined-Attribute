@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.NumberTheory.AdditionChain
-import all FormalConjecturesForMathlib.NumberTheory.AdditionChain
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Max
 public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
@@ -44,7 +43,6 @@ declare_well_defined (n : ℕ) : additionChainLength n if n ≠ 0 by
       exact ⟨x - 1, by simp only [List.mem_range'_1]; omega, 1, by simp [List.mem_range'_1],
         by omega⟩
     · simp [List.getLast?_eq_getLast_of_ne_nil]
-  · exact ⟨0, fun _ _ => Nat.zero_le _⟩
 
 --| def additionChainSteps (n : ℕ) : Set ℕ
 --|   The set of step counts realised by chains ending at `n`.

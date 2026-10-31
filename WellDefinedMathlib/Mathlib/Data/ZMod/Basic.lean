@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.ZMod.Basic
-import all Mathlib.Data.ZMod.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
 

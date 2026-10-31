@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Fintype.Sets
-import all Mathlib.Data.Fintype.Sets
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Image
 

@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.AP.Basic
-import all FormalConjecturesForMathlib.Combinatorics.AP.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice

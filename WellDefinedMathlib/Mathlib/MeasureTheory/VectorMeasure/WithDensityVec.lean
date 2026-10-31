@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.VectorMeasure.WithDensityVec
-import all Mathlib.MeasureTheory.VectorMeasure.WithDensityVec
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge

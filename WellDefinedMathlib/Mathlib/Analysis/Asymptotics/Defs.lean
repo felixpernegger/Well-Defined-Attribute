@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Asymptotics.Defs
-import all Mathlib.Analysis.Asymptotics.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Expect
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finsupp.Basic

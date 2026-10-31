@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Ideal
-import all Mathlib.LinearAlgebra.Matrix.Ideal
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
 public import WellDefinedMathlib.Mathlib.Data.Set.Card

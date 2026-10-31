@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Logic.Function.Defs
-import all Mathlib.Logic.Function.Defs
 public import WellDefinedMathlib.Core
 
 /-!

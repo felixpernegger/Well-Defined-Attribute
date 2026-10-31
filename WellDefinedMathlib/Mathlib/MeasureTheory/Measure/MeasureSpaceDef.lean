@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
-import all Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs

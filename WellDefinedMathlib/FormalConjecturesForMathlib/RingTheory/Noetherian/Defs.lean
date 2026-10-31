@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.RingTheory.Noetherian.Defs
-import all FormalConjecturesForMathlib.RingTheory.Noetherian.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod

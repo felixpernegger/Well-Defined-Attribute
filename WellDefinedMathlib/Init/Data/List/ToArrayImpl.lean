@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.List.ToArrayImpl
-import all Init.Data.List.ToArrayImpl
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.List.Basic
 

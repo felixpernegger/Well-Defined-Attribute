@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.Harmonic.Defs
-import all Mathlib.NumberTheory.Harmonic.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Data.Finset.Prod

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.List.Intervals
-import all Mathlib.Data.List.Intervals
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.List.Defs
 public import WellDefinedMathlib.Mathlib.Data.Set.Operations

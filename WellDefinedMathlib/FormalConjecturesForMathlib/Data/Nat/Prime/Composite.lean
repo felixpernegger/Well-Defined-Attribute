@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Data.Nat.Prime.Composite
-import all FormalConjecturesForMathlib.Data.Nat.Prime.Composite
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 

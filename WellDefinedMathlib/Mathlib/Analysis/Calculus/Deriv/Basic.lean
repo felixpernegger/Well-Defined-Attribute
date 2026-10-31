@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-import all Mathlib.Analysis.Calculus.Deriv.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
 public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
-import all Mathlib.NumberTheory.ArithmeticFunction.Moebius
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.NumberTheory.ArithmeticFunction.Misc
 

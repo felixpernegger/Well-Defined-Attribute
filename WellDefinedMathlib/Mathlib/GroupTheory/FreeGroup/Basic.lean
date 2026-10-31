@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.GroupTheory.FreeGroup.Basic
-import all Mathlib.GroupTheory.FreeGroup.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Ker
 public import WellDefinedMathlib.Mathlib.Data.List.Defs

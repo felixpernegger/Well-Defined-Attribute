@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.GroupTheory.Nilpotent
-import all Mathlib.GroupTheory.Nilpotent
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Scalar
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Round

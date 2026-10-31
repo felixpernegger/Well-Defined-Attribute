@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
-import all Mathlib.Analysis.SpecialFunctions.Log.Base
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import WellDefinedMathlib.Mathlib.Data.Int.Log

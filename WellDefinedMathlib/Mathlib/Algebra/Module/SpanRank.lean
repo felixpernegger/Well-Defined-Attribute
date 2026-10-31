@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Module.SpanRank
-import all Mathlib.Algebra.Module.SpanRank
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Scalar

@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.List.FinRange
-import all Init.Data.List.FinRange
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.List.Monadic
 public import WellDefinedMathlib.Init.Data.List.OfFn

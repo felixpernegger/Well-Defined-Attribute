@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.Span.Defs
-import all Mathlib.LinearAlgebra.Span.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic

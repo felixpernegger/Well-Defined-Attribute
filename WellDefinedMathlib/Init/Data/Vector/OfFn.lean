@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Vector.OfFn
-import all Init.Data.Vector.OfFn
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Vector.Attach
 

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
-import all Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique

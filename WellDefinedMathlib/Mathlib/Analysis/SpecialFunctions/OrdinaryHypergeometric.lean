@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
-import all Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs

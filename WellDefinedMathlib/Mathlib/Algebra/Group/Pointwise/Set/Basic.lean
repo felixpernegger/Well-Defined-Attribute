@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
-import all Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Prod
 public import WellDefinedMathlib.Mathlib.Order.Lex

@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Temperature
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Temperature
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Finite

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import all Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Geometry.Manifold.VectorBundle.Tangent
 

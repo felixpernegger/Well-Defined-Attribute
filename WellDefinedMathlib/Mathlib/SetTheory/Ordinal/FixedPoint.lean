@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.SetTheory.Ordinal.FixedPoint
-import all Mathlib.SetTheory.Ordinal.FixedPoint
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Nat.Log
 public import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Family

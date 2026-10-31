@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Group.Pointwise.Finset.Scalar
-import all Mathlib.Algebra.Group.Pointwise.Finset.Scalar
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Scalar

@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.NumberTheory.PrimeGap
-import all FormalConjecturesForMathlib.NumberTheory.PrimeGap
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Nat.Nth
 public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs

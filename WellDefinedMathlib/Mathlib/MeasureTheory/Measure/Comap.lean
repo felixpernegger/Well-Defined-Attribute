@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.Comap
-import all Mathlib.MeasureTheory.Measure.Comap
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Map
 

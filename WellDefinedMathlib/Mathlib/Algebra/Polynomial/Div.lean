@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Polynomial.Div
-import all Mathlib.Algebra.Polynomial.Div
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
-import all Mathlib.MeasureTheory.Integral.CircleIntegral
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.LogDeriv

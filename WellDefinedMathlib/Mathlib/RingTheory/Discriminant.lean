@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.Discriminant
-import all Mathlib.RingTheory.Discriminant
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.FieldTheory.Galois.Basic
 public import WellDefinedMathlib.Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs

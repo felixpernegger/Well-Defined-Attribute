@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
-import all Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership

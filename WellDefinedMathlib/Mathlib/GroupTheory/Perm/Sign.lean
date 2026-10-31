@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.GroupTheory.Perm.Sign
-import all Mathlib.GroupTheory.Perm.Sign
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Lattice

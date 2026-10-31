@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
-import all Mathlib.Combinatorics.SimpleGraph.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
 public import WellDefinedMathlib.Mathlib.Data.Sym.Sym2

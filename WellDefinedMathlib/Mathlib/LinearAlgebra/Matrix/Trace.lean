@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Trace
-import all Mathlib.LinearAlgebra.Matrix.Trace
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import WellDefinedMathlib.Mathlib.Data.Matrix.Basis

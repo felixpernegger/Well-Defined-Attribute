@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
-import all Mathlib.Combinatorics.SimpleGraph.CycleGraph
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Hasse
 

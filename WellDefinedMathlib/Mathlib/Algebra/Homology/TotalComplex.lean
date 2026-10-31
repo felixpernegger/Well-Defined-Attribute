@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Homology.TotalComplex
-import all Mathlib.Algebra.Homology.TotalComplex
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Homology.HomologicalComplex

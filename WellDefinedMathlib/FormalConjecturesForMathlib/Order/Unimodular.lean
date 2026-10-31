@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Order.Unimodular
-import all FormalConjecturesForMathlib.Order.Unimodular
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero

@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Data.Nat.PerfectPower
-import all FormalConjecturesForMathlib.Data.Nat.PerfectPower
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real

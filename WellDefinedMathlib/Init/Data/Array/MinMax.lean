@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Array.MinMax
-import all Init.Data.Array.MinMax
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Array.Lemmas
 

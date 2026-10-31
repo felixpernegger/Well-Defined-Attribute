@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Matrix.Mul
-import all Mathlib.Data.Matrix.Mul
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Defs

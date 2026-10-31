@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Order.Round
-import all Mathlib.Algebra.Order.Round
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs

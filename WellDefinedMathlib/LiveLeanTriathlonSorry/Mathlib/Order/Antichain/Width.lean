@@ -1,7 +1,6 @@
 module
 
 public import LiveLeanTriathlonSorry.Mathlib.Order.Antichain.Width
-import all LiveLeanTriathlonSorry.Mathlib.Order.Antichain.Width
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Card
 public import WellDefinedMathlib.Mathlib.Data.Nat.Find

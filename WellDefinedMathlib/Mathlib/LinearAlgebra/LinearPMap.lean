@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.LinearPMap
-import all Mathlib.LinearAlgebra.LinearPMap
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic

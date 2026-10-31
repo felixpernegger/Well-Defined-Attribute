@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Multiset.Count
-import all Mathlib.Data.Multiset.Count
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Multiset.Defs
 

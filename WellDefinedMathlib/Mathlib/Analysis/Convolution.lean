@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Convolution
-import all Mathlib.Analysis.Convolution
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 

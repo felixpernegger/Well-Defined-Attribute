@@ -1,7 +1,6 @@
 module
 
 public import Init.Core
-import all Init.Core
 public import WellDefined
 public import WellDefinedMathlib.Init.Prelude
 

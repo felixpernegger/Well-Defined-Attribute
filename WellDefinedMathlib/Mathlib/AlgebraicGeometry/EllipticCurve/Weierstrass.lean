@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
-import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv

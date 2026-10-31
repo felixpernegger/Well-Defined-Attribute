@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
 

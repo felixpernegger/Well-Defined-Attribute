@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import all Mathlib.Analysis.Calculus.LineDeriv.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 public import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul

@@ -13,7 +13,8 @@ in `WellDefinedMathlib.Core`, whose import block (the mirrors of the core module
 and whose rest is hand-written. `#well_defined_home` prints where a tag belongs.
 
 A mirror module consists of
-* the import block at the top, generated;
+* the import block at the top, generated, except for `import all M` lines, added by hand where a
+  checked tag needs a value that `M` does not expose (its check fails naming `M`);
 * lines starting with `--|`: a review checklist of the declarations of `Mathlib.M` (signature
   and docstring), generated;
 * everything else, edited by hand. A tag for a declaration goes below its checklist entry; tags
@@ -277,9 +278,8 @@ HEADER_IMPORT_RE = re.compile(r"^(?:public )?import (all )?(\S+)$")
 
 
 def split_imports(text):
-    """The import block of a module (`module`, then `public import` lines and the generated
-    `import all` of the mirrored module) as module names, without the `import all`, and the rest
-    of the file."""
+    """The import block of a module (`module`, then `public import` lines and the `import all`
+    lines) as module names, without the `import all`, and the rest of the file."""
     lines = text.split("\n")
     i = 2 if lines[:2] == ["module", ""] else 0
     imports = []
@@ -290,18 +290,25 @@ def split_imports(text):
     return imports, "\n".join(lines[i:])
 
 
-def with_imports(imports, rest, import_all=False):
-    """A module with the import block `imports` (public imports) and `rest`. With `import_all`,
-    the first import (the mirrored module of a mirror module) is also imported with `import all`,
-    so that tags can check the values of its definitions that it does not expose.
+def import_alls(text):
+    """The modules imported with `import all` in the import block of `text`. They are kept by
+    `sync`: a mirror only has them where a checked tag needs a value its module does not expose
+    (the check fails naming the module), so they are added by hand."""
+    lines = text.split("\n")
+    i = 2 if lines[:2] == ["module", ""] else 0
+    out = []
+    while i < len(lines) and (m := HEADER_IMPORT_RE.match(lines[i])):
+        if m.group(1):
+            out.append(unquote(m.group(2)))
+        i += 1
+    return out
 
-    TODO: `import all` only where needed (a checked tag whose head has no exposed body; the check
-    fails naming the module otherwise), with `check` flagging unneeded ones. Together with
-    `linter.privateModule = false` for `WellDefinedMathlib` in `lakefile.toml` (its modules only
-    declare private certificates); both need a full rebuild of the mirror."""
+
+def with_imports(imports, rest, import_all=()):
+    """A module with the import block `imports` (public imports), the modules `import_all` imported
+    with `import all` (after the first import), and `rest`."""
     block = [f"public import {quote(m)}" for m in imports]
-    if import_all:
-        block.insert(1, f"import all {quote(imports[0])}")
+    block[1:1] = [f"import all {quote(m)}" for m in import_all]
     return "module\n\n" + "".join(l + "\n" for l in block) + rest
 
 
@@ -470,7 +477,8 @@ def refresh_checklist(text, decls):
     if not tail:
         tail = [TAIL_HEADING, ""]
     out += tail
-    return with_imports(imports, "\n" + "\n".join(out), import_all=True), added, removed
+    return (with_imports(imports, "\n" + "\n".join(out), import_alls(text)), added,
+            removed)
 
 
 # Lean
@@ -635,9 +643,10 @@ def cmd_sync(core_only=False):
         if core_only and not is_core(mod):
             continue
         path = mirror_path(mod)
-        _, rest = split_imports(path.read_text(encoding="utf-8"))
+        text = path.read_text(encoding="utf-8")
+        _, rest = split_imports(text)
         if write_if_changed(path, with_imports(expected_imports(graph, mod, mods), rest,
-                                               import_all=True)):
+                                               import_alls(text))):
             print(f"rewired the imports of {path.relative_to(REPO)}")
     _, rest = split_imports(CORE_FILE.read_text(encoding="utf-8"))
     if write_if_changed(CORE_FILE, with_imports(core_imports(mods), rest)):
@@ -671,7 +680,7 @@ def cmd_add(new):
             print(f"{path.relative_to(REPO)} exists")
             continue
         write_if_changed(path, with_imports([mod, LIBRARY if is_core(mod) else CORE],
-                                            skeleton(mod), import_all=True))
+                                            skeleton(mod)))
         print(f"created {path.relative_to(REPO)}")
     cmd_sync(core_only=all(is_core(m) for m in new))
 
@@ -749,7 +758,7 @@ def cmd_check(verbose):
     for mod in mods:
         text = mirror_path(mod).read_text(encoding="utf-8")
         _, rest = split_imports(text)
-        expected = with_imports(expected_imports(graph, mod, mods), rest, import_all=True)
+        expected = with_imports(expected_imports(graph, mod, mods), rest, import_alls(text))
         if mod in data["modules"] and text != expected:
             print(f"STALE IMPORTS: {mirror_path(mod).relative_to(REPO)} (run `sync`)")
             problems += 1

@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Array.Sort.Basic
-import all Init.Data.Array.Sort.Basic
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Array.Attach
 public import WellDefinedMathlib.Init.Data.Array.Subarray.Split

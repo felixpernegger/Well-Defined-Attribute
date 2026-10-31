@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Finite
 public import WellDefinedMathlib.Mathlib.Data.Finset.Sort

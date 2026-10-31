@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Meromorphic.Order
-import all Mathlib.Analysis.Meromorphic.Order
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Analytic.Order
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.LogDeriv

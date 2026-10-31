@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Topology.Defs.Filter
-import all Mathlib.Topology.Defs.Filter
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 public import WellDefinedMathlib.Mathlib.Order.Filter.Defs

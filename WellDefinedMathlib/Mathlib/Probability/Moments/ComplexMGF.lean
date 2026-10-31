@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Probability.Moments.ComplexMGF
-import all Mathlib.Probability.Moments.ComplexMGF
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan

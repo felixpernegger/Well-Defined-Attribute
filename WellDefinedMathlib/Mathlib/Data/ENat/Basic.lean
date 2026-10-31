@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.ENat.Basic
-import all Mathlib.Data.ENat.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
 public import WellDefinedMathlib.Mathlib.Data.Nat.Find

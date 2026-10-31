@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.Additive.VCDim
-import all FormalConjecturesForMathlib.Combinatorics.Additive.VCDim
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic

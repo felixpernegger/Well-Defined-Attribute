@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Basic.IsEmpty.Defs
-import all Mathlib.Basic.IsEmpty.Defs
 public import WellDefinedMathlib.Core
 
 /-!

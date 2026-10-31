@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Algebra.MvPolynomial.RegularFunction
-import all FormalConjecturesForMathlib.Algebra.MvPolynomial.RegularFunction
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative

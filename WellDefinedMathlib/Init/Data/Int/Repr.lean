@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Int.Repr
-import all Init.Data.Int.Repr
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.String.Defs
 

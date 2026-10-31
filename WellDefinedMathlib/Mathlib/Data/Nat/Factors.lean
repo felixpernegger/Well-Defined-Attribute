@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Nat.Factors
-import all Mathlib.Data.Nat.Factors
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs

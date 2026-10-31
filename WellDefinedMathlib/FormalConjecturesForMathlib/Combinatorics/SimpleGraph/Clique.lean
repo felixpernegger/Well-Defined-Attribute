@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
 public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice

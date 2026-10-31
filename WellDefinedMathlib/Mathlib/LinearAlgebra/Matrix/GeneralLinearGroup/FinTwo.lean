@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
-import all Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv

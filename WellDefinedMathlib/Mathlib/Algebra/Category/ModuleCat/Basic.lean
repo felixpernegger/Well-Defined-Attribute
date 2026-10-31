@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Basic
-import all Mathlib.Algebra.Category.ModuleCat.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
 public import WellDefinedMathlib.Mathlib.Algebra.Module.Submodule.Map

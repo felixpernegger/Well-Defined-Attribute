@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
-import all Mathlib.MeasureTheory.Function.LpSeminorm.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Constructions.Pi

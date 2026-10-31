@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Array.Set
-import all Init.Data.Array.Set
 public import WellDefined
 public import WellDefinedMathlib.Init.Prelude
 

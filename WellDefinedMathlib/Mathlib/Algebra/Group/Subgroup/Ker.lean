@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Group.Subgroup.Ker
-import all Mathlib.Algebra.Group.Subgroup.Ker
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Lattice
 

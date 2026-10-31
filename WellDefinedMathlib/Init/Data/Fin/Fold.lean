@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Fin.Fold
-import all Init.Data.Fin.Fold
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Fin.Lemmas
 

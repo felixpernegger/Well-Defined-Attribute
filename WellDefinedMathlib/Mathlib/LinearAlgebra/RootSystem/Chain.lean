@@ -1,8 +1,8 @@
 module
 
 public import Mathlib.LinearAlgebra.RootSystem.Chain
-import all Mathlib.LinearAlgebra.RootSystem.Chain
 public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Data.Int.ConditionallyCompleteOrder
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.RootSystem.IsValuedIn
 
 /-!

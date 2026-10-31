@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.DFinsupp.Defs
-import all Mathlib.Data.DFinsupp.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
 public import WellDefinedMathlib.Mathlib.Data.Fintype.Card

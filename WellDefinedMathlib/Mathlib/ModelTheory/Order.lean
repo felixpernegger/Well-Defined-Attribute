@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.ModelTheory.Order
-import all Mathlib.ModelTheory.Order
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Round
 public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation

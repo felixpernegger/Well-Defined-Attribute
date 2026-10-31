@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.Jacobson.Radical
-import all Mathlib.RingTheory.Jacobson.Radical
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
 public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic

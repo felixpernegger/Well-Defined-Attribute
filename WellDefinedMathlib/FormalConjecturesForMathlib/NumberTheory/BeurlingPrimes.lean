@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.NumberTheory.BeurlingPrimes
-import all FormalConjecturesForMathlib.NumberTheory.BeurlingPrimes
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs

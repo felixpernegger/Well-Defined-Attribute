@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.Hausdorff
-import all Mathlib.MeasureTheory.Measure.Hausdorff
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Constructions.Pi
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Haar.OfBasis

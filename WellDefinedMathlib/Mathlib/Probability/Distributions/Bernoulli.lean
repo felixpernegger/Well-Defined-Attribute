@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Probability.Distributions.Bernoulli
-import all Mathlib.Probability.Distributions.Bernoulli
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Probability.Density
 public import WellDefinedMathlib.Mathlib.Probability.Moments.Variance

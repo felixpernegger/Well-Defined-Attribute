@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.CategoryTheory.Sites.Spaces
-import all Mathlib.CategoryTheory.Sites.Spaces
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.CategoryTheory.Sites.Grothendieck

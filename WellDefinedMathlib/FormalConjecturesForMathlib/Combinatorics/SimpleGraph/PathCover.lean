@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.DeleteEdges

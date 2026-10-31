@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import all Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.SetToL1.Function
 

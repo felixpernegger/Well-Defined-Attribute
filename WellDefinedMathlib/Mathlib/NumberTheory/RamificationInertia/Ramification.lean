@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.RamificationInertia.Ramification
-import all Mathlib.NumberTheory.RamificationInertia.Ramification
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename

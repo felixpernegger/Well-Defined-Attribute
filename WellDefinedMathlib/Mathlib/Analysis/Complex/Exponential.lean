@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Complex.Exponential
-import all Mathlib.Analysis.Complex.Exponential
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
 public import WellDefinedMathlib.Mathlib.Basic.Complex.Basic

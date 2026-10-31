@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.PowerSeries.Derivative
-import all Mathlib.RingTheory.PowerSeries.Derivative
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
 public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic

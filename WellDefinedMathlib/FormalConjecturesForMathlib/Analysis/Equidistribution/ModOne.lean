@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne
-import all FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs

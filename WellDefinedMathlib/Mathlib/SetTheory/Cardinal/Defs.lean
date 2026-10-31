@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.SetTheory.Cardinal.Defs
-import all Mathlib.SetTheory.Cardinal.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
 

@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Nat.Power2.Basic
-import all Init.Data.Nat.Power2.Basic
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Bool
 public import WellDefinedMathlib.Init.Data.Prod

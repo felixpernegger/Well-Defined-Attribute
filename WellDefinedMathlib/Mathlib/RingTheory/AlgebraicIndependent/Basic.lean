@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.AlgebraicIndependent.Basic
-import all Mathlib.RingTheory.AlgebraicIndependent.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
@@ -35,7 +34,6 @@ open WellDefined
 -- is none, i.e. when `algebraMap R A` is not injective (`trdeg_eq_zero_of_not_injective`).
 declare_well_defined (R A : Type*) [CommRing R] [CommRing A] [Algebra R A] :
   Algebra.trdeg R A if Function.Injective (algebraMap R A) by
-  · exact ⟨⟨∅, algebraicIndependent_empty_type_iff.2 h_wd⟩⟩
   · exact ⟨Cardinal.mk A, by rintro _ ⟨s, rfl⟩; exact Cardinal.mk_set_le _⟩
 
 --| def AlgebraicIndependent.mvPolynomialOptionEquivPolynomialAdjoin.{u, v, u_2} {ι : Type u}

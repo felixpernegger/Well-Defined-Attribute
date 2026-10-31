@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Finset.Union
-import all Mathlib.Data.Finset.Union
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Multiset.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Prod

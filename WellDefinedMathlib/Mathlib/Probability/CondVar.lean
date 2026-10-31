@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Probability.CondVar
-import all Mathlib.Probability.CondVar
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.VectorMeasure.Operations
 public import WellDefinedMathlib.Mathlib.Probability.Moments.Variance

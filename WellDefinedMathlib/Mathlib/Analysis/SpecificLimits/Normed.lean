@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.SpecificLimits.Normed
-import all Mathlib.Analysis.SpecificLimits.Normed
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.Defs

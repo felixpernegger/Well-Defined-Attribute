@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.Ideal.Span
-import all Mathlib.RingTheory.Ideal.Span
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors

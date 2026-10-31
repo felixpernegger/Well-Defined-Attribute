@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Order.Interval.Multiset
-import all Mathlib.Order.Interval.Multiset
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs
 

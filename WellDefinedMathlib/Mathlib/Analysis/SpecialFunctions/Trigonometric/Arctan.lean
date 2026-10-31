@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import all Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Complex
 

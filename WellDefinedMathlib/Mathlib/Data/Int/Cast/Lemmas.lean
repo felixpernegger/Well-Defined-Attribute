@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Int.Cast.Lemmas
-import all Mathlib.Data.Int.Cast.Lemmas
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic

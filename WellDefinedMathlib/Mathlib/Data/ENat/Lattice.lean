@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.ENat.Lattice
-import all Mathlib.Data.ENat.Lattice
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
 public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs

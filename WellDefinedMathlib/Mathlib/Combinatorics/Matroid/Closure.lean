@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Combinatorics.Matroid.Closure
-import all Mathlib.Combinatorics.Matroid.Closure
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Minor.Restrict
 

@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Nat.PowMod
-import all Init.Data.Nat.PowMod
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Nat.Lemmas
 

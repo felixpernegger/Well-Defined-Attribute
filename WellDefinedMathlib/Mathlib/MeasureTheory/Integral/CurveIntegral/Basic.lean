@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
-import all Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic

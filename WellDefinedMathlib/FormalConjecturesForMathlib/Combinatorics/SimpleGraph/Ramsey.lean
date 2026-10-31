@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs

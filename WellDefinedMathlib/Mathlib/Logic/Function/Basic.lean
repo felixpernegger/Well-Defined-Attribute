@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Logic.Function.Basic
-import all Mathlib.Logic.Function.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Set.Defs
 public import WellDefinedMathlib.Mathlib.Logic.Function.Defs

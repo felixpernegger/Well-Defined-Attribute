@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Nat.Choose.Central
-import all Mathlib.Data.Nat.Choose.Central
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas

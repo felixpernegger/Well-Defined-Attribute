@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Data.Real.NearestInt
-import all FormalConjecturesForMathlib.Data.Real.NearestInt
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
 

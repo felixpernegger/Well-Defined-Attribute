@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.Additive.Convolution
-import all FormalConjecturesForMathlib.Combinatorics.Additive.Convolution
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.FormalConjecturesForMathlib.Algebra.Group.Indicator
 public import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Basic

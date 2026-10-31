@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.DeleteEdges

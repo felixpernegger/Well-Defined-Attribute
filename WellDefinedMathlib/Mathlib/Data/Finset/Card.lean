@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Finset.Card
-import all Mathlib.Data.Finset.Card
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Image
 

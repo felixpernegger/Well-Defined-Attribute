@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
-import all Mathlib.Combinatorics.SimpleGraph.Hasse
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Prod

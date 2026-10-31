@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.UnitDistancePlaneGraph
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.UnitDistancePlaneGraph
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Basic

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.KrullDimension.Basic
-import all Mathlib.RingTheory.KrullDimension.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic

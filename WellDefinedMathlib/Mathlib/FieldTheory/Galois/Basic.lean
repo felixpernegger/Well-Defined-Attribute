@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.FieldTheory.Galois.Basic
-import all Mathlib.FieldTheory.Galois.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Prod
-import all Mathlib.Combinatorics.SimpleGraph.Prod
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Metric

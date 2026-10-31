@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
 

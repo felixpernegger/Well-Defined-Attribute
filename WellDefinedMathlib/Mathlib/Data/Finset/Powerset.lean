@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Finset.Powerset
-import all Mathlib.Data.Finset.Powerset
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
 public import WellDefinedMathlib.Mathlib.Data.Finset.Union

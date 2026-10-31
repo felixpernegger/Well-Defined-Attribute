@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Polynomial.Roots
-import all Mathlib.Algebra.Polynomial.Roots
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Div

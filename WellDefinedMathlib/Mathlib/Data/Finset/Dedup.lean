@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Finset.Dedup
-import all Mathlib.Data.Finset.Dedup
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Multiset.Filter
 

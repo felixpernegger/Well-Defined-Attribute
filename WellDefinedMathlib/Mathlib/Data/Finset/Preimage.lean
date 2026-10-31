@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Finset.Preimage
-import all Mathlib.Data.Finset.Preimage
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold
 public import WellDefinedMathlib.Mathlib.Data.Finset.Union

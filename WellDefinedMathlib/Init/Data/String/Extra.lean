@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.String.Extra
-import all Init.Data.String.Extra
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.String.Length
 public import WellDefinedMathlib.Init.Data.String.Search

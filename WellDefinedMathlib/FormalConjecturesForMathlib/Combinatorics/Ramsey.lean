@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.Ramsey
-import all FormalConjecturesForMathlib.Combinatorics.Ramsey
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Max
 public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset

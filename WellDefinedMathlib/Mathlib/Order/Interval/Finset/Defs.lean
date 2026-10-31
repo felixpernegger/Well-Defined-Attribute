@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Order.Interval.Finset.Defs
-import all Mathlib.Order.Interval.Finset.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Preimage
 public import WellDefinedMathlib.Mathlib.Data.Finset.Prod

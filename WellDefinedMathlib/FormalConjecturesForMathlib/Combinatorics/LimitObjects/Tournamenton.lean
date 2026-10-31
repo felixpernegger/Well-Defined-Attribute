@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton
-import all FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon
 

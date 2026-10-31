@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.Additive.Coset
-import all FormalConjecturesForMathlib.Combinatorics.Additive.Coset
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Homology.EulerCharacteristic
 public import WellDefinedMathlib.Mathlib.Algebra.Homology.HomotopyCategory.HomComplex

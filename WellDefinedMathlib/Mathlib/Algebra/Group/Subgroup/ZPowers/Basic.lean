@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import all Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Lattice
 

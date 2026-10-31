@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Order.LiminfLimsup
-import all Mathlib.Order.LiminfLimsup
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs

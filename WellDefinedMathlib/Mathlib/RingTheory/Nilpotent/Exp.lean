@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.Nilpotent.Exp
-import all Mathlib.RingTheory.Nilpotent.Exp
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.ModelTheory.Basic
-import all Mathlib.ModelTheory.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
 public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs

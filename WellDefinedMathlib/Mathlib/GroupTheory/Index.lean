@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.GroupTheory.Index
-import all Mathlib.GroupTheory.Index
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership

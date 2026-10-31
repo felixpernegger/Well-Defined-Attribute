@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Multiset.Filter
-import all Mathlib.Data.Multiset.Filter
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Multiset.MapFold
 public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic

@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic
-import all FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.LogDeriv

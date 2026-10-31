@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Finsupp.Basic
-import all Mathlib.Data.Finsupp.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs

@@ -1,7 +1,6 @@
 module
 
 public import Init.Prelude
-import all Init.Prelude
 public import WellDefined
 
 /-!

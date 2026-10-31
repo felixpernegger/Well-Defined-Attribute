@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import all Mathlib.Analysis.SpecialFunctions.Pow.Complex
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Complex.Log
 

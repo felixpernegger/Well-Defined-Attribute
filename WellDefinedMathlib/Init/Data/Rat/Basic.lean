@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Rat.Basic
-import all Init.Data.Rat.Basic
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Int.Bitwise.Basic
 public import WellDefinedMathlib.Init.Data.Int.Repr

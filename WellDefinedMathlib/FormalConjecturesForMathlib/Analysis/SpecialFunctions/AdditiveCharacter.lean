@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Analysis.SpecialFunctions.AdditiveCharacter
-import all FormalConjecturesForMathlib.Analysis.SpecialFunctions.AdditiveCharacter
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Complex.Log
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Finset.Sort
-import all Mathlib.Data.Finset.Sort
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Max
 public import WellDefinedMathlib.Mathlib.Data.Fintype.Card

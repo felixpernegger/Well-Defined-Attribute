@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.List.Sort.Impl
-import all Init.Data.List.Sort.Impl
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.List.Sort.Basic
 

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Probability.Moments.Basic
-import all Mathlib.Probability.Moments.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Probability.Density
 public import WellDefinedMathlib.Mathlib.Probability.Moments.Variance

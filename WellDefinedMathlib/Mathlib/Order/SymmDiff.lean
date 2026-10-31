@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Order.SymmDiff
-import all Mathlib.Order.SymmDiff
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Set.Operations
 public import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs

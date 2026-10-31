@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import all Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
 public import WellDefinedMathlib.Mathlib.Analysis.Complex.Trigonometric

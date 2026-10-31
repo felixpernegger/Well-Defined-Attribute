@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Order.SetNotation
-import all Mathlib.Order.SetNotation
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Set.Operations
 

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
-import all Mathlib.LinearAlgebra.Basis.VectorSpace
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
 public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation

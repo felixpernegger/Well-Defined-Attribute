@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Vector.Algebra
-import all Init.Data.Vector.Algebra
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Fin.Iterate
 public import WellDefinedMathlib.Init.Data.Ord.Basic

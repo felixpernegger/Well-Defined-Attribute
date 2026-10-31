@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.CycleGraph
 public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
@@ -29,11 +28,6 @@ open WellDefined
 -- `sSup ∅` junk, not the size of a largest tree; `Nonempty α` excludes it.
 declare_well_defined {α : Type*} (G : SimpleGraph α) :
   SimpleGraph.largestInducedTreeSize G if [Finite α, Nonempty α] by
-  · obtain ⟨v⟩ := h_wd_2
-    refine ⟨1, {v}, rfl, ?_⟩
-    have : Nonempty (({v} : Finset α) : Set α) := ⟨⟨v, by simp⟩⟩
-    have : Subsingleton (({v} : Finset α) : Set α) := by simp
-    exact .of_subsingleton
   · have := Fintype.ofFinite α
     exact ⟨Fintype.card α, fun n ⟨s, hs, _⟩ => hs ▸ s.card_le_univ⟩
 

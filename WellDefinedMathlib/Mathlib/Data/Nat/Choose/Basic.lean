@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Nat.Choose.Basic
-import all Mathlib.Data.Nat.Choose.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Nat.Factorial.Basic
 public import WellDefinedMathlib.Mathlib.Data.Set.Operations

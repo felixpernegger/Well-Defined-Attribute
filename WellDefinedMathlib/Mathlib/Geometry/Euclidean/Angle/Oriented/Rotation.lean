@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
-import all Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Geometry.Euclidean.Angle.Oriented.Basic
 public import WellDefinedMathlib.Mathlib.Topology.FiberBundle.Trivialization

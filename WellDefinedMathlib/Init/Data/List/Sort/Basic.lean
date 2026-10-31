@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.List.Sort.Basic
-import all Init.Data.List.Sort.Basic
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Fin.Lemmas
 public import WellDefinedMathlib.Init.Data.Function

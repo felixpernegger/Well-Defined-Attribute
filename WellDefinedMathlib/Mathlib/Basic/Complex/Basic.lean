@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Basic.Complex.Basic
-import all Mathlib.Basic.Complex.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Prod

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.Trace.Defs
-import all Mathlib.RingTheory.Trace.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
 public import WellDefinedMathlib.Mathlib.Data.Nat.Totient

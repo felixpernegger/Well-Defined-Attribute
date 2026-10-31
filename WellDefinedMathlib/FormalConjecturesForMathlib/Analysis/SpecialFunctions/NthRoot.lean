@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot
-import all FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
 

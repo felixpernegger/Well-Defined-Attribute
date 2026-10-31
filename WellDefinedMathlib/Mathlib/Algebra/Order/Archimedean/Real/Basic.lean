@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import all Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Round
@@ -34,7 +33,8 @@ declare_well_defined (s : Set ℝ) : sSup s if [s.Nonempty, BddAbove s]
 
 declare_well_defined (s : Set ℝ) : sInf s if [s.Nonempty, BddBelow s] by
   · exact h_wd_1.neg
-  · exact bddAbove_neg.2 h_wd_2
+  · obtain ⟨b, hb⟩ := h_wd_2
+    exact ⟨-b, fun x hx => le_neg.mp (hb hx)⟩
 
 declare_well_defined {ι : Sort*} (f : ι → ℝ) : iSup f if
     [Nonempty ι, BddAbove (Set.range f)] by

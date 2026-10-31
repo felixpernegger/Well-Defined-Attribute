@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1
-import all Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2

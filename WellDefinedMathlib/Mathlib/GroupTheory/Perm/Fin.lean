@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.GroupTheory.Perm.Fin
-import all Mathlib.GroupTheory.Perm.Fin
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Scalar
 public import WellDefinedMathlib.Mathlib.Data.Finset.Sym

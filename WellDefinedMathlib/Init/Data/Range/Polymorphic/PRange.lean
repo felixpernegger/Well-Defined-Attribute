@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Range.Polymorphic.PRange
-import all Init.Data.Range.Polymorphic.PRange
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Option.Lemmas
 

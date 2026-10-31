@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Ord.Basic
-import all Init.Data.Ord.Basic
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Array.GetLit
 

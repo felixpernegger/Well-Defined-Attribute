@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Nat.Control
-import all Init.Data.Nat.Control
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Bool
 public import WellDefinedMathlib.Init.Data.Int.DivMod.Basic

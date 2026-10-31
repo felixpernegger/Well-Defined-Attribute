@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.FieldTheory.Minpoly.Basic
-import all Mathlib.FieldTheory.Minpoly.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative

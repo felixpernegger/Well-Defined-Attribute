@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
-import all Mathlib.Probability.Distributions.Gaussian.Real
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import WellDefinedMathlib.Mathlib.Probability.Moments.ComplexMGF

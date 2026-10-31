@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Data.Finset.ReciprocalSum
-import all FormalConjecturesForMathlib.Data.Finset.ReciprocalSum
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs

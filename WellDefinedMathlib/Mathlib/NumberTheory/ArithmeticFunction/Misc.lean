@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import all Mathlib.NumberTheory.ArithmeticFunction.Misc
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Normed.Algebra.Exponential
-import all Mathlib.Analysis.Normed.Algebra.Exponential
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull

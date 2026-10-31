@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Function.SimpleFunc
-import all Mathlib.MeasureTheory.Function.SimpleFunc
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Restrict
 

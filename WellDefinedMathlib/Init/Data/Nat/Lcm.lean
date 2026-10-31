@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Nat.Lcm
-import all Init.Data.Nat.Lcm
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Nat.Lemmas
 

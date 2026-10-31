@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
-import all Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.NumberTheory.GaussSum
 public import WellDefinedMathlib.Mathlib.NumberTheory.LegendreSymbol.Basic

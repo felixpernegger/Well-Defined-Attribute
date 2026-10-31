@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Nat.Log
-import all Mathlib.Data.Nat.Log
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Set.Operations
 public import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs

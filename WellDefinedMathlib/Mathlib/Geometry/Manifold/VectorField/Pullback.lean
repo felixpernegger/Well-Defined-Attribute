@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Geometry.Manifold.VectorField.Pullback
-import all Mathlib.Geometry.Manifold.VectorField.Pullback
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.VectorField
 public import WellDefinedMathlib.Mathlib.Geometry.Manifold.VectorBundle.Tangent

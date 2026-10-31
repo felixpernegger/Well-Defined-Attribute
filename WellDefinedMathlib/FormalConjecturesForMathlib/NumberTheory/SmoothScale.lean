@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.NumberTheory.SmoothScale
-import all FormalConjecturesForMathlib.NumberTheory.SmoothScale
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 public import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul

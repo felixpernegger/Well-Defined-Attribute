@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Array.Subarray.Split
-import all Init.Data.Array.Subarray.Split
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Array.Subarray
 public import WellDefinedMathlib.Init.Data.Bool

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.Determinant
-import all Mathlib.LinearAlgebra.Determinant
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots

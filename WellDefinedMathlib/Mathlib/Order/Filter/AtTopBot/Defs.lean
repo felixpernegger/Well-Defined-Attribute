@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Order.Filter.AtTopBot.Defs
-import all Mathlib.Order.Filter.AtTopBot.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 public import WellDefinedMathlib.Mathlib.Order.Filter.Defs

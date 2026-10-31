@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Normed.Affine.Isometry
-import all Mathlib.Analysis.Normed.Affine.Isometry
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Expect
@@ -10,6 +9,7 @@ public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 public import WellDefinedMathlib.Mathlib.Data.DFinsupp.Defs
 public import WellDefinedMathlib.Mathlib.Data.EReal.Operations
 public import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
+public import WellDefinedMathlib.Mathlib.Data.Int.ConditionallyCompleteOrder
 public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 public import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
 public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs

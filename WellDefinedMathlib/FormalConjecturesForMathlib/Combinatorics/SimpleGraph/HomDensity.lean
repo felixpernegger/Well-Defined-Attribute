@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HomDensity
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HomDensity
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Expect

@@ -1,7 +1,6 @@
 module
 
 public import LiveLeanTriathlonSorry.Mathlib.Data.Nat.Choose.Multinomial
-import all LiveLeanTriathlonSorry.Mathlib.Data.Nat.Choose.Multinomial
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Scalar
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership

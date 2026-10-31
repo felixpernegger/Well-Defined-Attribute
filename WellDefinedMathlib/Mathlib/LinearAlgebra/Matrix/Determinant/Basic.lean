@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import all Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Fin
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.SemiringInverse

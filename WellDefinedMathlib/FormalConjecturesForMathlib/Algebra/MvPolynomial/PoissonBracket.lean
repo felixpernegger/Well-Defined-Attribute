@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket
-import all FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative

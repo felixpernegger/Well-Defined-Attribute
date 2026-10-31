@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs
-import all FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
 public import WellDefinedMathlib.Mathlib.Order.Filter.Defs

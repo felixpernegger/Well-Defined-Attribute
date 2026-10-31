@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Group.Hom.Defs
-import all Mathlib.Algebra.Group.Hom.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Basic.IsEmpty.Defs
 public import WellDefinedMathlib.Mathlib.Logic.Function.Iterate

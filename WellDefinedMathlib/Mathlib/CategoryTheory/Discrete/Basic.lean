@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.CategoryTheory.Discrete.Basic
-import all Mathlib.CategoryTheory.Discrete.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.CategoryTheory.Functor.Basic
 public import WellDefinedMathlib.Mathlib.Order.SymmDiff

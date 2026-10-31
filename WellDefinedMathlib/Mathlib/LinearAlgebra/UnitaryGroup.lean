@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.UnitaryGroup
-import all Mathlib.LinearAlgebra.UnitaryGroup
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 

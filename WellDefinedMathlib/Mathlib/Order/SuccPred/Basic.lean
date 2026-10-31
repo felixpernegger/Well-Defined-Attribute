@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Order.SuccPred.Basic
-import all Mathlib.Order.SuccPred.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 

@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Geometry.«2d»
-import all FormalConjecturesForMathlib.Geometry.«2d»
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.FormalConjecturesForMathlib.Data.Set.Triplewise
 public import WellDefinedMathlib.FormalConjecturesForMathlib.Geometry.Metric

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.Polynomial.Bernstein
-import all Mathlib.RingTheory.Polynomial.Bernstein
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative

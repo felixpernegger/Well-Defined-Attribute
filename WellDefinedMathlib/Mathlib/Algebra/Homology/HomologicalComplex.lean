@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Homology.HomologicalComplex
-import all Mathlib.Algebra.Homology.HomologicalComplex
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Products

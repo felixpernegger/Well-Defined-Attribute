@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Data.Nat.Prime.Finset
-import all FormalConjecturesForMathlib.Data.Nat.Prime.Finset
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
 

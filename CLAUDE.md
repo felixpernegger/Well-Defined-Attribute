@@ -162,8 +162,8 @@ need the full environment; a non-module may import modules) is a module, laid ou
 scope: the tag of a private declaration is exported only to `import all`, and a global tag of a
 public declaration may only mention public constants (else an error). A value that its module does
 not expose (`@[expose]`) is visible only there and with `import all M`; a check that needs it fails
-with an error naming `M` instead of being skipped. Mirror modules therefore `import all` their
-mirrored module (generated); a benchmark proof that unfolds such a value gets `import all M` with a
+with an error naming `M` instead of being skipped. Mirror modules then get `import all M` by hand
+(only where needed; `sync` keeps it); a benchmark proof that unfolds such a value gets `import all M` with a
 `-- tool:` comment. Tests: `WellDefinedTest/Module/`.
 
 ## Conventions

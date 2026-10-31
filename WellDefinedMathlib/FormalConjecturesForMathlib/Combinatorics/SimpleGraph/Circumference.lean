@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.DeleteEdges
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic

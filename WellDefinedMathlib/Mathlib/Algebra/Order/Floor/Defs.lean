@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Order.Floor.Defs
-import all Mathlib.Algebra.Order.Floor.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs

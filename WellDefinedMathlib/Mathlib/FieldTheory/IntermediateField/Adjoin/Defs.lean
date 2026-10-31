@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
-import all Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs

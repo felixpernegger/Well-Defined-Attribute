@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Nat.Sqrt.Basic
-import all Init.Data.Nat.Sqrt.Basic
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Nat.Log2
 

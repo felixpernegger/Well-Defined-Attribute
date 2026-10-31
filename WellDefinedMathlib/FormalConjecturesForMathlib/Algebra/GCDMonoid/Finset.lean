@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset
-import all FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
 public import WellDefinedMathlib.Mathlib.Order.Interval.Finset.Defs

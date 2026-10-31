@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.Padics.PadicNorm
-import all Mathlib.NumberTheory.Padics.PadicNorm
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Nat.Bits
 public import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central

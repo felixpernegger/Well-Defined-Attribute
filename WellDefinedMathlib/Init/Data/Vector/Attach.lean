@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Vector.Attach
-import all Init.Data.Vector.Attach
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Vector.Basic
 

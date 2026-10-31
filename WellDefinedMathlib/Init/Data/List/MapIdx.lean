@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.List.MapIdx
-import all Init.Data.List.MapIdx
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.List.OfFn
 public import WellDefinedMathlib.Init.Data.Option.Attach

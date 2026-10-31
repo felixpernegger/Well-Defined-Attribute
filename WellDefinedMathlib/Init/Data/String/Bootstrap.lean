@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.String.Bootstrap
-import all Init.Data.String.Bootstrap
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Char.Basic
 public import WellDefinedMathlib.Init.Data.List.Basic

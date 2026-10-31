@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Computability.Primrec
-import all FormalConjecturesForMathlib.Computability.Primrec
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
 public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs

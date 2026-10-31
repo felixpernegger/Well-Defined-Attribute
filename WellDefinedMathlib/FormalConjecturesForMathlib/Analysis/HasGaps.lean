@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Analysis.HasGaps
-import all FormalConjecturesForMathlib.Analysis.HasGaps
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.Ideal.Height
-import all Mathlib.RingTheory.Ideal.Height
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename

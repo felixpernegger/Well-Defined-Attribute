@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Finset.Image
-import all Mathlib.Data.Finset.Image
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Attach
 public import WellDefinedMathlib.Mathlib.Data.Finset.Erase

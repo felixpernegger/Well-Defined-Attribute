@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Char.Ordinal
-import all Init.Data.Char.Ordinal
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Char.Lemmas
 public import WellDefinedMathlib.Init.Data.Fin.Iterate

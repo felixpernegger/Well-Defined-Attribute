@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.List.Lemmas
-import all Init.Data.List.Lemmas
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.List.BasicAux
 public import WellDefinedMathlib.Init.Data.List.Control

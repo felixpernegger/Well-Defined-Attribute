@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Homology.EulerCharacteristic
-import all Mathlib.Algebra.Homology.EulerCharacteristic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Category.ModuleCat.Basic
 public import WellDefinedMathlib.Mathlib.Algebra.Homology.HomologicalComplex

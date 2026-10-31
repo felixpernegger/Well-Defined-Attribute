@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Ring.CharZero
-import all Mathlib.Algebra.Ring.CharZero
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic

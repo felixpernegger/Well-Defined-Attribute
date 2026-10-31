@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.InformationTheory.Hamming
-import all Mathlib.InformationTheory.Hamming
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Expect
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finsupp.Basic

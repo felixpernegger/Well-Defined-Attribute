@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import all Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.LogDeriv

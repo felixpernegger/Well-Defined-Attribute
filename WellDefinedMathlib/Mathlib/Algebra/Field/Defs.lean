@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Field.Defs
-import all Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Rat.Init
 

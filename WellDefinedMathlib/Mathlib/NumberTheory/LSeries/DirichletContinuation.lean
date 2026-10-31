@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.LSeries.DirichletContinuation
-import all Mathlib.NumberTheory.LSeries.DirichletContinuation
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.NumberTheory.GaussSum
 public import WellDefinedMathlib.Mathlib.NumberTheory.LSeries.RiemannZeta

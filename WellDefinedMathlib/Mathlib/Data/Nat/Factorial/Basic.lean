@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Nat.Factorial.Basic
-import all Mathlib.Data.Nat.Factorial.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Basic.IsEmpty.Defs
 public import WellDefinedMathlib.Mathlib.Logic.Function.Basic

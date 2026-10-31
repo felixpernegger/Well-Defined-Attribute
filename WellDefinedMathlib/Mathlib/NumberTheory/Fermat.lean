@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.Fermat
-import all Mathlib.NumberTheory.Fermat
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.NumberTheory.GaussSum
 public import WellDefinedMathlib.Mathlib.NumberTheory.LegendreSymbol.Basic

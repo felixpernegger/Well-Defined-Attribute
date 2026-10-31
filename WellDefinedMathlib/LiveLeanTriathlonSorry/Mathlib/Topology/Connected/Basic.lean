@@ -1,7 +1,6 @@
 module
 
 public import LiveLeanTriathlonSorry.Mathlib.Topology.Connected.Basic
-import all LiveLeanTriathlonSorry.Mathlib.Topology.Connected.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
 public import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite

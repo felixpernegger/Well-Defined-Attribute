@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Algebra.Group.GrowthFunction
-import all FormalConjecturesForMathlib.Algebra.Group.GrowthFunction
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.Trace
-import all Mathlib.LinearAlgebra.Trace
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative

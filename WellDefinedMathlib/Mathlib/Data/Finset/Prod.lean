@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Finset.Prod
-import all Mathlib.Data.Finset.Prod
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Card
 public import WellDefinedMathlib.Mathlib.Data.Finset.Union

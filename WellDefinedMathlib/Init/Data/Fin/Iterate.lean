@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Fin.Iterate
-import all Init.Data.Fin.Iterate
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Array.GetLit
 

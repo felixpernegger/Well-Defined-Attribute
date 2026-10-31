@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.List.Defs
-import all Mathlib.Data.List.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Set.Defs
 

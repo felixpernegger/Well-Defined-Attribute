@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
-import all Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Category.ModuleCat.Basic
 public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank

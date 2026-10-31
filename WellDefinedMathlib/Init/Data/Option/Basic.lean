@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Option.Basic
-import all Init.Data.Option.Basic
 public import WellDefined
 public import WellDefinedMathlib.Init.Core
 

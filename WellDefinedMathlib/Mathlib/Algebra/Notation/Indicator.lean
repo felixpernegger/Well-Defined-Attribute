@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Notation.Indicator
-import all Mathlib.Algebra.Notation.Indicator
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Order.SymmDiff
 

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Finset.Erase
-import all Mathlib.Data.Finset.Erase
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Multiset.Filter
 

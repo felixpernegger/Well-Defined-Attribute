@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Class
-import all Mathlib.Algebra.Order.Archimedean.Class
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Lattice

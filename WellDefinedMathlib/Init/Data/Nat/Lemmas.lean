@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Nat.Lemmas
-import all Init.Data.Nat.Lemmas
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Bool
 public import WellDefinedMathlib.Init.Data.Int.DivMod.Basic

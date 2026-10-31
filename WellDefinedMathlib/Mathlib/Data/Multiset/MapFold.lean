@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Multiset.MapFold
-import all Mathlib.Data.Multiset.MapFold
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Multiset.Count
 public import WellDefinedMathlib.Mathlib.Order.SymmDiff

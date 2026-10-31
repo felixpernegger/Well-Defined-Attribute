@@ -1,7 +1,6 @@
 module
 
 public import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.IsEssBdd
-import all LiveLeanTriathlonSorry.Mathlib.MeasureTheory.IsEssBdd
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 

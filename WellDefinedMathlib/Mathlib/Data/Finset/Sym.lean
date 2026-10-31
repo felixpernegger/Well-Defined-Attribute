@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Finset.Sym
-import all Mathlib.Data.Finset.Sym
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Data.Finset.Lattice.Fold

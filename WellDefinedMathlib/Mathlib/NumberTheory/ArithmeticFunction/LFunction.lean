@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.ArithmeticFunction.LFunction
-import all Mathlib.NumberTheory.ArithmeticFunction.LFunction
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 public import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs

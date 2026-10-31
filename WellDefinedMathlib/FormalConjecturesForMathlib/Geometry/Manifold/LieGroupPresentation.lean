@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Geometry.Manifold.LieGroupPresentation
-import all FormalConjecturesForMathlib.Geometry.Manifold.LieGroupPresentation
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
 public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2

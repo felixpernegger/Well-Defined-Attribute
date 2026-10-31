@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Lie.Nilpotent
-import all Mathlib.Algebra.Lie.Nilpotent
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
@@ -61,7 +60,6 @@ open WellDefined
 declare_well_defined (L M : Type*) [LieRing L] [AddCommGroup M] [LieRingModule L M] :
     LieModule.nilpotencyLength L M if LieModule.IsNilpotent L M by
   · exact h_wd.nilpotent_int
-  · exact ⟨0, fun _ _ => Nat.zero_le _⟩
 
 --| def LieModule.lowerCentralSeriesLast.{u, v, w} (R : Type u) (L : Type v) (M : Type w)
 --|    [CommRing R] [LieRing L] [LieAlgebra R L] [AddCommGroup M] [Module R M]

@@ -2,6 +2,11 @@ module
 
 public import Mathlib.Data.Int.ConditionallyCompleteOrder
 public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
+public import WellDefinedMathlib.Mathlib.Data.Nat.Find
+public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
+public import WellDefinedMathlib.Mathlib.Order.SetNotation
+public import WellDefinedMathlib.Mathlib.Order.SymmDiff
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Int.ConditionallyCompleteOrder`
@@ -15,6 +20,8 @@ head.
 @[expose] public section
 
 open WellDefined
+
+--| instance Int.instConditionallyCompleteLinearOrder : ConditionallyCompleteLinearOrder ℤ
 
 /-! ## Tags of operations not declared in this module -/
 

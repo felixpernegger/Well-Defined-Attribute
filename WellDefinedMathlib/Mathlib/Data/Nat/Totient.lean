@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Nat.Totient
-import all Mathlib.Data.Nat.Totient
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Nat.Count
 public import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs

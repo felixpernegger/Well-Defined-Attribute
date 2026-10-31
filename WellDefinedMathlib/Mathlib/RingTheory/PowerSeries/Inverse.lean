@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.PowerSeries.Inverse
-import all Mathlib.RingTheory.PowerSeries.Inverse
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots

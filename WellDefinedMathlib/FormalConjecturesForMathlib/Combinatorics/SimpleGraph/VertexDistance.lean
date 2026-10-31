@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice

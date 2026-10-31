@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-import all Mathlib.Analysis.InnerProductSpace.PiL2
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry

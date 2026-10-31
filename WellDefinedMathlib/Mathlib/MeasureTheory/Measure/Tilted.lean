@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.Tilted
-import all Mathlib.MeasureTheory.Measure.Tilted
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge

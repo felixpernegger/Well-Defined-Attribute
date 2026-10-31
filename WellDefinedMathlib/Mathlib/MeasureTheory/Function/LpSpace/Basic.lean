@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import all Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace

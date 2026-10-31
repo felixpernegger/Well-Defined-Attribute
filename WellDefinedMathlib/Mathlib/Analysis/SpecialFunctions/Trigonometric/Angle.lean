@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
-import all Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import WellDefinedMathlib.Mathlib.Data.Nat.Totient

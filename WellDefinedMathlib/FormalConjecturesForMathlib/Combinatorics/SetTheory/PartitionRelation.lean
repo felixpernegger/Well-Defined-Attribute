@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelation
-import all FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelation
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Basic
 

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.RootSystem.IsValuedIn
-import all Mathlib.LinearAlgebra.RootSystem.IsValuedIn
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Category.ModuleCat.Basic
 public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank

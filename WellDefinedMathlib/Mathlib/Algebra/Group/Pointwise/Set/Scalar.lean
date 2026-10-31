@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
-import all Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Order.SymmDiff
 

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
-import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
 public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass

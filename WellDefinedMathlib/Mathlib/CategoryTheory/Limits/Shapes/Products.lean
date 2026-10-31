@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
-import all Mathlib.CategoryTheory.Limits.Shapes.Products
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.CategoryTheory.Discrete.Basic
 public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic

@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique
 public import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
@@ -85,7 +84,6 @@ declare_well_defined {V : Type*} (G : SimpleGraph V) (k : ℕ) :
     obtain ⟨t, hts, htc⟩ := Set.Infinite.exists_subset_card_eq hinf (B + 1)
     have := hB ⟨t, Set.Pairwise.mono hts (h i), htc⟩
     omega
-  · exact ⟨0, fun _ => ∅, fun _ => by simp, by simp⟩
   · rcases Nat.eq_zero_or_pos k with rfl | hk
     · exact ⟨0, by rintro _ ⟨f, -, rfl⟩; simp [Set.eq_empty_of_isEmpty]⟩
     obtain ⟨B, hB⟩ := h_wd hk.ne'
@@ -135,22 +133,6 @@ declare_well_defined {V : Type*} (G : SimpleGraph V) (k : ℕ) :
 declare_well_defined {α : Type*} [Fintype α] (H : SimpleGraph α) (n : ℕ) :
   H.antiRamseyNum n if 1 < H.edgeSet.ncard ∨ n < Fintype.card α by
   · exact Set.toFinite _
-  · rcases h_wd with h | h
-    · by_cases hE : Nonempty (⊤ : SimpleGraph (Fin n)).edgeSet
-      · refine ⟨1, fun _ => 0, fun j => ?_, fun f hf => ?_⟩
-        · obtain ⟨e⟩ := hE
-          exact ⟨e, Subsingleton.elim _ _⟩
-        · obtain ⟨a, b, ha, hb, hab⟩ := (Set.one_lt_ncard_iff).1 h
-          exact hab (congrArg Subtype.val (@hf ⟨a, ha⟩ ⟨b, hb⟩ rfl))
-      · refine ⟨0, fun e => (hE ⟨e⟩).elim, fun j => j.elim0, fun f _ => ?_⟩
-        obtain ⟨e⟩ : Nonempty H.edgeSet := (Set.nonempty_of_ncard_ne_zero (by omega)).to_subtype
-        exact hE ⟨f.toHom.mapEdgeSet e⟩
-    · refine ⟨Nat.card (⊤ : SimpleGraph (Fin n)).edgeSet,
-        (fun e => Finite.equivFin (⊤ : SimpleGraph (Fin n)).edgeSet e),
-        (Finite.equivFin (⊤ : SimpleGraph (Fin n)).edgeSet).surjective, fun f _ => ?_⟩
-      have := Fintype.card_le_of_injective f.toHom f.injective
-      simp at this
-      omega
   · refine ⟨Nat.card (⊤ : SimpleGraph (Fin n)).edgeSet, ?_⟩
     rintro k ⟨c, hc, -⟩
     exact (Nat.card_fin k).symm.le.trans (Nat.card_le_card_of_surjective c hc)

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Finset.Lattice.Fold
-import all Mathlib.Data.Finset.Lattice.Fold
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Hom.Defs
 public import WellDefinedMathlib.Mathlib.Data.Finset.Card

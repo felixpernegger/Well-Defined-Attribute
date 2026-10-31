@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Probability.Kernel.WithDensity
-import all Mathlib.Probability.Kernel.WithDensity
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge

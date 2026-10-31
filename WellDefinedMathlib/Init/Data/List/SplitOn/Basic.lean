@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.List.SplitOn.Basic
-import all Init.Data.List.SplitOn.Basic
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.List.Lemmas
 

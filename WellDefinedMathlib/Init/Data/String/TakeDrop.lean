@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.String.TakeDrop
-import all Init.Data.String.TakeDrop
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.String.Substring
 

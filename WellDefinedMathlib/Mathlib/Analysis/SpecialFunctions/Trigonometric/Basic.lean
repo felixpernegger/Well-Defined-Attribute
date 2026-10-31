@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import all Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 public import WellDefinedMathlib.Mathlib.Analysis.Complex.Trigonometric

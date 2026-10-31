@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Logic.Equiv.Defs
-import all Mathlib.Logic.Equiv.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Basic.IsEmpty.Defs
 public import WellDefinedMathlib.Mathlib.Logic.Function.Basic

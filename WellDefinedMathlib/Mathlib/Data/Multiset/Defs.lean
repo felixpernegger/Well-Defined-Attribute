@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Multiset.Defs
-import all Mathlib.Data.Multiset.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.List.Defs
 public import WellDefinedMathlib.Mathlib.Data.Set.Operations

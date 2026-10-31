@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.GaussSum
-import all Mathlib.NumberTheory.GaussSum
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
 public import WellDefinedMathlib.Mathlib.RingTheory.Polynomial.Cyclotomic.Basic

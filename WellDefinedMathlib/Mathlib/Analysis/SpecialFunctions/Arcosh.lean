@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Arcosh
-import all Mathlib.Analysis.SpecialFunctions.Arcosh
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.LogDeriv

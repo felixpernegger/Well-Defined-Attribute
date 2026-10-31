@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.Defs
-import all Mathlib.Topology.Algebra.InfiniteSum.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
 public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation

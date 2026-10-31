@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
-import all Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Products
 

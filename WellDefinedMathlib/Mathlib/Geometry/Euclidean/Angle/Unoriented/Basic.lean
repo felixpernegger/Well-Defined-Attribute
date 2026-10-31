@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
-import all Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs

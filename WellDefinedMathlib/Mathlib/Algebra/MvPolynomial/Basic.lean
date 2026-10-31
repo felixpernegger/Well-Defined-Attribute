@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.MvPolynomial.Basic
-import all Mathlib.Algebra.MvPolynomial.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import WellDefinedMathlib.Mathlib.Algebra.MonoidAlgebra.Defs

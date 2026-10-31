@@ -73,10 +73,11 @@ srcDir = "vendor"
 leanOptions = { autoImplicit = false, weak.linter.mathlibStandardSet = false }
 
 # Well-definedness tags for Mathlib, one module per Mathlib module, and the setup of the
-# benchmarks in `benchmark/`.
+# benchmarks in `benchmark/`. Its modules only declare private certificates, hence no
+# `linter.privateModule`.
 [[lean_lib]]
 name = "WellDefinedMathlib"
-leanOptions = { weak.linter.style.header = false, weak.linter.style.longLine = false }
+leanOptions = { weak.linter.style.header = false, weak.linter.style.longLine = false, weak.linter.privateModule = false }
 
 [[lean_lib]]
 name = "WellDefinedBenchmark"

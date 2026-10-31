@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.KrullDimension.Module
-import all Mathlib.RingTheory.KrullDimension.Module
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv

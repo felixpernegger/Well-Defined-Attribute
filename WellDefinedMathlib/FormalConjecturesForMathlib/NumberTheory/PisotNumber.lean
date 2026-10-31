@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.NumberTheory.PisotNumber
-import all FormalConjecturesForMathlib.NumberTheory.PisotNumber
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.LinearRecurrence
 public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank

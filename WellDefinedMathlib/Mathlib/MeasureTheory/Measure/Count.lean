@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.Count
-import all Mathlib.MeasureTheory.Measure.Count
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Restrict
 

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Fin.VecNotation
-import all Mathlib.Data.Fin.VecNotation
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Nat.Find
 public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic

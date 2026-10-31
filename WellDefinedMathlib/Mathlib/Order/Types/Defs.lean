@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Order.Types.Defs
-import all Mathlib.Order.Types.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Set.Operations
 public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic

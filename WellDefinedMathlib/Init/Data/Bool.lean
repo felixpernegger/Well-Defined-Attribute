@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Bool
-import all Init.Data.Bool
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Array.GetLit
 

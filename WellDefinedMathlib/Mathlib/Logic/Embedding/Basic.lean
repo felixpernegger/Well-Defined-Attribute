@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Logic.Embedding.Basic
-import all Mathlib.Logic.Embedding.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
 public import WellDefinedMathlib.Mathlib.Logic.Function.Iterate

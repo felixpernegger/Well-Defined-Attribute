@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Holor
-import all Mathlib.Data.Holor
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs

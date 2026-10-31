@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Probability.Density
-import all Mathlib.Probability.Density
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic

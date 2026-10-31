@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Integral.SetToL1.Function
-import all Mathlib.MeasureTheory.Integral.SetToL1.Function
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.L1Space.Integrable
 

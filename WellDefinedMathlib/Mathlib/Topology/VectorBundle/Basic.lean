@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Topology.VectorBundle.Basic
-import all Mathlib.Topology.VectorBundle.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
 public import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed

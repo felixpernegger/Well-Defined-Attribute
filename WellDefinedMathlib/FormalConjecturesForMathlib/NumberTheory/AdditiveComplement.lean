@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.NumberTheory.AdditiveComplement
-import all FormalConjecturesForMathlib.NumberTheory.AdditiveComplement
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import WellDefinedMathlib.Mathlib.Data.Nat.Find

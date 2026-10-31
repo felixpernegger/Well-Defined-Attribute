@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import all Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Multiset.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Prod

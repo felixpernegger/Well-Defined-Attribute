@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Nat.PadicValNat
-import all Mathlib.Data.Nat.PadicValNat
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
 

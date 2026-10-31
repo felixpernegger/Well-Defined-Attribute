@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.LinearPMap
-import all Mathlib.Analysis.InnerProductSpace.LinearPMap
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
 public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2

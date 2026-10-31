@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic

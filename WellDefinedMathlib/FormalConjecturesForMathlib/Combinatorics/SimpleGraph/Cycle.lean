@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cycle
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cycle
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.CycleGraph
 public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic

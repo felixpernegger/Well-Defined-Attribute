@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated
-import all FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Basic.ENNReal.Basic
 public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation

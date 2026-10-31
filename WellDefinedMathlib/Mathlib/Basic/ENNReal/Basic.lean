@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Basic.ENNReal.Basic
-import all Mathlib.Basic.ENNReal.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Basic.NNReal.Defs
 

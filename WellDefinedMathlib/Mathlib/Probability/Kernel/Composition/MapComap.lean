@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Probability.Kernel.Composition.MapComap
-import all Mathlib.Probability.Kernel.Composition.MapComap
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Lebesgue.Basic

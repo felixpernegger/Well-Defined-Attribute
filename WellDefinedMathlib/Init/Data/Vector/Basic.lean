@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Vector.Basic
-import all Init.Data.Vector.Basic
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Array.MinMax
 public import WellDefinedMathlib.Init.Data.Array.OfFn

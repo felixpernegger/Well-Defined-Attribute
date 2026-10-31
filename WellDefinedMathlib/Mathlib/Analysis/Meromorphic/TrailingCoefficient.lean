@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Meromorphic.TrailingCoefficient
-import all Mathlib.Analysis.Meromorphic.TrailingCoefficient
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Meromorphic.Order
 

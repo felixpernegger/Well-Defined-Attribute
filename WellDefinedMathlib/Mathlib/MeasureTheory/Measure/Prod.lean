@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.Prod
-import all Mathlib.MeasureTheory.Measure.Prod
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Lebesgue.Basic

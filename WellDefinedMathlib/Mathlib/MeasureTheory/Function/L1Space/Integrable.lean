@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import all Mathlib.MeasureTheory.Function.L1Space.Integrable
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant

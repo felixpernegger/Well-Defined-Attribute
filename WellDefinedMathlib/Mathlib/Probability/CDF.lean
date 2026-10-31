@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Probability.CDF
-import all Mathlib.Probability.CDF
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge

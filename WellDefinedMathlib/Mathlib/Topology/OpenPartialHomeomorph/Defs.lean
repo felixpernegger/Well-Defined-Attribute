@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.Defs
-import all Mathlib.Topology.OpenPartialHomeomorph.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
 public import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic

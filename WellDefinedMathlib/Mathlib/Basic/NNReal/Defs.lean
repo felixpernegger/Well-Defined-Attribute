@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Basic.NNReal.Defs
-import all Mathlib.Basic.NNReal.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
 

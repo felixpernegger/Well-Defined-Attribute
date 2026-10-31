@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Function.AEEqFun
-import all Mathlib.MeasureTheory.Function.AEEqFun
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Lebesgue.Basic

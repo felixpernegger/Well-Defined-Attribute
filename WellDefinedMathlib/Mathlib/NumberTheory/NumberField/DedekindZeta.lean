@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.NumberField.DedekindZeta
-import all Mathlib.NumberTheory.NumberField.DedekindZeta
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.NumberTheory.LSeries.Basic
 public import WellDefinedMathlib.Mathlib.NumberTheory.NumberField.ClassNumber

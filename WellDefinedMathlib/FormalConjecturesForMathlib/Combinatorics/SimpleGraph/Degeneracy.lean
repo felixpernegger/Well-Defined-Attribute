@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Basic
 

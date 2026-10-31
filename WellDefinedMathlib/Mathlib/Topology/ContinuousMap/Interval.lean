@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Topology.ContinuousMap.Interval
-import all Mathlib.Topology.ContinuousMap.Interval
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
 public import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite

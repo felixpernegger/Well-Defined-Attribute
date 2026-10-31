@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Dynamics.PeriodicPts.Defs
-import all Mathlib.Dynamics.PeriodicPts.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
 public import WellDefinedMathlib.Mathlib.Data.PNat.Notation

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.Height.NumberField
-import all Mathlib.NumberTheory.Height.NumberField
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
 public import WellDefinedMathlib.Mathlib.NumberTheory.Height.Basic

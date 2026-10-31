@@ -1,7 +1,6 @@
 module
 
 public import LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.SingularValue
-import all LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.SingularValue
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv

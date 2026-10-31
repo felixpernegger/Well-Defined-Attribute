@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Convex.Hull
-import all Mathlib.Analysis.Convex.Hull
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod

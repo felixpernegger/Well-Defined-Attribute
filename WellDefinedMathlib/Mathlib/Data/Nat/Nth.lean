@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Nat.Nth
-import all Mathlib.Data.Nat.Nth
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Sort
 public import WellDefinedMathlib.Mathlib.Data.Nat.Count

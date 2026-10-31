@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
-import all Mathlib.NumberTheory.NumberField.Discriminant.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.RingTheory.Discriminant
 public import WellDefinedMathlib.Mathlib.RingTheory.KrullDimension.Basic

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Polynomial.HasseDeriv
-import all Mathlib.Algebra.Polynomial.HasseDeriv
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
 public import WellDefinedMathlib.Mathlib.Data.ENat.Basic

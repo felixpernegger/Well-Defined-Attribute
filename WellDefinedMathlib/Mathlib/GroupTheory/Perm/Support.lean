@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.GroupTheory.Perm.Support
-import all Mathlib.GroupTheory.Perm.Support
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Data.Finset.Prod

@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.String.Length
-import all Init.Data.String.Length
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.String.Basic
 

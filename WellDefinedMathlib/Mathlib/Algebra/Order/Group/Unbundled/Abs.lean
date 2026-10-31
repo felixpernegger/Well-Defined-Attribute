@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Order.Group.Unbundled.Abs
-import all Mathlib.Algebra.Order.Group.Unbundled.Abs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
 public import WellDefinedMathlib.Mathlib.Data.Set.Operations

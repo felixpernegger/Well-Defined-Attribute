@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Computability.Complexity
-import all FormalConjecturesForMathlib.Computability.Complexity
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Defs

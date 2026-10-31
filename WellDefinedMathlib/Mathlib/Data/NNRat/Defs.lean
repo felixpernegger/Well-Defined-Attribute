@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.NNRat.Defs
-import all Mathlib.Data.NNRat.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs

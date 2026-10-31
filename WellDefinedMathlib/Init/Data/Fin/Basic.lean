@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Fin.Basic
-import all Init.Data.Fin.Basic
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Nat.Bitwise.Basic
 

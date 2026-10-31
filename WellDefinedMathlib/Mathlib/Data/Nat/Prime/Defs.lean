@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Nat.Prime.Defs
-import all Mathlib.Data.Nat.Prime.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
 public import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs

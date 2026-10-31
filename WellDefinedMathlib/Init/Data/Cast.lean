@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Cast
-import all Init.Data.Cast
 public import WellDefined
 public import WellDefinedMathlib.Init.Prelude
 

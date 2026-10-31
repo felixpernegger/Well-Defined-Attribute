@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.PrimeCounting
-import all Mathlib.NumberTheory.PrimeCounting
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Nat.Nth
 public import WellDefinedMathlib.Mathlib.Data.Nat.Totient

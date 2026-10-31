@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
-import all Mathlib.Probability.ProbabilityMassFunction.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Restrict
 

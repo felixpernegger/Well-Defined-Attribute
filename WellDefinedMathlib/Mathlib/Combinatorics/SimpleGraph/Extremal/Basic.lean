@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Extremal.Basic
-import all Mathlib.Combinatorics.SimpleGraph.Extremal.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph

@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Data.Nat.Full
-import all FormalConjecturesForMathlib.Data.Nat.Full
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership

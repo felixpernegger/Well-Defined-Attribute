@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.Restrict
-import all Mathlib.MeasureTheory.Measure.Restrict
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Comap
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Sum

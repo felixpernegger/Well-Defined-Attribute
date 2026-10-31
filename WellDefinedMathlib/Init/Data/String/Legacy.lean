@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.String.Legacy
-import all Init.Data.String.Legacy
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.String.Basic
 

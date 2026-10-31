@@ -14,9 +14,10 @@ mirrored libraries (`Lean`, Batteries). The vendored `FormalConjecturesForMathli
 declaring definitions that formal-conjectures' statements use; 26 more need a vendor update) and
 `LiveLeanTriathlonSorry` are mirrored the same way. Each Mathlib mirror module imports its mirrored
 module, `Core` and the mirrors of its nearest mirrored ancestors. Mirror modules are modules
-(`module`, `public import …`, `@[expose] public section`) and also `import all` their mirrored
-module, so that tags can check the values it does not expose (see "Modules" in the root
-`CLAUDE.md`). Files outside the mirror only tag their own declarations.
+(`module`, `public import …`, `@[expose] public section`); where a checked tag needs a value that
+a module `M` does not expose, its check fails naming `M`, and the mirror gets `import all M` by hand
+(kept by `sync`; see "Modules" in the root `CLAUDE.md`). Files outside the mirror only tag their
+own declarations.
 
 The mirror was copied from the frozen `Archive/WellDefinedOldMathlib/` (2026-10-26) and is
 maintained here now, with `scripts/mirror.py` (Lean side: `WellDefined.Mirror`, `MirrorDump`,
@@ -25,8 +26,8 @@ maintained here now, with `scripts/mirror.py` (Lean side: `WellDefined.Mirror`, 
 - `#well_defined_home (xs) : p if [cs]` (in a scratch file importing Mathlib) prints the home.
 - `python3 scripts/mirror.py --help` lists the subcommands (`add`, `sync [--core]`, `check`,
   `triage`, `build`, `bump`, `scan`, `usage`, `plan`).
-- In a mirror module the module header (`module`, the imports, `import all` of the mirrored
-  module) and the `--|` lines (checklist: signature + docstring of
+- In a mirror module the module header (`module`, the public imports; not the `import all`
+  lines) and the `--|` lines (checklist: signature + docstring of
   each declaration of `Mathlib.M`) are generated; the rest is hand-written. A tag goes below the
   checklist entry of its head; an entry is reviewed if a tag mentions it (`if []`: total), or if
   it has a hand-written line `-- total` or `-- skip: <reason>` (out of scope). Tags whose head

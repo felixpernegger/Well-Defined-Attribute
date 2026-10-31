@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms
-import all Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero

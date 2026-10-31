@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Girth
-import all Mathlib.Combinatorics.SimpleGraph.Girth
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.CycleGraph
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Diam

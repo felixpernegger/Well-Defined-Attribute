@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Polynomial.Basic
-import all Mathlib.Algebra.Polynomial.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.EReal.Inv
-import all Mathlib.Data.EReal.Inv
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Data.EReal.Operations

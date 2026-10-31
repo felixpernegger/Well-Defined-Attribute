@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
-import all Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod

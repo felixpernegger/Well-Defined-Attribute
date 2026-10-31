@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Order.MinMaxOn
-import all Init.Data.Order.MinMaxOn
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Order.Ord
 

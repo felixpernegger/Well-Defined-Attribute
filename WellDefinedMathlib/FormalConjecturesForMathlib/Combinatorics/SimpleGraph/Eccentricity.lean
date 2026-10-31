@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Diam

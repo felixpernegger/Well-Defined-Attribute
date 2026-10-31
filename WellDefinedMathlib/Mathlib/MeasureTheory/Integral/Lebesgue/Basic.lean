@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import all Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.SimpleFunc
 

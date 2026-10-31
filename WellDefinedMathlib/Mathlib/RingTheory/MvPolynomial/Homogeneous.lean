@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import all Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots

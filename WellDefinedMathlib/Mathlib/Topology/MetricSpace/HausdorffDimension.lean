@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
-import all Mathlib.Topology.MetricSpace.HausdorffDimension
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Hausdorff

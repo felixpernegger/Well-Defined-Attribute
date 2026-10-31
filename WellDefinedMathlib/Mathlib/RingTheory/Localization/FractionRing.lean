@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.Localization.FractionRing
-import all Mathlib.RingTheory.Localization.FractionRing
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic

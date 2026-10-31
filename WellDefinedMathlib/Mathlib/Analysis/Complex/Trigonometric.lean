@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Complex.Trigonometric
-import all Mathlib.Analysis.Complex.Trigonometric
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Complex.Exponential
 

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
-import all Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Complex.Log
 public import WellDefinedMathlib.Mathlib.CategoryTheory.ConcreteCategory.Forget

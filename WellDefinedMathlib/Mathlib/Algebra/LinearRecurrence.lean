@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.LinearRecurrence
-import all Mathlib.Algebra.LinearRecurrence
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs

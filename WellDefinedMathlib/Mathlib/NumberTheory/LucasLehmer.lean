@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.LucasLehmer
-import all Mathlib.NumberTheory.LucasLehmer
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.NumberTheory.Fermat
 

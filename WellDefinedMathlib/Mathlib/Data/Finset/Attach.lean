@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Finset.Attach
-import all Mathlib.Data.Finset.Attach
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Multiset.MapFold
 public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic

@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.NumberTheory.WieferichPrime
-import all FormalConjecturesForMathlib.NumberTheory.WieferichPrime
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
 public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs

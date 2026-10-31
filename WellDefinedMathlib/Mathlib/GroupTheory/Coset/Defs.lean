@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.GroupTheory.Coset.Defs
-import all Mathlib.GroupTheory.Coset.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Scalar

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Finset.Density
-import all Mathlib.Data.Finset.Density
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero

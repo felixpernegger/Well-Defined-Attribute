@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.PowerSeries.PiTopology
-import all Mathlib.RingTheory.PowerSeries.PiTopology
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
 public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs

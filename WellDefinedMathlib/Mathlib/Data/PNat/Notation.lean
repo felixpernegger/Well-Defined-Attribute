@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.PNat.Notation
-import all Mathlib.Data.PNat.Notation
 public import WellDefinedMathlib.Core
 
 /-!

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
-import all Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
 public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice

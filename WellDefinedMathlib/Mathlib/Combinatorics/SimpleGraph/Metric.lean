@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Metric
-import all Mathlib.Combinatorics.SimpleGraph.Metric
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic

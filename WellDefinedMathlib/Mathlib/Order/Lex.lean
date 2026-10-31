@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Order.Lex
-import all Mathlib.Order.Lex
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
 

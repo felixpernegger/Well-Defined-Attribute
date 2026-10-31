@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.Dimension.Finrank
-import all Mathlib.LinearAlgebra.Dimension.Finrank
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Basic
 

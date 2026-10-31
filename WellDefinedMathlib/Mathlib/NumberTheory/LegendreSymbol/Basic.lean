@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.LegendreSymbol.Basic
-import all Mathlib.NumberTheory.LegendreSymbol.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv

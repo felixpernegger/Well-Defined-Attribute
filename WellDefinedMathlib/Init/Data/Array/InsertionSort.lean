@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Array.InsertionSort
-import all Init.Data.Array.InsertionSort
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Array.Basic
 

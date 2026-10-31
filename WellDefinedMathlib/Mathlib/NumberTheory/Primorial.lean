@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.Primorial
-import all Mathlib.NumberTheory.Primorial
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors

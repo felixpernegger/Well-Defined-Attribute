@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.AlgebraicGeometry.Modules.Presheaf
-import all Mathlib.AlgebraicGeometry.Modules.Presheaf
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.Scheme
 

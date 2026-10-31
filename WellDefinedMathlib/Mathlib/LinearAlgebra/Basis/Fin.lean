@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.Basis.Fin
-import all Mathlib.LinearAlgebra.Basis.Fin
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod

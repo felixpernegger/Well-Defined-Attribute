@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Order.Filter.Cofinite
-import all Mathlib.Order.Filter.Cofinite
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Max
 public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset

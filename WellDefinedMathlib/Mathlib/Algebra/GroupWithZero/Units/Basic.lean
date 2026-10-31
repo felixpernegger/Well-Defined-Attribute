@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.GroupWithZero.Units.Basic
-import all Mathlib.Algebra.GroupWithZero.Units.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Basic.IsEmpty.Defs
 public import WellDefinedMathlib.Mathlib.Logic.Function.Iterate

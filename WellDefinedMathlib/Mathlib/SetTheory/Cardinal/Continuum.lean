@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.SetTheory.Cardinal.Continuum
-import all Mathlib.SetTheory.Cardinal.Continuum
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 

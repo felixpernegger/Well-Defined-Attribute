@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Int.DivMod.Basic
-import all Init.Data.Int.DivMod.Basic
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Int.Basic
 public import WellDefinedMathlib.Init.Data.Nat.Div.Basic

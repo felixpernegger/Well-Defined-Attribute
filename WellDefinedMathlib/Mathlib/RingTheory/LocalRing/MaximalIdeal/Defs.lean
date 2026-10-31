@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
-import all Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Span
 

@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Fin.OverflowAware
-import all Init.Data.Fin.OverflowAware
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Fin.Lemmas
 

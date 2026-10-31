@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
-import all Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral

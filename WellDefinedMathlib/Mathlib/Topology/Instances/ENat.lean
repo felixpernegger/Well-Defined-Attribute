@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Topology.Instances.ENat
-import all Mathlib.Topology.Instances.ENat
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Set.Basic

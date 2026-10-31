@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Nat.Find
-import all Mathlib.Data.Nat.Find
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Set.Defs
 

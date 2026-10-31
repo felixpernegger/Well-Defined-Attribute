@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import all Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs

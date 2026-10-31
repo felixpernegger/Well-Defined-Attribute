@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.List.ControlImpl
-import all Init.Data.List.ControlImpl
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.List.Impl
 

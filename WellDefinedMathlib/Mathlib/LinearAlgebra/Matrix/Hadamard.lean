@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Hadamard
-import all Mathlib.LinearAlgebra.Matrix.Hadamard
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Trace
 

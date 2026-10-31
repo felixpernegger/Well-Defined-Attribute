@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.Dirac.Def
-import all Mathlib.MeasureTheory.Measure.Dirac.Def
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 

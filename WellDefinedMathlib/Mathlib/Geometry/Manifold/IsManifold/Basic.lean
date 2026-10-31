@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
-import all Mathlib.Geometry.Manifold.IsManifold.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 public import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul

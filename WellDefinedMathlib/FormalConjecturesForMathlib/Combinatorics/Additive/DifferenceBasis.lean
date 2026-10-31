@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis
-import all FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic
 

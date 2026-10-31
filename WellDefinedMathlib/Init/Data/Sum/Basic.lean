@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Sum.Basic
-import all Init.Data.Sum.Basic
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Bool
 

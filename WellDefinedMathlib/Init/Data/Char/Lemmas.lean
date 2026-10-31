@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Char.Lemmas
-import all Init.Data.Char.Lemmas
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Rat.Lemmas
 

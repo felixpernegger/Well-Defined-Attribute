@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.LSeries.Basic
-import all Mathlib.NumberTheory.LSeries.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull

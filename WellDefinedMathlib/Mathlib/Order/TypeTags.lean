@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Order.TypeTags
-import all Mathlib.Order.TypeTags
 public import WellDefinedMathlib.Core
 
 /-!

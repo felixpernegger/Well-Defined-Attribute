@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Data.Set.Density
-import all FormalConjecturesForMathlib.Data.Set.Density
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real

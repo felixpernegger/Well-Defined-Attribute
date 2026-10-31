@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Nat.Fold
-import all Init.Data.Nat.Fold
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.List.FinRange
 

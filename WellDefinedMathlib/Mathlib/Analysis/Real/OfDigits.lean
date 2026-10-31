@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Real.OfDigits
-import all Mathlib.Analysis.Real.OfDigits
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
 

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.PNat.Basic
-import all Mathlib.Data.PNat.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
 public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs

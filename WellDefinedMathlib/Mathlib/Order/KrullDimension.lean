@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Order.KrullDimension
-import all Mathlib.Order.KrullDimension
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation

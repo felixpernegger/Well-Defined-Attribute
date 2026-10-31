@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.RootSystem.Defs
-import all Mathlib.LinearAlgebra.RootSystem.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Scalar
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename

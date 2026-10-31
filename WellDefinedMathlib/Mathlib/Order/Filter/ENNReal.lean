@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Order.Filter.ENNReal
-import all Mathlib.Order.Filter.ENNReal
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
 public import WellDefinedMathlib.Mathlib.Data.EReal.Basic

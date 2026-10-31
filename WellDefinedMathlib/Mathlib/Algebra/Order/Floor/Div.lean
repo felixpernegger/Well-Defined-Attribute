@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Order.Floor.Div
-import all Mathlib.Algebra.Order.Floor.Div
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
 public import WellDefinedMathlib.Mathlib.Data.Finset.Max

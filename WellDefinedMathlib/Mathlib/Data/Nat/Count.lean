@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Nat.Count
-import all Mathlib.Data.Nat.Count
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
 

@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Nat.Coprime
-import all Init.Data.Nat.Coprime
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Nat.Gcd
 

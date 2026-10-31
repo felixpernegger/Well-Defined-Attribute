@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique

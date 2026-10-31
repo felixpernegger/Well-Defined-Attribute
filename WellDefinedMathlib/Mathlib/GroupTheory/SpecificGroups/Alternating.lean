@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.GroupTheory.SpecificGroups.Alternating
-import all Mathlib.GroupTheory.SpecificGroups.Alternating
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Nat.Totient
 public import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Fin

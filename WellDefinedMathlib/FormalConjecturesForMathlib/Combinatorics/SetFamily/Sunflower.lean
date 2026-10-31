@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SetFamily.Sunflower
-import all FormalConjecturesForMathlib.Combinatorics.SetFamily.Sunflower
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Set.Card
 

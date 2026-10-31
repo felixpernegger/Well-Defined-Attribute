@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.ModelTheory.Algebra.Ring.Basic
-import all Mathlib.ModelTheory.Algebra.Ring.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation

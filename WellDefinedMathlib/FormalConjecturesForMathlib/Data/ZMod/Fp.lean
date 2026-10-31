@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Data.ZMod.Fp
-import all FormalConjecturesForMathlib.Data.ZMod.Fp
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 

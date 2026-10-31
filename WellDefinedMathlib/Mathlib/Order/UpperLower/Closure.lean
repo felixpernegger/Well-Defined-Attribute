@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Order.UpperLower.Closure
-import all Mathlib.Order.UpperLower.Closure
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 public import WellDefinedMathlib.Mathlib.Order.SetNotation

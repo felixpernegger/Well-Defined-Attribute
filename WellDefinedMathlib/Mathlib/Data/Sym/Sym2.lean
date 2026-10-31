@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Sym.Sym2
-import all Mathlib.Data.Sym.Sym2
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
 

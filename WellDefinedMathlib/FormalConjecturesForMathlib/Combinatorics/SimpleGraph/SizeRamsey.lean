@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SizeRamsey
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SizeRamsey
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
 public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset

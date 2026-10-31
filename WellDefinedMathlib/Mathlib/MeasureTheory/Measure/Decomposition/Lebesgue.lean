@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
-import all Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Prod
 

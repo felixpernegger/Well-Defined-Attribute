@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Nat.Bits
-import all Mathlib.Data.Nat.Bits
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.List.Defs
 

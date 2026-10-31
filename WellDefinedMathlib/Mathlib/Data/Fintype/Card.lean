@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Fintype.Card
-import all Mathlib.Data.Fintype.Card
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Card
 public import WellDefinedMathlib.Mathlib.Data.Fintype.Sets

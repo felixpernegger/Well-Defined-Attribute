@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.NumberTheory.PracticalNumbers
-import all FormalConjecturesForMathlib.NumberTheory.PracticalNumbers
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete
 public import WellDefinedMathlib.Mathlib.NumberTheory.Divisors

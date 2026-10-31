@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.MvPolynomial.Rename
-import all Mathlib.Algebra.MvPolynomial.Rename
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Eval
 

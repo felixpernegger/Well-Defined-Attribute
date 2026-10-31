@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Prod
 
@@ -33,7 +32,6 @@ declare_well_defined {α : Type*} (G : SimpleGraph α) :
     G.dominationNumber if ∃ D : Finset α, G.IsDominating (D : Set α) by
   · obtain ⟨D, hD⟩ := h_wd
     exact ⟨D.card, D, hD, rfl⟩
-  · simp
 
 --| def SimpleGraph.computable_dom_num.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α]
 --|    (G : SimpleGraph α) [DecidableRel G.Adj] : ℕ
@@ -53,7 +51,6 @@ declare_well_defined {α : Type*} (G : SimpleGraph α) :
   G.totalDominationNumber if ∃ D : Finset α, G.IsTotalDominating (D : Set α) by
   · obtain ⟨D, hD⟩ := h_wd
     exact ⟨D.card, D, hD, rfl⟩
-  · exact ⟨0, fun _ _ => Nat.zero_le _⟩
 
 --| def SimpleGraph.IsConnectedDominating.{u_1} {α : Type u_1} (G : SimpleGraph α)
 --|    (D : Set α) : Prop
@@ -68,7 +65,6 @@ declare_well_defined {α : Type*} (G : SimpleGraph α) :
   G.connectedDominationNumber if ∃ D : Finset α, G.IsConnectedDominating (D : Set α) by
   · obtain ⟨D, hD⟩ := h_wd
     exact ⟨D.card, D, hD, rfl⟩
-  · exact ⟨0, fun _ _ => Nat.zero_le _⟩
 
 --| def SimpleGraph.IsIndepDominating.{u_1} {α : Type u_1} (G : SimpleGraph α) (D : Set α) :
 --|    Prop
@@ -81,7 +77,6 @@ declare_well_defined {α : Type*} (G : SimpleGraph α) :
   G.indepDominationNumber if ∃ D : Finset α, G.IsIndepDominating (D : Set α) by
   · obtain ⟨D, hD⟩ := h_wd
     exact ⟨D.card, D, hD.1, hD.2, rfl⟩
-  · exact ⟨0, fun _ _ => Nat.zero_le _⟩
 
 --| def SimpleGraph.IsEdgeCover.{u_1} {α : Type u_1} (G : SimpleGraph α) (M : Set (Sym2 α)) :
 --|    Prop
@@ -96,7 +91,6 @@ declare_well_defined {α : Type*} (G : SimpleGraph α) :
   G.edgeCoverNumber if ∃ M : Finset (Sym2 α), G.IsEdgeCover (M : Set (Sym2 α)) by
   · obtain ⟨M, hM⟩ := h_wd
     exact ⟨M.card, M, hM, rfl⟩
-  · exact ⟨0, fun _ _ => Nat.zero_le _⟩
 
 --| def SimpleGraph.edgesAdjacent.{u_1} {α : Type u_1} (e e' : Sym2 α) : Prop
 -- total
@@ -112,6 +106,5 @@ declare_well_defined {α : Type*} (G : SimpleGraph α) :
   G.edgeDominationNumber if ∃ M : Finset (Sym2 α), G.IsEdgeDominating (M : Set (Sym2 α)) by
   · obtain ⟨M, hM⟩ := h_wd
     exact ⟨M.card, M, hM, rfl⟩
-  · exact ⟨0, fun _ _ => Nat.zero_le _⟩
 
 /-! ## Tags of operations not declared in this module -/

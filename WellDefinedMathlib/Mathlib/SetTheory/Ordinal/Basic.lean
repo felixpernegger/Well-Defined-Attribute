@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.SetTheory.Ordinal.Basic
-import all Mathlib.SetTheory.Ordinal.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic

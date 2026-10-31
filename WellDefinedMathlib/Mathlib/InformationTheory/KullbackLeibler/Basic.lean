@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.InformationTheory.KullbackLeibler.Basic
-import all Mathlib.InformationTheory.KullbackLeibler.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic

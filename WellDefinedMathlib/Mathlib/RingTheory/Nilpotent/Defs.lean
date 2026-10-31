@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.Nilpotent.Defs
-import all Mathlib.RingTheory.Nilpotent.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
 public import WellDefinedMathlib.Mathlib.Data.Finset.Max
@@ -27,7 +26,6 @@ open WellDefined
 declare_well_defined {R : Type*} [Zero R] [Pow R ℕ] (x : R) :
     nilpotencyClass x if IsNilpotent x by
   · exact h_wd
-  · exact ⟨0, fun k _ => Nat.zero_le k⟩
 
 --| def IsRadical.{u_1} {R : Type u_1} [Dvd R] [Pow R ℕ] (y : R) : Prop
 --|   An element `y` in a monoid is radical if for any element `x`, `y` divides `x` whenever it

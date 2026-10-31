@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Subgraph
-import all Mathlib.Combinatorics.SimpleGraph.Subgraph
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.DeleteEdges
 

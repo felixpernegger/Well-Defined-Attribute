@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
-import all Mathlib.Probability.Kernel.Composition.MeasureCompProd
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 public import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.CompProd

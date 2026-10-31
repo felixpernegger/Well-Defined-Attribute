@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Nat.Fib.Basic
-import all Mathlib.Data.Nat.Fib.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs

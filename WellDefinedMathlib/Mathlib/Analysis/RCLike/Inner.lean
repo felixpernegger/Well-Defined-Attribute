@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.RCLike.Inner
-import all Mathlib.Analysis.RCLike.Inner
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
 

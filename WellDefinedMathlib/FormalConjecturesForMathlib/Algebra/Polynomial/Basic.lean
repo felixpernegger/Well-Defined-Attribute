@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Algebra.Polynomial.Basic
-import all FormalConjecturesForMathlib.Algebra.Polynomial.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs

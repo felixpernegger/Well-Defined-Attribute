@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees
 public import WellDefinedMathlib.Mathlib.Data.DFinsupp.Defs

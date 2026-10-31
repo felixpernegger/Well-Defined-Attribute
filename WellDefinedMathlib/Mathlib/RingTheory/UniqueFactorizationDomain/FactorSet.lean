@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
-import all Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs

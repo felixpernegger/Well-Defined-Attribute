@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.GCDMonoid.Finset
-import all Mathlib.Algebra.GCDMonoid.Finset
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs

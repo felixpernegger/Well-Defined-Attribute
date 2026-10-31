@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Nat.MaxPrimeFac
-import all Mathlib.Data.Nat.MaxPrimeFac
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Max
 public import WellDefinedMathlib.Mathlib.Data.Nat.PrimeFin

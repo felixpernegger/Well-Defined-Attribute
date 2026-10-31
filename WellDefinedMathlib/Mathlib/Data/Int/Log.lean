@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Int.Log
-import all Mathlib.Data.Int.Log
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs

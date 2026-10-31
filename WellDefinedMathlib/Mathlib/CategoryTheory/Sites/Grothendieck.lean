@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.CategoryTheory.Sites.Grothendieck
-import all Mathlib.CategoryTheory.Sites.Grothendieck
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
 public import WellDefinedMathlib.Mathlib.Data.Finset.Union

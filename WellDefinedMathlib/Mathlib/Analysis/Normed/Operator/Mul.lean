@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Normed.Operator.Mul
-import all Mathlib.Analysis.Normed.Operator.Mul
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull

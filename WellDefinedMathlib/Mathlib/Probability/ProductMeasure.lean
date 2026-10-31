@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Probability.ProductMeasure
-import all Mathlib.Probability.ProductMeasure
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic

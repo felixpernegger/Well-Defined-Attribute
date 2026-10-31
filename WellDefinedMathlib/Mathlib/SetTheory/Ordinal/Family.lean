@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.SetTheory.Ordinal.Family
-import all Mathlib.SetTheory.Ordinal.Family
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Arithmetic
 

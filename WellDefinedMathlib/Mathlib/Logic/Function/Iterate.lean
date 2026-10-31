@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Logic.Function.Iterate
-import all Mathlib.Logic.Function.Iterate
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Logic.Function.Basic
 

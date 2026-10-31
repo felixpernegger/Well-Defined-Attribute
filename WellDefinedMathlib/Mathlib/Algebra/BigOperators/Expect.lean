@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.BigOperators.Expect
-import all Mathlib.Algebra.BigOperators.Expect
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Basic

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Set.Card
-import all Mathlib.Data.Set.Card
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
 

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Combinatorics.Matroid.Circuit
-import all Mathlib.Combinatorics.Matroid.Circuit
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Closure
 

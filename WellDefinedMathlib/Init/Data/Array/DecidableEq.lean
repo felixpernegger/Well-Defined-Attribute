@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Array.DecidableEq
-import all Init.Data.Array.DecidableEq
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.List.Lemmas
 public import WellDefinedMathlib.Init.Data.Nat.Lemmas

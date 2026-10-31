@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.EReal.Operations
-import all Mathlib.Data.EReal.Operations
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.EReal.Basic
 

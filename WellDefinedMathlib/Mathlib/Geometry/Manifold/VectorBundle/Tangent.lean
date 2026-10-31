@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import all Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Geometry.Manifold.MFDeriv.Defs
 public import WellDefinedMathlib.Mathlib.Topology.VectorBundle.Basic

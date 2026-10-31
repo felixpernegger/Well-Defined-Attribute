@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.AlgebraicTopology.DoldKan.FunctorGamma
-import all Mathlib.AlgebraicTopology.DoldKan.FunctorGamma
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Homology.HomologicalComplex

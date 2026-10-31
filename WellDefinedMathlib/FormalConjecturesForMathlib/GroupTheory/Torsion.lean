@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.GroupTheory.Torsion
-import all FormalConjecturesForMathlib.GroupTheory.Torsion
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
 

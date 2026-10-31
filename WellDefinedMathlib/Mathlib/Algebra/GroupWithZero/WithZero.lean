@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.GroupWithZero.WithZero
-import all Mathlib.Algebra.GroupWithZero.WithZero
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic

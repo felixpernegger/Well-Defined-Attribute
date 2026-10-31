@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import all Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic

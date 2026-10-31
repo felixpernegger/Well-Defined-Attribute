@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Fourier.AddCircle
-import all Mathlib.Analysis.Fourier.AddCircle
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic

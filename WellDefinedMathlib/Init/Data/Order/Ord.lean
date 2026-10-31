@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Order.Ord
-import all Init.Data.Order.Ord
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Array.DecidableEq
 public import WellDefinedMathlib.Init.Data.Ord.Basic

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Finite
-import all Mathlib.Combinatorics.SimpleGraph.Finite
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Maps
 public import WellDefinedMathlib.Mathlib.Data.Finset.Max

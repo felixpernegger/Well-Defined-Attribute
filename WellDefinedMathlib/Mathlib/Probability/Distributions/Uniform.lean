@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Probability.Distributions.Uniform
-import all Mathlib.Probability.Distributions.Uniform
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Probability.Distributions.Bernoulli
 public import WellDefinedMathlib.Mathlib.Probability.ProbabilityMassFunction.Basic

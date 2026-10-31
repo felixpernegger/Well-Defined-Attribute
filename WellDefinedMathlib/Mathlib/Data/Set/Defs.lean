@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Set.Defs
-import all Mathlib.Data.Set.Defs
 public import WellDefinedMathlib.Core
 
 /-!

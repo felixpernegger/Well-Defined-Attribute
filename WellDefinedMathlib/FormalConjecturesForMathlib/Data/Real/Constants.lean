@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Data.Real.Constants
-import all FormalConjecturesForMathlib.Data.Real.Constants
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Haar.OfBasis

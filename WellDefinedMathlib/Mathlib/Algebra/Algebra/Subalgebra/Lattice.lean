@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import all Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod

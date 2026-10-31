@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Char.Basic
-import all Init.Data.Char.Basic
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Fin.Basic
 

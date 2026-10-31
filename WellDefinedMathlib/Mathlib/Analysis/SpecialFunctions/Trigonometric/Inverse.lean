@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import all Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 

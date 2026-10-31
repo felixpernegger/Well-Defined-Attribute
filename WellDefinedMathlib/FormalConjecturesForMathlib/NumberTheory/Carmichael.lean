@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.NumberTheory.Carmichael
-import all FormalConjecturesForMathlib.NumberTheory.Carmichael
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.FormalConjecturesForMathlib.Data.Nat.Prime.Composite
 public import WellDefinedMathlib.Mathlib.Algebra.Homology.EulerCharacteristic

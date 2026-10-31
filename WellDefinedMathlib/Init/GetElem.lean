@@ -1,7 +1,6 @@
 module
 
 public import Init.GetElem
-import all Init.GetElem
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Option.Basic
 public import WellDefinedMathlib.Init.Util

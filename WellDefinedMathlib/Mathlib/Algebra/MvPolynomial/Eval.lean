@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.MvPolynomial.Eval
-import all Mathlib.Algebra.MvPolynomial.Eval
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Basic
 

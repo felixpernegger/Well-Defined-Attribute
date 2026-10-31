@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.Dimension.Basic
-import all Mathlib.LinearAlgebra.Dimension.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod

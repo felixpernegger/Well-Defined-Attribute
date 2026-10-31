@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Module.Submodule.Map
-import all Mathlib.Algebra.Module.Submodule.Map
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs

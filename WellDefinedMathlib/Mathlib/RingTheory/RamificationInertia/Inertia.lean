@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.RamificationInertia.Inertia
-import all Mathlib.RingTheory.RamificationInertia.Inertia
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Round

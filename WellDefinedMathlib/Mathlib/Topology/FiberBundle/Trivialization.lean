@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Topology.FiberBundle.Trivialization
-import all Mathlib.Topology.FiberBundle.Trivialization
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
 public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic

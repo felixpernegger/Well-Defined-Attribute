@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Array.Attach
-import all Init.Data.Array.Attach
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Array.Lemmas
 

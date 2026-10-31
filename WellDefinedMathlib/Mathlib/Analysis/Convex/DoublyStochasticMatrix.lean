@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Convex.DoublyStochasticMatrix
-import all Mathlib.Analysis.Convex.DoublyStochasticMatrix
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
 public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2

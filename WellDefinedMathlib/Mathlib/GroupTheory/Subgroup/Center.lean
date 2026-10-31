@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.GroupTheory.Subgroup.Center
-import all Mathlib.GroupTheory.Subgroup.Center
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.Ker
 

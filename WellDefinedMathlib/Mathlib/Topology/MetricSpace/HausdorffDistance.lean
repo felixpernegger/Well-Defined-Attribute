@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
-import all Mathlib.Topology.MetricSpace.HausdorffDistance
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs

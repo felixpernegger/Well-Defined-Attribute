@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup
-import all FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
 public import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central

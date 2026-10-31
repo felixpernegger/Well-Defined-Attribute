@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Array.QSort.Basic
-import all Init.Data.Array.QSort.Basic
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Ord.Basic
 public import WellDefinedMathlib.Init.Data.Vector.Basic

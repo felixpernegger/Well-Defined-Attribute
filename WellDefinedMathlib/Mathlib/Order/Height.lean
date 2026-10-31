@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Order.Height
-import all Mathlib.Order.Height
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 public import WellDefinedMathlib.Mathlib.Data.Set.Card

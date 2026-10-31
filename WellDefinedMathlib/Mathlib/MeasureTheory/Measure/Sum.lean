@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.Sum
-import all Mathlib.MeasureTheory.Measure.Sum
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 

@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees
-import all FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Rat.Init
-import all Mathlib.Data.Rat.Init
 public import WellDefinedMathlib.Core
 
 /-!

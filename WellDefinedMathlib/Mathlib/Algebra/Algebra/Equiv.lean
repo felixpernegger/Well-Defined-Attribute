@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Algebra.Equiv
-import all Mathlib.Algebra.Algebra.Equiv
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Hom
 

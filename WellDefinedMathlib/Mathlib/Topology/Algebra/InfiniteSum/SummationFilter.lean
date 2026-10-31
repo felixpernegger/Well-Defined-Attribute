@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.SummationFilter
-import all Mathlib.Topology.Algebra.InfiniteSum.SummationFilter
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
 public import WellDefinedMathlib.Mathlib.Order.LiminfLimsup

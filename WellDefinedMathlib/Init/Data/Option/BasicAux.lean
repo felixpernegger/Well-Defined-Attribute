@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Option.BasicAux
-import all Init.Data.Option.BasicAux
 public import WellDefined
 public import WellDefinedMathlib.Init.Util
 

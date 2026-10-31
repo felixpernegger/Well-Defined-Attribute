@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Data.ZMod.PerfectDifferenceSet
-import all FormalConjecturesForMathlib.Data.ZMod.PerfectDifferenceSet
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.Units.Basic
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs

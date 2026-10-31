@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Group.Subgroup.Lattice
-import all Mathlib.Algebra.Group.Subgroup.Lattice
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Prod
 public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic

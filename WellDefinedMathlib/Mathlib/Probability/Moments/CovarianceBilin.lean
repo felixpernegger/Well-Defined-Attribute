@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Probability.Moments.CovarianceBilin
-import all Mathlib.Probability.Moments.CovarianceBilin
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Probability.Moments.Basic
 public import WellDefinedMathlib.Mathlib.Probability.Moments.CovarianceBilinDual

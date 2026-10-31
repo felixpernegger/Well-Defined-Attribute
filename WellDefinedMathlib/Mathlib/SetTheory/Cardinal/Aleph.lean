@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.SetTheory.Cardinal.Aleph
-import all Mathlib.SetTheory.Cardinal.Aleph
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
 public import WellDefinedMathlib.Mathlib.Data.ENat.Basic

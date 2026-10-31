@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.FactorisationProperties
-import all Mathlib.NumberTheory.FactorisationProperties
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator

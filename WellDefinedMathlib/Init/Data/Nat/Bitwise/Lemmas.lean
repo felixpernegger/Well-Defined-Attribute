@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Nat.Bitwise.Lemmas
-import all Init.Data.Nat.Bitwise.Lemmas
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Nat.Lemmas
 

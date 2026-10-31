@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.CategoryTheory.Sites.Over
-import all Mathlib.CategoryTheory.Sites.Over
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.CategoryTheory.ConcreteCategory.Forget

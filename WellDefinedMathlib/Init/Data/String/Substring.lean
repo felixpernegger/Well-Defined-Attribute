@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.String.Substring
-import all Init.Data.String.Substring
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Fin.Iterate
 public import WellDefinedMathlib.Init.Data.Order.Ord

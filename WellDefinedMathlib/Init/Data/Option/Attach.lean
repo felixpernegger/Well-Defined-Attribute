@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Option.Attach
-import all Init.Data.Option.Attach
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Array.Attach
 

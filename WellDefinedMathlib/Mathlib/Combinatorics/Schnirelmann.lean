@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Combinatorics.Schnirelmann
-import all Mathlib.Combinatorics.Schnirelmann
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs

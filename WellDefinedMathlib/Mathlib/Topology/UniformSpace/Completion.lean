@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Topology.UniformSpace.Completion
-import all Mathlib.Topology.UniformSpace.Completion
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
 public import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite

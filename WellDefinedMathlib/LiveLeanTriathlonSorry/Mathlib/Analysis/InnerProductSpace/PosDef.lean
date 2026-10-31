@@ -1,7 +1,6 @@
 module
 
 public import LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.PosDef
-import all LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.PosDef
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2

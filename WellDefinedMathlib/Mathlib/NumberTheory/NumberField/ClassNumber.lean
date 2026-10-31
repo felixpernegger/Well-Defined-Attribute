@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.NumberTheory.NumberField.ClassNumber
-import all Mathlib.NumberTheory.NumberField.ClassNumber
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.Base

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Matrix.Basis
-import all Mathlib.Data.Matrix.Basis
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic

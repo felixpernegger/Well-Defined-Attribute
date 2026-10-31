@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Lie.SerreConstruction
-import all Mathlib.Algebra.Lie.SerreConstruction
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots

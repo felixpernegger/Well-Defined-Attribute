@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Array.BasicAux
-import all Init.Data.Array.BasicAux
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Bool
 public import WellDefinedMathlib.Init.Data.Prod

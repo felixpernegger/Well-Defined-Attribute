@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.CategoryTheory.ConcreteCategory.Forget
-import all Mathlib.CategoryTheory.ConcreteCategory.Forget
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.CategoryTheory.Discrete.Basic
 public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.AlgebraicGeometry.Scheme
-import all Mathlib.AlgebraicGeometry.Scheme
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Category.ModuleCat.Basic
 public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank

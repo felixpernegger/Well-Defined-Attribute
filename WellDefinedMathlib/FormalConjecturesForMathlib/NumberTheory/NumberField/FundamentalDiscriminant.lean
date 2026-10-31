@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant
-import all FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors

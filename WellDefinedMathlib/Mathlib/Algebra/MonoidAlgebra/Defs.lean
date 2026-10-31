@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.MonoidAlgebra.Defs
-import all Mathlib.Algebra.MonoidAlgebra.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
 

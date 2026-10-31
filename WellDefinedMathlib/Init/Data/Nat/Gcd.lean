@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Nat.Gcd
-import all Init.Data.Nat.Gcd
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Array.GetLit
 

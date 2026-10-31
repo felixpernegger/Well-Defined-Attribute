@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace
-import all FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.Scheme
 public import WellDefinedMathlib.Mathlib.RingTheory.MvPolynomial.Homogeneous

@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.Array.FinRange
-import all Init.Data.Array.FinRange
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Array.OfFn
 

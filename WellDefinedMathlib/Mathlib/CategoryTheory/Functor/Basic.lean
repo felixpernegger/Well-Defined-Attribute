@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.CategoryTheory.Functor.Basic
-import all Mathlib.CategoryTheory.Functor.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs
 

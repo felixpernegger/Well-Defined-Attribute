@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNumber
-import all FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNumber
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
 

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.RamificationInertia.Ramification
-import all Mathlib.RingTheory.RamificationInertia.Ramification
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Category.ModuleCat.Basic
 public import WellDefinedMathlib.Mathlib.FieldTheory.Galois.Basic

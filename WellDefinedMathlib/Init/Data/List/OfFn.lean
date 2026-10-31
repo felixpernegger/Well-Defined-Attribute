@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.List.OfFn
-import all Init.Data.List.OfFn
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.Fin.Fold
 public import WellDefinedMathlib.Init.Data.List.Lemmas

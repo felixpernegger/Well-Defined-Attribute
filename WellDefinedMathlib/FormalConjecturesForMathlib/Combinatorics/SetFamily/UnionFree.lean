@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree
-import all FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.FormalConjecturesForMathlib.Data.Set.Triplewise
 

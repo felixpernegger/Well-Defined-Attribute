@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Data.Nat.PrimeFin
-import all Mathlib.Data.Nat.PrimeFin
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
 public import WellDefinedMathlib.Mathlib.Data.Fintype.Card

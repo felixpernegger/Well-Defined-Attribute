@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Dynamics.Newton
-import all Mathlib.Dynamics.Newton
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative

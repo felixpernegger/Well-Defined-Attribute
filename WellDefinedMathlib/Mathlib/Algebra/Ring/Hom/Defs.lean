@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Ring.Hom.Defs
-import all Mathlib.Algebra.Ring.Hom.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Hom.Defs
 public import WellDefinedMathlib.Mathlib.Logic.Equiv.Defs

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.Ideal.Maps
-import all Mathlib.RingTheory.Ideal.Maps
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod

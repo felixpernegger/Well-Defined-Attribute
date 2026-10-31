@@ -1,7 +1,6 @@
 module
 
 public import Init.Data.List.Monadic
-import all Init.Data.List.Monadic
 public import WellDefined
 public import WellDefinedMathlib.Init.Data.List.Attach
 

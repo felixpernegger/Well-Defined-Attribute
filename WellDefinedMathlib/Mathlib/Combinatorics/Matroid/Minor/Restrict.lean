@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Combinatorics.Matroid.Minor.Restrict
-import all Mathlib.Combinatorics.Matroid.Minor.Restrict
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Set.Card
 public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset

@@ -1,7 +1,6 @@
 module
 
 public import FormalConjecturesForMathlib.Algebra.Group.Indicator
-import all FormalConjecturesForMathlib.Algebra.Group.Indicator
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Hom.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator

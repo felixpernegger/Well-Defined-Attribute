@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.MeasureTheory.Integral.CircleAverage
-import all Mathlib.MeasureTheory.Integral.CircleAverage
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
 
