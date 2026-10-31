@@ -27,8 +27,7 @@ section Main
 @[well_defined by
   · have hcop : Nat.Coprime 2 (2 * n + 1) := Nat.coprime_two_left.mpr (odd_two_mul_add_one n)
     refine ⟨Nat.totient (2 * n + 1), Nat.totient_pos.mpr (by omega), ?_⟩
-    exact (Nat.modEq_iff_dvd' Nat.one_le_two_pow).mp (Nat.ModEq.pow_totient hcop).symm
-  · exact OrderBot.bddBelow _]
+    exact (Nat.modEq_iff_dvd' Nat.one_le_two_pow).mp (Nat.ModEq.pow_totient hcop).symm]
 noncomputable def A002326 (n : ℕ) : ℕ :=
   sInf {m : ℕ | 0 < m ∧ (2 * n + 1) ∣ 2 ^ m - 1}
 

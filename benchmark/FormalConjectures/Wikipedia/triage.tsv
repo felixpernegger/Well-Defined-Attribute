@@ -229,7 +229,7 @@ SatoTateConjecture	satoTateIntegral	pos	true	false	?	∀ᵐ (x : ℝ) ∂Measure
 SatoTateConjecture	satoTate_conjecture	pos	true	true	?	0 ≤ 1 - b ^ 2 ∧ -1 ≤ b ∧ b ≤ 1
 SatoTateConjecture	satoTate_conjecture	pos	true	true	?	0 ≤ 1 - a ^ 2 ∧ -1 ≤ a ∧ a ≤ 1
 SatoTateConjecture	satoTate_conjecture	ne_zero	true	true	?	∀ᶠ (x : ℕ) in Filter.atTop, (∀ x_1 ∈ x.primesBelow, ((∀ (P : ZMod x_1 × ZMod x_1) (x y : ZMod x_1), P = (x, y) → IsUnit ↑E.a₁.den) ∧ (∀ (P : ZMod x_1 × ZMod x_1) (x y : ZMod x_1), P = (x, y) → IsUnit 
-Sendov	IsSendov	ne_zero	false	false	?	f ≠ 0 IsSendov f is declared always well defined, but its definition needs f ≠ 0 2 ≤ f.natDegree → map (algebraMap ℂ ℂ) f ≠ 0
+Sendov	IsSendov	ne_zero	false	false	?	f ≠ 0 IsSendov f is always well defined
 SidorenkoConjecture	sidorenko_even_cycle_graphon	le	true	true	?	3 ≤ 2 * k
 SidorenkoConjecture	sidorenko_K2	nonempty	true	true	?	Nonempty (Fin 2) → Nonempty W
 SidorenkoConjecture	sidorenko_K22	nonempty	true	true	?	Nonempty (Fin 2) → Nonempty W

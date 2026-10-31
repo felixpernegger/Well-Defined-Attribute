@@ -133,24 +133,6 @@ one instead of replacing it; only a concrete type wins. Discussed options:
 - no priorities (as for instances): a tag's rank decides what is certified, and a bare number
   would override without naming what it drops.
 
-## Deferred work (as of 2026-10-29)
-
-The user deferred these; do them together, when the user has time for a full round (~1.5 h):
-
-1. **Verify the checker fixes of `1f27d161`** (`match` alternatives assume that earlier patterns did
-   not match; `(f / g) x` is checked as `f x / g x`): `mirror.py build`, then a full benchmark run
-   (`-j 4` if no other Lean project is open in the editor), compared with the committed
-   `status.tsv` files; explain every changed verdict and update the `RESULTS.md` files. `lake test`
-   already passes (it rebuilt the core mirror, so `List.dropLast` and `List.get!Internal`, un-trusted
-   in `9afe27b1`, are verified); `List.getLastI` and `logDeriv` are only checked per file so far.
-2. **In the same rebuild**: `import all` in mirror modules only where needed, and
-   `linter.privateModule = false` for `WellDefinedMathlib` (TODO in `scripts/mirror.py`,
-   `with_imports`).
-
-Until then the Mathlib part of the mirror is out of date for Lake: a plain `lake build` of the mirror
-or of `WellDefinedBenchmark` starts that rebuild. Checking single files with
-`lake env lean -Dpp.unicode.fun=true FILE` (and the editor) works as usual.
-
 ## Modules
 
 Every Lean file outside `Archive/`, `WellDefinedConjectures/` and the drivers in `scripts/` (which

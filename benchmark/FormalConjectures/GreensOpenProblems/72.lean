@@ -65,10 +65,6 @@ structure AllowedSet (k : ℕ) (N : ℕ) (s : Finset (ℕ × ℕ)) : Prop where
 -- empty `t ⊆ s` would have to be non-collinear), so `AllowedSetSize 0 N` is the junk `sSup ∅`.
 @[well_defined if [(1 : ℕ) ≤ k]
   by
-  · refine ⟨0, ∅, rfl, ⟨by simp, fun t ht hc => ?_⟩⟩
-    rw [Finset.subset_empty.1 ht] at hc
-    simp at hc
-    omega
   · refine ⟨N * N, ?_⟩
     rintro r ⟨s, rfl, hs⟩
     calc s.card ≤ (Finset.range N ×ˢ Finset.range N).card :=

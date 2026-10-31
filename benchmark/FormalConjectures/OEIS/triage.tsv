@@ -1,7 +1,6 @@
 problem	theorem	kind	guarded	asymptotic	verdict	goal
 100434	conjecture2	other	false	false	?	2 ∣ n
 102847	conjecture	nonempty	false	false	?	{n | 4 < n ∧ Nat.Prime (a n)}.Nonempty
-102847	conjecture	bdd	false	false	?	BddBelow {n | 4 < n ∧ Nat.Prime (a n)}
 103662	conjecture	nonempty	false	false	?	{b | IsValidZerolessPower n b}.Nonempty
 103662	conjecture	bdd	false	false	?	BddBelow {b | IsValidZerolessPower n b}
 105020	conjecture	le	true	false	?	1 ≤ (8 * i + 1).sqrt ∧ 2 ∣ (8 * i + 1).sqrt - 1
@@ -24,7 +23,6 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 105020	conjecture	le	true	false	?	(antidiagonalIndex k - (k - triangularNumber (antidiagonalIndex k))) ^ 2 ≤ (antidiagonalIndex k + 1) ^ 2
 105210	sequenceStartingAt	ne_zero	true	false	?	sequenceStartingAt k n ≠ 0
 107247	conjecture	nonempty	false	false	?	{n | 8 < n ∧ Nat.Prime (a n)}.Nonempty
-107247	conjecture	bdd	false	false	?	BddBelow {n | 8 < n ∧ Nat.Prime (a n)}
 108081	count_words_in_x_is_a_shifted	finite	true	false	?	(xN n).Finite
 108081	count_words_in_x_is_a_shifted	le	true	false	?	1 ≤ n - 1
 109905	conjecture	other	true	false	?	2 ∣ n
@@ -51,11 +49,8 @@ problem	theorem	kind	guarded	asymptotic	verdict	goal
 113257	conjecture2	nonempty	false	false	?	{n | 1 < n ∧ IsSquare (a n)}.Nonempty
 113257	conjecture2	nonempty	true	false	?	{n | 1 < n ∧ IsSquare (a n)}.Nonempty
 113271	conjecture1	nonempty	false	false	?	{n | 4 < n ∧ Nat.Prime (a n)}.Nonempty
-113271	conjecture1	bdd	false	false	?	BddBelow {n | 4 < n ∧ Nat.Prime (a n)}
 113271	conjecture1	nonempty	false	false	?	{n | 4 < n ∧ Nat.Prime (a n)}.Nonempty
-113271	conjecture1	bdd	false	false	?	BddBelow {n | 4 < n ∧ Nat.Prime (a n)}
 113271	conjecture1	nonempty	true	false	?	{n | 4 < n ∧ Nat.Prime (a n)}.Nonempty
-113271	conjecture1	bdd	true	false	?	BddBelow {n | 4 < n ∧ Nat.Prime (a n)}
 114362	conjecture2	other	false	true	?	2 * ↑x ≠ 1
 114362	conjecture2	other	false	true	?	↑x ≠ 1
 114362	conjecture2	ne_zero	false	true	?	(riemannZeta ↑x).re ^ 2 ≠ 0

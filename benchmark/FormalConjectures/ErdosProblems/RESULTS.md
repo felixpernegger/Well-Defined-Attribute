@@ -5,7 +5,7 @@ The 702 files of `Archive/benchmark/FormalConjectures/ErdosProblems/`, ported to
 definitions), and every local definition checked against its explicit conditions where it is
 declared. `status.tsv` is the last run, `triage.tsv` lists every unsolved obligation.
 
-**1180 of the 1898 checks are certified, 718 fail; 28 definitions fail their own check.** Old:
+**1180 of the 1898 checks are certified, 718 fail; 27 definitions fail their own check.** Old:
 1008 certified, 890 failing. As in old, every failing check is triaged except the asymptotic ones
 (527 here, 647 in old), and every old triage verdict of a still-failing check is unchanged (no
 bucket changed, none lost). The statements old found false, weaker or stronger than intended, or
@@ -37,7 +37,6 @@ its statements; those statements now pass.
 | 794 `harrisHypergraph` | `variants.harris` (intended truncation) |
 | 851 `TwoPowAddSet` (`primeFactors 0`) | `erdos_851` (untriaged) |
 | 859 `DivisorSumSet` (`divisors 0`) | `variants.trivial_case` (junk, benign), `variants.positive_density` (untriaged) |
-| 884 `Erdos884Prop` (`divisors 0`) | `erdos_884`, `erdos_884_false_of_hardy_littlewood` (junk, benign) |
 | 945 `F`, `Erdos945Constant` (and `Erdos945Prop` before `Eventually` was tagged) | `erdos_945`, `variants.constant`, `variants.equivalence` (junk, benign) |
 | 990 `rootArgCount` | `variants.hayman` (junk, benign) |
 | 1026 `admissibleConstants` (`/ √n` at `n = 0` inside `∀ᶠ`; certified since `Eventually` is tagged) | `erdos_1026`, `variants.lower_bound`, `variants.upper_bound` (junk, benign) |
@@ -64,15 +63,20 @@ lone `sorry` closed only the first goal). New, in definitions: 252 `erdos_252_su
 Fibonacci's greedy algorithm), 315 `c₀` (convergence to Vardi's constant). 76 `-- sorry:` reasons
 in all (old: 75).
 
+**Since `1f27d161`** (an operation on functions applied to a point is checked at the point):
+884 `Erdos884Prop` (`sumDivisorInvPairwiseDifference ≪ 1 + sumDivisorInvConsecutiveDifference`)
+is certified; `1 + g` was checked everywhere (`∀ n, n ≠ 0`), now `g x` only eventually. The
+re-run of 2026-10-31 changed no other verdict.
+
 ## Summary
 
 | Outcome | Checks |
 |---|---|
-| certified | 1175 |
+| certified | 1180 |
 | triaged failing statements (old verdicts) | 191 |
-| untriaged asymptotic statements (as in old) | 532 |
-| **failing** | **723** |
-| failing definitions (above), all triaged | 28 |
+| untriaged asymptotic statements (as in old) | 527 |
+| **failing** | **718** |
+| failing definitions (above), all triaged | 27 |
 
 ## Findings about the port and the new design
 

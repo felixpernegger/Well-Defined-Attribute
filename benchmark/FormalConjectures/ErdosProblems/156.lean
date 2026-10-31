@@ -68,8 +68,7 @@ theorem exists_maximalSidonSetIn (N : ℕ) :
 The size of the smallest maximal Sidon set in $\{1, \dots, N\}$.
 -/
 @[well_defined by
-  · exact exists_maximalSidonSetIn N
-  · exact OrderBot.bddBelow _]
+  · exact exists_maximalSidonSetIn N]
 noncomputable def minMaximalSidonSet (N : ℕ) : ℕ :=
   open scoped Classical in
   sInf (((Icc 1 N).powerset.filter fun (A : Finset ℕ) ↦

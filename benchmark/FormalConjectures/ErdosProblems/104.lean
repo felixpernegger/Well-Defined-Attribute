@@ -98,11 +98,8 @@ noncomputable def possibleUnitCircleCounts (n : ℕ) : Set ℕ :=
   {k | ∃ P : Finset ℝ², P.card = n ∧ unitCircleCount P = k}
 
 /-- The maximum number of qualifying unit circles attained by a configuration of `n` points. -/
--- port: `Nonempty` (`ℝ²` is infinite) and `BddAbove` (by `2 ^ n`) are proved instead of being
--- conditions.
+-- port: `BddAbove` (by `2 ^ n`) is proved instead of being a condition.
 @[well_defined by
-  · obtain ⟨P, hP⟩ := Infinite.exists_subset_card_eq ℝ² n
-    exact ⟨_, P, hP, rfl⟩
   · exact ⟨2 ^ n, by rintro k ⟨P, hP, rfl⟩; exact hP ▸ (unitCircles_finite P).2⟩]
 noncomputable def maxUnitCircleCount (n : ℕ) : ℕ :=
   sSup (possibleUnitCircleCounts n)

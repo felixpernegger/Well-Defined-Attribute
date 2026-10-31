@@ -109,9 +109,10 @@ noncomputable abbrev sumDivisorInvConsecutiveDifference (n : ℕ) : ℝ :=
     ∑ i : Fin (n.divisors.card - 1),
     (1 : ℚ) / (Nat.nth (· ∣ n) (i + 1) - Nat.nth (· ∣ n) i)
 
--- junk, benign: `Erdos884Prop` is an asymptotic `≪` statement; the divisor sums are junk only at
--- `n = 0` (`Nat.divisors 0 = ∅`) (old: reported at `erdos_884` and
--- `erdos_884_false_of_hardy_littlewood`, which pass now).
+-- Passes since `(1 + g) x` is checked as `1 x + g x` (`1f27d161`): the divisor sums are junk only
+-- at `n = 0` (`Nat.divisors 0 = ∅`), which the asymptotic `≪` excludes. Before, `1 + g` was
+-- checked everywhere (`∀ n, n ≠ 0`, triaged `junk, benign`); old: reported at `erdos_884` and
+-- `erdos_884_false_of_hardy_littlewood`, which pass too.
 /--
 For a natural number n, let $1 = d_1 < \dotsc < d_{\tau(n)} = n$ denote the divisors of $n$
 in increasing order.

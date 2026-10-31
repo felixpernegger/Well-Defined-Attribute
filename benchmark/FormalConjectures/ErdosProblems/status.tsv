@@ -619,7 +619,7 @@ problem	status	wd_failures	sorries	first_other_error
 873	pass	0	0	
 881	pass	0	0	
 883	fail	2	0	
-884	fail	1	0	
+884	pass	0	0	
 885	pass	0	0	
 886	fail	1	0	
 887	pass	0	0	

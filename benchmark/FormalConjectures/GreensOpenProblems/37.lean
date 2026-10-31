@@ -63,8 +63,7 @@ an arithmetic progression of length `k` with common difference `d`. -/
     · rw [ENat.card_coe_set_eq, Set.encard_coe_eq_coe_finsetCard,
         Finset.card_image_of_injective _ (fun a b h => Nat.eq_of_mul_eq_mul_right (by omega) h),
         Finset.card_range]
-    · ext x; simp
-  · exact OrderBot.bddBelow _]
+    · ext x; simp]
 noncomputable def m (N k : ℕ) : ℕ :=
   sInf { m | ∃ A : Finset ℕ, A.card = m ∧ IsAPCover (A : Set ℕ) N k }
 
