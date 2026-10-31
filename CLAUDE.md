@@ -111,6 +111,28 @@ for `∑`, `''`, `InjOn`, `countP`; `∀ᶠ` for filters; `∀ᵐ` for integrals
 consumers still get obligations for every argument. An operation on functions applied to a point
 (`(f / g) x`) is checked at the point (`f x / g x`).
 
+## To reconsider soon: tags per class, and overrides (2026-10-31)
+
+**This design decision is provisional and should be revisited in the near future.** The
+`sSup`/`sInf`/`iSup`/`iInf` tags sit on `ConditionallyCompleteLinearOrderBot` (`sSup s if
+[BddAbove s]`, `sInf s if [s.Nonempty]`, the hypotheses of Mathlib's lemmas there), with per-type
+tags for `ℝ` and `ℤ` (`[s.Nonempty, BddAbove s]` / `[s.Nonempty, BddBelow s]`) and total ones for
+`ℕ∞`, `ℝ≥0∞`, `EReal`. The general class would be `ConditionallyCompleteLattice` with the symmetric
+pair, but an exception cannot be stated per class: a pattern's specificity ignores instance
+arguments (`PatternEntry.specificity`), so a tag on a stronger class is combined with the general
+one instead of replacing it; only a concrete type wins. Discussed options:
+- the resolver prefers the pattern with stronger instance hypotheses (A beats B if A's pattern, with
+  A's instances as local instances, matches B's and not conversely); then exceptions are stated per
+  class (`…LinearOrderBot`, `CompleteLinearOrder`, `CompleteLattice`);
+- in any case (it already matters for concrete-type overrides): a more specific tag can relax
+  conditions with a passing check, since the check proves a tag consistent, not honest; e.g.
+  `declare_well_defined (s : Set ℕ) : sSup s if []` in a statement file certifies junk `sSup`.
+  Proposed: a tag that drops conditions of a pattern it shadows must be marked (`override` with a
+  reason, linted like `trusted`), checked at declaration and at resolution, and tags of foreign
+  declarations are only allowed in the mirror;
+- no priorities (as for instances): a tag's rank decides what is certified, and a bare number
+  would override without naming what it drops.
+
 ## Deferred work (as of 2026-10-29)
 
 The user deferred these; do them together, when the user has time for a full round (~1.5 h):
