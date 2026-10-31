@@ -87,21 +87,22 @@ open WellDefined
 
 /-! ## Tags of operations not declared in this module -/
 
+-- With `⊥`, `sSup ∅ = ⊥` is the honest least upper bound and every set is bounded below; without
+-- `⊤`, `sInf ∅` has no greatest lower bound (`Nat.sInf_empty : sInf ∅ = 0` is junk). The
+-- conditions are the hypotheses of Mathlib's lemmas (`le_csSup`, `Nat.sInf_mem`).
 declare_well_defined {α : Type*} [ConditionallyCompleteLinearOrderBot α] (s : Set α) :
-  sSup s if [s.Nonempty, BddAbove s]
+  sSup s if [BddAbove s]
 
 declare_well_defined {α : Type*} [ConditionallyCompleteLinearOrderBot α] (s : Set α) :
-  sInf s if [s.Nonempty, BddBelow s]
+  sInf s if [s.Nonempty]
 
 -- Indexed suprema and infima, as `sSup` and `sInf`.
 declare_well_defined {α : Type*} {ι : Sort*} [ConditionallyCompleteLinearOrderBot α]
     (f : ι → α) :
-  iSup f if [Nonempty ι, BddAbove (Set.range f)] by
-  have := h_wd_1
-  exact Set.range_nonempty f
+  iSup f if [BddAbove (Set.range f)]
 
 declare_well_defined {α : Type*} {ι : Sort*} [ConditionallyCompleteLinearOrderBot α]
     (f : ι → α) :
-  iInf f if [Nonempty ι, BddBelow (Set.range f)] by
-  have := h_wd_1
+  iInf f if [Nonempty ι] by
+  have := h_wd
   exact Set.range_nonempty f

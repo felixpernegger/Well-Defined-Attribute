@@ -24,6 +24,16 @@ BddBelow s]`, the conditions of `ℝ`, reused for the class.
 
   Correct: `sSup s if BddAbove s` and `sInf s if s.Nonempty`, and the same for `iSup` (no
   `Nonempty ι`) and `iInf` (no `BddBelow`).
+
+  **Fixed** (2026-10-31): the class tags are now `sSup s if [BddAbove s]`, `sInf s if
+  [s.Nonempty]`, `iSup f if [BddAbove (Set.range f)]` and `iInf f if [Nonempty ι]`, the
+  hypotheses of Mathlib's lemmas (`le_csSup`, `Nat.sInf_mem`). The asymmetry is the order's:
+  `⊥` exists, `⊤` does not, so `sSup ∅ = ⊥` is honest and `sInf ∅ = 0` on `ℕ` is junk. The ℝ
+  tags keep the symmetric `[Nonempty, Bdd…]` pair. Estimated from the benchmark logs, no check
+  flips (sSup keeps `BddAbove`, sInf keeps `Nonempty`); the change removes noise only, e.g.
+  `Nonempty P` for `⨆ (_ : P), n`. Hand-written conditions modelled on the old tags (e.g.
+  `G.circumference if [G.cycleLengths.Nonempty, BddAbove …]`) are now stronger than needed.
+  Still open: `ℤ` has no tag (not a `ConditionallyCompleteLinearOrderBot`).
 - **Every condition is wrong on complete lattices**: `ℝ≥0∞`, `ℕ∞`, `EReal`, and any
   `CompleteLinearOrder`. The class instance makes the tag fire there.
   - `(s : Set ℝ≥0∞) : sSup s ≤ ⊤` gives `✗ s.Nonempty` and `✗ BddAbove s`. The same happens
