@@ -35,6 +35,7 @@ operator or the well-formedness checks of Dafny/PVS. The local context grows fro
   dropped: such conditions must hold when the functions are well defined everywhere.
 * `f a₁ … aₘ` for a function parameter `f` of the checked declaration that its conditions
   constrain with `DefinedAt (f x₁ … xₙ)`: the obligation `DefinedAt (f a₁ … aₙ)`.
+* `let x := v; b`: checked as `b[v/x]`, so `v` is checked at its uses, under their guards.
 * `(f ∘ g) x`: checked as `f (g x)`.
 * `match`: the discriminants, then each alternative assuming `discrⱼ = patⱼ`.
 * A declaration without `@[well_defined]` conditions is treated like `@[well_defined]`: it is
@@ -307,7 +308,9 @@ partial def collectCompound (e : Expr) : CollectM Unit := do
     collect t
     withBinder n bi t fun x => collect (b.instantiate1 x)
   | .letE _ _ v b _ =>
-    collect v
+    -- `let x := v; b` is `b[v/x]`: the value is checked where it is used, under the guards around
+    -- each use (`let r := n - k; if k ≤ n then r else 0` needs nothing), and not at all if unused.
+    -- `instantiate1` keeps `v` shared, so `visited` checks it once per context.
     collect (b.instantiate1 v)
   | _ => collectApp e.headBeta
 

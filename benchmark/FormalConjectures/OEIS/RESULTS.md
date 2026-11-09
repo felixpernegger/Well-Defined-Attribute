@@ -46,10 +46,11 @@ statement checks into the definitions whose conditions they prove.
 1. **Junk in conditions independent of the arguments, and junk of local functions used only at
    guarded arguments, is reported at the definition** (110854, 317940, 87455), so the statements
    using them pass.
-2. **A `let` before a guard gives a condition false for almost every argument** (325046, 300997):
-   new requires the `let` value's obligations at the `let`, as old did, so such a definition can
+2. **A `let` before a guard gave a condition false for almost every argument** (325046, 300997):
+   the `let` value's obligations were required at the `let`, as in old, so such a definition could
    only fail its own check. Its dumped conditions were thousands of lines long (each use of the
-   `let` repeats them) and timed out; they were replaced by `@[well_defined]`.
+   `let` repeats them) and timed out; they were replaced by `@[well_defined]`. Since 2026-11-09 a
+   `let` value is checked at its uses, under their guards, and both definitions pass.
 3. Generated conditions that hold for every argument (110854) are dropped, as in Wikipedia; a
    definition's `by` block often needs `done` after each alternative of `first`, since an
    alternative that makes progress without closing the goal stops `first` (287616).

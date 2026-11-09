@@ -58,14 +58,13 @@ Expanding the terms, we get a formula for $a(N)$:
 $$a(N) = \sum_{n=0}^N \sum_{k=0}^n \mathbf{1}_{n + nk + (n+1)j = N} \binom{n}{k} \binom{n+j}{j}$$
 where $j = \frac{N - n(k+1)}{n+1}$.
 -/
--- port: the dumped conditions (thousands of lines: each use of `R` and `m` repeats the
--- obligations of the `let`s) are dropped; the only one that does not hold by the guard,
--- `n (k + 1) ≤ N` for every `k ≤ n ≤ N`, is false for every `N ≥ 1`, so the junk is reported here.
--- junk, benign: `a N` binds `R := N - n (k + 1)` before the guard `n (k + 1) ≤ N ∧ R % m = 0`,
--- and the checker asks `n (k + 1) ≤ N` for every `k ≤ n ≤ N`, at the `let` (false for `n = k = N`).
--- `R` is only used when the guard holds, so the truncated value is never used. Everything else
--- holds (`m = n + 1 > 0`, and `m ∣ R` from `R % m = 0`).
-@[well_defined]
+-- port: the dumped conditions (thousands of lines: each use of `R` and `m` repeated the
+-- obligations of the `let`s) are dropped. `R := N - n (k + 1)` is bound before the guard
+-- `n (k + 1) ≤ N ∧ R % m = 0` but only used under it, so the subtraction does not truncate, and
+-- `m ∣ R` follows from `R % m = 0`.
+@[well_defined by
+  intro n _ k _
+  exact ⟨id, fun _ => by omega, (·.1), fun h => Nat.dvd_of_mod_eq_zero h.2, fun _ => by omega⟩]
 def a (N : ℕ) : ℕ :=
   -- The outer sum runs over $n$ from $0$ to $N$.
   (range (N + 1)).sum (fun n =>

@@ -53,9 +53,8 @@ its mass, rounded down, to its right neighbor".
 The stable configuration is $n$ cells with mass 1.
 -/
 -- junk, benign: intended truncation; `half_floor m = m / 2` and `half_ceil m = (m + 1) / 2` ask
--- `2 ∣ m` resp. `2 ∣ m + 1` for every mass `m` (also at `n = 0`: the `let`s come before the `if`);
--- the floor and ceiling are intended ("half of its mass, rounded down"). `a_succ_eq` fails for the
--- same reason.
+-- `2 ∣ m` resp. `2 ∣ m + 1` for every mass `m`; the floor and ceiling are intended ("half of its
+-- mass, rounded down"). `a_succ_eq` fails for the same reason.
 @[well_defined if [¬n = (0 : ℕ) → ∀ (t : ℕ) (acc : List ℕ) (x m : ℕ), (2 : ℕ) ∣ m + (1 : ℕ),
     ¬n = (0 : ℕ) → ∀ (t : ℕ) (acc : List ℕ) (x m : ℕ), (2 : ℕ) ≠ (0 : ℕ),
     ¬n = (0 : ℕ) → ∀ (t : ℕ) (acc : List ℕ) (x m : ℕ), (2 : ℕ) ∣ m,

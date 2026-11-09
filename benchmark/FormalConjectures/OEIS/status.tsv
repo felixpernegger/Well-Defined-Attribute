@@ -40,7 +40,7 @@ problem	status	wd_failures	sorries	first_other_error
 110475	fail	1	0	
 110566	pass	0	0	
 110835	sorry	0	1	
-110854	fail	1	0	
+110854	pass	0	0	
 111114	fail	1	0	
 111291	pass	0	0	
 112521	fail	2	0	
@@ -131,7 +131,7 @@ problem	status	wd_failures	sorries	first_other_error
 28859	pass	0	0	
 289411	fail	1	0	
 2897	pass	0	0	
-300997	fail	2	0	
+300997	fail	1	0	
 303639	pass	0	0	
 303656	pass	0	0	
 306424	pass	0	0	
@@ -143,7 +143,7 @@ problem	status	wd_failures	sorries	first_other_error
 3162	fail	2	0	
 317940	fail	1	0	
 323557	pass	0	0	
-325046	fail	1	0	
+325046	pass	0	0	
 340737	fail	3	0	
 341254	pass	0	0	
 34693	fail	1	0	

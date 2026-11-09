@@ -670,3 +670,47 @@ local instance : Mul (Nat → Nat) := ⟨fun f g x => f x * g x⟩
 def tenDivAt (x : Nat) : Nat := ((fun y => 10 / y : Nat → Nat) * (id : Nat → Nat) : Nat → Nat) x
 
 end
+
+/-! ## A `let` value is checked where it is used, under its guards
+
+The value of a `let` was checked at the `let`, before the guards around its uses, so
+`let r := n - k; if k ≤ n then r else 0` needed `k ≤ n` everywhere: a condition false for almost
+every argument, so such a definition could only fail its own check (seen in the benchmarks, OEIS
+325046 and 300997). `let x := v; b` is checked as `b[v/x]`. -/
+
+section
+
+/-- Truncated subtraction, tagged so that its junk is visible. -/
+def tsub (n k : Nat) : Nat := n - k
+
+declare_well_defined (n k : Nat) : tsub n k if [k ≤ n]
+
+#guard_msgs in
+/-- The `let` comes before the guard. -/
+@[well_defined]
+def letGuard (n k : Nat) : Nat :=
+  let r := tsub n k
+  if k ≤ n then r else 0
+
+#guard_msgs in
+/-- An unused `let` value needs nothing. -/
+@[well_defined]
+def letUnused (n : Nat) : Nat :=
+  let _r := tsub 0 n
+  n
+
+/--
+error: could not prove that 'letUsed' is well defined assuming its conditions, unsolved obligations:
+n k : Nat
+h : ¬k ≤ n
+⊢ k ≤ n
+(prove them with `@[well_defined … by tac]`)
+-/
+#guard_msgs in
+/-- A `let` value used outside the guard still needs its conditions (in the `else` branch). -/
+@[well_defined]
+def letUsed (n k : Nat) : Nat :=
+  let r := tsub n k
+  if k ≤ n then r else r + 1
+
+end
