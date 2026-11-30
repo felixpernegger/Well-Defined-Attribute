@@ -501,7 +501,11 @@ def stale_targets(target):
     r = run(["lake", "build", "--no-build", target])
     if r.returncode == 0:
         return None
-    return {unquote(m) for m in STALE_RE.findall(r.stdout + r.stderr)}
+    stale = {unquote(m) for m in STALE_RE.findall(r.stdout + r.stderr)}
+    # Out of date, but no module recognised in Lake's output (its format changed?): a name that is
+    # no mirror, so that the caller checks every mirror one at a time instead of building the
+    # library in parallel.
+    return stale or {"<unrecognised>"}
 
 
 def build_vendored(graph, lib):
@@ -1116,7 +1120,10 @@ def main(argv):
     elif cmd == "usage" and len(args) == 1:
         cmd_usage(args[0])
     elif cmd == "plan":
-        cmd_plan(int(args[args.index("--next") + 1]) if "--next" in args else None)
+        n = args[args.index("--next") + 1:][:1] if "--next" in args else []
+        if "--next" in args and not (n and n[0].isdigit()):
+            sys.exit("usage: mirror.py plan [--next N]")
+        cmd_plan(int(n[0]) if n else None)
     else:
         print(__doc__)
         return 2

@@ -38,8 +38,11 @@ import` becomes `import`, `@[expose] public section` is dropped), `import WellDe
 `#well_defined_obligations` plus `prove_well_defined` after each main statement.
 """
 
+import fcntl
 import json
+import os
 import re
+import signal
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -50,6 +53,24 @@ BENCH = REPO / "Archive" / "benchmark"
 NEW_BENCH = REPO / "benchmark"
 TIMEOUT = 1200
 LEAN_OPTS = ["-Dpp.unicode.fun=true", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
+
+
+
+def run_lean(opts, path):
+    """Run `lake env lean opts path`; its output and return code (`"timeout"`, `None` when it
+    exceeds `TIMEOUT`). The process runs in a session of its own, so that a timeout also kills the
+    `lean` process started by `lake` (which would otherwise stay alive with its memory)."""
+    proc = subprocess.Popen(["lake", "env", "lean", *opts, str(path)], cwd=REPO, text=True,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            start_new_session=True)
+    try:
+        out, _ = proc.communicate(timeout=TIMEOUT)
+        return out, proc.returncode
+    except subprocess.TimeoutExpired:
+        os.killpg(proc.pid, signal.SIGKILL)
+        proc.communicate()
+        return "timeout", None
+
 
 IMPORT_RE = re.compile(r"^(?:public )?(?:meta )?import (?:all )?(\S+)\s*$")
 ATTR_LINE_RE = re.compile(r"^@\[([^\]]*)\]\s*$")
@@ -339,27 +360,27 @@ def gen(suite, args):
 def check(suite, n):
     """Run one benchmark file; its `status.tsv` line."""
     out, logs = suite.out, REPO / ".lake" / suite.name
-    try:
-        r = subprocess.run(["lake", "env", "lean", *getattr(suite, "opts", LEAN_OPTS),
-                            str(out / f"{n}.lean")],
-                           cwd=REPO, capture_output=True, text=True, timeout=TIMEOUT)
-        log = r.stdout + r.stderr
-    except subprocess.TimeoutExpired:
-        log = "timeout"
+    log, code = run_lean(getattr(suite, "opts", LEAN_OPTS), out / f"{n}.lean")
     (logs / f"{n}.log").parent.mkdir(parents=True, exist_ok=True)
     (logs / f"{n}.log").write_text(log, encoding="utf-8")
     errors = re.findall(r"^\S+:\d+:\d+: error(?:\([^)]*\))?: (.*)$", log, re.M)
     wd = [e for e in errors if e.startswith("could not prove that")]
     sorries = len(re.findall(r"^[\s·]*-- sorry:", (out / f"{n}.lean").read_text(), re.M))
-    if log == "timeout":
+    if code is None:
         st = "timeout"
     elif len(errors) > len(wd):
         st = "error"
     elif wd:
         st = "fail"
+    elif code != 0:
+        # No error message, but Lean did not finish (killed for memory, a crash, a `lake` error):
+        # not a pass.
+        st = "crash"
     else:
         st = "sorry" if sorries else "pass"
     other = next((e for e in errors if e not in wd), "")
+    if st == "crash":
+        other = f"exit code {code}: " + (log.strip().splitlines() or [""])[-1]
     return f"{n}\t{st}\t{len(wd)}\t{sorries}\t{other[:120]}"
 
 
@@ -371,19 +392,24 @@ def run(suite, args):
     status_file = suite.out / "status.tsv"
     names = args or sorted(str(p.relative_to(suite.out).with_suffix(""))
                            for p in suite.out.rglob("*.lean"))
-    (REPO / ".lake" / suite.name).mkdir(parents=True, exist_ok=True)
-    status = {}
-    if status_file.exists():
-        for line in status_file.read_text(encoding="utf-8").splitlines()[1:]:
-            status[line.split("\t")[0]] = line
+    logs = REPO / ".lake" / suite.name
+    logs.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(jobs) as pool:
         for n, line in zip(names, pool.map(lambda n: check(suite, n), names)):
-            status[n] = line
             print(line, flush=True)
-            # Written after every problem, so that an interrupted run keeps its results.
-            status_file.write_text("problem\tstatus\twd_failures\tsorries\tfirst_other_error\n"
-                                   + "\n".join(status[k] for k in sorted(status)) + "\n",
-                                   encoding="utf-8")
+            # Written after every problem, so that an interrupted run keeps its results. The file
+            # is read again under a lock each time: several runs of the same suite (e.g. by
+            # parallel agents) each only replace the lines of their own problems.
+            with open(logs / "status.lock", "w") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                status = {}
+                if status_file.exists():
+                    for old in status_file.read_text(encoding="utf-8").splitlines()[1:]:
+                        status[old.split("\t")[0]] = old
+                status[n] = line
+                status_file.write_text(
+                    "problem\tstatus\twd_failures\tsorries\tfirst_other_error\n"
+                    + "\n".join(status[k] for k in sorted(status)) + "\n", encoding="utf-8")
 
 
 # `wd_refute`: test the goal with `plausible`, report the verdict and close the goal.
@@ -406,7 +432,10 @@ elab "wd_refute" : tactic => do
     admitGoal g
 """
 
-FAIL_RE = re.compile(r"^\S+:(\d+):\d+: error(?:\([^)]*\))?: could not prove that '(.+?)' is well "
+# A failing check: of a declaration `'foo'`, or of a pattern (`declare_well_defined`), whose text
+# stands in for the name.
+FAIL_RE = re.compile(r"^\S+:(\d+):\d+: error(?:\([^)]*\))?: could not prove that "
+                     r"(?:'|the pattern\n\s*)(.+?)(?:' |\n)is well "
                      r"defined(?: assuming its conditions)?, unsolved obligations:\n(.*?)"
                      r"(?:^\(prove them with .*?\n)?(?=^\S+:\d+:\d+: |\Z)", re.M | re.S)
 REFUTE_RE = re.compile(r"^\S+:(\d+):\d+: info: WD_REFUTE (\S+): (.*?)(?=^\S+:\d+:\d+: |\Z)",
@@ -480,12 +509,7 @@ def refute(suite, args):
         copy = logs / f"{n}.lean"
         copy.parent.mkdir(parents=True, exist_ok=True)
         copy.write_text(text, encoding="utf-8")
-        try:
-            r = subprocess.run(["lake", "env", "lean", *LEAN_OPTS, str(copy)], cwd=REPO,
-                               capture_output=True, text=True, timeout=TIMEOUT)
-            log = r.stdout + r.stderr
-        except subprocess.TimeoutExpired:
-            log = "timeout"
+        log, _ = run_lean(LEAN_OPTS, copy)
         (logs / f"{n}.log").write_text(log, encoding="utf-8")
         verdicts = re.findall(r"WD_REFUTE (\S+):", log)
         print(n, " ".join(f"{v}={verdicts.count(v)}" for v in sorted(set(verdicts))), flush=True)
@@ -769,8 +793,8 @@ def triaged(suite, args):
         if not src.exists():
             continue
         lines = src.read_text(encoding="utf-8").splitlines()
-        for x in dict.fromkeys(re.findall(r"could not prove that '(.+?)' is well defined",
-                                          log.read_text(encoding="utf-8"))):
+        fails = {x: int(line) for line, x, _ in FAIL_RE.findall(log.read_text(encoding="utf-8"))}
+        for x, line in fails.items():
             short = x.split(".")[-1]
             i = next((i for i, l in enumerate(lines)
                       if l.strip() == f"#well_defined_obligations {x}"
@@ -778,6 +802,9 @@ def triaged(suite, args):
             if i is None:
                 i = next((i for i, l in enumerate(lines) if (m := DECL_RE.match(l))
                           and m.group("name").split(".")[-1] == short), None)
+            if i is None and x.startswith("fun "):
+                # A failing `declare_well_defined`: triaged above the command.
+                i = line - 1
             b = triage_comment(lines, i) if i is not None else None
             if b is None:
                 missing.append(f"{n}: {x}")
@@ -804,12 +831,7 @@ def dump_one(suite, n):
     copy.write_text((suite.out / f"{n}.lean").read_text(encoding="utf-8") + "\n"
                     + DUMP_SOURCE.read_text(encoding="utf-8") + "\n#dump_wd_conditions\n",
                     encoding="utf-8")
-    try:
-        r = subprocess.run(["lake", "env", "lean", *getattr(suite, "opts", LEAN_OPTS), str(copy)],
-                           cwd=REPO, capture_output=True, text=True, timeout=TIMEOUT)
-        log = r.stdout + r.stderr
-    except subprocess.TimeoutExpired:
-        log = "timeout"
+    log, _ = run_lean(getattr(suite, "opts", LEAN_OPTS), copy)
     (out / f"{n}.log").write_text(log, encoding="utf-8")
     entries = [json.loads(m) for m in DUMP_RE.findall(log)]
     (out / f"{n}.json").write_text(json.dumps(entries, ensure_ascii=False, indent=1),
