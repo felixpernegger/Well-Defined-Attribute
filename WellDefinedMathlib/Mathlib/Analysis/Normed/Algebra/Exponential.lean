@@ -1,12 +1,14 @@
 module
 
 public import Mathlib.Analysis.Normed.Algebra.Exponential
+import all Mathlib.Analysis.Normed.Algebra.Exponential
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.MonoidAlgebra.Defs
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
 public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
 public import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
 public import WellDefinedMathlib.Mathlib.Basic.Complex.Basic
+public import WellDefinedMathlib.Mathlib.Data.Finset.Sort
 public import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
 public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
 public import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
@@ -51,7 +53,8 @@ declare_well_defined (𝕂 𝔸 : Type*) [Field 𝕂] [Ring 𝔸] [Algebra 𝕂 
 -- Only the documented junk; the `tsum` of the series is also junk (`0`) when it does not
 -- converge, which never happens in Banach algebras, so summability is not required here.
 declare_well_defined {𝔸 : Type*} [Ring 𝔸] [TopologicalSpace 𝔸] [IsTopologicalRing 𝔸] (x : 𝔸) :
-    NormedSpace.exp x if Nonempty (Algebra ℚ 𝔸)
+    NormedSpace.exp x if Nonempty (Algebra ℚ 𝔸) by
+  infer_instance
 
 --| def NormedSpace.invertibleExpOfMemBall.{u_1, u_2} {𝕂 : Type u_1} {𝔸 : Type u_2}
 --|    [NontriviallyNormedField 𝕂] [NormedRing 𝔸] [NormedAlgebra 𝕂 𝔸] [CompleteSpace 𝔸]

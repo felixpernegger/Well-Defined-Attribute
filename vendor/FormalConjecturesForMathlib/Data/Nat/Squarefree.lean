@@ -105,6 +105,9 @@ theorem squarefreePart_mul_squarePart (n : ℕ) : n.squarefreePart * n.squarePar
   Nat.mul_div_eq_iff_dvd.2 n.squarefreePart_dvd
 
 theorem squarefree_infinite : Set.Infinite { n : ℕ | Squarefree n } :=
-  Set.Infinite.mono (fun _ hp ↦ hp.squarefree) Nat.infinite_setOfPred_prime
+  -- WellDefined: `Set.ofPred_subset_ofPred`, `⊆` is no longer unfolded to a function here
+  -- (Mathlib v4.36.0).
+  Set.Infinite.mono (Set.ofPred_subset_ofPred.2 fun _ hp ↦ hp.squarefree)
+    Nat.infinite_setOfPred_prime
 
 end Nat

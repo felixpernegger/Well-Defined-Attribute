@@ -2,8 +2,8 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Girth
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.CycleGraph
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Diam
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Hasse
 public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 
 /-!

@@ -2,9 +2,6 @@ module
 
 public import Init.Data.List.MinMaxIdx
 public import WellDefined
-public import WellDefinedMathlib.Init.Data.Fin.Lemmas
-public import WellDefinedMathlib.Init.Data.Function
-public import WellDefinedMathlib.Init.Data.List.Impl
 public import WellDefinedMathlib.Init.Data.List.MinMaxOn
 
 /-!

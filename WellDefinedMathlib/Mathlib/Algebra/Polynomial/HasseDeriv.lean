@@ -3,7 +3,6 @@ module
 public import Mathlib.Algebra.Polynomial.HasseDeriv
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
-public import WellDefinedMathlib.Mathlib.Data.ENat.Basic
 public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
 public import WellDefinedMathlib.Mathlib.Data.Finset.Density
 

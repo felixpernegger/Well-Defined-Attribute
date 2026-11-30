@@ -7,7 +7,6 @@ public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
 public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
 public import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
-public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
 public import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance

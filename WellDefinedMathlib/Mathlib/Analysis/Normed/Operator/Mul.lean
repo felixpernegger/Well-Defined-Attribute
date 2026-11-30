@@ -2,10 +2,10 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.Mul
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
 public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
-public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
+public import WellDefinedMathlib.Mathlib.Data.DFinsupp.Defs
+public import WellDefinedMathlib.Mathlib.Data.Finset.Sort
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
 public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion

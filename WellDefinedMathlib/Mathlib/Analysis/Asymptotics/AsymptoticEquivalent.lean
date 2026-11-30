@@ -9,7 +9,6 @@ public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.Defs
 public import WellDefinedMathlib.Mathlib.Basic.Real.ENatENNReal
 public import WellDefinedMathlib.Mathlib.Data.EReal.Operations
 public import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
-public import WellDefinedMathlib.Mathlib.Data.Int.ConditionallyCompleteOrder
 public import WellDefinedMathlib.Mathlib.Data.Set.Card
 public import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
 public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs

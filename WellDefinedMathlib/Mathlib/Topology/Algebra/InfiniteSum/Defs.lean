@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.Defs
+import all Mathlib.Topology.Algebra.InfiniteSum.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
 public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
@@ -80,7 +81,11 @@ declare_well_defined trusted {α β : Type*} [AddCommMonoid α] [TopologicalSpac
 --|   …
 -- As `tsum`: `1` if the product does not converge.
 declare_well_defined {α β : Type*} [CommMonoid α] [TopologicalSpace α] (f : β → α) :
-  tprod f if Multipliable f
+  tprod f if Multipliable f by
+  -- The branch of a finite support (Mathlib v4.36.0): `finprod` of an indicator.
+  show (Function.mulSupport _).Finite
+  rw [Function.mulSupport_comp_eq_preimage, Set.mulSupport_mulIndicator, Set.inter_comm]
+  exact (‹_ ∧ Set.Finite _›).2.preimage PLift.down_injective.injOn
 
 --| def tsum.{u_4, u_5} {α : Type u_4} {β : Type u_5} [AddCommMonoid α] [TopologicalSpace α]
 --|    (f : β → α) (L : SummationFilter β := SummationFilter.unconditional β) : α
@@ -93,6 +98,10 @@ declare_well_defined {α β : Type*} [CommMonoid α] [TopologicalSpace α] (f : 
 --|   separated. When the support of `f` is finite, we make the most reasonable choice, to use the
 --|   …
 declare_well_defined {α β : Type*} [AddCommMonoid α] [TopologicalSpace α] (f : β → α) :
-  tsum f if Summable f
+  tsum f if Summable f by
+  -- As `tprod`.
+  show (Function.support _).Finite
+  rw [Function.support_comp_eq_preimage, Set.support_indicator, Set.inter_comm]
+  exact (‹_ ∧ Set.Finite _›).2.preimage PLift.down_injective.injOn
 
 /-! ## Tags of operations not declared in this module -/

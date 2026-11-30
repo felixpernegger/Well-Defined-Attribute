@@ -2,7 +2,7 @@ module
 
 public import Init.Data.String.Substring
 public import WellDefined
-public import WellDefinedMathlib.Init.Data.Fin.Iterate
+public import WellDefinedMathlib.Init.Data.Array.Lex.Basic
 public import WellDefinedMathlib.Init.Data.Order.Ord
 public import WellDefinedMathlib.Init.Data.String.Basic
 public import WellDefinedMathlib.Init.Data.Vector.Basic

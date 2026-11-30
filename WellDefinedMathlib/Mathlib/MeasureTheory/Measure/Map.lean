@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.Map
+import all Mathlib.MeasureTheory.Measure.Map
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Dirac.Def
 
@@ -48,6 +49,7 @@ declare_well_defined {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] (
 -- and to be an arbitrary Dirac mass otherwise" (`map_of_not_aemeasurable_of_ne_zero`).
 declare_well_defined {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] (f : α → β)
     (μ : MeasureTheory.Measure α) :
-  MeasureTheory.Measure.map f μ if AEMeasurable f μ
+  MeasureTheory.Measure.map f μ if AEMeasurable f μ by
+  exact h_wd.measurable_mk
 
 /-! ## Tags of operations not declared in this module -/

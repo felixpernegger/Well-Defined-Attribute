@@ -9,6 +9,7 @@ public import WellDefinedMathlib.Mathlib.Data.DFinsupp.Defs
 public import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
 public import WellDefinedMathlib.Mathlib.Order.KrullDimension
 public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Span
+public import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.Ideal.Maps`

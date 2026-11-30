@@ -3,13 +3,12 @@ module
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
-public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.MonoidAlgebra.Defs
 public import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
 public import WellDefinedMathlib.Mathlib.Data.Set.Card
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
 public import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
 public import WellDefinedMathlib.Mathlib.RingTheory.Jacobson.Radical
-public import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
 public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
 public import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph

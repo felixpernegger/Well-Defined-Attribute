@@ -6,8 +6,6 @@ public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
 public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 public import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-public import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 
 /-!
 # Well-definedness tags for `Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic`

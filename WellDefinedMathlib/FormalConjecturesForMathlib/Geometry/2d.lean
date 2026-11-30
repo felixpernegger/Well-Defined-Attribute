@@ -4,6 +4,7 @@ public import FormalConjecturesForMathlib.Geometry.«2d»
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.FormalConjecturesForMathlib.Data.Set.Triplewise
 public import WellDefinedMathlib.FormalConjecturesForMathlib.Geometry.Metric
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import WellDefinedMathlib.Mathlib.Geometry.Euclidean.Angle.Oriented.Affine
 
 /-!

@@ -2,7 +2,7 @@ module
 
 public import Init.Data.Order.Ord
 public import WellDefined
-public import WellDefinedMathlib.Init.Data.Array.DecidableEq
+public import WellDefinedMathlib.Init.Data.Array.Lemmas
 public import WellDefinedMathlib.Init.Data.Ord.Basic
 
 /-!

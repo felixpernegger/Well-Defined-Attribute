@@ -5,6 +5,7 @@ public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
 public import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
 

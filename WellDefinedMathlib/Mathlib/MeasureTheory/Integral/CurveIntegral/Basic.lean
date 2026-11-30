@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
+import all Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -51,6 +52,7 @@ open WellDefined
 -- sense for piecewise `C¹` paths; that regularity is not expressible simply and is not tagged.
 declare_well_defined {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] {a b : E} (ω : E → E →L[𝕜] F) (γ : Path a b) :
-  curveIntegral ω γ if [CompleteSpace F, CurveIntegrable ω γ]
+  curveIntegral ω γ if [CompleteSpace F, CurveIntegrable ω γ] by
+  exact h_wd_2
 
 /-! ## Tags of operations not declared in this module -/

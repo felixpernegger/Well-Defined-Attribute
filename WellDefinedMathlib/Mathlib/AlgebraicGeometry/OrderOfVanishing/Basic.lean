@@ -1,23 +1,22 @@
 module
 
-public import Mathlib.AlgebraicGeometry.OrderOfVanishing
-import all Mathlib.AlgebraicGeometry.OrderOfVanishing
+public import Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic
+import all Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.Scheme
 public import WellDefinedMathlib.Mathlib.Basic.NNReal.Defs
-public import WellDefinedMathlib.Mathlib.FieldTheory.Galois.Basic
+public import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
 public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Height
 public import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Basic
-public import WellDefinedMathlib.Mathlib.RingTheory.Trace.Defs
 public import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
-public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
-# Well-definedness tags for `Mathlib.AlgebraicGeometry.OrderOfVanishing`
+# Well-definedness tags for `Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic`
 
-Mirror of `Mathlib.AlgebraicGeometry.OrderOfVanishing` (see `scripts/mirror.py`). The imports
+Mirror of `Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic` (see `scripts/mirror.py`). The imports
 and the `--|` lines (a checklist of the declarations of
-`Mathlib.AlgebraicGeometry.OrderOfVanishing`) are generated; everything else is edited by hand. A
+`Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic`) are generated; everything else is edited by hand. A
 tag goes below the checklist entry of its head.
 -/
 

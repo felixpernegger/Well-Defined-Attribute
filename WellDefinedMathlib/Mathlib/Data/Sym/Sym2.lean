@@ -3,6 +3,7 @@ module
 public import Mathlib.Data.Sym.Sym2
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
+public import WellDefinedMathlib.Mathlib.Order.TypeTags
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Sym.Sym2`

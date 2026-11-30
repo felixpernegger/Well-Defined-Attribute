@@ -2,11 +2,15 @@ module
 
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
+public import WellDefinedMathlib.Mathlib.Algebra.Category.ModuleCat.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 public import WellDefinedMathlib.Mathlib.Algebra.Homology.HomologicalComplex
-public import WellDefinedMathlib.Mathlib.CategoryTheory.ConcreteCategory.Forget
-public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+public import WellDefinedMathlib.Mathlib.Data.DFinsupp.Defs
+public import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
 public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Homology.HomotopyCategory.HomComplex`

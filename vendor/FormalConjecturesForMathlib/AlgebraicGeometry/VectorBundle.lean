@@ -18,6 +18,8 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Free
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
 public import Mathlib.CategoryTheory.Sites.CoversTop.Basic
+-- WellDefined: `Nat.card`, no longer imported by the imports above (Mathlib v4.36.0).
+public import Mathlib.SetTheory.Cardinal.Finite
 
 @[expose] public section
 

@@ -1,12 +1,12 @@
 module
 
 public import Mathlib.Analysis.Normed.Algebra.Logarithm
+import all Mathlib.Analysis.Normed.Algebra.Logarithm
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
 public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
 public import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
-public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
+public import WellDefinedMathlib.Mathlib.Data.Finset.Sort
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
 
@@ -51,5 +51,6 @@ declare_well_defined {𝔸 : Type*} [Ring 𝔸] [TopologicalSpace 𝔸] [IsTopol
     NormedSpace.log x if
       ∃ _ : Algebra ℚ 𝔸, Summable fun n : ℕ => NormedSpace.logSeries ℚ 𝔸 n (fun _ => x - 1) by
   · exact Filter.Eventually.of_forall fun _ => inferInstance
+  · infer_instance
 
 /-! ## Tags of operations not declared in this module -/

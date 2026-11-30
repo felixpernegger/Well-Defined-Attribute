@@ -8,7 +8,6 @@ public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership
 public import WellDefinedMathlib.Mathlib.Algebra.Ring.CharZero
 public import WellDefinedMathlib.Mathlib.Data.EReal.Operations
-public import WellDefinedMathlib.Mathlib.Data.Int.ConditionallyCompleteOrder
 public import WellDefinedMathlib.Mathlib.GroupTheory.Subgroup.Center
 public import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
 public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite

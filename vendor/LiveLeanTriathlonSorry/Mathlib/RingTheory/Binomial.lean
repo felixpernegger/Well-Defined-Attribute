@@ -20,8 +20,9 @@ open Nat Function Set Equiv Fin
 variable {R : Type u} [Ring R] [BinomialRing R]
 
 theorem Ring.choose_commute {k : ℕ} {r r' : R} (h : Commute r r') : Commute (choose r k) r' := by
-  apply @IsAddTorsionFree.nsmul_right_injective R
-    (by infer_instance) (BinomialRing.toIsAddTorsionFree) (k !) (factorial_ne_zero k)
+  -- WellDefined: `HasUniqueDiv` instead of `IsAddTorsionFree` (Mathlib v4.36.0).
+  apply @HasUniqueDiv.nsmul_right_injective R
+    (by infer_instance) (BinomialRing.toHasUniqueDiv) (k !) (factorial_ne_zero k)
   simp only [nsmul_eq_mul]
   rw [← mul_assoc, ← mul_assoc, cast_comm _ r', mul_assoc r',
     ← nsmul_eq_mul, ← descPochhammer_eq_factorial_smul_choose, descPochhammer_commute h]
@@ -30,8 +31,9 @@ theorem Ring.choose_succ_right_eq (k : ℕ) (x : R) :
     choose x (k + 1) * (k + 1) = choose x k * (x - k) := by
   have e : (x + 1) * choose x k = choose x (k + 1) * (k + 1) + choose x k * (k + 1) := by
     rw[← add_mul, add_comm (choose _ _), ← choose_succ_succ]
-    apply @IsAddTorsionFree.nsmul_right_injective R
-      (by infer_instance) (BinomialRing.toIsAddTorsionFree) (k !) (factorial_ne_zero k)
+    -- WellDefined: as above.
+    apply @HasUniqueDiv.nsmul_right_injective R
+      (by infer_instance) (BinomialRing.toHasUniqueDiv) (k !) (factorial_ne_zero k)
     simp only [nsmul_eq_mul]
     rw[← mul_assoc, ← mul_assoc, cast_comm,
       mul_assoc, cast_comm _ (choose (x + 1) (k + 1)), mul_assoc]

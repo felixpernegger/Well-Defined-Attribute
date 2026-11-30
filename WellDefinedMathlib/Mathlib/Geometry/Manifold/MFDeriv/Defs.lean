@@ -5,6 +5,7 @@ public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
 public import WellDefinedMathlib.Mathlib.Geometry.Manifold.IsManifold.Basic
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
 
 /-!
 # Well-definedness tags for `Mathlib.Geometry.Manifold.MFDeriv.Defs`

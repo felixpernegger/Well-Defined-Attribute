@@ -28,7 +28,10 @@ lemma Polynomial.roots_zero_iff' {K : Type*} [Field K] [IsAlgClosed K] {p : Poly
   propext (Polynomial.roots_zero_iff (p := p)) ▸ ⟨fun ⟨a, ha⟩ ↦ by
   nth_rw 1 [ha, smul_eq_C_mul]
   simp only [ne_eq, pow_eq_zero_iff', X_ne_zero, false_and, not_false_eq_true, mul_eq_right₀]
-  have : p.leadingCoeff = _ := congr((coeff $ha) p.natDegree)
-  simp only [hp, Monic.leadingCoeff, coeff_smul, coeff_X_pow, ↓reduceIte, smul_eq_mul,
-    mul_one] at this
+  -- WellDefined: `congrArg` instead of `congr((coeff $ha) p.natDegree)` and `coeff_smul`
+  -- replaced: `Polynomial` is `AddMonoidAlgebra R ℕ` since Mathlib v4.36.0, without
+  -- `Polynomial.coeff`, and `Polynomial.coeff_smul` is deprecated.
+  have : p.leadingCoeff = _ := congrArg (·.coeff p.natDegree) ha
+  simp only [hp, Monic.leadingCoeff, AddMonoidAlgebra.coeff_smul_apply, coeff_X_pow, ↓reduceIte,
+    smul_eq_mul, mul_one] at this
   simp [this.symm], fun hp' ↦ ⟨1, by simp_all +singlePass⟩⟩

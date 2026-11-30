@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Probability.Kernel.Composition.CompProd
+import all Mathlib.Probability.Kernel.Composition.CompProd
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.ParallelComp
 
@@ -29,6 +30,7 @@ declare_well_defined {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β
     [MeasurableSpace γ] (κ : ProbabilityTheory.Kernel α β)
     (η : ProbabilityTheory.Kernel (α × β) γ) :
     ProbabilityTheory.Kernel.compProd κ η if
-      [ProbabilityTheory.IsSFiniteKernel κ, ProbabilityTheory.IsSFiniteKernel η]
+      [ProbabilityTheory.IsSFiniteKernel κ, ProbabilityTheory.IsSFiniteKernel η] by
+  all_goals infer_instance
 
 /-! ## Tags of operations not declared in this module -/

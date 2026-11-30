@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Module.SpanRank
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.GCDMonoid.Finset
 public import WellDefinedMathlib.Mathlib.Algebra.Group.Pointwise.Finset.Scalar
-public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.MonoidAlgebra.Defs
 public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
 public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank

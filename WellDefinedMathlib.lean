@@ -184,7 +184,7 @@ public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.EllipticCurve.LFuncti
 public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.IdealSheaf.Basic
 public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.Modules.Presheaf
-public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.OrderOfVanishing
+public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic
 public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.Scheme
 public import WellDefinedMathlib.Mathlib.AlgebraicTopology.DoldKan.FunctorGamma
 public import WellDefinedMathlib.Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms

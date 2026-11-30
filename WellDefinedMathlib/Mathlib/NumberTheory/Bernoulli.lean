@@ -6,7 +6,6 @@ public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Expect
 public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
 public import WellDefinedMathlib.Mathlib.Data.EReal.Operations
-public import WellDefinedMathlib.Mathlib.Data.Int.ConditionallyCompleteOrder
 public import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic

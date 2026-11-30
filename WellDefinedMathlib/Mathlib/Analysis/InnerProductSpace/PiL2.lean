@@ -7,6 +7,7 @@ public import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
 public import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.UnitaryGroup
 public import WellDefinedMathlib.Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 

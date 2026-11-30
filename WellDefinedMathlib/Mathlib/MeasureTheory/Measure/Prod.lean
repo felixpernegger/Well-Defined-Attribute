@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.Prod
+import all Mathlib.MeasureTheory.Measure.Prod
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Lebesgue.Basic
@@ -29,7 +30,8 @@ open WellDefined
 -- `bind` need not be measurable unless `ν` is s-finite, and `prod_apply`/`prod_prod` need it.
 declare_well_defined {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     (μ : MeasureTheory.Measure α) (ν : MeasureTheory.Measure β) :
-  MeasureTheory.Measure.prod μ ν if MeasureTheory.SFinite ν
+  MeasureTheory.Measure.prod μ ν if MeasureTheory.SFinite ν by
+  exact measurable_prodMk_left.aemeasurable
 
 --| instance MeasureTheory.Measure.prod.measureSpace.{u_4, u_5} {α : Type u_4} {β : Type u_5}
 --|    [MeasureTheory.MeasureSpace α] [MeasureTheory.MeasureSpace β] :

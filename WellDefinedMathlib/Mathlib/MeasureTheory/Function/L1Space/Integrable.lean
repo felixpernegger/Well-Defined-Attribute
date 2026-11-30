@@ -2,10 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
-public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.LpSpace.Basic
-public import WellDefinedMathlib.Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Function.L1Space.Integrable`

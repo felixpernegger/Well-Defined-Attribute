@@ -2,11 +2,11 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
 public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.FDeriv.Defs
 public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
-public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
+public import WellDefinedMathlib.Mathlib.Data.DFinsupp.Defs
+public import WellDefinedMathlib.Mathlib.Data.Finset.Sort
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 public import WellDefinedMathlib.Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance

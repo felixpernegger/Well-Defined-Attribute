@@ -15,7 +15,6 @@ public import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
 public import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
 public import WellDefinedMathlib.Mathlib.RingTheory.Jacobson.Radical
 public import WellDefinedMathlib.Mathlib.RingTheory.Localization.FractionRing
-public import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
 public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
 public import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph

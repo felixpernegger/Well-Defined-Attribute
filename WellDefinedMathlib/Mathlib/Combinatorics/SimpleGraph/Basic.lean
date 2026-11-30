@@ -4,7 +4,6 @@ public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
 public import WellDefinedMathlib.Mathlib.Data.Sym.Sym2
-public import WellDefinedMathlib.Mathlib.Order.TypeTags
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Basic`

@@ -4,6 +4,7 @@ public import LiveLeanTriathlonSorry.Mathlib.Order.Antichain.Width
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Card
 public import WellDefinedMathlib.Mathlib.Data.Nat.Find
+public import WellDefinedMathlib.Mathlib.Order.SetNotation
 
 /-!
 # Well-definedness tags for `LiveLeanTriathlonSorry.Mathlib.Order.Antichain.Width`

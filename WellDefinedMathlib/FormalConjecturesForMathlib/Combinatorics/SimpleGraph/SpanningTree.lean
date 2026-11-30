@@ -3,7 +3,7 @@ module
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Order.Archimedean.Real.Basic
-public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.CycleGraph
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Hasse
 public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 
 /-!

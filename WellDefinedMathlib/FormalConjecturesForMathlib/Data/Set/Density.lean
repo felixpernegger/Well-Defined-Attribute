@@ -31,10 +31,10 @@ open WellDefined
 declare_well_defined {β : Type*} [Preorder β] [LocallyFiniteOrderBot β] (S A : Set β)
     (b : β) :
   S.partialDensity A b if (A ∩ Set.Iio b).Nonempty by
-  · exact (Set.finite_Iio b).subset fun _ hx => hx.2
-  · exact (Set.finite_Iio b).subset fun _ hx => hx.2
+  · exact (Set.finite_Iio b).subset Set.inter_subset_right
+  · exact (Set.finite_Iio b).subset Set.inter_subset_right
   · exact Nat.cast_ne_zero.2
-      ((Set.ncard_pos ((Set.finite_Iio b).subset fun _ hx => hx.2)).2 h_wd).ne'
+      ((Set.ncard_pos ((Set.finite_Iio b).subset Set.inter_subset_right)).2 h_wd).ne'
 
 --| def Set.upperDensity.{u_1} {β : Type u_1} [Preorder β] [LocallyFiniteOrderBot β]
 --|    (S : Set β) (A : Set β := Set.univ) : ℝ

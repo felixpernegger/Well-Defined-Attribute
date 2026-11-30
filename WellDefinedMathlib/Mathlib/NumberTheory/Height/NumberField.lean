@@ -3,6 +3,7 @@ module
 public import Mathlib.NumberTheory.Height.NumberField
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 public import WellDefinedMathlib.Mathlib.NumberTheory.Height.Basic
 public import WellDefinedMathlib.Mathlib.RingTheory.Discriminant
 public import WellDefinedMathlib.Mathlib.RingTheory.MvPolynomial.Homogeneous

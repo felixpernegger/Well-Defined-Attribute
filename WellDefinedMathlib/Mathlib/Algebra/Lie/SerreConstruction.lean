@@ -10,9 +10,6 @@ public import WellDefinedMathlib.Mathlib.Data.Nat.Totient
 public import WellDefinedMathlib.Mathlib.GroupTheory.Exponent
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import WellDefinedMathlib.Mathlib.RingTheory.Jacobson.Radical
-public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-public import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Lie.SerreConstruction`

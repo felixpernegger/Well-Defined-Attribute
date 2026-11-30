@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Constructions.Pi
+import all Mathlib.MeasureTheory.Constructions.Pi
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Finset.Sort
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Prod

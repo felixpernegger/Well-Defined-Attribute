@@ -1,11 +1,11 @@
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Defs
+import all Mathlib.Analysis.Calculus.FDeriv.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.Defs
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
 public import WellDefinedMathlib.Mathlib.Data.EReal.Operations
-public import WellDefinedMathlib.Mathlib.Data.Int.ConditionallyCompleteOrder
 public import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
 public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
 public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
@@ -87,7 +87,10 @@ declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [
 declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [AddCommGroup E]
     [Module 𝕜 E] [TopologicalSpace E] {F : Type*} [AddCommGroup F] [Module 𝕜 F]
     [TopologicalSpace F] (f : E → F) (x : E) :
-  fderiv 𝕜 f x if DifferentiableAt 𝕜 f x
+  fderiv 𝕜 f x if DifferentiableAt 𝕜 f x by
+  -- `fderiv` is `fderivWithin` on `univ` (Mathlib v4.36.0).
+  obtain ⟨f', hf⟩ := h_wd
+  exact ⟨f', by unfold HasFDerivWithinAt; rwa [nhdsWithin_univ]⟩
 
 --| def DifferentiableOn.{u_1, u_2, u_3} (𝕜 : Type u_1) [NontriviallyNormedField 𝕜]
 --|    {E : Type u_2} [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3}

@@ -15,7 +15,7 @@ public import WellDefinedMathlib.Mathlib.Algebra.Order.Ring.StandardPart
 public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
 public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.IdealSheaf.Basic
 public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.Modules.Presheaf
-public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.OrderOfVanishing
+public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic
 public import WellDefinedMathlib.Mathlib.AlgebraicTopology.DoldKan.FunctorGamma
 public import WellDefinedMathlib.Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Gradient.Basic
@@ -35,6 +35,7 @@ public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Extremal.Basi
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Girth
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
 public import WellDefinedMathlib.Mathlib.Data.Holor
+public import WellDefinedMathlib.Mathlib.Data.Int.ConditionallyCompleteOrder
 public import WellDefinedMathlib.Mathlib.Data.List.Intervals
 public import WellDefinedMathlib.Mathlib.Data.Nat.Fib.Basic
 public import WellDefinedMathlib.Mathlib.Data.Nat.MaxPrimeFac
@@ -46,7 +47,6 @@ public import WellDefinedMathlib.Mathlib.GroupTheory.Nilpotent
 public import WellDefinedMathlib.Mathlib.GroupTheory.SpecificGroups.Alternating
 public import WellDefinedMathlib.Mathlib.InformationTheory.Hamming
 public import WellDefinedMathlib.Mathlib.InformationTheory.KullbackLeibler.Basic
-public import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.Dimension
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Permanent
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.RootSystem.Chain

@@ -40,7 +40,7 @@ declare_well_defined {R : Type*} [CommRing R] [IsDomain R] (n : ℕ) (a : R) :
       have ha : a ≠ 1 := h_wd.resolve_left (by simp)
       intro h0
       apply ha
-      have h1 : (1 : R) - a = 0 := by simpa using congrArg (Polynomial.coeff · 0) h0
+      have h1 : (1 : R) - a = 0 := by simpa using congrArg (·.coeff 0) h0
       exact (sub_eq_zero.1 h1).symm
     · exact Polynomial.X_pow_sub_C_ne_zero (Nat.pos_of_ne_zero hn) a
 

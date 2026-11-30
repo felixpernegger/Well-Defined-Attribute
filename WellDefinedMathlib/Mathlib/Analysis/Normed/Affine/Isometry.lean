@@ -9,7 +9,6 @@ public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 public import WellDefinedMathlib.Mathlib.Data.DFinsupp.Defs
 public import WellDefinedMathlib.Mathlib.Data.EReal.Operations
 public import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
-public import WellDefinedMathlib.Mathlib.Data.Int.ConditionallyCompleteOrder
 public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 public import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
 public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs

@@ -165,5 +165,6 @@ lemma eLpNorm_two_sq_sum_terms_eq_sum_evariance (n : ℕ) (X_intble : ∀ n, Int
   · rw [ProbabilityTheory.evariance_sum ?_ X_indep]
     exact fun i ↦ (X_intble i).aestronglyMeasurable
   · simp_rw [Finset.sum_apply]
-    rw [integral_finset_sum _ (fun i _ ↦ X_intble i)]
+    -- WellDefined: `integral_finset_sum` renamed (Mathlib v4.36.0).
+    rw [integral_finsetSum _ (fun i _ ↦ X_intble i)]
     simp [X_zeromean]

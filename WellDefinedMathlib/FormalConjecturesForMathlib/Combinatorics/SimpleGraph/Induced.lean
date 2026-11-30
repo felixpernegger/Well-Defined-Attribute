@@ -3,7 +3,7 @@ module
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.CycleGraph
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Hasse
 public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
 public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 

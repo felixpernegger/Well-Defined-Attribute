@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Euclidean.Angle.Oriented.Affine
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.Dimension
 
 /-!
 # Well-definedness tags for `Mathlib.Geometry.Euclidean.Angle.Oriented.Affine`

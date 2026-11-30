@@ -2,11 +2,13 @@ module
 
 public import Init.Data.Char.Ordinal
 public import WellDefined
-public import WellDefinedMathlib.Init.Data.Char.Lemmas
+public import WellDefinedMathlib.Init.Data.Array.Lex.Basic
 public import WellDefinedMathlib.Init.Data.Fin.Iterate
+public import WellDefinedMathlib.Init.Data.Fin.Log2
 public import WellDefinedMathlib.Init.Data.Fin.OverflowAware
 public import WellDefinedMathlib.Init.Data.Int.OfNat
-public import WellDefinedMathlib.Init.Data.Ord.Basic
+public import WellDefinedMathlib.Init.Data.Order.Ord
+public import WellDefinedMathlib.Init.Data.String.Basic
 
 /-!
 # Well-definedness tags for `Init.Data.Char.Ordinal`

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.MonoidAlgebra.Defs
 public import WellDefinedMathlib.Mathlib.Analysis.Complex.Trigonometric
 public import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
 public import WellDefinedMathlib.Mathlib.Data.Matrix.Basis

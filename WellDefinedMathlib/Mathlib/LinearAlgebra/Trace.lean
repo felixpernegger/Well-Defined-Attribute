@@ -10,8 +10,6 @@ public import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
 public import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Ideal
-public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-public import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Trace`

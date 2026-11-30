@@ -5,7 +5,6 @@ public import WellDefined
 public import WellDefinedMathlib.Init.Data.Array.MinMax
 public import WellDefinedMathlib.Init.Data.Array.OfFn
 public import WellDefinedMathlib.Init.Data.List.MapIdx
-public import WellDefinedMathlib.Init.Data.Range.Polymorphic.Basic
 
 /-!
 # Well-definedness tags for `Init.Data.Vector.Basic`

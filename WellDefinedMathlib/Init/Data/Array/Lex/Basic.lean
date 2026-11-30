@@ -2,8 +2,9 @@ module
 
 public import Init.Data.Array.Lex.Basic
 public import WellDefined
-public import WellDefinedMathlib.Init.Data.Array.Lemmas
-public import WellDefinedMathlib.Init.Data.Range.Polymorphic.Basic
+public import WellDefinedMathlib.Init.Data.Bool
+public import WellDefinedMathlib.Init.Data.Int.DivMod.Basic
+public import WellDefinedMathlib.Init.Data.Nat.Gcd
 
 /-!
 # Well-definedness tags for `Init.Data.Array.Lex.Basic`

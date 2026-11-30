@@ -10,7 +10,6 @@ public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
 public import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
 public import WellDefinedMathlib.Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
 public import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
-public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Trace
 public import WellDefinedMathlib.Mathlib.RingTheory.Polynomial.Bernstein
 

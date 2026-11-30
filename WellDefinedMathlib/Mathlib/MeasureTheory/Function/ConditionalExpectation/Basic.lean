@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+import all Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1
 
@@ -30,10 +31,14 @@ open WellDefined
 --|   [Wikidata Q772232](https://www.wikidata.org/wiki/Q772232)
 -- "It is defined as 0" if `m` is not a sub-σ-algebra, `μ.trim` is not σ-finite or `f` is not
 -- integrable (`condExp_of_not_le`, `condExp_of_not_sigmaFinite`, `condExp_of_not_integrable`).
+-- `CompleteSpace E` (undocumented): otherwise the `condExpL1` of a function that is not
+-- `m`-strongly measurable is junk (checked since Mathlib v4.36.0 made `condExp` a plain `def`).
 declare_well_defined {α E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {m₀ : MeasurableSpace α} (m : MeasurableSpace α) (μ : @MeasureTheory.Measure α m₀)
     (f : α → E) :
   MeasureTheory.condExp m μ f if
-    [∃ hm : m ≤ m₀, MeasureTheory.SigmaFinite (μ.trim hm), MeasureTheory.Integrable f μ]
+    [CompleteSpace E, ∃ hm : m ≤ m₀, MeasureTheory.SigmaFinite (μ.trim hm),
+      MeasureTheory.Integrable f μ] by
+  exact h_wd_1
 
 /-! ## Tags of operations not declared in this module -/

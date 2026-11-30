@@ -2,6 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Hausdorff
 public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.Dimension
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Constructions.Pi
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Haar.OfBasis
 

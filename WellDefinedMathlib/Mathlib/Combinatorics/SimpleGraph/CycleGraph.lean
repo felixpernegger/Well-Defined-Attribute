@@ -2,7 +2,8 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Hasse
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Subgraph
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.CycleGraph`

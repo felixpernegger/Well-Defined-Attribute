@@ -4,6 +4,7 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 public import WellDefinedMathlib.Mathlib.NumberTheory.ArithmeticFunction.LFunction
 public import WellDefinedMathlib.Mathlib.NumberTheory.LSeries.Basic
 public import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Inverse

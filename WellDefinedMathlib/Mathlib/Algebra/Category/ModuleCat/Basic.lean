@@ -6,6 +6,7 @@ public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
 public import WellDefinedMathlib.Mathlib.Algebra.Module.Submodule.Map
 public import WellDefinedMathlib.Mathlib.CategoryTheory.ConcreteCategory.Forget
 public import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Products
+public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Category.ModuleCat.Basic`

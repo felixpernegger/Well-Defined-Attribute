@@ -10,8 +10,6 @@ public import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import WellDefinedMathlib.Mathlib.RingTheory.AlgebraicIndependent.Basic
-public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-public import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 
 /-!
 # Well-definedness tags for `Mathlib.FieldTheory.Galois.Basic`

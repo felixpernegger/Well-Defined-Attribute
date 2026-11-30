@@ -2,6 +2,7 @@ module
 
 public import LiveLeanTriathlonSorry.Mathlib.Probability.Process.FiltrationNaturalLT
 public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.Dimension
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 public import WellDefinedMathlib.Mathlib.MeasureTheory.VectorMeasure.Operations

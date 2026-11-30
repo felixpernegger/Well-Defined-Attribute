@@ -9,6 +9,7 @@ public import WellDefinedMathlib.Mathlib.Data.Nat.Totient
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
 public import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
+public import WellDefinedMathlib.Mathlib.RingTheory.Localization.FractionRing
 public import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 
 /-!

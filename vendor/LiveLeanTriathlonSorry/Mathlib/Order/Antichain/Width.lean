@@ -10,6 +10,8 @@ public import Mathlib.Order.Antichain
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Nat.Find
 public import Mathlib.Algebra.Order.Group.Nat
+-- WellDefined: no longer imported by the imports above (Mathlib v4.36.0).
+public import Mathlib.Order.Bounds.Basic
 
 @[expose] public section
 
@@ -26,8 +28,9 @@ open Classical in
 noncomputable def width (S : Finset P) : ℕ :=
   -- WellDefined: `open Classical` no longer decides a `Set ℕ` as a predicate; the instance is
   -- passed explicitly (Mathlib v4.35.0-rc2).
+  -- WellDefined: a predicate instead of a `Set ℕ`, no longer accepted as one (Mathlib v4.36.0).
   @Nat.findGreatest
-    { n | ∃ (s : Finset P), s ⊆ S ∧ IsAntichain (· ≤ ·) (SetLike.coe s) ∧ s.card = n }
+    (fun n ↦ ∃ (s : Finset P), s ⊆ S ∧ IsAntichain (· ≤ ·) (SetLike.coe s) ∧ s.card = n)
     (Classical.decPred _) S.card
 
 lemma Nat.findGreatest_isGreatest_of_le {P : ℕ → Prop} [DecidablePred P] (n k : ℕ) (hk1 : P k)

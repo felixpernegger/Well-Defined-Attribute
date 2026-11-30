@@ -10,6 +10,9 @@ public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Trace
+public import WellDefinedMathlib.Mathlib.RingTheory.Jacobson.Radical
+public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
+public import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 
 /-!

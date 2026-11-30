@@ -4,6 +4,7 @@ public import Mathlib.Algebra.Polynomial.Derivative
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
+public import WellDefinedMathlib.Mathlib.Data.ENat.Basic
 public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 
 /-!

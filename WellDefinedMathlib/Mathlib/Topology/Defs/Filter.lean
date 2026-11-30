@@ -5,6 +5,7 @@ public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 public import WellDefinedMathlib.Mathlib.Order.Filter.Defs
 public import WellDefinedMathlib.Mathlib.Order.SymmDiff
+public import WellDefinedMathlib.Mathlib.Order.TypeTags
 
 /-!
 # Well-definedness tags for `Mathlib.Topology.Defs.Filter`

@@ -3,8 +3,8 @@ module
 public import Mathlib.Data.Holor
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
 public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
+public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
 public import WellDefinedMathlib.Mathlib.Data.Nat.Find
 
 /-!

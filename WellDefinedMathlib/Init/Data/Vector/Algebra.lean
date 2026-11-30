@@ -2,9 +2,11 @@ module
 
 public import Init.Data.Vector.Algebra
 public import WellDefined
+public import WellDefinedMathlib.Init.Data.Array.Lex.Basic
 public import WellDefinedMathlib.Init.Data.Fin.Iterate
-public import WellDefinedMathlib.Init.Data.Ord.Basic
-public import WellDefinedMathlib.Init.Data.Rat.Lemmas
+public import WellDefinedMathlib.Init.Data.Fin.Log2
+public import WellDefinedMathlib.Init.Data.Order.Ord
+public import WellDefinedMathlib.Init.Data.String.Basic
 public import WellDefinedMathlib.Init.Data.Vector.Basic
 
 /-!

@@ -4,6 +4,7 @@ public import Mathlib.NumberTheory.NumberField.ClassNumber
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.Base
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.Dimension
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
 public import WellDefinedMathlib.Mathlib.NumberTheory.NumberField.Discriminant.Defs
 public import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Inertia

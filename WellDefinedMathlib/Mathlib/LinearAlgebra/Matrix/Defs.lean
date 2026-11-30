@@ -2,8 +2,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
-public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
+public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 public import WellDefinedMathlib.Mathlib.Order.SymmDiff
 
 /-!

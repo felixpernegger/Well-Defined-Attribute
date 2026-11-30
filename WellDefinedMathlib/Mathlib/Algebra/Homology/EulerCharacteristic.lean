@@ -59,9 +59,7 @@ declare_well_defined {R : Type*} [Ring R] {ι : Type*} (c : ComplexShape ι)
   · exact h_wd_1 _
   · have hs : Function.support (fun i => (c.χ i : ℤ) * Module.finrank R (X i)) =
         GradedObject.finrankSupport X := by
-      simp only [GradedObject.finrankSupport,
-        Function.support_mul_of_ne_zero_left (fun i => Units.ne_zero (c.χ i))]
-      ext i; simp [Function.mem_support]
+      ext i; simp [GradedObject.finrankSupport, Function.mem_support, Units.ne_zero]
     show (Function.support _).Finite
     rw [Function.support_comp_eq_preimage, hs]
     exact h_wd_2.preimage PLift.down_injective.injOn

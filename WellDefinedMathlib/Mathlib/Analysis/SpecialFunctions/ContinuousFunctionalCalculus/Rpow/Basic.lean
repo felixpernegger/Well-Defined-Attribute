@@ -14,9 +14,8 @@ public import WellDefinedMathlib.Mathlib.FieldTheory.IntermediateField.Adjoin.De
 public import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
 public import WellDefinedMathlib.Mathlib.RingTheory.Polynomial.Bernstein
-public import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic`

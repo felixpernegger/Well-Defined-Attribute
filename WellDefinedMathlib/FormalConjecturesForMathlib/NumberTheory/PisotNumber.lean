@@ -11,8 +11,6 @@ public import WellDefinedMathlib.Mathlib.Basic.Complex.Basic
 public import WellDefinedMathlib.Mathlib.Data.Nat.Fib.Basic
 public import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-public import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!

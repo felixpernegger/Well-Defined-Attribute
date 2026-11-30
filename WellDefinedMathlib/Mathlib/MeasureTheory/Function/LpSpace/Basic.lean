@@ -2,10 +2,11 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
-public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
+public import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.AEEqFun
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.LpSeminorm.Defs
+public import WellDefinedMathlib.Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Function.LpSpace.Basic`
