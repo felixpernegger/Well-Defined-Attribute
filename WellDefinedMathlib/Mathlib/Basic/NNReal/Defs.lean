@@ -119,7 +119,8 @@ declare_well_defined (r : ℝ) : Real.toNNReal r if 0 ≤ r
 /-! ## Tags of operations not declared in this module -/
 
 -- `ℝ≥0` is a semifield, not a `DivisionRing`: `x / 0 = 0` and `0⁻¹ = 0` as in fields.
-declare_well_defined (a b : NNReal) : a / b if b ≠ 0
+declare_well_defined (a b : NNReal) : a / b if b ≠ 0 by
+  · exact_mod_cast h_wd
 
 declare_well_defined (a : NNReal) : a⁻¹ if a ≠ 0 by
   · exact_mod_cast h_wd

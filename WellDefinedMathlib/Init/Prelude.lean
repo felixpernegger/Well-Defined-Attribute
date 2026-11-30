@@ -1009,7 +1009,8 @@ declare_well_defined {α : Type _} (l : List α) (n : Nat) (a : α) : l.set n a 
 --|   Version of `Array.get!Internal` that does not increment the reference count of its result.
 --|
 --|   This is only intended for direct use by the compiler.
-declare_well_defined {α : Type _} [Inhabited α] (a : Array α) (i : Nat) :
+-- trusted: no value (an `opaque`)
+declare_well_defined trusted {α : Type _} [Inhabited α] (a : Array α) (i : Nat) :
     a.get!InternalBorrowed i if i < a.size
 
 --| def Array.get!Internal.{u} {α : Type u} [Inhabited α] (a : Array α) (i : Nat) : α

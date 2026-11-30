@@ -67,6 +67,8 @@ declare_well_defined {α β : Type*} [ConditionallyCompleteLattice α] (u : β �
   Filter.blimsup u f p if [∀ᶠ x in f ⊓ Filter.principal {x | p x}, DefinedAt (u x),
     (f ⊓ Filter.principal {x | p x}).IsBoundedUnder (· ≤ ·) u,
     (f ⊓ Filter.principal {x | p x}).IsCoboundedUnder (· ≤ ·) u] by
+  -- The delegation holds where `u` is defined everywhere.
+  · exact Filter.univ_mem
   · exact Filter.eventually_inf_principal.1 h_wd_1
 
 --| def Filter.bliminf.{u_1, u_2} {α : Type u_1} {β : Type u_2}
@@ -80,6 +82,8 @@ declare_well_defined {α β : Type*} [ConditionallyCompleteLattice α] (u : β �
   Filter.bliminf u f p if [∀ᶠ x in f ⊓ Filter.principal {x | p x}, DefinedAt (u x),
     (f ⊓ Filter.principal {x | p x}).IsBoundedUnder (· ≥ ·) u,
     (f ⊓ Filter.principal {x | p x}).IsCoboundedUnder (· ≥ ·) u] by
+  -- The delegation holds where `u` is defined everywhere.
+  · exact Filter.univ_mem
   · exact Filter.eventually_inf_principal.1 h_wd_1
 
 --| def Filter.liminfReparam.{u_1, u_4, u_5} {α : Type u_1} {ι : Type u_4} {ι' : Type u_5}

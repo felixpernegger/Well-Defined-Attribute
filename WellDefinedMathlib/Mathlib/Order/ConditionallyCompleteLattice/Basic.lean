@@ -89,10 +89,12 @@ open WellDefined
 -- With `⊥`, `sSup ∅ = ⊥` is the honest least upper bound and every set is bounded below; without
 -- `⊤`, `sInf ∅` has no greatest lower bound (`Nat.sInf_empty : sInf ∅ = 0` is junk). The
 -- conditions are the hypotheses of Mathlib's lemmas (`le_csSup`, `Nat.sInf_mem`).
-declare_well_defined {α : Type*} [ConditionallyCompleteLinearOrderBot α] (s : Set α) :
+-- trusted: no value (an operation of a class)
+declare_well_defined trusted {α : Type*} [ConditionallyCompleteLinearOrderBot α] (s : Set α) :
   sSup s if [BddAbove s]
 
-declare_well_defined {α : Type*} [ConditionallyCompleteLinearOrderBot α] (s : Set α) :
+-- trusted: no value (an operation of a class)
+declare_well_defined trusted {α : Type*} [ConditionallyCompleteLinearOrderBot α] (s : Set α) :
   sInf s if [s.Nonempty]
 
 -- Indexed suprema and infima, as `sSup` and `sInf`.

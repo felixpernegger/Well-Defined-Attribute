@@ -74,3 +74,6 @@ declare_well_defined (n d : ℕ) : NNRat.divNat n d if d ≠ 0
 -- total
 
 /-! ## Tags of operations not declared in this module -/
+
+-- Questionable: truncated subtraction (`a - b = 0` for `a < b`), as for `ℕ` and `ℝ≥0`.
+declare_well_defined (a b : NNRat) : a - b if b ≤ a

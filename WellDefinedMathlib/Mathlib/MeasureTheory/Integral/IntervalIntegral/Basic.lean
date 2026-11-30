@@ -31,6 +31,8 @@ declare_well_defined {ε : Type*} [TopologicalSpace ε] [ENormedAddMonoid ε] (f
     (μ : MeasureTheory.Measure ℝ) (a b : ℝ) :
   IntervalIntegrable f μ a b if
     ∀ᶠ x in MeasureTheory.ae (μ.restrict (Set.uIoc a b)), DefinedAt (f x) by
+  -- The delegation holds where `f` is defined everywhere.
+  · exact Filter.univ_mem
   · exact MeasureTheory.ae_restrict_of_ae_restrict_of_subset Set.Ioc_subset_uIoc h_wd
   · exact MeasureTheory.ae_restrict_of_ae_restrict_of_subset Set.Ioc_subset_uIoc' h_wd
 
@@ -46,6 +48,8 @@ declare_well_defined {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (f :
   intervalIntegral f a b μ if
     [CompleteSpace E, ∀ᶠ x in MeasureTheory.ae (μ.restrict (Set.uIoc a b)), DefinedAt (f x),
      IntervalIntegrable f μ a b] by
+  -- The delegation holds where `f` is defined everywhere.
+  · exact Filter.univ_mem
   · exact MeasureTheory.ae_restrict_of_ae_restrict_of_subset Set.Ioc_subset_uIoc h_wd_2
   · exact h_wd_3.1
   · exact MeasureTheory.ae_restrict_of_ae_restrict_of_subset Set.Ioc_subset_uIoc' h_wd_2

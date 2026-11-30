@@ -45,9 +45,16 @@ open WellDefined
 
 /-! ## Tags of operations not declared in this module -/
 
-declare_well_defined {α : Type*} [DivisionRing α] (a b : α) : a / b if [b ≠ 0]
+-- Stated for `GroupWithZero` (`0⁻¹ = 0`, `a / 0 = 0`), so that semifields (`ℚ≥0`), division
+-- semirings and groups with zero are covered, not only division rings; a group is total. Their
+-- home is `Mathlib.Algebra.GroupWithZero.Defs`, which is not mirrored yet.
+-- trusted: no value (an operation of a class)
+declare_well_defined trusted {α : Type*} [GroupWithZero α] (a b : α) : a / b if [b ≠ 0]
 
-declare_well_defined {α : Type*} [DivisionRing α] (a : α) : a⁻¹ if [a ≠ 0]
+-- trusted: no value (an operation of a class)
+declare_well_defined trusted {α : Type*} [GroupWithZero α] (a : α) : a⁻¹ if [a ≠ 0]
 
 -- `0 ^ k = 0⁻¹ ^ (-k) = 0` for negative `k`.
-declare_well_defined {α : Type*} [DivisionRing α] (a : α) (k : ℤ) : a ^ k if a = 0 → 0 ≤ k
+-- trusted: no value (an operation of a class)
+declare_well_defined trusted {α : Type*} [GroupWithZero α] (a : α) (k : ℤ) :
+  a ^ k if a = 0 → 0 ≤ k

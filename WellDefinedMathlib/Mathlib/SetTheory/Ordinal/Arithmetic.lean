@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.SetTheory.Ordinal.Arithmetic
+import all Mathlib.SetTheory.Ordinal.Arithmetic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Basic
 
@@ -65,7 +66,6 @@ declare_well_defined (a b : Ordinal) : a - b if b ≤ a
 
 -- `a / 0 = 0`, as for `ℕ`.
 declare_well_defined (a b : Ordinal) : a / b if b ≠ 0 by
-  · exact ⟨0, by simp⟩
   · refine ⟨a, fun x hx => ?_⟩
     have : b * x ≤ a := hx
     exact (Ordinal.le_mul_right x (pos_iff_ne_zero.2 h_wd)).trans this

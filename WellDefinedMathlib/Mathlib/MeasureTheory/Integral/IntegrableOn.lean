@@ -30,7 +30,9 @@ open WellDefined
 -- Integrability on `s` only depends on `f` almost everywhere on `s`.
 declare_well_defined {α ε : Type*} [MeasurableSpace α] [TopologicalSpace ε]
     [ContinuousENorm ε] (f : α → ε) (s : Set α) (μ : MeasureTheory.Measure α) :
-  MeasureTheory.IntegrableOn f s μ if ∀ᶠ x in MeasureTheory.ae (μ.restrict s), DefinedAt (f x)
+  MeasureTheory.IntegrableOn f s μ if ∀ᶠ x in MeasureTheory.ae (μ.restrict s), DefinedAt (f x) by
+  -- The delegation holds where `f` is defined everywhere.
+  · exact Filter.univ_mem
 
 --| def MeasureTheory.IntegrableAtFilter.{u_1, u_3} {α : Type u_1} {ε : Type u_3}
 --|    {mα : MeasurableSpace α} [TopologicalSpace ε] [ContinuousENorm ε] (f : α → ε)

@@ -35,7 +35,7 @@ declare_well_defined {Ω : Type*} {mΩ₀ : MeasurableSpace Ω} (mΩ : Measurabl
     MeasureTheory.condLExp mΩ P X if
       ∃ hm : mΩ ≤ mΩ₀, MeasureTheory.SigmaFinite (P.trim hm) by
   -- As `setLIntegral_condLExp`.
-  rename_i hm _
+  rename_i hm _ _
   have h := (MeasureTheory.withDensity_absolutelyContinuous P X).trim hm
   have : MeasureTheory.SFinite ((P.withDensity X).trim hm) :=
     MeasureTheory.sfinite_of_absolutelyContinuous h

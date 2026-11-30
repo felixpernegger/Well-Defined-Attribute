@@ -66,5 +66,7 @@ declare_well_defined {α : Type _} [Inhabited α] (as : List α) (i : Nat) :
 /-! ## Tags of operations not declared in this module -/
 
 -- `xs[i]!` for every collection: panics with the value `default` unless the index is valid.
-declare_well_defined {coll : Type _} {idx : Type _} {elem : Type _} {valid : coll → idx → Prop}
-    [GetElem? coll idx elem valid] [Inhabited elem] (xs : coll) (i : idx) : xs[i]! if valid xs i
+-- trusted: no value (an operation of a class)
+declare_well_defined trusted {coll : Type _} {idx : Type _} {elem : Type _}
+    {valid : coll → idx → Prop} [GetElem? coll idx elem valid] [Inhabited elem] (xs : coll)
+    (i : idx) : xs[i]! if valid xs i

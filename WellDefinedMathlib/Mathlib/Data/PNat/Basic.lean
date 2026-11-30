@@ -68,4 +68,5 @@ open WellDefined
 /-! ## Tags of operations not declared in this module -/
 
 -- Questionable: `a - b = 1` for `a ≤ b` is documented, but there is no positive difference.
-declare_well_defined (a b : ℕ+) : a - b if b < a
+declare_well_defined (a b : ℕ+) : a - b if b < a by
+  · exact_mod_cast h_wd.le

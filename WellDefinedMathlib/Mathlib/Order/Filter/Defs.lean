@@ -84,7 +84,9 @@ declare_well_defined trusted {α : Type*} (p : α → Prop) (f : Filter α) :
 --|   means that there exist arbitrarily large `x` for which `p` holds true.
 -- Only depends on `p` eventually along `f` (`Filter.frequently_congr`).
 declare_well_defined {α : Type*} (p : α → Prop) (f : Filter α) :
-  Filter.Frequently p f if [∀ᶠ x in f, DefinedAt (p x)]
+  Filter.Frequently p f if [∀ᶠ x in f, DefinedAt (p x)] by
+  -- The delegation holds where `p` is defined everywhere.
+  · exact Filter.univ_mem
 
 --| def Filter.EventuallyEq.{u_1, u_2} {α : Type u_1} {β : Type u_2} (l : Filter α)
 --|    (f g : α → β) : Prop
@@ -93,7 +95,10 @@ declare_well_defined {α : Type*} (p : α → Prop) (f : Filter α) :
 -- Only depends on `f` and `g` eventually along `l`.
 declare_well_defined {α β : Type*} (l : Filter α) (f g : α → β) :
   Filter.EventuallyEq l f g if [∀ᶠ x in l, DefinedAt (f x), ∀ᶠ x in l, DefinedAt (g x)] by
-  · exact l.inter_sets h_wd_1 h_wd_2
+  -- First the delegations, which hold where `f` and `g` are defined everywhere.
+  all_goals first
+    | exact Filter.univ_mem
+    | exact l.inter_sets h_wd_1 h_wd_2
 
 --| def Filter.EventuallyLE.{u_1, u_2} {α : Type u_1} {β : Type u_2} [LE β] (l : Filter α)
 --|    (f g : α → β) : Prop
@@ -101,7 +106,10 @@ declare_well_defined {α β : Type*} (l : Filter α) (f g : α → β) :
 -- Only depends on `f` and `g` eventually along `l`.
 declare_well_defined {α β : Type*} [LE β] (l : Filter α) (f g : α → β) :
   Filter.EventuallyLE l f g if [∀ᶠ x in l, DefinedAt (f x), ∀ᶠ x in l, DefinedAt (g x)] by
-  · exact l.inter_sets h_wd_1 h_wd_2
+  -- First the delegations, which hold where `f` and `g` are defined everywhere.
+  all_goals first
+    | exact Filter.univ_mem
+    | exact l.inter_sets h_wd_1 h_wd_2
 
 --| def Filter.EventuallyEqSet.{u_1} {α : Type u_1} (l : Filter α) (s t : Set α) : Prop
 --|   Two sets `s` and `t` are *eventually equal* along a filter `l` if the set of `x` such that `x

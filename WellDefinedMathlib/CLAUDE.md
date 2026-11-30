@@ -53,6 +53,12 @@ maintained here now, with `scripts/mirror.py` (Lean side: `WellDefined.Mirror`, 
   than what the body needs, or the check cannot see a guard), *delegation* (e.g.
   `∀ᶠ x in l, DefinedAt (p x)`, which no body shows) or *hard* (true, but real math); the rest
   are proved with `by`. A new tag is checked, and is only marked `trusted` with such a reason.
+  A tag without a value to check (an operation of a class at a variable instance like `a / b` for
+  `GroupWithZero`, a structure projection, an axiom) is `trusted` as well, with the reason
+  *no value* (the linter asks for it): the trusted tags are the trust base.
+- A checked tag whose condition delegates other than with `∀`/`→`/`∧` (`∀ᶠ x in l, DefinedAt (f x)`)
+  has the obligation that the condition holds where everything is defined (`∀ᶠ x in l, True`):
+  `grind` does not prove it, use `Filter.univ_mem` (or `Filter.Eventually.of_forall fun _ => trivial`).
 - Questionable tags get a comment starting `-- Questionable:` and an entry in
   `Questionable/<Core|Mathlib|FormalConjecturesForMathlib>.md` (format in its `README.md`);
   stated conventions of core (`a % 0 = a`, `Nat.pred 0 = 0`, `[].tail = []`) are tagged as such.

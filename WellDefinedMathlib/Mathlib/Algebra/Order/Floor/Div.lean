@@ -43,10 +43,12 @@ open WellDefined
 
 /-! ## Tags of operations not declared in this module -/
 
-declare_well_defined {α β : Type*} [AddCommMonoid α] [PartialOrder α] [AddCommMonoid β]
+-- trusted: no value (an operation of a class)
+declare_well_defined trusted {α β : Type*} [AddCommMonoid α] [PartialOrder α] [AddCommMonoid β]
     [PartialOrder β] [SMulZeroClass α β] [FloorDiv α β] (b : β) (a : α) :
     FloorDiv.floorDiv b a if 0 < a
 
-declare_well_defined {α β : Type*} [AddCommMonoid α] [PartialOrder α] [AddCommMonoid β]
+-- trusted: no value (an operation of a class)
+declare_well_defined trusted {α β : Type*} [AddCommMonoid α] [PartialOrder α] [AddCommMonoid β]
     [PartialOrder β] [SMulZeroClass α β] [CeilDiv α β] (b : β) (a : α) :
     CeilDiv.ceilDiv b a if 0 < a
