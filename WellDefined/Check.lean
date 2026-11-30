@@ -47,8 +47,14 @@ operator or the well-formedness checks of Dafny/PVS. The local context grows fro
 
 For every declaration, `checkWellDefined` checks
 * its type: the types of its parameters and its result type, from left to right, where each may
-  assume only the previous parameters (in particular, hypotheses) and the guards around it;
-* that its own conditions are well defined (each assuming the previous ones);
+  assume only the previous parameters (in particular, hypotheses), the guards around it, and
+  those of its conditions that only mention the previous parameters (see below);
+* that its own conditions are well defined (each assuming the previous ones). A condition is
+  checked and assumed as soon as the parameters it mentions and the conditions before it are
+  there: `@[well_defined if b ≠ 0] def f (a b : ℕ) (x : Fin (a / b + 1)) : Fin (a / b + 2)` is
+  fine, since the type, like the value, is only reached through uses, which have to establish
+  the conditions. The conditions keep their order, so one that follows a condition on a later
+  parameter is assumed late as well;
 * its value (unless it is a proof, whose value does not matter), assuming its conditions: the
   value is only reached through uses, which have to establish them. So the value of a conjecture
   `def X : Prop := …` (the statement) is checked, and explicit conditions `@[well_defined if …]`
@@ -610,15 +616,10 @@ def valueOf? (info : ConstantInfo) (ys : Array Expr)
     return some ((value.instantiateLevelParams info.levelParams us).beta ys)
   | _ => return none
 
-/-- Collect the well-definedness obligations of the conditions `conds` (each assuming the previous
-ones), then those of the value computed by `value?`, assuming `conds` (not with
-`set_option well_defined.checkValues false`). Function arguments `f` among `args` constrained by
-`DefinedAt (f x₁ … xₙ)` in the conditions may only be applied where this holds. -/
-def collectConditionsThen (args conds : Array Expr) (value? : CollectM (Option Expr)) :
-    CollectM Unit := do
-  let checkValue := well_defined.checkValues.get (← getOptions)
-  -- Each argument `f` with the fewest arguments it gets in a `DefinedAt (f x₁ … xₙ)`.
-  let abstractFns := (conds.foldl (fun acc c => definedAtTerms c acc) #[]).foldl (init := #[])
+/-- Each argument `f` among `args` whose domain the conditions `conds` constrain with
+`DefinedAt (f x₁ … xₙ)`, with the fewest arguments `n` it gets there. -/
+def abstractFnsOf (args conds : Array Expr) : Array (Expr × Nat) :=
+  (conds.foldl (fun acc c => definedAtTerms c acc) #[]).foldl (init := #[])
     fun (acc : Array (Expr × Nat)) t =>
       let f := t.getAppFn
       let n := t.getAppNumArgs
@@ -626,20 +627,34 @@ def collectConditionsThen (args conds : Array Expr) (value? : CollectM (Option E
       match acc.findIdx? (·.1 == f) with
       | some i => acc.modify i fun (f, m) => (f, min m n)
       | none => acc.push (f, n)
+
+/-- Collect the well-definedness obligations of the condition `c`, number `i` of `n`, then run `k`
+assuming it: as `h_wd`, or `h_wd_1`, `h_wd_2`, … for several conditions (for `by` blocks). -/
+def withCondition {α : Type} (c : Expr) (i n : Nat) (k : CollectM α) : CollectM α := do
+  collectCondition c
+  -- A condition that only delegates is dropped at the uses where all its `DefinedAt` hold (see
+  -- `collectGeneric`): it has to hold then.
+  if isDelegation c && !isTriviallyTrue (definedAtTrue c) then
+    addObligation (definedAtTrue c)
+  let name := if n == 1 then `h_wd else (`h_wd).appendAfter s!"_{i + 1}"
+  withBinder name .default c fun _ => k
+
+/-- Collect the well-definedness obligations of the value computed by `value?` (not with
+`set_option well_defined.checkValues false`). -/
+def collectValue (value? : CollectM (Option Expr)) : CollectM Unit := do
+  if well_defined.checkValues.get (← getOptions) then
+    if let some v ← value? then collect v
+
+/-- Collect the well-definedness obligations of the conditions `conds` (each assuming the previous
+ones), then those of the value computed by `value?`, assuming `conds` (see `collectValue`).
+Function arguments `f` among `args` constrained by `DefinedAt (f x₁ … xₙ)` in the conditions may
+only be applied where this holds. -/
+def collectConditionsThen (args conds : Array Expr) (value? : CollectM (Option Expr)) :
+    CollectM Unit := do
   let rec go (i : Nat) : CollectM Unit := do
-    if h : i < conds.size then
-      let c := conds[i]
-      collectCondition c
-      -- A condition that only delegates is dropped at the uses where all its `DefinedAt` hold
-      -- (see `collectGeneric`): it has to hold then.
-      if isDelegation c && !isTriviallyTrue (definedAtTrue c) then
-        addObligation (definedAtTrue c)
-      -- `h_wd`, or `h_wd_1`, `h_wd_2`, … for several conditions (for `by` blocks).
-      let n := if conds.size == 1 then `h_wd else (`h_wd).appendAfter s!"_{i + 1}"
-      withBinder n .default c fun _ => go (i + 1)
-    else if checkValue then
-      if let some v ← value? then collect v
-  withReader (fun c => { c with abstractFns }) (go 0)
+    if h : i < conds.size then withCondition conds[i] i conds.size (go (i + 1))
+    else collectValue value?
+  withReader (fun c => { c with abstractFns := abstractFnsOf args conds }) (go 0)
 
 /-- Collect the well-definedness obligations of the conditions of `decl` (at the universe levels
 `us`) applied to `args` and those of its value assuming its conditions (see
@@ -649,17 +664,76 @@ def collectApplied (info : ConstantInfo) (us : List Level) (args : Array Expr) :
   let conds := ((← resolveConditions? (mkAppN (.const info.name us) args)).map (·.conds)).getD #[]
   collectConditionsThen args conds (valueOf? info args us)
 
+/-- The conditions of a declaration or of a pattern in terms of its parameters, for introducing the
+parameters one at a time (see `collectParams`). -/
+structure ParamConditions where
+  /-- The names of the parameters. -/
+  names : Array Name
+  /-- The conditions `fun ys => c`, as functions of all the parameters `ys`. -/
+  conds : Array Expr
+  /-- For each condition, how many of the parameters it takes to state it: those up to the last
+  one it mentions. -/
+  arity : Array Nat
+  /-- The parameters `f` (their positions) whose domain the conditions constrain with
+  `DefinedAt (f x₁ … xₙ)`, with the fewest arguments `n` they get there (see `abstractFnsOf`). -/
+  abstractFns : Array (Nat × Nat)
+
+/-- The conditions `conds` in terms of the parameters `ys` (free variables). -/
+def ParamConditions.of (ys conds : Array Expr) : MetaM ParamConditions := do
+  let arity := conds.map fun c =>
+    ys.size - (ys.reverse.takeWhile fun y => !c.containsFVar y.fvarId!).size
+  let abstractFns := (abstractFnsOf ys conds).filterMap fun (f, n) =>
+    (ys.findIdx? (· == f)).map (·, n)
+  return {
+    names := ← ys.mapM (·.fvarId!.getUserName)
+    conds := ← conds.mapM (mkLambdaFVars ys ·)
+    arity, abstractFns }
+
+/-- The condition number `j` at the parameters `ys`, which are at least those it mentions. -/
+def ParamConditions.cond (cs : ParamConditions) (j : Nat) (ys : Array Expr) : Expr := Id.run do
+  let mut c := cs.conds[j]!.beta ys
+  for _ in [ys.size:cs.names.size] do c := c.bindingBody!
+  return c
+
+/-- Introduce the parameters of `e` (`∀ ys, _` or `fun ys => _`) one at a time, after the parameters
+`ys` and the first `j` conditions of `cs`, and run `k` on what remains of `e`. The obligations of
+the types of the parameters are collected if `typed`. Every condition is checked to be well defined
+and assumed (see `withCondition`) as soon as the parameters it mentions and the conditions before
+it are there, so that the types of the later parameters and what `k` collects may rely on it: these
+are only reached through uses, which have to establish the conditions. A function parameter `f`
+constrained by `DefinedAt (f x₁ … xₙ)` in the conditions may only be applied where this holds. -/
+partial def collectParams (cs : ParamConditions) (typed : Bool) (e : Expr) (ys : Array Expr)
+    (j : Nat) (k : Expr → Array Expr → Nat → CollectM Unit) : CollectM Unit := do
+  if j < cs.conds.size && cs.arity[j]! ≤ ys.size then
+    return ← withCondition (cs.cond j ys) j cs.conds.size (collectParams cs typed e ys (j + 1) k)
+  match e with
+  | .forallE n t b bi | .lam n t b bi =>
+    if typed then collect t
+    withBinder (cs.names[ys.size]?.getD n) bi t fun y =>
+      let fns := cs.abstractFns.filterMap fun (i, n) => if i == ys.size then some (y, n) else none
+      withReader (fun c => { c with abstractFns := c.abstractFns ++ fns }) <|
+        collectParams cs typed (b.instantiate1 y) (ys.push y) j k
+  | _ => k e ys j
+
 /-- Collect the well-definedness obligations of the declaration `decl`: those of its type (the
 types of its parameters and its result type, from left to right), the well-definedness of its
-own conditions and those of its value assuming its conditions (see `collectApplied`). -/
+own conditions and those of its value (see `valueOf?`). Each condition is assumed from the
+parameters it mentions on (see `collectParams`), so by the types of the later parameters, the
+result type and the value. -/
 def collectDecl (decl : Name) : CollectM Unit := do
   let info ← getConstInfo decl
-  collect info.type
+  let us := info.levelParams.map mkLevelParam
+  let type ← declType info
   -- The arguments are named like the variables of the definition's pattern, if any (e.g. for
   -- `@[well_defined n if ...]` on a point-free definition).
-  forallTelescope (← declType info) fun ys _ => withPatternNames decl ys do
-    withReader (fun c => { c with fvars := c.fvars ++ ys }) <|
-      collectApplied info (info.levelParams.map mkLevelParam) ys
+  let cs ← forallTelescope type fun ys _ => withPatternNames decl ys do
+    let conds := ((← resolveWellDefined? (mkAppN (.const decl us) ys)).map (·.conds)).getD #[]
+    ParamConditions.of ys conds
+  -- The type as it is written, then the arguments behind function type aliases (see `declType`).
+  collectParams cs true info.type #[] 0 fun rest ys j => do
+    collect rest
+    collectParams cs false (← instantiateForall type ys) ys j fun _ ys _ =>
+      collectValue (valueOf? info ys us)
 
 /-- The result of collecting the well-definedness obligations of `decl` (see `collectDecl`). -/
 def collectedOf (decl : Name) : MetaM CollectState := do
@@ -822,21 +896,17 @@ def patternValue? (p : Expr) : MetaM (Option Expr) := do
   checkValueVisible c
   try valueOf? (← getConstInfo c) p.getAppArgs us catch _ => return none
 
-/-- Collect the obligations of `fun xs => p` (the rest of the pattern of `entry` with the variables
-`xs` introduced so far): those of the types of the variables (each assuming the previous ones),
-then those of the conditions and of the value of `p` (see `patternValue?`) assuming them. -/
-partial def collectPatternFrom (entry : PatternEntry) (us : List Level) (e : Expr)
-    (xs : Array Expr) : CollectM Unit := do
-  match e with
-  | .lam n t b bi =>
-    collect t
-    withBinder n bi t fun x => collectPatternFrom entry us (b.instantiate1 x) (xs.push x)
-  | p =>
-    let conds := entry.conds.map (entry.instantiate us xs)
-    collectConditionsThen xs conds do
-      let v? ← patternValue? p
-      if v?.isNone then modify fun s => { s with noValue := true }
-      return v?
+/-- Collect the obligations of the pattern of `entry` (at the universe levels `us`): those of the
+types of its variables, of its conditions and of its value (see `patternValue?`). Each condition
+is assumed from the variables it mentions on (see `collectParams`). -/
+def collectPattern (entry : PatternEntry) (us : List Level) : CollectM Unit := do
+  let pattern := entry.pattern.instantiateLevelParams entry.levelParams us
+  let cs ← lambdaTelescope pattern fun xs _ =>
+    ParamConditions.of xs (entry.conds.map (entry.instantiate us xs))
+  collectParams cs true pattern #[] 0 fun p _ _ => collectValue do
+    let v? ← patternValue? p
+    if v?.isNone then modify fun s => { s with noValue := true }
+    return v?
 
 /-- The name of the certificate of a pattern with head `head`: `head.well_defined` (private if
 `head` is declared in another module), with a number appended if it is taken. -/
@@ -856,8 +926,7 @@ is named by `patternCertificateName`. -/
 def checkPattern (entry : PatternEntry) (tac? : Option (TSyntax ``Lean.Parser.Tactic.tacticSeq)) :
     TermElabM Unit := withoutExporting <| withoutErrToSorry do
   let us := entry.levelParams.map mkLevelParam
-  let ((), s) ← (collectPatternFrom entry us
-    (entry.pattern.instantiateLevelParams entry.levelParams us) #[]).run {} |>.run {}
+  let ((), s) ← (collectPattern entry us).run {} |>.run {}
   proveObligations s.obligations tac? m!"the pattern{indentExpr entry.pattern}\n"
     m!"\n(prove them with `declare_well_defined … by tac`)"
     (← patternCertificateName entry.head) entry.levelParams

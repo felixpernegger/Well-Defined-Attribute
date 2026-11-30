@@ -990,4 +990,87 @@ error: argument names are for the conditions of a definition, and a theorem has 
 #guard_msgs in
 attribute [well_defined x] an2
 
+/-! ## The conditions are assumed in the type, from the parameters they mention on -/
+
+-- The result type and the types of the later parameters (hypotheses too) may rely on a condition.
+#guard_msgs in
+@[well_defined if b ≠ 0]
+def ty1 (a b : Nat) (x : Fin (a / b + 1)) (_h : a / b = 1) : Fin (a / b + 2) := ⟨x, by omega⟩
+
+/-- info: ty1 a b x _h is well defined if
+  b ≠ 0 -/
+#guard_msgs in
+#well_defined ty1
+
+-- Not without the condition, and not before the parameters of the condition are there.
+/--
+error: could not prove that 'ty2' is well defined assuming its conditions, unsolved obligations:
+a b : Nat
+⊢ b ≠ 0
+(prove them with `@[well_defined … by tac]`)
+-/
+#guard_msgs in
+@[well_defined]
+def ty2 (a b : Nat) : Fin (a / b + 1) := 0
+
+/--
+error: could not prove that 'ty3' is well defined assuming its conditions, unsolved obligations:
+a b : Nat
+⊢ b ≠ 0
+(prove them with `@[well_defined … by tac]`)
+-/
+#guard_msgs in
+@[well_defined if b ≠ 0 ∧ c ≠ 0]
+def ty3 (a b : Nat) (x : Fin (a / b + 1)) (c : Nat) : Nat := x / c
+
+-- The same for the variables of a pattern.
+def ty4 (a b : Nat) (x : Fin (a / b + 1)) : Nat := x + a / b
+
+#guard_msgs in
+declare_well_defined (a b : Nat) (x : Fin (a / b + 1)) : ty4 a b x if [b ≠ 0]
+
+def ty5 (a b : Nat) (x : Fin (a / b + 1)) : Nat := x
+
+/--
+error: could not prove that the pattern
+  fun a b x ↦ ty5 a b x
+is well defined assuming its conditions, unsolved obligations:
+a b : Nat
+⊢ b ≠ 0
+
+a b : Nat
+x : Fin (a / b + 1)
+⊢ b ≠ 0
+(prove them with `declare_well_defined … by tac`)
+-/
+#guard_msgs in
+declare_well_defined (a b : Nat) (x : Fin (a / b + 1)) : ty5 a b x if []
+
+-- Through a function type alias, with named arguments.
+abbrev Ty6 := Nat → Nat → Nat
+
+#guard_msgs in
+@[well_defined a b if b ≠ 0] def ty6 : Ty6 := fun a b => a / b
+
+/-- info: Review.ty6.well_defined (a b : Nat) (h_wd : b ≠ 0) : b ≠ 0 -/
+#guard_msgs in
+#check ty6.well_defined
+
+-- A function parameter with a constrained domain may only be applied in a type where its
+-- conditions say so.
+/--
+error: could not prove that 'ty7' is well defined assuming its conditions, unsolved obligations:
+f : Nat → Nat
+h_wd : ∀ (x : Nat), x ≠ 0 → DefinedAt (f x)
+⊢ DefinedAt (f 0)
+(prove them with `@[well_defined … by tac]`)
+-/
+#guard_msgs in
+@[well_defined if ∀ x, x ≠ 0 → DefinedAt (f x)]
+def ty7 (f : Nat → Nat) (_h : f 0 = 1) : Nat := f 1
+
+#guard_msgs in
+@[well_defined if ∀ x, x ≠ 0 → DefinedAt (f x)]
+def ty8 (f : Nat → Nat) (_h : f 1 = 1) : Nat := f 1
+
 end Review

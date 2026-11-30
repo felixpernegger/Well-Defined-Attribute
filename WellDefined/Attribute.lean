@@ -74,7 +74,9 @@ syntax wellDefinedBy := Lean.Parser.Term.byTactic
 of the current module only produces meaningful values when the propositions `cᵢ` hold (a single
 condition can be given without brackets, `@[well_defined if b ≠ 0]`), and checks that its
 parameters' types, its result type, the conditions and its value are well defined assuming the
-`cᵢ`. The conditions may refer to the binders of the declaration by name. `@[well_defined]`
+`cᵢ`. The conditions may refer to the binders of the declaration by name; a condition is assumed
+from the last parameter it mentions on (and after the conditions before it), so also in the types
+of the later parameters and in the result type. `@[well_defined]`
 without conditions records that the declaration is well defined on all inputs, and checks this.
 
 On a `theorem`, `@[well_defined]` (without conditions) checks that its statement is well defined.

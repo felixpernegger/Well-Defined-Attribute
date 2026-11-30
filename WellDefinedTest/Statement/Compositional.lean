@@ -270,8 +270,8 @@ info: diffs f n is well defined if
 /--
 error: could not prove that 'diffsBad' is well defined assuming its conditions, unsolved obligations:
 f : Nat → Nat → Nat
-n : Nat
 h_wd : ∀ (a b : Nat), b ≤ a → DefinedAt (f a b)
+n : Nat
 ⊢ DefinedAt (f n (n + 1))
 (prove them with `@[well_defined … by tac]`)
 -/

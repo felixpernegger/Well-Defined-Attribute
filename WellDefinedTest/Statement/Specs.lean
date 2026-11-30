@@ -69,8 +69,9 @@ def noNeed (a b : Nat) : Nat := a + b
 
 /--
 error: could not prove that 'uncovered' is well defined assuming its conditions, unsolved obligations:
-a b : Nat
+a : Nat
 h_wd : a < 100
+b : Nat
 ⊢ b ≠ 0
 (prove them with `@[well_defined … by tac]`)
 -/
@@ -180,7 +181,7 @@ theorem proofJunk (a : Nat) : a + 0 = a := by have := a / 0; rfl
 @[well_defined if a ≠ 0]
 theorem thmCond (a : Nat) (h : a ≠ 0) : a / a = 1 := Nat.div_self (Nat.pos_of_ne_zero h)
 
-/-! ## The type is checked before the conditions -/
+/-! ## The type is checked, assuming the conditions from the parameters they mention on -/
 
 /--
 error: could not prove that 'vec' is well defined assuming its conditions, unsolved obligations:
@@ -192,22 +193,22 @@ n : Nat
 @[well_defined]
 def vec (n : Nat) : Fin (10 / n) → Nat := fun _ => 0
 
--- The type is written down for all arguments, before any condition is established, ...
-/--
-error: could not prove that 'typeJunk' is well defined assuming its conditions, unsolved obligations:
-n : Nat
-⊢ n ≠ 0
-(prove them with `@[well_defined … by tac]`)
--/
-#guard_msgs in
+-- The type is only reached through uses, which establish the conditions: it may rely on them, ...
 @[well_defined if n ≠ 0]
-def typeJunk (n : Nat) : Fin (10 / n + 1) := 0
+def typeCond (n : Nat) : Fin (10 / n + 1) := 0
 
--- ... unless an earlier hypothesis establishes it.
+/-- info: typeCond.well_defined (n : Nat) (h_wd : n ≠ 0) : n ≠ 0 -/
+#guard_msgs in
+#check typeCond.well_defined
+
+-- ... and on the earlier hypotheses.
 @[well_defined]
 def typeOk (n : Nat) (h : n ≠ 0) : Fin (10 / n + 1) := 0
 
--- The same holds for the types of parameters.
+-- The same holds for the types of the parameters after those that the condition mentions.
+@[well_defined if n ≠ 0]
+def paramCond (n : Nat) (x : Fin (10 / n + 1)) (_h : 10 / n = 1) : Nat := x
+
 /--
 error: could not prove that 'paramJunk' is well defined assuming its conditions, unsolved obligations:
 n : Nat
@@ -221,6 +222,42 @@ x : Fin (10 / n + 1)
 #guard_msgs in
 @[well_defined]
 def paramJunk (n : Nat) (x : Fin (10 / n + 1)) : Nat := x
+
+-- A condition is not assumed before all the parameters it mentions: here `m` comes after `x`.
+/--
+error: could not prove that 'paramLate' is well defined assuming its conditions, unsolved obligations:
+n : Nat
+⊢ n ≠ 0
+(prove them with `@[well_defined … by tac]`)
+-/
+#guard_msgs in
+@[well_defined if n ≠ 0 ∧ m ≠ 0]
+def paramLate (n : Nat) (x : Fin (10 / n + 1)) (m : Nat) : Nat := x / m
+
+-- Stated on its own, the condition on `n` is assumed in time.
+@[well_defined if [n ≠ 0, m ≠ 0]]
+def paramSplit (n : Nat) (x : Fin (10 / n + 1)) (m : Nat) : Nat := x / m
+
+/--
+info: paramSplit.well_defined :
+  (∀ (n : Nat), n ≠ 0 → n ≠ 0) ∧
+    (∀ (n : Nat), n ≠ 0 → ∀ (x : Fin (10 / n + 1)) (m : Nat), m ≠ 0 → n ≠ 0) ∧
+      ∀ (n : Nat), n ≠ 0 → ∀ (x : Fin (10 / n + 1)) (m : Nat), m ≠ 0 → m ≠ 0
+-/
+#guard_msgs in
+#check paramSplit.well_defined
+
+-- The conditions keep their order (each may rely on the previous ones): one behind a condition
+-- on a later parameter comes late as well.
+/--
+error: could not prove that 'paramOrder' is well defined assuming its conditions, unsolved obligations:
+n : Nat
+⊢ n ≠ 0
+(prove them with `@[well_defined … by tac]`)
+-/
+#guard_msgs in
+@[well_defined if [m ≠ 0, n ≠ 0]]
+def paramOrder (n : Nat) (x : Fin (10 / n + 1)) (m : Nat) : Nat := x / m
 
 /-! ## Not checking the value: `well_defined.checkValues` and its linter -/
 

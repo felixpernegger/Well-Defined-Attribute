@@ -40,7 +40,9 @@ import `WellDefinedOld` or `WellDefined`, never both.
 ## The design
 
 A definition `@[well_defined if [c₁, …] by tac] def f …` is checked when it is declared: each
-`cᵢ` must be well defined assuming the earlier ones, and the body assuming all of them; the
+`cᵢ` must be well defined assuming the earlier ones, and the body assuming all of them; the type
+is checked too, where a condition is assumed from the last parameter it mentions on (and after the
+conditions before it), so `(a b : ℕ) (x : Fin (a / b + 1))` is fine with `if b ≠ 0`; the
 conditions are registered for the uses of `f` even if the check fails (an untagged definition counts
 as total; the linter `linter.wellDefined.untagged` warns at the end of the file about untagged
 definitions and instances that directly use tagged terms, with or without conditions; an instance
@@ -127,9 +129,12 @@ checked only down to `Div.div x y`; recursive definitions through a non-reducibl
 `opaque` bodies and `partial def`s were not checked; `DefinedAt` could be unfolded; a recovered
 tactic error still added the certificate. Left open on purpose (decisions for the user): specificity
 is a count of keys, not subsumption (see below); `local`/`scoped` conditions on a definition make
-it total outside the scope; the conditions are not assumed in the definition's own type; nesting
-of delegating conditions counts towards `well_defined.maxConditionDepth`; instance arguments are
-not checked.
+it total outside the scope; nesting of delegating conditions counts towards
+`well_defined.maxConditionDepth`; instance arguments are not checked. Since then the conditions are
+assumed in a definition's (and a pattern's) own type; the mirror was only partly checked against
+this (110 of the 277 modules whose tags have conditions, read-only, no failures), and
+`constantCompletion` in `benchmark/FormalConjectures/OpenQuantumProblems/35.lean` (triaged
+`junk, benign` because of the old rule) was not re-run.
 
 ## To reconsider soon: tags per class, and overrides (2026-10-31)
 

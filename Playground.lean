@@ -125,8 +125,9 @@ def gap (a b : ℕ) : ℕ := a - b
 -- have to establish them).
 /--
 error: could not prove that 'uncovered' is well defined assuming its conditions, unsolved obligations:
-a b : ℕ
+a : ℕ
 h_wd : a < 100
+b : ℕ
 ⊢ b ≠ 0
 (prove them with `@[well_defined … by tac]`)
 -/

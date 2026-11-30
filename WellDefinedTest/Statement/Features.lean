@@ -464,8 +464,9 @@ def dw2 (a b : Nat) : Nat := a - b
 error: could not prove that the pattern
   fun a b ↦ dw2 a b
 is well defined assuming its conditions, unsolved obligations:
-a b : Nat
+a : Nat
 h_wd : a < 10
+b : Nat
 ⊢ b ≤ a
 (prove them with `declare_well_defined … by tac`)
 -/
