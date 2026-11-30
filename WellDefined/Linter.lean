@@ -12,6 +12,12 @@ or the types of its parameters and result): it should be tagged itself, so that 
 is not transitive: uses of untagged definitions do not count, the linter warns about those where
 they are declared.
 
+An instance is a definition of the operations of its class, which are used through the class
+(`x / y` for `instance : Div Foo`): their conditions are declared with
+`declare_well_defined (x y : Foo) : x / y if …`, which is checked against the instance. The linter
+warns about an instance that uses tagged terms unless it is tagged or mentioned in a pattern (as
+the instance of `x / y` is).
+
 Since a definition may be tagged later in the file (`attribute [well_defined …] foo`,
 `declare_well_defined`), the check runs at the end of the file, for the definitions that are still
 untagged then; the warning is reported at the definition. Whether the linter is enabled is decided
@@ -34,13 +40,25 @@ register_option linter.wellDefined.untagged : Bool := {
 /-- Warn (at `ref`) if the definition `decl` has no tag but directly uses terms with a tag (see the
 module documentation). -/
 def lintUntagged (decl : Name) (ref : Syntax) : CommandElabM Unit := do
-  unless (patternsFor (← getEnv) decl).isEmpty do return
+  let env ← getEnv
+  unless (patternsFor env decl).isEmpty do return
+  let isInst := isInstanceCore env decl
+  -- An instance mentioned in a pattern: its operations have conditions (see the module
+  -- documentation).
+  if isInst && (wellDefinedPatternExt.getState env).any (fun _ es =>
+      es.any fun e => (e.pattern.find? (·.isConstOf decl)).isSome) then return
   -- A failing check (e.g. nested too deeply) is not reported by the linter.
   let uses ← try liftTermElabM (usesTagged decl) catch _ => pure false
   if uses then
-    logLintIf linter.wellDefined.untagged ref m!"'{.ofConstName decl}' has no `well_defined` tag, \
-      but parts of its definition are tagged. Tag it with `@[well_defined]` or \
-      `@[well_defined if …]`."
+    if isInst then
+      logLintIf linter.wellDefined.untagged ref m!"the instance '{.ofConstName decl}' has no \
+        `well_defined` tag, but parts of its definition are tagged: its operations count as \
+        always well defined. Tag it with `@[well_defined]` if they are, or else declare their \
+        conditions with `declare_well_defined`."
+    else
+      logLintIf linter.wellDefined.untagged ref m!"'{.ofConstName decl}' has no `well_defined` \
+        tag, but parts of its definition are tagged. Tag it with `@[well_defined]` or \
+        `@[well_defined if …]`."
 
 /-- The definitions declared by the command `stx` that the linter checks at the end of the file
 (those for which it is enabled), with `stx`. -/
@@ -52,7 +70,7 @@ def untaggedCandidates (stx : Syntax) : CommandElabM (Array (Name × Syntax)) :=
   for t in ← getInfoTrees do
     for decl in getDeclsByBody t do
       let some info := env.find? decl | continue
-      unless info.isDefinition && !isInstanceCore env decl do continue
+      unless info.isDefinition do continue
       if ← liftTermElabM (isProp info.type) then continue
       out := out.push (decl, stx)
   return out

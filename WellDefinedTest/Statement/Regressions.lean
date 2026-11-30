@@ -714,3 +714,280 @@ def letUsed (n k : Nat) : Nat :=
   if k ≤ n then r else r + 1
 
 end
+
+/-! ## A function that is not a `fun` has to be well defined everywhere, wherever it occurs
+
+Only arguments were eta-expanded: the body of a `fun`, a branch or the value of a point-free
+definition could be a partial function, or a partial application of one. -/
+
+namespace Review
+
+@[well_defined if n ≠ 0] def inv (n : Nat) : Nat := 10 / n
+@[well_defined if b ≠ 0] def dv (a b : Nat) : Nat := a / b
+def app2 (F : Nat → Nat → Nat) (a b : Nat) : Nat := F a b
+
+theorem la1 : app2 (fun _ => inv) 0 0 = 0 := sorry
+theorem la2 : app2 (fun a => dv a) 1 0 = 0 := sorry
+theorem la3 (b : Bool) : (match b with | true => inv | false => id) 0 = 0 := sorry
+
+/--
+info: la1 is well defined if
+  ∀ (x n : Nat), n ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations la1
+
+/--
+info: la2 is well defined if
+  ∀ (a b : Nat), b ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations la2
+
+/--
+info: la3 b is well defined if
+  b = true → 0 ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations la3
+
+def Fn := Nat → Nat
+
+/--
+error: could not prove that 'pick' is well defined assuming its conditions, unsolved obligations:
+b : Bool
+h : b = true
+n : Nat
+⊢ n ≠ 0
+(prove them with `@[well_defined … by tac]`)
+-/
+#guard_msgs in
+@[well_defined] def pick (b : Bool) : Fn := if b then inv else id
+
+/-! ## `DefinedAt` of a partial application asks for it everywhere -/
+
+@[well_defined if DefinedAt (f 1)] def pa (f : Nat → Nat → Nat) : Nat := f 1 0
+@[well_defined if DefinedAt f] def useAll (f : Nat → Nat) (l : List Nat) := l.map f
+
+theorem usePa : pa dv = 0 := sorry
+theorem useAll1 (l : List Nat) : useAll inv l = [] := sorry
+
+/--
+info: usePa is well defined if
+  ∀ (b : Nat), b ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations usePa
+
+/--
+info: useAll1 l is well defined if
+  ∀ (n : Nat), n ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations useAll1
+
+/-! ## A `let`, `show` or annotation at the head of an application is not a term of its own -/
+
+theorem lh1 : (let g := inv; g) 0 = 0 := sorry
+theorem lh2 : (show Nat → Nat from inv) 0 = 0 := sorry
+theorem lh3 (l : List Nat) : l.map (show Nat → Nat from inv) = [] := sorry
+
+/--
+info: lh1 is well defined if
+  0 ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations lh1
+
+/--
+info: lh2 is well defined if
+  0 ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations lh2
+
+/--
+info: lh3 l is well defined if
+  ∀ (n : Nat), n ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations lh3
+
+/-! ## Delegation is per variable of the pattern, not per expression
+
+`op inv inv s` skipped the second `inv`, which the conditions do not delegate. -/
+
+def op (f g : Nat → Nat) (s : List Nat) : Nat := (s.map f).sum + g 0
+declare_well_defined trusted (f g : Nat → Nat) (s : List Nat) :
+  op f g s if [∀ x, x ∈ s → DefinedAt (f x)]
+
+theorem dl1 (s : List Nat) : op inv (fun x => x) s = 0 := sorry
+theorem dl2 (s : List Nat) : op inv inv s = 0 := sorry
+
+/--
+info: dl1 s is well defined if
+  ∀ (x : Nat), x ∈ s → x ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations dl1
+
+/--
+info: dl2 s is well defined if
+  ∀ (n : Nat), n ≠ 0
+-/
+#guard_msgs in
+#well_defined_obligations dl2
+
+/-! ## A recursive definition whose type is a function type only up to unfolding
+
+Its value fell back to the compiled recursion, which hides the body. -/
+
+def RF := Nat → Nat
+def recF : RF
+  | 0 => 0
+  | n + 1 => 10 / n + recF n
+
+/--
+error: could not prove that 'recF' is well defined assuming its conditions, unsolved obligations:
+a✝ n : Nat
+h : a✝ = n.succ
+⊢ n ≠ 0
+(prove them with `@[well_defined … by tac]`)
+-/
+#guard_msgs in
+attribute [well_defined] recF
+
+/-! ## The value of an `opaque` and of a `partial def` is checked -/
+
+/--
+error: could not prove that 'oq' is well defined assuming its conditions, unsolved obligations:
+n : Nat
+⊢ n ≠ 0
+(prove them with `@[well_defined … by tac]`)
+-/
+#guard_msgs in
+@[well_defined] opaque oq (n : Nat) : Nat := 10 / n
+
+partial def pd (n : Nat) : Nat := if n = 0 then 10 / n else pd (n - 1)
+
+/--
+error: could not prove that 'pd' is well defined assuming its conditions, unsolved obligations:
+n : Nat
+h : n = 0
+⊢ n ≠ 0
+(prove them with `@[well_defined … by tac]`)
+-/
+#guard_msgs in
+attribute [well_defined] pd
+
+/--
+error: the body of the `partial def` 'pd2' is not available while it is being declared; tag it afterwards, with `attribute [well_defined …] pd2`
+-/
+#guard_msgs in
+@[well_defined] partial def pd2 (n : Nat) : Nat := if n = 0 then 10 / n else pd2 (n - 1)
+
+/-! ## `(if c then f else g) a` keeps its guards; `&&` and `||` short-circuit -/
+
+@[well_defined] def ov1 (n m : Nat) : Nat := (if n ≠ 0 then fun k => k / n else fun k => k) m
+@[well_defined] def ov2 (n m : Nat) : Nat := (if _h : n ≠ 0 then (· / n) else id) m
+@[well_defined] def ov3 (x : Nat) : Bool := x != 0 && 10 / x == 1
+@[well_defined] def ov4 (x : Nat) : Bool := x == 0 || 10 / x == 1
+
+/-! ## A tag of notation is checked against the body of the instance
+
+The check stopped at `Div.div x y`, which is untagged. -/
+
+structure Foo where
+  /-- The value. -/
+  v : Nat
+
+instance instDivFoo : Div Foo := ⟨fun a b => ⟨a.1 / b.1⟩⟩
+
+/--
+error: could not prove that the pattern
+  fun x y ↦ x / y
+is well defined assuming its conditions, unsolved obligations:
+x y : Foo
+⊢ y.v ≠ 0
+(prove them with `declare_well_defined … by tac`)
+-/
+#guard_msgs in
+local declare_well_defined (x y : Foo) : x / y if []
+
+/-! ## A condition that only delegates has to hold where everything is defined -/
+
+def NonemptyOn (s : List Nat) (p : Nat → Prop) : Prop := s ≠ [] ∧ ∀ x, x ∈ s → p x
+opaque opF (f : Nat → Nat) (s : List Nat) : Nat
+
+/--
+error: could not prove that the pattern
+  fun f s ↦ opF f s
+is well defined assuming its conditions, unsolved obligations:
+f : Nat → Nat
+s : List Nat
+⊢ NonemptyOn s fun x ↦ True
+(prove them with `declare_well_defined … by tac`)
+-/
+#guard_msgs in
+local declare_well_defined (f : Nat → Nat) (s : List Nat) :
+  opF f s if [NonemptyOn s (fun x => DefinedAt (f x))]
+
+/-! ## `DefinedAt` cannot be proven by unfolding -/
+
+/--
+error: Tactic `unfold` failed to unfold `DefinedAt` in
+  DefinedAt (f 0)
+-/
+#guard_msgs in
+@[well_defined if [∀ x, x ≠ 0 → DefinedAt (f x)] by all_goals (intros; unfold DefinedAt; trivial)]
+def atZero (f : Nat → Nat) := f 0
+
+/-! ## A failing tactic adds no certificate
+
+With error recovery, the error was logged, the goal admitted and the certificate added. -/
+
+/--
+error: unsolved goals
+n : Nat
+⊢ False
+-/
+#guard_msgs in
+@[well_defined by · simp]
+def tr1 (n : Nat) : Nat := 1 / (n - n)
+
+/--
+error: unsolved goals
+n : Nat
+⊢ False
+---
+error: the tactic proving that 'tr2' is well defined reported errors; no certificate was added
+-/
+#guard_msgs in
+@[well_defined by exact (by simp)]
+def tr2 (n : Nat) : Nat := 1 / (n - n)
+
+/--
+error: Unknown constant `Review.tr2.well_defined`
+-/
+#guard_msgs in
+#check @tr2.well_defined
+
+/-! ## Argument names are checked -/
+
+/--
+error: the argument name 'b' is given to two arguments of 'an1' (the other one is
+  b : Nat
+); if 'b' is meant as another attribute, a comma is missing
+-/
+#guard_msgs in
+@[well_defined b if b ≠ 0] def an1 (a b : Nat) : Nat := a
+
+theorem an2 (a : Nat) : a = a := rfl
+
+/--
+error: argument names are for the conditions of a definition, and a theorem has none (if another attribute is meant, a comma is missing)
+-/
+#guard_msgs in
+attribute [well_defined x] an2
+
+end Review

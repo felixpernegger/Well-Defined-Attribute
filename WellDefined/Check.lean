@@ -21,22 +21,26 @@ operator or the well-formedness checks of Dafny/PVS. The local context grows fro
   `if c then t else e`: first `c`, then `t` assuming `c` and `e` assuming `¬c`.
   `bif c then t else e`: first `c`, then `t` assuming `c = true` and `e` assuming `c = false`.
 * `f a₁ … aₙ`: the (non-instance, non-proof) arguments, then the conditions of `f a₁ … aₙ`
-  found by `resolveWellDefined?`. An argument that is a function but not a `fun` (e.g.
-  `riemannZeta` or `safeDiv 10`) is eta-expanded, i.e. it has to be well defined everywhere,
-  unless the conditions *delegate* it with `DefinedAt (f y₁ … yₙ)` (e.g. `DifferentiableAt ℂ f s`
-  only needs `∀ᶠ y in 𝓝 s, DefinedAt (f y)`, and `DefinedAt (f a b)` covers a binary `f`);
-  `DefinedAt t` is replaced by the conditions of `t`.
+  found by `resolveWellDefined?`. A term that is a function but not a `fun` (e.g. `riemannZeta` or
+  `safeDiv 10`, as an argument, the body of a `fun`, a branch, …) is eta-expanded, i.e. it has to
+  be well defined everywhere, unless it is an argument that the conditions *delegate* with
+  `DefinedAt (f y₁ … yₙ)` (e.g. `DifferentiableAt ℂ f s` only needs `∀ᶠ y in 𝓝 s, DefinedAt (f y)`,
+  and `DefinedAt (f a b)` covers a binary `f`); `DefinedAt t` is replaced by the conditions of `t`.
   The conditions are checked to be well defined in turn, except those that use the function
   arguments only through `DefinedAt` (checking them could never end, e.g. for
   `∀ᶠ x in l, DefinedAt (p x)` as the condition of `Filter.Eventually`). In this check, a function
   argument that is already required to be well defined everywhere satisfies every `DefinedAt`
   (so `Summable f`, the condition of `tsum f`, adds nothing). A
   condition built only from `DefinedAt`s (see `isDelegation`) all of which become `True` is
-  dropped: such conditions must hold when the functions are well defined everywhere.
+  dropped: such conditions must hold when the functions are well defined everywhere, which the
+  check of the tag proves (e.g. the obligation `∀ᶠ y in 𝓝 s, True`).
 * `f a₁ … aₘ` for a function parameter `f` of the checked declaration that its conditions
   constrain with `DefinedAt (f x₁ … xₙ)`: the obligation `DefinedAt (f a₁ … aₙ)`.
 * `let x := v; b`: checked as `b[v/x]`, so `v` is checked at its uses, under their guards.
-* `(f ∘ g) x`: checked as `f (g x)`.
+* `(f ∘ g) x`: checked as `f (g x)`. `(if c then f else g) x`: checked as `if c then f x else g x`
+  (likewise for `match`).
+* `a && b`: first `a`, then `b` assuming `a = true`. `a || b`: first `a`, then `b` assuming
+  `a = false`.
 * `match`: the discriminants, then each alternative assuming `discrⱼ = patⱼ`.
 * A declaration without `@[well_defined]` conditions is treated like `@[well_defined]`: it is
   always well defined, so only its arguments are checked.
@@ -49,6 +53,9 @@ For every declaration, `checkWellDefined` checks
   value is only reached through uses, which have to establish them. So the value of a conjecture
   `def X : Prop := …` (the statement) is checked, and explicit conditions `@[well_defined if …]`
   are verified to cover the body. `set_option well_defined.checkValues false` skips the value.
+  An `axiom`, a constructor and an `opaque` without a body have no value: their conditions are
+  what defines them. For a pattern without a value (an operation of a class at a variable
+  instance, a structure projection), the linter `linter.wellDefined.trusted` says so.
 
 Every obligation is a goal in the whole local context in which it arises: the binders, the
 conditions, and the conditions of the branches of `if`, `cond`, `dite` and `match` it lies in.
@@ -59,9 +66,10 @@ remaining goals. With `set_option well_defined.autoDischarge false`, `wd_dischar
 at all, and `tac` gets all obligations.
 
 `#well_defined_obligations foo a₁ … aₖ` shows, without adding anything, when `foo a₁ … aₖ y₁ … yₙ`
-is well defined in terms of its remaining parameters: its conditions and the obligations that do
-not follow directly from them (for a theorem without conditions, just the obligations; an
-untagged definition is always well defined). It does not run `wd_discharger`.
+is well defined in terms of its remaining parameters: for a definition the conditions of its tag
+(an untagged definition is always well defined), for a theorem the obligations of its statement
+that do not follow directly from its hypotheses; in both cases with the obligations of the supplied
+arguments. It does not run `wd_discharger`.
 -/
 
 public meta section
@@ -76,8 +84,8 @@ register_option well_defined.autoDischarge : Bool := {
     `wd_discharger`"
 }
 
-/-- `wd_discharger` tries to close a well-definedness obligation. It can be extended with
-`macro_rules | `(tactic| wd_discharger) => …`; more recent rules are tried first. -/
+/-- `wd_discharger` tries to close a well-definedness obligation: it is `grind`. Obligations it
+misses are proven explicitly, with `@[well_defined … by tac]`. -/
 syntax "wd_discharger" : tactic
 
 macro_rules
@@ -93,6 +101,19 @@ register_option well_defined.maxConditionDepth : Nat := {
   defValue := 8
   descr := "how deeply the well-definedness checks of conditions (whose conditions are checked in \
     turn, and so on) may be nested before checking fails"
+}
+
+register_option linter.wellDefined.trusted : Bool := {
+  defValue := true
+  descr := "warn about patterns whose conditions are not checked to make them well defined: \
+    `declare_well_defined trusted`, and patterns that have no value to check"
+}
+
+register_option linter.wellDefined.genericInstance : Bool := {
+  defValue := true
+  descr := "warn when `@[well_defined]` is applied to a definition using an operation of a class \
+    at a variable instance to which no pattern applies, although there are patterns for other \
+    instances: the check does not cover the instances of the definition"
 }
 
 /-- A well-definedness obligation. -/
@@ -132,27 +153,33 @@ structure CollectState where
   /-- Cache for the conditions found by `resolveWellDefined?`, keyed by the term and the local
   instances (their number and the last one), since matching can synthesize instances from the
   local context. -/
-  cache : Std.HashMap (Expr × Nat × Option FVarId) (Option (Array Expr)) := {}
+  cache : Std.HashMap (Expr × Nat × Option FVarId) (Option Resolution) := {}
   /-- The terms collected so far, with their context (the innermost binder and the nesting depth
   of conditions): collecting them again adds no obligations. This keeps shared subterms (e.g.
   from `let`) from being traversed repeatedly. -/
   visited : Std.HashSet (Expr × Option FVarId × Nat) := {}
   /-- Whether a term with a tag (with or without conditions) was collected. -/
   usesTagged : Bool := false
+  /-- The collected operations of classes at instances that cannot be unfolded, to which no
+  pattern applies although there are patterns for other instances (see `isUnresolvedGeneric`),
+  with their display in the context they were found in. -/
+  generic : Array (Expr × MessageData) := #[]
+  /-- Whether the checked pattern has no value to check (see `patternValue?`). -/
+  noValue : Bool := false
 
 /-- The monad for collecting obligations. -/
 abbrev CollectM := ReaderT CollectContext <| StateRefT CollectState MetaM
 
 /-- `resolveWellDefined?`, cached. -/
-def resolveConditions? (e : Expr) : CollectM (Option (Array Expr)) := do
+def resolveConditions? (e : Expr) : CollectM (Option Resolution) := do
   -- The local instances are nested scopes (only ever extended), so their number and the last one
   -- determine them.
   let insts ← getLocalInstances
   let key := (e, insts.size, insts.back?.map (·.fvar.fvarId!))
   if let some r := (← get).cache[key]? then return r
-  let conds := (← resolveWellDefined? e).map (·.conds)
-  modify fun s => { s with cache := s.cache.insert key conds }
-  return conds
+  let r ← resolveWellDefined? e
+  modify fun s => { s with cache := s.cache.insert key r }
+  return r
 
 /-- Run `k` with a new local declaration added to the context of the obligations. -/
 def withBinder {α : Type} (n : Name) (bi : BinderInfo) (t : Expr) (k : Expr → CollectM α) :
@@ -176,18 +203,21 @@ def addObligation (cond : Expr) : CollectM Unit := do
   modify fun s => { s with obligations := s.obligations.push { goal := goal.mvarId!, type, proof } }
 
 /-- The definition `info` (with universe levels `us`) applied to `args`, unfolded. For a recursive
-definition the unfolding equation `eq_def` is used, so that recursive calls stay visible; it
-returns `none` if there are not enough arguments to use it. A non-recursive definition is unfolded
-by its value: generating its `eq_def` would make `unfold` rewrite with it, which fails on unapplied
-occurrences (`unfold f` in `List.map f l`). -/
-def unfoldDefinitionApp? (info : ConstantInfo) (us : List Level) (args : Array Expr) :
-    MetaM (Option Expr) := do
+definition the unfolding equation `eq_def` is used, so that recursive calls stay visible; it fails
+if there are not enough arguments to use it (see `declType`). A non-recursive definition is
+unfolded by its value: generating its `eq_def` would make `unfold` rewrite with it, which fails on
+unapplied occurrences (`unfold f` in `List.map f l`). -/
+def unfoldDefinitionApp (info : ConstantInfo) (us : List Level) (args : Array Expr) :
+    MetaM Expr := do
   if let some eqDef ← getUnfoldEqnFor? info.name (nonRec := false) then
     let eqType ← instantiateTypeLevelParams (← getConstInfo eqDef).toConstantVal us
     let n ← forallTelescope eqType fun xs _ => pure xs.size
-    unless n ≤ args.size do return none
+    unless n ≤ args.size do
+      throwError "cannot check the value of the recursive definition '{.ofConstName info.name}' \
+        applied to {args.size} argument(s): its unfolding equation takes {n}"
     let eq ← instantiateForall eqType (args.extract 0 n)
-    let some (_, _, rhs) := eq.eq? | return none
+    let some (_, _, rhs) := eq.eq?
+      | throwError "unexpected unfolding equation of '{.ofConstName info.name}'{indentExpr eq}"
     return (mkAppN rhs (args.extract n args.size)).headBeta
   return (info.value!.instantiateLevelParams info.levelParams us).beta args
 
@@ -201,16 +231,6 @@ def appPrefixArgs? (a t : Expr) : Option Nat :=
 /-- Whether `a` is delegated by `DefinedAt t`, i.e. `t` is `a y₁ … yₙ` (see `appPrefixArgs?`). -/
 def isAppPrefixOf (a t : Expr) : Bool :=
   (appPrefixArgs? a t).isSome
-
-/-- The expressions `t` of all `DefinedAt t` occurring in `e`. -/
-partial def definedAtTerms (e : Expr) (acc : Array Expr := #[]) : Array Expr :=
-  if e.isAppOfArity ``DefinedAt 2 then acc.push e.appArg! else
-  match e with
-  | .app f a => definedAtTerms a (definedAtTerms f acc)
-  | .lam _ t b _ | .forallE _ t b _ => definedAtTerms b (definedAtTerms t acc)
-  | .letE _ t v b _ => definedAtTerms b (definedAtTerms v (definedAtTerms t acc))
-  | .mdata _ b | .proj _ _ b => definedAtTerms b acc
-  | _ => acc
 
 /-- Whether `e` occurs in `c` other than as the function delegated by its `DefinedAt` atoms: in
 `DefinedAt (e y₁ … yₙ)`, only the `yᵢ` are searched. -/
@@ -247,6 +267,16 @@ partial def isDelegation (c : Expr) : Bool :=
     | some _ => args.any mentions && args.all (fun a => !mentions a || isDelegation a)
     | none => false
   | _ => false
+
+/-- The condition `c` with every `DefinedAt t` replaced by `True`. -/
+def definedAtTrue (c : Expr) : Expr :=
+  c.replace fun e => if e.isAppOfArity ``DefinedAt 2 then some (mkConst ``True) else none
+
+/-- Whether `c` is built from `True` with `∀`, `→` and `∧` only (so it holds trivially). -/
+partial def isTriviallyTrue (c : Expr) : Bool :=
+  match c with
+  | .forallE _ _ b _ | .mdata _ b => isTriviallyTrue b
+  | _ => c.isConstOf ``True || (c.isAppOfArity ``And 2 && c.getAppArgs.all isTriviallyTrue)
 
 /-- Run `k`, which checks that the condition `c` is well defined, one level deeper in the nesting
 of conditions. Fails if the check of `c` depends on itself, or if the nesting is deeper than
@@ -299,6 +329,9 @@ partial def collect (e : Expr) : CollectM Unit := do
   | .mdata _ e => collect e
   | .proj _ _ s => collect s
   | .const .. => collectGeneric e
+  | .fvar .. =>
+    -- A function parameter with a constrained domain (see `collectGeneric`).
+    if (← read).abstractFns.any (·.1 == e) then collectGeneric e
   | _ => pure ()
 
 /-- `collect` for binders, `let` and applications. -/
@@ -314,60 +347,66 @@ partial def collectCompound (e : Expr) : CollectM Unit := do
     collect (b.instantiate1 v)
   | _ => collectApp e.headBeta
 
-/-- Collect the obligations of an argument. A function that is not a `fun` is eta-expanded, so
-that e.g. `riemannZeta` passed as a function has to be well defined everywhere. -/
-partial def collectArg (arg : Expr) : CollectM Unit := do
-  if arg.isLambda then return ← collect arg
-  let type ← whnfR (← inferType arg)
-  if type.isForall then
-    collect (← withReducible <| forallTelescopeReducing type fun xs _ =>
-      mkLambdaFVars xs (mkAppN arg xs))
-  else
-    collect arg
-
 /-- Collect the well-definedness obligations of an application. -/
 partial def collectApp (e : Expr) : CollectM Unit := do
   unless e.isApp do return ← collect e
   let f := e.getAppFn
   let args := e.getAppArgs
-  match f.constName?, args with
-  | some ``And, #[a, b] =>
-    collect a
-    withBinder `h .default a fun _ => collect b
-  | some ``Or, #[a, b] =>
-    collect a
-    withBinder `h .default (mkNot a) fun _ => collect b
-  | some ``ite, #[_, c, _, t, f] =>
-    collect c
-    withGuard c fun _ => collect t
-    withGuard (mkNot c) fun _ => collect f
-  | some ``dite, #[_, c, _, t, f] =>
-    collect c
-    withGuard c fun h => collect (t.beta #[h])
-    withGuard (mkNot c) fun h => collect (f.beta #[h])
-  | some ``cond, #[_, c, t, f] =>
-    collect c
-    withGuard (← mkEq c (mkConst ``Bool.true)) fun _ => collect t
-    withGuard (← mkEq c (mkConst ``Bool.false)) fun _ => collect f
-  | some ``DefinedAt, #[_, t] =>
-    -- The function does not have to be well defined anywhere, that is the point; its arguments
-    -- do. (A `fun` applied to arguments, from an instantiated condition, is such a function.)
-    let tf := t.getAppFn
-    let targs := t.getAppArgs
-    let finfo ← getFunInfoNArgs tf targs.size
-    for arg in targs, i in [0:targs.size] do
-      if finfo.paramInfo[i]?.any (·.isInstImplicit) then continue
-      if ← isProof arg then continue
-      collectArg arg
-  | some ``Function.comp, _ =>
+  -- `(let g := v; b) a` is `b[v/g] a` (also `(show T from v) a`), and annotations are transparent:
+  -- the head is not a term of its own.
+  if let .letE _ _ v b _ := f then return ← collect (mkAppN (b.instantiate1 v) args).headBeta
+  if let .mdata _ f := f then return ← collect (mkAppN f args).headBeta
+  -- `(if c then t else e) a` is `if c then t a else e a`.
+  let branch (t : Expr) (n : Nat) : CollectM Unit := collect (mkAppN t (args.extract n)).headBeta
+  match f.constName? with
+  | some ``And =>
+    if h : args.size = 2 then
+      collect args[0]
+      return ← withBinder `h .default args[0] fun _ => collect args[1]
+  | some ``Or =>
+    if h : args.size = 2 then
+      collect args[0]
+      return ← withBinder `h .default (mkNot args[0]) fun _ => collect args[1]
+  | some ``ite =>
+    if h : 5 ≤ args.size then
+      collect args[1]
+      withGuard args[1] fun _ => branch args[3] 5
+      return ← withGuard (mkNot args[1]) fun _ => branch args[4] 5
+  | some ``dite =>
+    if h : 5 ≤ args.size then
+      collect args[1]
+      withGuard args[1] fun h => branch (args[3].beta #[h]) 5
+      return ← withGuard (mkNot args[1]) fun h => branch (args[4].beta #[h]) 5
+  | some ``cond =>
+    if h : 4 ≤ args.size then
+      collect args[1]
+      withGuard (← mkEq args[1] (mkConst ``Bool.true)) fun _ => branch args[2] 4
+      return ← withGuard (← mkEq args[1] (mkConst ``Bool.false)) fun _ => branch args[3] 4
+  | some ``and | some ``or =>
+    if h : args.size = 2 then
+      collect args[0]
+      let a := Lean.mkConst (if f.isConstOf ``and then ``Bool.true else ``Bool.false)
+      return ← withGuard (← mkEq args[0] a) fun _ => collect args[1]
+  | some ``DefinedAt =>
+    if h : args.size = 2 then
+      -- The function does not have to be well defined anywhere, that is the point; its arguments
+      -- do. (A `fun` applied to arguments, from an instantiated condition, is such a function.)
+      let t := args[1]
+      let targs := t.getAppArgs
+      let finfo ← getFunInfoNArgs t.getAppFn targs.size
+      for arg in targs, i in [0:targs.size] do
+        if finfo.paramInfo[i]?.any (·.isInstImplicit) then continue
+        if ← isProof arg then continue
+        collect arg
+      return
+  | some ``Function.comp =>
     if h : 5 < args.size then
       return ← collect (mkAppN (mkApp args[3] (mkApp args[4] args[5])) (args.extract 6)).headBeta
-    collectGeneric e
-  | _, _ =>
-    if let some m ← matchMatcherApp? e then return ← collectMatcher m
-    collectGeneric e
+  | _ => pure ()
+  if let some m ← matchMatcherApp? e then return ← collectMatcher m
+  collectGeneric e
 
-/-- The generic rule for applications `f a₁ … aₙ`. -/
+/-- The generic rule for applications `f a₁ … aₙ` (and constants). -/
 partial def collectGeneric (e : Expr) : CollectM Unit := do
   let f := e.getAppFn
   let args := e.getAppArgs
@@ -376,28 +415,39 @@ partial def collectGeneric (e : Expr) : CollectM Unit := do
       -- A function parameter whose domain is constrained by `DefinedAt (f x₁ … xₙ)` in the
       -- assumed conditions: applying it is the obligation `DefinedAt (f a₁ … aₙ)`.
       if args.size < n then
-        -- Not applied to enough arguments (e.g. a `let` value): it is needed at all of them.
+        -- Not applied to enough arguments (e.g. passed as a function): needed at all of them.
         return ← collect (← etaExpand e)
-      for arg in args do collectArg arg
+      for arg in args do collect arg
       return ← addObligation (← mkAppM ``DefinedAt #[mkAppN f (args.extract 0 n)])
+  -- A function that is not a `fun` (`riemannZeta`, `safeDiv 10`) is eta-expanded: it has to be
+  -- well defined everywhere, wherever it occurs (an argument, the body of a `fun`, a branch, the
+  -- value of a point-free definition). Arguments delegated with `DefinedAt` are skipped below.
+  let type ← whnfR (← inferType e)
+  if type.isForall && !(← isProp type) then
+    return ← collect (← withReducible <| forallTelescopeReducing type fun xs _ =>
+      mkLambdaFVars xs (mkAppN e xs))
   -- An operation on functions applied to points (without a pattern of its own) is checked at the
   -- points, so that the functions are only needed there (see `unfoldPointwise?`).
-  if (← patternConditionsAt? e).isNone then
+  let r? ← resolveConditions? e
+  if r?.all (·.term != e) then
     if let some e' ← unfoldPointwise? e then return ← collect e'
-  let conds? ← resolveConditions? e
-  if conds?.isSome then modify fun s => { s with usesTagged := true }
-  let conds := conds?.getD #[]
-  -- The expressions of the `DefinedAt` atoms of the conditions: the arguments they delegate need
-  -- not be well defined everywhere.
-  let delegated := conds.foldl (fun acc c => definedAtTerms c acc) #[]
+  match r? with
+  | some _ => modify fun s => { s with usesTagged := true }
+  | none =>
+    if !(← get).generic.any (·.1 == e) && (← isUnresolvedGeneric e) then
+      let msg ← addMessageContext m!"{e}"
+      modify fun s => { s with generic := s.generic.push (e, msg) }
+  let conds := (r?.map (·.conds)).getD #[]
   unless f.isConst do collect f
   let finfo ← getFunInfoNArgs f args.size
   let mut checked := #[]
   for arg in args, i in [0:args.size] do
     if finfo.paramInfo[i]?.any (·.isInstImplicit) then continue
     if ← isProof arg then continue
-    if delegated.any (isAppPrefixOf arg ·) then continue
-    collectArg arg
+    -- The arguments that the conditions delegate with `DefinedAt` need not be well defined
+    -- everywhere (unless they are also passed for a variable that is not delegated).
+    if r?.any (·.delegates arg) then continue
+    collect arg
     checked := checked.push arg
   for c in conds do
     -- A condition that uses its function arguments only through `DefinedAt` is not checked again:
@@ -407,13 +457,12 @@ partial def collectGeneric (e : Expr) : CollectM Unit := do
     -- `Filter.Eventually`).
     let fns := args.filter fun arg => (definedAtTerms c).any (isAppPrefixOf arg ·)
     let delegatedOnly := !fns.isEmpty && fns.all (!occursOutsideDefinedAt · c)
-    let expanded ← expandDefinedAt c
+    let expanded ← withReader (fun ctx => { ctx with checkedFns := ctx.checkedFns ++ checked })
+      (expandDefinedAt c)
     -- A delegation whose functions are well defined at every point it mentions (each `DefinedAt`
-    -- became `True`, e.g. `∀ᶠ x in l, True`) holds: it is no obligation.
-    if isDelegation c then
-      let allTrue := c.replace fun e =>
-        if e.isAppOfArity ``DefinedAt 2 then some (mkConst ``True) else none
-      if expanded == allTrue then continue
+    -- became `True`, e.g. `∀ᶠ x in l, True`) holds (the check of the tag proves this, see
+    -- `collectConditionsThen`): it is no obligation.
+    if isDelegation c && expanded == definedAtTrue c then continue
     unless delegatedOnly do
       withReader (fun ctx => { ctx with checkedFns := ctx.checkedFns ++ checked })
         (collectCondition expanded)
@@ -446,7 +495,8 @@ partial def matchOverlaps (m : MatcherApp) : MetaM (Array (Array Expr)) := do
   catch _ => return none
 
 /-- A `match`: each alternative may assume that the discriminants are equal to its patterns, and
-that the earlier, overlapping patterns did not match (see `matchOverlaps`). -/
+that the earlier, overlapping patterns did not match (see `matchOverlaps`). The arguments after the
+alternatives (`(match n with | 0 => f | _ => g) a`) are passed to each alternative. -/
 partial def collectMatcher (m : MatcherApp) : CollectM Unit := do
   for d in m.discrs do collect d
   -- The alternatives' types `∀ ys, motive pats`, computed with an abstract motive; for each
@@ -462,13 +512,13 @@ partial def collectMatcher (m : MatcherApp) : CollectM Unit := do
         return some (ys.size, pats)
   let overlaps ← matchOverlaps m
   for alt in m.alts, pats? in pats, ovs in overlaps do
-    let some (n, pats) := pats? | collect alt; continue
+    let some (n, pats) := pats? | collect (mkAppN alt m.remaining).headBeta; continue
     collectAlt alt n #[] fun ys => do
       let rec assumeOverlaps (i : Nat) : CollectM Unit := do
         if h : i < ovs.size then
           withGuard (ovs[i].beta ys) fun _ => assumeOverlaps (i + 1)
         else
-          collect (alt.beta ys)
+          collect (mkAppN (alt.beta ys) m.remaining).headBeta
       let rec assume (j : Nat) : CollectM Unit := do
         if h : j < pats.size then
           let d := m.discrs[j]!
@@ -480,7 +530,6 @@ partial def collectMatcher (m : MatcherApp) : CollectM Unit := do
         else
           assumeOverlaps 0
       assume 0
-  for r in m.remaining do collectArg r
 
 /-- Introduce the first `n` binders of the alternative `alt` and run `k` on them. -/
 partial def collectAlt (alt : Expr) (n : Nat) (ys : Array Expr)
@@ -533,21 +582,39 @@ def checkValueVisible (c : Name) : MetaM Unit := do
 /-- The value of the definition `decl` (at the universe levels `us`, by default its own level
 parameters) applied to `ys` (taken from the unfolding equation `foo.eq_def`, so that recursive
 calls are visible), unless `decl` is a proof (whose value does not matter). In the module system,
-the value is taken from the private view (see `checkValueVisible`). -/
+the value is taken from the private view (see `checkValueVisible`). The value of an `opaque` is its
+body, and that of a `partial def` its implementation (with the recursive calls). `none` if there is
+no value: an `axiom`, a constructor. -/
 def valueOf? (info : ConstantInfo) (ys : Array Expr)
     (us : List Level := info.levelParams.map mkLevelParam) : MetaM (Option Expr) :=
   withoutExporting do
   if ← isProp info.type then return none
   checkValueVisible info.name
-  let info@(.defnInfo _) ← getConstInfo info.name | return none
-  let v ← unfoldDefinitionApp? info us ys
-  return v.getD ((info.value!.instantiateLevelParams info.levelParams us).beta ys)
+  match ← getConstInfo info.name with
+  | info@(.defnInfo _) => return some (← unfoldDefinitionApp info us ys)
+  | info@(.opaqueInfo o) =>
+    -- A `partial def` is an `opaque` implemented by `foo._unsafe_rec`, which has its body.
+    let rec_ := Compiler.mkUnsafeRecName info.name
+    let value ← match (← getEnv).find? rec_ with
+      | some (.defnInfo d) => pure <| d.value.replace fun
+        | .const c ls => if c == rec_ then some (.const info.name ls) else none
+        | _ => none
+      | _ =>
+        -- While a `partial def` is being declared, only its default value exists (built from
+        -- local `Inhabited` instances of its arguments, `let inst := …`).
+        if o.value.getLambdaBody matches .letE `inst .. then
+          throwError "the body of the `partial def` '{.ofConstName info.name}' is not available \
+            while it is being declared; tag it afterwards, with \
+            `attribute [well_defined …] {.ofConstName info.name}`"
+        pure o.value
+    return some ((value.instantiateLevelParams info.levelParams us).beta ys)
+  | _ => return none
 
 /-- Collect the well-definedness obligations of the conditions `conds` (each assuming the previous
 ones), then those of the value computed by `value?`, assuming `conds` (not with
 `set_option well_defined.checkValues false`). Function arguments `f` among `args` constrained by
 `DefinedAt (f x₁ … xₙ)` in the conditions may only be applied where this holds. -/
-def collectConditionsThen (args conds : Array Expr) (value? : MetaM (Option Expr)) :
+def collectConditionsThen (args conds : Array Expr) (value? : CollectM (Option Expr)) :
     CollectM Unit := do
   let checkValue := well_defined.checkValues.get (← getOptions)
   -- Each argument `f` with the fewest arguments it gets in a `DefinedAt (f x₁ … xₙ)`.
@@ -563,6 +630,10 @@ def collectConditionsThen (args conds : Array Expr) (value? : MetaM (Option Expr
     if h : i < conds.size then
       let c := conds[i]
       collectCondition c
+      -- A condition that only delegates is dropped at the uses where all its `DefinedAt` hold
+      -- (see `collectGeneric`): it has to hold then.
+      if isDelegation c && !isTriviallyTrue (definedAtTrue c) then
+        addObligation (definedAtTrue c)
       -- `h_wd`, or `h_wd_1`, `h_wd_2`, … for several conditions (for `by` blocks).
       let n := if conds.size == 1 then `h_wd else (`h_wd).appendAfter s!"_{i + 1}"
       withBinder n .default c fun _ => go (i + 1)
@@ -575,7 +646,7 @@ def collectConditionsThen (args conds : Array Expr) (value? : MetaM (Option Expr
 `collectConditionsThen` and `valueOf?`). -/
 def collectApplied (info : ConstantInfo) (us : List Level) (args : Array Expr) :
     CollectM Unit := do
-  let conds := (← resolveConditions? (mkAppN (.const info.name us) args)).getD #[]
+  let conds := ((← resolveConditions? (mkAppN (.const info.name us) args)).map (·.conds)).getD #[]
   collectConditionsThen args conds (valueOf? info args us)
 
 /-- Collect the well-definedness obligations of the declaration `decl`: those of its type (the
@@ -586,20 +657,19 @@ def collectDecl (decl : Name) : CollectM Unit := do
   collect info.type
   -- The arguments are named like the variables of the definition's pattern, if any (e.g. for
   -- `@[well_defined n if ...]` on a point-free definition).
-  forallTelescope (← unfoldArrowAliases info.type) fun ys _ => withPatternNames decl ys do
+  forallTelescope (← declType info) fun ys _ => withPatternNames decl ys do
     withReader (fun c => { c with fvars := c.fvars ++ ys }) <|
       collectApplied info (info.levelParams.map mkLevelParam) ys
 
-/-- The well-definedness obligations of `decl` (see `collectDecl`). -/
-def obligationsOf (decl : Name) : MetaM (Array Obligation) := do
+/-- The result of collecting the well-definedness obligations of `decl` (see `collectDecl`). -/
+def collectedOf (decl : Name) : MetaM CollectState := do
   let ((), s) ← (collectDecl decl).run {} |>.run {}
-  return s.obligations
+  return s
 
 /-- Whether the definition of `decl` (the types of its parameters, its result type, its conditions
 and its value, see `collectDecl`) directly uses a term with a tag, with or without conditions. -/
-def usesTagged (decl : Name) : MetaM Bool := do
-  let ((), s) ← (collectDecl decl).run {} |>.run {}
-  return s.usesTagged
+def usesTagged (decl : Name) : MetaM Bool :=
+  return (← collectedOf decl).usesTagged
 
 
 /-- `well_defined% e` is the proposition that `e` is well defined: the conjunction of the
@@ -653,6 +723,7 @@ def proveObligations (obls : Array Obligation)
     throwError "cannot generate the certificate '{.ofConstName certName}': a declaration with \
       this name already exists"
   let auto := well_defined.autoDischarge.get (← getOptions)
+  let hadErrors ← MonadLog.hasErrors
   let mut remaining := #[]
   for o in obls do
     -- Note: `auto && (← discharge o.goal)` would run the discharger even if `auto` is false.
@@ -665,9 +736,15 @@ def proveObligations (obls : Array Obligation)
     else if remaining.isEmpty then
       logWarningAt tac "all obligations were discharged automatically, the tactic is unused"
     else
-      let ((), s) ← (Tactic.evalTactic tac).run { elaborator := .anonymous } |>.run
-        { goals := remaining.toList }
+      -- Without error recovery: a failing tactic would otherwise be logged and its goal admitted,
+      -- and the certificate added (using `sorryAx`).
+      let ((), s) ← (Tactic.withoutRecover (Tactic.evalTactic tac)).run
+        { elaborator := .anonymous } |>.run { goals := remaining.toList }
       synthesizeSyntheticMVarsNoPostponing
+      -- An error of a nested `by` is logged and its goal admitted.
+      if (← MonadLog.hasErrors) && !hadErrors then
+        throwError "the tactic proving that {subject}is well defined reported errors; no \
+          certificate was added"
       remaining := (← s.goals.filterM fun g => not <$> g.isAssigned).toArray
   unless remaining.isEmpty do
     throwError "could not prove that {subject}is well defined assuming its conditions, unsolved \
@@ -697,16 +774,49 @@ def checkWellDefined (decl : Name) (tac? : Option (TSyntax ``Lean.Parser.Tactic.
       pure m!"\n(prove them with `@[well_defined … by tac]`; `#well_defined_obligations \
         {.ofConstName decl}` shows what is missing)"
     else pure m!"\n(prove them with `@[well_defined … by tac]`)"
-  proveObligations (← obligationsOf decl) tac? m!"'{.ofConstName decl}' " hint
+  let s ← collectedOf decl
+  proveObligations s.obligations tac? m!"'{.ofConstName decl}' " hint
     (certificateName decl) info.levelParams
     s!"`{decl}` is well defined assuming its conditions (generated by `@[well_defined]`)."
+  -- The check of a definition says nothing about its instances at which the operations of
+  -- variable instances have conditions (`a / b` for `[Div α]`, used at `ℕ`).
+  unless s.generic.isEmpty || info matches .thmInfo _ do
+    Linter.logLintIf linter.wellDefined.genericInstance (← getRef) m!"'{.ofConstName decl}' uses\
+      {indentD (.joinSep (s.generic.toList.map (·.2)) "\n")}\nat an instance that is a \
+      variable, to which no pattern applies, while there are patterns for other instances: the \
+      check does not cover the instances of '{.ofConstName decl}' at which these operations have \
+      conditions. Tag the operation for the class, or restrict the definition."
+
+/-- Whether `cur`, obtained from `prev` by unfolding the instance projection at its head, is the
+same operation in another class (`a / b` ~> `Div.div a b` through `instHDiv`): an operation of a
+class applied to arguments of `prev` only. Otherwise it is the body of the instance. -/
+def isInstanceBridge (prev cur : Expr) : MetaM Bool := do
+  let .const c _ := cur.getAppFn | return false
+  unless (← getProjectionFnInfo? c) matches some { fromClass := true, .. } do return false
+  let finfo ← getFunInfoNArgs cur.getAppFn cur.getAppNumArgs
+  let prevArgs := prev.getAppArgs
+  for arg in cur.getAppArgs, i in [0:cur.getAppNumArgs] do
+    unless finfo.paramInfo[i]?.any (·.isInstImplicit) || prevArgs.contains arg do return false
+  return true
 
 /-- The value of the pattern `p` (a term with a constant at its head) that `declare_well_defined`
-checks: `p` with the instance projection at its head unfolded (e.g. `a / b` ~> `Div.div a b` on
-`ℕ`), or else the value of the definition at its head (see `valueOf?`). `none` if there is none,
-e.g. for a projection of an instance variable or an opaque constant. -/
+checks: `p` with the instance projection at its head unfolded, through the classes that only pass
+the operation on (`a / b` ~> `Div.div a b` ~> `Nat.div a b` on `ℕ`, see `isInstanceBridge`), down to
+a form with patterns of its own or to the body of the instance; or else the value of the definition
+at its head (see `valueOf?`). `none` if there is none: an operation of a class at an instance that
+cannot be unfolded (a variable, or one whose value is not exposed), a structure projection, an
+axiom. -/
 def patternValue? (p : Expr) : MetaM (Option Expr) := do
-  if let some p' ← unfoldProjInst? p then return some p'
+  if let some p' ← unfoldProjInst? p then
+    let mut prev := p
+    let mut cur := p'
+    for _ in [0:8] do
+      unless ← isInstanceBridge prev cur do return some cur
+      if (← patternConditionsAt? cur).isSome then return some cur
+      let some next ← unfoldProjInst? cur | return none
+      prev := cur
+      cur := next
+    return some cur
   let .const c us := p.getAppFn | return none
   if (← getProjectionFnInfo? c).isSome then return none
   checkValueVisible c
@@ -723,7 +833,10 @@ partial def collectPatternFrom (entry : PatternEntry) (us : List Level) (e : Exp
     withBinder n bi t fun x => collectPatternFrom entry us (b.instantiate1 x) (xs.push x)
   | p =>
     let conds := entry.conds.map (entry.instantiate us xs)
-    collectConditionsThen xs conds (patternValue? p)
+    collectConditionsThen xs conds do
+      let v? ← patternValue? p
+      if v?.isNone then modify fun s => { s with noValue := true }
+      return v?
 
 /-- The name of the certificate of a pattern with head `head`: `head.well_defined` (private if
 `head` is declared in another module), with a number appended if it is taken. -/
@@ -750,6 +863,11 @@ def checkPattern (entry : PatternEntry) (tac? : Option (TSyntax ``Lean.Parser.Ta
     (← patternCertificateName entry.head) entry.levelParams
     s!"The pattern of `{entry.head}` is well defined assuming its conditions (generated by \
       `declare_well_defined`)."
+  if s.noValue then
+    Linter.logLintIf linter.wellDefined.trusted (← getRef) m!"the pattern\
+      {indentExpr entry.pattern}\nhas no value to check (its head is an operation of a class at an \
+      instance that cannot be unfolded, a structure projection or an axiom): its conditions are \
+      trusted. Mark it `trusted`."
 
 /-- Whether `goal` follows directly from the hypotheses `hyps` (up to reducible unfolding): one of
 them proves it, or one applied to others does (e.g. `DefinedAt (f x)` follows from
@@ -765,7 +883,7 @@ def followsFromHyps (goal : Expr) (hyps : Array Expr) : MetaM Bool :=
       let closed ← observing? do
         let gs ← g.apply h
         for g' in gs do
-          unless ← byHyp g' do throwError "not closed"
+          unless (← g'.isAssigned) || (← byHyp g') do throwError "not closed"
       return closed.isSome
 
 /-- The obligation `type` (`∀ ctx, c`) as displayed by `#well_defined_obligations`, given the
@@ -849,7 +967,8 @@ def withDisplayedObligations (decl : Name) (us : List Level) (supplied : Array E
       withPatternNames decl (supplied ++ ys) do
     let head := mkAppN (.const decl us) (supplied ++ ys)
     let headMsg ← headMessage decl us (supplied ++ ys)
-    let conds? ← wellDefinedConditionsAt? head
+    let r? ← resolveWellDefined? head
+    let conds? := r?.map (·.conds)
     let rawConds := conds?.getD #[]
     -- `DefinedAt t` for a supplied function (not a parameter) is replaced by the conditions of `t`.
     let conds ← rawConds.mapM fun c =>
@@ -859,11 +978,10 @@ def withDisplayedObligations (decl : Name) (us : List Level) (supplied : Array E
         return .done (← wdProp e.appArg!.headBeta))
     -- The supplied arguments, as in a use (see `collectGeneric`): those delegated by `DefinedAt`
     -- in the conditions need not be well defined everywhere.
-    let delegated := rawConds.foldl (fun acc c => definedAtTerms c acc) #[]
     let finfo ← getFunInfoNArgs (.const decl us) supplied.size
     for g in supplied, i in [0:supplied.size] do
       if finfo.paramInfo[i]?.any (·.isInstImplicit) || (← isProof g) then continue
-      unless delegated.any (isAppPrefixOf g ·) do collectArg g
+      unless r?.any (·.delegates g) do collect g
     if statement then collectApplied info us (supplied ++ ys)
     let mut rest := #[]
     for o in (← get).obligations do

@@ -13,7 +13,8 @@ set_option linter.wellDefined.untagged false
 
 open WellDefined Filter Topology
 
-declare_well_defined {α : Type*} [DivisionRing α] (a b : α) : a / b if [b ≠ 0]
+set_option linter.wellDefined.trusted false in
+declare_well_defined trusted {α : Type*} [DivisionRing α] (a b : α) : a / b if [b ≠ 0]
 
 /-! ## The Riemann hypothesis -/
 

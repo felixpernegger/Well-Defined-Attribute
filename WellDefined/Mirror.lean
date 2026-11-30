@@ -126,20 +126,6 @@ def PatternEntry.constants (entry : PatternEntry) : Array Name :=
 def mirrorPath (mod : Name) : String :=
   "/".intercalate (mod.components.map (·.toString)) ++ ".lean"
 
-/-- Elaborate the pattern `pat` with the conditions `conds` over the binders `bs` (and the section
-variables occurring in them), as `declare_well_defined` does. -/
-def elabPatternEntry (bs : Array Syntax) (pat : Term) (conds : TSyntax ``wellDefinedConds) :
-    CommandElabM PatternEntry :=
-  runTermElabM fun vars => Term.withoutErrToSorry <| Term.elabBinders bs fun xs => do
-    let p ← Term.elabTerm pat none
-    let cs ← (wellDefinedCondsTerms conds).mapM fun c =>
-      Term.elabTermEnsuringType c (mkSort .zero)
-    Term.synthesizeSyntheticMVarsNoPostponing
-    let p ← instantiateMVars p
-    let cs ← cs.mapM instantiateMVars
-    let used ← usedSectionVars vars (#[p] ++ cs ++ (← xs.mapM (inferType ·)))
-    mkPatternEntry (used ++ xs) p cs pat
-
 /-- `#well_defined_home (x : α) … : p if [c₁, …]` prints the module of the mirror of Mathlib
 where `declare_well_defined (x : α) … : p if [c₁, …]` belongs (see `WellDefined.Mirror`). -/
 syntax (name := wellDefinedHome)

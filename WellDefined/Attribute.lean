@@ -35,10 +35,15 @@ check and the certificate are global).
 trusted to make the value well defined. The linter `linter.wellDefined.uncheckedValue` warns
 about this.
 
-Declarations of other modules are given (trusted) conditions with `declare_well_defined`, where
-the variables are spelled out. A declaration without any tag is treated as always well defined
-(the linter `linter.wellDefined.untagged` warns about untagged definitions that use tagged terms,
-see `WellDefined.Linter`).
+Declarations of other modules, notation and instances are given conditions with
+`declare_well_defined`, where the variables are spelled out; it is checked in the same way
+(`declare_well_defined trusted` is not). A declaration without any tag is treated as always well
+defined (the linter `linter.wellDefined.untagged` warns about untagged definitions and instances
+that use tagged terms, see `WellDefined.Linter`).
+
+A check holds for the definition as it is stated. If the definition uses an operation of a class
+at a variable instance (`a / b` for `[Div α]`) to which no pattern applies, its instances (`α := ℕ`)
+are not covered; the linter `linter.wellDefined.genericInstance` warns about this.
 
 `#well_defined foo` prints the conditions of `foo`.
 -/
@@ -75,8 +80,8 @@ without conditions records that the declaration is well defined on all inputs, a
 On a `theorem`, `@[well_defined]` (without conditions) checks that its statement is well defined.
 
 The obligations are closed by `wd_discharger`; `@[well_defined … by tac]` runs `tac` on the
-remaining ones (`#well_defined_obligations foo` shows the conditions of `foo` and the obligations
-that do not follow directly from them).
+remaining ones (for a theorem, `#well_defined_obligations foo` shows the obligations that do not
+follow directly from its hypotheses).
 
 `@[well_defined x y if [...]]` first names the explicit arguments `x y …` in order (`_` keeps a
 name), which is needed for point-free definitions like `def f : ℕ → ℕ := …`.
@@ -85,7 +90,8 @@ syntax (name := well_defined) "well_defined" (ppSpace binderIdent)* (wellDefined
   (wellDefinedBy)? : attr
 
 /-- Run `k` in a local context where the explicit fvars among `xs` are renamed to `names` (in
-order, `_` keeps a name). -/
+order, `_` keeps a name). The new names have to be distinct from each other and from the names of
+the other arguments. -/
 def withArgNames {α : Type} (decl : Name) (xs : Array Expr) (names : Array Syntax)
     (k : TermElabM α) : TermElabM α := do
   let explicit ← xs.filterM fun x => return (← x.fvarId!.getBinderInfo).isExplicit
@@ -93,9 +99,16 @@ def withArgNames {α : Type} (decl : Name) (xs : Array Expr) (names : Array Synt
     throwError "too many argument names: '{.ofConstName decl}' has only {explicit.size} \
       explicit argument(s), but {names.size} name(s) were given"
   let mut lctx ← getLCtx
+  let mut renamed : Array (FVarId × Name) := #[]
   for n in names, x in explicit do
     if n[0].isIdent then
       lctx := lctx.setUserName x.fvarId! n[0].getId
+      renamed := renamed.push (x.fvarId!, n[0].getId)
+  for (x, n) in renamed do
+    if let some y := xs.find? fun y => y.fvarId! != x && (lctx.get! y.fvarId!).userName == n then
+      throwError "the argument name '{n}' is given to two arguments of '{.ofConstName decl}' \
+        (the other one is{indentD m!"{y} : {← inferType y}"}\n); if '{n}' is meant as another \
+        attribute, a comma is missing"
   withLCtx lctx (← getLocalInstances) k
 
 /-- Fail if the value of `info` uses another definition of its mutual block that has no
@@ -104,7 +117,7 @@ def checkMutualPartners (info : ConstantInfo) : MetaM Unit := do
   let .defnInfo d := info | return
   if d.all.length ≤ 1 then return
   -- The value as checked (from the unfolding equation, where the recursive calls are visible).
-  let some v ← forallTelescope (← unfoldArrowAliases info.type) fun ys _ => valueOf? info ys
+  let some v ← forallTelescope (← declType info) fun ys _ => valueOf? info ys
     | return
   for p in d.all do
     if p == info.name || !(patternsFor (← getEnv) p).isEmpty then continue
@@ -133,6 +146,9 @@ def addWellDefined (decl : Name) (names : Array Syntax) (conds? : Option (Array 
   if isThm && conds?.isSome then
     throwError "a theorem has no well-definedness conditions; `@[well_defined]` checks that its \
       statement is well defined"
+  if isThm && !names.isEmpty then
+    throwError "argument names are for the conditions of a definition, and a theorem has none \
+      (if another attribute is meant, a comma is missing)"
   if (← getEnv).contains (certificateName decl) then
     throwError "cannot generate the certificate '{.ofConstName (certificateName decl)}': a \
       declaration with this name already exists (is '{.ofConstName decl}' already tagged \
@@ -145,7 +161,7 @@ def addWellDefined (decl : Name) (names : Array Syntax) (conds? : Option (Array 
     -- against them. (If the check fails, they stay registered, which avoids follow-up errors.)
     unless isThm do
       -- The conditions may name the universe parameters of `decl`.
-      let entry ← forallTelescope (← unfoldArrowAliases info.type) fun xs _ =>
+      let entry ← forallTelescope (← declType info) fun xs _ =>
         withArgNames decl xs names do
           let us := info.levelParams.map mkLevelParam
           mkPatternEntry xs (mkAppN (.const decl us) xs) (← elabConditions (conds?.getD #[])) ref
@@ -158,11 +174,6 @@ def addWellDefined (decl : Name) (names : Array Syntax) (conds? : Option (Array 
         `@[well_defined]` without checking that its conditions make its value well defined \
         (`well_defined.checkValues` is `false`)"
 
-register_option linter.wellDefined.trusted : Bool := {
-  defValue := true
-  descr := "warn about `declare_well_defined trusted`, whose conditions are not checked"
-}
-
 /-- `declare_well_defined (x : α) … : p if [c₁, …]` records that the term `p` (in which the
 variables `x …` occur) is only well defined when the `cᵢ` hold; a single condition can be given
 without brackets, `declare_well_defined (n : ℕ) : Nat.minFac n if n ≠ 1`. It may be prefixed
@@ -172,38 +183,32 @@ used in the pattern instead of binders.
 
 Like `@[well_defined if …]`, it checks that the pattern is well defined assuming its conditions:
 the types of the variables, the conditions themselves (each assuming the previous ones) and the
-value of `p` (the instance projection at its head unfolded, or the value of the definition at its
-head, see `patternValue?`). The obligations are closed by `wd_discharger`, and `… by tac` runs `tac`
-on the remaining ones (the conditions are `h_wd`, or `h_wd_1`, `h_wd_2`, …). A certificate is added
-(see `patternCertificateName`). The conditions are registered even if the check fails.
+value of `p` (the instance projections at its head unfolded down to the body of the instance, or
+the value of the definition at its head, see `patternValue?`). The obligations are closed by
+`wd_discharger`, and `… by tac` runs `tac` on the remaining ones (the conditions are `h_wd`, or
+`h_wd_1`, `h_wd_2`, …). A certificate is added (see `patternCertificateName`). The conditions are
+registered even if the check fails.
 
 `declare_well_defined trusted …` registers the conditions without any check; the linter
-`linter.wellDefined.trusted` warns about it. -/
+`linter.wellDefined.trusted` warns about it, and about a checked pattern that has no value to
+check. -/
 syntax (name := declareWellDefined) Lean.Parser.Term.attrKind
   "declare_well_defined" (&" trusted")? (ppSpace bracketedBinder)* " : " term " if "
   wellDefinedConds (wellDefinedBy)? : command
 
 @[command_elab declareWellDefined, inherit_doc declareWellDefined]
 def elabDeclareWellDefined : CommandElab := fun stx => do
-  -- `attrKind "declare_well_defined" ("trusted")? binders* ":" term "if" conds (wellDefinedBy)?`
-  let kind ← liftMacroM <| toAttributeKind stx[0]
-  let trusted := !stx[2].isNone
-  let bs := stx[3].getArgs
-  let pat : Term := ⟨stx[5]⟩
-  let conds : TSyntax ``wellDefinedConds := ⟨stx[7]⟩
-  let tac? : Option (TSyntax ``Lean.Parser.Tactic.tacticSeq) := stx[8].getOptional?.map (⟨·[0][1]⟩)
+  let `($k:attrKind declare_well_defined $[trusted%$trusted?]? $bs* : $pat if
+      $conds:wellDefinedConds $[$byTac?:wellDefinedBy]?) := stx | throwUnsupportedSyntax
+  let kind ← liftMacroM <| toAttributeKind k
+  let trusted := trusted?.isSome
+  let tac? ← byTac?.mapM fun
+    | `(wellDefinedBy| by $tac:tacticSeq) => pure tac
+    | _ => throwUnsupportedSyntax
   if trusted then
     if let some tac := tac? then
       throwErrorAt tac "a `trusted` pattern is not checked, the tactic is not used"
-  -- Section variables occurring in the pattern (or the binders' types) are included.
-  let entry ← runTermElabM fun vars => withoutErrToSorry <| elabBinders bs fun xs => do
-    let p ← elabTerm pat none
-    let cs ← (wellDefinedCondsTerms conds).mapM fun c => elabTermEnsuringType c (mkSort .zero)
-    synthesizeSyntheticMVarsNoPostponing
-    let p ← instantiateMVars p
-    let cs ← cs.mapM instantiateMVars
-    let used ← usedSectionVars vars (#[p] ++ cs ++ (← xs.mapM (inferType ·)))
-    mkPatternEntry (used ++ xs) p cs pat
+  let entry ← elabPatternEntry bs pat conds
   -- Registered before checking, so that recursive calls are checked against it.
   addPattern entry kind
   if trusted then
@@ -227,11 +232,15 @@ initialize registerBuiltinAttribute {
   -- After compilation, so that the unfolding equation of the value can be generated.
   applicationTime := .afterCompilation
   add := fun decl stx kind => do
-    -- `"well_defined" binderIdent* (wellDefinedIf)? (wellDefinedBy)?`, where `wellDefinedBy` is
-    -- `"by" tacticSeq` (inside a `byTactic` node)
-    let names := stx[1].getArgs
-    let conds? := stx[2].getOptional?.map (wellDefinedCondsTerms ·[1])
-    let tac? := stx[3].getOptional?.map (⟨·[0][1]⟩)
+    let `(attr| well_defined $names* $[$ifConds?:wellDefinedIf]? $[$byTac?:wellDefinedBy]?) := stx
+      | throwUnsupportedSyntax
+    let conds? ← ifConds?.mapM fun
+      | `(wellDefinedIf| if $conds:wellDefinedConds) => pure conds
+      | _ => throwUnsupportedSyntax
+    let tac? ← byTac?.mapM fun
+      | `(wellDefinedBy| by $tac:tacticSeq) => pure tac
+      | _ => throwUnsupportedSyntax
+    let conds? := conds?.map (wellDefinedCondsTerms ·)
     addWellDefined decl names conds? tac? kind
 }
 

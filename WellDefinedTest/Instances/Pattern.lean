@@ -13,8 +13,10 @@ set_option linter.privateModule false
 
 declare_well_defined (a b : ℕ) : a / b if [b ≠ 0]
 declare_well_defined (a b : ℕ) : a - b if [b ≤ a]
-declare_well_defined {α : Type*} [DivisionRing α] (a b : α) : a / b if [b ≠ 0]
-declare_well_defined {α : Type*} [DivisionRing α] (a : α) : a⁻¹ if [a ≠ 0]
+set_option linter.wellDefined.trusted false in
+declare_well_defined trusted {α : Type*} [DivisionRing α] (a b : α) : a / b if [b ≠ 0]
+set_option linter.wellDefined.trusted false in
+declare_well_defined trusted {α : Type*} [DivisionRing α] (a : α) : a⁻¹ if [a ≠ 0]
 declare_well_defined (x : ℝ) : Real.log x if [0 < x]
 
 variable (a b : ℕ) (x y : ℝ) (q r : ℚ) (z w : ℂ) (m n : ℤ)

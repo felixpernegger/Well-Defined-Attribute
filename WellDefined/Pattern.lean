@@ -51,12 +51,13 @@ When checking a statement, it is replaced by the well-definedness conditions of 
 argument `f` with `DefinedAt (f y₁ … yₙ)` in the conditions (`f` *delegated*) is not required to be
 well defined everywhere. A condition built only from `DefinedAt`s (under binders, `∧` and
 operations like `∀ᶠ`) must hold when they all hold: it is dropped when `f` is well defined
-everywhere it mentions. Outside of conditions it is just `True` (irreducible, so that a
-discharger cannot prove it by unfolding). A function *parameter* `f` of a definition may be
-constrained by `DefinedAt (f x₁ … xₙ)` in the definition's own conditions; its value is then
-checked to apply `f` only where `DefinedAt (f a₁ … aₙ)` holds. -/
-@[expose, irreducible] def DefinedAt {α : Sort u} (_e : α) : Prop :=
-  True
+everywhere it mentions (a checked tag proves this, see `WellDefined.Check`). A function *parameter*
+`f` of a definition may be constrained by `DefinedAt (f x₁ … xₙ)` in the definition's own
+conditions; its value is then checked to apply `f` only where `DefinedAt (f a₁ … aₙ)` holds.
+
+It is opaque, so that an obligation `DefinedAt (f a)` can only be proven from the conditions, not by
+unfolding. -/
+opaque DefinedAt {α : Sort u} (_e : α) : Prop
 
 end WellDefined
 
@@ -128,11 +129,27 @@ def patternsFor (env : Environment) (c : Name) : Array PatternEntry :=
   ((wellDefinedPatternExt.getState env).find? c).getD #[]
 
 /-- The declaration type `type` with reducible function types (e.g. `abbrev F := ℕ → ℕ`) unfolded,
-so that `forallTelescope` sees all of the declaration's arguments. -/
-partial def unfoldArrowAliases (type : Expr) : MetaM Expr :=
+so that `forallTelescope` sees all of the declaration's arguments. Up to `arity` arguments, other
+definitions are unfolded as well (see `declType`). -/
+partial def unfoldArrowAliases (type : Expr) (arity : Nat := 0) : MetaM Expr :=
   forallTelescope type fun xs body => do
     let body' ← whnfR body
-    if body'.isForall then mkForallFVars xs (← unfoldArrowAliases body') else return type
+    let body' ← if body'.isForall || xs.size ≥ arity then pure body' else whnf body'
+    if body'.isForall then mkForallFVars xs (← unfoldArrowAliases body' (arity - xs.size))
+    else return type
+
+/-- The type of the declaration `info` as a telescope over all of its arguments: reducible function
+types are unfolded, and so is the type of a recursive definition as far as its unfolding equation
+`foo.eq_def` takes arguments (`def F := ℕ → ℕ` and `def f : F | 0 => … | n + 1 => …`), since its
+value can only be checked applied to them. -/
+def declType (info : ConstantInfo) : MetaM Expr := do
+  let arity ← match info with
+    | .defnInfo _ => do
+      match ← getUnfoldEqnFor? info.name (nonRec := false) with
+      | some eqDef => forallTelescope (← getConstInfo eqDef).type fun xs _ => pure xs.size
+      | none => pure 0
+    | _ => pure 0
+  unfoldArrowAliases info.type arity
 
 /-- Build the pattern entry for the pattern `p` with conditions `cs`, both in terms of the
 variables `xs`. -/
@@ -178,6 +195,19 @@ def usedSectionVars (vars : Array Expr) (es : Array Expr) : MetaM (Array Expr) :
           if !used.contains w.fvarId! && t.containsFVar w.fvarId! then
             used := used.insert w.fvarId!; changed := true
   return vars.filter (used.contains ·.fvarId!)
+
+/-- Elaborate the pattern `pat` with the conditions `conds` over the binders `bs`. Section
+variables occurring in the pattern, the conditions or the binders' types are included. -/
+def elabPatternEntry (bs : Array Syntax) (pat : Term) (conds : TSyntax ``wellDefinedConds) :
+    CommandElabM PatternEntry :=
+  runTermElabM fun vars => withoutErrToSorry <| elabBinders bs fun xs => do
+    let p ← elabTerm pat none
+    let cs ← (wellDefinedCondsTerms conds).mapM fun c => elabTermEnsuringType c (mkSort .zero)
+    synthesizeSyntheticMVarsNoPostponing
+    let p ← instantiateMVars p
+    let cs ← cs.mapM instantiateMVars
+    let used ← usedSectionVars vars (#[p] ++ cs ++ (← xs.mapM (inferType ·)))
+    mkPatternEntry (used ++ xs) p cs pat
 
 /-- In a module, the conditions of a public declaration live in its scope: a pattern whose head is
 public and that is exported (not `local`) may only mention public constants, since every importer
@@ -232,11 +262,66 @@ partial def betaOutsideDefinedAt (e : Expr) : Expr :=
   | .proj s i b => .proj s i (betaOutsideDefinedAt b)
   | _ => e
 
-/-- Try to match `e` against the pattern of `entry`. On success, `k` is applied to the universe
-levels and values of the pattern's variables, and its results are returned (if they are fully
-determined by the match). -/
-def PatternEntry.matchWith? (entry : PatternEntry) (e : Expr)
-    (k : List Level → Array Expr → Array Expr) : MetaM (Option (Array Expr)) :=
+/-- The expressions `t` of all `DefinedAt t` occurring in `e`. -/
+partial def definedAtTerms (e : Expr) (acc : Array Expr := #[]) : Array Expr :=
+  if e.isAppOfArity ``DefinedAt 2 then acc.push e.appArg! else
+  match e with
+  | .app f a => definedAtTerms a (definedAtTerms f acc)
+  | .lam _ t b _ | .forallE _ t b _ => definedAtTerms b (definedAtTerms t acc)
+  | .letE _ t v b _ => definedAtTerms b (definedAtTerms v (definedAtTerms t acc))
+  | .mdata _ b | .proj _ _ b => definedAtTerms b acc
+  | _ => acc
+
+/-- The loose bound variables `f` of `e` (as their indices outside of `e`) with a
+`DefinedAt (f y₁ … yₙ)` in `e`, where `depth` is the number of binders of `e` above. -/
+partial def delegatedBVars (e : Expr) (depth : Nat := 0) (acc : Array Nat := #[]) : Array Nat :=
+  if e.isAppOfArity ``DefinedAt 2 then
+    match e.appArg!.getAppFn with
+    | .bvar k => if k ≥ depth then acc.push (k - depth) else acc
+    | _ => acc
+  else
+  match e with
+  | .app f a => delegatedBVars a depth (delegatedBVars f depth acc)
+  | .lam _ t b _ | .forallE _ t b _ => delegatedBVars b (depth + 1) (delegatedBVars t depth acc)
+  | .letE _ t v b _ =>
+    delegatedBVars b (depth + 1) (delegatedBVars v depth (delegatedBVars t depth acc))
+  | .mdata _ b | .proj _ _ b => delegatedBVars b depth acc
+  | _ => acc
+
+/-- Whether the conditions of `entry` *delegate* each of its variables: the variables `f` with a
+`DefinedAt (f y₁ … yₙ)` in a condition. -/
+def PatternEntry.delegatedVars (entry : PatternEntry) : Array Bool := Id.run do
+  let n := entry.pattern.getNumHeadLambdas
+  let mut delegated := Array.replicate n false
+  for c in entry.conds do
+    -- Below the `n` binders of `fun xs => c`, the variable `xs[j]` is the bound variable
+    -- `n - 1 - j`.
+    let rec body : Nat → Expr → Expr
+      | i + 1, .lam _ _ b _ => body i b
+      | _, e => e
+    for k in delegatedBVars (body n c) do
+      if k < n then delegated := delegated.set! (n - 1 - k) true
+  return delegated
+
+/-- A match of a term against patterns (see `PatternEntry.match?`). -/
+structure PatternMatch where
+  /-- The instantiated conditions. -/
+  conds : Array Expr := #[]
+  /-- The values of the variables that the conditions delegate with `DefinedAt` (see
+  `PatternEntry.delegatedVars`): as arguments, they need not be well defined everywhere. -/
+  delegated : Array Expr := #[]
+  /-- The values of the other variables. -/
+  required : Array Expr := #[]
+
+/-- Whether the argument `arg` of the matched term is delegated: it is the value of a delegated
+variable, and not also the value of a variable that is not delegated (`op f f` for a pattern
+`op f g` whose conditions only delegate `f`). -/
+def PatternMatch.delegates (m : PatternMatch) (arg : Expr) : Bool :=
+  m.delegated.contains arg && !m.required.contains arg
+
+/-- Try to match `e` against the pattern of `entry`, returning the instantiated conditions and the
+values of the pattern's variables (if the conditions are fully determined by the match). -/
+def PatternEntry.match? (entry : PatternEntry) (e : Expr) : MetaM (Option PatternMatch) :=
   withNewMCtxDepth do
     let us ← entry.levelParams.mapM fun _ => mkFreshLevelMVar
     let (ms, bis, p) ←
@@ -257,23 +342,25 @@ def PatternEntry.matchWith? (entry : PatternEntry) (e : Expr)
     -- redexes are reduced as `instantiateMVars` would.
     let ms ← ms.mapM instantiateMVars
     let us ← us.mapM instantiateLevelMVars
-    let rs := (k us ms).map betaOutsideDefinedAt
-    if rs.any (·.hasMVar) then return none
-    return rs
-
-/-- Try to match `e` against the pattern of `entry`, returning the instantiated conditions. -/
-def PatternEntry.match? (entry : PatternEntry) (e : Expr) : MetaM (Option (Array Expr)) :=
-  entry.matchWith? e fun us ms => entry.conds.map (entry.instantiate us ms)
+    let conds := entry.conds.map fun c => betaOutsideDefinedAt (entry.instantiate us ms c)
+    if conds.any (·.hasMVar) then return none
+    let delegatedVars := entry.delegatedVars
+    let mut delegated := #[]
+    let mut required := #[]
+    for m in ms, d in delegatedVars do
+      if d then delegated := delegated.push m else required := required.push m
+    return some { conds, delegated, required }
 
 /-- The specificity of a pattern: the number of its keys that are not wildcards. -/
 def PatternEntry.specificity (entry : PatternEntry) : Nat :=
   entry.keys.foldl (fun n k => if k matches .star then n else n + 1) 0
 
-/-- The patterns matching `e` or `e` without some trailing arguments, and their combined
-instantiated conditions. For each number of arguments, only the most specific matching patterns
-are used; the conditions of all of these are combined (so a pattern `f x y` does not hide the
-conditions of a pattern `f x`, which concern the partial application `f x`). -/
-def patternConditionsAt? (e : Expr) : MetaM (Option (Array PatternEntry × Array Expr)) := do
+/-- The patterns matching `e` or `e` without some trailing arguments, and their combined match
+(instantiated conditions and values of the variables). For each number of arguments, only the most
+specific matching patterns are used; the conditions of all of these are combined (so a pattern
+`f x y` does not hide the conditions of a pattern `f x`, which concern the partial application
+`f x`). -/
+def patternConditionsAt? (e : Expr) : MetaM (Option (Array PatternEntry × PatternMatch)) := do
   let .const c _ := e.getAppFn | return none
   let args := e.getAppArgs
   -- Candidates with the number of trailing arguments of `e` they do not cover.
@@ -286,16 +373,19 @@ def patternConditionsAt? (e : Expr) : MetaM (Option (Array PatternEntry × Array
       (a.specificity == b.specificity && i < j)))
   let mut best : Option (Nat × Nat) := none
   let mut entries := #[]
-  let mut conds := #[]
+  let mut all : PatternMatch := {}
   for (entry, extra, _) in cands do
     if let some (bExtra, bSpec) := best then
       if bExtra == extra && bSpec != entry.specificity then continue
     let e' := mkAppN e.getAppFn (args.extract 0 (args.size - extra))
-    if let some cs ← entry.match? e' then
+    if let some m ← entry.match? e' then
       best := some (extra, entry.specificity)
       entries := entries.push entry
-      for c in cs do
+      let mut conds := all.conds
+      for c in m.conds do
         unless conds.contains c do conds := conds.push c
-  return if entries.isEmpty then none else some (entries, conds)
+      all := { conds, delegated := all.delegated ++ m.delegated,
+               required := all.required ++ m.required }
+  return if entries.isEmpty then none else some (entries, all)
 
 end WellDefined

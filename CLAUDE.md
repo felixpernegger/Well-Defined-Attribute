@@ -43,12 +43,19 @@ A definition `@[well_defined if [c₁, …] by tac] def f …` is checked when i
 `cᵢ` must be well defined assuming the earlier ones, and the body assuming all of them; the
 conditions are registered for the uses of `f` even if the check fails (an untagged definition counts
 as total; the linter `linter.wellDefined.untagged` warns at the end of the file about untagged
-definitions that directly use tagged terms, with or without conditions).
+definitions and instances that directly use tagged terms, with or without conditions; an instance
+is exempt once a pattern mentions it, e.g. `x / y` at its type).
 `declare_well_defined (xs) : p if [cs] by tac` tags any term pattern `p` (other modules'
 declarations, notation, generic instances, partial applications) and is checked like the attribute:
 binder types, conditions, and the value of `p` (the definition at its head, or the instance
-projection at its head unfolded); `declare_well_defined trusted …` skips the check (linter
-`linter.wellDefined.trusted`). `attribute [well_defined by tac] X` certifies the theorem `X` of the
+projections at its head unfolded down to the body of the instance); `declare_well_defined trusted …`
+skips the check (linter `linter.wellDefined.trusted`, which also reports a checked pattern that has
+no value to check: an operation of a class at a variable instance, a structure projection, an
+axiom). A condition that only delegates (`∀ᶠ x in l, DefinedAt (f x)`) must hold where everything is
+defined: its check has the obligation `∀ᶠ x in l, True` (not for `∀`/`→`/`∧`, where it is trivial).
+A check holds for the definition as stated: an operation of a class at a variable instance without
+a pattern (`a / b` for `[Div α]`) is not covered at its instances (linter
+`linter.wellDefined.genericInstance`, definitions only). `attribute [well_defined by tac] X` certifies the theorem `X` of the
 current module; `#well_defined_obligations X [args]` shows when `X args ys` is well defined in
 terms of the remaining parameters (for a definition the conditions of its tag, for a theorem the
 obligations of its statement not following directly from its hypotheses, plus those of the
@@ -57,9 +64,10 @@ the conditions inside `by`. Junk in a definition (a constant, a condition indepe
 arguments) is therefore reported once, at the definition.
 Compared with `Archive/` there is no `for body`/`foo.WellDefinedAt`, `well_defined_iff`,
 `prove_well_defined` of imported declarations, `#well_defined_status` or `wd_unfold`; new-only are
-value checking against the tag's own conditions, `DefinedAt (f a b)` on function parameters, the
-`uncheckedValue`, `untagged` and `trusted` linters, `by` on the attribute and checked
-`declare_well_defined`.
+value checking against the tag's own conditions, `DefinedAt (f a b)` on function parameters (an
+opaque proposition: provable only from the conditions), the `uncheckedValue`, `untagged`, `trusted`
+and `genericInstance` linters, `by` on the attribute (run without error recovery: a failing tactic
+adds no certificate) and checked `declare_well_defined`.
 
 ## Tags for Mathlib: the mirror `WellDefinedMathlib`
 
@@ -110,6 +118,18 @@ operation is checked everywhere unless the operation's tag delegates it with `De
 for `∑`, `''`, `InjOn`, `countP`; `∀ᶠ` for filters; `∀ᵐ` for integrals, since 2026-10-29); untagged
 consumers still get obligations for every argument. An operation on functions applied to a point
 (`(f / g) x`) is checked at the point (`f x / g x`).
+
+The review of 2026-11-30 (regressions from "A function that is not a `fun` …" on) fixed: functions
+that are not a `fun` were only eta-expanded as arguments (not as the body of a `fun`, a branch, a
+point-free value, or under `DefinedAt`); `let`/`show` at the head of an application hid the head;
+delegation was decided per expression, not per pattern variable (`op f f`); a notation tag was
+checked only down to `Div.div x y`; recursive definitions through a non-reducible function alias,
+`opaque` bodies and `partial def`s were not checked; `DefinedAt` could be unfolded; a recovered
+tactic error still added the certificate. Left open on purpose (decisions for the user): specificity
+is a count of keys, not subsumption (see below); `local`/`scoped` conditions on a definition make
+it total outside the scope; the conditions are not assumed in the definition's own type; nesting
+of delegating conditions counts towards `well_defined.maxConditionDepth`; instance arguments are
+not checked.
 
 ## To reconsider soon: tags per class, and overrides (2026-10-31)
 
