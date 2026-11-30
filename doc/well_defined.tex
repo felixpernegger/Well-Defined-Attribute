@@ -59,7 +59,8 @@ value are proven. The proofs are stored as the theorem \co{foo.well_defined}, th
 Two defaults shape everything else.
 \begin{itemize}
 \item \textbf{No tag means total.} A term without a tag is meaningful everywhere; only its
-  arguments are checked. For untagged definitions of your own project there are two linters (§8).
+  arguments are checked. Only a definition that uses terms with conditions needs a tag; for
+  untagged definitions of your own project there are two linters (§8).
 \item \textbf{A certificate is relative to the tags.} It says that the declaration uses tagged
   terms inside their stated domains, not that the domains are right. The pattern for \co{/} above
   is checked against \co{Nat.div}, which has no tag, so its certificate is \co{True}. Tags at the
@@ -284,7 +285,8 @@ The same through an alias, a \co{where} helper, a \co{local} tag outside its sco
   the same two \\
 An instance without a tag & its operations are total, until a pattern for the notation at that
   type exists & the same two \\
-An untagged definition of core or Mathlib & total & none (review) \\
+An untagged definition of core or Mathlib & total & none; \co{mirror.py untagged} reports
+  those using terms with conditions \\
 \co{a / b} for a variable \co{[Div α]} in a tagged definition & checked as stated; says nothing
   about \co{α := ℕ} & \co{genericInstance} \\
 A pattern for a class operation at a variable instance, a structure projection, an axiom &
@@ -303,7 +305,11 @@ Junk in an instance argument or in a proof term & never visited & none \\
 
 \begin{itemize}
 \item Untagged definitions have two linters. \co{untagged} warns at the definition, at the end of
-  the file, if it directly uses tagged terms; it is not transitive. \co{usesUntagged} warns at a
+  the file, if it directly uses a term whose tag has conditions (\co{1 / 1} counts; a term
+  tagged without conditions does not); it is not transitive. So only definitions using terms
+  with conditions need a tag, and where the linter is silent, an untagged definition only uses
+  terms that are always well defined. It does not see junk written without such a term
+  (\co{if x = 0 then 0 else …}). \co{usesUntagged} warns at a
   checked declaration (or pattern) that relies on such a definition, also through other untagged
   definitions, and names it: the check passed, but did not cover it. It looks at the project:
   the current file and the modules with the same root name.

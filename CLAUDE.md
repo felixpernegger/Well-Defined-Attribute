@@ -32,7 +32,7 @@ The current design lives at the top level; the old one in `Archive/`, selected p
 | `WellDefinedMathlib/` | `WellDefinedMathlib` | **parts** | tags for Mathlib, core (`Init`, `Std`) and the vendored libraries, one module per mirrored module; `Core.lean` aggregates core. See below |
 | `benchmark/` | – (+ `WellDefinedBenchmark`, `WellDefinedBenchmark.lean`) | yes | miniF2F, LeanTriathlon and formal-conjectures (`FormalConjectures/<Collection>/`, every collection), one file per problem, run file by file (`benchmark/README.md`; procedure for re-proving and triaging, also the brief for subagents: `benchmark/PORTING.md`); each collection's `RESULTS.md` |
 | `WellDefinedConjectures/` | `WellDefinedConjectures` | **all of Mathlib** | an earlier experiment restating conjectures as `def … : Prop` (not the convention, see below); `MathlibTags.lean` + `NumberTheory/…` |
-| `scripts/` | – | – | `benchmark.py` (runs the benchmarks of `benchmark/`, and has the old design's generators), `mirror.py` (maintains the mirror), its Lean drivers `MirrorDump.lean`, `MirrorDumpCore.lean`, `MirrorScan.lean`, `StatementUsage.lean`, and `data/` (usage counts of formal-conjectures) |
+| `scripts/` | – | – | `benchmark.py` (runs the benchmarks of `benchmark/`, and has the old design's generators), `mirror.py` (maintains the mirror), its Lean drivers `MirrorDump.lean`, `MirrorDumpCore.lean`, `MirrorScan.lean`, `MirrorUntagged.lean`, `MirrorUntaggedCore.lean`, `StatementUsage.lean`, and `data/` (usage counts of formal-conjectures) |
 | `Archive/` | `WellDefinedOld`, `WellDefinedOldTest`, `WellDefinedOldMathlib`, `WellDefinedOldBenchmark` | | **frozen** old design, its tests, its mirror, its benchmarks (`Archive/benchmark/`), `Archive/AUDIT.md`, `Archive/Playground.lean` |
 
 Both trees use `namespace WellDefined` and define the same command/attribute names, so a file can
@@ -46,7 +46,10 @@ is checked too, where a condition is assumed from the last parameter it mentions
 conditions before it), so `(a b : ℕ) (x : Fin (a / b + 1))` is fine with `if b ≠ 0`; the
 conditions are registered for the uses of `f` even if the check fails (an untagged definition counts
 as total; the linter `linter.wellDefined.untagged` warns at the end of the file about untagged
-definitions and instances that directly use tagged terms, with or without conditions; an instance
+definitions and instances that directly use terms whose tag has conditions (`1 / 1` counts; a term
+tagged `if []` does not, so only definitions using terms with conditions need a tag, and where the
+linter is silent "untagged, hence total" is justified; `mirror.py untagged` reports the same for
+the definitions of Mathlib and core, which are not compiled with the linter); an instance
 is exempt once a pattern mentions it, e.g. `x / y` at its type; the linter
 `linter.wellDefined.usesUntagged` warns at a checked declaration or pattern that relies on such an
 untagged definition of the project, directly or through other untagged ones: the current file and

@@ -92,7 +92,7 @@ theorem u1 (x : Nat) : helper x ≤ 10 := Nat.div_le_self _ _
 /--
 info: u1 x is always well defined
 
-Warning: u1 x relies on definitions without a tag, although parts of their definitions are tagged:
+Warning: u1 x relies on definitions without a tag, although their definitions use terms that have conditions:
   helper
 -/
 #guard_msgs in
@@ -123,11 +123,12 @@ error: could not prove that 'u3' is well defined assuming its conditions, unsolv
 attribute [well_defined] u3
 
 -- Whether the body of the untagged definition is well defined is a separate question:
--- `#well_defined_obligations` only warns that parts of it are tagged ...
+-- `#well_defined_obligations` only warns that it uses terms with conditions ...
 /--
 info: helper x is always well defined, as it is untagged.
 
-Warning: Parts of the definition of helper x are tagged.
+Warning: The definition of helper x uses terms that have conditions:
+  10 / x
 -/
 #guard_msgs in
 #well_defined_obligations helper

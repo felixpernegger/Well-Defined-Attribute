@@ -131,13 +131,14 @@ info: ob2 n is well defined if
 #guard_msgs in
 #well_defined_obligations ob2
 
--- A definition without tag is always well defined, with a warning if parts of it are tagged.
+-- A definition without tag is always well defined, with a warning if it uses terms with conditions.
 def ob3 (x : Nat) : Nat := 10 / x
 
 /--
 info: ob3 x is always well defined, as it is untagged.
 
-Warning: Parts of the definition of ob3 x are tagged.
+Warning: The definition of ob3 x uses terms that have conditions:
+  10 / x
 -/
 #guard_msgs in
 #well_defined_obligations ob3

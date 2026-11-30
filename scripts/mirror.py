@@ -41,6 +41,13 @@ Commands (run from anywhere; Lean runs one process at a time):
                 most likely junk first, with their signals
   bump          after updating Mathlib or the toolchain: `sync` and `check`, reporting removed
                 modules and declarations and new declarations
+  untagged [--core] [--last] [-v] [PREFIX…]
+                the linter `linter.wellDefined.untagged` for the mirrored libraries: list their
+                definitions without a tag that directly use terms whose tag has conditions (in
+                the modules under a `PREFIX`; with `--core`, only core, without Mathlib; with
+                `--last`, from the last report; `-v` lists the definitions). Uses the mirror as
+                it is built (`build` first). Only these definitions need a tag: the others only
+                use terms that are always well defined (`WellDefined.MirrorUntagged`)
   scan          write the scan of all of Mathlib (`scripts/MirrorScan.lean`): each definition
                 with its uses in Mathlib's statements, junk lemmas and signals (~10 min)
   usage ROOT    count the definitions used by the statements of the formal-conjectures checkout
@@ -98,6 +105,10 @@ CORE_DUMP_SCRIPT = REPO / "scripts" / "MirrorDumpCore.lean"
 # The scan does not depend on the tags (the old design wrote the same file).
 SCAN_FILE = REPO / ".lake" / "wd_scan.json"
 SCAN_SCRIPT = REPO / "scripts" / "MirrorScan.lean"
+UNTAGGED_FILE = REPO / ".lake" / "wd_untagged.jsonl"
+UNTAGGED_SCRIPT = REPO / "scripts" / "MirrorUntagged.lean"
+CORE_UNTAGGED_SCRIPT = REPO / "scripts" / "MirrorUntaggedCore.lean"
+UNTAGGED_TOOLS = "WellDefined.MirrorUntagged"
 USAGE_SCRIPT = REPO / "scripts" / "StatementUsage.lean"
 USAGE_FILE = REPO / "scripts" / "data" / "statement_usage.tsv"
 THEOREMS_FILE = REPO / "scripts" / "data" / "statement_theorems.tsv"
@@ -878,6 +889,59 @@ def cmd_scan():
     print(f"wrote {SCAN_FILE.relative_to(REPO)}")
 
 
+def cmd_untagged(prefixes, core_only=False, last=False, verbose=False):
+    """Report the untagged definitions of the mirrored libraries that directly use terms with
+    conditions (see `WellDefined.MirrorUntagged`), in the modules under `prefixes` (all, if
+    empty). With `last`, from the last report instead of a new one."""
+    if not last:
+        r = run(["lake", "build", LIBRARY, UNTAGGED_TOOLS])
+        if r.returncode != 0:
+            print(r.stdout[-4000:] + r.stderr[-2000:])
+            sys.exit(f"{LIBRARY} does not build")
+        script = CORE_UNTAGGED_SCRIPT if core_only else UNTAGGED_SCRIPT
+        env = dict(os.environ, WD_UNTAGGED_OUT=str(UNTAGGED_FILE),
+                   WD_UNTAGGED_PREFIXES=" ".join(prefixes))
+        r = run(["lake", "env", "lean", str(script.relative_to(REPO))], env)
+        if r.returncode != 0:
+            print(r.stdout[-4000:] + r.stderr[-2000:])
+            print("the report failed; what was found before is kept")
+    if not UNTAGGED_FILE.exists():
+        sys.exit(f"no report at {UNTAGGED_FILE}; run `untagged` first")
+    lines = [json.loads(l) for l in UNTAGGED_FILE.read_text(encoding="utf-8").splitlines() if l]
+    looked = next((l["done"] for l in lines if "done" in l), None)
+    mods = [l for l in lines if "module" in l and
+            (not prefixes or any(l["module"] == p or l["module"].startswith(p + ".")
+                                 for p in prefixes))]
+    decls = [d for m in mods for d in m["decls"]]
+    flagged = [d for d in decls if "error" not in d]
+    errors = [d for d in decls if "error" in d]
+    of = "" if looked is None or last else f" of {looked} looked at"
+    print(f"{len(flagged)} untagged definitions{of} use terms with conditions, in "
+          f"{sum(1 for m in mods if any('error' not in d for d in m['decls']))} modules"
+          + (f"; {len(errors)} could not be collected" if errors else "")
+          + ("" if looked is not None else " (the report is incomplete)"))
+    heads = {}
+    for d in flagged:
+        for h in d["heads"]:
+            heads[h] = heads.get(h, 0) + 1
+    if heads:
+        print("the heads of these terms (definitions using them):")
+        for h, n in sorted(heads.items(), key=lambda x: (-x[1], x[0]))[:None if verbose else 25]:
+            print(f"  {n:6}  {h}")
+    for m in sorted(mods, key=lambda m: (-len(m["decls"]), m["module"])):
+        print(f"{len(m['decls']):6}  {m['module']}")
+        if not (verbose or prefixes):
+            continue
+        for d in m["decls"]:
+            if "error" in d:
+                print(f"          {d['kind']} {d['name']}: could not be collected ({d['error']})")
+                continue
+            more = f" (+{d['nterms'] - len(d['terms'])})" if d["nterms"] > len(d["terms"]) else ""
+            terms = "; ".join(" ".join(t.split()) for t in d["terms"])
+            print(f"          {d['kind']} {d['name']}: {terms}{more}")
+    return len(flagged)
+
+
 def load_scan():
     if not SCAN_FILE.exists():
         sys.exit(f"no scan at {SCAN_FILE}; run `scan` first")
@@ -1115,6 +1179,10 @@ def main(argv):
         cmd_triage(args[0] if args else None)
     elif cmd == "bump":
         return 1 if cmd_bump() else 0
+    elif cmd == "untagged":
+        flags = ("--core", "--last", "-v")
+        cmd_untagged([unquote(a) for a in args if a not in flags], "--core" in args,
+                     "--last" in args, "-v" in args)
     elif cmd == "scan":
         cmd_scan()
     elif cmd == "usage" and len(args) == 1:

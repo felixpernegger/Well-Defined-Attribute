@@ -41,7 +41,8 @@ Declarations of other modules, notation and instances are given conditions with
 general one where it matches; the linter `linter.wellDefined.override` warns when a tag takes
 conditions away in this way (see `lintOverride`). A declaration without any tag is treated as always well
 defined (the linter `linter.wellDefined.untagged` warns about untagged definitions and instances
-that use tagged terms, see `WellDefined.Linter`, and the linter `linter.wellDefined.usesUntagged`
+that use terms whose tag has conditions, see `WellDefined.Linter`, and the linter
+`linter.wellDefined.usesUntagged`
 at the checked declarations that rely on them).
 
 A check holds for the definition as it is stated. If the definition uses an operation of a class

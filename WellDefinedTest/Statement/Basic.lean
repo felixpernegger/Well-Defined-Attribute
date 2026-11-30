@@ -109,7 +109,8 @@ def f3 (a b : Nat) : Nat := a / b
 /--
 info: f3 a b is always well defined, as it is untagged.
 
-Warning: Parts of the definition of f3 a b are tagged.
+Warning: The definition of f3 a b uses terms that have conditions:
+  a / b
 -/
 #guard_msgs in
 #well_defined_obligations f3

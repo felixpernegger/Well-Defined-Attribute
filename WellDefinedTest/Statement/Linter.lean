@@ -3,9 +3,9 @@ module
 public import WellDefined
 
 /-! Tests for the linter `linter.wellDefined.untagged`: an untagged definition (always well
-defined) that directly uses terms with a tag, with or without conditions. The linter checks at the
-end of the file; here the check is run early (`lintUntaggedNow`), and the linter is switched off at
-the end so that the warnings are not repeated. -/
+defined) that directly uses terms whose tag has conditions. The linter checks at the end of the
+file; here the check is run early (`lintUntaggedNow`), and the linter is switched off at the end so
+that the warnings are not repeated. -/
 
 @[expose] public section
 
@@ -19,11 +19,19 @@ declare_well_defined (a b : Nat) : a - b if [b ≤ a]
 @[well_defined]
 def total (n : Nat) : Nat := n
 
--- Flagged: `x - y` is tagged, also where its conditions hold, or where the tag has no conditions.
+-- Flagged: the tag of `x - y` has conditions, also where they hold.
 def l1 (x y : Nat) : Nat := x - y
 def l2 (a b : Nat) (h : b ≠ 0) : Nat := a / b
 def l3 (a b : Nat) : Nat := if b = 0 then 0 else a / b
+def l14 : Nat := 1 / 1
+
+-- Not flagged: nothing with conditions. A tag without conditions is always well defined (it is
+-- checked), so its uses need no tag: only definitions that use terms with conditions do.
 def l7 (n : Nat) : Nat := total n
+def l15 : Nat := 1
+@[well_defined]
+def l16 : Nat := 1 / 1
+def l17 : Nat := l16 + l7 l15
 
 -- Not flagged: tagged, at the definition or later in the file.
 @[well_defined if y ≤ x]
@@ -36,7 +44,7 @@ declare_well_defined (n : Nat) : l6 n if n ≠ 0
 -- Not transitive: `l13` only uses the untagged `l1` (flagged itself).
 def l13 (n : Nat) : Nat := l1 n 1
 
--- Flagged: uses of tagged definitions, the types of the parameters, auxiliary definitions.
+-- Flagged: uses of definitions with conditions, the types of the parameters, auxiliary definitions.
 def l8 (x y : Nat) : Nat := l4 x y
 def l9 (n : Nat) (i : Fin (10 / n)) : Nat := i
 def l10 (n : Nat) : Nat := go n
@@ -53,35 +61,51 @@ instance : HPow Bool Nat Nat := ⟨fun _ n => 10 / n⟩
 declare_well_defined (b : Bool) (n : Nat) : b ^ n if [n ≠ 0]
 
 /--
-warning: 'l1' has no `well_defined` tag, but parts of its definition are tagged. Tag it with `@[well_defined]` or `@[well_defined if …]`.
+warning: 'l1' has no `well_defined` tag, but its definition uses terms that have conditions:
+  x - y
+Tag it with `@[well_defined]` or `@[well_defined if …]`.
 
 Note: This linter can be disabled with `set_option linter.wellDefined.untagged false`
 ---
-warning: 'l2' has no `well_defined` tag, but parts of its definition are tagged. Tag it with `@[well_defined]` or `@[well_defined if …]`.
+warning: 'l2' has no `well_defined` tag, but its definition uses terms that have conditions:
+  a / b
+Tag it with `@[well_defined]` or `@[well_defined if …]`.
 
 Note: This linter can be disabled with `set_option linter.wellDefined.untagged false`
 ---
-warning: 'l3' has no `well_defined` tag, but parts of its definition are tagged. Tag it with `@[well_defined]` or `@[well_defined if …]`.
+warning: 'l3' has no `well_defined` tag, but its definition uses terms that have conditions:
+  a / b
+Tag it with `@[well_defined]` or `@[well_defined if …]`.
 
 Note: This linter can be disabled with `set_option linter.wellDefined.untagged false`
 ---
-warning: 'l7' has no `well_defined` tag, but parts of its definition are tagged. Tag it with `@[well_defined]` or `@[well_defined if …]`.
+warning: 'l14' has no `well_defined` tag, but its definition uses terms that have conditions:
+  1 / 1
+Tag it with `@[well_defined]` or `@[well_defined if …]`.
 
 Note: This linter can be disabled with `set_option linter.wellDefined.untagged false`
 ---
-warning: 'l8' has no `well_defined` tag, but parts of its definition are tagged. Tag it with `@[well_defined]` or `@[well_defined if …]`.
+warning: 'l8' has no `well_defined` tag, but its definition uses terms that have conditions:
+  l4 x y
+Tag it with `@[well_defined]` or `@[well_defined if …]`.
 
 Note: This linter can be disabled with `set_option linter.wellDefined.untagged false`
 ---
-warning: 'l9' has no `well_defined` tag, but parts of its definition are tagged. Tag it with `@[well_defined]` or `@[well_defined if …]`.
+warning: 'l9' has no `well_defined` tag, but its definition uses terms that have conditions:
+  10 / n
+Tag it with `@[well_defined]` or `@[well_defined if …]`.
 
 Note: This linter can be disabled with `set_option linter.wellDefined.untagged false`
 ---
-warning: 'l10.go' has no `well_defined` tag, but parts of its definition are tagged. Tag it with `@[well_defined]` or `@[well_defined if …]`.
+warning: 'l10.go' has no `well_defined` tag, but its definition uses terms that have conditions:
+  10 / m
+Tag it with `@[well_defined]` or `@[well_defined if …]`.
 
 Note: This linter can be disabled with `set_option linter.wellDefined.untagged false`
 ---
-warning: the instance 'instHModBoolNat_wellDefinedTest' has no `well_defined` tag, but parts of its definition are tagged: its operations count as always well defined. Tag it with `@[well_defined]` if they are, or else declare their conditions with `declare_well_defined`.
+warning: the instance 'instHModBoolNat_wellDefinedTest' has no `well_defined` tag, but its definition uses terms that have conditions:
+  10 / n
+Its operations count as always well defined. Tag it with `@[well_defined]` if they are, or else declare their conditions with `declare_well_defined`.
 
 Note: This linter can be disabled with `set_option linter.wellDefined.untagged false`
 -/
@@ -276,12 +300,12 @@ declare_well_defined (n k : Nat) : tbl n k if k < 10
 
 The linter `linter.wellDefined.usesUntagged`: an untagged definition counts as always well defined,
 so a check passes over it. A checked declaration is told which untagged definitions of the project
-it relies on whose definitions use tagged terms. -/
+it relies on whose definitions use terms that have conditions. -/
 
 def uu (n : Nat) : Nat := 10 / n
 
 /--
-warning: 'uu1' relies on definitions without a `well_defined` tag, although parts of their definitions are tagged:
+warning: 'uu1' relies on definitions without a `well_defined` tag, although their definitions use terms that have conditions:
   uu
 They count as always well defined, so the check does not cover them. Tag them with `@[well_defined]` or `@[well_defined if …]`.
 
@@ -291,12 +315,12 @@ Note: This linter can be disabled with `set_option linter.wellDefined.usesUntagg
 @[well_defined]
 def uu1 (n : Nat) : Nat := uu n
 
--- Through other untagged definitions; an untagged definition without tagged parts is not listed.
+-- Through other untagged definitions; an untagged definition without such terms is not listed.
 def uuVia (n : Nat) : Nat := uu n + 1
 def uuClean (n : Nat) : Nat := n + 1
 
 /--
-warning: 'uu2' relies on definitions without a `well_defined` tag, although parts of their definitions are tagged:
+warning: 'uu2' relies on definitions without a `well_defined` tag, although their definitions use terms that have conditions:
   uu
 They count as always well defined, so the check does not cover them. Tag them with `@[well_defined]` or `@[well_defined if …]`.
 
@@ -317,7 +341,7 @@ structure UU where
 instance : Sub UU := ⟨fun a b => ⟨a.v / b.v⟩⟩
 
 /--
-warning: 'uu3' relies on definitions without a `well_defined` tag, although parts of their definitions are tagged:
+warning: 'uu3' relies on definitions without a `well_defined` tag, although their definitions use terms that have conditions:
   instSubUU
   uuOpaque
   uuPart
@@ -337,7 +361,7 @@ def uu4 (n : Nat) : Nat := uu n
 /--
 warning: the pattern
   fun n ↦ uu4 n
-relies on definitions without a `well_defined` tag, although parts of their definitions are tagged:
+relies on definitions without a `well_defined` tag, although their definitions use terms that have conditions:
   uu
 They count as always well defined, so the check does not cover them. Tag them with `@[well_defined]` or `@[well_defined if …]`.
 
@@ -350,7 +374,7 @@ declare_well_defined (n : Nat) : uu4 n if []
 /--
 info: uu2 n is always well defined
 
-Warning: uu2 n relies on definitions without a tag, although parts of their definitions are tagged:
+Warning: uu2 n relies on definitions without a tag, although their definitions use terms that have conditions:
   uu
 -/
 #guard_msgs in

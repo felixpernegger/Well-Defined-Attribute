@@ -961,9 +961,9 @@ def junky (x : Nat) : Nat := 10 / x
 
 -- Nothing is known about `junky`, so nothing is asked: the check passes, and the certificate is
 -- `True`. The linter `linter.wellDefined.usesUntagged` says what the check passed over: the
--- untagged definitions of the project whose own definitions use tagged terms.
+-- untagged definitions of the project whose own definitions use terms that have conditions.
 /--
-warning: 'usesJunky' relies on definitions without a `well_defined` tag, although parts of their definitions are tagged:
+warning: 'usesJunky' relies on definitions without a `well_defined` tag, although their definitions use terms that have conditions:
   junky
 They count as always well defined, so the check does not cover them. Tag them with `@[well_defined]` or `@[well_defined if …]`.
 
@@ -978,20 +978,40 @@ theorem usesJunky : junky 0 = 0 := rfl
 #check usesJunky.well_defined
 
 -- At the definition itself, the linter `linter.wellDefined.untagged` warns: an untagged definition
--- that directly uses tagged terms. (It runs at the end of the file; `lintUntaggedNow` runs it
--- here. It is switched off for the rest of this file.)
+-- that directly uses terms whose tag has conditions, whether or not they hold there. (It runs at
+-- the end of the file; `lintUntaggedNow` runs it here. It is switched off for the rest of this
+-- file.)
 section
 
 set_option linter.wellDefined.untagged true
 
 def flagged (x : Nat) : Nat := 10 / x
+def flaggedOne : Nat := 1 / 1
 
 -- Not flagged: `viaFlagged` uses only the untagged `flagged`. This linter is not transitive, it
 -- relies on `flagged` being fixed where it is declared.
 def viaFlagged (x : Nat) : Nat := flagged x
 
+-- Not flagged: nothing with conditions. `checkedOne` is tagged without conditions, so it is
+-- checked and total, and using it needs no tag. Only definitions that use terms with conditions
+-- need one: where the linter is silent, "untagged, hence total" is justified.
+def plainOne : Nat := 1
+
+@[well_defined]
+def checkedOne : Nat := 1 / 1
+
+def viaChecked : Nat := checkedOne + plainOne
+
 /--
-warning: 'flagged' has no `well_defined` tag, but parts of its definition are tagged. Tag it with `@[well_defined]` or `@[well_defined if …]`.
+warning: 'flagged' has no `well_defined` tag, but its definition uses terms that have conditions:
+  10 / x
+Tag it with `@[well_defined]` or `@[well_defined if …]`.
+
+Note: This linter can be disabled with `set_option linter.wellDefined.untagged false`
+---
+warning: 'flaggedOne' has no `well_defined` tag, but its definition uses terms that have conditions:
+  1 / 1
+Tag it with `@[well_defined]` or `@[well_defined if …]`.
 
 Note: This linter can be disabled with `set_option linter.wellDefined.untagged false`
 -/
@@ -1002,7 +1022,7 @@ end
 
 -- The linter at the use does follow such chains: it names `flagged`, not `viaFlagged`.
 /--
-warning: 'usesVia' relies on definitions without a `well_defined` tag, although parts of their definitions are tagged:
+warning: 'usesVia' relies on definitions without a `well_defined` tag, although their definitions use terms that have conditions:
   flagged
 They count as always well defined, so the check does not cover them. Tag them with `@[well_defined]` or `@[well_defined if …]`.
 
@@ -1015,7 +1035,7 @@ theorem usesVia : viaFlagged 0 = 0 := rfl
 -- The same hole, less visible: an alias, a `where` helper, a `local` tag outside its section. All
 -- are reported in the same way.
 /--
-warning: 'usesAlias' relies on definitions without a `well_defined` tag, although parts of their definitions are tagged:
+warning: 'usesAlias' relies on definitions without a `well_defined` tag, although their definitions use terms that have conditions:
   safeDivAlias
 They count as always well defined, so the check does not cover them. Tag them with `@[well_defined]` or `@[well_defined if …]`.
 
@@ -1026,7 +1046,7 @@ Note: This linter can be disabled with `set_option linter.wellDefined.usesUntagg
 theorem usesAlias : safeDivAlias 1 0 = 0 := rfl
 
 /--
-warning: 'withHelper' relies on definitions without a `well_defined` tag, although parts of their definitions are tagged:
+warning: 'withHelper' relies on definitions without a `well_defined` tag, although their definitions use terms that have conditions:
   withHelper.go
 They count as always well defined, so the check does not cover them. Tag them with `@[well_defined]` or `@[well_defined if …]`.
 
@@ -1038,7 +1058,7 @@ def withHelper (n : Nat) : Nat := go n
 where go (m : Nat) : Nat := 10 / m
 
 /--
-warning: 'usesLocal' relies on definitions without a `well_defined` tag, although parts of their definitions are tagged:
+warning: 'usesLocal' relies on definitions without a `well_defined` tag, although their definitions use terms that have conditions:
   localOnly
 They count as always well defined, so the check does not cover them. Tag them with `@[well_defined]` or `@[well_defined if …]`.
 
@@ -1048,8 +1068,10 @@ Note: This linter can be disabled with `set_option linter.wellDefined.usesUntagg
 @[well_defined]
 theorem usesLocal : localOnly 0 = 0 := rfl
 
--- What neither linter sees: untagged definitions of other libraries (core, Mathlib). There
--- "untagged" is the normal state, and coverage is a matter of reviewing the library.
+-- What neither linter sees: untagged definitions of other libraries (core, Mathlib), which are not
+-- compiled with them. `scripts/mirror.py untagged` reports the same for those: the untagged
+-- definitions that directly use terms with conditions. Neither sees a junk value that is not
+-- written with such a term (`if x = 0 then 0 else …`): that is a matter of reviewing the library.
 
 /-! ### A check is about consistency, not honesty -/
 

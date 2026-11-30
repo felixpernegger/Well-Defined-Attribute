@@ -59,7 +59,9 @@ info: rh'.well_defined : (∀ (x : ℂ), x ≠ 1 → x ≠ 1) ∧ ∀ (x : ℂ),
 /--
 info: RiemannHypothesis is always well defined, as it is untagged.
 
-Warning: Parts of the definition of RiemannHypothesis are tagged.
+Warning: The definition of RiemannHypothesis uses terms that have conditions:
+  riemannZeta s
+  1 / 2
 -/
 #guard_msgs in
 #well_defined_obligations RiemannHypothesis

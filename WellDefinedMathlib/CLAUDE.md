@@ -25,7 +25,15 @@ maintained here now, with `scripts/mirror.py` (Lean side: `WellDefined.Mirror`, 
 
 - `#well_defined_home (xs) : p if [cs]` (in a scratch file importing Mathlib) prints the home.
 - `python3 scripts/mirror.py --help` lists the subcommands (`add`, `sync [--core]`, `check`,
-  `triage`, `build`, `bump`, `scan`, `usage`, `plan`).
+  `triage`, `build`, `bump`, `untagged`, `scan`, `usage`, `plan`).
+- Which declarations need a tag at all: `mirror.py untagged [--core] [-v] [PREFIX…]` lists the
+  definitions without a tag that directly use terms whose tag has conditions (the linter
+  `linter.wellDefined.untagged`, for the mirrored libraries; core ~1 min, report in
+  `.lake/wd_untagged.jsonl`, `--last` prints it again). These need a tag (`if []` with a proof,
+  or conditions). A definition that is not listed only uses terms that are always well defined:
+  it needs no tag and no `-- total`, unless it makes a junk value itself (`if x = 0 then 0 else
+  …`, `default`, a panic: the signals of `triage`). An instance whose operation is a tagged
+  function (`Nat.instDiv`, `x / y` resolves to `Nat.div x y`) is listed although it is covered.
 - In a mirror module the module header (`module`, the public imports; not the `import all`
   lines) and the `--|` lines (checklist: signature + docstring of
   each declaration of `Mathlib.M`) are generated; the rest is hand-written. A tag goes below the

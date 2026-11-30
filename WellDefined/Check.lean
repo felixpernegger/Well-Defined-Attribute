@@ -45,7 +45,7 @@ operator or the well-formedness checks of Dafny/PVS. The local context grows fro
 * A declaration without `@[well_defined]` conditions is treated like `@[well_defined]`: it is
   always well defined, so only its arguments are checked. The linter
   `linter.wellDefined.usesUntagged` warns when a check relies on an untagged definition of the
-  project whose definition uses tagged terms (see `uncoveredUses`).
+  project whose definition uses terms that have conditions (see `uncoveredUses`).
 
 For every declaration, `checkWellDefined` checks
 * its type: the types of its parameters and its result type, from left to right, where each may
@@ -127,7 +127,8 @@ register_option linter.wellDefined.genericInstance : Bool := {
 register_option linter.wellDefined.usesUntagged : Bool := {
   defValue := true
   descr := "warn when a checked declaration relies on a definition of the project that has no \
-    `well_defined` tag although its definition uses tagged terms: the check does not cover it"
+    `well_defined` tag although its definition uses terms that have conditions: the check does \
+    not cover it"
 }
 
 /-- A well-definedness obligation. -/
@@ -172,8 +173,11 @@ structure CollectState where
   of conditions): collecting them again adds no obligations. This keeps shared subterms (e.g.
   from `let`) from being traversed repeatedly. -/
   visited : Std.HashSet (Expr × Option FVarId × Nat) := {}
-  /-- Whether a term with a tag (with or without conditions) was collected. -/
-  usesTagged : Bool := false
+  /-- The collected terms whose tag has conditions, with their display in the context they were
+  found in. A definition without a tag that uses such a term is not known to be well defined (see
+  `conditionalUses`); terms whose tag has no conditions are always well defined, like untagged
+  ones. -/
+  conditional : Array (Expr × MessageData) := #[]
   /-- The collected operations of classes at instances that cannot be unfolded, to which no
   pattern applies although there are patterns for other instances (see `isUnresolvedGeneric`),
   with their display in the context they were found in. -/
@@ -450,7 +454,10 @@ partial def collectGeneric (e : Expr) : CollectM Unit := do
   if r?.all (·.term != e) then
     if let some e' ← unfoldPointwise? e then return ← collect e'
   match r? with
-  | some _ => modify fun s => { s with usesTagged := true }
+  | some r =>
+    unless r.conds.isEmpty || (← get).conditional.any (·.1 == e) do
+      let msg ← addMessageContext m!"{e}"
+      modify fun s => { s with conditional := s.conditional.push (e, msg) }
   | none =>
     if let .const c _ := f then modify fun s => { s with untagged := s.untagged.insert c }
     if !(← get).generic.any (·.1 == e) && (← isUnresolvedGeneric e) then
@@ -757,10 +764,28 @@ def collectedOf (decl : Name) : MetaM CollectState := do
   let ((), s) ← (collectDecl decl).run {} |>.run {}
   return s
 
-/-- Whether the definition of `decl` (the types of its parameters, its result type, its conditions
-and its value, see `collectDecl`) directly uses a term with a tag, with or without conditions. -/
-def usesTagged (decl : Name) : MetaM Bool :=
-  return (← collectedOf decl).usesTagged
+/-- The terms with conditions that the definition of `decl` directly uses (in the types of its
+parameters, its result type, its conditions and its value, see `collectDecl`): the terms whose tag
+has conditions (`a / b`), whether or not they hold there. Terms whose tag has no conditions do not
+count, they are always well defined; neither do the terms inside the definitions that `decl` uses.
+
+An untagged definition counts as always well defined. This is justified if it uses no term with
+conditions (and the untagged definitions it uses are justified in turn), and unchecked otherwise:
+the linter `linter.wellDefined.untagged` warns about the latter (see `WellDefined.Linter`), so
+definitions that only use terms without conditions need no tag. -/
+def conditionalUses (decl : Name) : MetaM (Array (Expr × MessageData)) :=
+  return (← collectedOf decl).conditional
+
+/-- The number of terms listed in a message about the terms with conditions of a definition. -/
+def maxListedUses : Nat := 5
+
+/-- The terms `uses` (see `conditionalUses`) as indented lines of a message, at most
+`maxListedUses` of them. -/
+def usesLines (uses : Array (Expr × MessageData)) : MessageData :=
+  let shown := (uses.extract 0 maxListedUses).toList.map (·.2)
+  let more := if uses.size ≤ maxListedUses then [] else
+    [m!"… ({uses.size - maxListedUses} more)"]
+  indentD (.joinSep (shown ++ more) "\n")
 
 
 /-- Whether a pattern mentions the instance `decl`: its operations then have conditions (declared
@@ -768,6 +793,15 @@ for the notation, e.g. `x / y` at its type), although the instance itself has no
 def instanceHasPattern (env : Environment) (decl : Name) : Bool :=
   isInstanceCore env decl && (wellDefinedPatternExt.getState env).any fun _ es =>
     es.any fun e => (e.pattern.find? (·.isConstOf decl)).isSome
+
+/-- The terms with conditions (see `conditionalUses`) that the definition of `decl` directly uses
+although `decl` has no tag: what the linter `linter.wellDefined.untagged` warns about. Empty if
+`decl` is tagged, or an instance mentioned in a pattern (see `instanceHasPattern`). -/
+def untaggedUses (decl : Name) : MetaM (Array (Expr × MessageData)) := do
+  let env ← getEnv
+  unless (patternsFor env decl).isEmpty do return #[]
+  if instanceHasPattern env decl then return #[]
+  conditionalUses decl
 
 /-- Whether `c` belongs to the project being checked: it is declared in the current file, or in a
 module with the same root name as the current one. Definitions of other libraries (Mathlib, core)
@@ -779,7 +813,8 @@ def inProject (env : Environment) (c : Name) : Bool :=
 
 /-- The definitions that a check relying on the untagged constants `heads` (see
 `CollectState.untagged`) does not cover: the definitions and instances of the project (see
-`inProject`) without a tag whose definitions use tagged terms (see `usesTagged`), among `heads` and
+`inProject`) without a tag whose definitions use terms with conditions (see `conditionalUses`),
+among `heads` and
 the untagged definitions of the project that these use in turn. An untagged definition counts as
 always well defined, so a check passes over it without looking at its definition. -/
 def uncoveredUses (heads : NameSet) : MetaM (Array Name) := withoutExporting do
@@ -799,15 +834,16 @@ def uncoveredUses (heads : NameSet) : MetaM (Array Name) := withoutExporting do
     if ← isProp info.type then continue
     -- A failing check (e.g. nested too deeply) is not reported here.
     let some s ← (some <$> collectedOf c) <|> pure none | continue
-    if s.usesTagged then out := out.push c
+    unless s.conditional.isEmpty do out := out.push c
     todo := s.untagged.toList ++ todo
   return out.qsort Name.lt
 
 /-- The warning of the linter `linter.wellDefined.usesUntagged` for `subject` (ending in a space)
 relying on the untagged definitions `uncovered` (see `uncoveredUses`). -/
 def uncoveredMessage (subject : MessageData) (uncovered : Array Name) : MessageData :=
-  m!"{subject}relies on definitions without a `well_defined` tag, although parts of their \
-    definitions are tagged:{indentD (.joinSep (uncovered.toList.map .ofConstName) "\n")}\nThey \
+  m!"{subject}relies on definitions without a `well_defined` tag, although their definitions \
+    use terms that have conditions:\
+    {indentD (.joinSep (uncovered.toList.map .ofConstName) "\n")}\nThey \
     count as always well defined, so the check does not cover them. Tag them with \
     `@[well_defined]` or `@[well_defined if …]`."
 
@@ -1141,7 +1177,8 @@ def exprLines (es : Array Expr) : MessageData :=
 /-- `#well_defined_obligations foo a₁ … aₖ` shows when `foo a₁ … aₖ y₁ … yₙ` is well defined, in
 terms of the remaining parameters `y₁ … yₙ`. For a definition, these are the conditions of its tag
 (the tag's check proves that they make its definition well defined); a definition without a tag is
-always well defined (with a warning if parts of its definition are tagged, see `usesTagged`). For a
+always well defined (with a warning if its definition uses terms that have conditions, see
+`conditionalUses`). For a
 theorem, they are the obligations of its statement (the types of its parameters and its result
 type, see `collectDecl`). The obligations of the supplied arguments `aᵢ` are included, and
 obligations following directly from the conditions are left out (see `followsFromHyps`). The
@@ -1174,11 +1211,14 @@ def elabWellDefinedObligations : CommandElab := fun stx => liftTermElabM do
   let uncovered := uncovered.filter (· != decl)
   withDisplayedObligations decl us supplied isStatement fun head conds? conds rest => do
     let relies := if uncovered.isEmpty then m!"" else
-      m!"\n\nWarning: {head} relies on definitions without a tag, although parts of their \
-        definitions are tagged:{indentD (.joinSep (uncovered.toList.map .ofConstName) "\n")}"
+      m!"\n\nWarning: {head} relies on definitions without a tag, although their definitions \
+        use terms that have conditions:\
+        {indentD (.joinSep (uncovered.toList.map .ofConstName) "\n")}"
     if conds?.isNone && !isStatement then
-      let warning := if ← usesTagged decl then
-        m!"\n\nWarning: Parts of the definition of {head} are tagged." else m!""
+      let uses ← conditionalUses decl
+      let warning := if uses.isEmpty then m!"" else
+        m!"\n\nWarning: The definition of {head} uses terms that have conditions:\
+          {usesLines uses}"
       logInfo m!"{head} is always well defined, as it is untagged.{warning}{relies}"
     else if conds.isEmpty && rest.isEmpty then
       logInfo m!"{head} is always well defined{relies}"

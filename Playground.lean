@@ -367,11 +367,12 @@ def trusted (a b : ℕ) : ℕ := a / b
 
 -- `linter.wellDefined.untagged`: a definition without tag is always well defined (its uses need
 -- nothing). At the end of the file, the linter warns about each definition that is still untagged
--- but directly uses tagged terms, with or without conditions (here `x - y`). It is not
--- transitive: uses of untagged definitions do not count. (It also warns about `junky`.)
+-- but directly uses terms whose tag has conditions (here `x - y`; a term tagged without
+-- conditions does not count, so only definitions using terms with conditions need a tag). It is
+-- not transitive: uses of untagged definitions do not count. (It also warns about `junky`.)
 -- `linter.wellDefined.usesUntagged` is the other side: a declaration tagged `@[well_defined]`
 -- that relies on such a definition (directly or through other untagged ones) gets a warning that
 -- its check does not cover it.
 def a' (x y : ℕ) := x - y
 
-#well_defined_obligations a'   -- always well defined, with a warning: parts of it are tagged
+#well_defined_obligations a'   -- always well defined, with a warning: it uses `x - y`
