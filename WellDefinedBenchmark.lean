@@ -118,6 +118,17 @@ macro "wd_conds" : tactic => `(tactic| first
        | solve_by_elim (maxDepth := 6)
        | grind))
 
+/-- Closes the conjuncts of an eventual side condition at a point `x ≥ 16` (see `wd_eventually`),
+also under binders of the context (`∀ n ≤ x, 0 < ↑x`). -/
+macro "wd_eventually_leaf" : tactic => `(tactic| (and_intros <;> first
+  | positivity | linarith | (norm_cast; omega) | (apply ne_of_gt; assumption)
+  | (apply ne_of_gt; positivity) | (apply ne_of_gt; apply Real.rpow_pos_of_pos; assumption)
+  | grind
+  | (intros; first
+    | positivity | linarith | (norm_cast; omega) | (apply ne_of_gt; assumption)
+    | (apply ne_of_gt; positivity)
+    | (apply ne_of_gt; apply Real.rpow_pos_of_pos; assumption) | grind)))
+
 /-- Eventual side conditions `∀ᶠ x in l, p x` (the conditions of `Filter.Tendsto` and the other
 filter operations): pointwise when `p` holds everywhere, otherwise for `x ≥ 16` along `atTop` on
 `ℕ` or `ℝ` (also `cofinite` on `ℕ`), where `0 < log x`, `1 < log x`, `0 < log (log x)` and
@@ -137,15 +148,7 @@ macro "wd_eventually" : tactic => `(tactic| (
        have l0 : 0 < Real.log n := by linarith
        have l2 : 0 < Real.log (Real.log n) := Real.log_pos l1
        have s0 : 0 < √(Real.log n) := Real.sqrt_pos.2 l0
-       and_intros <;> first
-         | positivity | linarith | (norm_cast; omega) | (apply ne_of_gt; assumption)
-         | (apply ne_of_gt; positivity) | (apply ne_of_gt; apply Real.rpow_pos_of_pos; assumption)
-         | grind
-         -- Conjuncts under binders of the context (`∀ n ≤ x, 0 < ↑x`).
-         | (intros; first
-           | positivity | linarith | (norm_cast; omega) | (apply ne_of_gt; assumption)
-           | (apply ne_of_gt; positivity)
-           | (apply ne_of_gt; apply Real.rpow_pos_of_pos; assumption) | grind))
+       wd_eventually_leaf)
     | (show ∀ᶠ (_ : ℝ) in Filter.atTop, _
        filter_upwards [Filter.eventually_ge_atTop (16 : ℝ)] with n h16
        have h1 : (1 : ℝ) < n := by linarith
@@ -154,13 +157,7 @@ macro "wd_eventually" : tactic => `(tactic| (
        have l0 : 0 < Real.log n := by linarith
        have l2 : 0 < Real.log (Real.log n) := Real.log_pos l1
        have s0 : 0 < √(Real.log n) := Real.sqrt_pos.2 l0
-       and_intros <;> first
-         | positivity | linarith | (apply ne_of_gt; assumption)
-         | (apply ne_of_gt; positivity) | (apply ne_of_gt; apply Real.rpow_pos_of_pos; assumption)
-         | grind
-         | (intros; first
-           | positivity | linarith | (apply ne_of_gt; assumption) | (apply ne_of_gt; positivity)
-           | (apply ne_of_gt; apply Real.rpow_pos_of_pos; assumption) | grind))))
+       wd_eventually_leaf)))
 
 open Lean Meta Elab Tactic in
 /-- The goals left after opening the `∀ᶠ` goal `g` pointwise (`Filter.Eventually.of_forall`, also
@@ -189,7 +186,9 @@ elab "wd_pointwise" : tactic => do
   for g in ← getGoals do
     let t := (← instantiateMVars (← g.getType)).headBeta
     unless t.isAppOfArity ``Filter.Eventually 3 do out := out ++ [g]; continue
-    for g' in ← (try wdOpenPointwise g catch _ => pure [g]) do
+    -- A failure may come after a partial `apply`: the goal is then left as it was.
+    let saved ← saveState
+    for g' in ← (try wdOpenPointwise g catch _ => do saved.restore; pure [g]) do
       setGoals [g']
       evalTactic (← `(tactic| try grind))
       out := out ++ (← getGoals)
