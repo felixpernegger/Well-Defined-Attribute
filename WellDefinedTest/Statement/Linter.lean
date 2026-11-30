@@ -271,3 +271,106 @@ declare_well_defined (n : Nat) : tbl n if n ≠ 0
 
 #guard_msgs in
 declare_well_defined (n k : Nat) : tbl n k if k < 10
+
+/-! ## Checked declarations relying on untagged definitions
+
+The linter `linter.wellDefined.usesUntagged`: an untagged definition counts as always well defined,
+so a check passes over it. A checked declaration is told which untagged definitions of the project
+it relies on whose definitions use tagged terms. -/
+
+def uu (n : Nat) : Nat := 10 / n
+
+/--
+warning: 'uu1' relies on definitions without a `well_defined` tag, although parts of their definitions are tagged:
+  uu
+They count as always well defined, so the check does not cover them. Tag them with `@[well_defined]` or `@[well_defined if …]`.
+
+Note: This linter can be disabled with `set_option linter.wellDefined.usesUntagged false`
+-/
+#guard_msgs in
+@[well_defined]
+def uu1 (n : Nat) : Nat := uu n
+
+-- Through other untagged definitions; an untagged definition without tagged parts is not listed.
+def uuVia (n : Nat) : Nat := uu n + 1
+def uuClean (n : Nat) : Nat := n + 1
+
+/--
+warning: 'uu2' relies on definitions without a `well_defined` tag, although parts of their definitions are tagged:
+  uu
+They count as always well defined, so the check does not cover them. Tag them with `@[well_defined]` or `@[well_defined if …]`.
+
+Note: This linter can be disabled with `set_option linter.wellDefined.usesUntagged false`
+-/
+#guard_msgs in
+@[well_defined]
+theorem uu2 (n : Nat) : uuVia n ≤ uuClean (uuVia n) := Nat.le_succ _
+
+-- A `where` helper, a `partial def`, an `opaque`, an instance.
+partial def uuPart (n : Nat) : Nat := if n = 0 then 10 / n else uuPart (n - 1)
+opaque uuOpaque (n : Nat) : Nat := 10 / n
+
+structure UU where
+  /-- The value. -/
+  v : Nat
+
+instance : Sub UU := ⟨fun a b => ⟨a.v / b.v⟩⟩
+
+/--
+warning: 'uu3' relies on definitions without a `well_defined` tag, although parts of their definitions are tagged:
+  instSubUU
+  uuOpaque
+  uuPart
+  uu3.go
+They count as always well defined, so the check does not cover them. Tag them with `@[well_defined]` or `@[well_defined if …]`.
+
+Note: This linter can be disabled with `set_option linter.wellDefined.usesUntagged false`
+-/
+#guard_msgs in
+@[well_defined]
+def uu3 (x y : UU) (n : Nat) : Nat := go n + uuPart n + uuOpaque n + (x - y).v
+where go (m : Nat) : Nat := 10 / m
+
+-- The value of a pattern.
+def uu4 (n : Nat) : Nat := uu n
+
+/--
+warning: the pattern
+  fun n ↦ uu4 n
+relies on definitions without a `well_defined` tag, although parts of their definitions are tagged:
+  uu
+They count as always well defined, so the check does not cover them. Tag them with `@[well_defined]` or `@[well_defined if …]`.
+
+Note: This linter can be disabled with `set_option linter.wellDefined.usesUntagged false`
+-/
+#guard_msgs in
+declare_well_defined (n : Nat) : uu4 n if []
+
+-- `#well_defined_obligations` says so too.
+/--
+info: uu2 n is always well defined
+
+Warning: uu2 n relies on definitions without a tag, although parts of their definitions are tagged:
+  uu
+-/
+#guard_msgs in
+#well_defined_obligations uu2
+
+-- Not flagged: the proof of a theorem is not checked; an instance whose operation has conditions;
+-- the linter is switched off.
+#guard_msgs in
+@[well_defined]
+theorem uu5 : True := by have := uu 0; trivial
+
+instance : Mul UU := ⟨fun a b => ⟨a.v / b.v⟩⟩
+
+declare_well_defined (x y : UU) : x * y if y.v ≠ 0
+
+#guard_msgs in
+@[well_defined if y.v ≠ 0]
+def uu6 (x y : UU) : UU := x * y
+
+#guard_msgs in
+set_option linter.wellDefined.usesUntagged false in
+@[well_defined]
+def uu7 (n : Nat) : Nat := uu n

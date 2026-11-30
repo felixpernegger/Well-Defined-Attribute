@@ -290,8 +290,8 @@ def sumDivs (n b : ℕ) : ℕ :=
 -- Untagged definitions are always well defined: at uses, only their arguments are checked ...
 def junky (x : ℕ) : ℕ := 10 / x
 theorem uses_junky (x : ℕ) : junky x ≤ 10 := Nat.div_le_self _ _
-#well_defined_obligations uses_junky   -- always well defined
--- ... so `#well_defined_obligations` (like the linter of section 8) warns that parts of `junky`
+#well_defined_obligations uses_junky   -- always well defined, with a warning about `junky`
+-- ... so `#well_defined_obligations` (like the linters of section 8) warns that parts of `junky`
 -- are tagged: tag it to check its body.
 #well_defined_obligations junky
 
@@ -369,6 +369,9 @@ def trusted (a b : ℕ) : ℕ := a / b
 -- nothing). At the end of the file, the linter warns about each definition that is still untagged
 -- but directly uses tagged terms, with or without conditions (here `x - y`). It is not
 -- transitive: uses of untagged definitions do not count. (It also warns about `junky`.)
+-- `linter.wellDefined.usesUntagged` is the other side: a declaration tagged `@[well_defined]`
+-- that relies on such a definition (directly or through other untagged ones) gets a warning that
+-- its check does not cover it.
 def a' (x y : ℕ) := x - y
 
 #well_defined_obligations a'   -- always well defined, with a warning: parts of it are tagged

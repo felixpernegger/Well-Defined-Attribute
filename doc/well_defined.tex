@@ -59,7 +59,7 @@ value are proven. The proofs are stored as the theorem \co{foo.well_defined}, th
 Two defaults shape everything else.
 \begin{itemize}
 \item \textbf{No tag means total.} A term without a tag is meaningful everywhere; only its
-  arguments are checked.
+  arguments are checked. For untagged definitions of your own project there are two linters (§8).
 \item \textbf{A certificate is relative to the tags.} It says that the declaration uses tagged
   terms inside their stated domains, not that the domains are right. The pattern for \co{/} above
   is checked against \co{Nat.div}, which has no tag, so its certificate is \co{True}. Tags at the
@@ -279,11 +279,12 @@ there is one; the option is \co{linter.wellDefined.} followed by that name.
 Situation & What happens & Linter \\
 \midrule
 A definition without a tag that divides & total: uses need nothing &
-  \co{untagged} \\
+  \co{untagged}, \co{usesUntagged} \\
 The same through an alias, a \co{where} helper, a \co{local} tag outside its scope & total &
-  \co{untagged} \\
+  the same two \\
 An instance without a tag & its operations are total, until a pattern for the notation at that
-  type exists & \co{untagged} \\
+  type exists & the same two \\
+An untagged definition of core or Mathlib & total & none (review) \\
 \co{a / b} for a variable \co{[Div α]} in a tagged definition & checked as stated; says nothing
   about \co{α := ℕ} & \co{genericInstance} \\
 A pattern for a class operation at a variable instance, a structure projection, an axiom &
@@ -301,9 +302,11 @@ Junk in an instance argument or in a proof term & never visited & none \\
 \end{center}
 
 \begin{itemize}
-\item The \co{untagged} linter runs at the end of the file and only looks at direct uses of tagged
-  terms. A definition that only uses an untagged, flagged definition is not flagged itself; the
-  linter relies on the first one being fixed where it is declared.
+\item Untagged definitions have two linters. \co{untagged} warns at the definition, at the end of
+  the file, if it directly uses tagged terms; it is not transitive. \co{usesUntagged} warns at a
+  checked declaration (or pattern) that relies on such a definition, also through other untagged
+  definitions, and names it: the check passed, but did not cover it. It looks at the project:
+  the current file and the modules with the same root name.
 \item Limits that end in an error: the nesting of conditions (8), a condition that needs itself,
   a mutual partner without tag, a value that is not visible. Limits that are silent: unfolding
   instances during lookup and for pointwise operations stops after 8 steps.

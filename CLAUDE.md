@@ -47,7 +47,10 @@ conditions before it), so `(a b : ℕ) (x : Fin (a / b + 1))` is fine with `if b
 conditions are registered for the uses of `f` even if the check fails (an untagged definition counts
 as total; the linter `linter.wellDefined.untagged` warns at the end of the file about untagged
 definitions and instances that directly use tagged terms, with or without conditions; an instance
-is exempt once a pattern mentions it, e.g. `x / y` at its type).
+is exempt once a pattern mentions it, e.g. `x / y` at its type; the linter
+`linter.wellDefined.usesUntagged` warns at a checked declaration or pattern that relies on such an
+untagged definition of the project, directly or through other untagged ones: the current file and
+the modules with the same root name, see `uncoveredUses`; `#well_defined_obligations` says so too).
 `declare_well_defined (xs) : p if [cs] by tac` tags any term pattern `p` (other modules'
 declarations, notation, generic instances, partial applications) and is checked like the attribute:
 binder types, conditions, and the value of `p` (the definition at its head, or the instance
@@ -71,8 +74,8 @@ arguments) is therefore reported once, at the definition.
 Compared with `Archive/` there is no `for body`/`foo.WellDefinedAt`, `well_defined_iff`,
 `prove_well_defined` of imported declarations, `#well_defined_status` or `wd_unfold`; new-only are
 value checking against the tag's own conditions, `DefinedAt (f a b)` on function parameters (an
-opaque proposition: provable only from the conditions), the `uncheckedValue`, `untagged`, `trusted`,
-`genericInstance` and `override` linters, `by` on the attribute (run without error recovery: a failing tactic
+opaque proposition: provable only from the conditions), the `uncheckedValue`, `untagged`, `usesUntagged`,
+`trusted`, `genericInstance` and `override` linters, `by` on the attribute (run without error recovery: a failing tactic
 adds no certificate) and checked `declare_well_defined`.
 
 ## Tags for Mathlib: the mirror `WellDefinedMathlib`

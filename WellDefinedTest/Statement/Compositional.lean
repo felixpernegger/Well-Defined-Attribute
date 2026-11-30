@@ -88,8 +88,12 @@ def helper (x : Nat) : Nat := 10 / x
 
 theorem u1 (x : Nat) : helper x ≤ 10 := Nat.div_le_self _ _
 
+-- (With a warning: the definition of `helper` was not looked at.)
 /--
 info: u1 x is always well defined
+
+Warning: u1 x relies on definitions without a tag, although parts of their definitions are tagged:
+  helper
 -/
 #guard_msgs in
 #well_defined_obligations u1

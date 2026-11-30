@@ -43,7 +43,9 @@ operator or the well-formedness checks of Dafny/PVS. The local context grows fro
   `a = false`.
 * `match`: the discriminants, then each alternative assuming `discrⱼ = patⱼ`.
 * A declaration without `@[well_defined]` conditions is treated like `@[well_defined]`: it is
-  always well defined, so only its arguments are checked.
+  always well defined, so only its arguments are checked. The linter
+  `linter.wellDefined.usesUntagged` warns when a check relies on an untagged definition of the
+  project whose definition uses tagged terms (see `uncoveredUses`).
 
 For every declaration, `checkWellDefined` checks
 * its type: the types of its parameters and its result type, from left to right, where each may
@@ -122,6 +124,12 @@ register_option linter.wellDefined.genericInstance : Bool := {
     instances: the check does not cover the instances of the definition"
 }
 
+register_option linter.wellDefined.usesUntagged : Bool := {
+  defValue := true
+  descr := "warn when a checked declaration relies on a definition of the project that has no \
+    `well_defined` tag although its definition uses tagged terms: the check does not cover it"
+}
+
 /-- A well-definedness obligation. -/
 structure Obligation where
   /-- The goal, living in the local context in which the obligation arises. -/
@@ -172,6 +180,10 @@ structure CollectState where
   generic : Array (Expr × MessageData) := #[]
   /-- Whether the checked pattern has no value to check (see `patternValue?`). -/
   noValue : Bool := false
+  /-- The constants at the head of the collected terms to which no pattern applies (they count as
+  always well defined), and the constants in the instance arguments of these terms (the instances
+  whose operations then count as always well defined). See `uncoveredUses`. -/
+  untagged : NameSet := {}
 
 /-- The monad for collecting obligations. -/
 abbrev CollectM := ReaderT CollectContext <| StateRefT CollectState MetaM
@@ -440,6 +452,7 @@ partial def collectGeneric (e : Expr) : CollectM Unit := do
   match r? with
   | some _ => modify fun s => { s with usesTagged := true }
   | none =>
+    if let .const c _ := f then modify fun s => { s with untagged := s.untagged.insert c }
     if !(← get).generic.any (·.1 == e) && (← isUnresolvedGeneric e) then
       let msg ← addMessageContext m!"{e}"
       modify fun s => { s with generic := s.generic.push (e, msg) }
@@ -448,7 +461,11 @@ partial def collectGeneric (e : Expr) : CollectM Unit := do
   let finfo ← getFunInfoNArgs f args.size
   let mut checked := #[]
   for arg in args, i in [0:args.size] do
-    if finfo.paramInfo[i]?.any (·.isInstImplicit) then continue
+    if finfo.paramInfo[i]?.any (·.isInstImplicit) then
+      -- Without a pattern, the operations of the instances count as always well defined.
+      if r?.isNone then
+        modify fun s => { s with untagged := arg.getUsedConstants.foldl (·.insert ·) s.untagged }
+      continue
     if ← isProof arg then continue
     -- The arguments that the conditions delegate with `DefinedAt` need not be well defined
     -- everywhere (unless they are also passed for a variable that is not delegated).
@@ -746,6 +763,62 @@ def usesTagged (decl : Name) : MetaM Bool :=
   return (← collectedOf decl).usesTagged
 
 
+/-- Whether a pattern mentions the instance `decl`: its operations then have conditions (declared
+for the notation, e.g. `x / y` at its type), although the instance itself has no tag. -/
+def instanceHasPattern (env : Environment) (decl : Name) : Bool :=
+  isInstanceCore env decl && (wellDefinedPatternExt.getState env).any fun _ es =>
+    es.any fun e => (e.pattern.find? (·.isConstOf decl)).isSome
+
+/-- Whether `c` belongs to the project being checked: it is declared in the current file, or in a
+module with the same root name as the current one. Definitions of other libraries (Mathlib, core)
+are tagged by patterns, and reviewed separately. -/
+def inProject (env : Environment) (c : Name) : Bool :=
+  match env.getModuleIdxFor? c with
+  | none => true
+  | some i => env.header.moduleNames[i]!.getRoot == env.mainModule.getRoot
+
+/-- The definitions that a check relying on the untagged constants `heads` (see
+`CollectState.untagged`) does not cover: the definitions and instances of the project (see
+`inProject`) without a tag whose definitions use tagged terms (see `usesTagged`), among `heads` and
+the untagged definitions of the project that these use in turn. An untagged definition counts as
+always well defined, so a check passes over it without looking at its definition. -/
+def uncoveredUses (heads : NameSet) : MetaM (Array Name) := withoutExporting do
+  let env ← getEnv
+  let mut todo := heads.toList
+  let mut seen : NameSet := {}
+  let mut out := #[]
+  repeat
+    let c :: rest := todo | break
+    todo := rest
+    if seen.contains c then continue
+    seen := seen.insert c
+    unless inProject env c && (patternsFor env c).isEmpty do continue
+    let some info := env.find? c | continue
+    unless info matches .defnInfo _ | .opaqueInfo _ do continue
+    if isMatcherCore env c || instanceHasPattern env c then continue
+    if ← isProp info.type then continue
+    -- A failing check (e.g. nested too deeply) is not reported here.
+    let some s ← (some <$> collectedOf c) <|> pure none | continue
+    if s.usesTagged then out := out.push c
+    todo := s.untagged.toList ++ todo
+  return out.qsort Name.lt
+
+/-- The warning of the linter `linter.wellDefined.usesUntagged` for `subject` (ending in a space)
+relying on the untagged definitions `uncovered` (see `uncoveredUses`). -/
+def uncoveredMessage (subject : MessageData) (uncovered : Array Name) : MessageData :=
+  m!"{subject}relies on definitions without a `well_defined` tag, although parts of their \
+    definitions are tagged:{indentD (.joinSep (uncovered.toList.map .ofConstName) "\n")}\nThey \
+    count as always well defined, so the check does not cover them. Tag them with \
+    `@[well_defined]` or `@[well_defined if …]`."
+
+/-- Run the linter `linter.wellDefined.usesUntagged` for `subject`, checked with the result `s`. -/
+def lintUsesUntagged (subject : MessageData) (s : CollectState) : MetaM Unit := do
+  unless Linter.getLinterValue linter.wellDefined.usesUntagged (← Linter.getLinterOptions) do
+    return
+  let uncovered ← uncoveredUses s.untagged
+  unless uncovered.isEmpty do
+    Linter.logLint linter.wellDefined.usesUntagged (← getRef) (uncoveredMessage subject uncovered)
+
 /-- `well_defined% e` is the proposition that `e` is well defined: the conjunction of the
 well-definedness obligations of `e` (`True` if there are none). For example,
 `well_defined% riemannZeta s` is `s ≠ 1`. -/
@@ -852,6 +925,7 @@ def checkWellDefined (decl : Name) (tac? : Option (TSyntax ``Lean.Parser.Tactic.
   proveObligations s.obligations tac? m!"'{.ofConstName decl}' " hint
     (certificateName decl) info.levelParams
     s!"`{decl}` is well defined assuming its conditions (generated by `@[well_defined]`)."
+  lintUsesUntagged m!"'{.ofConstName decl}' " s
   -- The check of a definition says nothing about its instances at which the operations of
   -- variable instances have conditions (`a / b` for `[Div α]`, used at `ℕ`).
   unless s.generic.isEmpty || info matches .thmInfo _ do
@@ -932,6 +1006,7 @@ def checkPattern (entry : PatternEntry) (tac? : Option (TSyntax ``Lean.Parser.Ta
     (← patternCertificateName entry.head) entry.levelParams
     s!"The pattern of `{entry.head}` is well defined assuming its conditions (generated by \
       `declare_well_defined`)."
+  lintUsesUntagged m!"the pattern{indentExpr entry.pattern}\n" s
   if s.noValue then
     Linter.logLintIf linter.wellDefined.trusted (← getRef) m!"the pattern\
       {indentExpr entry.pattern}\nhas no value to check (its head is an operation of a class at an \
@@ -1094,14 +1169,20 @@ def elabWellDefinedObligations : CommandElab := fun stx => liftTermElabM do
       throwError "could not fully elaborate the arguments of{indentExpr e}"
     pure (us, supplied)
   let isStatement ← isProp info.type
+  -- The untagged definitions that the definition of `decl` relies on (see `uncoveredUses`).
+  let uncovered ← (do uncoveredUses (← withoutExporting <| collectedOf decl).untagged) <|> pure #[]
+  let uncovered := uncovered.filter (· != decl)
   withDisplayedObligations decl us supplied isStatement fun head conds? conds rest => do
+    let relies := if uncovered.isEmpty then m!"" else
+      m!"\n\nWarning: {head} relies on definitions without a tag, although parts of their \
+        definitions are tagged:{indentD (.joinSep (uncovered.toList.map .ofConstName) "\n")}"
     if conds?.isNone && !isStatement then
       let warning := if ← usesTagged decl then
         m!"\n\nWarning: Parts of the definition of {head} are tagged." else m!""
-      logInfo m!"{head} is always well defined, as it is untagged.{warning}"
+      logInfo m!"{head} is always well defined, as it is untagged.{warning}{relies}"
     else if conds.isEmpty && rest.isEmpty then
-      logInfo m!"{head} is always well defined"
+      logInfo m!"{head} is always well defined{relies}"
     else
-      logInfo m!"{head} is well defined if{exprLines (conds ++ rest)}"
+      logInfo m!"{head} is well defined if{exprLines (conds ++ rest)}{relies}"
 
 end WellDefined

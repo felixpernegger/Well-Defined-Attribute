@@ -10,7 +10,9 @@ its uses need not establish anything. The linter `linter.wellDefined.untagged` w
 untagged definition that directly uses a term with a tag, with or without conditions (in its value
 or the types of its parameters and result): it should be tagged itself, so that it is checked. This
 is not transitive: uses of untagged definitions do not count, the linter warns about those where
-they are declared.
+they are declared. (The linter `linter.wellDefined.usesUntagged` of `WellDefined.Check` is the
+other side: it warns at a checked declaration that relies on such a definition, also through other
+untagged definitions.)
 
 An instance is a definition of the operations of its class, which are used through the class
 (`x / y` for `instance : Div Foo`): their conditions are declared with
@@ -45,8 +47,7 @@ def lintUntagged (decl : Name) (ref : Syntax) : CommandElabM Unit := do
   let isInst := isInstanceCore env decl
   -- An instance mentioned in a pattern: its operations have conditions (see the module
   -- documentation).
-  if isInst && (wellDefinedPatternExt.getState env).any (fun _ es =>
-      es.any fun e => (e.pattern.find? (·.isConstOf decl)).isSome) then return
+  if instanceHasPattern env decl then return
   -- A failing check (e.g. nested too deeply) is not reported by the linter.
   let uses ← try liftTermElabM (usesTagged decl) catch _ => pure false
   if uses then
