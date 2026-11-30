@@ -30,8 +30,10 @@ open WellDefined
 A pattern says where a function of another module (Mathlib, core) is well defined, i.e. where it
 does not return a junk value. It is checked like the attribute of section 3: the conditions must
 be well defined and make the value well defined (the definition at the head of the pattern, or the
-instance projection at its head unfolded); `… by tac` proves what the discharger does not.
-`declare_well_defined trusted …` skips the check, with a linter warning. -/
+instance projections at its head unfolded down to the body of the instance); `… by tac` proves what
+the discharger does not. `declare_well_defined trusted …` skips the check, with a linter warning;
+a pattern without a value to check (an operation of a class, for all its instances) has to be
+`trusted`. -/
 
 declare_well_defined (a b : ℕ) : a / b if [b ≠ 0]
 
@@ -39,7 +41,9 @@ declare_well_defined (a b : ℕ) : a / b if [b ≠ 0]
 declare_well_defined (a b : ℕ) : a - b if b ≤ a
 
 -- Patterns may be generic: one declaration covers every division ring (`ℚ`, `ℝ`, `ℂ`, fields …).
-declare_well_defined {α : Type*} [DivisionRing α] (a b : α) : a / b if b ≠ 0
+-- There is no value to check it against (the instance is a variable), so it is `trusted`.
+set_option linter.wellDefined.trusted false in
+declare_well_defined trusted {α : Type*} [DivisionRing α] (a b : α) : a / b if b ≠ 0
 
 -- Any function application can be a pattern.
 declare_well_defined (x : ℝ) : Real.log x if 0 < x
@@ -52,7 +56,9 @@ declare_well_defined (x y : ℕ) : Nat.mod x y if y ≠ 0
 -- `local` (and `scoped`) patterns. Here also: the most specific pattern wins (the type `ℕ` is
 -- more specific than the type variable `α`).
 section
-local declare_well_defined {α : Type} [HPow α ℕ α] [OfNat α 0] (a : α) (n : ℕ) : a ^ n if a ≠ 0
+set_option linter.wellDefined.trusted false in
+local declare_well_defined trusted {α : Type} [HPow α ℕ α] [OfNat α 0] (a : α) (n : ℕ) :
+  a ^ n if a ≠ 0
 local declare_well_defined (a n : ℕ) : a ^ n if 0 < a
 
 variable (n k : ℕ) (m : ℤ)
@@ -242,12 +248,11 @@ def sorryDiv (a b : ℕ) : ℕ := a / b
 
 #print axioms sorryDiv.well_defined
 
--- The discharger can be extended with `macro_rules` (alternatives are tried in turn).
+-- The discharger is plain `grind`; what it misses is proven explicitly.
 theorem pos_div (a b : ℕ) (h : Pos b) : a / b ≤ a := Nat.div_le_self _ _
 
 -- `attribute [well_defined] pos_div` fails here: `grind` does not unfold `Pos`.
-macro_rules | `(tactic| wd_discharger) => `(tactic| (unfold Pos at *; omega))
-attribute [well_defined] pos_div
+attribute [well_defined by exact Pos.ne_zero ‹_›] pos_div
 
 /-! ## 6. What the checker understands -/
 
