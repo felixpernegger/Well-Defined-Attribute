@@ -35,7 +35,7 @@
 {\large What it checks, and how the edge cases are handled}
 
 \smallskip
-{\small State of 2026-11-30 (after commit \texttt{9f1782c1}). Every statement below is a tested
+{\small State of 2026-11-30. Every statement below is a tested
 example in \texttt{PlaygroundEdgeCases.lean}, which has the same section numbers and needs no
 Mathlib.}
 
@@ -176,7 +176,8 @@ term too) and assumed from there on.
 \item If several patterns match, the most specific one wins and the others are ignored.
   Specificity counts the positions of the pattern that are not variables: \co{ℕ} beats \co{α}, a
   literal beats a variable. Instance arguments do not count, so a pattern for a stronger class
-  does not beat one for a weaker class.
+  does not beat one for a weaker class. The linter \co{override} warns whenever a pattern takes
+  conditions away from terms that needed them (§8).
 \item Equally specific patterns are combined: all their conditions apply (with a warning if it
   is literally the same pattern).
 \item A pattern with fewer arguments than the term (\co{table n} for \co{table n k}) applies in
@@ -291,8 +292,9 @@ A pattern for a class operation at a variable instance, a structure projection, 
   value not checked & \co{trusted}, \co{uncheckedValue} \\
 A claim about an untagged function (\co{myDiv a b if []} over \co{Nat.div}) & passes: nothing
   contradicts it & none (review) \\
-A more specific pattern with weaker conditions & replaces the general one; the two are never
-  compared. Caught only if its value is visible and uses tagged terms & none (review) \\
+A more specific pattern with weaker conditions: \co{A 1 if []} for a tagged \co{A x}, a concrete
+  type for a class, notation over a tagged function & replaces the general one. The check
+  catches it only if its value is visible and uses tagged terms & \co{override} \\
 Junk in an instance argument or in a proof term & never visited & none \\
 \bottomrule
 \end{tabular}
@@ -305,10 +307,14 @@ Junk in an instance argument or in a proof term & never visited & none \\
 \item Limits that end in an error: the nesting of conditions (8), a condition that needs itself,
   a mutual partner without tag, a value that is not visible. Limits that are silent: unfolding
   instances during lookup and for pointwise operations stops after 8 steps.
+\item The \co{override} linter compares a new pattern with what is declared at that point, in
+  either order (the exception first, or the general tag first). Conditions that the new pattern
+  states again do not count. It does not see patterns of two modules that do not import each
+  other, nor patterns that merely overlap.
 \item Open design questions: specificity by counting instead of by subsumption (so a tag cannot
-  be overridden per class); whether a weaker, more specific tag should need an explicit
-  \co{override}; \co{local} conditions on a definition; the same pattern declared with different
-  conditions in two modules that do not import each other is combined without a warning.
+  be overridden per class); \co{local} conditions on a definition; the same pattern declared with
+  different conditions in two modules that do not import each other is combined without a
+  warning.
 \end{itemize}
 
 \end{document}

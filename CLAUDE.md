@@ -54,7 +54,10 @@ binder types, conditions, and the value of `p` (the definition at its head, or t
 projections at its head unfolded down to the body of the instance); `declare_well_defined trusted …`
 skips the check (linter `linter.wellDefined.trusted`, which also reports a checked pattern that has
 no value to check: an operation of a class at a variable instance, a structure projection, an
-axiom). A condition that only delegates (`∀ᶠ x in l, DefinedAt (f x)`) must hold where everything is
+axiom). A pattern that takes conditions away from terms that needed them (a specialization
+`f 1` of a tagged `f x`, a concrete type for a pattern of a class, a tag of notation whose instance
+is a tagged function, or a general tag declared after its exception) is reported by the linter
+`linter.wellDefined.override`, checked or not; conditions it states again do not count. A condition that only delegates (`∀ᶠ x in l, DefinedAt (f x)`) must hold where everything is
 defined: its check has the obligation `∀ᶠ x in l, True` (not for `∀`/`→`/`∧`, where it is trivial).
 A check holds for the definition as stated: an operation of a class at a variable instance without
 a pattern (`a / b` for `[Div α]`) is not covered at its instances (linter
@@ -68,8 +71,8 @@ arguments) is therefore reported once, at the definition.
 Compared with `Archive/` there is no `for body`/`foo.WellDefinedAt`, `well_defined_iff`,
 `prove_well_defined` of imported declarations, `#well_defined_status` or `wd_unfold`; new-only are
 value checking against the tag's own conditions, `DefinedAt (f a b)` on function parameters (an
-opaque proposition: provable only from the conditions), the `uncheckedValue`, `untagged`, `trusted`
-and `genericInstance` linters, `by` on the attribute (run without error recovery: a failing tactic
+opaque proposition: provable only from the conditions), the `uncheckedValue`, `untagged`, `trusted`,
+`genericInstance` and `override` linters, `by` on the attribute (run without error recovery: a failing tactic
 adds no certificate) and checked `declare_well_defined`.
 
 ## Tags for Mathlib: the mirror `WellDefinedMathlib`
@@ -155,7 +158,12 @@ one instead of replacing it; only a concrete type wins. Discussed options:
   `declare_well_defined (s : Set ℕ) : sSup s if []` in a statement file certifies junk `sSup`.
   Proposed: a tag that drops conditions of a pattern it shadows must be marked (`override` with a
   reason, linted like `trusted`), checked at declaration and at resolution, and tags of foreign
-  declarations are only allowed in the mirror;
+  declarations are only allowed in the mirror. Since 2026-11-30 the linter
+  `linter.wellDefined.override` reports such a tag where it is declared (`lintOverride` in
+  `Attribute.lean`); there is no `override` marker, and patterns of modules that do not import
+  each other are not compared. The mirror's deliberate exceptions (the `sSup` family and
+  `limsup`/`liminf` at `ℕ∞`, `ℝ≥0∞`, `EReal`, …) will warn at the next build; not measured, the
+  mirror was not rebuilt;
 - no priorities (as for instances): a tag's rank decides what is certified, and a bare number
   would override without naming what it drops.
 

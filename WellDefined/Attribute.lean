@@ -37,7 +37,9 @@ about this.
 
 Declarations of other modules, notation and instances are given conditions with
 `declare_well_defined`, where the variables are spelled out; it is checked in the same way
-(`declare_well_defined trusted` is not). A declaration without any tag is treated as always well
+(`declare_well_defined trusted` is not). A more specific pattern replaces the conditions of a more
+general one where it matches; the linter `linter.wellDefined.override` warns when a tag takes
+conditions away in this way (see `lintOverride`). A declaration without any tag is treated as always well
 defined (the linter `linter.wellDefined.untagged` warns about untagged definitions and instances
 that use tagged terms, see `WellDefined.Linter`).
 
@@ -60,6 +62,71 @@ register_option linter.wellDefined.uncheckedValue : Bool := {
     `well_defined.checkValues false`, i.e. without checking that its conditions make its value \
     well defined"
 }
+
+register_option linter.wellDefined.override : Bool := {
+  defValue := true
+  descr := "warn when a tag overrides well-definedness conditions that are already declared: \
+    a more specific pattern (e.g. a specialization `f 1` of a tagged `f x`, or a tag of notation \
+    whose instance is a tagged function) replaces the conditions of the more general one"
+}
+
+/-- The conditions that a term matching the pattern of `entry` has to establish with the patterns
+declared so far (see `resolveWellDefined?`), each as a closed term `fun xs => c` over the variables
+of the pattern, and the patterns they come from. -/
+def conditionsAtPattern (entry : PatternEntry) : MetaM (Array Expr × Array Expr) :=
+  lambdaTelescope entry.pattern fun xs p => do
+    let some r ← resolveWellDefined? p | return (#[], #[])
+    return (← r.conds.mapM fun c => do mkLambdaFVars xs (← instantiateMVars c), r.patterns)
+
+/-- The linter `linter.wellDefined.override`, run after the pattern `entry` was registered: warn
+(at `ref`) if conditions that are declared do not apply because of a more specific pattern.
+
+* `entry` overrides: the conditions `before` that the terms matching `entry` needed until now (see
+  `conditionsAtPattern`, by the patterns `sources`) are not all needed any more. This covers a
+  specialization (`f 1` for a tagged `f x`), a concrete type for a pattern of a class, and a tag of
+  notation whose instance unfolds to a tagged function.
+* `entry` is overridden: a more specific pattern with the same head and the same number of
+  arguments, declared before, matches a term that `entry` matches, and the conditions of `entry`
+  are not needed there.
+
+Conditions that the overriding pattern states again (up to reducible unfolding and instances) are
+not reported. Patterns that only overlap (neither matches all terms of the other) are not
+compared. -/
+def lintOverride (entry : PatternEntry) (before sources : Array Expr) (ref : Syntax) :
+    MetaM Unit := do
+  unless Linter.getLinterValue linter.wellDefined.override (← Linter.getLinterOptions) do return
+  let lines (cs : Array Expr) : MetaM MessageData :=
+    return indentD (.joinSep (← cs.toList.mapM fun c => addMessageContext m!"{c}") "\n")
+  -- Whether the condition `c` is among `cs`, up to reducible unfolding and instances (the same
+  -- condition comes with another instance when it is stated for a class and for a type).
+  let stated (cs : Array Expr) (c : Expr) : MetaM Bool :=
+    cs.anyM fun c' => pure (c == c') <||> withReducibleAndInstances (isDefEq c c')
+  let pats (ps : Array Expr) : MessageData :=
+    (if ps.size == 1 then m!"the pattern" else m!"the patterns") ++
+      indentD (.joinSep (ps.toList.map toMessageData) "\n")
+  -- `entry` overrides the conditions needed before.
+  let (after, _) ← conditionsAtPattern entry
+  let dropped ← before.filterM fun c => not <$> stated after c
+  unless dropped.isEmpty do
+    let conds ← lambdaTelescope entry.pattern fun xs _ => lines (dropped.map (·.beta xs))
+    Linter.logLint linter.wellDefined.override ref m!"the pattern{indentExpr entry.pattern}\n\
+      overrides well-definedness conditions that are already declared: the terms it matches no \
+      longer need{conds}\nwhich they needed by {pats sources}"
+  -- `entry` is overridden by a more specific pattern declared before.
+  let arity := entry.pattern.getLambdaBody.getAppNumArgs
+  for other in patternsFor (← getEnv) entry.head do
+    if other == entry || other.specificity ≤ entry.specificity ||
+        other.pattern.getLambdaBody.getAppNumArgs != arity then continue
+    let dropped? ← lambdaTelescope other.pattern fun _ p => do
+      let some m ← entry.match? p | return none
+      let actual := ((← resolveWellDefined? p).map (·.conds)).getD #[]
+      let dropped ← m.conds.filterM fun c => not <$> stated actual c
+      if dropped.isEmpty then return none else return some (← lines dropped)
+    if let some conds := dropped? then
+      Linter.logLint linter.wellDefined.override ref m!"the conditions of the pattern\
+        {indentExpr entry.pattern}\nare overridden \
+        by a more specific pattern that is already declared: the terms matching\
+        {indentExpr other.pattern}\ndo not need{conds}"
 
 /-- `if [c₁, …, cₙ]`: the well-definedness conditions. -/
 syntax wellDefinedIf := " if " wellDefinedConds
@@ -167,7 +234,9 @@ def addWellDefined (decl : Name) (names : Array Syntax) (conds? : Option (Array 
         withArgNames decl xs names do
           let us := info.levelParams.map mkLevelParam
           mkPatternEntry xs (mkAppN (.const decl us) xs) (← elabConditions (conds?.getD #[])) ref
+      let (before, sources) ← conditionsAtPattern entry
       addPattern entry kind
+      lintOverride entry before sources ref
     let checkValues := well_defined.checkValues.get (← getOptions)
     if checkValues then withoutExporting <| checkMutualPartners info
     checkWellDefined decl tac?
@@ -180,7 +249,8 @@ def addWellDefined (decl : Name) (names : Array Syntax) (conds? : Option (Array 
 variables `x …` occur) is only well defined when the `cᵢ` hold; a single condition can be given
 without brackets, `declare_well_defined (n : ℕ) : Nat.minFac n if n ≠ 1`. It may be prefixed
 with `local` or `scoped`. If several patterns match a term, the most specific ones are used, and
-the conditions of equally specific patterns are combined. Section variables (`variable`) can be
+the conditions of equally specific patterns are combined; the linter `linter.wellDefined.override`
+warns when the pattern thereby takes conditions away from the terms it matches. Section variables (`variable`) can be
 used in the pattern instead of binders.
 
 Like `@[well_defined if …]`, it checks that the pattern is well defined assuming its conditions:
@@ -211,8 +281,10 @@ def elabDeclareWellDefined : CommandElab := fun stx => do
     if let some tac := tac? then
       throwErrorAt tac "a `trusted` pattern is not checked, the tactic is not used"
   let entry ← elabPatternEntry bs pat conds
+  let (before, sources) ← liftTermElabM <| conditionsAtPattern entry
   -- Registered before checking, so that recursive calls are checked against it.
   addPattern entry kind
+  liftTermElabM <| lintOverride entry before sources stx
   if trusted then
     Linter.logLintIf linter.wellDefined.trusted stx m!"the conditions of the pattern\
       {indentExpr entry.pattern}\nare trusted: they are not checked to make it well defined"

@@ -54,7 +54,8 @@ declare_well_defined (x : ℝ) : Real.sqrt x if 0 ≤ x
 declare_well_defined (x y : ℕ) : Nat.mod x y if y ≠ 0
 
 -- `local` (and `scoped`) patterns. Here also: the most specific pattern wins (the type `ℕ` is
--- more specific than the type variable `α`).
+-- more specific than the type variable `α`). The linter `linter.wellDefined.override` warns at the
+-- second pattern, since terms `a ^ n` in `ℕ` no longer need `a ≠ 0`.
 section
 set_option linter.wellDefined.trusted false in
 local declare_well_defined trusted {α : Type} [HPow α ℕ α] [OfNat α 0] (a : α) (n : ℕ) :

@@ -423,7 +423,19 @@ by the pattern
 #guard_msgs in
 #well_defined_at Dv.dv (3 : Int) 0
 
--- At a concrete type there is a value (the body of the instance), so this one is checked.
+-- At a concrete type there is a value (the body of the instance), so this one is checked. It
+-- passes; the linter `linter.wellDefined.override` reports that conditions are being replaced.
+/--
+warning: the pattern
+  fun a b ↦ Dv.dv a b
+overrides well-definedness conditions that are already declared: the terms it matches no longer need
+  b ≠ 0
+which they needed by the pattern
+  fun {α} [Dv α] [OfNat α 0] a b ↦ Dv.dv a b
+
+Note: This linter can be disabled with `set_option linter.wellDefined.override false`
+-/
+#guard_msgs in
 declare_well_defined (a b : Int) : Dv.dv a b if []
 
 /--
@@ -435,8 +447,17 @@ by the pattern
 #guard_msgs in
 #well_defined_at Dv.dv (3 : Int) 0
 
--- The same relaxation for `Nat` is caught, because the body of that instance divides.
+-- The same relaxation for `Nat` is also caught by the check: the body of that instance divides.
 /--
+warning: the pattern
+  fun a b ↦ Dv.dv a b
+overrides well-definedness conditions that are already declared: the terms it matches no longer need
+  b ≠ 0
+which they needed by the pattern
+  fun {α} [Dv α] [OfNat α 0] a b ↦ Dv.dv a b
+
+Note: This linter can be disabled with `set_option linter.wellDefined.override false`
+---
 error: could not prove that the pattern
   fun a b ↦ Dv.dv a b
 is well defined assuming its conditions, unsolved obligations:
@@ -447,10 +468,14 @@ a b : Nat
 #guard_msgs in
 local declare_well_defined (a b : Nat) : Dv.dv a b if []
 
--- "More specific" also means a literal instead of a variable.
+-- "More specific" also means a literal instead of a variable. This is how to say once and for all
+-- that one particular application is fine: the pattern is checked against `tbl 2 k = k / 2`. The
+-- override linter is switched off because the override is the point.
 def tbl (n k : Nat) : Nat := k / n
 
 declare_well_defined (n k : Nat) : tbl n k if n ≠ 0
+
+set_option linter.wellDefined.override false in
 declare_well_defined (k : Nat) : tbl 2 k if []
 
 /--
@@ -983,11 +1008,24 @@ def myDiv (a b : Nat) : Nat := Nat.div a b
 
 declare_well_defined (a b : Nat) : myDiv a b if []
 
--- A more specific pattern *replaces* the general one; the two are never compared. Dropping a
--- condition is caught only if the value of the specific pattern is visible and uses tagged terms
--- (the `Dv Nat` example in part 4). Here there is nothing to check against, so the general
--- condition `b ≠ 0` is gone at `b := 0` of all places. (A checked pattern gets through in the same
--- way if its value ends in untagged functions, like `myDiv`.)
+-- A more specific pattern *replaces* the general one. The check catches a dropped condition only
+-- if the value of the specific pattern is visible and uses tagged terms (the `Dv Nat` example in
+-- part 4). Here there is nothing to check against, so the general condition `b ≠ 0` is gone at
+-- `b := 0` of all places. The linter `linter.wellDefined.override` is the safety net: it reports
+-- every pattern that takes conditions away from terms that needed them, whether it is checked or
+-- not. It also sees a tag of notation hiding the tag of the function behind the instance, and a
+-- general tag declared after its exception.
+/--
+warning: the pattern
+  fun {α} [Dv α] [OfNat α 0] a ↦ Dv.dv a 0
+overrides well-definedness conditions that are already declared: the terms it matches no longer need
+  0 ≠ 0
+which they needed by the pattern
+  fun {α} [Dv α] [OfNat α 0] a b ↦ Dv.dv a b
+
+Note: This linter can be disabled with `set_option linter.wellDefined.override false`
+-/
+#guard_msgs in
 set_option linter.wellDefined.trusted false in
 declare_well_defined trusted {α : Type} [Dv α] [OfNat α 0] (a : α) : Dv.dv a 0 if []
 

@@ -340,6 +340,19 @@ info: o1 is well defined if
 /-! ## Patterns: the most specific one wins -/
 
 declare_well_defined {α : Type} [HPow α Nat α] [OfNat α 0] (a : α) (n : Nat) : a ^ n if [a ≠ 0]
+
+-- The linter `linter.wellDefined.override` reports what the more specific pattern replaces.
+/--
+warning: the pattern
+  fun a n ↦ a ^ n
+overrides well-definedness conditions that are already declared: the terms it matches no longer need
+  a ≠ 0
+which they needed by the pattern
+  fun {α} [HPow α Nat α] [OfNat α 0] a n ↦ a ^ n
+
+Note: This linter can be disabled with `set_option linter.wellDefined.override false`
+-/
+#guard_msgs in
 declare_well_defined (a n : Nat) : a ^ n if [0 < a]
 
 variable (a b k : Nat) (m n : Int)

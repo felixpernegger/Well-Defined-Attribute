@@ -141,3 +141,133 @@ local declare_well_defined (n : Nat) : ax1 n if [n ≠ 0]
 -- Not flagged: the attribute on a declaration without a value states its conditions.
 #guard_msgs in
 @[well_defined if n ≠ 0] axiom ax2 (n : Nat) : Nat
+
+/-! ## Overriding conditions that are already declared
+
+The linter `linter.wellDefined.override`: a more specific pattern replaces the conditions of the
+more general one where it matches. -/
+
+set_option linter.wellDefined.trusted false
+
+def Hard (x : Nat) : Prop := x < 5
+
+@[well_defined if Hard x by all_goals (unfold Hard at h_wd; omega)]
+def ov (x : Nat) : Nat := 10 / (5 - x)
+
+-- A specialization.
+/--
+warning: the pattern
+  ov 1
+overrides well-definedness conditions that are already declared: the terms it matches no longer need
+  Hard 1
+which they needed by the pattern
+  fun x ↦ ov x
+
+Note: This linter can be disabled with `set_option linter.wellDefined.override false`
+-/
+#guard_msgs in
+declare_well_defined : ov 1 if []
+
+-- Not flagged: the condition is stated again; the linter is switched off.
+#guard_msgs in
+declare_well_defined : ov 2 if Hard 2
+
+#guard_msgs in
+set_option linter.wellDefined.override false in
+declare_well_defined : ov 3 if []
+
+/-- A class with a division. -/
+class Dv (α : Type) where
+  /-- The division. -/
+  dv : α → α → α
+
+instance : Dv Nat := ⟨fun a b => a / b⟩
+instance : Dv Int := ⟨fun a _ => a⟩
+
+declare_well_defined trusted {α : Type} [Dv α] [OfNat α 0] (a b : α) : Dv.dv a b if b ≠ 0
+
+-- A concrete type for a pattern of a class.
+/--
+warning: the pattern
+  fun a b ↦ Dv.dv a b
+overrides well-definedness conditions that are already declared: the terms it matches no longer need
+  b ≠ 0
+which they needed by the pattern
+  fun {α} [Dv α] [OfNat α 0] a b ↦ Dv.dv a b
+
+Note: This linter can be disabled with `set_option linter.wellDefined.override false`
+-/
+#guard_msgs in
+declare_well_defined (a b : Int) : Dv.dv a b if []
+
+-- Not flagged: more conditions (the same condition, with the instance of the type).
+#guard_msgs in
+declare_well_defined trusted (a b : Nat) : Dv.dv a b if [b ≠ 0, a ≠ 0]
+
+-- A tag of notation whose instance is a tagged function.
+structure W where
+  /-- The value. -/
+  v : Nat
+
+@[well_defined if b.v ≠ 0]
+def W.quot (a b : W) : W := ⟨a.v / b.v⟩
+
+instance : Mod W := ⟨W.quot⟩
+
+/--
+warning: the pattern
+  fun a b ↦ a % b
+overrides well-definedness conditions that are already declared: the terms it matches no longer need
+  b.v ≠ 0
+which they needed by the pattern
+  fun a b ↦ a.quot b
+
+Note: This linter can be disabled with `set_option linter.wellDefined.override false`
+-/
+#guard_msgs in
+declare_well_defined trusted (a b : W) : a % b if []
+
+-- The other order: the general pattern comes after the specialization.
+def late (x y : Nat) : Nat := x / y
+
+declare_well_defined (x : Nat) : late x 2 if []
+
+/--
+warning: the conditions of the pattern
+  fun x y ↦ late x y
+are overridden by a more specific pattern that is already declared: the terms matching
+  fun x ↦ late x 2
+do not need
+  2 ≠ 0
+
+Note: This linter can be disabled with `set_option linter.wellDefined.override false`
+-/
+#guard_msgs in
+declare_well_defined (x y : Nat) : late x y if y ≠ 0
+
+-- The same for the attribute.
+def late' (x : Nat) : Nat := 10 / x
+
+declare_well_defined trusted : late' 1 if []
+
+/--
+warning: the conditions of the pattern
+  fun x ↦ late' x
+are overridden by a more specific pattern that is already declared: the terms matching
+  late' 1
+do not need
+  1 ≠ 0
+
+Note: This linter can be disabled with `set_option linter.wellDefined.override false`
+-/
+#guard_msgs in
+attribute [well_defined if x ≠ 0] late'
+
+-- Not flagged: the same pattern again (it has its own warning, the conditions are combined), and
+-- patterns for another number of arguments (both apply).
+def tbl (n : Nat) : Nat → Nat := fun k => k / (n + 1)
+
+declare_well_defined (n : Nat) : tbl n if n ≠ 0
+
+#guard_msgs in
+declare_well_defined (n k : Nat) : tbl n k if k < 10
