@@ -28,6 +28,7 @@ The current design lives at the top level; the old one in `Archive/`, selected p
 | `WellDefined/` | `WellDefined` | no | **the design we work on**: `Pattern`, `Resolve`, `Check`, `Attribute`, `Linter`; `Mirror*` (Lean side of `mirror.py`) |
 | `WellDefinedTest/` | `WellDefinedTest` (test driver) | some files | its `#guard_msgs` tests |
 | `Playground.lean` | – | yes | tutorial by example; **read this first** to learn the API |
+| `PlaygroundEdgeCases.lean`, `doc/well_defined.{tex,pdf}` | – | no | the semantics by edge case: what is checked, what is assumed, what a passing check does not say. Every claim is a `#guard_msgs` test; the PDF (4 pages, `lualatex`) has the same section numbers. Update both when the checker's behaviour changes |
 | `WellDefinedMathlib/` | `WellDefinedMathlib` | **parts** | tags for Mathlib, core (`Init`, `Std`) and the vendored libraries, one module per mirrored module; `Core.lean` aggregates core. See below |
 | `benchmark/` | – (+ `WellDefinedBenchmark`, `WellDefinedBenchmark.lean`) | yes | miniF2F, LeanTriathlon and formal-conjectures (`FormalConjectures/<Collection>/`, every collection), one file per problem, run file by file (`benchmark/README.md`; procedure for re-proving and triaging, also the brief for subagents: `benchmark/PORTING.md`); each collection's `RESULTS.md` |
 | `WellDefinedConjectures/` | `WellDefinedConjectures` | **all of Mathlib** | an earlier experiment restating conjectures as `def … : Prop` (not the convention, see below); `MathlibTags.lean` + `NumberTheory/…` |

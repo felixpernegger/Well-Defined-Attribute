@@ -1,0 +1,314 @@
+% Build: lualatex well_defined.tex (twice). Needs the fonts TeX Gyre Pagella and DejaVu Sans Mono.
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=2.3cm,top=2.1cm,bottom=2.3cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont{DejaVu Sans Mono}[Scale=0.80]
+\usepackage{microtype}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{codebg}{gray}{0.955}
+\definecolor{rulegray}{gray}{0.55}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus .4ex}{0.6ex}
+\setlist{itemsep=0.15ex,topsep=0.4ex,parsep=0.2ex,leftmargin=1.5em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55ex plus 0.2ex}
+\renewcommand{\arraystretch}{1.18}
+\fvset{fontsize=\small,xleftmargin=1.2em,frame=leftline,framerule=1.2pt,rulecolor=\color{rulegray},
+  framesep=0.7em}
+
+% Inline code: `_`, `%`, `#`, `^`, `&` and `~` are ordinary characters inside.
+\newcommand{\co}{\begingroup\catcode`\_=12 \catcode`\%=12 \catcode`\#=12 \catcode`\^=12
+  \catcode`\&=12 \catcode`\~=12 \coaux}
+\newcommand{\coaux}[1]{\texttt{#1}\endgroup}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+{\LARGE\bfseries The \texttt{well\_defined} attribute}\\[0.6ex]
+{\large What it checks, and how the edge cases are handled}
+
+\smallskip
+{\small State of 2026-11-30 (after commit \texttt{9f1782c1}). Every statement below is a tested
+example in \texttt{PlaygroundEdgeCases.lean}, which has the same section numbers and needs no
+Mathlib.}
+
+\setcounter{section}{-1}
+\section{The model}
+
+A \emph{tag} attaches \emph{conditions} to a shape of term: ``\co{a / b} is meaningful if
+\co{b ≠ 0}''. There are two ways to write one.
+
+\begin{Verbatim}
+declare_well_defined (a b : ℕ) : a / b if b ≠ 0        -- a pattern: for anything
+@[well_defined if b ≠ 0] def safeDiv (a b : ℕ) := a / b  -- for a declaration of this file
+\end{Verbatim}
+
+To \emph{check} a term, the checker walks through it. At every subterm that has a tag it records
+an \emph{obligation}: the conditions of the tag at the actual arguments, as a goal in the context
+of that subterm. A declaration passes when all obligations of its type, its conditions and its
+value are proven. The proofs are stored as the theorem \co{foo.well_defined}, the
+\emph{certificate}.
+
+Two defaults shape everything else.
+\begin{itemize}
+\item \textbf{No tag means total.} A term without a tag is meaningful everywhere; only its
+  arguments are checked.
+\item \textbf{A certificate is relative to the tags.} It says that the declaration uses tagged
+  terms inside their stated domains, not that the domains are right. The pattern for \co{/} above
+  is checked against \co{Nat.div}, which has no tag, so its certificate is \co{True}. Tags at the
+  bottom are claims that a human reviews.
+\end{itemize}
+
+\section{One tag, two jobs}
+
+On a definition, the tag \emph{registers} its conditions (what every use has to prove) and
+\emph{checks} the definition assuming them.
+
+\begin{center}\small
+\begin{tabular}{@{}L{0.31\linewidth}L{0.17\linewidth}L{0.44\linewidth}@{}}
+\toprule
+Tagged declaration & Registered & Checked \\
+\midrule
+\co{def}, \co{abbrev}, \co{opaque} with a body, \co{partial def} & its conditions &
+  parameter types, result type, conditions, value \\
+\co{theorem} & nothing & the statement; never the proof \\
+\co{axiom}, \co{opaque} without body, constructor & its conditions &
+  type and conditions (there is no value) \\
+pattern (\co{declare_well_defined}) & its conditions & binder types, conditions, and the value
+  behind its head: a definition's body or an instance's body \\
+pattern marked \co{trusted} & its conditions & nothing \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item The two jobs are independent. If the check fails, the conditions are registered all the
+  same. Junk inside a definition is therefore reported once, at the definition; a use is only
+  ever asked for the conditions.
+\item Conditions have to be sufficient, not necessary: \co{if b = 7} is accepted for \co{a / b}.
+  \co{@[well_defined]} alone claims ``total'', and that is checked. \co{if False} marks a
+  definition as never meaningful.
+\item A theorem has no conditions; its hypotheses do that job. A statement written as
+  \co{def X : Prop := …} is a definition, so its value (the statement) is checked.
+\item The attribute is for declarations of the current file, once per declaration. Everything
+  else gets a pattern.
+\end{itemize}
+
+\pagebreak
+\section{The obligations of a term}
+
+The walk goes left to right. The \emph{context} of an obligation is everything known at that
+point: the binders passed and the \emph{guards} listed in the last column.
+
+\begin{center}\small
+\begin{tabular}{@{}L{0.30\linewidth}L{0.33\linewidth}L{0.29\linewidth}@{}}
+\toprule
+Term & Visited, in order & Added to the context \\
+\midrule
+\co{f a₁ … aₙ} & the arguments, then the conditions of the whole application & nothing \\
+\co{∀ x : T, B}, \co{fun x : T => B}, \co{∃ x, B}, \co{A → B} & \co{T}, then \co{B} &
+  \co{x : T} (a hypothesis, if \co{T} is a proposition) \\
+\co{A ∧ B} & \co{A}, then \co{B} & \co{A}, for \co{B} \\
+\co{A ∨ B} & \co{A}, then \co{B} & \co{¬A}, for \co{B} \\
+\co{if c then t else e} & \co{c}, then \co{t}, then \co{e} & \co{c} for \co{t}, \co{¬c} for \co{e} \\
+\co{bif}, \co{&&}, \co{||} & as \co{if}, \co{∧}, \co{∨} & \co{c = true} or \co{c = false} \\
+\co{match d with | p => r} & \co{d}, then each \co{r} & \co{d = p}, and that the earlier
+  overlapping arms did not match \\
+\co{let x := v; b} & \co{b} with \co{v} substituted & nothing \\
+\co{A ↔ B}, \co{max a b}, any other function & all arguments & nothing \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item Arguments that are instances or proofs are skipped (see §8).
+\item \co{let}: the value is checked where it is used, under the guards around the use, and not at
+  all if it is unused. So \co{let r := n - k; if k ≤ n then r else 0} needs nothing.
+\item An obligation keeps its whole context, including hypotheses that look unrelated. The same
+  obligation in the same context is recorded once.
+\item Types are terms: \co{∀ m : Fin (10 / n + 1), …} has the obligation \co{n ≠ 0} before \co{m}
+  exists.
+\end{itemize}
+
+\section{The type and the conditions of a declaration}
+
+For \co{@[well_defined if [c₁, …, cₖ]] def f (x₁ : T₁) … (xₙ : Tₙ) : T := v} the order is
+\co{T₁}, …, \co{Tₙ}, \co{T}, \co{v}. Each condition \co{cᵢ} is inserted at the first point where
+the parameters it mentions and the conditions before it are there. It is checked there (it is a
+term too) and assumed from there on.
+
+\begin{itemize}
+\item Types after that point may rely on it: \co{if n ≠ 0} covers
+  \co{(n : ℕ) (i : Fin (10 / n + 1)) : Fin (10 / n + 2)}. This is sound because the type, like the
+  value, is only reached through a use, and a use has to establish the conditions.
+\item The list keeps its order. In \co{[c ≠ 0, n ≠ 0]} with \co{c} a late parameter, \co{n ≠ 0}
+  is assumed only after \co{c}.
+\item A condition may use the earlier ones: \co{[d ≠ 0, 0 < 10 / d]} passes, \co{[0 < 10 / d]}
+  alone fails.
+\item A use has to establish the conditions and, before them, their own obligations. This nesting
+  is followed 8 levels deep (\co{well_defined.maxConditionDepth}); beyond that, and for a condition
+  that needs itself, the check fails with an error. It never stops silently.
+\item A hypothesis \co{(hb : b ≠ 0)} among the parameters is not a condition but works like one:
+  it is context for what follows, and a use cannot be written without a proof of it.
+\item In a theorem every hypothesis sees only the earlier ones:
+  \co{(h : a / b = 1) (hb : b ≠ 0)} fails.
+\end{itemize}
+
+\section{Finding the conditions of a term}
+
+\begin{enumerate}
+\item Patterns are stored under the constant at their head. A term is compared with the patterns
+  of its head; arguments are matched up to reducible unfolding and instances, and instance
+  arguments of the pattern are found by unification or synthesis. One pattern can therefore cover
+  a whole class.
+\item If nothing matches, one instance projection at the head is unfolded and the search starts
+  again (at most 8 times): \co{7 % 2} becomes \co{Nat.mod 7 2}. A tag on the function behind an
+  instance covers the notation.
+\item Only instances are unfolded. A \co{def} or \co{abbrev} around a tagged function is a new
+  head without a tag, hence total (§8).
+\item If several patterns match, the most specific one wins and the others are ignored.
+  Specificity counts the positions of the pattern that are not variables: \co{ℕ} beats \co{α}, a
+  literal beats a variable. Instance arguments do not count, so a pattern for a stronger class
+  does not beat one for a weaker class.
+\item Equally specific patterns are combined: all their conditions apply (with a warning if it
+  is literally the same pattern).
+\item A pattern with fewer arguments than the term (\co{table n} for \co{table n k}) applies in
+  addition to the patterns for more arguments.
+\item \co{local} and \co{scoped} work as for instances. On the attribute they concern the
+  registered conditions only, so outside the scope the definition is untagged.
+\item Modules: the conditions of a private declaration are visible only with \co{import all}; a
+  global tag on a public declaration may only mention public constants; a value that its module
+  does not expose cannot be checked from elsewhere, which is an error naming the module, not a
+  silent skip.
+\end{enumerate}
+
+\section{Functions: everywhere, unless delegated}
+
+A function that is passed on instead of applied (\co{inv}, \co{safeDiv 10}, \co{fun x => 10 / x})
+could be called anywhere. It is eta-expanded and has to be well defined at every argument,
+wherever it occurs: as an argument, in a branch, in a pair, as the value of a point-free
+definition.
+
+\textbf{Delegation.} The receiver can say how much it needs, with \co{DefinedAt}:
+
+\begin{Verbatim}
+declare_well_defined (f : α → β) (l : List α) : l.map f if ∀ x ∈ l, DefinedAt (f x)
+\end{Verbatim}
+
+\begin{itemize}
+\item At a use, \co{DefinedAt (f x)} is replaced by the conditions of the function passed:
+  \co{l.map inv} needs \co{∀ x ∈ l, x ≠ 0}. If the function is total, \co{∀ x ∈ l, True} remains
+  and is dropped.
+\item Because of that dropping, a delegating condition must hold whenever the function is total.
+  For conditions built from \co{∀}, \co{→} and \co{∧} this is automatic. For any other shape
+  (\co{∀ᶠ x in l, DefinedAt (f x)}) the tag's own check has the obligation with \co{True} put
+  in.
+\item Delegation is per variable of the pattern. If the tag delegates \co{f} but not \co{g},
+  then \co{both inv inv s} still needs \co{inv} everywhere.
+\item \co{DefinedAt t} is about the term \co{t}: \co{DefinedAt (f a b)} covers a binary function,
+  and \co{DefinedAt (f 1)} asks for the function \co{f 1} at every argument.
+\end{itemize}
+
+\textbf{Function parameters.} The same \co{DefinedAt (f x)} in the conditions of a definition
+constrains its parameter \co{f}.
+\begin{itemize}
+\item Each application \co{f a} in the body becomes the obligation \co{DefinedAt (f a)}.
+  \co{DefinedAt} is opaque, so this can only be proven from the conditions.
+\item Passing \co{f} on to a receiver that does not delegate needs \co{DefinedAt (f a)} for every
+  \co{a}; passing it to one that delegates needs the domains to fit.
+\item A function parameter that the conditions do not mention is assumed to be total: the body
+  may apply it anywhere, and a use has to pass a total function.
+\end{itemize}
+
+\textbf{Applied functions.} When a function-valued term is applied, the argument is pushed
+inside where the checker knows how: \co{(f ∘ g) x}, a pointwise operation \co{(f * g) x} (through
+its instance), \co{(if c then f else g) x}, a \co{match}, a \co{let}. The functions are then only
+needed at that point. It does not look inside other functions: \co{id inv n} needs \co{inv}
+everywhere.
+
+\section{Recursion and declarations without a body}
+
+\begin{itemize}
+\item The conditions are registered before the check. A recursive call is a use like any other
+  and has to establish the conditions at its arguments. A condition that the recursion does not
+  preserve is rejected.
+\item The body is taken from the unfolding equation, so the recursive calls are visible for
+  structural and for well-founded recursion, also behind a function type alias.
+\item Overlapping \co{match} arms know that the earlier arms did not match (§2). This is what
+  makes \co{| [a] => a | _ :: l => lastOf l} pass with the condition \co{l ≠ []}.
+\item Mutual recursion: a partner that is not tagged yet would count as total. This is an error;
+  declare the partner's conditions first (\co{trusted}), then tag both.
+\item A \co{partial def} has to be tagged afterwards with \co{attribute [well_defined …]}; while
+  it is being declared its body is not available, which is an error, not a skipped check.
+\item \co{axiom}, \co{opaque} without body, constructor: the tag is their definition of
+  ``meaningful''.
+\end{itemize}
+
+\section{Proving the obligations}
+
+\begin{itemize}
+\item Each obligation is a goal in its full context. \co{wd_discharger}, which is \co{grind}, is
+  tried on each one separately. A failure of any kind (also a timeout, or a proof containing
+  \co{sorry}) just leaves the goal open.
+\item The tactic after \co{by} gets all goals that are left, like \co{decreasing_by}. The
+  conditions are in the context as \co{h_wd}, or \co{h_wd_1}, \co{h_wd_2}, … if there are several.
+  \co{set_option well_defined.autoDischarge false} hands every goal to \co{by}.
+\item A tactic that has nothing to do is reported as unused.
+\item \co{by sorry} is accepted from the user, with Lean's usual warning; it shows in
+  \co{#print axioms}.
+\item A failing tactic adds no certificate, also when the failure sits in a nested \co{by} that
+  Lean would log and then admit.
+\end{itemize}
+
+\section{What a passing check does not tell you}
+
+All of the following pass. The last column names the linter that reports the situation, if
+there is one; the option is \co{linter.wellDefined.} followed by that name.
+
+\begin{center}\small
+\begin{tabular}{@{}L{0.33\linewidth}L{0.40\linewidth}L{0.19\linewidth}@{}}
+\toprule
+Situation & What happens & Linter \\
+\midrule
+A definition without a tag that divides & total: uses need nothing &
+  \co{untagged} \\
+The same through an alias, a \co{where} helper, a \co{local} tag outside its scope & total &
+  \co{untagged} \\
+An instance without a tag & its operations are total, until a pattern for the notation at that
+  type exists & \co{untagged} \\
+\co{a / b} for a variable \co{[Div α]} in a tagged definition & checked as stated; says nothing
+  about \co{α := ℕ} & \co{genericInstance} \\
+A pattern for a class operation at a variable instance, a structure projection, an axiom &
+  no value to check against: conditions are trusted & \co{trusted} \\
+\co{declare_well_defined trusted}, \co{well_defined.checkValues false} & conditions registered,
+  value not checked & \co{trusted}, \co{uncheckedValue} \\
+A claim about an untagged function (\co{myDiv a b if []} over \co{Nat.div}) & passes: nothing
+  contradicts it & none (review) \\
+A more specific pattern with weaker conditions & replaces the general one; the two are never
+  compared. Caught only if its value is visible and uses tagged terms & none (review) \\
+Junk in an instance argument or in a proof term & never visited & none \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item The \co{untagged} linter runs at the end of the file and only looks at direct uses of tagged
+  terms. A definition that only uses an untagged, flagged definition is not flagged itself; the
+  linter relies on the first one being fixed where it is declared.
+\item Limits that end in an error: the nesting of conditions (8), a condition that needs itself,
+  a mutual partner without tag, a value that is not visible. Limits that are silent: unfolding
+  instances during lookup and for pointwise operations stops after 8 steps.
+\item Open design questions: specificity by counting instead of by subsumption (so a tag cannot
+  be overridden per class); whether a weaker, more specific tag should need an explicit
+  \co{override}; \co{local} conditions on a definition; the same pattern declared with different
+  conditions in two modules that do not import each other is combined without a warning.
+\end{itemize}
+
+\end{document}
