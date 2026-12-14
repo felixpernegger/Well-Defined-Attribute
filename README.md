@@ -103,3 +103,10 @@ has a `RESULTS.md`).
 
 A failing check is a use of a junk value, not necessarily a mistake: most are benign (a degenerate
 case, an unused value, an intended truncation). The results files say for each which it is.
+
+## License
+
+Apache License 2.0, see `LICENSE`. The vendored libraries (`vendor/README.md`) and the problems of
+the benchmarks (`benchmark/README.md`, "Sources") are modified copies of third-party work; both
+files name the sources, their copyright holders and their licenses (Apache 2.0, and MIT for
+miniF2F v1).

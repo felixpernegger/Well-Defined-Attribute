@@ -21,10 +21,10 @@ per unsolved obligation).
 **miniF2F.** `MiniF2F/{V1,V2s}/{Valid,Test}.lean`, 244 problems each, sorted by name, in the
 namespaces `MiniF2F.V1` and `MiniF2F.V2s`; each problem has a section of its own.
 
-| Version | Source | Commit | Date |
-|---|---|---|---|
-| v1 | [deepseek-ai/DeepSeek-Prover-V1.5](https://github.com/deepseek-ai/DeepSeek-Prover-V1.5) `datasets/minif2f.jsonl` | `2c4ba9119eef74d0d611f494261b2c5bae98c69a` | 2024-08-16 |
-| v2s | [roozbeh-yz/miniF2F_v2](https://github.com/roozbeh-yz/miniF2F_v2) `datasets/miniF2F_v2s.jsonl` | `0492ceae4275794c3661b466a7effe4abd6e1237` | 2025-11-18 |
+| Version | Source | Commit | Date | License |
+|---|---|---|---|---|
+| v1 | [deepseek-ai/DeepSeek-Prover-V1.5](https://github.com/deepseek-ai/DeepSeek-Prover-V1.5) `datasets/minif2f.jsonl` | `2c4ba9119eef74d0d611f494261b2c5bae98c69a` | 2024-08-16 | MIT (`MiniF2F/V1/LICENSE`) |
+| v2s | [roozbeh-yz/miniF2F_v2](https://github.com/roozbeh-yz/miniF2F_v2) `datasets/miniF2F_v2s.jsonl` | `0492ceae4275794c3661b466a7effe4abd6e1237` | 2025-11-18 | Apache 2.0 |
 
 v1 is the Lean 4 miniF2F that the miniF2F-v2 paper ("miniF2F-Lean Revisited", NeurIPS 2025)
 compares against; v2s is its corrected, single-answer version. v2s swaps every `split` label
@@ -47,6 +47,11 @@ per collection, named as upstream: `ErdosProblems` (702 files), `OEIS` (225), `W
 `OptimizationConstants` (1). Left out: files with only test statements (`WrittenOnTheWallII/Test`,
 OEIS 89026 and 105033), files that only point to another problem (Green 63 and 81), and `Subsets`
 (lists of the names of other collections' problems).
+
+**Licenses.** The problem files are modified copies of these sources and stay under the licenses
+of their sources: Apache 2.0 (`LICENSE` at the top level; the files of LeanTriathlon and
+formal-conjectures keep their copyright headers), and MIT for miniF2F v1 (`MiniF2F/V1/LICENSE`).
+What was changed is described in the next section; the additions are under Apache 2.0.
 
 ## How a file is set up
 
