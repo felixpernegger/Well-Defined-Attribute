@@ -40,8 +40,9 @@ Without `hb`, the check of `div_mul_le` fails with the unsolved obligation `b â‰
 - **Proofs.** Obligations are closed by `grind`; what it leaves is proved with `by`. A failing
   check is an error that lists the remaining obligations, and adds no certificate.
 
-`Playground.lean` is a tutorial by example. `doc/well_defined.pdf` (4 pages) describes the
-semantics by edge case: what is checked, what is assumed, and what a passing check does not say.
+`Playground.lean` is a tutorial by example (no Mathlib, it checks in seconds).
+`doc/well_defined.pdf` (4 pages) describes the semantics by edge case: what is checked, what is
+assumed, and what a passing check does not say.
 
 ## Layout
 
