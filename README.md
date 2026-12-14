@@ -40,9 +40,8 @@ Without `hb`, the check of `div_mul_le` fails with the unsolved obligation `b â‰
 - **Proofs.** Obligations are closed by `grind`; what it leaves is proved with `by`. A failing
   check is an error that lists the remaining obligations, and adds no certificate.
 
-`Playground.lean` is a tutorial by example. `PlaygroundEdgeCases.lean` and
-`doc/well_defined.pdf` (4 pages, the same section numbers) describe the semantics by edge case:
-what is checked, what is assumed, and what a passing check does not say.
+`Playground.lean` is a tutorial by example. `doc/well_defined.pdf` (4 pages) describes the
+semantics by edge case: what is checked, what is assumed, and what a passing check does not say.
 
 ## Layout
 
@@ -50,7 +49,7 @@ what is checked, what is assumed, and what a passing check does not say.
 |---|---|
 | `WellDefined/` | the library: patterns, the checker, the attribute, the linters. It does not import Mathlib |
 | `WellDefinedTest/` | its tests (`#guard_msgs`) |
-| `Playground.lean`, `PlaygroundEdgeCases.lean`, `doc/` | tutorial and semantics |
+| `Playground.lean`, `doc/` | tutorial and semantics |
 | `WellDefinedMathlib/` | the tags for Mathlib, core (`Init`) and the vendored libraries: 656 tags in 286 modules, one module per tagged module (`WellDefinedMathlib.Mathlib.Data.Nat.Log` holds the tags of `Mathlib.Data.Nat.Log`). `Questionable/` lists the tags that are judgement calls |
 | `benchmark/` | miniF2F, LeanTriathlon and [formal-conjectures](https://github.com/google-deepmind/formal-conjectures), one file per problem, with the results (`benchmark/README.md`) |
 | `scripts/` | `mirror.py` (maintains `WellDefinedMathlib/`), `benchmark.py` (runs the benchmarks) |
