@@ -351,7 +351,7 @@ Pattern arguments are matched up to reducible-and-instances transparency, and Le
 checked the type of each assigned pattern variable at that transparency. An argument
 `v : Fin 3 → Nat` for a parameter of type `MyZMod 3 → Nat` (accepted by the elaborator, which
 unfolds `MyZMod 3` to `Fin 3`) failed that check, so the pattern did not match and the obligation
-was silently dropped (found in the old design, Green's problem 57: `![…] : Fin 3 → ℂ` at
+was silently dropped (found with Green's problem 57: `![…] : Fin 3 → ℂ` at
 `ZMod 3 → ℂ`). -/
 
 section
@@ -395,7 +395,7 @@ end
 
 Checking a definition unfolded it with its equation `eq_def`, which was created for non-recursive
 definitions as well. With `eq_def` present, `unfold f` rewrites with it, so it failed on an
-unapplied `f` (`List.map f l`; found in the old design, Arxiv benchmark `ArithmeticSumS`). -/
+unapplied `f` (`List.map f l`; found with the Arxiv benchmark `ArithmeticSumS`). -/
 
 section
 
@@ -410,7 +410,7 @@ end
 /-! ## A runtime exception of the discharger is a failed attempt, not an error
 
 `maxRecDepth` and `maxHeartbeats` are runtime exceptions, which `try … catch` does not catch; they
-used to abort `#well_defined_obligations` and `@[well_defined]` (found in the old design, miniF2F
+used to abort `#well_defined_obligations` and `@[well_defined]` (found with miniF2F
 `amc12a_2003_p1`). -/
 
 section
@@ -451,7 +451,7 @@ end
 Pruning the context of obligations (removed since) kept the hypotheses sharing a variable with an
 obligation. An obligation like `False` (the condition of `panic!`) shares none, so all branch
 conditions used to be dropped, leaving the unprovable `False` even in an unreachable branch (found
-in the old design, tagging `panic` in the mirror of core). -/
+when tagging `panic` in the mirror of core). -/
 
 section
 

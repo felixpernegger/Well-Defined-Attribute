@@ -23,7 +23,6 @@ declaration tagged below them) are generated; everything else is written by hand
 open WellDefined
 
 --| def Nat.binom (a b : ℕ) : ℕ
--- port: `for body` + `well_defined_iff` in the old design; here the simplified conditions are trusted.
 declare_well_defined (a b : ℕ) : Nat.binom a b if []
 
 /-! ## Tags of operations not declared in this module -/

@@ -26,7 +26,6 @@ open WellDefined
 --|    {V : Type u_2} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 --|    (s : Module.End K V) (hs : s.IsSemisimple) :
 --|    Module.Basis ((i : K) × Fin (Module.finrank K ↥(s.eigenspace i))) K V
--- port: `for body` + `well_defined_iff` in the old design; here the simplified conditions are trusted.
 declare_well_defined {K : Type*} [Field K] [IsAlgClosed K] {V : Type*} [AddCommGroup V]
     [Module K V] [FiniteDimensional K V] (s : Module.End K V) (hs : s.IsSemisimple) :
   HumphreysLemma.eigenbasis s hs if [] by
@@ -35,27 +34,23 @@ declare_well_defined {K : Type*} [Field K] [IsAlgClosed K] {V : Type*} [AddCommG
 --| def HumphreysLemma.eij.{u_1, u_2, u_3} {K : Type u_1} [Field K] {V : Type u_2}
 --|    [AddCommGroup V] [Module K V] {ι : Type u_3} (b : Module.Basis ι K V) (i j : ι) :
 --|    Module.End K V
--- port: `for body` + `well_defined_iff` in the old design; here the simplified conditions are trusted.
 declare_well_defined {K : Type*} [Field K] {V : Type*} [AddCommGroup V] [Module K V] {ι : Type*}
     (b : Module.Basis ι K V) (i j : ι) : HumphreysLemma.eij b i j if []
 
 --| def HumphreysLemma.diagEnd.{u_1, u_2, u_3} {K : Type u_1} [Field K] {V : Type u_2}
 --|    [AddCommGroup V] [Module K V] {ι : Type u_3} (b : Module.Basis ι K V) (c : ι → K) :
 --|    Module.End K V
--- port: `for body` + `well_defined_iff` in the old design; here the simplified conditions are trusted.
 declare_well_defined {K : Type*} [Field K] {V : Type*} [AddCommGroup V] [Module K V] {ι : Type*}
     (b : Module.Basis ι K V) (c : ι → K) : HumphreysLemma.diagEnd b c if []
 
 --| def HumphreysLemma.eijBasis.{u_1, u_2, u_3} {K : Type u_1} [Field K] {V : Type u_2}
 --|    [AddCommGroup V] [Module K V] {ι : Type u_3} [Fintype ι] (b : Module.Basis ι K V) :
 --|    Module.Basis (ι × ι) K (Module.End K V)
--- port: `for body` + `well_defined_iff` in the old design; here the simplified conditions are trusted.
 declare_well_defined {K : Type*} [Field K] {V : Type*} [AddCommGroup V] [Module K V] {ι : Type*}
     [Fintype ι] (b : Module.Basis ι K V) : HumphreysLemma.eijBasis b if []
 
 --| abbrev HumphreysLemma.M.{u_1, u_2} {K : Type u_1} [Field K] {V : Type u_2} [AddCommGroup V]
 --|    [Module K V] (A B : Submodule K (Module.End K V)) : Set (Module.End K V)
--- port: `for body` + `well_defined_iff` in the old design; here the simplified conditions are trusted.
 declare_well_defined {K : Type*} [Field K] {V : Type*} [AddCommGroup V] [Module K V]
     (A B : Submodule K (Module.End K V)) : HumphreysLemma.M A B if []
 

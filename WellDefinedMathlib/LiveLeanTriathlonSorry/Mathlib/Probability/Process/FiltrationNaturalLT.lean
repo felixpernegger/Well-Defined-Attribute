@@ -27,7 +27,6 @@ open WellDefined
 --|    MeasureTheory.Filtration ι m
 -- `⨆ j < i, comap (u j)`: the empty supremum (`i` minimal) is `⊥`, the trivial σ-algebra, as
 -- intended.
--- port: `for body` + `well_defined_iff` in the old design; here the simplified conditions are trusted.
 declare_well_defined {Ω β : Type*} [TopologicalSpace β] [TopologicalSpace.MetrizableSpace β]
     [MeasurableSpace β] [BorelSpace β] {ι : Type*} [Preorder ι] {_m : MeasurableSpace Ω}
     (u : ι → Ω → β) (hum : ∀ i, MeasureTheory.StronglyMeasurable (u i)) :

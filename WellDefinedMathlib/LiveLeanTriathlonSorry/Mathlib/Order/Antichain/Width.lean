@@ -20,7 +20,6 @@ open WellDefined
 --| def PartialOrder.width.{u} {P : Type u} [PartialOrder P] (S : Finset P) : ℕ
 -- The largest antichain in `S`: `findGreatest` up to `S.card`, which bounds every antichain of `S`
 -- (`width_spec`), and the empty antichain gives `0`.
--- port: `for body` + `well_defined_iff` in the old design; here the simplified conditions are trusted.
 declare_well_defined {P : Type*} [PartialOrder P] (S : Finset P) : PartialOrder.width S if
     [] by
   · exact ⟨0, Nat.zero_le _, ∅, by simp, by simp, by simp⟩

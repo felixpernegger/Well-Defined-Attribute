@@ -24,7 +24,6 @@ open WellDefined
 --|    [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] (T : E →ₗ[𝕜] E) : Prop
 -- `T.det ≠ 0` uses `LinearMap.det`, which is `1` without a finite basis: in infinite dimensions
 -- `IsPosDef` is just `IsPositive`. The body gives `T.IsPositive → Module.Finite 𝕜 E`.
--- port: `for body` + `well_defined_iff` in the old design; here the simplified conditions are trusted.
 declare_well_defined {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
     (T : E →ₗ[𝕜] E) : T.IsPosDef if T.IsPositive → FiniteDimensional 𝕜 E by
   · have := h_wd h

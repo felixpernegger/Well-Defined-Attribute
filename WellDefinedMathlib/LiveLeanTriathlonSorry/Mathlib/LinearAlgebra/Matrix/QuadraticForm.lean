@@ -21,20 +21,17 @@ open WellDefined
 --|    Prop
 --|   A quadratic form, represented as a matrix, takes a particular value for some integer vector
 --|   input
--- port: `for body` + `well_defined_iff` in the old design; here the simplified conditions are trusted.
 declare_well_defined {R : Type} [Ring R] {n : ℕ} (M : Matrix (Fin n) (Fin n) R) (m : ℕ) :
   M.TakesValue m if []
 
 --| def Matrix.Universal {R : Type} [Ring R] {n : ℕ} (M : Matrix (Fin n) (Fin n) R) : Prop
 --|   A quadratic form, represented as a matrix, is universal if it takes every positive integer
 --|   value.
--- port: `for body` + `well_defined_iff` in the old design; here the simplified conditions are trusted.
 declare_well_defined {R : Type} [Ring R] {n : ℕ} (M : Matrix (Fin n) (Fin n) R) :
   M.Universal if []
 
 --| def Matrix.Integral {R : Type} [Ring R] {n : ℕ} (M : Matrix (Fin n) (Fin n) R) : Prop
 --|   A quadratic form is integral if it takes only integer values on integer vectors.
--- port: `for body` + `well_defined_iff` in the old design; here the simplified conditions are trusted.
 declare_well_defined {R : Type} [Ring R] {n : ℕ} (M : Matrix (Fin n) (Fin n) R) :
   M.Integral if []
 
