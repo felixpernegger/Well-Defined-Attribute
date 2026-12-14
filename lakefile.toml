@@ -1,10 +1,8 @@
 name = "WellDefined"
 version = "0.1.0"
 keywords = ["math"]
-# The library at the top level is the design being worked on; `Archive/` (the design before it) is
-# frozen, for reference.
 defaultTargets = ["WellDefined"]
-testDriver = "WellDefinedTest"   # `lake build WellDefinedOldTest` runs the tests of `Archive/`
+testDriver = "WellDefinedTest"
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -17,6 +15,7 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.36.0"
 
+# The library: the attribute, the checker and the linters. It does not import Mathlib.
 [[lean_lib]]
 name = "WellDefined"
 
@@ -25,32 +24,27 @@ name = "WellDefinedTest"
 globs = ["WellDefinedTest.+"]
 leanOptions = { weak.linter.style.header = false }
 
+# Well-definedness tags for Mathlib, core and the vendored libraries, one module per tagged
+# module (`scripts/mirror.py`). Its modules only declare private certificates, hence no
+# `linter.privateModule`.
 [[lean_lib]]
-name = "WellDefinedConjectures"
-globs = ["WellDefinedConjectures.+"]
-leanOptions = { weak.linter.style.header = false }
+name = "WellDefinedMathlib"
+leanOptions = { weak.linter.style.header = false, weak.linter.style.longLine = false, weak.linter.privateModule = false }
 
-# Frozen: the attribute before the redesign (`Archive/`), for reference.
+# The setup of the benchmarks in `benchmark/`: the tags and the named tactics.
 [[lean_lib]]
-name = "WellDefinedOld"
-srcDir = "Archive"
-
-[[lean_lib]]
-name = "WellDefinedOldTest"
-srcDir = "Archive"
-globs = ["WellDefinedOldTest.+"]
-leanOptions = { weak.linter.style.header = false }
-
-# Frozen: well-definedness tags for Mathlib in the old design (`Archive/scripts/mirror.py`); the
-# tags are maintained in `WellDefinedMathlib`.
-[[lean_lib]]
-name = "WellDefinedOldMathlib"
-srcDir = "Archive"
-leanOptions = { weak.linter.style.header = false, weak.linter.style.longLine = false }
+name = "WellDefinedBenchmark"
+roots = ["WellDefinedBenchmark"]
 
 # Vendored from formal-conjectures (see `vendor/README.md`).
 [[lean_lib]]
 name = "FormalConjecturesForMathlib"
+srcDir = "vendor"
+leanOptions = { autoImplicit = false, weak.linter.mathlibStandardSet = false }
+
+# Vendored from formal-conjectures (see `vendor/README.md`): `answer(…)` and the attributes.
+[[lean_lib]]
+name = "FormalConjecturesUtil"
 srcDir = "vendor"
 leanOptions = { autoImplicit = false, weak.linter.mathlibStandardSet = false }
 
@@ -59,26 +53,3 @@ leanOptions = { autoImplicit = false, weak.linter.mathlibStandardSet = false }
 name = "LiveLeanTriathlonSorry"
 srcDir = "vendor"
 leanOptions = { autoImplicit = false, weak.linter.mathlibStandardSet = false }
-
-# Frozen: shared setup of the benchmarks in `Archive/benchmark/` (tags and named tactics).
-[[lean_lib]]
-name = "WellDefinedOldBenchmark"
-srcDir = "Archive"
-roots = ["WellDefinedOldBenchmark"]
-
-# Vendored from formal-conjectures (see `vendor/README.md`): `answer(…)` and the attributes.
-[[lean_lib]]
-name = "FormalConjecturesUtil"
-srcDir = "vendor"
-leanOptions = { autoImplicit = false, weak.linter.mathlibStandardSet = false }
-
-# Well-definedness tags for Mathlib, one module per Mathlib module, and the setup of the
-# benchmarks in `benchmark/`. Its modules only declare private certificates, hence no
-# `linter.privateModule`.
-[[lean_lib]]
-name = "WellDefinedMathlib"
-leanOptions = { weak.linter.style.header = false, weak.linter.style.longLine = false, weak.linter.privateModule = false }
-
-[[lean_lib]]
-name = "WellDefinedBenchmark"
-roots = ["WellDefinedBenchmark"]
