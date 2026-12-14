@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/6697.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Subword complexity of the morphism a → aab, b → b
 
@@ -42,10 +39,9 @@ $$\sum_{n \geq 0} a_n x^n = \frac{1}{1-x} + \frac{x}{(1-x)^2}\left(\frac{1}{1-x}
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/6697.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/6697.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA6697
 

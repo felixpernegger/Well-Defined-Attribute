@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/175386.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Denominators of $\sum_{k=1}^n \frac{1}{k 2^k}$
 
@@ -34,10 +31,9 @@ $$\sum_{i=1}^n \frac{1}{i} \binom{2n-i-1}{i-1}$$
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/175386.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/175386.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA175386
 

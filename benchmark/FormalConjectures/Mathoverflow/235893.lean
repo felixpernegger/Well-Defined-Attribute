@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Mathoverflow/235893.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Mathoverflow 235893
 
@@ -30,10 +27,9 @@ asked by user [*Willie Wong*](https://mathoverflow.net/users/3948/willie-wong)
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Mathoverflow/235893.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Mathoverflow/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Mathoverflow/235893.lean` (formal-conjectures), then maintained
+by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/Mathoverflow/RESULTS.md` for the triage. -/
 
 open scoped EuclideanGeometry
 

@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/HilbertProblems/17.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Hilbert's 17th problem
 
@@ -35,10 +32,9 @@ $f = g_1^2 + g_2^2 + \cdots + g_m^2$. Resolved affirmatively by Artin in 1927.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/HilbertProblems/17.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/HilbertProblems/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/HilbertProblems/17.lean` (formal-conjectures), then maintained
+by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/HilbertProblems/RESULTS.md` for the triage. -/
 
 open Real MvPolynomial
 

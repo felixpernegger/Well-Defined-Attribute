@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/647.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Erdős Problem 647
 
@@ -29,10 +26,9 @@ public import WellDefinedBenchmark
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/ErdosProblems/647.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/ErdosProblems/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/ErdosProblems/647.lean` (formal-conjectures), then maintained
+by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/ErdosProblems/RESULTS.md` for the triage. -/
 
 namespace Erdos647
 
@@ -48,7 +44,7 @@ theorem erdos_647 : answer(sorry) ↔ ∃ n > 24, ⨆ m : Fin n, m + σ 0 m ≤ 
 
 -- junk, benign: the `m = 0` term `0 + σ 0 0 = 0` is junk but `≤ n + 2` either way;
 -- `Nonempty (Fin n)` holds for `n > 24` (and `⨆ ∅ = 0 = ⊥` on `ℕ` is meaningful, see
--- `Archive/Questionable/Overtagging.md`).
+-- `Questionable/Overtagging.md`).
 #well_defined_obligations erdos_647
 attribute [well_defined] erdos_647
 

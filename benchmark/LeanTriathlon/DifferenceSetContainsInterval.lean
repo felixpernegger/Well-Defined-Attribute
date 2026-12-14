@@ -14,13 +14,11 @@ public import LiveLeanTriathlonSorry.Mathlib.Topology.Connected.Basic
 public import LiveLeanTriathlonSorry.Util.Attributes
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/LeanTriathlon/DifferenceSetContainsInterval.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
 /-! # LeanTriathlon: `DifferenceSetContainsInterval`
 
-Mirrored from `LiveLeanTriathlonSorry/DifferenceSetContainsInterval/All.lean` by `scripts/benchmark.py`, then
-maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
-and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
+Mirrored from `LiveLeanTriathlonSorry/DifferenceSetContainsInterval/All.lean`, then maintained by
+hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
 
 @[expose] public section

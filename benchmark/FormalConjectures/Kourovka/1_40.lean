@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Kourovka/1_40.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Conjecture 1.40
 
@@ -37,10 +34,9 @@ guarantees that the product of two normal nilpotent subgroups is nilpotent.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Kourovka/1_40.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Kourovka/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Kourovka/1_40.lean` (formal-conjectures), then maintained by
+hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/Kourovka/RESULTS.md` for the triage. -/
 
 open scoped commutatorElement
 

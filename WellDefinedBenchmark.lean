@@ -5,14 +5,13 @@ public import WellDefined
 public import WellDefinedMathlib
 public meta import Lean.Elab.Tactic.Basic
 
-/-! # Shared setup of the benchmarks of the new design
+/-! # Shared setup of the benchmarks
 
-Imported by the benchmarks in `benchmark/` (ported from `Archive/benchmark/`): all tags of
-`WellDefinedMathlib`, and named tactics for side conditions that `grind` misses, as in
-`Archive/WellDefinedOldBenchmark.lean`. `wd_discharger` itself is not extended: it stays `grind`.
+Imported by the benchmarks in `benchmark/`: all tags of `WellDefinedMathlib`, and named tactics
+for side conditions that `grind` misses. `wd_discharger` itself is not extended: it stays `grind`.
 Obligations it leaves open are closed explicitly, in `@[well_defined … by …]` or
-`attribute [well_defined by …] X`, with these tactics or by hand. Conditions of definitions are
-explicit in the new design, so the tactics do not unfold predicates (old's `wd_unfold`).
+`attribute [well_defined by …] X`, with these tactics or by hand. The conditions of a definition
+are explicit, so the tactics do not unfold predicates.
 -/
 
 @[expose] public section
@@ -100,9 +99,8 @@ macro "wd_leaves" : tactic => `(tactic| (
     | (apply ne_of_gt; exact lt_of_le_of_lt (neg_nonpos.2 (Nat.cast_nonneg _)) (by positivity))
     | exact ⟨Finset.univ, fun v => Or.inl (Finset.mem_coe.2 (Finset.mem_univ v))⟩))
 
-/-- Obligations of a definition ported from the old design that follow from its own conditions
-(which are the obligations of its body there): a condition itself, or an instance of a
-`∀`-condition (the well-definedness of a later condition from an earlier one). -/
+/-- Obligations of a definition that follow from its own conditions: a condition itself, or an
+instance of a `∀`-condition (the well-definedness of a later condition from an earlier one). -/
 macro "wd_conds" : tactic => `(tactic| first
   -- Instance obligations (`CompleteSpace ℝ`, `IsProbabilityMeasure …`), which `grind` misses.
   | infer_instance

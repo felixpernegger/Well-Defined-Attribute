@@ -21,13 +21,11 @@ public import LiveLeanTriathlonSorry.Mathlib.Probability.Moments.Variance
 public import LiveLeanTriathlonSorry.Mathlib.Probability.Martingale.Basic
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/LeanTriathlon/KolmogorovThreeSeriesNecessary.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
 /-! # LeanTriathlon: `KolmogorovThreeSeriesNecessary`
 
-Mirrored from `LiveLeanTriathlonSorry/KolmogorovThreeSeriesNecessary/All.lean` by `scripts/benchmark.py`, then
-maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
-and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
+Mirrored from `LiveLeanTriathlonSorry/KolmogorovThreeSeriesNecessary/All.lean`, then maintained by
+hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
 
 @[expose] public section

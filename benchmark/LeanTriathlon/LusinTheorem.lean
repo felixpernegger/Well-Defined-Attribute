@@ -9,13 +9,11 @@ public import Mathlib
 public import LiveLeanTriathlonSorry.Util.Attributes
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/LeanTriathlon/LusinTheorem.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
 /-! # LeanTriathlon: `LusinTheorem`
 
-Mirrored from `LiveLeanTriathlonSorry/LusinTheorem/All.lean` by `scripts/benchmark.py`, then
-maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
-and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
+Mirrored from `LiveLeanTriathlonSorry/LusinTheorem/All.lean`, then maintained by hand (edits marked
+`-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
 
 @[expose] public section

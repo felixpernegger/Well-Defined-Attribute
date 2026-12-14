@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/4290.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Least positive multiple of $n$ in base 10 with digits 0 and 1
 
@@ -32,10 +29,9 @@ Least positive multiple of $n$ that when written in base 10 uses only 0's and 1'
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/4290.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/4290.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA4290
 

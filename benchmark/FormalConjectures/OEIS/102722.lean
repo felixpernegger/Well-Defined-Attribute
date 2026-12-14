@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/102722.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Floor of sum of $\{n/k\}$
 
@@ -34,10 +31,9 @@ Conjecture: a(n) ~ (1-EulerGamma)n.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/102722.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/102722.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA102722
 

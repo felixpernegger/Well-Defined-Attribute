@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/114362.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Numerator of $\zeta(4n)/\zeta(2n)^2$ (with $a(0)=2$ instead of $-2$)
 
@@ -35,10 +32,9 @@ with $a(0)$ defined as $2$.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/114362.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/114362.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA114362
 

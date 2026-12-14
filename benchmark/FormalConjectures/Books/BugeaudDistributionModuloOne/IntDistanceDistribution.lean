@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Books/BugeaudDistributionModuloOne/IntDistanceDistribution.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Bugeaud Collection of Conjectures and Open Questions: Fractional Parts of Powers
 
@@ -45,10 +42,11 @@ Chapter 10 of the book collects open questions. This file formalizes Problems 10
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Books/BugeaudDistributionModuloOne/IntDistanceDistribution.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Books/RESULTS.md` for the triage. -/
+/-! Mirrored from
+`FormalConjectures/Books/BugeaudDistributionModuloOne/IntDistanceDistribution.lean`
+(formal-conjectures), then maintained by hand (edits marked `-- ported:`). See `benchmark/README.md`
+for the source and the markers, and `benchmark/FormalConjectures/Books/RESULTS.md` for the triage.
+-/
 
 namespace Bugeaud01
 

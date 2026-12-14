@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/Jacobson.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Jacobson Conjecture
 
@@ -37,10 +34,9 @@ public import WellDefinedBenchmark
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Wikipedia/Jacobson.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Wikipedia/Jacobson.lean` (formal-conjectures), then maintained
+by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
 
 open Ring
 

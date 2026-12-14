@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OpenQuantumProblems/23.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Open Quantum Problem 23: SIC-POVMs
 
@@ -112,10 +109,9 @@ placeholder proofs `by sorry`; they are intended to be proved in the next PR.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OpenQuantumProblems/23.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OpenQuantumProblems/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OpenQuantumProblems/23.lean` (formal-conjectures), then
+maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the
+markers, and `benchmark/FormalConjectures/OpenQuantumProblems/RESULTS.md` for the triage. -/
 
 noncomputable section
 namespace OpenQuantumProblem23

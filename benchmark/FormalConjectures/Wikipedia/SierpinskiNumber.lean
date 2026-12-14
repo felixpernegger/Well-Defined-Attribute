@@ -18,10 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/SierpinskiNumber.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
-
 /-!
 # Sierpiński number
 
@@ -50,10 +46,9 @@ The *extended Sierpiński problem* asks: is 271129 the second-smallest Sierpińs
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Wikipedia/SierpinskiNumber.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Wikipedia/SierpinskiNumber.lean` (formal-conjectures), then
+maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the
+markers, and `benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
 
 namespace SierpinskiNumber
 

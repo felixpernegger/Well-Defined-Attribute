@@ -18,10 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/83753.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
-
 /-!
 # Smallest palindrome with exactly $n$ divisors
 
@@ -33,10 +29,9 @@ if no such number exists.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/83753.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/83753.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA83753
 

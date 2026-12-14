@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/DeterminantalConjecture.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Determinantal conjecture
 
@@ -29,10 +26,9 @@ public import WellDefinedBenchmark
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Wikipedia/DeterminantalConjecture.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Wikipedia/DeterminantalConjecture.lean` (formal-conjectures),
+then maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and
+the markers, and `benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
 
 /- Formalisation note: Here, we represent the two normal matrices as $U_1 D_1 U_1^*$ and
 $U_2 D_2 U_2^*$ respectively, where $U_1, U_2$ are unitary and $D_1, D_2$

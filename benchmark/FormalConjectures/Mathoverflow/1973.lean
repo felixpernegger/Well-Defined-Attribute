@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Mathoverflow/1973.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Mathoverflow 1973
 
@@ -35,10 +32,9 @@ Does the 6-sphere $S^6$ admit the structure of a complex manifold?
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Mathoverflow/1973.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Mathoverflow/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Mathoverflow/1973.lean` (formal-conjectures), then maintained
+by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/Mathoverflow/RESULTS.md` for the triage. -/
 
 open scoped Manifold
 namespace Mathoverflow1973

@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/103662.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Smallest power with base>1 and exponent $n$ without digit 0
 
@@ -33,10 +30,9 @@ Also it is conjectured that $a(40)$ does not exist (i.e. the sequence is empty f
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/103662.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/103662.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA103662
 

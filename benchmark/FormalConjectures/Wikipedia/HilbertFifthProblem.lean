@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/HilbertFifthProblem.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Hilbert's Fifth Problem
 
@@ -38,10 +35,9 @@ structure. This was resolved affirmatively by Gleason, Montgomery, and Zippin in
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Wikipedia/HilbertFifthProblem.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Wikipedia/HilbertFifthProblem.lean` (formal-conjectures), then
+maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the
+markers, and `benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
 
 -- ported: inlined from `FormalConjectures/HilbertProblems/5.lean`, which the upstream file imports.
 

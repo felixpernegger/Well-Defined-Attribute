@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/358684.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Factor bounds for Fermat numbers
 
@@ -34,10 +31,9 @@ $n$-th Fermat number exceeds $2^{2^n - k}$.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/358684.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/358684.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA358684
 

@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/306424.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Maximality of $k = 43$ with restricted digit counts in bases $3 \le b < k$
 
@@ -37,10 +34,9 @@ $b = 3..k-1$ never contains more than two distinct digits.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/306424.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/306424.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA306424
 

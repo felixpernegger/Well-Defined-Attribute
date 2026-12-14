@@ -33,7 +33,7 @@ declare_well_defined (n : ℕ) : Nat.Deficient n if n ≠ 0
 --|   divisors of `n` such that the sum of that subset is equal to `n`.
 -- The conditions of these predicates are those of their bodies.
 -- TODO: decide whether predicates should get conditions at all (`Nat.Abundant 0` is false, not
--- junk; see the open design questions in `Archive/AUDIT.md` §4).
+-- junk; see "Design questions" in `Questionable/Mathlib.md`).
 declare_well_defined (n : ℕ) : Nat.Pseudoperfect n if []
 
 --| def Nat.Weird (n : ℕ) : Prop

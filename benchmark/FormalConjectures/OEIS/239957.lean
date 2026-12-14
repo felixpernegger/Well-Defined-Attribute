@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/239957.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Primitive roots of the form k² + 1
 
@@ -35,10 +32,9 @@ Zhi-Wei Sun has offered a prize of RMB 2,000 for the first proof.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/239957.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/239957.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA239957
 

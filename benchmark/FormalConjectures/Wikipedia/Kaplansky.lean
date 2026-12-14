@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/Kaplansky.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Kaplansky's Conjectures
 
@@ -33,10 +30,9 @@ uniqueness of roots and fails for the Promislow group below.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Wikipedia/Kaplansky.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Wikipedia/Kaplansky.lean` (formal-conjectures), then maintained
+by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
 
 variable (K : Type*) [Field K]
 variable (G : Type*) [Group G] (hG : Monoid.IsTorsionFree G)

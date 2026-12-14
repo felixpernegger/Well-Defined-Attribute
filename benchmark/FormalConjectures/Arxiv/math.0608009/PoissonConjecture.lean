@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/math.0608009/PoissonConjecture.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # The Poisson Conjecture
 
@@ -62,10 +59,10 @@ so that the canonical bracket reads $\{X_i, X_{i+n}\} = 1$; see
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Arxiv/math.0608009/PoissonConjecture.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Arxiv/math.0608009/PoissonConjecture.lean`
+(formal-conjectures), then maintained by hand (edits marked `-- ported:`). See `benchmark/README.md`
+for the source and the markers, and `benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage.
+-/
 
 -- ported: inlined from `FormalConjectures/Wikipedia/JacobianConjecture.lean`, which the upstream file imports.
 

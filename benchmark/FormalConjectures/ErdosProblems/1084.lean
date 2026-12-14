@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/1084.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Erdős Problem 1084
 
@@ -37,10 +34,9 @@ Status: open.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/ErdosProblems/1084.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/ErdosProblems/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/ErdosProblems/1084.lean` (formal-conjectures), then maintained
+by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/ErdosProblems/RESULTS.md` for the triage. -/
 
 open Finset Filter Metric Real
 open scoped EuclideanGeometry
@@ -67,7 +63,7 @@ theorem erdos_1084.variants.upper_d1 : f 1 n = n - 1 := by
   sorry
 
 -- junk, benign: `f d n` is a `⨆` in `ℕ`, whose `Nonempty` conditions are overtagging (`⨆ ∅ = 0 = ⊥`
--- is meaningful, see `Archive/Questionable/Overtagging.md`); it is bounded (`≤ n²` unit distances).
+-- is meaningful, see `Questionable/Overtagging.md`); it is bounded (`≤ n²` unit distances).
 -- `n - 1` truncates at `n = 0`, where `f 1 0 = 0` agrees.
 #well_defined_obligations erdos_1084.variants.upper_d1
 attribute [well_defined] erdos_1084.variants.upper_d1

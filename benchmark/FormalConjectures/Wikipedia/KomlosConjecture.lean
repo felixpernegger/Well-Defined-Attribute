@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/KomlosConjecture.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Komlós conjecture
 
@@ -44,10 +41,9 @@ conjecture that set systems of degree $t$ have discrepancy $O(\sqrt{t})$.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Wikipedia/KomlosConjecture.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Wikipedia/KomlosConjecture.lean` (formal-conjectures), then
+maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the
+markers, and `benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
 
 namespace KomlosConjecture
 

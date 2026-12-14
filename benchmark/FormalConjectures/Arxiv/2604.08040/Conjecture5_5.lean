@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/2604.08040/Conjecture5_5.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Group structure via subgroup counts
 
@@ -49,10 +46,9 @@ if $\mathrm{cyc}(G) < 2^{t+2}$, then $G$ is solvable.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Arxiv/2604.08040/Conjecture5_5.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Arxiv/2604.08040/Conjecture5_5.lean` (formal-conjectures), then
+maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the
+markers, and `benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
 
 namespace Arxiv.«2604.08040»
 

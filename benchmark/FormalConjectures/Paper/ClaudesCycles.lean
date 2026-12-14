@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Paper/ClaudesCycles.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Claude's Cycles
 
@@ -60,10 +57,9 @@ explicit solutions in [Kn26], whose header gives even `m ≥ 4`.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Paper/ClaudesCycles.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Paper/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Paper/ClaudesCycles.lean` (formal-conjectures), then maintained
+by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/Paper/RESULTS.md` for the triage. -/
 
 namespace ClaudesCycles
 

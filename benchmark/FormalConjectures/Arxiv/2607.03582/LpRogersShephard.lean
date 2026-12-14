@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/2607.03582/LpRogersShephard.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Planar $L_p$-Rogers-Shephard, the equality case
 
@@ -35,10 +32,9 @@ attain it. Conjecture 5 asks whether they are the only bodies that do.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Arxiv/2607.03582/LpRogersShephard.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Arxiv/2607.03582/LpRogersShephard.lean` (formal-conjectures),
+then maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and
+the markers, and `benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
 
 open MeasureTheory Real
 

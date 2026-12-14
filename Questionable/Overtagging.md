@@ -3,11 +3,11 @@
 Tags of `WellDefinedMathlib/` seen to produce obligations that are false or pointless for
 honest statements. Unlike the per-library files, these are not judgement calls about a
 convention. Each entry is a concrete statement whose obligations we watched fail, either in a
-probe or in the miniF2F re-run (`Archive/benchmark/RESULTS.md`, finding 7). `✗` means the
-auto-discharger did not close the obligation.
+probe or in a run of miniF2F (`benchmark/MiniF2F/RESULTS.md`). `✗` means the auto-discharger did
+not close the obligation.
 
 Probe statements are written as theorems, followed by `#well_defined_obligations`, with
-`import Mathlib`, `WellDefinedOld` and `WellDefinedOldMathlib`.
+`import Mathlib`, `WellDefined` and `WellDefinedMathlib`.
 
 ## Wrong conditions (the obligation is false or unrelated to any junk)
 

@@ -18,8 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/227582.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
 /-!
 # Representation of sequence terms by harmonic numbers $\lfloor \frac{1}{2H(n) - H(n^2+n-1) - \gamma} \rfloor$
 
@@ -38,10 +36,9 @@ The sequence is 1-indexed in OEIS, so $a(n)$ is the $(n-1)$-th term of the 0-ind
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/227582.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/227582.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA227582
 

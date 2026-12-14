@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/79727.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # $a(n) = \sum_{k=0}^n \binom{2k}{k}^3$
 
@@ -32,10 +29,9 @@ $$a(n) = \sum_{k=0}^n \binom{2k}{k}^3$$
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/79727.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/79727.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 -- ported: inlined from `FormalConjectures/OEIS/3625.lean`, which the upstream file imports.
 

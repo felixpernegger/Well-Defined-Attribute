@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Kourovka/19_25.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Conjecture 19.25
 
@@ -31,10 +28,9 @@ by B. Curtin, G. R. Pourgholi
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Kourovka/19_25.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Kourovka/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Kourovka/19_25.lean` (formal-conjectures), then maintained by
+hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/Kourovka/RESULTS.md` for the triage. -/
 
 open scoped Nat Group
 

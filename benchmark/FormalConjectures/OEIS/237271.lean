@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/237271.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Number of parts in the symmetric representation of $\sigma(n)$
 
@@ -39,10 +36,9 @@ which is a known characterization of the sequence.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/237271.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/237271.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA237271
 

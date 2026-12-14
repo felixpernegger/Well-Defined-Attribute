@@ -18,10 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/86766.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
-
 /-!
 # Smallest $r$ such that (concatenation of $n$, $r$ times) $\cdot 10 + 1$ is prime
 
@@ -35,10 +31,9 @@ $n \cdot \sum_{i=0}^{r-1} (10^d)^i$, where $d$ is the number of digits of $n$.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/86766.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/86766.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA86766
 

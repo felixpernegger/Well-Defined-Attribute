@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/105565.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Indicator sequence for 5 Fibonacci numbers with n digits
 
@@ -35,10 +32,9 @@ and $\beta = \log(5)/(2\log(\phi)) - 1$.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/105565.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/105565.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA105565
 

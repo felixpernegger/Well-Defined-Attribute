@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/117545.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Least $k$ such that cyclotomic polynomial $\Phi_k(n)$ is prime
 
@@ -32,10 +29,9 @@ where $\Phi_k(n)$ is the $k$-th cyclotomic polynomial evaluated at $n$.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/117545.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/117545.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA117545
 

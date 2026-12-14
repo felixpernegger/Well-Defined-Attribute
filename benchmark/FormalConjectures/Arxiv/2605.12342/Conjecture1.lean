@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/2605.12342/Conjecture1.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Fernandes' conjecture on the 2-generation of even direct product permutation groups
 
@@ -51,10 +48,9 @@ rank $2$ (i.e., is $2$-generated).
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Arxiv/2605.12342/Conjecture1.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Arxiv/2605.12342/Conjecture1.lean` (formal-conjectures), then
+maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the
+markers, and `benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
 
 namespace Arxiv.«2605.12342»
 

@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/303656.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Sum of two squares, a power of 3, and a power of 5
 
@@ -43,10 +40,9 @@ Zhi-Wei Sun has offered a \$3,500 prize for the first proof.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/303656.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/303656.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA303656
 

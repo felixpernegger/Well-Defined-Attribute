@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Other/Rule30.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # The Rule 30 Prize Problems
 
@@ -46,10 +43,9 @@ model-relative and has no canonical model-independent phrasing. All three are op
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Other/Rule30.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Other/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Other/Rule30.lean` (formal-conjectures), then maintained by
+hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/Other/RESULTS.md` for the triage. -/
 
 namespace Rule30
 

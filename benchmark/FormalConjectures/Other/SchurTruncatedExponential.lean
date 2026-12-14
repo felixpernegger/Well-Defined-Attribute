@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Other/SchurTruncatedExponential.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Schur's theorem on Galois groups of truncated exponential polynomials
 
@@ -31,10 +28,9 @@ public import WellDefinedBenchmark
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Other/SchurTruncatedExponential.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Other/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Other/SchurTruncatedExponential.lean` (formal-conjectures),
+then maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and
+the markers, and `benchmark/FormalConjectures/Other/RESULTS.md` for the triage. -/
 
 /-
 Note: This was asked by Nick Katz. Quasi-autoformalized using Claude 4.0 Sonnet.

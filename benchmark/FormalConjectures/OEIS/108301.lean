@@ -18,10 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/108301.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
-
 /-!
 # Digital sum of the Fermat number $2^{2^n} + 1$
 
@@ -34,10 +30,9 @@ The conjecture asks if there are any prime numbers in this sequence beyond $n=11
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/108301.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/108301.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA108301
 

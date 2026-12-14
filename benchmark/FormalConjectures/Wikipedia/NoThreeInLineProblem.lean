@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/NoThreeInLineProblem.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # No-three-in-line problem
 
@@ -32,10 +29,9 @@ This file is a Wikipedia-facing entry point for the formalization in
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Wikipedia/NoThreeInLineProblem.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Wikipedia/NoThreeInLineProblem.lean` (formal-conjectures), then
+maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the
+markers, and `benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
 
 -- ported: inlined from `FormalConjectures/GreensOpenProblems/72.lean`, which the upstream file imports.
 

@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/1308.0994/BoxdotConjecture.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Boxdot Conjecture
 
@@ -37,10 +34,9 @@ has been studied in several works. In particular, see:
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Arxiv/1308.0994/BoxdotConjecture.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Arxiv/1308.0994/BoxdotConjecture.lean` (formal-conjectures),
+then maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and
+the markers, and `benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
 
 namespace Arxiv.«1308.0994»
 

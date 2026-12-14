@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Mathoverflow/10799.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Optimal monotone families for the discrete isoperimetric inequality
 
@@ -38,10 +35,9 @@ public import WellDefinedBenchmark
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Mathoverflow/10799.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Mathoverflow/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Mathoverflow/10799.lean` (formal-conjectures), then maintained
+by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/Mathoverflow/RESULTS.md` for the triage. -/
 
 namespace Mathoverflow10799
 

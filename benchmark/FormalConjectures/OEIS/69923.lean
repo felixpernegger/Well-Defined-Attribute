@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/69923.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Number of primes $p$ such that $2^n \le p \le 2^n + \mathrm{prime}(n)$
 
@@ -34,10 +31,9 @@ for $n \ge 1$, and $a(0) = 0$.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/69923.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/69923.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA69923
 

@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/2501.03234/ArithmeticSumS.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # An Arithmetic Sum Associated with the Classical Theta Function
 
@@ -31,10 +28,9 @@ by *Bruce C. Berndt, Raghavendra N. Bhat, Jeffrey L. Meyer, Likun Xie, Alexandru
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Arxiv/2501.03234/ArithmeticSumS.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Arxiv/2501.03234/ArithmeticSumS.lean` (formal-conjectures),
+then maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and
+the markers, and `benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
 
 namespace Arxiv.«2501.03234»
 

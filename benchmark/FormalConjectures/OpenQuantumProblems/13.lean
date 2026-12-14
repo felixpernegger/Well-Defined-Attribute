@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OpenQuantumProblems/13.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Open Quantum Problem 13: Mutually unbiased bases
 
@@ -126,10 +123,9 @@ This is why the theorem `mutuallyUnbiasedBases_dim6` is marked as an open resear
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OpenQuantumProblems/13.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OpenQuantumProblems/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OpenQuantumProblems/13.lean` (formal-conjectures), then
+maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the
+markers, and `benchmark/FormalConjectures/OpenQuantumProblems/RESULTS.md` for the triage. -/
 
 noncomputable section
 namespace OpenQuantumProblem13

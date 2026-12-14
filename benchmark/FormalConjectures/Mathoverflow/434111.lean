@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Mathoverflow/434111.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Are prime numbers among sums of prime numbers distributed as $\frac n{2\ln(n)}$?
 
@@ -35,10 +32,9 @@ Among the Sums of the First `2n` Primes*, [arXiv:1804.04198](https://arxiv.org/a
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Mathoverflow/434111.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Mathoverflow/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Mathoverflow/434111.lean` (formal-conjectures), then maintained
+by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/Mathoverflow/RESULTS.md` for the triage. -/
 
 namespace MathOverflow434111
 

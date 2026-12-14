@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/2607.06396/AlonTarsi.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # The Alon-Tarsi short cycle cover conjecture
 
@@ -37,10 +34,9 @@ $\frac{7}{5}|E|$.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Arxiv/2607.06396/AlonTarsi.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Arxiv/2607.06396/AlonTarsi.lean` (formal-conjectures), then
+maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the
+markers, and `benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
 
 open Finset SimpleGraph
 

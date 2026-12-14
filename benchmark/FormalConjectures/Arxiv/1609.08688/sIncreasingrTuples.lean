@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Arxiv/1609.08688/sIncreasingrTuples.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # The length of an $s$-increasing sequence of $r$-tuples
 
@@ -37,10 +34,9 @@ including Conjecture 1.8.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Arxiv/1609.08688/sIncreasingrTuples.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Arxiv/1609.08688/sIncreasingrTuples.lean` (formal-conjectures),
+then maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and
+the markers, and `benchmark/FormalConjectures/Arxiv/RESULTS.md` for the triage. -/
 
 namespace Arxiv.«1609.08688»
 

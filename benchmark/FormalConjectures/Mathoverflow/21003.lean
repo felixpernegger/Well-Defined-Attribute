@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Mathoverflow/21003.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Mathoverflow 21003
 
@@ -33,10 +30,9 @@ asked by user [*Z.H.*](https://mathoverflow.net/users/5098/z-h)
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Mathoverflow/21003.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Mathoverflow/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Mathoverflow/21003.lean` (formal-conjectures), then maintained
+by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/Mathoverflow/RESULTS.md` for the triage. -/
 
 open scoped Polynomial
 

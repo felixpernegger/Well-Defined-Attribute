@@ -1,20 +1,19 @@
-# arXiv papers in the new design: results
+# arXiv papers: results
 
-The 30 files of `Archive/benchmark/FormalConjectures/Arxiv/` (one subfolder per arXiv id), ported to
-the new design (`benchmark/README.md`): 89 statement checks (84 main statements and the 5
-recursive local definitions `S`, `firstKindTerm`, `secondKindTerm`, `t`, `Formula.subst`, as in
-old), and 73 local definitions checked against their explicit conditions where they are declared.
-`status.tsv` is the last run.
+The 30 files of `benchmark/FormalConjectures/Arxiv/` (one subfolder per arXiv id; source, setup and
+markers: `benchmark/README.md`; formal-conjectures commit `12eb5ac3`): 89 statement checks (84 main
+statements and the 5 recursive local definitions `S`, `firstKindTerm`, `secondKindTerm`, `t`,
+`Formula.subst`), and 73 local definitions checked against their explicit conditions where they are
+declared. The statements are the declarations tagged `category research …` or `textbook`.
+`status.tsv` is the last run (`python3 scripts/benchmark.py run arxiv`).
 
 **72 of the 89 statements are certified (2 through a `sorry`), 17 fail; no definition fails its
-own check; every failure is triaged.** Old: 71 certified, 18 failing. No statement is false,
-vacuous or weaker than intended because of junk; `TanArctanSum.x_succ` still depends on
-`A n ≠ 0` (`A_ne_zero`, sorried: Cilleruelo 2008), as in old.
-
-## Differences from the old design
-
-None: every verdict is the old one, with the old triage comment (18 failures: 11
-`junk, self-refuting`, 7 `junk, benign`).
+own check; every failure is triaged.** No statement is false, vacuous or weaker than intended
+because of junk. One statement depends on a junk value being unreachable: the textbook identity
+`TanArctanSum.x_succ` would fail at a pole of the tangent (`A n = 0` makes `x n` the junk `0`, the
+left side `-1 / (n + 1)` and the right side `n + 1`). There is no pole: `A n = 0` would make
+`∏_{k ≤ n} (1 + k²) = B n ^ 2` a square, which by Cilleruelo (2008) only happens for `n = 3`, where
+`A 3 = -10` (`A_ne_zero`, sorried; `x_succ` and `x_eq_tan_sum_arctan` rest on it).
 
 ## Summary
 
@@ -28,37 +27,63 @@ None: every verdict is the old one, with the old triage comment (18 failures: 11
 | `junk, benign` | 6 |
 | **failing** | **17** |
 
-The old hand-proved `well_defined_iff` of local definitions are now the `by` blocks of their
-`@[well_defined …]`: `k`, `directionLift`, `maximalLength`, `S'`,
-`MultiplicativelyIndependent`, `finiteAdditiveConvolution`, `Φ`, `FourProp`, `minModulus`, `x`,
-`kernel`, `angleSum` (16 statements old counted as "through a `well_defined_iff`" are now
-certified by the discharger alone).
+Local definitions with explicit conditions, whose proofs are the `by` blocks of their
+`@[well_defined …]`: `k` (curling number, `if []`: `k = 0` always fits, `k ≤ S.length`),
+`directionLift` (`if []`, the division is guarded by the `if`, up to the cast `ℝ → ℂ`),
+`maximalLength` (`if []`, via `bddAbove_maximalLength`: pigeonhole for `n ≥ 2`), `S'` (`if []`),
+`MultiplicativelyIndependent` (`if [0 < p, 1 < q]`), `finiteAdditiveConvolution`
+(`if (n ! : F) ≠ 0`, genuine junk in positive characteristic, never over `ℝ`), `Φ` (`if p ≠ 0`),
+`FourProp` (`if []`, as `p ⊞_n q` is monic), `minModulus` (`if n ≠ 0`), `x` (TanArctanSum,
+`if A n ≠ 0`), `kernel` and `angleSum` (`if []`). Helper lemmas (`category API`):
+`one_le_secondKindTerm`, `bddAbove_maximalLength`, `nonneg_of_maximalLength_eq_rpow`,
+`omega_ne_zero`, `A_ne_zero` (sorried).
 
-## Port edits (`-- port:`)
+## Typical failures
 
-- `LpRogersShephard`: `lpSum`'s dumped conditions (dummy binder `x`, `Nonempty K` under `∀ u`,
-  which `grind` cannot instantiate) are replaced by the equivalent `[0 < p, Nonempty K,
-  ∀ u, BddAbove …, ∀ u, 0 ≤ h_K u, …]` (`p ≠ 0` and `h_K 0 = 0 → 0 ≤ p` give `0 < p`);
-  `rsConstant`'s dummy `∀ n, q ≠ 0` dropped. The old `lpSum_wellDefinedAt` /
-  `rsConstant_wellDefinedAt` (stated with `WellDefinedAt`) become `bddAbove_supportFunction`,
-  `supportFunction_nonneg`, `rsConstant_conds`, `IsParallelogramAtOrigin.isCompact_zero_mem`, and
-  a file-local macro `lp_conds` shared by the three statements.
-- Lemmas moved before the definition whose check uses them: `exists_pair_of_mem_Icc`,
+- **`minDegree` without vertices** (7, self-refuting): `G.minDegree` needs `Nonempty V`; on the
+  empty graph it is `0`, which falsifies `0 < G.minDegree` (IndependentDomination, both parities)
+  and `k ≤ G.minDegree` with `k ≥ 3` (DeanCycles, all 5). Where the graph is `k`-connected
+  (`BondyLongestCycles`) `Nonempty V` follows and the checks pass.
+- **Division inside the hypothesis that pins it down** (self-refuting): `1 / q` at `q = 0` in
+  `hq : 1 / p + 1 / q = 1` leaves `1 / p = 1`, refuted by `1 < p` (LpRogersShephard, 3);
+  `2 * 0 - 1 = 0` in `secondKindTerm 0` where `p = 0` is not prime (CunninghamChain).
+- **Limits** (benign): `Z t⁻¹` at the isolated singular `t` (and `t = 0`) under `𝓝[>] 0`
+  (MicroscopicWeighting, 3); `log N` at `N = 0` (TanArctanSum `exceptional_ncard_le`).
+- **Junk with the intended value** (benign): `f 0 v + i` wrapping in `Fin (2n + 1)` is the
+  intended cyclic shift (Kotzig); `numPrimeFactors G - 2` truncating for `p`-groups, which are
+  nilpotent anyway (Conjecture5_5).
+
+## Notes on the checks
+
+- `LpRogersShephard`: `lpSum` has the conditions `[0 < p, Nonempty K, ∀ u, BddAbove …,
+  ∀ u, 0 ≤ h_K u, …]` (`p ≠ 0` and `h_K 0 = 0 → 0 ≤ p` give `0 < p`), proved by the lemmas
+  `bddAbove_supportFunction`, `supportFunction_nonneg`, `rsConstant_conds`,
+  `IsParallelogramAtOrigin.isCompact_zero_mem` and a file-local macro `lp_conds` shared by the three
+  statements.
+- Lemmas that a definition's check needs must precede the definition: `exists_pair_of_mem_Icc`,
   `bddAbove_maximalLength` (sIncreasingrTuples), `omega_ne_zero` (TanArctanSum).
-- `Conjecture5_5`: leftover `wd_unfold` removed from the statement proofs.
-- The two old `-- tool:` workarounds for `unfold` are reverted to upstream's proofs
-  (`unfold S` in ArithmeticSumS, `unfold IsIncreasing₂ sequenceProduct tripleProduct lt₂` in
-  sIncreasingrTuples): `unfold` works on these definitions in the new design.
+- `unfold` works on the local definitions (`unfold S` in ArithmeticSumS,
+  `unfold IsIncreasing₂ sequenceProduct tripleProduct lt₂` in sIncreasingrTuples).
+- `MvPolynomial.coeff` is no longer a constant in Mathlib v4.35 (AtiyahSutcliffe, `p.coeff m`
+  instead).
+- In FirstProof4 the `let c := fun k => …` of `finiteAdditiveConvolution` is inlined. Since a `let`
+  value is checked at its uses, under their guards, this is no longer necessary for the check
+  (`c` is only applied to `k ∈ range (n + 1)`).
 
-## Findings
+## Findings about the checker and the tags
 
 1. Conditions under a binder that does not occur in them (`∀ x u, Nonempty K ∧ …`) cannot be
-   used by `grind` (no E-matching trigger) nor by `wd_conds`; the generator's dummy binders make
-   such conditions (`lpSum`).
-2. `grind` still misses casts (`((r : ℝ) : ℂ) ≠ 0`, `(A n : ℚ) ≠ 0`, `0 < (p : ℝ)`, `log q ≠ 0`),
-   as in old: `exact_mod_cast`.
-3. Lemmas a definition's check needs must precede the definition (old proved the
-   `well_defined_iff` after them).
+   used by `grind` (no E-matching trigger) nor by `wd_conds`.
+2. **`grind` misses casts**: `((r : ℝ) : ℂ) ≠ 0` from `r ≠ 0` (AtiyahSutcliffe), `log (q : ℝ) ≠ 0`
+   from `2 ≤ q` (Furstenberg), `↑n = 0 → 0 ≤ e` from `1 < n` (the `rpow` side condition,
+   sIncreasingrTuples, Books' `waldschmidt`), `(A n : ℚ) ≠ 0`, `0 < (p : ℝ)`; `exact_mod_cast` /
+   `norm_cast at h; omega` close them.
+3. Suggested shared changes: the tag of `SimpleGraph.indepDominationNumber` (`∃ D, IsIndepDominating
+   D`) holds for every finite graph (a maximal independent set dominates; proved by hand in
+   IndependentDomination), so an `if []` tag under `[Fintype α]` in the mirror would save the
+   proof; likewise `BddAbove G.cycleLengths` for finite graphs (`IsTrail.length_le_card_edgeFinset`,
+   BondyLongestCycles). Recurring leaves that a named tactic could cover: `Fintype.card_ne_zero`,
+   `Set.toFinite _`, `MeasureTheory.measure_ne_top`, `Nonempty V` from `k < Fintype.card V`.
 
 ## Tagging `Filter.Eventually` (2026-10-28)
 

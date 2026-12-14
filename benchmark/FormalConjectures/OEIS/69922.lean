@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/69922.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Number of primes $p$ such that $n^n \le p \le n^n + n^2$
 
@@ -32,10 +29,9 @@ $$a(n) = |\{p \text{ prime} \mid n^n \le p \le n^n + n^2\}|$$
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/69922.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/69922.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA69922
 

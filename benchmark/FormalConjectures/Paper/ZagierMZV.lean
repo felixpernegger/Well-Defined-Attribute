@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Paper/ZagierMZV.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Zagier's Conjecture on Multiple Zeta Values
 
@@ -37,10 +34,9 @@ public import WellDefinedBenchmark
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Paper/ZagierMZV.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Paper/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Paper/ZagierMZV.lean` (formal-conjectures), then maintained by
+hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/Paper/RESULTS.md` for the triage. -/
 
 -- TODO(jgd) There are additional conjectures in Co18 which would be nice to formalize.
 

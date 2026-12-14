@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/308734.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Four-square conjecture with powers of 2, 3, and 5
 
@@ -42,10 +39,9 @@ Zhi-Wei Sun has offered a \$2,500 prize for the first proof.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/308734.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/308734.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA308734
 

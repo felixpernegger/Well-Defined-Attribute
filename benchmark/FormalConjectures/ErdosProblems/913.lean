@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/913.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Erdős Problem 913
 
@@ -31,10 +28,9 @@ Reviewed by @b-mehta on 2025-05-27
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/ErdosProblems/913.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/ErdosProblems/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/ErdosProblems/913.lean` (formal-conjectures), then maintained
+by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/ErdosProblems/RESULTS.md` for the triage. -/
 
 namespace Erdos913
 

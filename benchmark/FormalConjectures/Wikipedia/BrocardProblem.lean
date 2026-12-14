@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/BrocardProblem.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Brocard's Problem
 
@@ -34,10 +31,9 @@ This file points to the canonical formalization in `FormalConjectures.ErdosProbl
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Wikipedia/BrocardProblem.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Wikipedia/BrocardProblem.lean` (formal-conjectures), then
+maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the
+markers, and `benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
 
 -- ported: inlined from `FormalConjectures/ErdosProblems/398.lean`, which the upstream file imports.
 

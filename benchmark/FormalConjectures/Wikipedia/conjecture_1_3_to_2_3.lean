@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/conjecture_1_3_to_2_3.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # The $\frac 1 3$–$\frac 2 3$ conjecture
 
@@ -29,10 +26,9 @@ public import WellDefinedBenchmark
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Wikipedia/conjecture_1_3_to_2_3.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Wikipedia/conjecture_1_3_to_2_3.lean` (formal-conjectures),
+then maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and
+the markers, and `benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
 
 namespace Conjecture_1_3_to_2_3
 

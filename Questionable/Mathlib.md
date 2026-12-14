@@ -454,7 +454,6 @@ of the mirror when this folder was created.
 ## Design questions
 
 - `Nat.Pseudoperfect`, `Nat.Abundant`, `Nat.Weird` ([mirror](../WellDefinedMathlib/Mathlib/NumberTheory/FactorisationProperties.lean)):
-  should predicates get conditions at all? `Nat.Abundant 0` is false, not junk. See
-  `Archive/AUDIT.md` §4.
+  should predicates get conditions at all? `Nat.Abundant 0` is false, not junk.
 - `NumberField.absMulHeight₁` ([mirror](../WellDefinedMathlib/Mathlib/NumberTheory/Height/NumberField.lean)):
   the docstring says the junk value is `0`, but the code returns `1`, so `absLogHeight₁` gets `0`.

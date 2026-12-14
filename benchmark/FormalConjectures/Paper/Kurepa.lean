@@ -18,8 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Paper/Kurepa.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
 /-!
 # Kurepa's conjecture
 
@@ -29,10 +27,9 @@ public import WellDefinedBenchmark
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Paper/Kurepa.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Paper/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Paper/Kurepa.lean` (formal-conjectures), then maintained by
+hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/Paper/RESULTS.md` for the triage. -/
 
 namespace Kurepa
 

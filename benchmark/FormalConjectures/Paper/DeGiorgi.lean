@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Paper/DeGiorgi.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # De Giorgi's conjecture
 
@@ -55,10 +52,9 @@ The cases $1 ≤ n ≤ 3$ are solved, while $4 ≤ n ≤ 8$ remains open.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Paper/DeGiorgi.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Paper/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Paper/DeGiorgi.lean` (formal-conjectures), then maintained by
+hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/Paper/RESULTS.md` for the triage. -/
 
 open ContDiff Set InnerProductSpace MeasureTheory EuclideanGeometry
 open scoped Laplacian

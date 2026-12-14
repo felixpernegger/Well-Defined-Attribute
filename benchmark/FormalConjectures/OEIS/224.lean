@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/224.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Number of squares $\bmod n$
 
@@ -33,10 +30,9 @@ This is the cardinality of the set $\{k^2 \bmod n \mid k \in \{0, 1, \dots, n-1\
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/224.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/224.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA224
 

@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/WrittenOnTheWallII/GraphConjecture58.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Written on the Wall II - Conjecture 58
 
@@ -42,10 +39,10 @@ This graph $G$ has $n = 79$ vertices and satisfies:
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/WrittenOnTheWallII/GraphConjecture58.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/WrittenOnTheWallII/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/WrittenOnTheWallII/GraphConjecture58.lean`
+(formal-conjectures), then maintained by hand (edits marked `-- ported:`). See `benchmark/README.md`
+for the source and the markers, and `benchmark/FormalConjectures/WrittenOnTheWallII/RESULTS.md` for
+the triage. -/
 
 namespace WrittenOnTheWallII.GraphConjecture58
 

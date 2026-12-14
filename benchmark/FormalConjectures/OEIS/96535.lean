@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/96535.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Recurrence $a(n) = (a(n-1) + a(n-2)) \pmod n$
 
@@ -31,10 +28,9 @@ $a(0) = a(1) = 1$; $a(n) = (a(n-1) + a(n-2)) \pmod n$.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/96535.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/96535.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA96535
 

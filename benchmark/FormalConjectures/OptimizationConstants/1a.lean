@@ -18,8 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OptimizationConstants/1a.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
 /-!
 # Tao's Optimization constant 1a / An autocorrelation constant related to Sidon sets
 
@@ -37,10 +35,9 @@ public import WellDefinedBenchmark
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OptimizationConstants/1a.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OptimizationConstants/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OptimizationConstants/1a.lean` (formal-conjectures), then
+maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the
+markers, and `benchmark/FormalConjectures/OptimizationConstants/RESULTS.md` for the triage. -/
 
 open MeasureTheory Set
 

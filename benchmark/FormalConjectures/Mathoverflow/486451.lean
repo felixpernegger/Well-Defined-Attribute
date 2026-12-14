@@ -18,8 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Mathoverflow/486451.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
 /-!
 # Mathoverflow 486451
 
@@ -29,10 +27,9 @@ asked by user [*Junyan Xu*](https://mathoverflow.net/users/3332/junyan-xu)
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Mathoverflow/486451.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Mathoverflow/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Mathoverflow/486451.lean` (formal-conjectures), then maintained
+by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/Mathoverflow/RESULTS.md` for the triage. -/
 
 namespace Mathoverflow486451
 

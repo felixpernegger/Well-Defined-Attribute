@@ -13,13 +13,11 @@ public import Mathlib.Tactic.Attr.Register
 public import LiveLeanTriathlonSorry.Util.Attributes
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/LeanTriathlon/HurwitzApproximation.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
 /-! # LeanTriathlon: `HurwitzApproximation`
 
-Mirrored from `LiveLeanTriathlonSorry/HurwitzApproximation/All.lean` by `scripts/benchmark.py`, then
-maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
-and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
+Mirrored from `LiveLeanTriathlonSorry/HurwitzApproximation/All.lean`, then maintained by hand (edits
+marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
 
 @[expose] public section

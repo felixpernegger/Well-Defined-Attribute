@@ -1,60 +1,60 @@
-problem	theorem	kind	guarded	asymptotic	verdict	goal
-12	green_12	ne_zero	true	false	?	↑(Fintype.card G) ≠ 0
-12	green_12	le	true	false	?	∀ x ∈ univ, (∀ (i j : Fin 5), 1 < 5) ∧ (∀ (i j : Fin 5), ↑i + ↑1 < 5) ∧ (∀ (i j : Fin 5), 2 < 5) ∧ ∀ (i j : Fin 5), ↑i + ↑2 < 5
-14	green_14_variant_2r2	le	false	false	?	1 ≤ 2 * r ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * r ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * sorry.fst ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * r ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * sorry.fst ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * r ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * sorry.fst ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * r ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * sorry.fst ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * r ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * sorry.fst ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * r ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * sorry.fst ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * r ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * r ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * sorry.fst ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * r ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * sorry.fst ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * r ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * sorry.fst ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * r ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * sorry.fst ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * r ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * r ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * sorry.fst ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * r ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * sorry.fst ^ 2
-14	green_14_variant_2r2	le	true	false	?	1 ≤ 2 * r ^ 2
-21	green_21	nonempty	true	false	?	{r | ∃ col, ∀ (x : Fin k → ℕ), (∀ (i : Fin k), 0 < x i) → (∀ (i j : Fin k), col (x i) = col (x j)) → ∑ i, a i * ↑(x i) ≠ 0}.Nonempty
-27	green_27.equivalent	bdd	false	true	?	∀ᶠ (x : ℕ) in primesAtTop, {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x_1}.Nonempty ∧ BddBelow {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.car
-27	green_27.lower	ne_zero	false	true	?	∀ᶠ (x : ℕ) in primesAtTop, 0 < ↑x ∧ 0 < Real.log ↑x ∧ 0 < Real.log (Real.log ↑x) ∧ 0 ≤ Real.log (Real.log (Real.log ↑x)) ∧ 0 < Real.log (Real.log (Real.log ↑x)) ∧ Real.log (Real.log (Real.log (Real.lo
-27	green_27.lower	bdd	true	true	?	∀ᶠ (x : ℕ) in primesAtTop, {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x_1}.Nonempty ∧ BddBelow {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.car
-27	green_27.upper	pos	false	true	?	∀ᶠ (x : ℕ) in primesAtTop, 0 < ↑x
-27	green_27.upper	bdd	true	true	?	∀ᶠ (x : ℕ) in primesAtTop, {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x_1}.Nonempty ∧ BddBelow {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.car
-27	green_27.variants.lower_be23	bdd	true	true	?	∀ᶠ (x : ℕ) in primesAtTop, 0 < ↑x ∧ {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x_1}.Nonempty ∧ BddBelow {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A
-27	green_27.variants.upper_be23	bdd	false	true	?	∀ᶠ (x : ℕ) in primesAtTop, {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x_1}.Nonempty ∧ BddBelow {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.car
-27	green_27.variants.upper_be23	pos	false	true	?	∀ᶠ (x : ℕ) in primesAtTop, 0 < ↑x
-27	green_27.variants.previous_lower	pos	false	true	?	∀ᶠ (x : ℕ) in primesAtTop, 0 < ↑x
-27	green_27.variants.previous_lower	bdd	false	true	?	∀ᶠ (x : ℕ) in primesAtTop, {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x_1}.Nonempty ∧ BddBelow {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.car
-27	green_27.variants.previous_upper	bdd	false	true	?	∀ᶠ (x : ℕ) in primesAtTop, {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x_1}.Nonempty ∧ BddBelow {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.car
-35	c	other	true	false	?	ConvolutionExistsAt f f a✝ (ContinuousLinearMap.lsmul ℝ ℝ) volume
-44	green_44	other	true	false	?	2 ∣ p i
-44	green_44.variants.less_than_sqrt	other	true	false	?	2 ∣ p i
-47	green_47	finite	true	true	?	∀ᶠ (x : ℕ) in atTop, (Nat.Prime x → ((fun a ↦ ↑a) '' A).Finite) ∧ (Nat.Prime x → 2 ∣ x + 1) ∧ (Nat.Prime x → 2 ≠ 0)
-47	green_47	finite	true	true	?	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Iic x).Finite
-51	green_51	le	false	false	?	α ≤ 1
-51	green_51.lower_ap	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, 0 < ↑x ∧ 2 ≠ 0 ∧ 0 ≤ log ↑x ∧ (log ↑x = 0 → 2 ≠ 0) ∧ (log ↑x = 0 → 0 ≤ 1 / 2) ∧ (∀ A ⊆ Finset.Icc 1 x, α * ↑x ≤ ↑A.card → {l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength ↑l}.Nonempty) ∧ (∀ A ⊆
-51	green_51.upper_ap	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ A ⊆ Finset.Icc 1 x, α * ↑x ≤ ↑A.card → {l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength ↑l}.Nonempty) ∧ (∀ A ⊆ Finset.Icc 1 x, α * ↑x ≤ ↑A.card → BddAbove {l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength 
-64	green_64	le	true	false	?	2 ≤ p
-64	green_64	ne_zero	true	false	?	p - 2 ≠ 0
-72	allowedSetSize_le	le	false	false	?	1 ≤ k
-77	α	bdd	false	false	?	∀ x ∈ {S | S.card = n ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x) → 0 < 3) ∧ (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function
-77	α	bdd	true	false	?	∀ x ∈ {S | S.card = n ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x) → 0 < 3) ∧ (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function
-77	α	bdd	true	false	?	∀ x ∈ {S | S.card = n ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x) → 0 < 3) ∧ (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function
-77	green_77	bdd	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x_1) → 0 < 3) ∧ (∀ (x : ℝ) (p :
-82	green_82_lower_bound	finite	true	true	?	∀ᶠ (x : ℕ) in atTop, (∀ (A : Finset ℤ), #A = x → 0 < ↑x) ∧ (∀ (A : Finset ℤ), #A = x → 0 < log ↑x) ∧ (∀ (A : Finset ℤ), #A = x → 0 ≤ log (log ↑x)) ∧ (∀ (A : Finset ℤ), #A = x → log (log ↑x) = 0 → 0 ≤ 
-85	green_85_loose	nonempty	true	true	?	∀ᶠ (x : ℝ) in 𝓝[>] 0, (∀ (A : Set (ℝ × ℝ)), IsOpen A → A ⊆ Icc 0 1 ×ˢ Icc 0 1 → A.Nonempty → SFinite volume) ∧ (∀ (A : Set (ℝ × ℝ)), IsOpen A → A ⊆ Icc 0 1 ×ˢ Icc 0 1 → A.Nonempty → volume A ≠ ⊤) ∧ (∀
+problem	theorem	kind	guarded	asymptotic	goal
+12	green_12	ne_zero	true	false	↑(Fintype.card G) ≠ 0
+12	green_12	le	true	false	∀ x ∈ univ, (∀ (i j : Fin 5), 1 < 5) ∧ (∀ (i j : Fin 5), ↑i + ↑1 < 5) ∧ (∀ (i j : Fin 5), 2 < 5) ∧ ∀ (i j : Fin 5), ↑i + ↑2 < 5
+14	green_14_variant_2r2	le	false	false	1 ≤ 2 * r ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * r ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * sorry.fst ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * r ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * sorry.fst ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * r ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * sorry.fst ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * r ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * sorry.fst ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * r ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * sorry.fst ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * r ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * sorry.fst ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * r ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * r ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * sorry.fst ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * r ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * sorry.fst ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * r ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * sorry.fst ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * r ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * sorry.fst ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * r ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * r ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * sorry.fst ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * r ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * sorry.fst ^ 2
+14	green_14_variant_2r2	le	true	false	1 ≤ 2 * r ^ 2
+21	green_21	nonempty	true	false	{r | ∃ col, ∀ (x : Fin k → ℕ), (∀ (i : Fin k), 0 < x i) → (∀ (i j : Fin k), col (x i) = col (x j)) → ∑ i, a i * ↑(x i) ≠ 0}.Nonempty
+27	green_27.equivalent	bdd	false	true	∀ᶠ (x : ℕ) in primesAtTop, {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x_1}.Nonempty ∧ BddBelow {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.car
+27	green_27.lower	ne_zero	false	true	∀ᶠ (x : ℕ) in primesAtTop, 0 < ↑x ∧ 0 < Real.log ↑x ∧ 0 < Real.log (Real.log ↑x) ∧ 0 ≤ Real.log (Real.log (Real.log ↑x)) ∧ 0 < Real.log (Real.log (Real.log ↑x)) ∧ Real.log (Real.log (Real.log (Real.lo
+27	green_27.lower	bdd	true	true	∀ᶠ (x : ℕ) in primesAtTop, {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x_1}.Nonempty ∧ BddBelow {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.car
+27	green_27.upper	pos	false	true	∀ᶠ (x : ℕ) in primesAtTop, 0 < ↑x
+27	green_27.upper	bdd	true	true	∀ᶠ (x : ℕ) in primesAtTop, {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x_1}.Nonempty ∧ BddBelow {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.car
+27	green_27.variants.lower_be23	bdd	true	true	∀ᶠ (x : ℕ) in primesAtTop, 0 < ↑x ∧ {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x_1}.Nonempty ∧ BddBelow {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A
+27	green_27.variants.upper_be23	bdd	false	true	∀ᶠ (x : ℕ) in primesAtTop, {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x_1}.Nonempty ∧ BddBelow {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.car
+27	green_27.variants.upper_be23	pos	false	true	∀ᶠ (x : ℕ) in primesAtTop, 0 < ↑x
+27	green_27.variants.previous_lower	pos	false	true	∀ᶠ (x : ℕ) in primesAtTop, 0 < ↑x
+27	green_27.variants.previous_lower	bdd	false	true	∀ᶠ (x : ℕ) in primesAtTop, {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x_1}.Nonempty ∧ BddBelow {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.car
+27	green_27.variants.previous_upper	bdd	false	true	∀ᶠ (x : ℕ) in primesAtTop, {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.card = x_1}.Nonempty ∧ BddBelow {x_1 | ∃ A, ∃ (_ : 2 ≤ A.card) (_ : HasNoUniqueRepresentation A), ↑A.car
+35	c	other	true	false	ConvolutionExistsAt f f a✝ (ContinuousLinearMap.lsmul ℝ ℝ) volume
+44	green_44	other	true	false	2 ∣ p i
+44	green_44.variants.less_than_sqrt	other	true	false	2 ∣ p i
+47	green_47	finite	true	true	∀ᶠ (x : ℕ) in atTop, (Nat.Prime x → ((fun a ↦ ↑a) '' A).Finite) ∧ (Nat.Prime x → 2 ∣ x + 1) ∧ (Nat.Prime x → 2 ≠ 0)
+47	green_47	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Iic x).Finite
+51	green_51	le	false	false	α ≤ 1
+51	green_51.lower_ap	bdd	true	true	∀ᶠ (x : ℕ) in atTop, 0 < ↑x ∧ 2 ≠ 0 ∧ 0 ≤ log ↑x ∧ (log ↑x = 0 → 2 ≠ 0) ∧ (log ↑x = 0 → 0 ≤ 1 / 2) ∧ (∀ A ⊆ Finset.Icc 1 x, α * ↑x ≤ ↑A.card → {l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength ↑l}.Nonempty) ∧ (∀ A ⊆
+51	green_51.upper_ap	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ A ⊆ Finset.Icc 1 x, α * ↑x ≤ ↑A.card → {l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength ↑l}.Nonempty) ∧ (∀ A ⊆ Finset.Icc 1 x, α * ↑x ≤ ↑A.card → BddAbove {l | ∃ s ⊆ ↑A + ↑A, s.IsAPOfLength 
+64	green_64	le	true	false	2 ≤ p
+64	green_64	ne_zero	true	false	p - 2 ≠ 0
+72	allowedSetSize_le	le	false	false	1 ≤ k
+77	α	bdd	false	false	∀ x ∈ {S | S.card = n ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x) → 0 < 3) ∧ (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function
+77	α	bdd	true	false	∀ x ∈ {S | S.card = n ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x) → 0 < 3) ∧ (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function
+77	α	bdd	true	false	∀ x ∈ {S | S.card = n ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x) → 0 < 3) ∧ (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function
+77	green_77	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x_1) → 0 < 3) ∧ (∀ (x : ℝ) (p :
+82	green_82_lower_bound	finite	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (A : Finset ℤ), #A = x → 0 < ↑x) ∧ (∀ (A : Finset ℤ), #A = x → 0 < log ↑x) ∧ (∀ (A : Finset ℤ), #A = x → 0 ≤ log (log ↑x)) ∧ (∀ (A : Finset ℤ), #A = x → log (log ↑x) = 0 → 0 ≤ 
+85	green_85_loose	nonempty	true	true	∀ᶠ (x : ℝ) in 𝓝[>] 0, (∀ (A : Set (ℝ × ℝ)), IsOpen A → A ⊆ Icc 0 1 ×ˢ Icc 0 1 → A.Nonempty → SFinite volume) ∧ (∀ (A : Set (ℝ × ℝ)), IsOpen A → A ⊆ Icc 0 1 ×ˢ Icc 0 1 → A.Nonempty → volume A ≠ ⊤) ∧ (∀

@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Paper/Rupert.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Is Every Convex Polyhedron Rupert?
 
@@ -72,10 +69,9 @@ Question: are all convex polyhedra with nonempty interior Rupert?
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Paper/Rupert.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Paper/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Paper/Rupert.lean` (formal-conjectures), then maintained by
+hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/Paper/RESULTS.md` for the triage. -/
 
 namespace Rupert
 

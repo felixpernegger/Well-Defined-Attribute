@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/194806.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Size of smallest subset of $\{1, 2, \dots, n\}$ with distinct subset sums
 
@@ -35,10 +32,9 @@ where $S \cdot S$ is the set of all products of elements of $S$.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/194806.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/194806.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA194806
 

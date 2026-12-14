@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Other/GerstenhaberThreeMatrices.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # The Gerstenhaber problem for three commuting matrices
 
@@ -42,10 +39,9 @@ commuting matrices. The bound fails for four or more pairwise commuting matrices
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Other/GerstenhaberThreeMatrices.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Other/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Other/GerstenhaberThreeMatrices.lean` (formal-conjectures),
+then maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and
+the markers, and `benchmark/FormalConjectures/Other/RESULTS.md` for the triage. -/
 
 namespace Gerstenhaber
 

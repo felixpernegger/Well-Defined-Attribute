@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/92.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Erdős Problem 92
 
@@ -33,10 +30,9 @@ these too. See `FormalConjectures.ErdosProblems.«90»`.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/ErdosProblems/92.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/ErdosProblems/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/ErdosProblems/92.lean` (formal-conjectures), then maintained by
+hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/ErdosProblems/RESULTS.md` for the triage. -/
 
 open Filter
 open scoped EuclideanGeometry

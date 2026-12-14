@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Paper/DegreeSequencesTriangleFree.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 Title: Degree sequences in triangle-free graphs
 Authors: P. Erdős, S. Fajtlowicz and W. Staton,
@@ -29,10 +26,9 @@ Published in Discrete Mathematics 92 (1991) 85–88.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Paper/DegreeSequencesTriangleFree.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Paper/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Paper/DegreeSequencesTriangleFree.lean` (formal-conjectures),
+then maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and
+the markers, and `benchmark/FormalConjectures/Paper/RESULTS.md` for the triage. -/
 
 open BigOperators
 open scoped Finset

@@ -20,7 +20,6 @@ public import WellDefinedBenchmark
 
 @[expose] public section
 
--- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/Brennanconjecture.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
 -- tool: the delegations of integrals nest the checks of conditions deeper than the default 8.
 set_option well_defined.maxConditionDepth 16
 
@@ -34,10 +33,9 @@ set_option well_defined.maxConditionDepth 16
 - [arXiv:2512.09330](https://arxiv.org/abs/2512.09330)
 -/
 
-/-! Mirrored from `FormalConjectures/Wikipedia/Brennanconjecture.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Wikipedia/Brennanconjecture.lean` (formal-conjectures), then
+maintained by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the
+markers, and `benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
 
 namespace BrennanConjecture
 

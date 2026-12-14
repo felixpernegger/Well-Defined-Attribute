@@ -12,13 +12,11 @@ public import Mathlib.Tactic.NormNum.GCD
 public import LiveLeanTriathlonSorry.Util.Attributes
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/LeanTriathlon/InverseEigenvalue.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
 /-! # LeanTriathlon: `InverseEigenvalue`
 
-Mirrored from `LiveLeanTriathlonSorry/InverseEigenvalue/All.lean` by `scripts/benchmark.py`, then
-maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the source
-and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
+Mirrored from `LiveLeanTriathlonSorry/InverseEigenvalue/All.lean`, then maintained by hand (edits
+marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
 
 @[expose] public section

@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/92243.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Tug of war score between prime gap increases and decreases
 
@@ -33,10 +30,9 @@ if the $k$-th prime gap is greater (resp. less) than the previous prime gap.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/92243.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/92243.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA92243
 

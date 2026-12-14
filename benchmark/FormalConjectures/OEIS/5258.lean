@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/5258.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Apéry numbers
 
@@ -33,10 +30,9 @@ $$a(n) = \sum_{k=0}^n \binom{n}{k}^2 \binom{n+k}{k}$$
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/5258.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/5258.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA5258
 

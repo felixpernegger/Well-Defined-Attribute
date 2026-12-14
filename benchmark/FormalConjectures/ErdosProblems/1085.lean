@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/ErdosProblems/1085.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Erdős Problem 1085
 
@@ -32,10 +29,9 @@ of points which are distance 1 apart. Estimate f_d(n).
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/ErdosProblems/1085.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/ErdosProblems/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/ErdosProblems/1085.lean` (formal-conjectures), then maintained
+by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/ErdosProblems/RESULTS.md` for the triage. -/
 
 open Filter Real
 open scoped EuclideanGeometry Topology

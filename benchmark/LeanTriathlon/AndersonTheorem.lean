@@ -16,14 +16,11 @@ public import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.InnerRegular
 public import LiveLeanTriathlonSorry.Mathlib.MeasureTheory.IsEssBdd
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/LeanTriathlon/AndersonTheorem.lean` by
--- `scripts/benchmark.py port`; see `benchmark/README.md`.
-
 /-! # LeanTriathlon: `AndersonTheorem`
 
-Mirrored from `LiveLeanTriathlonSorry/AndersonTheorem/All.lean` by `scripts/benchmark.py`,
-then maintained by hand (edits marked `-- ported:`). See `Archive/benchmark/README.md` for the
-source and the markers, and `Archive/benchmark/LeanTriathlon/RESULTS.md` for the triage.
+Mirrored from `LiveLeanTriathlonSorry/AndersonTheorem/All.lean`, then maintained by hand (edits
+marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/LeanTriathlon/RESULTS.md` for the triage.
 -/
 
 @[expose] public section

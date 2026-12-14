@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Wikipedia/Taxicab.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Taxicab numbers
 
@@ -49,10 +46,9 @@ taxicab number for $k=5$, $m=2$, and $n=2$.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Wikipedia/Taxicab.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Wikipedia/Taxicab.lean` (formal-conjectures), then maintained
+by hand (edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/Wikipedia/RESULTS.md` for the triage. -/
 
 namespace Taxicab
 

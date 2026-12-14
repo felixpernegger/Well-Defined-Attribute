@@ -18,9 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/OEIS/258667.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
-
 /-!
 # Asymptotics of an inner sum formula for $a(n)$
 
@@ -44,10 +41,9 @@ $$a(n) = \begin{cases} 0 & \text{if } n \le 5 \cr
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/OEIS/258667.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/OEIS/258667.lean` (formal-conjectures), then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/FormalConjectures/OEIS/RESULTS.md` for the triage. -/
 
 namespace OeisA258667
 

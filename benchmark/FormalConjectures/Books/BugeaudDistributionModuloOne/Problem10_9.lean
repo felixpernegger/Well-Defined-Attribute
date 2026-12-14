@@ -18,8 +18,6 @@ module
 public import FormalConjecturesUtil
 public import WellDefinedBenchmark
 
--- port: ported from `Archive/benchmark/FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_9.lean` by `scripts/benchmark.py port`; see `benchmark/README.md`.
-
 /-!
 # Bugeaud Collection of Conjectures and Open Questions: Mahler's Z-numbers
 
@@ -37,10 +35,10 @@ See also FormalConjectures/Wikipedia/Mahler32.lean.
 
 @[expose] public section
 
-/-! Mirrored from `FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_9.lean` (formal-conjectures) by
-`scripts/benchmark.py`, then maintained by hand (edits marked `-- ported:`). See
-`Archive/benchmark/README.md` for the source and the markers, and
-`Archive/benchmark/FormalConjectures/Books/RESULTS.md` for the triage. -/
+/-! Mirrored from `FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_9.lean`
+(formal-conjectures), then maintained by hand (edits marked `-- ported:`). See `benchmark/README.md`
+for the source and the markers, and `benchmark/FormalConjectures/Books/RESULTS.md` for the triage.
+-/
 
 -- ported: inlined from `FormalConjectures/Wikipedia/Mahler32.lean`, which the upstream file imports.
 
