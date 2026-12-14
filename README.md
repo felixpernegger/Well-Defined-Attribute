@@ -1,10 +1,31 @@
 # WellDefined
 
-A Lean 4 library for **well-definedness conditions**. Mathlib makes partial functions total by
-returning junk values outside their natural domain (`x / 0 = 0`, `riemannZeta 1`, `sSup ∅`), so a
-statement can be type-correct and still not say what was meant. This library records where a
-function is meaningful, turns a statement into the obligations it must satisfy to never evaluate a
-function on junk, and turns their proofs into kernel-checked certificates.
+A Lean 4 attribute to track junk values of definitions and prove theorems do not depend on them.
+
+All functions in Lean/Mathlib are defined to be total. For example, `Nat.div` has type `Nat -> Nat -> Nat`, which means that even something like `0 / 0` has a meaning in Lean, even though it is not mathematically well-defined.
+
+This can lead to unexpected consequences, so called "misformalisation", meaning a theorem statement in Lean not matching the intended meaning.
+
+In particular, when stating a (landmark) theorem in Lean, it might (not) hold for "trivial" reasons, potentially a bad faith actor could even "hide" a bad proof of a famous conjecture by secretely planting junk values into the conjecture's statement.
+
+This repository implements an attribute that is meant to prevent this.
+
+On a basic level, the attribute `well_defined` does two things:
+
+1) We can tag a definition to declare where we intend for it to be mathematically well-defined.
+
+2) We can tag a theorem to prove that the *statement* (Type) of the theorem is always well defined under the conditions of the definitions it is using.
+
+As a test, we ran the attribute on several published datasets of formalised theorem statements and found many misformalizations grounded on accidental introductions of junk values, see the Benchmark section below.
+
+The attribute is joint work with Floris van Doorn.
+
+This work is still in progress, many edge cases remain to be covered, so do not expect anything to be stable yet.
+
+This repo is almost fully AI written, mainly (but not exclusively) via Claude Opus 5.5.
+
+The rest of this file is a basic introduction and more explanation, written by Fable 5.2. Look at the file `Playground.lean` as an explainer how to use the attribute and its various features.
+
 
 ```lean
 import Mathlib
@@ -103,10 +124,3 @@ has a `RESULTS.md`).
 
 A failing check is a use of a junk value, not necessarily a mistake: most are benign (a degenerate
 case, an unused value, an intended truncation). The results files say for each which it is.
-
-## License
-
-Apache License 2.0, see `LICENSE`. The vendored libraries (`vendor/README.md`) and the problems of
-the benchmarks (`benchmark/README.md`, "Sources") are modified copies of third-party work; both
-files name the sources, their copyright holders and their licenses (Apache 2.0, and MIT for
-miniF2F v1).
