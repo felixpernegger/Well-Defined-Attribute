@@ -1,0 +1,33 @@
+/-
+Copyright (c) 2026 Project Numina. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Numina Team
+-/
+module
+
+public import Mathlib
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import WellDefinedBenchmark
+
+/-! # LeanTriathlon: `CaristiFixedPointTheorem`
+
+Mirrored from `LiveLeanTriathlonSorry/CaristiFixedPointTheorem/All.lean`, then maintained by hand
+(edits marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/LeanTriathlon/RESULTS.md` for the triage.
+-/
+
+@[expose] public section
+
+section Main
+
+open Metric NNReal
+
+@[AMS 54]
+theorem caristi {X : Type*} [MetricSpace X] [CompleteSpace X] {T : X → X} {f : X → ℝ≥0}
+    (hf : LowerSemicontinuous f) (h : ∀ x : X, dist x (T x) ≤ f x - f (T x)) :
+    ∃ x : X, T x = x := by sorry
+
+#well_defined_obligations caristi
+attribute [well_defined] caristi
+
+end Main

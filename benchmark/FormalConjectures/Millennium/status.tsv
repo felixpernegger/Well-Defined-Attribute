@@ -1,0 +1,6 @@
+problem	status	wd_failures	sorries	first_other_error
+BSD	sorry	0	5	
+NavierStokes	pass	0	0	
+Poincare	pass	0	0	
+PvsNP	pass	0	0	
+RiemannHypothesis	fail	1	0	

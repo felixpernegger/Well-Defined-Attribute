@@ -1,0 +1,36 @@
+module
+
+public import Mathlib.MeasureTheory.VectorMeasure.Prod
+import all Mathlib.MeasureTheory.VectorMeasure.Prod
+public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import WellDefinedMathlib.Mathlib.MeasureTheory.VectorMeasure.Integral
+
+/-!
+# Well-definedness tags for `Mathlib.MeasureTheory.VectorMeasure.Prod`
+
+The tags that can first be stated in `Mathlib.MeasureTheory.VectorMeasure.Prod` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
+-/
+
+@[expose] public section
+
+open WellDefined
+
+--| def MeasureTheory.VectorMeasure.prod.{u_2, u_3, u_4, u_5, u_6} {X : Type u_2}
+--|    {Y : Type u_3} {E : Type u_4} {F : Type u_5} {G : Type u_6} {mX : MeasurableSpace X}
+--|    {mY : MeasurableSpace Y} [NormedAddCommGroup E] [NormedSpace ℝ E]
+--|    [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
+--|    (μ : MeasureTheory.VectorMeasure X E) (ν : MeasureTheory.VectorMeasure Y F)
+--|    (B : E →L[ℝ] F →L[ℝ] G) : MeasureTheory.VectorMeasure (X × Y) G
+--|   The product of two vector measures `μ` and `ν` with respect to a continuous bilinear map `B`,
+--|   giving mass `B (μ s) (ν t)` to any measurable product set `s × t`. If such a measure does not
+--|   exist, we use the junk value `0`.
+declare_well_defined {X Y E F G : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] (μ : MeasureTheory.VectorMeasure X E)
+    (ν : MeasureTheory.VectorMeasure Y F) (B : E →L[ℝ] F →L[ℝ] G) :
+    μ.prod ν B if MeasureTheory.VectorMeasure.HasProd μ ν B
+
+/-! ## Tags of operations not declared in this module -/

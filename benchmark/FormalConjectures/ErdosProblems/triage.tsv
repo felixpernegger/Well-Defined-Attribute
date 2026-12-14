@@ -1,0 +1,1300 @@
+problem	theorem	kind	guarded	asymptotic	goal
+1	erdos_1.variants.weaker	ne_zero	true	false	↑A.card ≠ 0
+1	erdos_1.variants.lb	ne_zero	true	true	√↑A.card ≠ 0
+1	erdos_1.variants.lb_strong	ne_zero	true	true	π ≠ 0
+1	erdos_1.variants.lb_strong	pos	true	true	0 ≤ 2 / π
+1	erdos_1.variants.lb_strong	ne_zero	true	true	√↑A.card ≠ 0
+100	erdos_100	other	true	true	∀ᶠ (x : ℕ) in atTop, ∀ (A : Finset ℝ²), A.card = x → DistancesSeparated A → Bornology.IsBounded ↑A
+100	erdos_100.variants.strong	other	false	true	∀ᶠ (x : ℕ) in atTop, ∀ (A : Finset ℝ²), A.card = x → DistancesSeparated A → Bornology.IsBounded ↑A
+100	erdos_100.variants.kanold	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (A : Finset ℝ²), A.card = x → DistancesSeparated A → Bornology.IsBounded ↑A) ∧ (∀ (A : Finset ℝ²), A.card = x → DistancesSeparated A → 4 ≠ 0) ∧ (∀ (A : Finset ℝ²), A.card = x →
+100	erdos_100.variants.guth_katz	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (A : Finset ℝ²), A.card = x → DistancesSeparated A → Bornology.IsBounded ↑A) ∧ (∀ (A : Finset ℝ²), A.card = x → DistancesSeparated A → 0 < ↑x) ∧ ∀ (A : Finset ℝ²), A.card = x →
+1000	erdos_1000	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ Finset.range x, (∀ x ∈ Finset.Icc 1 (n x_1), (∀ j < x_1, x.gcd (n x_1) ∣ n x_1) ∧ ∀ j < x_1, x.gcd (n x_1) ≠ 0) ∧ ↑(n x_1) ≠ 0) ∧ ↑x ≠ 0 erdos_1000.variants.totient_le n 
+1000	erdos_1000.variants.liminf_eq_zero	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ Finset.range x, (∀ x ∈ Finset.Icc 1 (n x_1), (∀ j < x_1, x.gcd (n x_1) ∣ n x_1) ∧ ∀ j < x_1, x.gcd (n x_1) ≠ 0) ∧ ↑(n x_1) ≠ 0) ∧ ↑x ≠ 0
+1000	erdos_1000.variants.liminf_eq_zero	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop (phiAvg n)
+1000	erdos_1000.variants.liminf_eq_zero	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop (phiAvg n)
+1000	erdos_1000.variants.not_tendsto_zero	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ Finset.Icc 1 (n x), (∀ j < x, x_1.gcd (n x) ∣ n x) ∧ ∀ j < x, x_1.gcd (n x) ≠ 0) ∧ ↑(n x) ≠ 0
+1000	erdos_1000.variants.limsup_eq_one	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ Finset.Icc 1 (n x), (∀ j < x, x_1.gcd (n x) ∣ n x) ∧ ∀ j < x, x_1.gcd (n x) ≠ 0) ∧ ↑(n x) ≠ 0
+1000	erdos_1000.variants.limsup_eq_one	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun k ↦ ↑(phiSeq n k) / ↑(n k)
+1000	erdos_1000.variants.limsup_eq_one	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun k ↦ ↑(phiSeq n k) / ↑(n k)
+1000	erdos_1000.variants.limsup_eq_one	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ Finset.Icc 1 (n x), (∀ j < x, x_1.gcd (n x) ∣ n x) ∧ ∀ j < x, x_1.gcd (n x) ≠ 0) ∧ ↑(n x) ≠ 0
+1000	erdos_1000.variants.limsup_eq_one	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun k ↦ ↑(phiSeq n k) / ↑(n k)
+1000	erdos_1000.variants.limsup_eq_one	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun k ↦ ↑(phiSeq n k) / ↑(n k)
+1002	erdos_1002	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ α ∈ Set.Ioo 0 1, 0 < ↑x) ∧ (∀ α ∈ Set.Ioo 0 1, log ↑x ≠ 0) ∧ (∀ α ∈ Set.Ioo 0 1, ∀ x_1 ∈ Finset.Icc 1 x, 2 ≠ 0) ∧ volume {α | α ∈ Set.Ioo 0 1 ∧ 1 / log ↑x * ∑ k ∈ Finset.Icc 1 
+1002	erdos_1002.variants.kesten	ne_zero	true	true	π ≠ 0
+1002	erdos_1002.variants.kesten	other	true	true	CompleteSpace ℝ
+1002	erdos_1002.variants.kesten	ne_zero	true	true	∀ᵐ (x : ℝ) ∂volume.restrict (Set.Iic (ρ * c)), 1 + x ^ 2 ≠ 0
+1002	erdos_1002.variants.kesten	integral	true	true	Integrable (fun t ↦ 1 / (1 + t ^ 2)) (volume.restrict (Set.Iic (ρ * c)))
+1002	erdos_1002.variants.kesten	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, SFinite volume ∧ (∀ (p : ℝ × ℝ) (α β : ℝ), p = (α, β) → α ∈ Set.Icc 0 1 → β ∈ Set.Icc 0 1 → 0 < ↑x) ∧ (∀ (p : ℝ × ℝ) (α β : ℝ), p = (α, β) → α ∈ Set.Icc 0 1 → β ∈ Set.Icc 0 1 → lo
+1003	erdos_1003.variants.eps87	finite	false	true	∀ᶠ (x : ℝ) in atTop, {n | ↑n ≤ x ∧ φ n = φ (n + 1)}.Finite ∧ 0 < x ∧ 3 ≠ 0 ∧ 0 ≤ Real.log x ∧ (Real.log x = 0 → 3 ≠ 0) ∧ (Real.log x = 0 → 0 ≤ 1 / 3) ∧ Real.exp (Real.log x ^ (1 / 3)) ≠ 0
+1005	erdos_1005	nonempty	true	true	∀ᶠ (x : ℕ) in atTop, {k | ∃ x_1 y, IsFarey x x_1 ∧ IsFarey x y ∧ x_1 < y ∧ (x_1.num - y.num) * (↑x_1.den - ↑y.den) < 0 ∧ betweenCount x x_1 y = k}.Nonempty ∧ ↑x ≠ 0
+1005	erdos_1005.variants.constant	nonempty	false	true	∀ᶠ (x : ℕ) in atTop, {k | ∃ x_1 y, IsFarey x x_1 ∧ IsFarey x y ∧ x_1 < y ∧ (x_1.num - y.num) * (↑x_1.den - ↑y.den) < 0 ∧ betweenCount x x_1 y = k}.Nonempty ∧ ↑x ≠ 0
+1009	erdos_1009	other	true	false	4 ∣ n ^ 2
+101	numLinesWithFourPointMax	finite	true	false	S.Finite
+101	numLinesWithFourPointMax	finite	true	false	S.Finite
+101	numLinesWithFourPointMax	finite	true	false	S.Finite
+101	erdos_101	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (x : ℕ) (S : Set ℝ²), S.Finite) ∧ (∀ (x_1 : ℕ) (S : Set ℝ²), S.ncard = x → S.Finite → NonCollinearFor 5 S → ∀ L ∈ {x | ∃ p ∈ S, ∃ q ∈ S, ∃ (_ : p ≠ q), line[ℝ, p, q] = x}, (↑L 
+1014	erdos_1014	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑R(k, x) ≠ 0
+1021	erdos_1021	other	true	true	∀ᶠ (x : ℕ) in atTop, (cliqueSubdivision k).Free ⊥
+1021	erdos_1021.variants.janzer	other	true	true	∀ᶠ (x : ℕ) in atTop, (cliqueSubdivision k).Free ⊥
+1021	erdos_1021.variants.janzer	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, 2 ≠ 0 ∧ 4 * ↑k - 6 ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → 2 ≠ 0) ∧ (↑x = 0 → 4 * ↑k - 6 ≠ 0) ∧ (↑x = 0 → 0 ≤ 3 / 2 - 1 / (4 * ↑k - 6))
+1023	erdos_1023	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {m | ∃ S ⊆ (Finset.Icc 1 x).powerset, S.SubfamilyUnionFree ∧ S.card = m}.Nonempty ∧ BddAbove {m | ∃ S ⊆ (Finset.Icc 1 x).powerset, S.SubfamilyUnionFree ∧ S.card = m}
+1023	erdos_1023.variants.erdos_kleitman	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {m | ∃ S ⊆ (Finset.Icc 1 x).powerset, S.SubfamilyUnionFree ∧ S.card = m}.Nonempty ∧ BddAbove {m | ∃ S ⊆ (Finset.Icc 1 x).powerset, S.SubfamilyUnionFree ∧ S.card = m}
+1023	erdos_1023.variants.hunter	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {m | ∃ S ⊆ (Finset.Icc 1 x).powerset, S.SubfamilyUnionFree ∧ S.card = m}.Nonempty ∧ BddAbove {m | ∃ S ⊆ (Finset.Icc 1 x).powerset, S.SubfamilyUnionFree ∧ S.card = m}
+1023	erdos_1023.variants.hunter	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, 2 ∣ x ∧ 2 ≠ 0
+1028	erdos_1028	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ) (f : ℕ → ℕ → ℤ), (∀ (x y : ℕ), f x y = 1 ∨ f x y = -1) → ∀ X ⊆ Finset.Icc 1 x, ∀ x ∈ X, (∀ x ∈ X, True) ∧ (∀ (x x : ℕ), x ∈ X → True) ∧ ∀ x_1 ∈ {y ∈ X | x < y}, True) ∧
+1028	erdos_1028.variants.lower_bound	bdd	false	true	∀ᶠ (x : ℕ) in atTop, 4 ≠ 0 ∧ (∀ (m : ℕ) (f : ℕ → ℕ → ℤ), (∀ (x y : ℕ), f x y = 1 ∨ f x y = -1) → ∀ X ⊆ Finset.Icc 1 x, ∀ x ∈ X, (∀ x ∈ X, True) ∧ (∀ (x x : ℕ), x ∈ X → True) ∧ ∀ x_1 ∈ {y ∈ X | x < y},
+1028	erdos_1028.variants.upper_bound	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ) (f : ℕ → ℕ → ℤ), (∀ (x y : ℕ), f x y = 1 ∨ f x y = -1) → ∀ X ⊆ Finset.Icc 1 x, ∀ x ∈ X, (∀ x ∈ X, True) ∧ (∀ (x x : ℕ), x ∈ X → True) ∧ ∀ x_1 ∈ {y ∈ X | x < y}, True) ∧
+1028	erdos_1028.variants.erdos_spencer	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ) (f : ℕ → ℕ → ℤ), (∀ (x y : ℕ), f x y = 1 ∨ f x y = -1) → ∀ X ⊆ Finset.Icc 1 x, ∀ x ∈ X, (∀ x ∈ X, True) ∧ (∀ (x x : ℕ), x ∈ X → True) ∧ ∀ x_1 ∈ {y ∈ X | x < y}, True) ∧
+1030	erdos_1030	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑(SimpleGraph.classicalRamsey x x) ≠ 0
+1036	erdos_1036	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (G : SimpleGraph (Fin x)), BddAbove {n | ∃ s, G.IsNClique n s}) ∧ (∀ (G : SimpleGraph (Fin x)), 0 < ↑x) ∧ (∀ (G : SimpleGraph (Fin x)), ↑G.cliqueNum ≤ c * Real.log ↑x → BddAbov
+1036	erdos_1036.variants.alon_hajnal	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (G : SimpleGraph (Fin x)), BddAbove {n | ∃ s, G.IsNClique n s}) ∧ (∀ (G : SimpleGraph (Fin x)), 0 < ↑x) ∧ (∀ (G : SimpleGraph (Fin x)), ↑G.cliqueNum ≤ c * Real.log ↑x → BddAbov
+1036	erdos_1036.variants.erdos_hajnal	finite	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (G : SimpleGraph (Fin x)), 0 < ↑x) ∧ (∀ (G : SimpleGraph (Fin x)), NoLargeBiclique G (c * Real.log ↑x) → 0 ≤ 2) ∧ (∀ (G : SimpleGraph (Fin x)), NoLargeBiclique G (c * Real.log 
+1037	erdos_1037	finite	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (G : SimpleGraph (Fin x)) (d : ℕ) (v : Fin x), (G.neighborSet v).Finite) ∧ (∀ (G : SimpleGraph (Fin x)) (d : ℕ), {v | (G.neighborSet v).ncard = d}.Finite) ∧ (∀ (G : SimpleGraph
+1037	erdos_1037.variants.cambie_chan_hunter	finite	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (G : SimpleGraph (Fin x)) (d : ℕ) (v : Fin x), (G.neighborSet v).Finite) ∧ (∀ (G : SimpleGraph (Fin x)) (d : ℕ), {v | (G.neighborSet v).ncard = d}.Finite) ∧ (∀ (G : SimpleGraph
+1041	exists_connected_component_contains_two_roots	ne_zero	true	false	f ≠ 0
+1041	erdos_1041	ne_zero	true	false	f ≠ 0
+1047	erdos_1047.variants.pommerenke	finite	false	true	∀ᶠ (x : ℕ) in Filter.atTop, (∀ (δ : ℝ), 0 < δ → ∀ (a : ℝ), ↑x ≠ 0) ∧ (∀ (δ : ℝ), 0 < δ → ∀ (a : ℝ), ↑x + 1 ≠ 0) ∧ (∀ (δ : ℝ), 0 < δ → ∀ (a : ℝ), 0 ≤ ↑x) ∧ (∀ (δ : ℝ), 0 < δ → ∀ (a : ℝ), ↑x = 0 → ↑x + 
+1049	lambert_series_eq_num_divisor_sum	ne_zero	false	false	↑t ^ ↑n - 1 ≠ 0
+1049	lambert_series_eq_num_divisor_sum	tsum	false	false	Summable fun n ↦ 1 / (↑t ^ ↑n - 1)
+1049	lambert_series_eq_num_divisor_sum	ne_zero	false	false	↑n ≠ 0
+1049	lambert_series_eq_num_divisor_sum	ne_zero	false	false	↑t ^ ↑n ≠ 0
+1049	lambert_series_eq_num_divisor_sum	tsum	false	false	Summable fun n ↦ ↑(↑n).divisors.card / ↑t ^ ↑n
+1051	erdos_1051	pos	true	false	∀ (n : ℕ), 0 ≤ ↑(a n)
+1051	erdos_1051	ne_zero	true	false	∀ᶠ (x : ℕ) in Filter.atTop, 2 ^ x ≠ 0 ∧ 0 ≤ ↑(a x) ∧ (↑(a x) = 0 → 2 ^ x ≠ 0) ∧ (↑(a x) = 0 → 0 ≤ 1 / 2 ^ x)
+1051	erdos_1051	limsup	true	false	Filter.IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) Filter.atTop fun n ↦ ↑(a n) ^ (1 / 2 ^ n)
+1051	erdos_1051	limsup	true	false	Filter.IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) Filter.atTop fun n ↦ ↑(a n) ^ (1 / 2 ^ n)
+1051	erdos_1051	ne_zero	true	false	∀ (n : ℕ), ↑(a n) * ↑(a (n + 1)) ≠ 0
+1051	erdos_1051	ne_zero	true	false	∀ᶠ (x : ℕ) in Filter.cofinite, ↑(a x) * ↑(a (x + 1)) ≠ 0
+1051	erdos_1051	tsum	true	false	Summable fun n ↦ 1 / (↑(a n) * ↑(a (n + 1)))
+1051	erdos_1051.variants.rapid_growth	ne_zero	true	false	∀ (n : ℕ), ↑(a n) * ↑(a (n + 1)) ≠ 0
+1051	erdos_1051.variants.rapid_growth	ne_zero	true	false	∀ᶠ (x : ℕ) in Filter.cofinite, ↑(a x) * ↑(a (x + 1)) ≠ 0
+1051	erdos_1051.variants.rapid_growth	tsum	true	false	Summable fun n ↦ 1 / (↑(a n) * ↑(a (n + 1)))
+1054	f	ne_zero	true	false	∀ x ∈ Finset.Iio k, (∀ (x : ℕ), m ≠ 0) ∧ ↑x < {x | x ∈ m.divisors}.encard
+1054	f	ne_zero	true	false	∀ x ∈ Finset.Iio k, (∀ (x : ℕ), n ≠ 0) ∧ ↑x < {x | x ∈ n.divisors}.encard
+1054	erdos_1054.parts.iii	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑x ≠ 0 ∧ (↑(f x) = ⊤ ∨ ↑(f x) = ⊥ → ↑x ≠ ⊤ ∧ ↑x ≠ ⊥) f_undefined_at_2 is always well defined f_undefined_at_3 is always well defined
+1057	erdos_1057	finite	false	true	∀ᶠ (x : ℝ) in atTop, {n | _root_.IsCarmichael n ∧ ↑n ≤ x}.Finite ∧ 0 < carmichaelCounting x ∧ 0 < x ∧ Real.log x ≠ 0
+1057	erdos_1057.variants.upper_bound	finite	true	true	∀ᶠ (x : ℝ) in atTop, {n | _root_.IsCarmichael n ∧ ↑n ≤ x}.Finite ∧ 0 < x ∧ 0 < Real.log x ∧ 0 < Real.log (Real.log x) ∧ Real.log (Real.log x) ≠ 0
+1057	erdos_1057.variants.pomerance	finite	false	true	∀ᶠ (x : ℝ) in atTop, {n | _root_.IsCarmichael n ∧ ↑n ≤ x}.Finite ∧ x ≠ 0 ∧ 0 < carmichaelCounting x / x ∧ 0 < x ∧ 0 < Real.log x ∧ 0 < Real.log (Real.log x) ∧ Real.log x * Real.log (Real.log (Real.log
+1057	erdos_1057.variants.agp_infinite	finite	false	true	∀ᶠ (x : ℝ) in atTop, {n | _root_.IsCarmichael n ∧ ↑n ≤ x}.Finite
+1057	erdos_1057.variants.agp_lower_bound	finite	false	true	∀ᶠ (x : ℝ) in atTop, {n | _root_.IsCarmichael n ∧ ↑n ≤ x}.Finite ∧ 7 ≠ 0 ∧ 0 ≤ x ∧ (x = 0 → 7 ≠ 0) ∧ (x = 0 → 0 ≤ 2 / 7)
+1057	erdos_1057.variants.harman_lower_bound	finite	false	true	∀ᶠ (x : ℝ) in atTop, {n | _root_.IsCarmichael n ∧ ↑n ≤ x}.Finite ∧ 0 ≤ x ∧ (x = 0 → 0 ≤ 0.33336704)
+1057	erdos_1057.variants.lichtman_lower_bound	finite	false	true	∀ᶠ (x : ℝ) in atTop, {n | _root_.IsCarmichael n ∧ ↑n ≤ x}.Finite ∧ 0 ≤ x ∧ (x = 0 → 0 ≤ 0.3389)
+1060	erdos_1060.parts.i	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ Iic x, x_1 ≠ 0) ∧ 0 ≤ ↑x ∧ (↑x = 0 → 0 ≤ h✝ x)
+1060	erdos_1060.parts.ii	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Iic x, x_1 ≠ 0
+1062	erdos_1062.parts.ii	finite	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ), ∀ A ⊆ Set.Icc 1 x, ForkFree A → A.Finite) ∧ (∀ i ≤ x, ∀ A ⊆ Set.Icc 1 x, ForkFree A → A.Finite) ∧ (∃ i ≤ x, ∃ A ⊆ Set.Icc 1 x, ForkFree A ∧ A.ncard = i) ∧ ↑x ≠ 0 erdos
+1062	erdos_1062.variants.lebensold_bounds	finite	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ), ∀ A ⊆ Set.Icc 1 x, ForkFree A → A.Finite) ∧ (∀ i ≤ x, ∀ A ⊆ Set.Icc 1 x, ForkFree A → A.Finite) ∧ (∃ i ≤ x, ∃ A ⊆ Set.Icc 1 x, ForkFree A ∧ A.ncard = i) ∧ (0.6725 * ↑x
+1063	erdos_1063.better_upper	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), 2 * x ≤ m → ∀ i0 < x, i0 ≤ m) ∧ (∀ (m : ℕ), 2 * x ≤ m → ∀ i0 < x, ¬m - i0 ∣ m.choose x → ∀ i < x, i ≠ i0 → i ≤ m) ∧ {m | 2 * x ≤ m ∧ ∃ i0 < x, ¬m - i0 ∣ m.choose x ∧ ∀
+1063	erdos_1063.variants.exp_upper_bound	nonempty	true	true	{m | 2 * k ≤ m ∧ ∃ i0 < k, ¬m - i0 ∣ m.choose k ∧ ∀ i < k, i ≠ i0 → m - i ∣ m.choose k}.Nonempty
+1063	erdos_1063.variants.exp_upper_bound	bdd	true	true	BddBelow {m | 2 * k ≤ m ∧ ∃ i0 < k, ¬m - i0 ∣ m.choose k ∧ ∀ i < k, i ≠ i0 → m - i ∣ m.choose k}
+107	su_bound	nonempty	true	true	(cardSet n).Nonempty
+107	su_bound	bdd	true	true	BddBelow (cardSet n)
+107	hmpt_bound	nonempty	true	true	(cardSet n).Nonempty
+107	hmpt_bound	bdd	true	true	BddBelow (cardSet n)
+1072	erdos_1072.parts.ii	bdd	true	true	∀ᶠ (x : ℕ) in atTop ⊓ 𝓟 P, {n | n ! + 1 ≡ 0 [MOD x]}.Nonempty ∧ BddBelow {n | n ! + 1 ≡ 0 [MOD x]} ∧ ↑x ≠ 0
+1072	erdos_1072.variants.littleo	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (p : ℕ), Nat.Prime p → {n | n ! + 1 ≡ 0 [MOD p]}.Nonempty) ∧ (∀ (p : ℕ), Nat.Prime p → BddBelow {n | n ! + 1 ≡ 0 [MOD p]}) ∧ (∀ (p : ℕ), Nat.Prime p → 1 ≤ p) ∧ ({p | Nat.Prime 
+1073	erdos_1073	finite	true	true	{u | u.Composite ∧ ∃ n, n ! + 1 ≡ 0 [MOD u] ∧ u < x}.Finite
+1073	erdos_1073	pos	true	true	↑x = 0 → 0 ≤ o x
+108	erdos_108	other	true	false	¬H.coe.IsAcyclic
+1082	erdos_1082.parts.i	other	true	false	2 ∣ A.card
+1082	erdos_1082.parts.ii	other	true	false	2 ∣ A.card
+1083	erdos_1083	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∃ points, points.card = x) ∧ ↑d ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → ↑d ≠ 0) ∧ (↑x = 0 → 0 ≤ 2 / ↑d - o x)
+1084	erdos_1084.variants.upper_d1	nonempty	false	false	∀ (s : Finset (ℝ^1)), #s = n → Nonempty (IsSeparated' 1 ↑s)
+1084	erdos_1084.variants.upper_d1	bdd	false	false	∀ (s : Finset (ℝ^1)), #s = n → BddAbove (Set.range fun x ↦ unitDistNum s)
+1084	erdos_1084.variants.upper_d1	nonempty	false	false	∀ (s : Finset (ℝ^1)), Nonempty (#s = n)
+1084	erdos_1084.variants.upper_d1	bdd	true	false	BddAbove (Set.range fun x ↦ unitDistNum s)
+1084	erdos_1084.variants.upper_d1	bdd	false	false	∀ (s : Finset (ℝ^1)), BddAbove (Set.range fun x ↦ ⨆ (_ : IsSeparated' 1 ↑s), unitDistNum s)
+1084	erdos_1084.variants.upper_d1	nonempty	false	false	Nonempty (Finset (ℝ^1))
+1084	erdos_1084.variants.upper_d1	bdd	true	false	BddAbove (Set.range fun x ↦ ⨆ (_ : IsSeparated' 1 ↑s), unitDistNum s)
+1084	erdos_1084.variants.upper_d1	bdd	false	false	BddAbove (Set.range fun s ↦ ⨆ (_ : #s = n), ⨆ (_ : IsSeparated' 1 ↑s), unitDistNum s)
+1084	erdos_1084.variants.upper_d1	le	false	false	1 ≤ n
+1084	erdos_1084.variants.easy_upper_d2	nonempty	true	false	∀ (s : Finset ℝ²), #s = n → Nonempty (IsSeparated' 1 ↑s)
+1084	erdos_1084.variants.easy_upper_d2	bdd	true	false	∀ (s : Finset ℝ²), #s = n → BddAbove (Set.range fun x ↦ unitDistNum s)
+1084	erdos_1084.variants.easy_upper_d2	nonempty	true	false	∀ (s : Finset ℝ²), Nonempty (#s = n)
+1084	erdos_1084.variants.easy_upper_d2	bdd	true	false	BddAbove (Set.range fun x ↦ unitDistNum s)
+1084	erdos_1084.variants.easy_upper_d2	bdd	true	false	∀ (s : Finset ℝ²), BddAbove (Set.range fun x ↦ ⨆ (_ : IsSeparated' 1 ↑s), unitDistNum s)
+1084	erdos_1084.variants.easy_upper_d2	nonempty	true	false	Nonempty (Finset ℝ²)
+1084	erdos_1084.variants.easy_upper_d2	bdd	true	false	BddAbove (Set.range fun x ↦ ⨆ (_ : IsSeparated' 1 ↑s), unitDistNum s)
+1084	erdos_1084.variants.easy_upper_d2	bdd	true	false	BddAbove (Set.range fun s ↦ ⨆ (_ : #s = n), ⨆ (_ : IsSeparated' 1 ↑s), unitDistNum s)
+1084	erdos_1084.variants.upper_d2	nonempty	true	false	∀ (s : Finset ℝ²), #s = n → Nonempty (IsSeparated' 1 ↑s)
+1084	erdos_1084.variants.upper_d2	bdd	true	false	∀ (s : Finset ℝ²), #s = n → BddAbove (Set.range fun x ↦ unitDistNum s)
+1084	erdos_1084.variants.upper_d2	nonempty	true	false	∀ (s : Finset ℝ²), Nonempty (#s = n)
+1084	erdos_1084.variants.upper_d2	bdd	true	false	BddAbove (Set.range fun x ↦ unitDistNum s)
+1084	erdos_1084.variants.upper_d2	bdd	true	false	∀ (s : Finset ℝ²), BddAbove (Set.range fun x ↦ ⨆ (_ : IsSeparated' 1 ↑s), unitDistNum s)
+1084	erdos_1084.variants.upper_d2	nonempty	true	false	Nonempty (Finset ℝ²)
+1084	erdos_1084.variants.upper_d2	bdd	true	false	BddAbove (Set.range fun x ↦ ⨆ (_ : IsSeparated' 1 ↑s), unitDistNum s)
+1084	erdos_1084.variants.upper_d2	bdd	true	false	BddAbove (Set.range fun s ↦ ⨆ (_ : #s = n), ⨆ (_ : IsSeparated' 1 ↑s), unitDistNum s)
+1084	erdos_1084.variants.triangular_optimal_d2	nonempty	false	false	∀ (s : Finset ℝ²), #s = 3 * n ^ 2 + 3 * n + 1 → Nonempty (IsSeparated' 1 ↑s)
+1084	erdos_1084.variants.triangular_optimal_d2	bdd	false	false	∀ (s : Finset ℝ²), #s = 3 * n ^ 2 + 3 * n + 1 → BddAbove (Set.range fun x ↦ unitDistNum s)
+1084	erdos_1084.variants.triangular_optimal_d2	nonempty	false	false	∀ (s : Finset ℝ²), Nonempty (#s = 3 * n ^ 2 + 3 * n + 1)
+1084	erdos_1084.variants.triangular_optimal_d2	bdd	true	false	BddAbove (Set.range fun x ↦ unitDistNum s)
+1084	erdos_1084.variants.triangular_optimal_d2	bdd	false	false	∀ (s : Finset ℝ²), BddAbove (Set.range fun x ↦ ⨆ (_ : IsSeparated' 1 ↑s), unitDistNum s)
+1084	erdos_1084.variants.triangular_optimal_d2	nonempty	false	false	Nonempty (Finset ℝ²)
+1084	erdos_1084.variants.triangular_optimal_d2	bdd	true	false	BddAbove (Set.range fun x ↦ ⨆ (_ : IsSeparated' 1 ↑s), unitDistNum s)
+1084	erdos_1084.variants.triangular_optimal_d2	bdd	false	false	BddAbove (Set.range fun s ↦ ⨆ (_ : #s = 3 * n ^ 2 + 3 * n + 1), ⨆ (_ : IsSeparated' 1 ↑s), unitDistNum s)
+1084	erdos_1084.variants.upper_lower_d3	bdd	true	true	∀ᶠ (x : ℕ) in atTop, 3 ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → 3 ≠ 0) ∧ (↑x = 0 → 0 ≤ 2 / 3) ∧ (∀ (s : Finset ℝ³), #s = x → Nonempty (IsSeparated' 1 ↑s)) ∧ (∀ (s : Finset ℝ³), #s = x → BddAbove (Set.range fun x ↦ un
+1085	erdos_1085.variants.lower_d2	bdd	true	true	∀ᶠ (x : ℕ) in atTop, 0 < ↑x ∧ 0 < log ↑x ∧ log (log ↑x) ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → 0 < ↑x) ∧ (↑x = 0 → 0 < log ↑x) ∧ (↑x = 0 → log (log ↑x) ≠ 0) ∧ (↑x = 0 → 0 ≤ 1 + c / log (log ↑x)) ∧ (∀ (s : Finset ℝ²
+1085	erdos_1085.variants.upper_d2	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (s : Finset ℝ²), Nonempty (s.card = x)) ∧ (∀ (s : Finset ℝ²), BddAbove (Set.range fun x ↦ unitDistNum s)) ∧ Nonempty (Finset ℝ²) ∧ (∀ (s : Finset ℝ²), BddAbove (Set.range fun x
+1085	erdos_1085.variants.lower_d3	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (s : Finset ℝ³), Nonempty (s.card = x)) ∧ (∀ (s : Finset ℝ³), BddAbove (Set.range fun x ↦ unitDistNum s)) ∧ Nonempty (Finset ℝ³) ∧ (∀ (s : Finset ℝ³), BddAbove (Set.range fun x
+1085	erdos_1085.variants.upper_d3	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (s : Finset ℝ³), Nonempty (s.card = x)) ∧ (∀ (s : Finset ℝ³), BddAbove (Set.range fun x ↦ unitDistNum s)) ∧ Nonempty (Finset ℝ³) ∧ (∀ (s : Finset ℝ³), BddAbove (Set.range fun x
+1085	erdos_1085.variants.lower_d4_lenz	other	true	false	2 ∣ d
+1085	erdos_1085.variants.lower_d4_lenz	ne_zero	true	false	2 * ↑(d / 2) ≠ 0
+1085	erdos_1085.variants.lower_d4_lenz	nonempty	true	false	∀ (s : Finset (ℝ^d)), Nonempty (s.card = n)
+1085	erdos_1085.variants.lower_d4_lenz	bdd	true	false	∀ (s : Finset (ℝ^d)), BddAbove (Set.range fun x ↦ unitDistNum s)
+1085	erdos_1085.variants.lower_d4_lenz	nonempty	true	false	Nonempty (Finset (ℝ^d))
+1085	erdos_1085.variants.lower_d4_lenz	bdd	true	false	BddAbove (Set.range fun x ↦ unitDistNum s)
+1085	erdos_1085.variants.lower_d4_lenz	bdd	true	false	BddAbove (Set.range fun s ↦ ⨆ (_ : s.card = n), unitDistNum s)
+1085	erdos_1085.variants.upper_d4_erdos	nonempty	true	true	∀ (s : Finset (ℝ^d)), Nonempty (s.card = n)
+1085	erdos_1085.variants.upper_d4_erdos	bdd	true	true	∀ (s : Finset (ℝ^d)), BddAbove (Set.range fun x ↦ unitDistNum s)
+1085	erdos_1085.variants.upper_d4_erdos	nonempty	true	true	Nonempty (Finset (ℝ^d))
+1085	erdos_1085.variants.upper_d4_erdos	bdd	true	true	BddAbove (Set.range fun x ↦ unitDistNum s)
+1085	erdos_1085.variants.upper_d4_erdos	bdd	true	true	BddAbove (Set.range fun s ↦ ⨆ (_ : s.card = n), unitDistNum s)
+1085	erdos_1085.variants.upper_d4_erdos	other	true	true	2 ∣ d
+1085	erdos_1085.variants.upper_d4_erdos	ne_zero	true	true	2 * ↑(d / 2) ≠ 0
+1085	erdos_1085.variants.upper_lower_d5_odd	bdd	true	true	∀ᶠ (x : ℕ) in atTop, 2 ∣ d ∧ 2 ≠ 0 ∧ 1 ≤ d / 2 ∧ 2 * ↑(d / 2) ≠ 0 ∧ 3 ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → 3 ≠ 0) ∧ (↑x = 0 → 0 ≤ 4 / 3) ∧ (∀ (s : Finset (ℝ^d)), Nonempty (s.card = x)) ∧ (∀ (s : Finset (ℝ^d)), Bd
+1088	erdos_1088	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (cardSet x n).Nonempty ∧ BddBelow (cardSet x n) ∧ 0 < 2 ∧ 2 ≠ 1 ∧ 0 < ↑(f x n)
+1089	erdos_1089	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), ∃ points, points.card = m) ∧ {m | n ≤ minimalDistinctDistances (EuclideanSpace ℝ (Fin x)) m}.Nonempty ∧ BddBelow {m | n ≤ minimalDistinctDistances (EuclideanSpace ℝ (F
+1089	erdos_1089.variants.bounds_and_limit	other	true	true	∀ (m : ℕ), ∃ points, points.card = m
+1089	erdos_1089.variants.bounds_and_limit	nonempty	true	true	{m | n ≤ minimalDistinctDistances (EuclideanSpace ℝ (Fin d)) m}.Nonempty
+1089	erdos_1089.variants.bounds_and_limit	bdd	true	true	BddBelow {m | n ≤ minimalDistinctDistances (EuclideanSpace ℝ (Fin d)) m}
+1089	erdos_1089.variants.bounds_and_limit	other	true	true	∀ (m : ℕ), ∃ points, points.card = m
+1089	erdos_1089.variants.bounds_and_limit	nonempty	true	true	{m | n ≤ minimalDistinctDistances (EuclideanSpace ℝ (Fin d)) m}.Nonempty
+1089	erdos_1089.variants.bounds_and_limit	bdd	true	true	BddBelow {m | n ≤ minimalDistinctDistances (EuclideanSpace ℝ (Fin d)) m}
+1089	erdos_1089.variants.bounds_and_limit	ne_zero	true	true	↑(n - 1).factorial ≠ 0
+1089	erdos_1089.variants.bounds_and_limit	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), ∃ points, points.card = m) ∧ {m | n ≤ minimalDistinctDistances (EuclideanSpace ℝ (Fin x)) m}.Nonempty ∧ BddBelow {m | n ≤ minimalDistinctDistances (EuclideanSpace ℝ (F
+1094	erdos_1094	other	true	false	n.choose k ≠ 1
+1094	erdos_1094	other	true	false	k ∣ n
+1095	erdos_1095.variants.lower_solved	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), x + 1 < m → m.choose x ≠ 1) ∧ {m | x + 1 < m ∧ x < (m.choose x).minFac}.Nonempty ∧ BddBelow {m | x + 1 < m ∧ x < (m.choose x).minFac}
+1095	erdos_1095.variants.upper_conjecture	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), x + 1 < m → m.choose x ≠ 1) ∧ {m | x + 1 < m ∧ x < (m.choose x).minFac}.Nonempty ∧ BddBelow {m | x + 1 < m ∧ x < (m.choose x).minFac}
+1095	erdos_1095.variants.lower_conjecture	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), x + 1 < m → m.choose x ≠ 1) ∧ {m | x + 1 < m ∧ x < (m.choose x).minFac}.Nonempty ∧ BddBelow {m | x + 1 < m ∧ x < (m.choose x).minFac} ∧ 0 < ↑x ∧ log ↑x ≠ 0
+1095	erdos_1095.variants.log_equivalent	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), x + 1 < m → m.choose x ≠ 1) ∧ {m | x + 1 < m ∧ x < (m.choose x).minFac}.Nonempty ∧ BddBelow {m | x + 1 < m ∧ x < (m.choose x).minFac} ∧ 0 < ↑(g x)
+1097	erdos_1097.variants.lower_bound	finite	true	true	∀ᶠ (x : ℕ) in Filter.atTop, ∀ (A : Finset ℤ), A.card = x → (CommonDifferencesThreeTermAP A).Finite
+1101	erdos_1101.parts.i	ne_zero	true	true	StrictMono u → (∀ (i j : ℕ), i ≠ j → (u i).Coprime (u j)) → ∀ (n : ℕ), ↑(u n) ≠ 0
+1101	erdos_1101.parts.i	ne_zero	true	true	∀ᶠ (x : ℕ) in cofinite, ↑(u x) ≠ 0
+1101	erdos_1101.parts.i	tsum	true	true	StrictMono u → (∀ (i j : ℕ), i ≠ j → (u i).Coprime (u j)) → (Summable fun n ↦ 1 / ↑(u n)) → ∀ ε > 0, ∀ (x k : ℕ), ↑k < {a | a ∈ ASet u}.encard
+1101	erdos_1101.parts.i	tsum	true	true	StrictMono u → (∀ (i j : ℕ), i ≠ j → (u i).Coprime (u j)) → (Summable fun n ↦ 1 / ↑(u n)) → ∀ ε > 0, ∀ (x k : ℕ), A u k < x → ↑(k + 1) < {a | a ∈ ASet u}.encard
+1101	erdos_1101.parts.i	tsum	true	true	StrictMono u → (∀ (i j : ℕ), i ≠ j → (u i).Coprime (u j)) → (Summable fun n ↦ 1 / ↑(u n)) → ∀ ε > 0, ∀ (x k : ℕ), A u k < x → ↑k < {a | a ∈ ASet u}.encard
+1101	erdos_1101.parts.i	tsum	true	true	StrictMono u → (∀ (i j : ℕ), i ≠ j → (u i).Coprime (u j)) → (Summable fun n ↦ 1 / ↑(u n)) → ∀ ε > 0, ∀ (x k : ℕ), A u k < x → {k | ∏ i ∈ Finset.range k, u i ≤ x}.Nonempty ∧ BddAbove {k | ∏ i ∈ Finset.
+1101	erdos_1101.parts.i	tsum	true	true	StrictMono u → (∀ (i j : ℕ), i ≠ j → (u i).Coprime (u j)) → (Summable fun n ↦ 1 / ↑(u n)) → ∀ ε > 0, ∀ (x k : ℕ), A u k < x → ∀ (i : ℕ), ↑(u i) ≠ 0
+1101	erdos_1101.parts.i	ne_zero	true	true	↑(u i) ≠ 0
+1101	erdos_1101.parts.i	tsum	true	true	StrictMono u → (∀ (i j : ℕ), i ≠ j → (u i).Coprime (u j)) → (Summable fun n ↦ 1 / ↑(u n)) → ∀ ε > 0, ∀ (x k : ℕ), A u k < x → Multipliable fun i ↦ 1 - 1 / ↑(u i)
+1101	erdos_1101.parts.i	tsum	true	true	StrictMono u → (∀ (i j : ℕ), i ≠ j → (u i).Coprime (u j)) → (Summable fun n ↦ 1 / ↑(u n)) → ∀ ε > 0, ∀ (x k : ℕ), A u k < x → ∏' (i : ℕ), (1 - 1 / ↑(u i)) ≠ 0
+1101	erdos_1101.parts.ii	ne_zero	true	true	StrictMono u → (∀ (i j : ℕ), i ≠ j → (u i).Coprime (u j)) → ∀ (n : ℕ), ↑(u n) ≠ 0
+1101	erdos_1101.parts.ii	ne_zero	true	true	∀ᶠ (x : ℕ) in cofinite, ↑(u x) ≠ 0
+1101	erdos_1101.parts.ii	tsum	true	true	StrictMono u → (∀ (i j : ℕ), i ≠ j → (u i).Coprime (u j)) → (Summable fun n ↦ 1 / ↑(u n)) → ∀ ε > 0, ∀ (x k : ℕ), ↑k < {a | a ∈ ASet u}.encard
+1101	erdos_1101.parts.ii	tsum	true	true	StrictMono u → (∀ (i j : ℕ), i ≠ j → (u i).Coprime (u j)) → (Summable fun n ↦ 1 / ↑(u n)) → ∀ ε > 0, ∀ (x k : ℕ), A u k < x → ↑(k + 1) < {a | a ∈ ASet u}.encard
+1101	erdos_1101.parts.ii	tsum	true	true	StrictMono u → (∀ (i j : ℕ), i ≠ j → (u i).Coprime (u j)) → (Summable fun n ↦ 1 / ↑(u n)) → ∀ ε > 0, ∀ (x k : ℕ), A u k < x → ↑k < {a | a ∈ ASet u}.encard
+1101	erdos_1101.parts.ii	tsum	true	true	StrictMono u → (∀ (i j : ℕ), i ≠ j → (u i).Coprime (u j)) → (Summable fun n ↦ 1 / ↑(u n)) → ∀ ε > 0, ∀ (x k : ℕ), A u k < x → {k | ∏ i ∈ Finset.range k, u i ≤ x}.Nonempty ∧ BddAbove {k | ∏ i ∈ Finset.
+1101	erdos_1101.parts.ii	tsum	true	true	StrictMono u → (∀ (i j : ℕ), i ≠ j → (u i).Coprime (u j)) → (Summable fun n ↦ 1 / ↑(u n)) → ∀ ε > 0, ∀ (x k : ℕ), A u k < x → ∀ (i : ℕ), ↑(u i) ≠ 0
+1101	erdos_1101.parts.ii	ne_zero	true	true	↑(u i) ≠ 0
+1101	erdos_1101.parts.ii	tsum	true	true	StrictMono u → (∀ (i j : ℕ), i ≠ j → (u i).Coprime (u j)) → (Summable fun n ↦ 1 / ↑(u n)) → ∀ ε > 0, ∀ (x k : ℕ), A u k < x → Multipliable fun i ↦ 1 - 1 / ↑(u i)
+1101	erdos_1101.parts.ii	tsum	true	true	StrictMono u → (∀ (i j : ℕ), i ≠ j → (u i).Coprime (u j)) → (Summable fun n ↦ 1 / ↑(u n)) → ∀ ε > 0, ∀ (x k : ℕ), A u k < x → ∏' (i : ℕ), (1 - 1 / ↑(u i)) ≠ 0
+1101	erdos_1101.parts.ii	pos	true	true	∀ᶠ (x : ℕ) in atTop, 0 < ↑(u x)
+1102	erdos_1102.exists_sequence_with_P	ne_zero	true	true	↑j ≠ 0
+1102	erdos_1102.upper_density_Q	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑(A x) ≠ 0
+1102	erdos_1102.upper_density_Q	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun j ↦ ↑j / ↑(A j)
+1102	erdos_1102.upper_density_Q	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun j ↦ ↑j / ↑(A j)
+1102	erdos_1102.upper_density_Q	ne_zero	true	true	Real.pi ^ 2 ≠ 0
+1102	erdos_1102.lower_density_Q_exists	ne_zero	true	true	Real.pi ^ 2 ≠ 0
+1102	erdos_1102.lower_density_Q_exists	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑(A x) ≠ 0
+1104	erdos_1104.variants.lower	bdd	true	true	∀ᶠ (x : ℕ) in atTop, 0 ≤ ↑x ∧ 0 < ↑x ∧ 0 ≤ Real.log ↑x ∧ √(Real.log ↑x) ≠ 0 ∧ {χ | ∃ G, G.CliqueFree 3 ∧ χ(G) = ↑χ}.Nonempty ∧ BddAbove {χ | ∃ G, G.CliqueFree 3 ∧ χ(G) = ↑χ}
+1104	erdos_1104.variants.upper	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {χ | ∃ G, G.CliqueFree 3 ∧ χ(G) = ↑χ}.Nonempty ∧ BddAbove {χ | ∃ G, G.CliqueFree 3 ∧ χ(G) = ↑χ} ∧ 0 ≤ ↑x ∧ 0 < ↑x ∧ 0 ≤ Real.log ↑x ∧ √(Real.log ↑x) ≠ 0
+1105	erdos_1105.parts.i	finite	true	true	∀ᶠ (x : ℕ) in atTop, 3 ≤ k ∧ (cycleGraph k).edgeSet.Finite ∧ (1 < (cycleGraph k).edgeSet.ncard ∨ x < Fintype.card (Fin k)) ∧ 2 ≠ 0 ∧ ↑k - 1 ≠ 0
+1105	erdos_1105.parts.ii	other	true	false	2 ∣ k - 1
+1105	erdos_1105.parts.ii	finite	true	false	(pathGraph k).edgeSet.Finite
+1105	erdos_1105.parts.ii	le	true	false	1 < (pathGraph k).edgeSet.ncard ∨ n < Fintype.card (Fin k)
+1106	erdos_1106.parts.i	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, ∏ i ∈ Icc 1 x, p i ≠ 0
+1106	erdos_1106.parts.ii	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, ∏ i ∈ Icc 1 x, p i ≠ 0
+1133	erdos_1133	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ∀ (x_1 y : Fin x → ↑(Icc (-1) 1)) (P : Polynomial ℝ), P ≠ 0
+1133	erdos_1133.variants.weaker	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, 0 ≤ (1 + ε) * ↑x ∧ (∀ (x : Fin ⌊(1 + ε) * ↑x⌋₊ → ↑(Icc (-1) 1)) (P : Polynomial ℝ), P ≠ 0) ∧ ∀ (x_1 : Fin ⌊(1 + ε) * ↑x⌋₊ → ↑(Icc (-1) 1)) (P : Polynomial ℝ), P.natDegree = x → 0 
+1137	erdos_1137	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (n : ℕ), 1 ≤ n) ∧ ↑((range x).sup primeGap) ^ 2 ≠ 0
+1138	erdos_1138	pos	true	true	∀ᶠ (x : ℝ × ℝ) in snd_gt_half_fst, (∀ (x_1 y : ℝ), x = (x_1, y) → 0 ≤ y + C * ↑(sup_primeGap x_1)) ∧ ∀ (x_1 y : ℝ), x = (x_1, y) → 0 ≤ y
+1138	erdos_1138	ne_zero	true	true	∀ᶠ (x : ℝ × ℝ) in snd_gt_half_fst, (∀ (x_1 y : ℝ), x = (x_1, y) → 0 < y) ∧ ∀ (x_1 y : ℝ), x = (x_1, y) → Real.log y ≠ 0
+1139	erdos_1139	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (n : ℕ), 0 < n → n ≠ 0) ∧ ↑(x + 1) < {n | 0 < n ∧ Ω n ≤ 2}.encard ∧ ↑x < {n | 0 < n ∧ Ω n ≤ 2}.encard ∧ (↑↑(nth (fun n ↦ 0 < n ∧ Ω n ≤ 2) (x + 1)) = ⊤ → ∀ (n : ℕ), 0 < n → n ≠ 
+1145	Erdos1145Prop	ne_zero	true	false	∀ᶠ (x : ℕ) in atTop, ↑x < {x | x ∈ A}.encard ∧ ↑x < {x | x ∈ B}.encard ∧ ↑(Nat.nth (fun x ↦ x ∈ B) x) ≠ 0
+1148	Erdos1148Prop	le	false	false	z ^ 2 ≤ x ^ 2 + y ^ 2
+1148	erdos_1148_weaker_prop	le	false	false	z ^ 2 ≤ x ^ 2 + y ^ 2
+1150	erdos_1150	bdd	true	true	∀ᶠ (x : ℕ) in Filter.atTop, (∀ (P : ℂ[X]) (i : ℕ), P ≠ 0) ∧ (∀ (P : ℂ[X]), (∀ i ≤ P.natDegree, P.coeff i = -1 ∨ P.coeff i = 1) → P ≠ 0) ∧ (∀ (P : ℂ[X]), (∀ i ≤ P.natDegree, P.coeff i = -1 ∨ P.coeff i 
+1150	erdos_1150.variants.parseval_lower_bound	ne_zero	false	false	P ≠ 0
+1150	erdos_1150.variants.parseval_lower_bound	bdd	true	false	BddAbove (Set.range fun z ↦ ‖Polynomial.eval (↑z) P‖)
+116	erdos_116.variants.upper	pos	true	false	0 < ↑n
+116	erdos_116.variants.upper	pos	true	false	0 < Real.log ↑n
+116	erdos_116.variants.upper	ne_zero	true	false	Real.log (Real.log ↑n) ≠ 0
+116	erdos_116.variants.upper	pos	true	false	0 ≤ C / Real.log (Real.log ↑n)
+1188	erdos_1188	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, 0 < ↑(coveringCount x) ∧ 0 < Real.log ↑(coveringCount x) ∧ 0 < ↑x ∧ Real.log ↑x ≠ 0
+1190	erdos_1190	bdd	true	true	∀ᶠ (x : ℕ) in atTop, 3 ≤ x ∧ 0 ≤ scaleL x ∧ (scaleL x = 0 → 0 ≤ -1 - ε) ∧ (∀ (s : ℝ) (S : Finset ℕ) (a : ℕ → ℤ), (∀ n ∈ S, x < n) → (∀ n ∈ S, ∀ n' ∈ S, n ≠ n' → ¬∃ x, x ≡ a n [ZMOD ↑n] ∧ x ≡ a n' [ZMO
+1190	erdos_1190.variants.tendsto_zero	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (s : ℝ) (S : Finset ℕ) (a : ℕ → ℤ), (∀ n ∈ S, x < n) → (∀ n ∈ S, ∀ n' ∈ S, n ≠ n' → ¬∃ x, x ≡ a n [ZMOD ↑n] ∧ x ≡ a n' [ZMOD ↑n']) → ∀ x ∈ S, ↑x ≠ 0) ∧ (∀ (s : ℝ) (S : Finset ℕ
+1190	erdos_1190.variants.lower_bound	bdd	true	true	∀ᶠ (x : ℕ) in atTop, 3 ≤ x ∧ 0 ≤ scaleL x ∧ (scaleL x = 0 → 0 ≤ -1 - ε) ∧ (∀ (s : ℝ) (S : Finset ℕ) (a : ℕ → ℤ), (∀ n ∈ S, x < n) → (∀ n ∈ S, ∀ n' ∈ S, n ≠ n' → ¬∃ x, x ≡ a n [ZMOD ↑n] ∧ x ≡ a n' [ZMO
+1190	erdos_1190.variants.upper_bound	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (s : ℝ) (S : Finset ℕ) (a : ℕ → ℤ), (∀ n ∈ S, x < n) → (∀ n ∈ S, ∀ n' ∈ S, n ≠ n' → ¬∃ x, x ≡ a n [ZMOD ↑n] ∧ x ≡ a n' [ZMOD ↑n']) → ∀ x ∈ S, ↑x ≠ 0) ∧ (∀ (s : ℝ) (S : Finset ℕ
+1192	erdos_1192	finite	true	true	∀ᶠ (x : ℕ) in atTop, {v | (∀ (i : Fin r), v i ∈ A) ∧ ∑ i, v i = x}.Finite
+1192	erdos_1192	finite	true	true	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Finset.range (x + 1), {v | (∀ (i : Fin r), v i ∈ A) ∧ ∑ i, v i = x_1}.Finite
+1192	erdos_1192.variants.renyi	finite	true	true	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Finset.range (x + 1), {v | (∀ (i : Fin r), v i ∈ A) ∧ ∑ i, v i = x_1}.Finite
+1192	erdos_1192.variants.ruzsa	finite	true	true	∀ᶠ (x : ℕ) in atTop, {v | (∀ (i : Fin 2), v i ∈ A) ∧ ∑ i, v i = x}.Finite
+1192	erdos_1192.variants.ruzsa	finite	true	true	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Finset.range (x + 1), {v | (∀ (i : Fin 2), v i ∈ A) ∧ ∑ i, v i = x_1}.Finite
+1196	erdos_1196	pos	true	true	0 < ↑↑a
+1196	erdos_1196	ne_zero	true	true	Real.log ↑↑a * ↑↑a ≠ 0
+1196	erdos_1196	tsum	true	true	Summable fun a ↦ 1 / (Real.log ↑↑a * ↑↑a)
+12	erdos_12.parts.i	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Icc 1 x).Finite ∧ 0 ≤ ↑x ∧ √↑x ≠ 0
+12	erdos_12.parts.i	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun N ↦ ↑(A ∩ Icc 1 N).ncard / √↑N
+12	erdos_12.parts.i	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun N ↦ ↑(A ∩ Icc 1 N).ncard / √↑N
+12	erdos_12.parts.ii	pos	true	false	↑N = 0 → 0 ≤ 1 - c
+12	erdos_12.parts.iii	ne_zero	true	false	∀ᶠ (x : ↑A) in cofinite, ↑↑x ≠ 0
+12	erdos_12.variants.erdos_sarkozy	ne_zero	true	true	↑(f N) ≠ 0
+12	erdos_12.variants.erdos_sarkozy	finite	true	true	(A ∩ Icc 1 N).Finite
+12	erdos_12.variants.example	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Icc 1 x).Finite ∧ 0 < ↑x ∧ 0 ≤ ↑x ∧ √↑x ≠ 0
+12	erdos_12.variants.example	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun N ↦ ↑(A ∩ Icc 1 N).ncard * Real.log ↑N / √↑N
+12	erdos_12.variants.example	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun N ↦ ↑(A ∩ Icc 1 N).ncard * Real.log ↑N / √↑N
+12	erdos_12.variants.baier	pos	true	false	0 < ↑N
+12	erdos_12.variants.baier	ne_zero	true	false	Real.log ↑N ≠ 0
+1201	erdos_1201	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (x n : ℕ), {p | Nat.Prime p ∧ p ∣ ∏ i ∈ range (k + 1), (n + i)}.Nonempty) ∧ (∀ (x n : ℕ), BddAbove {p | Nat.Prime p ∧ p ∣ ∏ i ∈ range (k + 1), (n + i)}) ∧ (∀ (x n : ℕ), ↑n = 0 
+1201	erdos_1201	other	true	true	1 = ⊤ → η ≠ ⊤
+1201	erdos_1201	other	true	true	1 = ⊥ → η ≠ ⊥
+1201	erdos_1201.variants.epsilon_half	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (x : ℕ), 2 ≠ 0) ∧ (∀ (x n : ℕ), {p | Nat.Prime p ∧ p ∣ ∏ i ∈ range (k + 1), (n + i)}.Nonempty) ∧ (∀ (x n : ℕ), BddAbove {p | Nat.Prime p ∧ p ∣ ∏ i ∈ range (k + 1), (n + i)}) ∧ 
+1201	erdos_1201.variants.epsilon_half	other	true	true	1 = ⊤ → η ≠ ⊤
+1201	erdos_1201.variants.epsilon_half	other	true	true	1 = ⊥ → η ≠ ⊥
+1203	F	pos	true	false	0 < ↑k
+1203	F	pos	true	false	0 < log ↑k
+1203	F	ne_zero	true	false	log ↑k ≠ 0
+1203	F	pos	true	false	0 < ↑k
+1203	F	pos	true	false	0 < log ↑k
+1203	F	ne_zero	true	false	log ↑k ≠ 0
+1203	erdos_1203	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ), x + k ≠ 0) ∧ (∀ (k : ℕ), 0 < ↑k) ∧ (∀ (k : ℕ), 0 < log ↑k) ∧ (∀ (k : ℕ), log ↑k ≠ 0) ∧ BddAbove (Set.range fun k ↦ ↑(ω (x + k)) * (log (log ↑k) / log ↑k))
+1203	erdos_1203.variants.lower_bound	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ), x + k ≠ 0) ∧ (∀ (k : ℕ), 0 < ↑k) ∧ (∀ (k : ℕ), 0 < log ↑k) ∧ (∀ (k : ℕ), log ↑k ≠ 0) ∧ BddAbove (Set.range fun k ↦ ↑(ω (x + k)) * (log (log ↑k) / log ↑k))
+1207	erdos_1207	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ) (S : Finset ℝ²), S.card = x → {k | ∃ A ⊆ S, (↑A).IsIsoscelesFree ∧ A.card = k}.Nonempty) ∧ (∀ (m : ℕ) (S : Finset ℝ²), S.card = x → BddAbove {k | ∃ A ⊆ S, (↑A).IsIsosce
+124	erdos124.zero	ne_zero	true	true	∀ x ∈ D, ↑x - 1 ≠ 0
+124	erdos124.ne_zero	ne_zero	true	true	∀ x ∈ D, ↑x - 1 ≠ 0
+124	erdos124.converse	ne_zero	true	true	∀ x ∈ D, ↑x - 1 ≠ 0
+124	erdos124.melfi_construction	ne_zero	true	true	∀ᶠ (x : ℕ) in cofinite, ↑(d x) - 1 ≠ 0
+124	erdos124.melfi_construction	ne_zero	true	true	↑(d i) - 1 ≠ 0
+134	erdos_134	pos	true	false	↑n = 0 → 0 ≤ 1 / 2 - ε
+136	erdos_136	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (C : SimpleGraph.TopEdgeLabeling (Fin x) (Fin k)), True) ∧ {k | Colorable x k}.Nonempty ∧ BddBelow {k | Colorable x k} ∧ ↑x ≠ 0
+138	erdos_138	bdd	false	true	∀ᶠ (x : ℕ) in atTop, ((monoAP_guarantee_set 2 x).Nonempty ∧ BddBelow (monoAP_guarantee_set 2 x)) ∧ ↑x ≠ 0 ∧ 0 ≤ ↑(W x) ∧ (↑(W x) = 0 → ↑x ≠ 0) ∧ (↑(W x) = 0 → 0 ≤ 1 / ↑x)
+138	erdos_138.variants.quotient	bdd	false	true	∀ᶠ (x : ℕ) in atTop, ((monoAP_guarantee_set 2 (x + 1)).Nonempty ∧ BddBelow (monoAP_guarantee_set 2 (x + 1))) ∧ ((monoAP_guarantee_set 2 x).Nonempty ∧ BddBelow (monoAP_guarantee_set 2 x)) ∧ ↑(W x) ≠ 0
+138	erdos_138.variants.difference	bdd	false	true	∀ᶠ (x : ℕ) in atTop, ((monoAP_guarantee_set 2 (x + 1)).Nonempty ∧ BddBelow (monoAP_guarantee_set 2 (x + 1))) ∧ ((monoAP_guarantee_set 2 x).Nonempty ∧ BddBelow (monoAP_guarantee_set 2 x)) ∧ W x ≤ W (x 
+138	erdos_138.variants.dvd_two_pow	bdd	false	true	∀ᶠ (x : ℕ) in atTop, ((monoAP_guarantee_set 2 x).Nonempty ∧ BddBelow (monoAP_guarantee_set 2 x)) ∧ 2 ^ x ≠ 0
+14	erdos_14.parts.i	finite	true	true	∀ᶠ (x : ℕ) in atTop, (Set.Icc 1 x \ allUniqueSums A).Finite
+143	erdos_143.parts.i	finite	true	true	∀ᶠ (x : ℝ) in atTop, (A ∩ Set.Icc 1 x).Finite ∧ x ≠ 0
+143	erdos_143.parts.i	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun x ↦ ↑(A ∩ Set.Icc 1 x).ncard / x
+143	erdos_143.parts.i	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun x ↦ ↑(A ∩ Set.Icc 1 x).ncard / x
+145	erdos_145	ne_zero	true	true	∀ᶠ (x : ℝ) in atTop, x ≠ 0 ∧ 0 ≤ x ∧ ∀ x_1 ∈ A x, 0 ≤ ↑(s (x_1 + 1)) - ↑(s x_1) ∧ (↑(s (x_1 + 1)) - ↑(s x_1) = 0 → 0 ≤ α)
+145	erdos_145.variants.le_two	ne_zero	true	true	∀ᶠ (x : ℝ) in atTop, x ≠ 0 ∧ 0 ≤ x ∧ ∀ x_1 ∈ A x, 0 ≤ ↑(s (x_1 + 1)) - ↑(s x_1) ∧ (↑(s (x_1 + 1)) - ↑(s x_1) = 0 → 0 ≤ α)
+145	erdos_145.variants.le_three	ne_zero	true	true	∀ᶠ (x : ℝ) in atTop, x ≠ 0 ∧ 0 ≤ x ∧ ∀ x_1 ∈ A x, 0 ≤ ↑(s (x_1 + 1)) - ↑(s x_1) ∧ (↑(s (x_1 + 1)) - ↑(s x_1) = 0 → 0 ≤ α)
+145	erdos_145.variants.lt_eleven_thirds	ne_zero	true	true	∀ᶠ (x : ℝ) in atTop, x ≠ 0 ∧ 0 ≤ x ∧ ∀ x_1 ∈ A x, 0 ≤ ↑(s (x_1 + 1)) - ↑(s x_1) ∧ (↑(s (x_1 + 1)) - ↑(s x_1) = 0 → 0 ≤ α)
+146	erdos_146	other	true	true	∀ᶠ (x : ℕ) in atTop, H.Free ⊥
+146	erdos_146.variants.two_degenerate_counterexample	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, 2 ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → 2 ≠ 0) ∧ (↑x = 0 → 0 ≤ 3 / 2 + ε) ∧ H.Free ⊥
+15	erdos_15	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Finset.range x, ↑x_1 < (Set.ofPred Nat.Prime).encard ∧ ↑(Nat.nth Nat.Prime x_1) ≠ 0
+150	erdos_150	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (G : SimpleGraph (Fin x)), {T | IsMinimalCut G T}.Finite) ∧ {k | ∃ G, {T | IsMinimalCut G T}.ncard = k}.Nonempty ∧ BddAbove {k | ∃ G, {T | IsMinimalCut G T}.ncard = k} 
+150	erdos_150.variants.lower_bound	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (G : SimpleGraph (Fin x)), {T | IsMinimalCut G T}.Finite) ∧ {k | ∃ G, {T | IsMinimalCut G T}.ncard = k}.Nonempty ∧ BddAbove {k | ∃ G, {T | IsMinimalCut G T}.ncard = k} 
+150	erdos_150.variants.upper_bound	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (G : SimpleGraph (Fin x)), {T | IsMinimalCut G T}.Finite) ∧ {k | ∃ G, {T | IsMinimalCut G T}.ncard = k}.Nonempty ∧ BddAbove {k | ∃ G, {T | IsMinimalCut G T}.ncard = k} 
+152	f	finite	true	false	A.Finite
+152	f	finite	true	false	A.Finite
+152	f	le	true	false	1 ≤ s
+152	f	finite	true	false	A.Finite
+152	f	finite	true	false	A.Finite
+152	f	finite	true	false	{s | s - 1 ∉ ↑A + ↑A ∧ s ∈ ↑A + ↑A ∧ s + 1 ∉ ↑A + ↑A}.Finite
+153	erdos_153	nonempty	false	true	∀ᶠ (x : ℕ) in atTop, x ≠ 0 ∧ Nonempty ↑{A | #A = x ∧ IsSidon ↑A}
+154	erdos_154	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, 0 ≤ ↑(N x) ∧ √↑(N x) ≠ 0
+154	erdos_154	ne_zero	true	true	↑m ≠ 0
+154	erdos_154	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ A x + A x, 0 < m) ∧ ↑(#(A x + A x)) ≠ 0
+154	erdos_154.variants.lindstrom	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, 0 ≤ ↑(N x) ∧ √↑(N x) ≠ 0
+154	erdos_154.variants.lindstrom	ne_zero	true	true	↑m ≠ 0
+154	erdos_154.variants.lindstrom	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ A x, 0 < m) ∧ 0 ≤ ↑(N x) ∧ √↑(N x) ≠ 0
+158	erdos_158	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Iio x).Finite ∧ 2 ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → 2 ≠ 0) ∧ (↑x = 0 → 0 ≤ -1 / 2)
+158	erdos_158	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun N ↦ ↑(A ∩ Set.Iio N).ncard * ↑N ^ (-1 / 2)
+158	erdos_158	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun N ↦ ↑(A ∩ Set.Iio N).ncard * ↑N ^ (-1 / 2)
+158	erdos_158.variants.isSidon'	limsup	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Iio x).Finite ∧ 2 ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → 2 ≠ 0) ∧ (↑x = 0 → 0 ≤ -1 / 2) ∧ 0 < ↑x ∧ 0 ≤ log ↑x ∧ (log ↑x = 0 → 2 ≠ 0) ∧ (log ↑x = 0 → 0 ≤ 1 / 2) ∧ 0 ≤ ↑(A ∩ Set.Iio x).n
+158	erdos_158.variants.isSidon	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Iio x).Finite ∧ 2 ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → 2 ≠ 0) ∧ (↑x = 0 → 0 ≤ -1 / 2)
+158	erdos_158.variants.isSidon	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun N ↦ ↑(A ∩ Set.Iio N).ncard * ↑N ^ (-1 / 2)
+158	erdos_158.variants.isSidon	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun N ↦ ↑(A ∩ Set.Iio N).ncard * ↑N ^ (-1 / 2)
+16	positive_lower_density	ne_zero	true	false	↑↑x ≠ 0
+16	positive_lower_density	other	true	false	↑↑x ≠ ⊤
+16	positive_lower_density	other	true	false	↑↑x ≠ ⊥
+160	erdos_160.known_upper	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (colouring : ↥(Finset.Icc 1 x) → Fin k) (progression : Set ℕ), progression ⊆ ↑(Finset.Icc 1 x) ∧ progression.IsAPOfLength 4 → (colouring '' {k | ↑k ∈ progression}).Fini
+160	erdos_160.variants.known_lower	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (colouring : ↥(Finset.Icc 1 x) → Fin k) (progression : Set ℕ), progression ⊆ ↑(Finset.Icc 1 x) ∧ progression.IsAPOfLength 4 → (colouring '' {k | ↑k ∈ progression}).Fini
+168	erdos_168.parts.i	ne_zero	false	true	∀ᶠ (x : ℕ) in Filter.atTop, (∀ x_1 ∈ (Finset.Icc 1 x).powerset, (∀ (n : ℕ), 3 ∣ x) ∧ ∀ (n : ℕ), 3 ≠ 0) ∧ ↑x ≠ 0
+168	erdos_168.parts.ii	ne_zero	false	true	∀ᶠ (x : ℕ) in Filter.atTop, (∀ x_1 ∈ (Finset.Icc 1 x).powerset, (∀ (n : ℕ), 3 ∣ x) ∧ ∀ (n : ℕ), 3 ≠ 0) ∧ ↑x ≠ 0
+168	erdos_168.parts.ii	limsup	false	true	Filter.IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) Filter.atTop fun N ↦ ↑(F N) / ↑N
+168	erdos_168.parts.ii	limsup	false	true	Filter.IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) Filter.atTop fun N ↦ ↑(F N) / ↑N
+168	erdos_168.variants.limit_exists	ne_zero	false	true	∀ᶠ (x : ℕ) in Filter.atTop, (∀ x_1 ∈ (Finset.Icc 1 x).powerset, (∀ (n : ℕ), 3 ∣ x) ∧ ∀ (n : ℕ), 3 ≠ 0) ∧ ↑x ≠ 0
+17	erdos_17.variants.upper_BES	finite	true	true	∀ᶠ (x : ℕ) in atTop, Finite ↑{p | p ≤ x ∧ IsClusterPrime p}
+17	erdos_17.variants.upper_Elsholtz	finite	true	true	∀ᶠ (x : ℕ) in atTop, Finite ↑{p | p ≤ x ∧ IsClusterPrime p}
+170	PerfectRuler	le	true	false	a₀ ≤ a₁
+18	erdos_18a	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (x.IsPractical → ∀ (m k : ℕ) (D : Finset ℕ), x ≠ 0) ∧ (x.IsPractical → ∀ (m : ℕ), {k | ∃ D ⊆ x.divisors, D.card = k ∧ m ∈ subsetSums ↑D}.Nonempty) ∧ (x.IsPractical → ∀ (m : ℕ), Bd
+18	erdos_18b	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (m k : ℕ) (D : Finset ℕ), x.factorial ≠ 0) ∧ (∀ (m : ℕ), {k | ∃ D ⊆ x.factorial.divisors, D.card = k ∧ m ∈ subsetSums ↑D}.Nonempty) ∧ (∀ (m : ℕ), BddBelow {k | ∃ D ⊆ x.factoria
+18	erdos_18c	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (m k : ℕ) (D : Finset ℕ), x.factorial ≠ 0) ∧ (∀ (m : ℕ), {k | ∃ D ⊆ x.factorial.divisors, D.card = k ∧ m ∈ subsetSums ↑D}.Nonempty) ∧ (∀ (m : ℕ), BddBelow {k | ∃ D ⊆ x.factoria
+18	erdos_18_upper_bound	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m k : ℕ) (D : Finset ℕ), x.factorial ≠ 0) ∧ (∀ (m : ℕ), {k | ∃ D ⊆ x.factorial.divisors, D.card = k ∧ m ∈ subsetSums ↑D}.Nonempty) ∧ ∀ (m : ℕ), BddBelow {k | ∃ D ⊆ x.factorial
+18	erdos_18_vose	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (x.IsPractical → ∀ (m k : ℕ) (D : Finset ℕ), x ≠ 0) ∧ (x.IsPractical → ∀ (m : ℕ), {k | ∃ D ⊆ x.divisors, D.card = k ∧ m ∈ subsetSums ↑D}.Nonempty) ∧ (x.IsPractical → ∀ (m : ℕ), Bd
+180	erdos_180	pos	true	false	∀ forbidden ∈ family, ∀ (C : ℝ), 0 < C → ∀ (n : ℕ), forbidden.graph.Free ⊥
+183	erdos_183	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {n | ForcesMonochromaticTriangle n x}.Nonempty ∧ BddBelow {n | ForcesMonochromaticTriangle n x} ∧ ↑x ≠ 0 ∧ 0 ≤ ↑(multicolourTriangleRamsey x) ∧ (↑(multicolourTriangleRamsey x) = 0
+184	erdos_184.variants.conlon_fox_sudakov	nonempty	true	true	Nonempty V
+189	erdos_189.variants.parallelogram	other	false	false	a ≠ b
+189	erdos_189.variants.parallelogram	other	false	false	c ≠ b
+195	erdos_195	bdd	false	false	BddAbove {k | ∀ (f : ℕ ≃ ℤ), HasMonotoneAP (⇑f) k}
+195	erdos_195.variants.leq_5_bound	bdd	false	false	BddAbove {k | ∀ (f : ℕ ≃ ℤ), HasMonotoneAP (⇑f) k}
+195	erdos_195.variants.leq_4_bound	bdd	false	false	BddAbove {k | ∀ (f : ℕ ≃ ℤ), HasMonotoneAP (⇑f) k}
+20	f	finite	true	false	f.Finite
+20	f	finite	true	false	F.Finite
+20	f	finite	true	false	S.Finite
+20	f	finite	true	false	f.Finite
+20	f	finite	true	false	F.Finite
+20	f	finite	true	false	S.Finite
+20	erdos_20	finite	true	false	f.Finite
+20	erdos_20	finite	true	false	F.Finite
+20	erdos_20	finite	true	false	S.Finite
+20	erdos_20	nonempty	true	false	{m | ∀ {α : Type} (F : Set (Set α)), (∀ f ∈ F, f.ncard = n) ∧ m ≤ F.ncard → ∃ S ⊆ F, S.ncard = k ∧ IsSunflower S}.Nonempty
+20	erdos_20.variants.erdos_rado_bound	finite	true	false	f.Finite
+20	erdos_20.variants.erdos_rado_bound	finite	true	false	F.Finite
+20	erdos_20.variants.erdos_rado_bound	finite	true	false	S.Finite
+20	erdos_20.variants.erdos_rado_bound	nonempty	true	false	{m | ∀ {α : Type} (F : Set (Set α)), (∀ f ∈ F, f.ncard = n) ∧ m ≤ F.ncard → ∃ S ⊆ F, S.ncard = k ∧ IsSunflower S}.Nonempty
+200	erdos_200	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {k | ∃ s ⊆ Set.Icc 1 x, s.IsAPOfLength ↑k ∧ ∀ m ∈ s, Nat.Prime m}.Nonempty ∧ BddAbove {k | ∃ s ⊆ Set.Icc 1 x, s.IsAPOfLength ↑k ∧ ∀ m ∈ s, Nat.Prime m}
+200	erdos_200.variants.upper	nonempty	true	true	{k | ∃ s ⊆ Set.Icc 1 n, s.IsAPOfLength ↑k ∧ ∀ m ∈ s, Nat.Prime m}.Nonempty
+200	erdos_200.variants.upper	bdd	true	true	BddAbove {k | ∃ s ⊆ Set.Icc 1 n, s.IsAPOfLength ↑k ∧ ∀ m ∈ s, Nat.Prime m}
+200	erdos_200.variants.upper	pos	true	true	0 < ↑n
+202	erdos_202	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {r | ∃ n a, StrictMono n ∧ (∀ (i : Fin r), 0 < n i ∧ n i ≤ x) ∧ ∀ (m : ℤ) (i j : Fin r), m ≡ a i [ZMOD ↑(n i)] → m ≡ a j [ZMOD ↑(n j)] → i = j}.Nonempty ∧ BddAbove {r | ∃ n a, Str
+202	erdos_202.variants.erdos_szemeredi	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {r | ∃ n a, StrictMono n ∧ (∀ (i : Fin r), 0 < n i ∧ n i ≤ x) ∧ ∀ (m : ℤ) (i j : Fin r), m ≡ a i [ZMOD ↑(n i)] → m ≡ a j [ZMOD ↑(n j)] → i = j}.Nonempty ∧ BddAbove {r | ∃ n a, Str
+205	erdos_205.parts.i	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), 0 < ↑m) ∧ (∀ (m : ℕ), 0 < Real.log ↑m) ∧ ∀ (k m : ℕ), x = 2 ^ k + m → m ≠ 0
+205	erdos_205.parts.ii	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), 0 < ↑m) ∧ (∀ (m : ℕ), 0 < Real.log ↑m) ∧ ∀ (k m : ℕ), x = 2 ^ k + m → m ≠ 0
+205	erdos_205.parts.iii	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ∀ (k m : ℕ), x = 2 ^ k + m → m ≠ 0
+205	erdos_205.variants.many_prime_factors	pos	true	false	0 < ↑n
+205	erdos_205.variants.many_prime_factors	pos	true	false	0 < Real.log ↑n
+205	erdos_205.variants.many_prime_factors	ne_zero	true	false	Real.log (Real.log ↑n) ≠ 0
+205	erdos_205.variants.many_prime_factors	pos	true	false	0 ≤ Real.log ↑n / Real.log (Real.log ↑n)
+205	erdos_205.variants.odd_counterexamples	pos	true	false	0 < ↑m
+205	erdos_205.variants.odd_counterexamples	pos	true	false	0 < Real.log ↑m
+205	erdos_205.variants.odd_counterexamples	ne_zero	true	false	∀ (k m : ℕ), n = 2 ^ k + m → m ≠ 0
+208	erdos_208.parts.i	le	true	true	∀ᶠ (x : ℕ) in atTop, ↑(x + 1) < (Set.ofPred Squarefree).encard ∧ ↑x < (Set.ofPred Squarefree).encard
+208	erdos_208.parts.i	pos	true	true	∀ᶠ (x : ℕ) in atTop, ↑x < (Set.ofPred Squarefree).encard ∧ 0 ≤ ↑(s x) ∧ (↑(s x) = 0 → 0 ≤ ε)
+208	erdos_208.parts.ii	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑(x + 1) < (Set.ofPred Squarefree).encard ∧ ↑x < (Set.ofPred Squarefree).encard ∧ 6 ≠ 0 ∧ 0 < ↑(s x) ∧ 0 < log ↑(s x) ∧ log (log ↑(s x)) ≠ 0
+208	erdos_208.variants.log_bound	le	false	true	∀ᶠ (x : ℕ) in atTop, ↑(x + 1) < (Set.ofPred Squarefree).encard ∧ ↑x < (Set.ofPred Squarefree).encard
+208	erdos_208.variants.log_bound	pos	false	true	∀ᶠ (x : ℕ) in atTop, ↑x < (Set.ofPred Squarefree).encard ∧ 0 < ↑(s x)
+214	k	bdd	false	false	BddAbove {n | HasRedCopies n}
+22	erdos_22.variants.fox_loh_zhao	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (G : SimpleGraph (Fin x)), G.CliqueFree 4 → BddAbove {n | ∃ s, G.IsNIndepSet n s}) ∧ (∀ (G : SimpleGraph (Fin x)), G.CliqueFree 4 → 0 < ↑x) ∧ (∀ (G : SimpleGraph (Fin x)), G.Cl
+221	erdos_221	finite	true	true	∀ᶠ (x : ℕ) in atTop, {a | a ∈ A ∧ a ≤ x}.Finite
+230	erdos_230.variants.ultraflat	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (z : ↑(Metric.sphere 0 1)), 0 ≤ ↑x) ∧ (∀ (z : ↑(Metric.sphere 0 1)), √↑x ≠ 0) ∧ Nonempty ↑(Metric.sphere 0 1) ∧ BddAbove (Set.range fun z ↦ |‖∑ k, a x k * ↑z ^ (↑k + 1)‖ / √↑x 
+234	erdos_234	pos	true	true	0 < ↑n
+234	erdos_234	ne_zero	true	true	log ↑n ≠ 0
+236	erdos_236	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ), 2 ^ k ≤ x) ∧ x ≠ 0
+238	erdos_238	pos	true	true	∀ᶠ (x : ℝ) in atTop, (∀ (k : ℕ), 0 < x) ∧ (∀ (k : ℕ), c₁ * log x < ↑k → ∀ (f : Fin k → ℕ) (m : ℕ) (i : Fin k), ↑(f i) ≤ x → ↑(m + ↑i) < (ofPred Nat.Prime).encard) ∧ (∀ (k : ℕ), c₁ * log x < ↑k → ∀ (f 
+238	erdos_238.variants.small_c1	pos	true	true	∀ᶠ (x : ℝ) in 𝓝[>] 0, ∀ᶠ (x_1 : ℝ) in atTop, (∀ (k : ℕ), 0 < x_1) ∧ (∀ (k : ℕ), x * log x_1 < ↑k → ∀ (f : Fin k → ℕ) (m : ℕ) (i : Fin k), ↑(f i) ≤ x_1 → ↑(m + ↑i) < (ofPred Nat.Prime).encard) ∧ (∀ (k 
+243	erdos_243	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, 1 ≤ x ∧ ↑(a (x - 1)) ^ 2 ≠ 0
+243	erdos_243	ne_zero	true	true	∀ᶠ (x : ℕ) in cofinite, ↑(a x) ≠ 0
+243	erdos_243	le	true	true	∀ᶠ (x : ℕ) in atTop, 1 ≤ x ∧ a (x - 1) ≤ a (x - 1) ^ 2
+245	erdos_245	finite	true	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ x ∧ (A ∩ Icc 1 ⌊x⌋₊).Finite ∧ x ≠ 0
+245	erdos_245	finite	true	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ x ∧ ((A + A) ∩ Icc 1 ⌊x⌋₊).Finite ∧ (A ∩ Icc 1 ⌊x⌋₊).Finite ∧ ↑(A ∩ Icc 1 ⌊x⌋₊).ncard ≠ 0 ∧ (¬↑((A + A) ∩ Icc 1 ⌊x⌋₊).ncard = ⊤ → 0 ≤ x) ∧ (¬↑((A + A) ∩ Icc 1 ⌊x⌋₊).ncard = ⊤ 
+245	erdos_245.variants.two	finite	true	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ x ∧ (A ∩ Icc 1 ⌊x⌋₊).Finite ∧ x ≠ 0
+245	erdos_245.variants.two	finite	true	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ x ∧ ((A + A) ∩ Icc 1 ⌊x⌋₊).Finite ∧ (A ∩ Icc 1 ⌊x⌋₊).Finite ∧ ↑(A ∩ Icc 1 ⌊x⌋₊).ncard ≠ 0 ∧ (¬↑((A + A) ∩ Icc 1 ⌊x⌋₊).ncard = ⊤ → 0 ≤ x) ∧ (¬↑((A + A) ∩ Icc 1 ⌊x⌋₊).ncard = ⊤ 
+247	erdos_247	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑x.succ ≠ 0 ∧ (↑(n x) = ⊤ ∨ ↑(n x) = ⊥ → ↑x.succ ≠ ⊤ ∧ ↑x.succ ≠ ⊥)
+247	erdos_247	ne_zero	true	true	2 ^ n k ≠ 0
+247	erdos_247	tsum	true	true	Summable fun k ↦ 1 / 2 ^ n k
+247	erdos_247.variants.strong_condition	ne_zero	true	true	2 ^ n k ≠ 0
+247	erdos_247.variants.strong_condition	tsum	true	true	Summable fun k ↦ 1 / 2 ^ n k
+250	erdos_250	ne_zero	false	false	n ≠ 0
+250	erdos_250	ne_zero	false	false	2 ^ n ≠ 0
+252	erdos_252_sum	ne_zero	false	false	n ≠ 0
+253	erdos_253	ne_zero	true	true	∀ᶠ (x : ℕ) in Filter.atTop, ↑(a x) ≠ 0
+254	erdos_254	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Icc 1 (2 * x)).Finite ∧ (A ∩ Icc 1 x).Finite ∧ (A ∩ Icc 1 x).ncard ≤ (A ∩ Icc 1 (2 * x)).ncard
+254	erdos_254.variants.cassels	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Icc 1 (2 * x)).Finite ∧ (A ∩ Icc 1 x).Finite ∧ 0 < ↑x ∧ 0 < Real.log ↑x ∧ Real.log (Real.log ↑x) ≠ 0
+257	erdos_257	ne_zero	true	false	2 ^ ↑n - 1 ≠ 0
+257	erdos_257	tsum	true	false	Summable fun n ↦ 1 / (2 ^ ↑n - 1)
+257	erdos_257.variants.tsum_top_eq	ne_zero	false	false	2 ^ n - 1 ≠ 0
+257	erdos_257.variants.tsum_top_eq	tsum	false	false	Summable fun n ↦ 1 / (2 ^ n - 1)
+257	erdos_257.variants.tsum_top_eq	ne_zero	false	false	n ≠ 0
+257	erdos_257.variants.tsum_top_eq	ne_zero	false	false	2 ^ n ≠ 0
+257	erdos_257.variants.tsum_top_eq	tsum	false	false	Summable fun n ↦ ↑n.divisors.card / 2 ^ n
+257	erdos_257.variants.tsum_top	ne_zero	false	false	n ≠ 0
+257	erdos_257.variants.tsum_top	ne_zero	false	false	2 ^ n ≠ 0
+257	erdos_257.variants.tsum_top	tsum	false	false	Summable fun n ↦ ↑n.divisors.card / 2 ^ n
+258	erdos_258	ne_zero	true	true	↑(∏ i ∈ Finset.Icc 1 (n + 1), a i) ≠ 0
+258	erdos_258	tsum	true	true	Summable fun n ↦ ↑(n + 1).divisors.card / ↑(∏ i ∈ Finset.Icc 1 (n + 1), a i)
+258	erdos_258.variants.monotone	ne_zero	true	true	↑(∏ i ∈ Finset.Icc 1 (n + 1), a i) ≠ 0
+258	erdos_258.variants.monotone	tsum	true	true	Summable fun n ↦ ↑(n + 1).divisors.card / ↑(∏ i ∈ Finset.Icc 1 (n + 1), a i)
+259	erdos_259	ne_zero	false	false	n ≠ 0
+259	erdos_259	ne_zero	false	false	2 ^ n ≠ 0
+259	erdos_259	tsum	false	false	Summable fun n ↦ ↑(μ n) ^ 2 * ↑n / 2 ^ n
+26	erdos_26	ne_zero	true	false	∀ (i : ℕ), ↑(A i) ≠ 0
+26	erdos_26.variants.rusza	ne_zero	true	false	∀ (i : ℕ), ↑(A i) ≠ 0
+26	erdos_26.variants.tenenbaum	ne_zero	true	false	↑(A i✝) ≠ 0
+260	erdos_260	ne_zero	true	true	2 ^ a n ≠ 0
+263	erdos_263.parts.ii	ne_zero	true	true	(∀ (n : ℕ), a n > 0) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > 0) → ∀ (n : ℕ), ↑(b n) ≠ 0
+263	erdos_263.parts.ii	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑(b x) ≠ 0
+263	erdos_263.parts.ii	ne_zero	true	true	(∀ (n : ℕ), a n > 0) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > 0) ∧ Tendsto (fun n ↦ ↑(a n) / ↑(b n)) atTop (𝓝 1) → ∀ (n : ℕ), ↑(b n) ≠ 0
+263	erdos_263.parts.ii	ne_zero	true	true	∀ᶠ (x : ℕ) in cofinite, ↑(b x) ≠ 0
+263	erdos_263.parts.ii	tsum	true	true	(∀ (n : ℕ), a n > 0) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > 0) ∧ Tendsto (fun n ↦ ↑(a n) / ↑(b n)) atTop (𝓝 1) → Summable fun n ↦ 1 / ↑(b n)
+263	erdos_263.variants.folklore	ne_zero	true	true	↑(a n) ≠ 0
+263	erdos_263.variants.folklore	tsum	true	true	Summable fun n ↦ 1 / ↑(a n)
+263	erdos_263.variants.sub_doubly_exponential	ne_zero	true	true	∀ᶠ (x : ℕ) in cofinite, ↑(a x) ≠ 0
+263	erdos_263.variants.sub_doubly_exponential	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑(a x) ^ 2 ≠ 0
+263	erdos_263.variants.sub_doubly_exponential	ne_zero	true	true	(∀ (n : ℕ), a n > 0) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > 0) → ∀ (n : ℕ), ↑(b n) ≠ 0
+263	erdos_263.variants.sub_doubly_exponential	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑(b x) ≠ 0
+263	erdos_263.variants.sub_doubly_exponential	ne_zero	true	true	(∀ (n : ℕ), a n > 0) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > 0) ∧ Tendsto (fun n ↦ ↑(a n) / ↑(b n)) atTop (𝓝 1) → ∀ (n : ℕ), ↑(b n) ≠ 0
+263	erdos_263.variants.sub_doubly_exponential	ne_zero	true	true	∀ᶠ (x : ℕ) in cofinite, ↑(b x) ≠ 0
+263	erdos_263.variants.sub_doubly_exponential	tsum	true	true	(∀ (n : ℕ), a n > 0) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > 0) ∧ Tendsto (fun n ↦ ↑(a n) / ↑(b n)) atTop (𝓝 1) → Summable fun n ↦ 1 / ↑(b n)
+263	erdos_263.variants.super_doubly_exponential	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, 0 ≤ ↑(a x) ∧ (↑(a x) = 0 → 0 ≤ 2 + ε) ∧ ↑(a x) ^ (2 + ε) ≠ 0
+263	erdos_263.variants.super_doubly_exponential	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun n ↦ ↑(a (n + 1)) / ↑(a n) ^ (2 + ε)
+263	erdos_263.variants.super_doubly_exponential	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun n ↦ ↑(a (n + 1)) / ↑(a n) ^ (2 + ε)
+263	erdos_263.variants.super_doubly_exponential	ne_zero	true	true	(∀ (n : ℕ), a n > 0) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > 0) → ∀ (n : ℕ), ↑(b n) ≠ 0
+263	erdos_263.variants.super_doubly_exponential	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑(b x) ≠ 0
+263	erdos_263.variants.super_doubly_exponential	ne_zero	true	true	(∀ (n : ℕ), a n > 0) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > 0) ∧ Tendsto (fun n ↦ ↑(a n) / ↑(b n)) atTop (𝓝 1) → ∀ (n : ℕ), ↑(b n) ≠ 0
+263	erdos_263.variants.super_doubly_exponential	ne_zero	true	true	∀ᶠ (x : ℕ) in cofinite, ↑(b x) ≠ 0
+263	erdos_263.variants.super_doubly_exponential	tsum	true	true	(∀ (n : ℕ), a n > 0) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > 0) ∧ Tendsto (fun n ↦ ↑(a n) / ↑(b n)) atTop (𝓝 1) → Summable fun n ↦ 1 / ↑(b n)
+263	erdos_263.variants.super_doubly_exponential_eventual	ne_zero	true	true	(∀ (n : ℕ), a n > 0) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > 0) → ∀ (n : ℕ), ↑(b n) ≠ 0
+263	erdos_263.variants.super_doubly_exponential_eventual	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑(b x) ≠ 0
+263	erdos_263.variants.super_doubly_exponential_eventual	ne_zero	true	true	(∀ (n : ℕ), a n > 0) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > 0) ∧ Tendsto (fun n ↦ ↑(a n) / ↑(b n)) atTop (𝓝 1) → ∀ (n : ℕ), ↑(b n) ≠ 0
+263	erdos_263.variants.super_doubly_exponential_eventual	ne_zero	true	true	∀ᶠ (x : ℕ) in cofinite, ↑(b x) ≠ 0
+263	erdos_263.variants.super_doubly_exponential_eventual	tsum	true	true	(∀ (n : ℕ), a n > 0) → StrictMono a → ∀ (b : ℕ → ℕ), (∀ (n : ℕ), b n > 0) ∧ Tendsto (fun n ↦ ↑(a n) / ↑(b n)) atTop (𝓝 1) → Summable fun n ↦ 1 / ↑(b n)
+263	erdos_263.variants.doubly_exponential_all_but_countable	tsum	false	true	∀ᶠ (x : ℝ) in cocountable, (x > 1 → ∀ (n : ℕ), 0 ≤ x ^ 2 ^ n) ∧ (x > 1 → (∀ (n : ℕ), ⌊x ^ 2 ^ n⌋₊ > 0) → ∀ (n : ℕ), 0 ≤ x ^ 2 ^ n) ∧ (x > 1 → (∀ (n : ℕ), ⌊x ^ 2 ^ n⌋₊ > 0) → (Monotone fun n ↦ ⌊x ^ 2 ^
+264	erdos_264.variants.ko_tao_neg	ne_zero	true	true	∀ᶠ (x : ℕ) in cofinite, ↑(a x) ≠ 0
+264	erdos_264.variants.ko_tao_neg	tsum	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ↑(Set.Ioi x)), ↑(a ↑k) ^ 2 ≠ 0) ∧ Summable fun k ↦ 1 / ↑(a ↑k) ^ 2
+264	erdos_264.variants.ko_tao_neg	bdd	true	true	∀ (b : ℕ → ℤ), BddAbove (Set.range b) → BddBelow (Set.range b) → (0 ∉ Set.range fun n ↦ ↑(a n) + b n) → 0 ∉ Set.range b → ∀ (n : ℕ), ↑↑(a n) + ↑(b n) ≠ 0
+264	erdos_264.variants.ko_tao_neg	ne_zero	true	true	∀ᶠ (x : ℕ) in cofinite, ↑↑(a x) + ↑(b x) ≠ 0
+264	erdos_264.variants.ko_tao_neg	tsum	true	true	∀ (b : ℕ → ℤ), BddAbove (Set.range b) → BddBelow (Set.range b) → (0 ∉ Set.range fun n ↦ ↑(a n) + b n) → 0 ∉ Set.range b → Summable fun n ↦ 1 / (↑↑(a n) + ↑(b n))
+264	erdos_264.variants.ko_tao_pos	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑(F x) ≠ 0
+264	erdos_264.variants.ko_tao_pos	bdd	true	true	∀ (b : ℕ → ℤ), BddAbove (Set.range b) → BddBelow (Set.range b) → (0 ∉ Set.range fun n ↦ ↑(a n) + b n) → 0 ∉ Set.range b → ∀ (n : ℕ), ↑↑(a n) + ↑(b n) ≠ 0
+264	erdos_264.variants.ko_tao_pos	ne_zero	true	true	∀ᶠ (x : ℕ) in cofinite, ↑↑(a x) + ↑(b x) ≠ 0
+264	erdos_264.variants.ko_tao_pos	tsum	true	true	∀ (b : ℕ → ℤ), BddAbove (Set.range b) → BddBelow (Set.range b) → (0 ∉ Set.range fun n ↦ ↑(a n) + b n) → 0 ∉ Set.range b → Summable fun n ↦ 1 / (↑↑(a n) + ↑(b n))
+267	erdos_267.variants.generalisation_ratio_limit_to_infinity	ne_zero	true	true	↑(Nat.fib (n k)) ≠ 0
+267	erdos_267.variants.generalisation_ratio_limit_to_infinity	tsum	true	true	Summable fun k ↦ 1 / ↑(Nat.fib (n k))
+267	erdos_267.variants.fibonacci_inverse_sum	ne_zero	false	false	↑(Nat.fib k) ≠ 0
+267	erdos_267.variants.fibonacci_inverse_sum	tsum	false	false	Summable fun k ↦ 1 / ↑(Nat.fib k)
+268	erdos_268	ne_zero	true	false	∀ᶠ (x : ↑A) in Filter.cofinite, ↑↑x ≠ 0
+268	erdos_268	ne_zero	true	false	↑↑n + ↑↑i ≠ 0
+268	erdos_268	tsum	true	false	Summable fun n ↦ 1 / (↑↑n + ↑↑i)
+270	erdos_270	ne_zero	true	true	∀ (n : ℕ), ∏ i ∈ Finset.Icc (n + 2) (n + 1 + f (n + 1)), ↑i ≠ 0
+270	erdos_270	ne_zero	true	true	∀ᶠ (x : ℕ) in cofinite, ∏ i ∈ Finset.Icc (x + 2) (x + 1 + f (x + 1)), ↑i ≠ 0
+270	erdos_270	tsum	true	true	Summable fun n ↦ (∏ i ∈ Finset.Icc (n + 2) (n + 1 + f (n + 1)), ↑i)⁻¹
+270	erdos_270.variants.every_value	ne_zero	true	true	∏ i ∈ Finset.Icc (n + 2) (n + 1 + f (n + 1)), ↑i ≠ 0
+270	erdos_270.variants.monotone	ne_zero	true	true	∀ (n : ℕ), ∏ i ∈ Finset.Icc (n + 2) (n + 1 + f (n + 1)), ↑i ≠ 0
+270	erdos_270.variants.monotone	ne_zero	true	true	∀ᶠ (x : ℕ) in cofinite, ∏ i ∈ Finset.Icc (x + 2) (x + 1 + f (x + 1)), ↑i ≠ 0
+270	erdos_270.variants.monotone	tsum	true	true	Summable fun n ↦ (∏ i ∈ Finset.Icc (n + 2) (n + 1 + f (n + 1)), ↑i)⁻¹
+272	erdos_272.variants.isBigO_sq	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {x_1 | ∃ A, ∃ (_ : IsArithInterSet x A), #A = x_1}.Nonempty ∧ BddAbove {x_1 | ∃ A, ∃ (_ : IsArithInterSet x A), #A = x_1}
+272	erdos_272.variants.szabo	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {x_1 | ∃ A, ∃ (_ : IsArithInterSet x A), #A = x_1}.Nonempty ∧ BddAbove {x_1 | ∃ A, ∃ (_ : IsArithInterSet x A), #A = x_1} ∧ 2 ≠ 0
+272	erdos_272.variants.szabo_strong	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {x_1 | ∃ A, ∃ (_ : IsArithInterSet x A), #A = x_1}.Nonempty ∧ BddAbove {x_1 | ∃ A, ∃ (_ : IsArithInterSet x A), #A = x_1} ∧ 2 ≠ 0
+277	erdos_277	ne_zero	false	false	n ≠ 0
+280	erdos_280	pos	true	true	0 < ↑k
+282	erdos_282	other	true	true	∀ᶠ (x : ℕ) in atTop, {n | Odd n}.Infinite
+282	erdos_282.variants.general	other	true	true	∀ᶠ (x : ℕ) in atTop, A.Infinite
+282	erdos_282.variants.fibonacci	other	true	true	∀ᶠ (x : ℕ) in atTop, Set.univ.Infinite
+282	erdos_282.variants.graham	other	true	true	x.den.gcd (a.gcd d) ∣ x.den
+282	erdos_282.variants.graham	other	true	true	a.gcd d ∣ d
+282	erdos_282.variants.graham	other	true	true	∀ᶠ (x : ℕ) in atTop, {n | n ≡ a [MOD d]}.Infinite
+282	erdos_282.variants.sq	other	true	true	∀ᶠ (x : ℕ) in atTop, {n | IsSquare n}.Infinite
+283	erdos_283	ne_zero	true	false	p ≠ 0
+283	erdos_283.variants.graham_alpha	ne_zero	true	true	p ≠ 0
+283	erdos_283.variants.graham_alpha	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ∀ (S : Finset ℕ), (∀ n ∈ S, 1 ≤ n) → ∀ x ∈ S, ↑x ≠ 0
+283	erdos_283.variants.cassels	ne_zero	true	true	p ≠ 0
+283	erdos_283.variants.burr	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ∀ (M : Multiset ℕ), (∀ n ∈ M, 1 ≤ n) → ∀ (n : ℚ), n ≠ 0
+285	erdos_285	ne_zero	true	true	∀ x ∈ Finset.univ, ↑(n x) ≠ 0
+285	erdos_285	ne_zero	true	true	∀ x ∈ Finset.univ, ↑(n x) ≠ 0
+285	erdos_285	ne_zero	true	true	rexp 1 - 1 ≠ 0
+285	erdos_285.variants.lb	ne_zero	true	true	∀ x ∈ Finset.univ, ↑(n x) ≠ 0
+285	erdos_285.variants.lb	ne_zero	true	true	∀ x ∈ Finset.univ, ↑(n x) ≠ 0
+285	erdos_285.variants.lb	ne_zero	true	true	rexp 1 - 1 ≠ 0
+287	erdos_287.variants.prime_conjecture	other	true	false	2 ∣ p + 1
+287	erdos_287.variants.prime_conjecture_implies	other	true	false	2 ∣ p + 1
+289	erdos_289	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, ∀ (I : Fin x → ℕ × ℕ), (∀ (i : Fin x), (I i).1 < (I i).2) → (∀ (i j : Fin x), i ≠ j → (I i).2 + 1 < (I j).1 ∨ (I j).2 + 1 < (I i).1) → ∀ x_1 ∈ univ, ∀ x ∈ Icc (I x_1).1 (I x_1).2,
+291	erdos_291.variants.steinerberger_generalization	other	true	false	p ^ log p n ∣ n
+291	erdos_291.variants.shiu_heuristic_asymptotic	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Finset.Icc 1 x, ∀ x ∈ Finset.Icc 1 x_1, x ∣ L x_1 ∧ x ≠ 0
+291	erdos_291.variants.shiu_heuristic_density_zero	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ Finset.Icc 1 x, ∀ x ∈ Finset.Icc 1 x_1, x ∣ L x_1 ∧ x ≠ 0) ∧ ↑x ≠ 0
+291	erdos_291.variants.wu_yan	pos	true	true	0 < ↑↑p
+291	erdos_291.variants.wu_yan	ne_zero	true	true	Real.log ↑↑p ≠ 0
+291	erdos_291.variants.wu_yan	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ Finset.Icc 1 x, ∀ x ∈ Finset.Icc 1 x_1, x ∣ L x_1 ∧ x ≠ 0) ∧ ↑↑x ≠ 0 ∧ (¬↑↑(#({n ∈ Finset.Icc 1 x | (a n).gcd (L n) > 1})) = ⊤ → ∀ x_1 ∈ Finset.Icc 1 x, ∀ x ∈ Finset.Icc 
+295	exists_k	ne_zero	true	false	∀ x ∈ Finset.univ, ↑(n x) ≠ 0
+295	erdos_295	ne_zero	false	true	∀ᶠ (x : ℕ) in Filter.atTop, ∀ (n : ℕ) (n_1 : Fin n → ℕ), (∀ (i : Fin n), x ≤ n_1 i) → StrictMono n_1 → ∀ x ∈ Finset.univ, ↑(n_1 x) ≠ 0
+295	erdos_295.variants.erdos_straus	ne_zero	true	true	∀ᶠ (x : ℕ) in Filter.atTop, 0 < ↑x ∧ Real.log ↑x ≠ 0 ∧ ∀ (n : ℕ) (n_1 : Fin n → ℕ), (∀ (i : Fin n), x ≤ n_1 i) → StrictMono n_1 → ∀ x ∈ Finset.univ, ↑(n_1 x) ≠ 0
+296	erdos_296	ne_zero	false	true	∀ (f : Fin k → Finset ℕ), (∀ (i : Fin k), f i ⊆ Finset.Icc 1 N) → ∀ (i : Fin k), ∀ x ∈ f i, ↑x ≠ 0
+296	erdos_296	ne_zero	true	true	∀ x ∈ Finset.Icc 1 N, ↑x ≠ 0
+296	erdos_296	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, 0 < ↑x ∧ 0 ≤ (1 - ε) * Real.log ↑x ∧ (∀ (f : Fin ⌊(1 - ε) * Real.log ↑x⌋₊ → Finset ℕ), 0 < ↑x) ∧ (∀ (f : Fin ⌊(1 - ε) * Real.log ↑x⌋₊ → Finset ℕ), 0 ≤ (1 - ε) * Real.log ↑x) ∧ (∀ 
+298	erdos_298	other	true	true	Filter.atTop.NeBot
+298	erdos_298	nonempty	true	true	∀ᶠ (b : ℕ) in Filter.atTop, (Set.univ ∩ Set.Iio b).Nonempty
+298	erdos_298	ne_zero	true	true	∀ x ∈ S, ↑x ≠ 0
+298	erdos_298.variants.natural_density	ne_zero	true	true	∀ x ∈ S, ↑x ≠ 0
+299	erdos_299	ne_zero	true	true	∀ x ∈ S, ↑(a x) ≠ 0
+299	erdos_299.variants.density	other	true	true	atTop.NeBot
+299	erdos_299.variants.density	nonempty	true	true	∀ᶠ (b : ℕ) in atTop, (Set.univ ∩ Set.Iio b).Nonempty
+299	erdos_299.variants.density	ne_zero	true	true	∀ x ∈ S, ↑x ≠ 0
+3	erdos_3	ne_zero	true	true	∀ᶠ (x : ↑A) in Filter.cofinite, ↑↑x ≠ 0
+306	erdos_306	le	true	false	1 < k + 1
+306	erdos_306	ne_zero	true	false	n i ≠ 0
+306	erdos_306	ne_zero	true	false	n i ≠ 0
+306	erdos_306	le	true	false	1 < k + 1
+306	erdos_306	ne_zero	true	false	∀ x ∈ Finset.Icc 1 (Fin.last k), ↑(n x) ≠ 0
+306	erdos_306.variants.integer_three_primes	ne_zero	true	false	n i ≠ 0
+307	erdos_307.variants.coprime	ne_zero	true	false	∀ x ∈ P, ↑x ≠ 0
+307	erdos_307.variants.coprime	ne_zero	true	false	∀ x ∈ Q, ↑x ≠ 0
+312	erdos_312	ne_zero	true	false	∀ x ∈ Finset.univ, ↑(a x) ≠ 0
+312	erdos_312	ne_zero	true	false	∀ x ∈ S, ↑(a x) ≠ 0
+312	erdos_312	ne_zero	true	false	∀ x ∈ S, ↑(a x) ≠ 0
+314	erdos_314	bdd	false	true	∀ᶠ (x : ℕ) in atTop, ((∀ (m : ℕ), x ≠ 0) → ∀ (m : ℕ), x ≠ 0) ∧ ((∀ (m : ℕ), x ≠ 0) → {m | 1 ≤ harmonicBlock x m}.Nonempty → ∀ (m : ℕ), x ≠ 0) ∧ ((∀ (m : ℕ), x ≠ 0) ∧ {m | 1 ≤ harmonicBlock x m}.Nonemp
+314	erdos_314	limsup	false	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun n ↦ ↑n ^ 2 * epsilon n
+314	erdos_314	limsup	false	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun n ↦ ↑n ^ 2 * epsilon n
+315	erdos_315	ne_zero	true	true	↑(a i) ≠ 0
+315	erdos_315	tsum	true	true	Summable fun i ↦ 1 / ↑(a i)
+315	erdos_315	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun i ↦ ↑(a i) ^ (1 / 2) ^ (i + 1)
+315	erdos_315	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun i ↦ ↑(a i) ^ (1 / 2) ^ (i + 1)
+316	erdos_316.variants.multiset	ne_zero	true	false	x✝ ≠ 0
+316	erdos_316.variants.multiset	ne_zero	true	false	x✝ ≠ 0
+316	erdos_316.variants.multiset	ne_zero	true	false	x✝ ≠ 0
+318	erdos_318.variants.contain_single_even	finite	true	false	{n | n ∈ A \ {0} ∧ Even n}.Finite
+319	erdos_319.variants.isTheta	ne_zero	true	true	∀ x ∈ A, ↑x ≠ 0
+319	erdos_319.variants.isTheta	ne_zero	true	true	∀ x ∈ A', ↑x ≠ 0
+319	erdos_319.variants.lb	bdd	true	true	∀ᶠ (x : ℕ) in atTop, rexp 1 ≠ 0 ∧ (∀ (x_1 : ℝ), ∀ A ⊆ Finset.Icc 1 x, ∀ (δ : ℕ → ℤˣ), ∀ x ∈ A, ↑x ≠ 0) ∧ (∀ (x_1 : ℝ), ∀ A ⊆ Finset.Icc 1 x, ∀ (δ : ℕ → ℤˣ), ∑ n ∈ A, ↑↑(δ n) / ↑n = 0 → ∀ A' ⊂ A, A'.No
+32	erdos_32.variants.liminf_gt_one	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, 0 < ↑x ∧ ↑(Real.log ↑x) ≠ 0 ∧ (↑{x ∈ Finset.Icc 1 x | x ∈ A}.card = ⊤ ∨ ↑{x ∈ Finset.Icc 1 x | x ∈ A}.card = ⊥ → 0 < ↑x) ∧ (↑{x ∈ Finset.Icc 1 x | x ∈ A}.card = ⊤ ∨ ↑{x ∈ Finset.I
+32	erdos_32.variants.ruzsa	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, 0 < ↑x ∧ ↑(Real.log ↑x) ≠ 0 ∧ (↑{x ∈ Finset.Icc 1 x | x ∈ A}.card = ⊤ ∨ ↑{x ∈ Finset.Icc 1 x | x ∈ A}.card = ⊥ → 0 < ↑x) ∧ (↑{x ∈ Finset.Icc 1 x | x ∈ A}.card = ⊤ ∨ ↑{x ∈ Finset.I
+321	erdos_321	ne_zero	true	false	↑x✝ ≠ 0
+321	erdos_321	ne_zero	true	false	↑x✝ ≠ 0
+321	erdos_321.variants.isTheta	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (x_1 : ℕ), ∀ A ⊆ Finset.Icc 1 x, ∀ (S : Finset ℕ), ∀ x ∈ S, ↑x ≠ 0) ∧ (∀ (x_1 : ℕ), ∀ A ⊆ Finset.Icc 1 x, ∀ x ∈ ↑A.powerset, ∀ x_2 ∈ x, ↑x_2 ≠ 0) ∧ {x_1 | ∃ A, ∃ (_ : A ⊆ Finse
+321	erdos_321.variants.isBigO	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (x_1 : ℕ), ∀ A ⊆ Finset.Icc 1 x, ∀ (S : Finset ℕ), ∀ x ∈ S, ↑x ≠ 0) ∧ (∀ (x_1 : ℕ), ∀ A ⊆ Finset.Icc 1 x, ∀ x ∈ ↑A.powerset, ∀ x_2 ∈ x, ↑x_2 ≠ 0) ∧ {x_1 | ∃ A, ∃ (_ : A ⊆ Finse
+321	erdos_321.variants.isLittleO	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (x_1 : ℕ), ∀ A ⊆ Finset.Icc 1 x, ∀ (S : Finset ℕ), ∀ x ∈ S, ↑x ≠ 0) ∧ (∀ (x_1 : ℕ), ∀ A ⊆ Finset.Icc 1 x, ∀ x ∈ ↑A.powerset, ∀ x_2 ∈ x, ↑x_2 ≠ 0) ∧ {x_1 | ∃ A, ∃ (_ : A ⊆ Finse
+321	erdos_321.variants.lower	pos	true	false	0 < WellDefined.rawIterate log i✝ ↑N
+321	erdos_321.variants.lower	pos	true	false	0 < WellDefined.rawIterate log i✝ ↑N
+321	erdos_321.variants.lower	ne_zero	true	false	↑x✝ ≠ 0
+321	erdos_321.variants.lower	ne_zero	true	false	↑x✝ ≠ 0
+321	erdos_321.variants.upper	pos	true	false	0 < WellDefined.rawIterate log i✝ ↑N
+321	erdos_321.variants.upper	ne_zero	true	false	↑x✝ ≠ 0
+321	erdos_321.variants.upper	ne_zero	true	false	↑x✝ ≠ 0
+323	erdos_323.parts.i	finite	true	true	∀ᶠ (x : ℕ) in atTop, {n | n ≤ x ∧ ∃ v, n = ∑ i, v i ^ k}.Finite
+323	erdos_323.parts.ii	finite	true	true	∀ᶠ (x : ℕ) in atTop, {n | n ≤ x ∧ ∃ v, n = ∑ i, v i ^ k}.Finite
+323	erdos_323.variants.k_eq_2	finite	true	true	∀ᶠ (x : ℕ) in atTop, {n | n ≤ x ∧ ∃ v, n = ∑ i, v i ^ 2}.Finite
+323	erdos_323.variants.k_gt_2	finite	true	true	∀ᶠ (x : ℕ) in atTop, {n | n ≤ x ∧ ∃ v, n = ∑ i, v i ^ k}.Finite
+325	erdos_325	finite	true	true	∀ᶠ (x : ℕ) in atTop, {n | n ∈ Set.Iic x ∧ IsSumThreePower k n}.Finite
+325	erdos_325.variants.weaker	finite	true	true	∀ᶠ (x : ℕ) in atTop, {n | n ∈ Set.Iic x ∧ IsSumThreePower k n}.Finite
+329	erdos_329	finite	true	true	∀ (N : ℕ), (A ∩ Icc 1 N).Finite ∧ 0 ≤ ↑N ∧ √↑N ≠ 0
+329	erdos_329	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Icc 1 x).Finite ∧ 0 ≤ ↑x ∧ √↑x ≠ 0
+329	erdos_329	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun N ↦ sqrtPartialDensity A N
+329	erdos_329	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun N ↦ sqrtPartialDensity A N
+329	erdos_329	nonempty	false	true	{x | ∃ A, ∃ (_ : IsSidon A), sidonUpperDensity A = x}.Nonempty
+329	erdos_329	bdd	false	true	BddAbove {x | ∃ A, ∃ (_ : IsSidon A), sidonUpperDensity A = x}
+329	erdos_329.variants.lower_bound	finite	true	true	∀ (N : ℕ), (A ∩ Icc 1 N).Finite ∧ 0 ≤ ↑N ∧ √↑N ≠ 0
+329	erdos_329.variants.lower_bound	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Icc 1 x).Finite ∧ 0 ≤ ↑x ∧ √↑x ≠ 0
+329	erdos_329.variants.lower_bound	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun N ↦ sqrtPartialDensity A N
+329	erdos_329.variants.lower_bound	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun N ↦ sqrtPartialDensity A N
+329	erdos_329.variants.kruckeberg_1961	finite	true	true	∀ (N : ℕ), (A ∩ Icc 1 N).Finite ∧ 0 ≤ ↑N ∧ √↑N ≠ 0
+329	erdos_329.variants.kruckeberg_1961	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Icc 1 x).Finite ∧ 0 ≤ ↑x ∧ √↑x ≠ 0
+329	erdos_329.variants.kruckeberg_1961	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun N ↦ sqrtPartialDensity A N
+329	erdos_329.variants.kruckeberg_1961	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun N ↦ sqrtPartialDensity A N
+329	erdos_329.variants.turan_1941	finite	true	true	∀ (N : ℕ), (A ∩ Icc 1 N).Finite ∧ 0 ≤ ↑N ∧ √↑N ≠ 0
+329	erdos_329.variants.turan_1941	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Icc 1 x).Finite ∧ 0 ≤ ↑x ∧ √↑x ≠ 0
+329	erdos_329.variants.turan_1941	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun N ↦ sqrtPartialDensity A N
+329	erdos_329.variants.turan_1941	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun N ↦ sqrtPartialDensity A N
+329	erdos_329.variants.converse_implication	finite	true	true	∀ (N : ℕ), (A ∩ Icc 1 N).Finite ∧ 0 ≤ ↑N ∧ √↑N ≠ 0
+329	erdos_329.variants.converse_implication	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Icc 1 x).Finite ∧ 0 ≤ ↑x ∧ √↑x ≠ 0
+329	erdos_329.variants.converse_implication	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun N ↦ sqrtPartialDensity A N
+329	erdos_329.variants.converse_implication	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun N ↦ sqrtPartialDensity A N
+329	erdos_329.variants.converse_implication	nonempty	false	true	{x | ∃ A, ∃ (_ : IsSidon A), sidonUpperDensity A = x}.Nonempty
+329	erdos_329.variants.converse_implication	bdd	false	true	BddAbove {x | ∃ A, ∃ (_ : IsSidon A), sidonUpperDensity A = x}
+329	exists_sidon_pos_density	finite	true	true	∀ (N : ℕ), (A ∩ Icc 1 N).Finite ∧ 0 ≤ ↑N ∧ √↑N ≠ 0
+329	exists_sidon_pos_density	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Icc 1 x).Finite ∧ 0 ≤ ↑x ∧ √↑x ≠ 0
+329	exists_sidon_pos_density	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun N ↦ sqrtPartialDensity A N
+329	exists_sidon_pos_density	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun N ↦ sqrtPartialDensity A N
+33	erdos_33	finite	true	true	∀ᶠ (x : ℕ) in Filter.atTop, (↑A ∩ Icc 1 x).Finite ∧ 0 ≤ ↑x ∧ ↑√↑x ≠ 0 ∧ (¬↑(↑A ∩ Icc 1 x).ncard = ⊤ → (↑A ∩ Icc 1 x).Finite) ∧ (↑(↑A ∩ Icc 1 x).ncard = ⊤ ∨ ↑(↑A ∩ Icc 1 x).ncard = ⊥ → 0 ≤ ↑x) ∧ (↑(↑A 
+33	erdos_33.variants.one_mem_lowerBounds	finite	true	true	∀ᶠ (x : ℕ) in Filter.atTop, (↑A ∩ Icc 1 x).Finite ∧ 0 ≤ ↑x ∧ ↑√↑x ≠ 0 ∧ (¬↑(↑A ∩ Icc 1 x).ncard = ⊤ → (↑A ∩ Icc 1 x).Finite) ∧ (↑(↑A ∩ Icc 1 x).ncard = ⊤ ∨ ↑(↑A ∩ Icc 1 x).ncard = ⊥ → 0 ≤ ↑x) ∧ (↑(↑A 
+33	erdos_33.variants.vanDoorn	finite	true	true	∀ᶠ (x : ℕ) in Filter.atTop, (↑A ∩ Icc 1 x).Finite ∧ 0 ≤ ↑x ∧ ↑√↑x ≠ 0 ∧ (¬↑(↑A ∩ Icc 1 x).ncard = ⊤ → (↑A ∩ Icc 1 x).Finite) ∧ (↑(↑A ∩ Icc 1 x).ncard = ⊤ ∨ ↑(↑A ∩ Icc 1 x).ncard = ⊥ → 0 ≤ ↑x) ∧ (↑(↑A 
+33	erdos_33.variants.vanDoorn	pos	false	true	0 ≤ φ
+337	erdos_337	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Icc 1 x).Finite
+337	erdos_337	finite	true	true	∀ᶠ (x : ℕ) in atTop, ((A + A) ∩ Icc 1 x).Finite ∧ (A ∩ Icc 1 x).Finite ∧ ↑(A ∩ Icc 1 x).ncard ≠ 0
+337	erdos_337.variants.h_fold	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Icc 1 x).Finite
+337	erdos_337.variants.h_fold	finite	true	true	∀ᶠ (x : ℕ) in atTop, (h✝¹ • A ∩ Icc 1 x).Finite ∧ (A ∩ Icc 1 x).Finite ∧ ↑(A ∩ Icc 1 x).ncard ≠ 0
+337	erdos_337.variants.ruzsa_turjanyi	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Icc 1 x).Finite
+337	erdos_337.variants.ruzsa_turjanyi	finite	true	true	∀ᶠ (x : ℕ) in atTop, ((A + A) ∩ Icc 1 (2 * x)).Finite ∧ (A ∩ Icc 1 x).Finite ∧ ↑(A ∩ Icc 1 x).ncard ≠ 0
+337	erdos_337.variants.three_fold	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Icc 1 x).Finite
+337	erdos_337.variants.three_fold	finite	true	true	∀ᶠ (x : ℕ) in atTop, ((A + A + A) ∩ Icc 1 (3 * x)).Finite ∧ (A ∩ Icc 1 x).Finite ∧ ↑(A ∩ Icc 1 x).ncard ≠ 0
+340	erdos_340	finite	true	true	∀ᶠ (x : ℕ) in atTop, (Set.range greedySidon ∩ Set.Icc 1 x).Finite
+346	erdos_346	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑(A x) ≠ 0
+346	erdos_346.variants.f_isAddStronglyCompleteNatSeq	le	false	false	Even n → 1 ≤ Nat.fib n
+346	erdos_346.variants.f_not_isAddComplete	le	true	false	Even n → 1 ≤ Nat.fib n
+346	erdos_346.variants.f_not_isAddComplete	le	true	false	Even n → 1 ≤ Nat.fib n
+346	erdos_346.variants.example	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑(A x) ≠ 0
+346	erdos_346.variants.example	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun n ↦ ↑(A (n + 1)) / ↑(A n)
+346	erdos_346.variants.example	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun n ↦ ↑(A (n + 1)) / ↑(A n)
+346	erdos_346.variants.example	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (↑(A (x + 1)) = 0 → ↑(A x) ≠ 0) ∧ (↑(A (x + 1)) = ⊤ → ↑(A x) ≠ ⊤)
+347	erdos_347	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑(a x) ≠ 0
+35	erdos_35	ne_zero	true	true	↑k ≠ 0
+35	erdos_35.variants.plunnecke	ne_zero	true	true	↑k ≠ 0
+35	erdos_35.variants.plunnecke	pos	true	true	0 ≤ schnirelmannDensity A
+35	erdos_35.variants.plunnecke	ne_zero	true	true	↑k ≠ 0
+35	erdos_35.variants.plunnecke	pos	true	true	schnirelmannDensity A = 0 → 0 ≤ 1 - (↑k)⁻¹
+350	erdos_350	ne_zero	true	false	∀ x ∈ A, ↑x ≠ 0
+351	erdos_351	ne_zero	false	false	P ≠ 0
+353	erdos_353.variants.cyclic_quadrilateral	finite	true	false	Q.Finite
+353	erdos_353.variants.congruent_sides	le	true	false	↑i + ↑1 < n + 3
+354	erdos_354.parts.i	other	true	false	2 ∣ n
+354	erdos_354.parts.ii	other	true	false	2 ∣ n
+355	erdos_355	ne_zero	true	false	∀ x ∈ A', ↑x ≠ 0
+357	erdos_357.parts.i	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (a : Fin k → ℤ), Set.range a ⊆ Set.Icc 1 ↑x → StrictMono a → True) ∧ {k | ∃ a, Set.range a ⊆ Set.Icc 1 ↑x ∧ StrictMono a ∧ HasDistinctSums a}.Nonempty ∧ BddAbove {k | ∃
+357	erdos_357.parts.ii.bigO_version	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (a : Fin k → ℤ), Set.range a ⊆ Set.Icc 1 ↑x → StrictMono a → True) ∧ {k | ∃ a, Set.range a ⊆ Set.Icc 1 ↑x ∧ StrictMono a ∧ HasDistinctSums a}.Nonempty ∧ BddAbove {k | ∃
+357	erdos_357.parts.ii.bigO_version_symm	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (a : Fin k → ℤ), Set.range a ⊆ Set.Icc 1 ↑x → StrictMono a → True) ∧ {k | ∃ a, Set.range a ⊆ Set.Icc 1 ↑x ∧ StrictMono a ∧ HasDistinctSums a}.Nonempty ∧ BddAbove {k | ∃
+357	erdos_357.parts.ii.bigTheta_version	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (a : Fin k → ℤ), Set.range a ⊆ Set.Icc 1 ↑x → StrictMono a → True) ∧ {k | ∃ a, Set.range a ⊆ Set.Icc 1 ↑x ∧ StrictMono a ∧ HasDistinctSums a}.Nonempty ∧ BddAbove {k | ∃
+357	erdos_357.parts.ii.littleO_version	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (a : Fin k → ℤ), Set.range a ⊆ Set.Icc 1 ↑x → StrictMono a → True) ∧ {k | ∃ a, Set.range a ⊆ Set.Icc 1 ↑x ∧ StrictMono a ∧ HasDistinctSums a}.Nonempty ∧ BddAbove {k | ∃
+357	erdos_357.parts.ii.littleO_version_symm	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (a : Fin k → ℤ), Set.range a ⊆ Set.Icc 1 ↑x → StrictMono a → True) ∧ {k | ∃ a, Set.range a ⊆ Set.Icc 1 ↑x ∧ StrictMono a ∧ HasDistinctSums a}.Nonempty ∧ BddAbove {k | ∃
+357	erdos_357.variants.weisenberg	bdd	true	true	∀ᶠ (x : ℕ) in atTop, 0 ≤ ↑x ∧ (∀ (k : ℕ) (a : Fin k → ℤ), Set.range a ⊆ Set.Icc 1 ↑x → StrictMono a → True) ∧ {k | ∃ a, Set.range a ⊆ Set.Icc 1 ↑x ∧ StrictMono a ∧ HasDistinctSums a}.Nonempty ∧ BddAbo
+357	erdos_357.variants.hegyvari	bdd	true	true	∀ᶠ (x : ℕ) in atTop, 3 ≠ 0 ∧ (∀ (k : ℕ) (a : Fin k → ℕ), Set.range a ⊆ Set.Icc 1 x → True) ∧ {k | ∃ a, Set.range a ⊆ Set.Icc 1 x ∧ HasDistinctSums a}.Nonempty ∧ BddAbove {k | ∃ a, Set.range a ⊆ Set.Ic
+357	erdos_357.variants.monotone.parts.i	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (a : Fin k → ℤ), Set.range a ⊆ Set.Icc 1 ↑x → Monotone a → True) ∧ {k | ∃ a, Set.range a ⊆ Set.Icc 1 ↑x ∧ Monotone a ∧ HasDistinctSums a}.Nonempty ∧ BddAbove {k | ∃ a, 
+357	erdos_357.variants.monotone.parts.ii.bigO_version	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (a : Fin k → ℤ), Set.range a ⊆ Set.Icc 1 ↑x → Monotone a → True) ∧ {k | ∃ a, Set.range a ⊆ Set.Icc 1 ↑x ∧ Monotone a ∧ HasDistinctSums a}.Nonempty ∧ BddAbove {k | ∃ a, 
+357	erdos_357.variants.monotone.parts.ii.bigO_version_symm	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (a : Fin k → ℤ), Set.range a ⊆ Set.Icc 1 ↑x → Monotone a → True) ∧ {k | ∃ a, Set.range a ⊆ Set.Icc 1 ↑x ∧ Monotone a ∧ HasDistinctSums a}.Nonempty ∧ BddAbove {k | ∃ a, 
+357	erdos_357.variants.monotone.parts.ii.bigTheta_version	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (a : Fin k → ℤ), Set.range a ⊆ Set.Icc 1 ↑x → Monotone a → True) ∧ {k | ∃ a, Set.range a ⊆ Set.Icc 1 ↑x ∧ Monotone a ∧ HasDistinctSums a}.Nonempty ∧ BddAbove {k | ∃ a, 
+357	erdos_357.variants.monotone.parts.ii.littleO_version	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (a : Fin k → ℤ), Set.range a ⊆ Set.Icc 1 ↑x → Monotone a → True) ∧ {k | ∃ a, Set.range a ⊆ Set.Icc 1 ↑x ∧ Monotone a ∧ HasDistinctSums a}.Nonempty ∧ BddAbove {k | ∃ a, 
+357	erdos_357.variants.monotone.parts.ii.littleO_version_symm	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (a : Fin k → ℤ), Set.range a ⊆ Set.Icc 1 ↑x → Monotone a → True) ∧ {k | ∃ a, Set.range a ⊆ Set.Icc 1 ↑x ∧ Monotone a ∧ HasDistinctSums a}.Nonempty ∧ BddAbove {k | ∃ a, 
+36	minimum_overlap.variants.lower.erdos_1955	limsup	false	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop MinOverlapQuotient
+36	minimum_overlap.variants.lower.erdos_1955	limsup	false	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop MinOverlapQuotient
+36	minimum_overlap.variants.lower.scherk_1955	limsup	false	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop MinOverlapQuotient
+36	minimum_overlap.variants.lower.scherk_1955	limsup	false	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop MinOverlapQuotient
+36	minimum_overlap.variants.lower.swierczkowski_1958	limsup	false	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop MinOverlapQuotient
+36	minimum_overlap.variants.lower.swierczkowski_1958	limsup	false	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop MinOverlapQuotient
+36	minimum_overlap.variants.lower.haugland_1996	pos	false	true	0 ≤ 4 - 15 ^ (1 / 2)
+36	minimum_overlap.variants.lower.haugland_1996	limsup	false	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop MinOverlapQuotient
+36	minimum_overlap.variants.lower.haugland_1996	limsup	false	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop MinOverlapQuotient
+36	minimum_overlap.variants.lower.white_2022	limsup	false	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop MinOverlapQuotient
+36	minimum_overlap.variants.lower.white_2022	limsup	false	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop MinOverlapQuotient
+36	minimum_overlap.variants.upper.erdos_1955	limsup	false	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop MinOverlapQuotient
+36	minimum_overlap.variants.upper.erdos_1955	limsup	false	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop MinOverlapQuotient
+36	minimum_overlap.variants.upper.MRS_1956	limsup	false	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop MinOverlapQuotient
+36	minimum_overlap.variants.upper.MRS_1956	limsup	false	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop MinOverlapQuotient
+36	minimum_overlap.variants.upper.haugland_1996	limsup	false	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop MinOverlapQuotient
+36	minimum_overlap.variants.upper.haugland_1996	limsup	false	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop MinOverlapQuotient
+36	minimum_overlap.variants.upper.haugland_2022	limsup	false	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop MinOverlapQuotient
+36	minimum_overlap.variants.upper.haugland_2022	limsup	false	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop MinOverlapQuotient
+36	erdos_36.variants.lower	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop MinOverlapQuotient
+36	erdos_36.variants.lower	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop MinOverlapQuotient
+36	erdos_36.variants.upper	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop MinOverlapQuotient
+36	erdos_36.variants.upper	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop MinOverlapQuotient
+369	erdos_369	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (a : ℕ), 2 ∣ x) ∧ (∀ (a : ℕ), 2 ≠ 0) ∧ (∀ (a : ℕ), x / 2 ≤ a + 1 → a + k ≤ x → ∀ j < k, ∀ (p : ℕ), a + 1 + j ≠ 0) ∧ (∀ (a : ℕ), x / 2 ≤ a + 1 → a + k ≤ x → ∀ j < k, ∀ p ∈ (a + 
+370	erdos_370	le	false	false	1 < n
+370	erdos_370	le	true	false	1 < n + 1
+371	erdos_371	le	false	true	1 < n + 1
+371	erdos_371	le	false	true	1 < n
+372	erdos_372	le	false	false	1 < n
+372	erdos_372	le	false	false	1 < n + 1
+372	erdos_372	le	true	false	1 < n + 1
+373	S	other	true	false	l ≠ []
+373	S	le	true	false	1 ≤ n
+373	erdos_373.variants.of_lower_bound	pos	false	true	∀ᶠ (x : ℕ) in Filter.atTop, 0 < ↑x ∧ 1 ≤ x ∧ 1 < x * (x - 1)
+375	erdos_375.variants.bounded_gap	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑(x + 1) < (ofPred Nat.Prime).encard ∧ ↑x < (ofPred Nat.Prime).encard ∧ 2 ≠ 0 ∧ 0 ≤ ↑(Nat.nth Nat.Prime x) ∧ (↑(Nat.nth Nat.Prime x) = 0 → 2 ≠ 0) ∧ (↑(Nat.nth Nat.Prime x) = 0 → 0
+375	erdos_375.variants.log	pos	true	false	0 < ↑n
+375	erdos_375.variants.log	pos	true	false	0 < Real.log ↑n
+375	erdos_375.variants.log	ne_zero	true	false	Real.log (Real.log ↑n) ≠ 0
+377	erdos_377.variants.limit.i	ne_zero	false	true	2 ^ (k + 2) ≠ 0
+377	erdos_377.variants.limit.i	tsum	false	true	Summable fun k ↦ Real.log (↑k + 2) / 2 ^ (k + 2)
+377	erdos_377.variants.limit.i	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑x ≠ 0 ∧ ∀ x_1 ∈ Finset.Icc 1 x, ∀ x ∈ {p ∈ Finset.Icc 1 x_1 | Nat.Prime p}, ¬x ∣ x_1.centralBinom → ↑x ≠ 0
+377	erdos_377.variants.limit.ii	ne_zero	false	true	2 ^ (k + 2) ≠ 0
+377	erdos_377.variants.limit.ii	tsum	false	true	Summable fun k ↦ Real.log (↑k + 2) / 2 ^ (k + 2)
+377	erdos_377.variants.limit.ii	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑x ≠ 0 ∧ ∀ x_1 ∈ Finset.Icc 1 x, ∀ x ∈ {p ∈ Finset.Icc 1 x_1 | Nat.Prime p}, ¬x ∣ x_1.centralBinom → ↑x ≠ 0
+377	erdos_377.variants.ae	ne_zero	false	true	2 ^ (k + 2) ≠ 0
+377	erdos_377.variants.ae	tsum	false	true	Summable fun k ↦ Real.log (↑k + 2) / 2 ^ (k + 2)
+377	erdos_377.variants.ae	ne_zero	true	true	∀ x ∈ {p ∈ Finset.Icc 1 n | Nat.Prime p}, ¬x ∣ n.centralBinom → ↑x ≠ 0
+377	erdos_377.variants.ub	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ {p ∈ Finset.Icc 1 x | Nat.Prime p}, ¬x_1 ∣ x.centralBinom → ↑x_1 ≠ 0) ∧ 0 < ↑x ∧ 0 < Real.log ↑x
+379	erdos_379	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {s | ∀ k ∈ Finset.Ico 1 x, ∃ p, Nat.Prime p ∧ p ^ s ∣ x.choose k}.Nonempty ∧ BddAbove {s | ∀ k ∈ Finset.Ico 1 x, ∃ p, Nat.Prime p ∧ p ^ s ∣ x.choose k}
+385	erdos_385.parts.i	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (x_1 m : ℕ), m < x → m.Composite → m ≠ 1) ∧ {x_1 | ∃ m < x, ∃ (_ : m.Composite), m + m.minFac = x_1}.Nonempty ∧ BddAbove {x_1 | ∃ m < x, ∃ (_ : m.Composite), m + m.minFac = x_1
+385	erdos_385.parts.ii	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (x_1 m : ℕ), m < x → m.Composite → m ≠ 1) ∧ {x_1 | ∃ m < x, ∃ (_ : m.Composite), m + m.minFac = x_1}.Nonempty ∧ BddAbove {x_1 | ∃ m < x, ∃ (_ : m.Composite), m + m.minFac = x_1
+385	erdos_385.variants.lb	nonempty	true	true	{x | ∃ m < n, ∃ (_ : m.Composite), m + m.minFac = x}.Nonempty
+385	erdos_385.variants.lb	bdd	true	true	BddAbove {x | ∃ m < n, ∃ (_ : m.Composite), m + m.minFac = x}
+386	erdos_386	le	false	true	∀ᶠ (x : ℕ) in Filter.atTop, (∀ k ≥ 2, 2 ≤ x) ∧ ∀ k ≥ 2, k ≤ x - 2 → ∀ (p q x : ℕ), x ∈ Finset.Ico p q → ↑x < (Set.ofPred Nat.Prime).encard
+386	erdos_386.variants.forall	le	true	true	∀ᶠ (x : ℕ) in Filter.atTop, 2 ≤ x ∧ (k ≤ x - 2 → ∀ (p q x : ℕ), x ∈ Finset.Ico p q → ↑x < (Set.ofPred Nat.Prime).encard)
+386	erdos_386.variants.two	le	false	true	∀ᶠ (x : ℕ) in Filter.atTop, 2 ≤ x ∧ (2 ≤ x - 2 → ∀ (p q x : ℕ), x ∈ Finset.Ico p q → ↑x < (Set.ofPred Nat.Prime).encard)
+387	erdos_387.variants.schinzel	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, ¬IsPrimePow x → ∀ (n i : ℕ), i < x → i ≤ n erdos_387.variants.easy {n} {k} hn hk is well defined if 1 ≤ n → k ≤ n → ∀ (d : ℕ), ↑k ≠ 0
+387	erdos_387.variants.easy	ne_zero	true	false	↑k ≠ 0
+39	erdos_39	finite	true	true	∀ᶠ (x : ℕ) in atTop, (Set.Icc 1 x ∩ A).Finite
+390	erdos_390.variants.theta	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m k : ℕ) (f : ℕ → ℕ), StrictMono f → x < f 0 → 1 ≤ k) ∧ {m | ∃ k f, StrictMono f ∧ x < f 0 ∧ f (k - 1) = m ∧ ∏ i < k, f i = x !}.Nonempty ∧ BddBelow {m | ∃ k f, StrictMono f ∧
+390	erdos_390	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m k : ℕ) (f : ℕ → ℕ), StrictMono f → x < f 0 → 1 ≤ k) ∧ {m | ∃ k f, StrictMono f ∧ x < f 0 ∧ f (k - 1) = m ∧ ∏ i < k, f i = x !}.Nonempty ∧ BddBelow {m | ∃ k f, StrictMono f ∧
+394	erdos_394.parts.i	bdd	true	true	∀ᶠ (x : ℕ) in atTop, 0 ≤ x ∧ ∀ x_1 ∈ Icc 1 ⌊x⌋₊, {m | 0 < m ∧ x_1 ∣ ∏ i ∈ range 2, (m + i)}.Nonempty ∧ BddBelow {m | 0 < m ∧ x_1 ∣ ∏ i ∈ range 2, (m + i)}
+394	erdos_394.parts.ii	bdd	true	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ x ∧ ∀ x_1 ∈ Icc 1 ⌊x⌋₊, {m | 0 < m ∧ x_1 ∣ ∏ i ∈ range (k + 1), (m + i)}.Nonempty ∧ BddBelow {m | 0 < m ∧ x_1 ∣ ∏ i ∈ range (k + 1), (m + i)}
+394	erdos_394.parts.ii	bdd	true	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ x ∧ ∀ x_1 ∈ Icc 1 ⌊x⌋₊, {m | 0 < m ∧ x_1 ∣ ∏ i ∈ range k, (m + i)}.Nonempty ∧ BddBelow {m | 0 < m ∧ x_1 ∣ ∏ i ∈ range k, (m + i)}
+394	erdos_394.variants.hall_bound	bdd	false	true	∀ᶠ (x : ℕ) in atTop, 0 ≤ x ∧ ∀ x_1 ∈ Icc 1 ⌊x⌋₊, {m | 0 < m ∧ x_1 ∣ ∏ i ∈ range 2, (m + i)}.Nonempty ∧ BddBelow {m | 0 < m ∧ x_1 ∣ ∏ i ∈ range 2, (m + i)}
+394	erdos_394.variants.hall_conjecture	bdd	true	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ x ∧ ∀ x_1 ∈ Icc 1 ⌊x⌋₊, {m | 0 < m ∧ x_1 ∣ ∏ i ∈ range 2, (m + i)}.Nonempty ∧ BddBelow {m | 0 < m ∧ x_1 ∣ ∏ i ∈ range 2, (m + i)}
+394	erdos_394.variants.lower_bound	bdd	false	true	∀ᶠ (x : ℕ) in atTop, 0 ≤ x ∧ ∀ x_1 ∈ Icc 1 ⌊x⌋₊, {m | 0 < m ∧ x_1 ∣ ∏ i ∈ range 2, (m + i)}.Nonempty ∧ BddBelow {m | 0 < m ∧ x_1 ∣ ∏ i ∈ range 2, (m + i)}
+4	Erdos4For	pos	false	false	0 < ↑n
+4	Erdos4For	pos	false	false	0 < log ↑n
+4	Erdos4For	pos	false	false	0 < log (log ↑n)
+4	Erdos4For	pos	false	false	0 < log (log (log ↑n))
+4	Erdos4For	ne_zero	false	false	log (log (log ↑n)) ^ 2 ≠ 0
+40	erdos_40	ne_zero	true	true	∀ (A : Set ℕ) (N : ℕ), g N ≠ 0
+40	erdos_40.variants.weaker	ne_zero	true	true	∀ (A : Set ℕ) (N : ℕ), g N ≠ 0 erdos_40.variants.implies_erdos_28 g hg h_erdos_40 A h is well defined if Tendsto g atTop atTop → ∀ (A : Set ℕ) (N : ℕ), g N ≠ 0
+40	erdos_40.variants.implies_erdos_28	ne_zero	true	true	∀ (A : Set ℕ) (N : ℕ), g N ≠ 0
+400	erdos_400.parts.i	bdd	true	true	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Icc 1 x, (∀ (x : ℕ) (a : Fin k → ℕ), ∏ i, (a i)! ∣ x_1 ! → x_1 ≤ ∑ i, a i) ∧ {x | ∃ a, ∃ (_ : ∏ i, (a i)! ∣ x_1 !), ∑ i, a i - x_1 = x}.Nonempty ∧ BddAbove {x | ∃ a, ∃ (_ 
+400	erdos_400.parts.ii	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ Icc 1 x, (∀ (x : ℕ) (a : Fin k → ℕ), ∏ i, (a i)! ∣ x_1 ! → x_1 ≤ ∑ i, a i) ∧ {x | ∃ a, ∃ (_ : ∏ i, (a i)! ∣ x_1 !), ∑ i, a i - x_1 = x}.Nonempty ∧ BddAbove {x | ∃ a, ∃ (_
+400	erdos_400.variants.upper_bound	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (x_1 : ℕ) (a : Fin k → ℕ), ∏ i, (a i)! ∣ x ! → x ≤ ∑ i, a i) ∧ {x_1 | ∃ a, ∃ (_ : ∏ i, (a i)! ∣ x !), ∑ i, a i - x = x_1}.Nonempty ∧ BddAbove {x_1 | ∃ a, ∃ (_ : ∏ i, (a i)! ∣ x
+401	erdos_401	pos	true	true	0 < ↑n
+401	erdos_401	le	true	true	∀ x ∈ Finset.range r, ↑x < (Set.ofPred Nat.Prime).encard
+402	erdos_402.variants.szegedy_zaharescu_weak	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (A : Finset ℕ), A.card = x → 0 ∉ A → ∀ (x : ℕ × ℕ), x.1.gcd x.2 ∣ x.1) ∧ (∀ (A : Finset ℕ), A.card = x → 0 ∉ A → ∀ (x : ℕ × ℕ), x.1.gcd x.2 ≠ 0) ∧ (∀ (A : Finset ℕ), A.card = x
+409	erdos_409.variants.sigma_isTheta	ne_zero	true	true	∀ i_1 < i, (∀ y ∈ ∅, y ≠ 0 ∧ 1 ≤ (σ 1) y) ∧ WellDefined.rawIterate (fun x ↦ (σ 1) x - 1) i_1 n ≠ 0 ∧ 1 ≤ (σ 1) (WellDefined.rawIterate (fun x ↦ (σ 1) x - 1) i_1 n)
+409	erdos_409.variants.sigma_isBigO	ne_zero	true	true	∀ i_1 < i, (∀ y ∈ ∅, y ≠ 0 ∧ 1 ≤ (σ 1) y) ∧ WellDefined.rawIterate (fun x ↦ (σ 1) x - 1) i_1 n ≠ 0 ∧ 1 ≤ (σ 1) (WellDefined.rawIterate (fun x ↦ (σ 1) x - 1) i_1 n)
+409	erdos_409.variants.sigma_isLittleO	ne_zero	true	true	∀ i_1 < i, (∀ y ∈ ∅, y ≠ 0 ∧ 1 ≤ (σ 1) y) ∧ WellDefined.rawIterate (fun x ↦ (σ 1) x - 1) i_1 n ≠ 0 ∧ 1 ≤ (σ 1) (WellDefined.rawIterate (fun x ↦ (σ 1) x - 1) i_1 n)
+41	erdos_41	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Icc 1 x).Finite ∧ 3 ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → 3 ≠ 0) ∧ (↑x = 0 → 0 ≤ 1 / 3) ∧ ↑x ^ (1 / 3) ≠ 0
+41	erdos_41	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun N ↦ ↑(A ∩ Icc 1 N).ncard / ↑N ^ (1 / 3)
+41	erdos_41	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun N ↦ ↑(A ∩ Icc 1 N).ncard / ↑N ^ (1 / 3)
+41	erdos_41.variants.pairwise	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Icc 1 x).Finite ∧ 0 ≤ ↑x ∧ √↑x ≠ 0
+41	erdos_41.variants.pairwise	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun N ↦ ↑(A ∩ Icc 1 N).ncard / √↑N
+41	erdos_41.variants.pairwise	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun N ↦ ↑(A ∩ Icc 1 N).ncard / √↑N
+410	erdos_410	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ i < x, (∀ y ∈ ∅, y ≠ 0) → ∀ y ∈ ∅, y ≠ 0) ∧ (∀ i < x, (∀ y ∈ ∅, y ≠ 0) ∧ WellDefined.rawIterate (⇑(sigma 1)) i n ≠ 0) ∧ ↑x ≠ 0 ∧ 0 ≤ ↑((⇑(sigma 1))^[x] n) ∧ (↑((⇑(sigma 1))^[x]
+413	erdos_413.parts.i	ne_zero	false	false	m ≠ 0
+413	erdos_413.variants.hasPosDensity_barrier_expProd	ne_zero	false	true	m ≠ 0
+413	erdos_413.variants.bigOmega	ne_zero	false	false	m ≠ 0
+413	erdos_413.variants.bigOmega_largest_barrier_lt_100k	ne_zero	true	false	m ≠ 0
+413	erdos_413.parts.ii	ne_zero	true	false	n ≠ 0
+416	erdos_416.parts.i	ne_zero	false	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ 2 * x ∧ (∀ (x_1 : ℕ), 0 ≤ 2 * x) ∧ 0 ≤ x ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ V x ≠ 0
+416	erdos_416.parts.ii	ne_zero	false	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ x ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ sorry x ≠ 0
+416	erdos_416.variants.Ford	pos	true	true	0 < x
+416	erdos_416.variants.Ford	ne_zero	true	true	Real.log x ≠ 0
+416	erdos_416.variants.Ford	pos	true	true	0 < Real.log x
+416	erdos_416.variants.Ford	pos	true	true	0 < Real.log (Real.log x)
+416	erdos_416.variants.Ford	pos	true	true	0 < Real.log (Real.log (Real.log x))
+416	erdos_416.variants.Ford	ne_zero	true	true	∀ᶠ (x : ℝ) in atTop, 0 < x ∧ Real.log x ≠ 0 ∧ 0 < Real.log x ∧ 0 < Real.log (Real.log x) ∧ 0 < Real.log (Real.log (Real.log x))
+417	erdos_417.parts.i	finite	false	true	∀ᶠ (x : ℝ) in atTop, {k | k ∈ range φ ∧ ↑k ≤ x}.Finite ∧ (φ '' {m | 1 ≤ m ∧ ↑m ≤ x}).Finite ∧ (↑{k | k ∈ range φ ∧ ↑k ≤ x}.ncard = 0 → (φ '' {m | 1 ≤ m ∧ ↑m ≤ x}).Finite) ∧ (↑{k | k ∈ range φ ∧ ↑k ≤ x
+417	erdos_417.parts.ii	finite	true	true	∀ᶠ (x : ℝ) in atTop, {k | k ∈ range φ ∧ ↑k ≤ x}.Finite ∧ (φ '' {m | 1 ≤ m ∧ ↑m ≤ x}).Finite ∧ (↑{k | k ∈ range φ ∧ ↑k ≤ x}.ncard = 0 → (φ '' {m | 1 ≤ m ∧ ↑m ≤ x}).Finite) ∧ (↑{k | k ∈ range φ ∧ ↑k ≤ x
+418	erdos_418.variants.sigma	ne_zero	false	true	n ≠ 0
+418	erdos_418.variants.sigma	le	false	true	n ≤ (σ 1) n
+418	erdos_418.variants.sigma	other	false	true	Filter.atTop.NeBot
+418	erdos_418.variants.sigma	nonempty	false	true	∀ᶠ (b : ℕ) in Filter.atTop, (Set.univ ∩ Set.Iio b).Nonempty
+419	erdos_419	ne_zero	false	true	↑((σ 0) n.factorial) ≠ 0
+42	erdos_42	finite	true	true	∀ᶠ (x : ℕ) in atTop, ∀ (A : Set ℕ), A.IsMaximalSidonSetIn x → ∀ B ⊆ Icc 1 x, IsSidon B → B.Finite
+422	erdos_422.variants.growth_rate	le	true	true	f 1 = 1 → f 2 = 1 → ∀ (n : ℕ+), 2 < n → 1 < n
+422	erdos_422.variants.growth_rate	le	true	true	f 1 = 1 → f 2 = 1 → ∀ (n : ℕ+), 2 < n → f (n - 1) < n → f (n - 2) < n → 1 < n
+422	erdos_422.variants.eventually_const	le	true	true	f 1 = 1 → f 2 = 1 → ∀ (n : ℕ+), 2 < n → 1 < n
+422	erdos_422.variants.eventually_const	le	true	true	f 1 = 1 → f 2 = 1 → ∀ (n : ℕ+), 2 < n → f (n - 1) < n → f (n - 2) < n → 1 < n
+428	erdos_428	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Icc 1 x).Finite ∧ ↑x.primeCounting ≠ 0
+428	erdos_428	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun n ↦ primeDensityRatio A n
+428	erdos_428	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun n ↦ primeDensityRatio A n
+429	erdos_429	finite	true	true	(A ∩ Set.Icc 1 N).Finite
+429	erdos_429	pos	true	true	0 ≤ n + ↑a
+433	erdos_433	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ A ⊆ Finset.Icc 1 x, A.card = k → A.gcd id = 1 → {m | m ∉ AddSubmonoid.closure ↑A}.Nonempty ∧ BddAbove {m | m ∉ AddSubmonoid.closure ↑A}) ∧ (∀ (m : ℕ), ∀ A ⊆ Finset.Icc 1 x, A.c
+44	sidon_set_lower_bound	other	true	false	2 ∣ N.sqrt
+442	erdos_442	ne_zero	true	true	∀ᶠ (x : ℝ) in atTop, 0 < x ∧ 0 < Real.maxLogOne x ∧ Real.maxLogOne (Real.maxLogOne x) ≠ 0 ∧ 0 ≤ x ∧ ∀ x_1 ∈ (A ∩ Icc 1 ⌊x⌋₊).toFinset, ↑x_1 ≠ 0
+442	erdos_442	ne_zero	true	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ x ∧ (∀ x_1 ∈ (A ∩ Icc 1 ⌊x⌋₊).toFinset, ↑x_1 ≠ 0) ∧ (∑ n ∈ (A ∩ Icc 1 ⌊x⌋₊).toFinset, 1 / ↑n) ^ 2 ≠ 0 ∧ (∀ (y : ℕ × ℕ), 0 ≤ x) ∧ ∀ x_1 ∈ (Set.bddProdUpper A x).toFinset, ↑(x_1
+442	erdos_442.variants.tao	ne_zero	true	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ x ∧ (∀ x_1 ∈ (A ∩ Icc 1 ⌊x⌋₊).toFinset, ↑x_1 ≠ 0) ∧ 2 ≠ 0 ∧ 0 < x ∧ 0 < Real.maxLogOne x ∧ 0 ≤ Real.maxLogOne (Real.maxLogOne x) ∧ 0 < Real.maxLogOne (Real.maxLogOne x) ∧ (∑ n
+443	erdos_443.parts.i	other	true	false	2 ∣ n
+443	erdos_443.parts.i	other	true	false	2 ∣ n
+443	erdos_443.parts.i	other	true	false	2 ∣ m
+443	erdos_443.parts.i	other	true	false	2 ∣ m
+443	erdos_443.parts.ii	other	true	false	2 ∣ n
+443	erdos_443.parts.ii	other	true	false	2 ∣ n
+443	erdos_443.parts.ii	other	true	false	2 ∣ m
+443	erdos_443.parts.ii	other	true	false	2 ∣ m
+447	erdos_447.parts.i	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {k | ∃ F, F.UnionFree ∧ F.card = k}.Nonempty ∧ BddAbove {k | ∃ F, F.UnionFree ∧ F.card = k}
+447	erdos_447.parts.ii	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {k | ∃ F, F.UnionFree ∧ F.card = k}.Nonempty ∧ BddAbove {k | ∃ F, F.UnionFree ∧ F.card = k} ∧ 2 ∣ x ∧ 2 ≠ 0
+448	erdos_448	ne_zero	true	true	n ≠ 0
+448	erdos_448	ne_zero	true	true	∀ (x : ℕ), n ≠ 0
+448	erdos_448	ne_zero	true	true	∀ x ∈ n.divisors, 1 < 2 ∧ x ≠ 0
+448	erdos_448.variants.erdos_tenenbaum	nonempty	false	true	∀ᶠ (x : ℝ) in 𝓝[>] 0, (∀ (n : ℕ), n ≠ 0) ∧ (∀ (n x : ℕ), n ≠ 0) ∧ (∀ (n x : ℕ), x ∈ n.divisors → 1 < 2 ∧ x ≠ 0) ∧ atTop.NeBot ∧ (∀ᶠ (b : ℕ) in atTop, (Set.univ ∩ Set.Iio b).Nonempty) ∧ 0 < {n | ↑(tauP
+448	erdos_448.variants.hall_tenenbaum_upper_bound	nonempty	false	true	∀ᶠ (x : ℝ) in 𝓝[>] 0, (∀ (n : ℕ), n ≠ 0) ∧ (∀ (n x : ℕ), n ≠ 0) ∧ (∀ (n x : ℕ), x ∈ n.divisors → 1 < 2 ∧ x ≠ 0) ∧ atTop.NeBot ∧ ∀ᶠ (b : ℕ) in atTop, (Set.univ ∩ Set.Iio b).Nonempty
+448	erdos_448.variants.hall_tenenbaum_upper_bound	ne_zero	false	true	∀ᶠ (x : ℝ) in 𝓝[>] 0, x ≠ 0 ∧ 0 < 2 / x
+448	erdos_448.variants.hall_tenenbaum_distribution	ne_zero	true	true	n ≠ 0
+448	erdos_448.variants.hall_tenenbaum_distribution	ne_zero	true	true	∀ (x : ℕ), n ≠ 0
+448	erdos_448.variants.hall_tenenbaum_distribution	ne_zero	true	true	∀ x ∈ n.divisors, 1 < 2 ∧ x ≠ 0
+448	erdos_448.variants.hall_tenenbaum_distribution	ne_zero	true	true	↑n.divisors.card ≠ 0
+448	erdos_448.variants.ford	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Finset.Icc 1 x, x_1 ≠ 0 ∧ (∀ (x : ℕ), x_1 ≠ 0) ∧ ∀ x ∈ x_1.divisors, 1 < 2 ∧ x ≠ 0
+45	erdos_45	ne_zero	true	false	n ≠ 0
+452	erdos_452	pos	true	false	0 < ↑n✝
+452	erdos_452	pos	true	false	0 < Real.log ↑n✝
+452	erdos_452	ne_zero	true	false	n✝ ≠ 0
+452	erdos_452	pos	true	false	0 < ↑n✝
+452	erdos_452	pos	true	false	0 < Real.log ↑n✝
+452	erdos_452	ne_zero	true	false	n✝ ≠ 0
+454	erdos_454	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (¬x ≤ 1 → ∀ (i : { i // 0 < ↑i }), ↑(x + ↑↑i) < (Set.ofPred Prime).encard) ∧ (¬x ≤ 1 → ∀ (i : { i // 0 < ↑i }), ↑↑i ≤ x) ∧ (¬x ≤ 1 → ∀ (i : { i // 0 < ↑i }), ↑(x - ↑↑i) < (Set.ofP
+454	erdos_454.variants.two_le_limsup	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (¬x ≤ 1 → ∀ (i : { i // 0 < ↑i }), ↑(x + ↑↑i) < (Set.ofPred Prime).encard) ∧ (¬x ≤ 1 → ∀ (i : { i // 0 < ↑i }), ↑↑i ≤ x) ∧ (¬x ≤ 1 → ∀ (i : { i // 0 < ↑i }), ↑(x - ↑↑i) < (Set.ofP
+455	erdos_455	le	true	true	q (n + 1) ≤ q (n + 2)
+455	erdos_455	le	true	true	q n ≤ q (n + 1)
+455	erdos_455.variants.liminf	le	true	true	q (n + 1) ≤ q (n + 2)
+455	erdos_455.variants.liminf	le	true	true	q n ≤ q (n + 1)
+455	erdos_455.variants.liminf	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (↑(q x) = 0 → ↑x ^ 2 ≠ 0) ∧ (↑(q x) = ∞ → ↑x ^ 2 ≠ ∞)
+456	erdos_456.parts.i	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (n : ℕ), {k | 0 < k ∧ n ∣ φ k}.Nonempty) ∧ (∀ (n : ℕ), BddBelow {k | 0 < k ∧ n ∣ φ k}) ∧ (∀ (n : ℕ), {k | Nat.Prime k ∧ k ≡ 1 [MOD n]}.Nonempty) ∧ (∀ (n : ℕ), BddBelow {k | Nat
+456	erdos_456.parts.ii	bdd	true	true	∀ᶠ (x : ℕ) in atTop ⊓ 𝓟 A, {k | Nat.Prime k ∧ k ≡ 1 [MOD x]}.Nonempty ∧ BddBelow {k | Nat.Prime k ∧ k ≡ 1 [MOD x]} ∧ {k | 0 < k ∧ x ∣ φ k}.Nonempty ∧ BddBelow {k | 0 < k ∧ x ∣ φ k} ∧ ↑(m x) ≠ 0
+456	erdos_456.parts.iii	nonempty	true	false	{k | 0 < k ∧ n ∣ φ k}.Nonempty
+456	erdos_456.variants.linniks_theorem	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {k | Nat.Prime k ∧ k ≡ 1 [MOD x]}.Nonempty ∧ BddBelow {k | Nat.Prime k ∧ k ≡ 1 [MOD x]} erdos_456.variants.mn_leq_pn n is well defined if {k | 0 < k ∧ n ∣ φ k}.Nonempty BddBelow {
+456	erdos_456.variants.mn_leq_pn	nonempty	false	false	{k | 0 < k ∧ n ∣ φ k}.Nonempty
+456	erdos_456.variants.mn_leq_pn	bdd	false	false	{k | Nat.Prime k ∧ k ≡ 1 [MOD n]}.Nonempty erdos_456.variants.infinitely_many_n is well defined if ∀ (n : ℕ), {k | 0 < k ∧ n ∣ φ k}.Nonempty ∀ (n : ℕ), BddBelow {k | 0 < k ∧ n ∣ φ k} ∀ (n : ℕ), {k | N
+456	erdos_456.variants.infinitely_many_n	nonempty	false	false	{k | 0 < k ∧ n ∣ φ k}.Nonempty
+456	erdos_456.variants.infinitely_many_n	nonempty	false	false	{k | Nat.Prime k ∧ k ≡ 1 [MOD n]}.Nonempty
+456	erdos_456.variants.m_div_n	bdd	true	true	∀ᶠ (x : ℕ) in atTop ⊓ 𝓟 A, {k | 0 < k ∧ x ∣ φ k}.Nonempty ∧ BddBelow {k | 0 < k ∧ x ∣ φ k} ∧ ↑x ≠ 0
+457	erdos_457	pos	true	false	0 < ↑n
+457	erdos_457	pos	true	false	0 < ↑n
+457	erdos_457.variants.qnk	pos	true	false	0 < ↑n
+457	erdos_457.variants.qnk	pos	true	false	0 < ↑n✝
+457	erdos_457.variants.qnk	pos	true	false	0 < ↑n✝
+462	erdos_462	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, 0 ≤ ↑x ∧ 0 < ↑x ∧ 0 ≤ ↑x + C * √↑x * Real.log ↑x ^ 2 ∧ ∀ x_1 ∈ Finset.Icc x ⌊↑x + C * √↑x * Real.log ↑x ^ 2⌋₊, x_1 ≠ 1 ∧ ↑x_1 ≠ 0
+470	erdos_470.parts.i	ne_zero	false	false	n ≠ 0
+470	erdos_470.parts.ii	ne_zero	false	false	n ≠ 0
+470	erdos_470.variants.weird_pos_density	ne_zero	false	true	n ≠ 0
+470	erdos_470.variants.smallest_weird_eq_70	ne_zero	true	false	n ≠ 0
+470	erdos_470.variants.prime_gap_imp_inf_prim_weird	ne_zero	false	true	∀ᶠ (x : ℕ) in Filter.atTop, ↑x < (Set.ofPred Nat.Prime).encard ∧ 0 ≤ ↑(Nat.nth Nat.Prime x) ∧ 10 ≠ 0
+470	erdos_470.variants.prime_gap_imp_inf_prim_weird	ne_zero	true	true	n ≠ 0
+470	erdos_470.variants.prime_gap_imp_inf_prim_weird	ne_zero	true	true	n.Weird → ∀ (d : ℕ), n ≠ 0
+470	erdos_470.variants.prime_gap_imp_inf_prim_weird	ne_zero	true	true	n.Weird → ∀ d ∈ n.properDivisors, d ≠ 0
+470	erdos_470.variants.abundancy_index	ne_zero	false	false	n ≠ 0
+470	erdos_470.variants.abundancy_index	ne_zero	true	false	n ≠ 0
+470	erdos_470.variants.abundancy_index	ne_zero	true	false	n ≠ 0
+470	erdos_470.variants.abundancy_index	ne_zero	true	false	∀ (x : ℕ), n ≠ 0
+470	erdos_470.variants.abundancy_index	ne_zero	true	false	↑n ≠ 0
+476	erdos_476	le	true	false	3 ≤ 2 * A.card
+478	erdos_478	ne_zero	false	true	Real.exp 1 ≠ 0
+478	erdos_478	ne_zero	false	true	∀ᶠ (x : ℕ) in Filter.atTop ⊓ Filter.principal {p | Nat.Prime p}, (∀ x_1 ∈ Finset.Ico 1 x, 0 < x) ∧ ↑x ≠ 0
+48	erdos_48	ne_zero	true	false	m ≠ 0
+485	erdos_485	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {m | ∃ P, P.support.card = x ∧ (P ^ 2).support.card = m}.Nonempty ∧ BddBelow {m | ∃ P, P.support.card = x ∧ (P ^ 2).support.card = m}
+489	erdos_489	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ Finset.Iio (Nat.count (fun x ↦ x ∈ sievedSet A) x), ↑(x_1 + 1) < {x | x ∈ sievedSet A}.encard ∧ ↑x_1 < {x | x ∈ sievedSet A}.encard) ∧ ↑x ≠ 0
+489	erdos_489.variants.squarefree	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ Finset.Iio (Nat.count (fun x ↦ x ∈ sievedSet {n | ∃ p, Nat.Prime p ∧ n = p ^ 2}) x), ↑(x_1 + 1) < {x | x ∈ sievedSet {n | ∃ p, Nat.Prime p ∧ n = p ^ 2}}.encard ∧ ↑x_1 < {
+495	erdos_495	limsup	false	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun n ↦ ↑n * distToNearestInt (↑n * α) * distToNearestInt (↑n * β)
+495	erdos_495	limsup	false	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun n ↦ ↑n * distToNearestInt (↑n * α) * distToNearestInt (↑n * β)
+497	kisielewiczFormula	ne_zero	false	false	∀ x ∈ range (2 ^ 2 ^ n), ∀ x_1 ∈ Icc 1 (2 ^ n), ∀ x_2 ∈ range x_1, x_2 ≠ 0 ∧ (∀ x ∈ range (x_2.log2 + 1), (x_2.testBit x).toNat ≤ 1) ∧ (x.testBit x_2).toNat * (x.testBit x_1).toNat * ∏ m ∈ range (x_2.
+497	erdos_497	other	true	true	2 ∣ n
+498	erdos_498	other	true	false	2 ∣ n
+5	limitPointSet	pos	false	false	0 < ↑n
+5	limitPointSet	ne_zero	false	false	log ↑n ≠ 0
+5	erdos_5	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, 0 < ↑(n x) ∧ log ↑(n x) ≠ 0
+5	erdos_5.variants.westzynthius	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, 0 < ↑(n x) ∧ log ↑(n x) ≠ 0
+5	erdos_5.variants.banks_freiberg_maynard_measure	ne_zero	true	true	∀ᶠ (x : ℝ) in atTop, 8 ≠ 0 ∧ 0 ≤ (1 - ε) * x / 8
+50	erdos_50_singular	deriv	true	false	ContinuousOn f (Icc 0 1) → ∀ (x : ℝ), DifferentiableWithinAt ℝ f (Icc 0 1) x
+501	erdos_501.variants.closed_size3	finite	true	false	X.Finite
+501	erdos_501.variants.gladysz_size2	finite	true	false	X.Finite
+503	erdos_503	finite	true	false	A.Finite
+503	erdos_503.variants.R2	finite	true	false	A.Finite
+503	erdos_503.variants.R3	finite	true	false	A.Finite
+503	erdos_503.variants.upper_bound	finite	true	false	A.Finite
+503	erdos_503.variants.lower_bound	finite	true	false	A.Finite
+503	erdos_503.variants.lower_bound	bdd	false	false	BddAbove {x | ∃ A, ∃ (_ : A.IsIsosceles), A.ncard = x}
+507	α	bdd	false	false	∀ x ∈ {S | S.card = n ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x) → 0 < 3) ∧ (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function
+507	α	bdd	true	false	∀ x ∈ {S | S.card = n ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x) → 0 < 3) ∧ (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function
+507	α	bdd	true	false	∀ x ∈ {S | S.card = n ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x) → 0 < 3) ∧ (∀ (x_1 : ℝ) (p : Fin 3 → ℝ²), Function
+507	erdos_507.equivalent	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x_1) → 0 < 3) ∧ (∀ (x : ℝ) (p :
+507	erdos_507.lower	nonempty	true	true	{x_1 | ∃ p, ∃ (_ : Function.Injective p) (_ : ∀ (i : Fin 3), p i ∈ x), |EuclideanGeometry.triangle_area (p 0) (p 1) (p 2)| = x_1}.Nonempty
+507	erdos_507.lower	nonempty	true	true	(minTriangleArea '' {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}).Nonempty
+507	erdos_507.lower	bdd	true	true	BddAbove (minTriangleArea '' {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S})
+507	erdos_507.upper	nonempty	true	true	{x_1 | ∃ p, ∃ (_ : Function.Injective p) (_ : ∀ (i : Fin 3), p i ∈ x), |EuclideanGeometry.triangle_area (p 0) (p 1) (p 2)| = x_1}.Nonempty
+507	erdos_507.upper	nonempty	false	true	(minTriangleArea '' {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}).Nonempty
+507	erdos_507.upper	bdd	false	true	BddAbove (minTriangleArea '' {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S})
+507	erdos_507.variants.upper_trivial	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x_1) → 0 < 3) ∧ (∀ (x : ℝ) (p :
+507	erdos_507.variants.lower_erdos	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x_1) → 0 < 3) ∧ (∀ (x : ℝ) (p :
+507	erdos_507.variants.lower_kps82	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x_1) → 0 < 3) ∧ (∀ (x : ℝ) (p :
+507	erdos_507.variants.upper_cpz24	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ {S | S.card = x ∧ ↑S ⊆ Metric.closedBall 0 1 ∧ ¬Collinear ℝ ↑S}, (∀ (x : ℝ) (p : Fin 3 → ℝ²), Function.Injective p → (∀ (i : Fin 3), p i ∈ x_1) → 0 < 3) ∧ (∀ (x : ℝ) (p :
+51	erdos_51	ne_zero	true	true	∀ᶠ (x : ↑A) in atTop, ↑↑x ≠ 0
+512	erdos_512	pos	true	false	0 < ↑N
+513	erdos_513	bdd	true	true	∀ᶠ (x : ℝ) in atTop, (∀ (n : ℕ), ContDiffAt ℂ (↑n) (↑f) 0) ∧ (∀ (n : ℕ), ContDiffAt ℂ (↑n) (↑f) 0) ∧ (∀ (n : ℕ), ↑n ! ≠ 0) ∧ BddAbove (Set.range fun n ↦ ‖iteratedDeriv n (↑f) 0 * ↑(↑n !)⁻¹ * ↑x ^ n‖) 
+513	erdos_513	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun r ↦ ratio r ↑f
+513	erdos_513	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun r ↦ ratio r ↑f
+513	erdos_513	nonempty	false	true	Nonempty { f // Transcendental ℂ[X] f ∧ Differentiable ℂ f }
+513	erdos_513	bdd	false	true	BddAbove (Set.range fun f ↦ liminf (fun r ↦ ratio r ↑f) atTop)
+513	erdos_513.variants.upper_bound	bdd	true	true	∀ᶠ (x : ℝ) in atTop, (∀ (n : ℕ), ContDiffAt ℂ (↑n) (↑f) 0) ∧ (∀ (n : ℕ), ContDiffAt ℂ (↑n) (↑f) 0) ∧ (∀ (n : ℕ), ↑n ! ≠ 0) ∧ BddAbove (Set.range fun n ↦ ‖iteratedDeriv n (↑f) 0 * ↑(↑n !)⁻¹ * ↑x ^ n‖) 
+513	erdos_513.variants.upper_bound	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun r ↦ ratio r ↑f
+513	erdos_513.variants.upper_bound	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun r ↦ ratio r ↑f
+513	erdos_513.variants.upper_bound	nonempty	true	true	Nonempty { f // Transcendental ℂ[X] f ∧ Differentiable ℂ f }
+513	erdos_513.variants.upper_bound	bdd	true	true	BddAbove (Set.range fun f ↦ liminf (fun r ↦ ratio r ↑f) atTop)
+513	erdos_513.variants.upper_bound	ne_zero	true	true	π ≠ 0
+513	erdos_513.variants.lower_bound	bdd	true	true	∀ᶠ (x : ℝ) in atTop, (∀ (n : ℕ), ContDiffAt ℂ (↑n) (↑f) 0) ∧ (∀ (n : ℕ), ContDiffAt ℂ (↑n) (↑f) 0) ∧ (∀ (n : ℕ), ↑n ! ≠ 0) ∧ BddAbove (Set.range fun n ↦ ‖iteratedDeriv n (↑f) 0 * ↑(↑n !)⁻¹ * ↑x ^ n‖) 
+513	erdos_513.variants.lower_bound	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun r ↦ ratio r ↑f
+513	erdos_513.variants.lower_bound	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun r ↦ ratio r ↑f
+513	erdos_513.variants.lower_bound	nonempty	false	true	Nonempty { f // Transcendental ℂ[X] f ∧ Differentiable ℂ f }
+513	erdos_513.variants.lower_bound	bdd	false	true	BddAbove (Set.range fun f ↦ liminf (fun r ↦ ratio r ↑f) atTop)
+516	erdos_516	bdd	true	true	∀ᶠ (x : ℝ) in atTop, Nonempty { z // ‖z‖ = x } ∧ BddBelow (range fun z ↦ ‖f ↑z‖) ∧ 0 < ⨅ z, ‖f ↑z‖ ∧ BddAbove (range fun z ↦ ‖f ↑z‖) ∧ 0 < ⨆ z, ‖f ↑z‖ ∧ log (⨆ z, ‖f ↑z‖) ≠ 0
+516	erdos_516	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun r ↦ ratio r f
+516	erdos_516	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun r ↦ ratio r f
+516	erdos_516.variants.limsup_ratio_eq_one	pos	true	true	0 < ↑k
+516	erdos_516.variants.limsup_ratio_eq_one	pos	true	true	0 ≤ log ↑k
+516	erdos_516.variants.limsup_ratio_eq_one	bdd	true	true	∀ᶠ (x : ℝ) in atTop, Nonempty { z // ‖z‖ = x } ∧ BddBelow (range fun z ↦ ‖f ↑z‖) ∧ 0 < ⨅ z, ‖f ↑z‖ ∧ BddAbove (range fun z ↦ ‖f ↑z‖) ∧ 0 < ⨆ z, ‖f ↑z‖ ∧ log (⨆ z, ‖f ↑z‖) ≠ 0
+516	erdos_516.variants.limsup_ratio_eq_one	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun r ↦ ratio r f
+516	erdos_516.variants.limsup_ratio_eq_one	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun r ↦ ratio r f
+516	erdos_516.variants.limsup_ratio_eq_one_of_hasFejerGaps	bdd	true	true	∀ᶠ (x : ℝ) in atTop, Nonempty { z // ‖z‖ = x } ∧ BddBelow (range fun z ↦ ‖f ↑z‖) ∧ 0 < ⨅ z, ‖f ↑z‖ ∧ BddAbove (range fun z ↦ ‖f ↑z‖) ∧ 0 < ⨆ z, ‖f ↑z‖ ∧ log (⨆ z, ‖f ↑z‖) ≠ 0
+516	erdos_516.variants.limsup_ratio_eq_one_of_hasFejerGaps	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun r ↦ ratio r f
+516	erdos_516.variants.limsup_ratio_eq_one_of_hasFejerGaps	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun r ↦ ratio r f
+520	erdos_520	limsup	true	true	∀ᵐ (x : Ω), (∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Finset.Iic x, 0 < ↑x ∧ 0 < Real.log ↑x ∧ 0 ≤ ↑x * Real.log (Real.log ↑x) ∧ √(↑x * Real.log (Real.log ↑x)) ≠ 0) ∧ (IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop f
+521	Claim	finite	false	false	∀ᵐ (x : ℕ → Bool) ∂rademacherMeasure, Real.pi ≠ 0 ∧ ∀ᶠ (x_1 : ℕ) in atTop, True ∧ Polynomial.map (algebraMap ℝ ℝ) (littlewoodPolynomial x x_1) ≠ 0 ∧ Polynomial.map (algebraMap ℝ ℝ) (littlewoodPolynomi
+522	erdos_522	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (True ∧ c.polynomial x ω ≠ 0) ∧ ↑x ≠ 0
+522	erdos_522.variants.zero_one	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (True ∧ f.polynomial x ω ≠ 0) ∧ ↑x ≠ 0
+522	erdos_522.variants.number_real_roots	ne_zero	true	true	f.polynomial n ω ≠ 0
+522	erdos_522.variants.number_real_roots	pos	true	true	0 < ↑n
+522	erdos_522.variants.number_real_roots	ne_zero	true	true	Real.log ↑n ≠ 0
+522	erdos_522.variants.number_real_roots	ne_zero	true	true	π ≠ 0
+522	erdos_522.variants.number_real_roots	other	true	true	ℙ {ω | |↑(f.roots n ω).card / Real.log ↑n - 2 / π| ≥ o n} ≠ ⊤
+522	erdos_522.variants.yakir_solution	ne_zero	true	true	f.polynomial n ω ≠ 0
+522	erdos_522.variants.yakir_solution	other	true	true	ℙ {ω | |↑(Multiset.countP (fun x ↦ x ∈ Metric.closedBall 0 1) (f.roots n ω)) - ↑n / 2| ≥ ↑n ^ (9 / 10)} ≠ ⊤
+535	erdos_535	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {k | ∃ A ⊆ Finset.Icc 1 x, (∀ S ⊆ A, S.card = r → ¬∃ d, (↑S).Pairwise fun a b ↦ a.gcd b = d) ∧ A.card = k}.Nonempty ∧ BddAbove {k | ∃ A ⊆ Finset.Icc 1 x, (∀ S ⊆ A, S.card = r → ¬∃
+535	erdos_535.variants.first_open_case	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {k | ∃ A ⊆ Finset.Icc 1 x, (∀ S ⊆ A, S.card = 3 → ¬∃ d, (↑S).Pairwise fun a b ↦ a.gcd b = d) ∧ A.card = k}.Nonempty ∧ BddAbove {k | ∃ A ⊆ Finset.Icc 1 x, (∀ S ⊆ A, S.card = 3 → ¬∃
+535	erdos_535.variants.erdos_upper_bound	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {k | ∃ A ⊆ Finset.Icc 1 x, (∀ S ⊆ A, S.card = r → ¬∃ d, (↑S).Pairwise fun a b ↦ a.gcd b = d) ∧ A.card = k}.Nonempty ∧ BddAbove {k | ∃ A ⊆ Finset.Icc 1 x, (∀ S ⊆ A, S.card = r → ¬∃
+535	erdos_535.variants.lower_bound	bdd	true	true	∀ᶠ (x : ℕ) in atTop, 0 < ↑x ∧ 0 < Real.log ↑x ∧ Real.log (Real.log ↑x) ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → 0 < ↑x) ∧ (↑x = 0 → 0 < Real.log ↑x) ∧ (↑x = 0 → Real.log (Real.log ↑x) ≠ 0) ∧ (↑x = 0 → 0 ≤ c / Real.lo
+535	erdos_535.variants.abbott_hanson	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {k | ∃ A ⊆ Finset.Icc 1 x, (∀ S ⊆ A, S.card = r → ¬∃ d, (↑S).Pairwise fun a b ↦ a.gcd b = d) ∧ A.card = k}.Nonempty ∧ BddAbove {k | ∃ A ⊆ Finset.Icc 1 x, (∀ S ⊆ A, S.card = r → ¬∃
+538	maxMass	ne_zero	false	false	∀ x ∈ {A | Admissible r N A}, ∀ x_1 ∈ x, ↑x_1 ≠ 0
+539	erdos_539	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ) (A : Finset ℕ), #A = x → ∀ x ∈ A ×ˢ A, (∀ (a b : ℕ), x = (a, b) → a.gcd b ∣ a) ∧ ∀ (a b : ℕ), x = (a, b) → a.gcd b ≠ 0) ∧ {m | IsCofactorLowerBound x m}.Nonempty ∧ BddA
+539	erdos_539.variants.sq	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ) (A : Finset ℕ), #A = x → ∀ x ∈ A ×ˢ A, (∀ (a b : ℕ), x = (a, b) → a.gcd b ∣ a) ∧ ∀ (a b : ℕ), x = (a, b) → a.gcd b ≠ 0) ∧ {m | IsCofactorLowerBound x m}.Nonempty ∧ BddA
+539	erdos_539.variants.sq_isBigO	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ) (A : Finset ℕ), #A = x → ∀ x ∈ A ×ˢ A, (∀ (a b : ℕ), x = (a, b) → a.gcd b ∣ a) ∧ ∀ (a b : ℕ), x = (a, b) → a.gcd b ≠ 0) ∧ {m | IsCofactorLowerBound x m}.Nonempty ∧ BddA
+539	erdos_539.variants.isBigO_sq	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ) (A : Finset ℕ), #A = x → ∀ x ∈ A ×ˢ A, (∀ (a b : ℕ), x = (a, b) → a.gcd b ∣ a) ∧ ∀ (a b : ℕ), x = (a, b) → a.gcd b ≠ 0) ∧ {m | IsCofactorLowerBound x m}.Nonempty ∧ BddA
+539	erdos_539.variants.sq_cube_root	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ) (A : Finset ℕ), #A = x → ∀ x ∈ A ×ˢ A, (∀ (a b : ℕ), x = (a, b) → a.gcd b ∣ a) ∧ ∀ (a b : ℕ), x = (a, b) → a.gcd b ≠ 0) ∧ {m | IsCofactorLowerBound x m}.Nonempty ∧ BddA
+539	erdos_539.variants.isBigO_sq_cube_root	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ) (A : Finset ℕ), #A = x → ∀ x ∈ A ×ˢ A, (∀ (a b : ℕ), x = (a, b) → a.gcd b ∣ a) ∧ ∀ (a b : ℕ), x = (a, b) → a.gcd b ≠ 0) ∧ {m | IsCofactorLowerBound x m}.Nonempty ∧ BddA
+539	erdos_539.variants.sq_cube_root_isBigO	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ) (A : Finset ℕ), #A = x → ∀ x ∈ A ×ˢ A, (∀ (a b : ℕ), x = (a, b) → a.gcd b ∣ a) ∧ ∀ (a b : ℕ), x = (a, b) → a.gcd b ≠ 0) ∧ {m | IsCofactorLowerBound x m}.Nonempty ∧ BddA
+539	erdos_539.variants.limit	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ) (A : Finset ℕ), #A = x → ∀ x ∈ A ×ˢ A, (∀ (a b : ℕ), x = (a, b) → a.gcd b ∣ a) ∧ ∀ (a b : ℕ), x = (a, b) → a.gcd b ≠ 0) ∧ {m | IsCofactorLowerBound x m}.Nonempty ∧ BddA
+550	erdos_550	le	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (T : SimpleGraph (Fin x)), T.IsTree → 1 ≤ k) ∧ ∀ (T : SimpleGraph (Fin x)), T.IsTree → 1 ≤ T.graphRamsey (completeBipartiteGraph (Fin (m ⟨0, ⋯⟩)) (Fin (m ⟨1, ⋯⟩)))
+562	erdos_562	pos	true	true	∀ᶠ (x : ℕ) in atTop, 1 ≤ r ∧ (∀ (i : ℕ), 1 ≤ r) ∧ (∀ i < r - 1, (∀ y ∈ ∅, 0 < y) → ∀ y ∈ ∅, 0 < y) ∧ ∀ i < r - 1, (∀ y ∈ ∅, 0 < y) ∧ 0 < WellDefined.rawIterate log i ↑(hypergraphRamsey r x)
+563	erdos_563	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {m | ∃ G, HasBalancedSubsets x m α G}.Nonempty ∧ BddBelow {m | ∃ G, HasBalancedSubsets x m α G} ∧ 0 < ↑x ∧ Real.log ↑x ≠ 0
+569	erdos_569	finite	true	false	H.edgeSet.Finite
+569	erdos_569	nonempty	true	false	{C | 0 < C ∧ ∀ (m : ℕ) (W : Type) [inst : Fintype W] (H : SimpleGraph W) [inst_1 : DecidableRel H.Adj], (∀ (v : W), 0 < H.degree v) → H.edgeSet.ncard = m → ↑((SimpleGraph.cycleGraph (2 * k + 1)).graph
+569	erdos_569	bdd	true	false	BddBelow {C | 0 < C ∧ ∀ (m : ℕ) (W : Type) [inst : Fintype W] (H : SimpleGraph W) [inst_1 : DecidableRel H.Adj], (∀ (v : W), 0 < H.degree v) → H.edgeSet.ncard = m → ↑((SimpleGraph.cycleGraph (2 * k + 
+570	erdos_570	finite	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (W : Type) [inst : Fintype W] (H : SimpleGraph W) [inst_1 : DecidableRel H.Adj], (∀ (v : W), 0 < H.degree v) → H.edgeSet.Finite) ∧ (∀ (W : Type) [inst : Fintype W] (H : SimpleG
+571	erdos_571	other	true	true	∀ᶠ (x : ℕ) in atTop, G.Free ⊥
+572	erdos_572	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑k ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → ↑k ≠ 0) ∧ (↑x = 0 → 0 ≤ 1 + 1 / ↑k) ∧ 3 ≤ 2 * k ∧ (SimpleGraph.cycleGraph (2 * k)).Free ⊥
+600	erdos_600.parts.i	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {e | Erdos600Prop x e (r + 1)}.Nonempty ∧ BddBelow {e | Erdos600Prop x e (r + 1)} ∧ {e | Erdos600Prop x e r}.Nonempty ∧ BddBelow {e | Erdos600Prop x e r}
+600	erdos_600.parts.ii	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {e | Erdos600Prop x e (r + 1)}.Nonempty ∧ BddBelow {e | Erdos600Prop x e (r + 1)} ∧ {e | Erdos600Prop x e r}.Nonempty ∧ BddBelow {e | Erdos600Prop x e r} ∧ ↑(eFunction x r) ≠ 0
+600	erdos_600.variants.ruzsa_szemeredi_upper_bound	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {e | Erdos600Prop x e r}.Nonempty ∧ BddBelow {e | Erdos600Prop x e r}
+609	erdos_609	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {m | ∀ (c : Sym2 (Fin (2 ^ x + 1)) → Fin x), MonochromaticHasOddCycleLe x m c}.Nonempty ∧ BddBelow {m | ∀ (c : Sym2 (Fin (2 ^ x + 1)) → Fin x), MonochromaticHasOddCycleLe x m c}
+61	erdos_61.variants.erha89	pos	true	false	0 < ↑n
+61	erdos_61.variants.erha89	pos	true	false	0 < ↑n
+61	erdos_61.variants.bnss23	pos	true	false	0 < ↑n
+61	erdos_61.variants.bnss23	pos	true	false	0 < log ↑n
+61	erdos_61.variants.bnss23	pos	true	false	0 ≤ log ↑n * log (log ↑n)
+61	erdos_61.variants.bnss23	pos	true	false	0 < ↑n
+61	erdos_61.variants.bnss23	pos	true	false	0 < log ↑n
+61	erdos_61.variants.bnss23	pos	true	false	0 ≤ log ↑n * log (log ↑n)
+615	erdos_615	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (G : SimpleGraph (Fin x)), 8 ≠ 0) ∧ (∀ (G : SimpleGraph (Fin x)), (1 / 8 - c) * ↑x ^ 2 ≤ ↑G.edgeFinset.card → ¬¬G.CliqueFree 4 → 0 < ↑x) ∧ (∀ (G : SimpleGraph (Fin x)), (1 / 8 
+615	erdos_615.variants.fox_loh_zhao	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (G : SimpleGraph (Fin x)), G.CliqueFree 4 → BddAbove {n | ∃ s, G.IsNIndepSet n s}) ∧ ∀ (G : SimpleGraph (Fin x)), G.CliqueFree 4 → ↑α(G) ≤ ↑x * Real.exp (-f x) → 8 ≠ 0
+615	erdos_615.variants.sudakov	bdd	true	true	∀ᶠ (x : ℕ) in atTop, ∀ (G : SimpleGraph (Fin x)), G.CliqueFree 4 → BddAbove {n | ∃ s, G.IsNIndepSet n s}
+618	erdos_618	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {k | ∃ H, G x ≤ H ∧ H.CliqueFree 3 ∧ (∀ (x_1 y : Fin x), x_1 ≠ y → H.Adj x_1 y ∨ ∃ z, H.Adj x_1 z ∧ H.Adj z y) ∧ (H.edgeFinset \ (G x).edgeFinset).card = k}.Nonempty ∧ BddBelow {k
+624	erdos_624	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (0 < x → ∀ (m : ℕ), True) ∧ (0 < x → {m | ExistsEventuallySurjective x m}.Nonempty) ∧ (0 < x → BddBelow {m | ExistsEventuallySurjective x m}) ∧ 0 < 2 ∧ 2 ≠ 1 ∧ 0 < ↑x
+639	erdos_639	finite	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (C : Sym2 (Fin x) → Fin 2), {e | ¬e.IsDiag ∧ ∀ (x_1 y : Fin x), e = s(x_1, y) → ¬∃ z, z ≠ x_1 ∧ z ≠ y ∧ C s(x_1, z) = C e ∧ C s(y, z) = C e}.Finite) ∧ (∀ (C : Sym2 (Fin x) → Fi
+64	erdos_64	nonempty	true	false	Nonempty V
+647	erdos_647	ne_zero	true	false	↑m ≠ 0
+647	erdos_647	bdd	true	false	BddAbove (Set.range fun m ↦ ↑m + (σ 0) ↑m)
+647	erdos_647.variants.twenty_four	ne_zero	true	false	↑m ≠ 0
+647	erdos_647.variants.twenty_four	bdd	false	false	BddAbove (Set.range fun m ↦ ↑m + (σ 0) ↑m)
+647	erdos_647.variants.lim	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : Fin x), ↑m ≠ 0) ∧ (∀ (m : Fin x), x ≤ (σ 0) ↑m + ↑m) ∧ BddAbove (Set.range fun m ↦ (σ 0) ↑m + ↑m - x)
+647	erdos_647.variants.infinite	le	false	false	k ≤ n
+647	erdos_647.variants.infinite	le	true	false	k ≤ n
+647	erdos_647.variants.infinite	bdd	false	false	BddAbove (Set.range fun m ↦ ↑m + (σ 0) ↑m)
+648	erdos_648	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (t : ℕ) (a : Fin t → ℕ), StrictMono a → (∀ (i : Fin t), a i ∈ Set.Ico 2 x) → ∀ (i : Fin t), 1 < a i) ∧ {t | ∃ a, StrictMono a ∧ (∀ (i : Fin t), a i ∈ Set.Ico 2 x) ∧ StrictAnti 
+649	erdos_649	le	true	false	1 < n
+649	erdos_649	le	true	false	1 < n + 1
+649	erdos_649.variants.no_solution_two_seven	le	false	false	1 < n
+649	erdos_649.variants.no_solution_two_seven	le	true	false	1 < n + 1
+649	erdos_649.variants.tong	le	true	false	1 < n
+649	erdos_649.variants.tong	le	true	false	1 < n + 1
+649	erdos_649.variants.tong_question	le	true	false	1 < n
+649	erdos_649.variants.tong_question	le	true	false	1 < n + 1
+649	erdos_649.variants.sampaio	le	false	false	1 < n
+649	erdos_649.variants.sampaio	le	true	false	1 < n + 1
+649	erdos_649.variants.rmm_2020	le	true	false	1 < n
+649	erdos_649.variants.rmm_2020	le	true	false	1 < n + 1
+660	erdos_660.variants.altman_planar	other	true	false	2 ∣ n
+666	erdos_666	finite	true	true	∀ᶠ (x : ℕ) in atTop, (∀ H ≤ hypercube x, 1 ≤ x) ∧ (∀ H ≤ hypercube x, H.edgeSet.Finite) ∧ ∀ H ≤ hypercube x, ε * ↑x * 2 ^ (x - 1) ≤ ↑H.edgeSet.ncard → 3 ≤ 6
+683	erdos_683	other	true	false	2 ∣ n
+683	erdos_683.variant.sylvester_schur	other	true	false	2 ∣ n
+683	erdos_683.variant.erdos_log	other	true	false	2 ∣ n
+683	erdos_683.variant.exp_sqrt	other	true	false	2 ∣ n
+688	erdos_688.parts.i	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {ε | Erdos688Prop x ε}.Nonempty ∧ BddAbove {ε | Erdos688Prop x ε}
+688	erdos_688.parts.ii	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {ε | Erdos688Prop x ε}.Nonempty ∧ BddAbove {ε | Erdos688Prop x ε}
+688	erdos_688.variants.lglglg_over_lglg_is_big_o	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {ε | Erdos688Prop x ε}.Nonempty ∧ BddAbove {ε | Erdos688Prop x ε}
+692	erdos_692.variants.erdos_upper_bound	finite	true	true	∀ (x : ℕ), {d | d ∈ Set.Ioo a b ∧ d ∣ x}.Finite
+694	erdos_694	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (x_1 : ℝ), ∀ n ≤ x, (∃ m, m.totient = n) → ↑(fmin n) ≠ 0) ∧ {x_1 | ∃ n, ∃ (_ : n ≤ x) (_ : ∃ m, m.totient = n), ↑(fmax n) / ↑(fmin n) = x_1}.Nonempty ∧ BddAbove {x_1 | ∃ n, ∃ (
+695	erdos_695	pos	true	true	0 < q i
+695	erdos_695.variants.upperBound	pos	true	true	0 < q i
+695	erdos_695.variants.upperBound	pos	true	true	0 ≤ log (↑k + 1)
+695	erdos_695.variants.upperBound	pos	true	true	log (↑k + 1) = 0 → 0 ≤ 1 + o k
+697	density_exists	pos	true	true	↑m = 0 → 0 ≤ α
+697	erdos_697.parts.i	ne_zero	false	true	log 2 ≠ 0
+697	erdos_697.parts.ii	ne_zero	false	true	log 2 ≠ 0
+698	erdos_698	other	true	true	2 ∣ n
+698	erdos_698.variants.erdos_szekeres	other	true	false	2 ∣ n
+698	erdos_698.variants.bergman	other	true	false	2 ∣ n
+699	sylvester_schur	other	true	false	2 ∣ n
+699	erdos_699	other	true	false	2 ∣ n
+699	erdos_szekeres_strengthening	other	true	false	2 ∣ n
+700	erdos_700.parts.i	other	true	false	2 ∣ n
+700	erdos_700.parts.ii	other	true	false	2 ∣ n
+700	erdos_700.parts.iii	bdd	true	false	2 ∣ n erdos_700.variants.prime_pow p a hp ha is well defined if Nat.Prime p → 2 ≤ a → ∀ (m k : ℕ), 1 < k → 2 ∣ p ^ a Nat.Prime p → 2 ≤ a → ∀ (m k : ℕ), 1 < k → 2 ≠ 0 Nat.Prime p → 2 ≤ a → {m | ∃ k, 1 
+700	erdos_700.variants.prime_pow	bdd	true	false	2 ∣ p ^ a erdos_700.variants.prime_mul p q hp hq hpq is well defined if Nat.Prime p → Nat.Prime q → p < q → ∀ (m k : ℕ), 1 < k → 2 ∣ p * q Nat.Prime p → Nat.Prime q → p < q → ∀ (m k : ℕ), 1 < k → 2 ≠ 
+700	erdos_700.variants.prime_mul	other	true	false	2 ∣ p * q
+705	erdos_705	other	true	false	¬(UnitDistancePlaneGraph V).IsAcyclic
+707	erdos_707.variants.perfect_difference_set_size_bound	finite	true	false	B.Finite
+71	erdos_71	nonempty	true	false	Nonempty V
+713	erdos_713.parts.i	other	true	true	∀ᶠ (x : ℕ) in atTop, G.Free ⊥
+713	erdos_713.parts.ii	other	true	true	∀ᶠ (x : ℕ) in atTop, G.Free ⊥
+714	erdos_714	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑r ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → ↑r ≠ 0) ∧ (↑x = 0 → 0 ≤ 2 - 1 / ↑r) ∧ (completeBipartiteGraph (Fin r) (Fin r)).Free ⊥
+726	erdos_726	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ range (x + 1), (Nat.Prime x_1 → 2 ≠ 0) ∧ (Nat.Prime x_1 → 0 < x_1)) ∧ ∀ x_1 ∈ {p ∈ range (x + 1) | Nat.Prime p ∧ ↑p / 2 < ↑(x % p)}, ↑x_1 ≠ 0
+726	erdos_726.variants.mertens_estimate	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ {p ∈ range (x + 1) | Nat.Prime p}, ↑x_1 ≠ 0
+728	erdos_728	pos	false	true	∀ᶠ (x : ℝ) in 𝓝[>] 0, (∀ C > 0, ∀ C' > C, ∀ (a b n : ℕ), 0 < n → x * ↑n < ↑a → x * ↑n < ↑b → n ≤ a + b) ∧ (∀ C > 0, ∀ C' > C, ∀ (a b n : ℕ), 0 < n → x * ↑n < ↑a → x * ↑n < ↑b → a ! * b ! ∣ n ! * (a + 
+74	subgraphEdgeDistsToBipartite	finite	true	false	A.verts.Finite
+742	erdos_742	other	true	false	G.ediam ≠ ⊤
+742	erdos_742	other	true	false	G.diam = 2 → ∀ e ∈ G.edgeSet, (G.deleteEdges {e}).ediam ≠ ⊤
+742	erdos_742	other	true	false	4 ∣ Fintype.card V ^ 2
+742	plesnik_bound	other	true	false	G.ediam ≠ ⊤
+742	plesnik_bound	other	true	false	G.diam = 2 → ∀ e ∈ G.edgeSet, (G.deleteEdges {e}).ediam ≠ ⊤
+742	fan_bound	other	true	false	G.ediam ≠ ⊤
+742	fan_bound	other	true	false	G.diam = 2 → ∀ e ∈ G.edgeSet, (G.deleteEdges {e}).ediam ≠ ⊤
+742	fan_bound	other	true	false	4 ∣ Fintype.card V ^ 2
+742	furedi_bound	other	true	false	G.ediam ≠ ⊤
+742	furedi_bound	other	true	false	G.diam = 2 → ∀ e ∈ G.edgeSet, (G.deleteEdges {e}).ediam ≠ ⊤
+742	furedi_bound	other	true	false	4 ∣ Fintype.card V ^ 2
+75	erdos_75	finite	true	true	∀ᶠ (x : ℕ) in Filter.atTop, (∀ (H : G.Subgraph), H.verts.Finite) ∧ (∀ (H : G.Subgraph), H.verts.ncard = x → ∀ (I : Finset V), ↑I ⊆ H.verts → G.IsIndepSet ↑I → 0 ≤ ↑x) ∧ ∀ (H : G.Subgraph), H.verts.nca
+750	erdos_750	finite	true	true	S.Finite
+750	erdos_750	le	true	true	f m ≤ ↑m / 2
+750	erdos_750	finite	true	true	I.Finite
+750	erdos_750.variants.epsilon	finite	true	false	S.Finite
+750	erdos_750.variants.epsilon	le	true	false	ε * ↑m ≤ ↑m / 2
+750	erdos_750.variants.c_gt_quarter	finite	true	false	S.Finite
+750	erdos_750.variants.c_gt_quarter	le	true	false	c * ↑m ≤ ↑m / 2
+750	erdos_750.variants.c_gt_quarter	finite	true	false	I.Finite
+751	erdos_751.variants.bondy_vince	nonempty	true	false	Nonempty V
+755	erdos_755	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ) (P : Finset (ℝ^6)), P.card = x → True) ∧ {m | ∃ P, P.card = x ∧ unitEquilateralTriangleCount 6 P = m}.Nonempty ∧ BddAbove {m | ∃ P, P.card = x ∧ unitEquilateralTriangle
+755	erdos_755.variants.any_size_cdl	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ) (P : Finset (ℝ^6)), P.card = x → True) ∧ {m | ∃ P, P.card = x ∧ anySizeEquilateralTriangleCount 6 P = m}.Nonempty ∧ BddAbove {m | ∃ P, P.card = x ∧ anySizeEquilateralTr
+756	erdos_756	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (x_1 : ℕ) (A : Finset ℝ²), A.card = x → True) ∧ {x_1 | ∃ A, ∃ (_ : A.card = x), (richDistances A (x + 1)).card = x_1}.Nonempty ∧ BddAbove {x_1 | ∃ A, ∃ (_ : A.card = x), (richD
+756	erdos_756.variants.bhowmick	other	true	false	4 ∣ n
+756	erdos_756.variants.bhowmick_general	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (A : Finset ℝ²), A.card = x → 2 * (m + 1) ∣ x) ∧ ∀ (A : Finset ℝ²), A.card = x → 2 * (m + 1) ≠ 0
+760	erdos_760	pos	true	false	0 < ↑m
+760	erdos_760	ne_zero	true	false	Real.log ↑m ≠ 0
+760	erdos_760.variants.erdos_gimbel	pos	true	false	0 < ↑m
+760	erdos_760.variants.erdos_gimbel	ne_zero	true	false	Real.log ↑m ≠ 0
+760	erdos_760.variants.erdos_gimbel	pos	true	false	0 ≤ ↑m / Real.log ↑m
+769	erdos_769.variants.growth_rate	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, 0 < ↑(c x) ∧ 0 < ↑x ∧ ↑x * Real.log ↑x ≠ 0
+770	h	other	true	false	m ≠ ⊤
+770	erdos_770.variants.odd_h_unbounded	other	false	false	∀ x ∈ h '' Odd, x ≠ ⊤
+770	erdos_770.parts.iii	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), Nat.Prime m → 1 ≤ m) ∧ BddAbove {m | Nat.Prime m ∧ m - 1 ∣ x} ∧ 0 ≤ ↑x ∧ (↑x = 0 → 0 ≤ ε) ∧ (↑(sSup {m | Nat.Prime m ∧ m - 1 ∣ x}) > ↑x ^ ε → ∀ (m : ℕ), Nat.Prime m → 
+775	erdos_775	finite	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (H : ThreeUniformHypergraph (Fin x)), C ≤ x) ∧ ∀ (H : ThreeUniformHypergraph (Fin x)), H.cliqueSizes.Finite
+775	erdos_775.variants.gao	finite	true	true	∀ᶠ (x : ℕ) in atTop, ∀ (H : ThreeUniformHypergraph (Fin x)), H.cliqueSizes.Finite
+775	erdos_775.variants.spencer	pos	true	false	0 < ↑n
+775	erdos_775.variants.moon_moser	pos	true	false	0 < ↑n
+785	erdos_785	finite	true	true	IsAdditiveComplement A B → ∀ (x : ℕ), (A ∩ Set.Icc 1 x).Finite
+785	erdos_785	finite	true	true	IsAdditiveComplement A B → ∀ (x : ℕ), (B ∩ Set.Icc 1 x).Finite
+785	erdos_785	ne_zero	true	true	IsAdditiveComplement A B → ∀ (x : ℕ), ↑x ≠ 0
+785	erdos_785	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Icc 1 x).Finite ∧ (B ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.danzer	finite	true	false	IsAdditiveComplement A B → ∀ (x : ℕ), (A ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.danzer	finite	true	false	IsAdditiveComplement A B → ∀ (x : ℕ), (B ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.danzer	ne_zero	true	false	IsAdditiveComplement A B → ∀ (x : ℕ), ↑x ≠ 0
+785	erdos_785.variants.sarkozy_szemeredi	finite	true	true	IsAdditiveComplement A B → ∀ (x : ℕ), (A ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.sarkozy_szemeredi	finite	true	true	IsAdditiveComplement A B → ∀ (x : ℕ), (B ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.sarkozy_szemeredi	ne_zero	true	true	IsAdditiveComplement A B → ∀ (x : ℕ), ↑x ≠ 0
+785	erdos_785.variants.sarkozy_szemeredi	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Icc 1 x).Finite ∧ (B ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.sarkozy_szemeredi	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.chen_fang	finite	true	true	IsAdditiveComplement A B → ∀ (x : ℕ), (A ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.chen_fang	finite	true	true	IsAdditiveComplement A B → ∀ (x : ℕ), (B ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.chen_fang	ne_zero	true	true	IsAdditiveComplement A B → ∀ (x : ℕ), ↑x ≠ 0
+785	erdos_785.variants.chen_fang	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Icc 1 x).Finite ∧ (B ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.chen_fang	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Icc 1 x).Finite ∧ (B ∩ Set.Icc 1 x).Finite ∧ 0 ≤ min ↑(counting A x) ↑(counting B x) ∧ (min ↑(counting A x) ↑(counting B x) = 0 → 0 ≤ c)
+785	erdos_785.variants.narkiewicz	finite	true	true	IsAdditiveComplement A B → ∀ (x : ℕ), (A ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.narkiewicz	finite	true	true	IsAdditiveComplement A B → ∀ (x : ℕ), (B ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.narkiewicz	ne_zero	true	true	IsAdditiveComplement A B → ∀ (x : ℕ), ↑x ≠ 0
+785	erdos_785.variants.narkiewicz	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Icc 1 (2 * x)).Finite ∧ (A ∩ Set.Icc 1 x).Finite ∧ ↑(counting A x) ≠ 0
+785	erdos_785.variants.narkiewicz	finite	true	true	∀ᶠ (x : ℕ) in atTop, (B ∩ Set.Icc 1 (2 * x)).Finite ∧ (B ∩ Set.Icc 1 x).Finite ∧ ↑(counting B x) ≠ 0
+785	erdos_785.variants.narkiewicz	finite	true	true	∀ᶠ (x : ℕ) in atTop, (B ∩ Set.Icc 1 (2 * x)).Finite ∧ (B ∩ Set.Icc 1 x).Finite ∧ ↑(counting B x) ≠ 0
+785	erdos_785.variants.narkiewicz	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Icc 1 (2 * x)).Finite ∧ (A ∩ Set.Icc 1 x).Finite ∧ ↑(counting A x) ≠ 0
+785	erdos_785.variants.ruzsa_upper_bound	finite	true	true	IsAdditiveComplement A B → ∀ (x : ℕ), (A ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.ruzsa_upper_bound	finite	true	true	IsAdditiveComplement A B → ∀ (x : ℕ), (B ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.ruzsa_upper_bound	ne_zero	true	true	IsAdditiveComplement A B → ∀ (x : ℕ), ↑x ≠ 0
+785	erdos_785.variants.ruzsa_upper_bound	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Icc 1 x).Finite ∧ (B ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.ruzsa_lower_bound	finite	true	true	IsAdditiveComplement A B → ∀ (x : ℕ), (A ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.ruzsa_lower_bound	finite	true	true	IsAdditiveComplement A B → ∀ (x : ℕ), (B ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.ruzsa_lower_bound	ne_zero	true	true	IsAdditiveComplement A B → ∀ (x : ℕ), ↑x ≠ 0
+785	erdos_785.variants.ruzsa_lower_bound	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Icc 1 x).Nonempty ∧ BddAbove (A ∩ Set.Icc 1 x) ∧ (A ∩ Set.Icc 1 x).Finite ∧ ↑(counting A x) ≠ 0 ∧ (B ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.ruzsa_lower_bound	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (B ∩ Set.Icc 1 x).Nonempty ∧ BddAbove (B ∩ Set.Icc 1 x) ∧ (B ∩ Set.Icc 1 x).Finite ∧ ↑(counting B x) ≠ 0 ∧ (A ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.chen_fang_limsup	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Icc 1 x).Finite ∧ (B ∩ Set.Icc 1 x).Finite ∧ ↑↑x ≠ 0 ∧ (¬↑(↑(counting A x) * ↑(counting B x)) = ⊤ → (A ∩ Set.Icc 1 x).Finite) ∧ (¬↑(↑(counting A x) * ↑(counting B x)) = ⊤
+785	erdos_785.variants.chen_fang_limsup	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Icc 1 x).Finite ∧ (B ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.chen_conjecture	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Icc 1 x).Finite ∧ (B ∩ Set.Icc 1 x).Finite ∧ ↑↑x ≠ 0 ∧ (¬↑(↑(counting A x) * ↑(counting B x)) = ⊤ → (A ∩ Set.Icc 1 x).Finite) ∧ (¬↑(↑(counting A x) * ↑(counting B x)) = ⊤
+785	erdos_785.variants.chen_conjecture	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Icc 1 x).Finite ∧ (B ∩ Set.Icc 1 x).Finite
+785	erdos_785.variants.chen_fang_sharp	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Icc 1 x).Finite ∧ (B ∩ Set.Icc 1 x).Finite ∧ ↑↑x ≠ 0 ∧ (¬↑(↑(counting A x) * ↑(counting B x)) = ⊤ → (A ∩ Set.Icc 1 x).Finite) ∧ (¬↑(↑(counting A x) * ↑(counting B x)) = ⊤
+785	erdos_785.variants.chen_fang_sharp	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Set.Icc 1 x).Finite ∧ (B ∩ Set.Icc 1 x).Finite
+786	erdos_786.parts.ii	finite	true	true	(A N).Finite
+786	erdos_786.parts.i.selfridge	ne_zero	true	true	rexp 1 ≠ 0
+786	erdos_786.parts.i.selfridge	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (Nat.Prime x → ∀ (k x_1 : ℕ), x_1 ∈ Finset.range (k + 1) → ↑x_1 < {q | Nat.Prime q ∧ x ≤ q}.encard) ∧ (Nat.Prime x → ∀ (k x_1 : ℕ), x_1 ∈ consecutivePrimesFrom x k → ↑x_1 ≠ 0) ∧ (
+789	erdos_789	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), True) ∧ {m | IsSubsetSumSeparatingCard x m}.Nonempty ∧ BddAbove {m | IsSubsetSumSeparatingCard x m}
+789	erdos_789.variants.sq	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), True) ∧ {m | IsSubsetSumSeparatingCard x m}.Nonempty ∧ BddAbove {m | IsSubsetSumSeparatingCard x m}
+789	erdos_789.variants.isBigO_sq	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), True) ∧ {m | IsSubsetSumSeparatingCard x m}.Nonempty ∧ BddAbove {m | IsSubsetSumSeparatingCard x m}
+789	erdos_789.variants.sq_isBigO	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), True) ∧ {m | IsSubsetSumSeparatingCard x m}.Nonempty ∧ BddAbove {m | IsSubsetSumSeparatingCard x m}
+789	erdos_789.variants.cube_root_linearithmic	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), True) ∧ {m | IsSubsetSumSeparatingCard x m}.Nonempty ∧ BddAbove {m | IsSubsetSumSeparatingCard x m}
+789	erdos_789.variants.cube_root_linearithmic_isBigO	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), True) ∧ {m | IsSubsetSumSeparatingCard x m}.Nonempty ∧ BddAbove {m | IsSubsetSumSeparatingCard x m}
+789	erdos_789.variants.isBigO_cube_root_linearithmic	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), True) ∧ {m | IsSubsetSumSeparatingCard x m}.Nonempty ∧ BddAbove {m | IsSubsetSumSeparatingCard x m}
+794	harrisHypergraph	ne_zero	false	false	∀ x ∈ Finset.powersetCard 3 Finset.univ, ∀ x_1 ∈ x, 3 ∣ ↑x_1 ∧ 3 ≠ 0
+798	erdos_798	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (S : Set (ℝ × ℝ)), IsLineCover x S → S.Finite) ∧ {k | ∃ S, IsLineCover x S ∧ S.ncard = k}.Nonempty ∧ BddBelow {k | ∃ S, IsLineCover x S ∧ S.ncard = k}
+798	erdos_798.variants.lower_bound	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (S : Set (ℝ × ℝ)), IsLineCover x S → S.Finite) ∧ {k | ∃ S, IsLineCover x S ∧ S.ncard = k}.Nonempty ∧ BddBelow {k | ∃ S, IsLineCover x S ∧ S.ncard = k}
+798	erdos_798.variants.upper_bound	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (S : Set (ℝ × ℝ)), IsLineCover x S → S.Finite) ∧ {k | ∃ S, IsLineCover x S ∧ S.ncard = k}.Nonempty ∧ BddBelow {k | ∃ S, IsLineCover x S ∧ S.ncard = k}
+80	erdos_80	bdd	true	true	∀ᶠ (x : ℕ) in atTop, 0 ≤ ↑x ∧ (↑x = 0 → 0 ≤ ε) ∧ {m | ∃ G, Admissible c G ∧ bookNumber G = m}.Nonempty ∧ BddBelow {m | ∃ G, Admissible c G ∧ bookNumber G = m}
+80	erdos_80.variants.log	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {m | ∃ G, Admissible c G ∧ bookNumber G = m}.Nonempty ∧ BddBelow {m | ∃ G, Admissible c G ∧ bookNumber G = m}
+812	erdos_812.parts.i	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑(R x) ≠ 0
+817	erdos_817	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {N | ∃ A ⊆ Finset.Icc 1 N, A.card = x ∧ ∀ s ⊆ {x | ∃ B ∈ A.powerset, ∑ a ∈ B, a = x}, s.IsAPOfLengthFree ↑3}.Nonempty ∧ BddBelow {N | ∃ A ⊆ Finset.Icc 1 N, A.card = x ∧ ∀ s ⊆ {x |
+817	erdos_817.variants.bdd_power	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {N | ∃ A ⊆ Finset.Icc 1 N, A.card = x ∧ ∀ s ⊆ {x | ∃ B ∈ A.powerset, ∑ a ∈ B, a = x}, s.IsAPOfLengthFree ↑3}.Nonempty ∧ BddBelow {N | ∃ A ⊆ Finset.Icc 1 N, A.card = x ∧ ∀ s ⊆ {x |
+82	erdos_82	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (G : SimpleGraph (Fin x)) (S : G.Subgraph), IsRegularInduced S → S.verts.Finite) ∧ {k | ∀ (G : SimpleGraph (Fin x)), ∃ S, IsRegularInduced S ∧ k ≤ S.verts.ncard}.Nonemp
+82	erdos_82.variants.F_upper_bound	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (k : ℕ) (G : SimpleGraph (Fin x)) (S : G.Subgraph), IsRegularInduced S → S.verts.Finite) ∧ {k | ∀ (G : SimpleGraph (Fin x)), ∃ S, IsRegularInduced S ∧ k ≤ S.verts.ncard}.Nonemp
+821	erdos_821	finite	true	false	{m | φ m = n}.Finite
+821	erdos_821	pos	true	false	↑n = 0 → 0 ≤ 1 - ε
+821	erdos_821.variants.pillai	finite	false	true	∀ᶠ (x : ℕ) in atTop, {m | φ m = x}.Finite
+825	erdos_825	ne_zero	true	false	n ≠ 0
+825	erdos_825	ne_zero	true	false	n ≠ 0
+825	erdos_825.variants.necessary_cond	ne_zero	true	false	n ≠ 0
+825	erdos_825.variants.necessary_cond	ne_zero	true	false	n ≠ 0
+835	johnsonBound	other	true	false	w + 1 ∣ (n + 1) * johnsonBound n d w
+839	erdos_839.parts.i	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (↑(a x) = 0 → ↑x ≠ 0) ∧ (↑(a x) = ∞ → ↑x ≠ ∞)
+85	erdos_85	nonempty	false	true	Nonempty (Fin x)
+850	erdos_850	ne_zero	true	false	x ≠ 0
+850	erdos_850	ne_zero	true	false	y ≠ 0
+851	TwoPowAddSet	ne_zero	false	false	n ≠ 0
+853	erdos_853.parts.i	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (t : ℕ), 0 < t → 0 < 2) ∧ {t | 0 < t ∧ t % 2 = 0 ∧ ¬∃ n ≤ x, primeGap n = t}.Nonempty ∧ BddBelow {t | 0 < t ∧ t % 2 = 0 ∧ ¬∃ n ≤ x, primeGap n = t}
+853	erdos_853.parts.ii	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (t : ℕ), 0 < t → 0 < 2) ∧ {t | 0 < t ∧ t % 2 = 0 ∧ ¬∃ n ≤ x, primeGap n = t}.Nonempty ∧ BddBelow {t | 0 < t ∧ t % 2 = 0 ∧ ¬∃ n ≤ x, primeGap n = t} ∧ 0 < ↑x ∧ Real.log ↑x ≠ 0
+857	erdos_857	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (t : ℕ) (F : Set (Set (Fin x))), F.Finite) ∧ (∀ (t : ℕ) (F : Set (Set (Fin x))), t ≤ F.ncard → ∀ S ⊆ F, S.Finite) ∧ {t | ∀ (F : Set (Set (Fin x))), t ≤ F.ncard → ∃ S ⊆ F, S.nca
+859	DivisorSumSet	ne_zero	true	false	n ≠ 0
+86	erdos_86	finite	true	true	∀ᶠ (x : ℕ) in atTop, (∀ H ≤ hypercube x, 2 ≠ 0) ∧ (∀ H ≤ hypercube x, 1 ≤ x) ∧ (∀ H ≤ hypercube x, H.edgeSet.Finite) ∧ ∀ H ≤ hypercube x, (1 / 2 + ε) * ↑x * 2 ^ (x - 1) ≤ ↑H.edgeSet.ncard → 3 ≤ 4
+862	erdos_862.parts.i	finite	false	true	∀ᶠ (x : ℕ) in atTop, {A | A ⊆ Icc 1 x ∧ (↑A).IsMaximalSidonSetIn x}.Finite ∧ 0 < 2 ∧ 2 ≠ 1 ∧ 0 < ↑(numMaximalSidonSets x)
+862	erdos_862.parts.ii	finite	true	true	∀ᶠ (x : ℕ) in atTop, 0 ≤ ↑x ∧ (↑x = 0 → 0 ≤ c) ∧ 0 ≤ 2 ∧ (2 = 0 → 0 ≤ ↑x) ∧ (2 = 0 → ↑x = 0 → 0 ≤ c) ∧ (2 = 0 → 0 ≤ ↑x ^ c) ∧ {A | A ⊆ Icc 1 x ∧ (↑A).IsMaximalSidonSetIn x}.Finite
+862	erdos_862.variants.lower_bound	finite	true	true	∀ᶠ (x : ℕ) in atTop, 2 ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → 2 ≠ 0) ∧ (↑x = 0 → 0 ≤ 1 / 2) ∧ 0 ≤ 2 ∧ (2 = 0 → 2 ≠ 0) ∧ (2 = 0 → 0 ≤ ↑x) ∧ (2 = 0 → ↑x = 0 → 2 ≠ 0) ∧ (2 = 0 → ↑x = 0 → 0 ≤ 1 / 2) ∧ (2 = 0 → 0 ≤ (0.1
+865	erdos_865.variants.sos	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {m | ∀ A ⊆ Icc 1 x, #A ≥ m → ∃ S ⊆ A, #S = k ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → x + y ∈ A}.Nonempty ∧ BddBelow {m | ∀ A ⊆ Icc 1 x, #A ≥ m → ∃ S ⊆ A, #S = k ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → x 
+865	erdos_865.variants.upper_bound	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {m | ∀ A ⊆ Icc 1 x, #A ≥ m → ∃ S ⊆ A, #S = k ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → x + y ∈ A}.Nonempty ∧ BddBelow {m | ∀ A ⊆ Icc 1 x, #A ≥ m → ∃ S ⊆ A, #S = k ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → x 
+868	erdos_868.parts.i	finite	true	true	∀ᶠ (x : ℕ) in atTop, {a | Set.range a ⊆ A ∧ ∑ i, a i = x}.Finite
+868	erdos_868.parts.ii	finite	true	true	∀ᶠ (x : ℕ) in atTop, 0 < ↑x ∧ {a | Set.range a ⊆ A ∧ ∑ i, a i = x}.Finite
+868	erdos_868.variants.fixed_ε	finite	true	true	∀ᶠ (x : ℕ) in atTop, 3 ≠ 0 ∧ 0 < 4 / 3 ∧ Real.log (4 / 3) ≠ 0 ∧ 0 < ↑x ∧ {a | Set.range a ⊆ A ∧ ∑ i, a i = x}.Finite
+883	erdos_883.parts.i	other	true	false	2 ∣ n
+883	erdos_883.parts.i	other	true	false	3 ∣ n
+883	erdos_883.parts.i	other	true	false	6 ∣ n
+883	erdos_883.parts.i	other	true	false	3 ∣ n
+883	erdos_883.parts.ii	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ A ⊆ Finset.Icc 1 x, 2 ∣ x) ∧ (∀ A ⊆ Finset.Icc 1 x, 2 ≠ 0) ∧ (∀ A ⊆ Finset.Icc 1 x, 3 ∣ x) ∧ (∀ A ⊆ Finset.Icc 1 x, 3 ≠ 0) ∧ (∀ A ⊆ Finset.Icc 1 x, 6 ∣ x) ∧ (∀ A ⊆ Finset.Icc 1
+886	erdos_886.variants.rosenfeld_infinite	ne_zero	false	false	n ≠ 0
+888	erdos_888	le	false	true	∀ᶠ (x : ℕ) in atTop, ∃ i ≤ x, p x i
+888	erdos_888.variants.sarkozy	le	false	true	∀ᶠ (x : ℕ) in atTop, ∃ i ≤ x, p x i
+888	erdos_888.variants.primes	le	false	true	∀ᶠ (x : ℕ) in atTop, ∃ i ≤ x, p x i
+888	erdos_888.variants.semiprimes	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, 0 < ↑x ∧ 0 < Real.log ↑x ∧ Real.log ↑x ≠ 0 ∧ ∃ i ≤ x, p x i
+89	erdos_89	other	false	true	∀ᶠ (x : ℕ) in atTop, ∃ points, points.card = x
+89	erdos_89.variants.n_dvd_log_n	other	false	true	∀ᶠ (x : ℕ) in atTop, ∃ points, points.card = x
+89	erdos_89.variants.grid_upper_bound	other	false	true	∀ᶠ (x : ℕ) in atTop, ∃ points, points.card = x
+890	erdos_890.parts.b	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ range k, x + x_1 ≠ 0) ∧ 0 < ↑x ∧ 0 < log ↑x ∧ ↑(log ↑x) ≠ 0 ∧ (¬↑(log (log ↑x)) = ⊤ → 0 < ↑x) ∧ (¬↑(log (log ↑x)) = ⊤ → 0 < log ↑x) ∧ (↑(log (log ↑x)) = ⊤ ∨ ↑(log (log ↑x
+890	erdos_890.variants.liminf_lower_bound	other	false	true	↑k = ⊤ → ↑(π k) ≠ ⊥
+890	erdos_890.variants.liminf_lower_bound	other	false	true	↑k = ⊥ → ↑(π k) ≠ ⊤
+890	erdos_890.variants.liminf_lower_bound	other	false	true	↑k + ↑(π k) = ⊤ → 1 ≠ ⊤
+890	erdos_890.variants.liminf_lower_bound	other	false	true	↑k + ↑(π k) = ⊥ → 1 ≠ ⊥
+890	erdos_890.variants.omega_limsup	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, x ≠ 0 ∧ 0 < ↑x ∧ 0 < log ↑x ∧ ↑(log ↑x) ≠ 0 ∧ (¬↑(log (log ↑x)) = ⊤ → 0 < ↑x) ∧ (¬↑(log (log ↑x)) = ⊤ → 0 < log ↑x) ∧ (↑(log (log ↑x)) = ⊤ ∨ ↑(log (log ↑x)) = ⊥ → 0 < ↑x) ∧ (↑(log
+891	erdos_891	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (m x : ℕ), x ∈ range k → ↑x < (Set.ofPred Nat.Prime).encard) ∧ ∀ m ∈ Ico x (x + ∏ i ∈ range k, nth Nat.Prime i), m ≠ 0
+891	erdos_891.variants.schinzel	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (m : ℕ), 1 ≤ k) ∧ (∀ (m x : ℕ), x ∈ range (k - 1) → ↑x < (Set.ofPred Nat.Prime).encard) ∧ (∀ (m : ℕ), ↑k < (Set.ofPred Nat.Prime).encard) ∧ ∀ m ∈ Ico x (x + (∏ i ∈ range (k - 1
+891	erdos_891.variants.weisenberg	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (m x : ℕ), x ∈ range k → ↑x < (Set.ofPred Nat.Prime).encard) ∧ (∀ (m : ℕ), 1 ≤ x + ∏ i ∈ range k, nth Nat.Prime i) ∧ ∀ m ∈ Ico x (x + ∏ i ∈ range k, nth Nat.Prime i - 1), m ≠ 0
+893	erdos_893	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ Icc 1 (2 * x), 1 ≤ 2 ^ x_1 → 1 ≤ 2 ^ x_1) ∧ (∀ x_1 ∈ Icc 1 (2 * x), 1 ≤ 2 ^ x_1 ∧ 2 ^ x_1 - 1 ≠ 0) ∧ (∀ x_1 ∈ Icc 1 x, 1 ≤ 2 ^ x_1 → 1 ≤ 2 ^ x_1) ∧ (∀ x_1 ∈ Icc 1 x, 1 ≤ 
+893	erdos_893.variants.unbounded	ne_zero	false	false	↑(f n) ≠ 0
+897	erdos_897.parts.i	ne_zero	true	true	∀ᶠ (x : ℕ × ℕ) in Filter.atTop ⊓ Filter.principal {(p, k) | Nat.Prime p}, (∀ (p k : ℕ), x = (p, k) → 0 < ↑p ^ k) ∧ (∀ (p k : ℕ), x = (p, k) → ↑(Real.log (↑p ^ k)) ≠ 0) ∧ (∀ (p k : ℕ), x = (p, k) → ↑(f
+897	erdos_897.parts.i	ne_zero	true	true	∀ᶠ (x : ℕ) in Filter.atTop, (↑(f (x + 1)) = ⊤ → ↑(f x) ≠ ⊤) ∧ (↑(f (x + 1)) = ⊥ → ↑(f x) ≠ ⊥) ∧ 0 < ↑x ∧ ↑(Real.log ↑x) ≠ 0 ∧ (¬↑(f (x + 1)) - ↑(f x) = ⊤ → ↑(f (x + 1)) = ⊤ → ↑(f x) ≠ ⊤) ∧ (¬↑(f (x + 
+897	erdos_897.parts.ii	ne_zero	true	true	∀ᶠ (x : ℕ × ℕ) in Filter.atTop ⊓ Filter.principal {(p, k) | Nat.Prime p}, (∀ (p k : ℕ), x = (p, k) → 0 < ↑p ^ k) ∧ (∀ (p k : ℕ), x = (p, k) → ↑(Real.log (↑p ^ k)) ≠ 0) ∧ (∀ (p k : ℕ), x = (p, k) → ↑(f
+897	erdos_897.parts.ii	ne_zero	true	true	∀ᶠ (x : ℕ) in Filter.atTop, ↑(f x) ≠ 0 ∧ (↑(f (x + 1)) = ⊤ ∨ ↑(f (x + 1)) = ⊥ → ↑(f x) ≠ ⊤ ∧ ↑(f x) ≠ ⊥)
+897	erdos_897.variants.log_growth	pos	true	true	0 < ↑n
+897	erdos_897.variants.parts.i	ne_zero	true	true	∀ᶠ (x : ℕ × ℕ) in Filter.atTop ⊓ Filter.principal {(p, k) | Nat.Prime p}, (∀ (p k : ℕ), x = (p, k) → 0 < ↑p ^ k) ∧ (∀ (p k : ℕ), x = (p, k) → ↑(Real.log (↑p ^ k)) ≠ 0) ∧ (∀ (p k : ℕ), x = (p, k) → ↑(f
+897	erdos_897.variants.parts.i	ne_zero	true	true	∀ᶠ (x : ℕ) in Filter.atTop, (↑(f (x + 1)) = ⊤ → ↑(f x) ≠ ⊤) ∧ (↑(f (x + 1)) = ⊥ → ↑(f x) ≠ ⊥) ∧ 0 < ↑x ∧ ↑(Real.log ↑x) ≠ 0 ∧ (¬↑(f (x + 1)) - ↑(f x) = ⊤ → ↑(f (x + 1)) = ⊤ → ↑(f x) ≠ ⊤) ∧ (¬↑(f (x + 
+897	erdos_897.variants.parts.ii	ne_zero	true	true	∀ᶠ (x : ℕ × ℕ) in Filter.atTop ⊓ Filter.principal {(p, k) | Nat.Prime p}, (∀ (p k : ℕ), x = (p, k) → 0 < ↑p ^ k) ∧ (∀ (p k : ℕ), x = (p, k) → ↑(Real.log (↑p ^ k)) ≠ 0) ∧ (∀ (p k : ℕ), x = (p, k) → ↑(f
+897	erdos_897.variants.parts.ii	ne_zero	true	true	∀ᶠ (x : ℕ) in Filter.atTop, ↑(f x) ≠ 0 ∧ (↑(f (x + 1)) = ⊤ ∨ ↑(f (x + 1)) = ⊥ → ↑(f x) ≠ ⊤ ∧ ↑(f x) ≠ ⊥)
+899	erdos_899	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Icc 1 x).Finite ∧ ↑x ≠ 0
+899	erdos_899	finite	true	true	∀ᶠ (x : ℕ) in atTop, ((A - A) ∩ Icc 1 x).Finite ∧ (A ∩ Icc 1 x).Finite ∧ ↑(A ∩ Icc 1 x).ncard ≠ 0 ∧ (¬↑((A - A) ∩ Icc 1 x).ncard = ⊤ → ((A - A) ∩ Icc 1 x).Finite) ∧ (↑((A - A) ∩ Icc 1 x).ncard = ⊤ ∨ ↑
+90	erdos_90	bdd	true	true	∀ᶠ (x : ℕ) in atTop, (unitDistanceCounts x).Nonempty ∧ BddAbove (unitDistanceCounts x)
+913	erdos_913	ne_zero	false	false	n * (n + 1) ≠ 0
+913	erdos_913.variants.conditional	ne_zero	true	false	n * (n + 1) ≠ 0
+92	erdos_92.variants.weak	other	true	true	n ≠ 1
+92	erdos_92.variants.weak	nonempty	true	true	(possible_f_values n).Nonempty
+92	erdos_92.variants.weak	pos	true	true	↑n = 0 → 0 ≤ o n
+92	erdos_92.variants.strong	nonempty	true	true	∀ᶠ (x : ℕ) in atTop, x ≠ 1 ∧ (possible_f_values x).Nonempty ∧ 0 < ↑x ∧ 0 < Real.log ↑x ∧ Real.log (Real.log ↑x) ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → 0 < ↑x) ∧ (↑x = 0 → 0 < Real.log ↑x) ∧ (↑x = 0 → Real.log (Real
+920	erdos_920	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑k - 1 ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → ↑k - 1 ≠ 0) ∧ (↑x = 0 → 0 ≤ 1 - 1 / (↑k - 1)) ∧ 0 < ↑x ∧ log ↑x ^ c ≠ 0
+920	erdos_920	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {x_1 | ∃ G, ∃ (_ : G.CliqueFree k), G.chromaticNumber = ↑x_1}.Nonempty ∧ BddAbove {x_1 | ∃ G, ∃ (_ : G.CliqueFree k), G.chromaticNumber = ↑x_1}
+920	erdos_920.variants.upper_bound	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {x_1 | ∃ G, ∃ (_ : G.CliqueFree k), G.chromaticNumber = ↑x_1}.Nonempty ∧ BddAbove {x_1 | ∃ G, ∃ (_ : G.CliqueFree k), G.chromaticNumber = ↑x_1}
+920	erdos_920.variants.upper_bound	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, 0 < ↑x ∧ 0 < log ↑x ∧ log ↑x ≠ 0 ∧ ↑k - 1 ≠ 0 ∧ 0 ≤ ↑x * log (log ↑x) / log ↑x ∧ (↑x * log (log ↑x) / log ↑x = 0 → ↑k - 1 ≠ 0) ∧ (↑x * log (log ↑x) / log ↑x = 0 → 0 ≤ 1 - 1 / (↑k 
+920	erdos_920.variants.k_eq_3	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {x_1 | ∃ G, ∃ (_ : G.CliqueFree 3), G.chromaticNumber = ↑x_1}.Nonempty ∧ BddAbove {x_1 | ∃ G, ∃ (_ : G.CliqueFree 3), G.chromaticNumber = ↑x_1}
+920	erdos_920.variants.lower_bound_k_eq_4	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {x_1 | ∃ G, ∃ (_ : G.CliqueFree 4), G.chromaticNumber = ↑x_1}.Nonempty ∧ BddAbove {x_1 | ∃ G, ∃ (_ : G.CliqueFree 4), G.chromaticNumber = ↑x_1}
+920	erdos_920.variants.lower_bound_k_ge_5	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ↑k - 1 ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → ↑k - 1 ≠ 0) ∧ (↑x = 0 → 0 ≤ 1 - 1 / (↑k - 1)) ∧ 0 < ↑x ∧ log ↑x ^ c ≠ 0
+920	erdos_920.variants.lower_bound_k_ge_5	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {x_1 | ∃ G, ∃ (_ : G.CliqueFree k), G.chromaticNumber = ↑x_1}.Nonempty ∧ BddAbove {x_1 | ∃ G, ∃ (_ : G.CliqueFree k), G.chromaticNumber = ↑x_1}
+921	erdos_921	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (G : SimpleGraph (Fin x)), G.chromaticNumber = ↑k → ∀ l ∈ G.oddCycleLengths, ↑k - 2 ≠ 0) ∧ (∀ (G : SimpleGraph (Fin x)), G.chromaticNumber = ↑k → ∀ l ∈ G.oddCycleLengths, 0 ≤ ↑
+921	erdos_921	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (G : SimpleGraph (Fin x)), G.chromaticNumber = ↑k → ∀ l ∈ G.oddCycleLengths, ↑k - 2 ≠ 0) ∧ (∀ (G : SimpleGraph (Fin x)), G.chromaticNumber = ↑k → ∀ l ∈ G.oddCycleLengths, 0 ≤ ↑
+927	erdos_927	finite	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (G : SimpleGraph (Fin x)), G.cliqueSizes.Finite) ∧ 1 < 2 ∧ x ≠ 0 ∧ (1 < 2 ∨ x ≤ 1) ∧ (g x + Nat.log 2 x + Nat.iteratedLog 2 x ≤ x + C → ∀ (G : SimpleGraph (Fin x)), G.cliqueSiz
+93	erdos_93	other	true	false	2 ∣ A.card
+933	erdos_933	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, x * (x + 1) ≠ 0 ∧ 0 < ↑x ∧ (↑↑x = 0 → 0 < ↑x) ∧ (↑↑x = 0 → ↑(Real.log ↑x) ≠ ⊤ → 0 < ↑x) ∧ (↑↑x = 0 → ↑(Real.log ↑x) ≠ ⊤ ∧ ↑(Real.log ↑x) ≠ ⊥) ∧ (↑(Real.log ↑x) = 0 → ↑↑x ≠ ⊤ ∧ ↑↑x
+933	erdos_933.variants.lower_bound	ne_zero	false	false	n * (n + 1) ≠ 0
+933	erdos_933.variants.lower_bound	pos	false	false	0 < ↑n
+942	erdos_942	pos	true	true	0 < ↑n
+942	erdos_942	pos	true	true	0 ≤ Real.log ↑n
+942	erdos_942	pos	true	true	Real.log ↑n = 0 → 0 ≤ c - o n
+942	erdos_942.variants.density	tsum	true	true	Summable fun l ↦ δ l
+944	erdos_944	finite	true	false	G.IsCritical k → ∀ (edges : Set (Sym2 V)), G.IsCriticalEdges edges → edges.Finite
+944	erdos_944.variants.dirac_conjecture	finite	true	false	G.IsCritical k → ∀ (edges : Set (Sym2 V)), G.IsCriticalEdges edges → edges.Finite
+944	erdos_944.variants.dirac_conjecture.k_eq_5	finite	true	false	G.IsCritical 5 → ∀ (edges : Set (Sym2 V)), G.IsCriticalEdges edges → edges.Finite
+944	erdos_944.variants.dirac_conjecture.k_sub_one_not_prime	finite	true	false	G.IsCritical k → ∀ (edges : Set (Sym2 V)), G.IsCriticalEdges edges → edges.Finite
+944	erdos_944.variants.dirac_conjecture.k_ge_five	finite	true	false	G.IsCritical k → ∀ (edges : Set (Sym2 V)), G.IsCriticalEdges edges → edges.Finite
+944	erdos_944.variants.dirac_conjecture.k_eq_four	finite	true	false	G.IsCritical 4 → ∀ (edges : Set (Sym2 V)), G.IsCriticalEdges edges → edges.Finite
+944	erdos_944.variants.large_k_for_any_r	finite	true	true	∀ᶠ (x : ℕ) in Filter.atTop, ∀ (V : Type u) (G : SimpleGraph V), G.IsCritical x → ∀ (edges : Set (Sym2 V)), G.IsCriticalEdges edges → edges.Finite
+945	F	bdd	false	false	BddAbove {k | ∃ n, ↑n + ↑k ≤ x ∧ Set.InjOn τ (Set.Ioc n (n + k))}
+945	Erdos945Constant	ne_zero	true	false	∀ᶠ (x : ℝ) in atTop, (∀ (a b : ℕ), a ≠ b → 0 < x) ∧ (∀ (a b : ℕ), a ≠ b → 0 ≤ log x) ∧ (∀ (a b : ℕ), a ≠ b → log x = 0 → 0 ≤ C) ∧ (∀ (a b : ℕ), a ≠ b → ↑a ∈ Set.Icc x (x + log x ^ C) → 0 < x) ∧ (∀ (a 
+945	erdos_945.variants.upper_bound	pos	false	true	∀ᶠ (x : ℕ) in atTop, 0 < ↑(F ↑x)
+946	erdos_946	ne_zero	false	false	n ≠ 0
+946	erdos_946.variants.spiro_5040	ne_zero	false	false	n ≠ 0
+946	erdos_946.variants.heathbrown_lower_bound	ne_zero	false	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ x ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ ∀ x_1 ∈ Finset.range (⌊x⌋₊ + 1), x_1 ≠ 0 ∧ x_1 + 1 ≠ 0
+946	erdos_946.variants.hildebrand_lower_bound	ne_zero	false	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ x ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ ∀ x_1 ∈ Finset.range (⌊x⌋₊ + 1), x_1 ≠ 0 ∧ x_1 + 1 ≠ 0
+946	erdos_946.variants.upper_bound	ne_zero	false	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ x ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ ∀ x_1 ∈ Finset.range (⌊x⌋₊ + 1), x_1 ≠ 0 ∧ x_1 + 1 ≠ 0
+950	erdos_950.parts.i	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Finset.filter Prime (Finset.range x), ↑x - ↑x_1 ≠ 0
+950	erdos_950.parts.ii	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Finset.filter Prime (Finset.range x), ↑x - ↑x_1 ≠ 0
+950	erdos_950.parts.iii	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Finset.filter Prime (Finset.range x), ↑x - ↑x_1 ≠ 0
+950	erdos_950.variants.debruijn_erdos_turan	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Finset.range x, ∀ x ∈ Finset.filter Prime (Finset.range x_1), ↑x_1 - ↑x ≠ 0
+950	erdos_950.variants.debruijn_erdos_turan	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Finset.range x, ∀ x ∈ Finset.filter Prime (Finset.range x_1), ↑x_1 - ↑x ≠ 0
+950	erdos_950.variants.weaker_pi_implies_f	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Finset.filter Prime (Finset.range x), ↑x - ↑x_1 ≠ 0
+950	erdos_950.variants.sum_primes	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Finset.filter Prime (Finset.range x), ∀ x ∈ Finset.filter Prime (Finset.range x_1), ↑x_1 - ↑x ≠ 0
+951	erdos_951	finite	true	true	∀ᶠ (x : ℝ) in atTop, {i | a i ≤ x}.Finite ∧ 0 ≤ x
+951	erdos_951.variants.beurling	finite	true	true	∀ᶠ (x : ℝ) in atTop, (BeurlingIntegers a ∩ Set.Iic x).Finite
+951	erdos_951.variants.beurling	le	true	true	↑a✝ < (Set.ofPred Nat.Prime).encard
+955	erdos_955	ne_zero	true	true	x ≠ 0
+955	erdos_955	le	true	true	x ≤ (σ 1) x
+955	erdos_955.variants.positive_density	ne_zero	true	true	∀ x ∈ A, x ≠ 0 ∧ x ≤ (σ 1) x
+955	erdos_955.variants.empty_preimage	ne_zero	true	true	x ≠ 0
+955	erdos_955.variants.empty_preimage	le	true	true	x ≤ (σ 1) x
+955	erdos_955.variants.pollack_primes	ne_zero	false	true	x ≠ 0
+955	erdos_955.variants.pollack_primes	le	false	true	x ≤ (σ 1) x
+955	erdos_955.variants.troupe_unusually_many_prime_factors	ne_zero	true	true	x ≠ 0
+955	erdos_955.variants.troupe_unusually_many_prime_factors	le	true	true	x ≤ (σ 1) x
+955	erdos_955.variants.troupe_unusually_many_prime_factors	pos	true	true	0 < ↑(s x)
+955	erdos_955.variants.troupe_unusually_many_prime_factors	pos	true	true	0 < Real.log ↑(s x)
+955	erdos_955.variants.troupe_unusually_many_prime_factors	ne_zero	true	true	s x ≠ 0
+955	erdos_955.variants.troupe_sum_of_two_squares	ne_zero	false	true	x ≠ 0
+955	erdos_955.variants.troupe_sum_of_two_squares	le	false	true	x ≤ (σ 1) x
+955	erdos_955.variants.pollack_pomerance_thompson_bound	ne_zero	true	true	x ≠ 0
+955	erdos_955.variants.pollack_pomerance_thompson_bound	le	true	true	x ≤ (σ 1) x
+958	erdos_958	le	true	false	1 ≤ n
+958	erdos_958	le	true	false	1 ≤ n
+959	erdos_959	le	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (g : ℕ), (∀ (P : Fin x → ℝ²), Function.Injective P → True ∧ ∀ (x : Fin x × Fin x), True) → ∀ (P : Fin x → ℝ²), Function.Injective P → True ∧ ∀ (x : Fin x × Fin x), True) ∧ (∀ (
+959	erdos_959.lower_bound	pos	true	false	0 < ↑n
+959	erdos_959.lower_bound	pos	true	false	0 < Real.log ↑n
+959	erdos_959.lower_bound	ne_zero	true	false	Real.log (Real.log ↑n) ≠ 0
+959	erdos_959.lower_bound	pos	true	false	0 < ↑n
+959	erdos_959.lower_bound	pos	true	false	0 < Real.log ↑n
+959	erdos_959.lower_bound	ne_zero	true	false	Real.log (Real.log ↑n) ≠ 0
+959	erdos_959.lower_bound	pos	true	false	↑n = 0 → 0 ≤ 1 + c / Real.log (Real.log ↑n)
+959	erdos_959.lower_bound	le	true	false	∀ (g : ℕ), (∀ (P : Fin n → ℝ²), Function.Injective P → True ∧ ∀ (x : Fin n × Fin n), True) ∧ (∀ (P : Fin n → ℝ²), Admissible P → (True ∧ ∀ (x : Fin n × Fin n), True) → (∀ (d : ℝ), True ∧ ∀ (x : Fin n 
+959	erdos_959.lower_bound	le	true	false	∀ i ≤ n.choose 2, (∀ (P : Fin n → ℝ²), Function.Injective P → True ∧ ∀ (x : Fin n × Fin n), True) ∧ (∀ (P : Fin n → ℝ²), Admissible P → (True ∧ ∀ (x : Fin n × Fin n), True) → (∀ (d : ℝ), True ∧ ∀ (x :
+959	erdos_959.lower_bound	le	true	false	∀ (P : Fin n → ℝ²), Admissible P → (True ∧ ∀ (x : Fin n × Fin n), True) ∧ (∀ (d : ℝ), True ∧ ∀ (x : Fin n × Fin n), True) ∧ (∀ (d : ℝ), (True ∧ ∀ (x : Fin n × Fin n), True) ∧ ∀ (d : ℝ), True ∧ ∀ (x : 
+959	erdos_959.lower_bound	le	true	false	∃ i ≤ n.choose 2, AttainableGap n i
+96	erdos_96	bdd	false	true	∀ᶠ (x : ℕ) in atTop, (convexUnitDistanceCounts x).Nonempty ∧ BddAbove (convexUnitDistanceCounts x)
+962	erdos_962	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, (∃ i ≤ x, Erdos962Prop x i) ∧ 0 < ↑(k x) ∧ 0 < ↑x ∧ 2 ≠ 0 ∧ 0 ≤ log ↑x ∧ (log ↑x = 0 → 2 ≠ 0) ∧ (log ↑x = 0 → 0 ≤ 1 / 2 + ε x)
+962	erdos_962.variants.tang_lower_bound	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, 0 ≤ 2 ∧ √2 ≠ 0 ∧ 0 < ↑x ∧ 0 < log ↑x ∧ 0 ≤ log ↑x * log (log ↑x) ∧ (∃ i ≤ x, Erdos962Prop x i) ∧ 0 < ↑(k x)
+962	erdos_962.variants.tao_upper_bound	pos	true	true	∀ᶠ (x : ℕ) in atTop, (∃ i ≤ x, Erdos962Prop x i) ∧ 0 ≤ ↑x
+967	erdos_967.variants.tauberian	ne_zero	true	true	∀ᶠ (x : ℕ) in cofinite, ↑(a x) ≠ 0
+967	erdos_967.variants.tauberian	pos	true	true	↑(a k) = 0 → 1 + ↑t * Complex.I = 0 ∨ 0 < (1 + ↑t * Complex.I).re
+967	erdos_967.variants.tauberian	ne_zero	true	true	↑(a k) ^ (1 + ↑t * Complex.I) ≠ 0
+967	erdos_967.variants.tauberian	tsum	true	true	Summable fun k ↦ summand t (a k)
+967	erdos_967.variants.tauberian	ne_zero	true	true	↑(a k) ≠ 0
+967	erdos_967.variants.tauberian	tsum	true	true	∀ᶠ (x : ℝ) in atTop, (∀ (k : ℕ), ↑(a k) ≠ 0) ∧ (Summable fun k ↦ f (x / ↑(a k))) ∧ x ≠ 0
+968	erdos_968	le	false	true	↑n < (Set.ofPred Nat.Prime).encard
+968	erdos_968	le	false	true	↑(n + 1) < (Set.ofPred Nat.Prime).encard
+968	erdos_968	other	false	true	atTop.NeBot
+968	erdos_968	nonempty	false	true	∀ᶠ (b : ℕ) in atTop, (Set.univ ∩ Set.Iio b).Nonempty
+968	erdos_968.variants.sum_abs_diff_isTheta_log_sq	ne_zero	false	true	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Finset.Iio x.primeCounting', ↑(x_1 + 1) < (Set.ofPred Nat.Prime).encard ∧ ↑(x_1 + 1) + 1 ≠ 0 ∧ ↑x_1 < (Set.ofPred Nat.Prime).encard ∧ ↑x_1 + 1 ≠ 0
+968	erdos_968.variants.decreasing_steps_pos_lower_density	le	false	true	↑n < (Set.ofPred Nat.Prime).encard
+968	erdos_968.variants.decreasing_steps_pos_lower_density	le	false	true	↑(n + 1) < (Set.ofPred Nat.Prime).encard
+968	erdos_968.variants.decreasing_steps_pos_lower_density	other	false	true	atTop.NeBot
+968	erdos_968.variants.decreasing_steps_pos_lower_density	nonempty	false	true	∀ᶠ (b : ℕ) in atTop, (Set.univ ∩ Set.Iio b).Nonempty
+97	erdos_97.variants.three_unit_distance_cut_min	nonempty	false	false	{n | ∃ V A B, n = V.card ∧ ConvexIndep ↑V ∧ A.Nonempty ∧ B.Nonempty ∧ IsCut V A B ∧ HasNUnitDistancePointsOn 3 B A ∧ HasNUnitDistancePointsOn 3 A B}.Nonempty
+971	erdos_971	bdd	true	true	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Iio x, (x_1.Coprime x → {p | Nat.Prime p ∧ p ≡ x_1 [MOD x]}.Nonempty) ∧ (x_1.Coprime x → BddBelow {p | Nat.Prime p ∧ p ≡ x_1 [MOD x]}) ∧ (x_1.Coprime x → 0 < ↑x)
+971	erdos_971.variants.many_small	bdd	true	true	∀ᶠ (x : ℕ) in atTop, ∀ x_1 ∈ Iio x, (x_1.Coprime x → {p | Nat.Prime p ∧ p ≡ x_1 [MOD x]}.Nonempty) ∧ (x_1.Coprime x → BddBelow {p | Nat.Prime p ∧ p ≡ x_1 [MOD x]}) ∧ (x_1.Coprime x → 0 < ↑x)
+975	erdos_975	ne_zero	false	true	f ≠ 0
+975	erdos_975	ne_zero	true	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ x ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ (∀ x_1 ∈ Finset.Iic ⌊x⌋₊, 0 ≤ eval (↑x_1) f → 0 ≤ eval (↑x_1) f) ∧ (∀ x_1 ∈ Finset.Iic ⌊x⌋₊, 0 ≤ eval (↑x_1) f → 0 ≤ eval (↑x
+975	erdos_975.variants.upper_bound	ne_zero	true	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ x ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ (∀ x_1 ∈ Finset.Iic ⌊x⌋₊, 0 ≤ eval (↑x_1) f → 0 ≤ eval (↑x_1) f) ∧ (∀ x_1 ∈ Finset.Iic ⌊x⌋₊, 0 ≤ eval (↑x_1) f → 0 ≤ eval (↑x
+975	erdos_975.variants.lower_bound	ne_zero	true	true	f ≠ 0
+975	erdos_975.variants.lower_bound	ne_zero	true	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ x ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ (∀ x_1 ∈ Finset.Iic ⌊x⌋₊, 0 ≤ eval (↑x_1) f → 0 ≤ eval (↑x_1) f) ∧ (∀ x_1 ∈ Finset.Iic ⌊x⌋₊, 0 ≤ eval (↑x_1) f → 0 ≤ eval (↑x
+975	erdos_975.variants.quadratic	ne_zero	true	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ x ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ (∀ x_1 ∈ Finset.Iic ⌊x⌋₊, 0 ≤ eval (↑x_1) f → 0 ≤ eval (↑x_1) f) ∧ (∀ x_1 ∈ Finset.Iic ⌊x⌋₊, 0 ≤ eval (↑x_1) f → 0 ≤ eval (↑x
+975	erdos_975.variants.n2_plus_1_strong	ne_zero	false	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ x ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ (∀ x_1 ∈ Finset.Iic ⌊x⌋₊, 0 ≤ eval (↑x_1) (X ^ 2 + 1) → 0 ≤ eval (↑x_1) (X ^ 2 + 1)) ∧ (∀ x_1 ∈ Finset.Iic ⌊x⌋₊, 0 ≤ eval (↑x
+975	erdos_975.variants.n2_plus_1	ne_zero	true	true	∀ᶠ (x : ℝ) in atTop, 0 ≤ x ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ (∀ (x_1 : ℕ), 0 ≤ x) ∧ (∀ x_1 ∈ Finset.Iic ⌊x⌋₊, 0 ≤ eval (↑x_1) (X ^ 2 + 1) → 0 ≤ eval (↑x_1) (X ^ 2 + 1)) ∧ (∀ x_1 ∈ Finset.Iic ⌊x⌋₊, 0 ≤ eval (↑x
+978	erdos_978.parts.i	ne_zero	true	true	f ≠ 0
+98	erdos_98	bdd	false	true	∀ᶠ (x : ℕ) in atTop, {k | ∃ points, #points = x ∧ InGeneralPosition ↑points ∧ k = distinctDistances points}.Nonempty ∧ BddBelow {k | ∃ points, #points = x ∧ InGeneralPosition ↑points ∧ k = distinctDis
+98	erdos_98.variants.upper_bound	bdd	true	true	∀ᶠ (x : ℕ) in atTop, {k | ∃ points, #points = x ∧ InGeneralPosition ↑points ∧ k = distinctDistances points}.Nonempty ∧ BddBelow {k | ∃ points, #points = x ∧ InGeneralPosition ↑points ∧ k = distinctDis
+982	erdos_982	other	true	false	2 ∣ n
+985	erdos_985.variants.two_three_five_primitive_root	order	true	false	IsOfFinOrder 2
+985	erdos_985.variants.two_three_five_primitive_root	le	true	false	1 ≤ p
+985	erdos_985.variants.two_three_five_primitive_root	order	true	false	IsOfFinOrder 3
+985	erdos_985.variants.two_three_five_primitive_root	le	true	false	1 ≤ p
+985	erdos_985.variants.two_three_five_primitive_root	order	true	false	IsOfFinOrder 5
+985	erdos_985.variants.two_three_five_primitive_root	le	true	false	1 ≤ p
+99	erdos_99	other	false	true	∀ᶠ (x : ℕ) in Filter.atTop, ∀ (A : Finset ℝ²), A.card = x → HasMinDist1 A → ∀ (B : Finset ℝ²), Bornology.IsBounded ↑B
+990	rootArgCount	ne_zero	true	false	∀ x ∈ f.roots, x ≠ 0 ∧ (x.arg < 0 → x ≠ 0) ∧ (¬x.arg < 0 → x ≠ 0)
+990	erdos_990	ne_zero	true	false	√(‖f.coeff 0‖ * ‖f.leadingCoeff‖) ≠ 0
+990	erdos_990	pos	true	false	0 < M f
+990	erdos_990	pos	true	false	0 ≤ ↑f.support.card * Real.log (M f)
+990	erdos_990.variants.erdos_turan	ne_zero	true	false	√(‖f.coeff 0‖ * ‖f.leadingCoeff‖) ≠ 0
+990	erdos_990.variants.erdos_turan	pos	true	false	0 < M f
+990	erdos_990.variants.erdos_turan	pos	true	false	0 ≤ ↑f.natDegree * Real.log (M f)
+996	erdos_996	integral	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (a : AddCircle 1), ∀ x_1 ∈ Icc (-↑x) ↑x, CompleteSpace ℂ ∧ Integrable (↑↑f) haarAddCircle) ∧ AEStronglyMeasurable (↑↑f - fourierPartial f x) haarAddCircle ∧ eLpNorm (↑↑f - four
+996	erdos_996	ne_zero	true	true	∀ᶠ (x : ℕ) in atTop, 0 < ↑x ∧ 0 < log ↑x ∧ 0 < log (log ↑x) ∧ 0 ≤ log (log (log ↑x)) ∧ (log (log (log ↑x)) = 0 → 0 ≤ C) ∧ log (log (log ↑x)) ^ C ≠ 0
+996	erdos_996	integral	true	true	∀ᵐ (x : AddCircle 1), CompleteSpace ℂ ∧ Integrable (fun t ↦ ↑↑f t) haarAddCircle ∧ ∀ᶠ (x : ℕ) in atTop, ↑x ≠ 0
+996	erdos_996.variants.log2	integral	true	true	∀ᶠ (x : ℕ) in atTop, (∀ (a : AddCircle 1), ∀ x_1 ∈ Icc (-↑x) ↑x, CompleteSpace ℂ ∧ Integrable (↑↑f) haarAddCircle) ∧ AEStronglyMeasurable (↑↑f - fourierPartial f x) haarAddCircle ∧ eLpNorm (↑↑f - four
+996	erdos_996.variants.log2	integral	true	true	∀ᵐ (x : AddCircle 1), CompleteSpace ℂ ∧ Integrable (fun t ↦ ↑↑f t) haarAddCircle ∧ ∀ᶠ (x : ℕ) in atTop, ↑x ≠ 0

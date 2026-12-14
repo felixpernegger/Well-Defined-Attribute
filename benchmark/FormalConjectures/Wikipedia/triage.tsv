@@ -1,0 +1,236 @@
+problem	theorem	kind	guarded	asymptotic	goal
+AgohGiuga	agoh_giuga.variants.isStrongGiuga_growth	pos	true	false	0 < ↑n
+AlmostPerfectNumbers	exists_almost_perfect_not_power_of_two	ne_zero	false	false	n ≠ 0
+ArtinPrimitiveRootsConjecture	artin_primitive_roots.parts.i	order	true	true	∀ (p : ℕ), Nat.Prime p → IsOfFinOrder ↑a
+ArtinPrimitiveRootsConjecture	conditional_artin_primitive_roots.parts.i	order	true	true	∀ (p : ℕ), Nat.Prime p → IsOfFinOrder ↑a
+ArtinPrimitiveRootsConjecture	artin_primitive_roots.parts.ii	order	true	true	∀ (p : ℕ), Nat.Prime p → IsOfFinOrder ↑a
+ArtinPrimitiveRootsConjecture	conditional_artin_primitive_roots.parts.ii	order	true	true	∀ (p : ℕ), Nat.Prime p → IsOfFinOrder ↑a
+ArtinPrimitiveRootsConjecture	artin_primitive_roots.variants.part_ii_square_or_minus_one	order	true	true	∀ (p : ℕ), Nat.Prime p → IsOfFinOrder ↑a
+ArtinPrimitiveRootsConjecture	artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one	ne_zero	true	true	b ≠ 0
+ArtinPrimitiveRootsConjecture	artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one	order	true	true	∀ (p : ℕ), Nat.Prime p → IsOfFinOrder ↑↑a
+ArtinPrimitiveRootsConjecture	artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one	ne_zero	true	true	∀ x ∈ m.primeFactors, ↑x ^ 2 - ↑x - 1 ≠ 0
+ArtinPrimitiveRootsConjecture	conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one	ne_zero	true	true	b ≠ 0
+ArtinPrimitiveRootsConjecture	conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one	order	true	true	∀ (p : ℕ), Nat.Prime p → IsOfFinOrder ↑↑a
+ArtinPrimitiveRootsConjecture	conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one	ne_zero	true	true	∀ x ∈ m.primeFactors, ↑x ^ 2 - ↑x - 1 ≠ 0
+ArtinPrimitiveRootsConjecture	artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one	ne_zero	true	true	b ≠ 0
+ArtinPrimitiveRootsConjecture	artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one	order	true	true	∀ (p : ℕ), Nat.Prime p → IsOfFinOrder ↑↑a
+ArtinPrimitiveRootsConjecture	artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one	ne_zero	true	true	∀ x ∈ m.primeFactors, ↑x ^ 2 - ↑x - 1 ≠ 0
+ArtinPrimitiveRootsConjecture	artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one	ne_zero	true	true	b ≠ 0
+ArtinPrimitiveRootsConjecture	artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one	ne_zero	true	true	b ≠ 0
+ArtinPrimitiveRootsConjecture	artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one	ne_zero	true	true	∀ x ∈ (b.squarefreePart.gcd m).primeFactors, 2 - ↑x ≠ 0
+ArtinPrimitiveRootsConjecture	artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one	ne_zero	true	true	b.squarefreePart ≠ 0
+ArtinPrimitiveRootsConjecture	artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one	ne_zero	true	true	b.squarefreePart ≠ 0
+ArtinPrimitiveRootsConjecture	artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one	ne_zero	true	true	∀ x ∈ b.squarefreePart.primeFactors \ m.primeFactors, 1 + ↑x - ↑x ^ 2 ≠ 0
+ArtinPrimitiveRootsConjecture	conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one	ne_zero	true	true	b ≠ 0
+ArtinPrimitiveRootsConjecture	conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one	order	true	true	∀ (p : ℕ), Nat.Prime p → IsOfFinOrder ↑↑a
+ArtinPrimitiveRootsConjecture	conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one	ne_zero	true	true	∀ x ∈ m.primeFactors, ↑x ^ 2 - ↑x - 1 ≠ 0
+ArtinPrimitiveRootsConjecture	conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one	ne_zero	true	true	b ≠ 0
+ArtinPrimitiveRootsConjecture	conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one	ne_zero	true	true	b ≠ 0
+ArtinPrimitiveRootsConjecture	conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one	ne_zero	true	true	∀ x ∈ (b.squarefreePart.gcd m).primeFactors, 2 - ↑x ≠ 0
+ArtinPrimitiveRootsConjecture	conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one	ne_zero	true	true	b.squarefreePart ≠ 0
+ArtinPrimitiveRootsConjecture	conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one	ne_zero	true	true	b.squarefreePart ≠ 0
+ArtinPrimitiveRootsConjecture	conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one	ne_zero	true	true	∀ x ∈ b.squarefreePart.primeFactors \ m.primeFactors, 1 + ↑x - ↑x ^ 2 ≠ 0
+BalancedPrimes	balanced_primes	le	false	false	↑n < (Set.ofPred Prime).encard
+BalancedPrimes	balanced_primes	le	false	false	↑(n + 2) < (Set.ofPred Prime).encard
+BalancedPrimes	balanced_primes	other	false	false	2 ∣ Nat.nth Prime n + Nat.nth Prime (n + 2)
+BatemanHornConjecture	bateman_horn_conjecture	finite	true	true	∀ᶠ (x : ℕ) in atTop, (∀ x_1 ∈ x.primesBelow, ↑x_1 ≠ 0 → ↑x_1 ≠ 0) ∧ (∀ x_1 ∈ x.primesBelow, ↑x_1 ≠ 0 → ↑x_1 ≠ 0) ∧ ∀ x_1 ∈ x.primesBelow, ↑x_1 ≠ 0 ∧ (1 - 1 / ↑x_1 = 0 → 0 ≤ -↑polys.card) ∧ {n | ∃ f ∈ 
+BatemanHornConjecture	bateman_horn_conjecture	ne_zero	true	true	∀ᶠ (x : ℝ) in atTop, (∀ x ∈ polys, x ≠ 0) ∧ ↑(DegreesProduct polys) ≠ 0 ∧ 0 < x ∧ Real.log x ^ polys.card ≠ 0
+Bloch	blochRadius	pos	true	false	∀ x ∈ {r | ∃ S, IsOpen S ∧ S ⊆ ball 0 1 ∧ ∃ x, f '' S = ball x r ∧ InjOn f S}, 0 ≤ x
+Bloch	landauRadius	pos	true	false	∀ x ∈ {r | ∃ x, ball x r ⊆ f '' ball 0 1}, 0 ≤ x
+Brennanconjecture	integralMeansSpectrum	other	true	false	CompleteSpace ℝ
+Brennanconjecture	integralMeansSpectrum	integral	true	false	Integrable (fun θ ↦ ‖deriv f (x • cexp (I * ↑θ))‖ ^ τ) (volume.restrict (Ioc (-Real.pi) Real.pi))
+Brennanconjecture	integralMeansSpectrum	pos	true	false	0 < ∫ (θ : ℝ) in Ioc (-Real.pi) Real.pi, ‖deriv f (x • cexp (I * ↑θ))‖ ^ τ
+Brennanconjecture	integralMeansSpectrum	pos	true	false	0 < 1 - x
+Brennanconjecture	integralMeansSpectrum	ne_zero	true	false	|Real.log (1 - x)| ≠ 0
+Brennanconjecture	integralMeansSpectrum	other	true	false	CompleteSpace ℝ
+Brennanconjecture	integralMeansSpectrum	integral	true	false	Integrable (fun θ ↦ ‖deriv f (x • cexp (I * ↑θ))‖ ^ τ) (volume.restrict (Ioc (-Real.pi) Real.pi))
+Brennanconjecture	integralMeansSpectrum	pos	true	false	0 < ∫ (θ : ℝ) in Ioc (-Real.pi) Real.pi, ‖deriv f (x • cexp (I * ↑θ))‖ ^ τ
+Brennanconjecture	integralMeansSpectrum	pos	true	false	0 < 1 - x
+Brennanconjecture	integralMeansSpectrum	ne_zero	true	false	|Real.log (1 - x)| ≠ 0
+Brennanconjecture	integralMeansSpectrum	other	true	false	CompleteSpace ℝ
+Brennanconjecture	integralMeansSpectrum	integral	true	false	Integrable (fun θ ↦ ‖deriv f (x • cexp (I * ↑θ))‖ ^ τ) (volume.restrict (Ioc (-Real.pi) Real.pi))
+Brennanconjecture	integralMeansSpectrum	pos	true	false	0 < ∫ (θ : ℝ) in Ioc (-Real.pi) Real.pi, ‖deriv f (x • cexp (I * ↑θ))‖ ^ τ
+Brennanconjecture	integralMeansSpectrum	pos	true	false	0 < 1 - x
+Brennanconjecture	integralMeansSpectrum	ne_zero	true	false	|Real.log (1 - x)| ≠ 0
+Brennanconjecture	brennan_universalSpectrum	other	true	false	CompleteSpace ℝ
+Brennanconjecture	brennan_universalSpectrum	integral	true	false	Integrable (fun θ ↦ ‖deriv f (r • cexp (I * ↑θ))‖ ^ (-2)) (volume.restrict (Ioc (-Real.pi) Real.pi))
+Brennanconjecture	brennan_universalSpectrum	integral	true	false	∀ᶠ (x : ℝ) in 𝓝[<] 1, (CompleteSpace ℝ → ∀ᵐ (x_1 : ℝ) ∂volume.restrict (Ioc (-Real.pi) Real.pi), (DifferentiableAt ℂ f (x • cexp (I * ↑x_1)) → DifferentiableAt ℂ f (x • cexp (I * ↑x_1))) ∧ (Differenti
+Brennanconjecture	brennan_universalSpectrum	limsup	false	false	∀ (β : ℝ) (f : ℂ → ℂ), IsUnivalentNormalized f → (∀ (r θ : ℝ), DifferentiableAt ℂ f (r • cexp (I * ↑θ))) ∧ (∀ (r θ : ℝ), DifferentiableAt ℂ f (r • cexp (I * ↑θ))) ∧ (∀ (r θ : ℝ), 0 ≤ normSq (deriv f (
+Brennanconjecture	brennan_universalSpectrum	deriv	true	false	∀ (r θ : ℝ), DifferentiableAt ℂ f (r • cexp (I * ↑θ))
+Brennanconjecture	brennan_universalSpectrum	deriv	true	false	DifferentiableAt ℂ f (r • cexp (I * ↑θ))
+Brennanconjecture	brennan_universalSpectrum	pos	true	false	∀ (r θ : ℝ), 0 ≤ normSq (deriv f (r • cexp (I * ↑θ)))
+Brennanconjecture	brennan_universalSpectrum	pos	true	false	∀ (r θ : ℝ), ‖deriv f (r • cexp (I * ↑θ))‖ = 0 → 0 ≤ -2
+Brennanconjecture	brennan_universalSpectrum	deriv	true	false	∀ᵐ (x : ℝ) ∂volume.restrict (Ioc (-Real.pi) Real.pi), DifferentiableAt ℂ f (r • cexp (I * ↑x)) ∧ 0 ≤ ‖deriv f (r • cexp (I * ↑x))‖ ∧ (‖deriv f (r • cexp (I * ↑x))‖ = 0 → 0 ≤ -2)
+Brennanconjecture	brennan_universalSpectrum	integral	true	false	∀ (r : ℝ), Integrable (fun θ ↦ ‖deriv f (r • cexp (I * ↑θ))‖ ^ (-2)) (volume.restrict (Ioc (-Real.pi) Real.pi))
+Brennanconjecture	brennan_universalSpectrum	other	true	false	CompleteSpace ℝ
+Brennanconjecture	brennan_universalSpectrum	integral	true	false	Integrable (fun θ ↦ ‖deriv f (r • cexp (I * ↑θ))‖ ^ (-2)) (volume.restrict (Ioc (-Real.pi) Real.pi))
+Brennanconjecture	brennan_universalSpectrum	pos	true	false	∀ (r : ℝ), 0 < ∫ (θ : ℝ) in Ioc (-Real.pi) Real.pi, ‖deriv f (r • cexp (I * ↑θ))‖ ^ (-2)
+Brennanconjecture	brennan_universalSpectrum	integral	true	false	∀ᶠ (x : ℝ) in 𝓝[<] 1, CompleteSpace ℝ ∧ (∀ᵐ (x_1 : ℝ) ∂volume.restrict (Ioc (-Real.pi) Real.pi), DifferentiableAt ℂ f (x • cexp (I * ↑x_1)) ∧ 0 ≤ ‖deriv f (x • cexp (I * ↑x_1))‖ ∧ (‖deriv f (x • cexp 
+Brennanconjecture	brennan_universalSpectrum	limsup	true	false	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) (𝓝[<] 1) fun r ↦ Real.log (∫ (θ : ℝ) in Ioc (-Real.pi) Real.pi, ‖deriv f (r • cexp (I * ↑θ))‖ ^ (-2)) / |Real.log (1 - r)|
+Brennanconjecture	brennan_universalSpectrum	limsup	true	false	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) (𝓝[<] 1) fun r ↦ Real.log (∫ (θ : ℝ) in Ioc (-Real.pi) Real.pi, ‖deriv f (r • cexp (I * ↑θ))‖ ^ (-2)) / |Real.log (1 - r)|
+Brennanconjecture	brennan_universalSpectrum	nonempty	false	false	{β | ∃ f, IsUnivalentNormalized f ∧ β = integralMeansSpectrum f (-2)}.Nonempty
+Brennanconjecture	brennan_universalSpectrum	bdd	false	false	BddAbove {β | ∃ f, IsUnivalentNormalized f ∧ β = integralMeansSpectrum f (-2)}
+Brennanconjecture	brennan_universalSpectrumBounded	other	true	false	CompleteSpace ℝ
+Brennanconjecture	brennan_universalSpectrumBounded	integral	true	false	Integrable (fun θ ↦ ‖deriv f (r • cexp (I * ↑θ))‖ ^ (-2)) (volume.restrict (Ioc (-Real.pi) Real.pi))
+Brennanconjecture	brennan_universalSpectrumBounded	integral	true	false	∀ᶠ (x : ℝ) in 𝓝[<] 1, (CompleteSpace ℝ → ∀ᵐ (x_1 : ℝ) ∂volume.restrict (Ioc (-Real.pi) Real.pi), (DifferentiableAt ℂ f (x • cexp (I * ↑x_1)) → DifferentiableAt ℂ f (x • cexp (I * ↑x_1))) ∧ (Differenti
+Brennanconjecture	brennan_universalSpectrumBounded	limsup	false	false	∀ (β : ℝ) (f : ℂ → ℂ), IsUnivalentNormalized f → Bornology.IsBounded (f '' unitDisk) → (∀ (r θ : ℝ), DifferentiableAt ℂ f (r • cexp (I * ↑θ))) ∧ (∀ (r θ : ℝ), DifferentiableAt ℂ f (r • cexp (I * ↑θ)))
+Brennanconjecture	brennan_universalSpectrumBounded	deriv	true	false	∀ (r θ : ℝ), DifferentiableAt ℂ f (r • cexp (I * ↑θ))
+Brennanconjecture	brennan_universalSpectrumBounded	deriv	true	false	DifferentiableAt ℂ f (r • cexp (I * ↑θ))
+Brennanconjecture	brennan_universalSpectrumBounded	pos	true	false	∀ (r θ : ℝ), 0 ≤ normSq (deriv f (r • cexp (I * ↑θ)))
+Brennanconjecture	brennan_universalSpectrumBounded	pos	true	false	∀ (r θ : ℝ), ‖deriv f (r • cexp (I * ↑θ))‖ = 0 → 0 ≤ -2
+Brennanconjecture	brennan_universalSpectrumBounded	deriv	true	false	∀ᵐ (x : ℝ) ∂volume.restrict (Ioc (-Real.pi) Real.pi), DifferentiableAt ℂ f (r • cexp (I * ↑x)) ∧ 0 ≤ ‖deriv f (r • cexp (I * ↑x))‖ ∧ (‖deriv f (r • cexp (I * ↑x))‖ = 0 → 0 ≤ -2)
+Brennanconjecture	brennan_universalSpectrumBounded	integral	true	false	∀ (r : ℝ), Integrable (fun θ ↦ ‖deriv f (r • cexp (I * ↑θ))‖ ^ (-2)) (volume.restrict (Ioc (-Real.pi) Real.pi))
+Brennanconjecture	brennan_universalSpectrumBounded	other	true	false	CompleteSpace ℝ
+Brennanconjecture	brennan_universalSpectrumBounded	integral	true	false	Integrable (fun θ ↦ ‖deriv f (r • cexp (I * ↑θ))‖ ^ (-2)) (volume.restrict (Ioc (-Real.pi) Real.pi))
+Brennanconjecture	brennan_universalSpectrumBounded	pos	true	false	∀ (r : ℝ), 0 < ∫ (θ : ℝ) in Ioc (-Real.pi) Real.pi, ‖deriv f (r • cexp (I * ↑θ))‖ ^ (-2)
+Brennanconjecture	brennan_universalSpectrumBounded	integral	true	false	∀ᶠ (x : ℝ) in 𝓝[<] 1, CompleteSpace ℝ ∧ (∀ᵐ (x_1 : ℝ) ∂volume.restrict (Ioc (-Real.pi) Real.pi), DifferentiableAt ℂ f (x • cexp (I * ↑x_1)) ∧ 0 ≤ ‖deriv f (x • cexp (I * ↑x_1))‖ ∧ (‖deriv f (x • cexp 
+Brennanconjecture	brennan_universalSpectrumBounded	limsup	true	false	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) (𝓝[<] 1) fun r ↦ Real.log (∫ (θ : ℝ) in Ioc (-Real.pi) Real.pi, ‖deriv f (r • cexp (I * ↑θ))‖ ^ (-2)) / |Real.log (1 - r)|
+Brennanconjecture	brennan_universalSpectrumBounded	limsup	true	false	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) (𝓝[<] 1) fun r ↦ Real.log (∫ (θ : ℝ) in Ioc (-Real.pi) Real.pi, ‖deriv f (r • cexp (I * ↑θ))‖ ^ (-2)) / |Real.log (1 - r)|
+Brennanconjecture	brennan_universalSpectrumBounded	nonempty	false	false	{β | ∃ f, IsUnivalentNormalized f ∧ Bornology.IsBounded (f '' unitDisk) ∧ β = integralMeansSpectrum f (-2)}.Nonempty
+Brennanconjecture	brennan_universalSpectrumBounded	bdd	false	false	BddAbove {β | ∃ f, IsUnivalentNormalized f ∧ Bornology.IsBounded (f '' unitDisk) ∧ β = integralMeansSpectrum f (-2)}
+Catalan	catalans_conjecture	le	true	false	y ^ b ≤ x ^ a
+Catalan	pillais_conjecture	le	true	false	b * y ^ m ≤ a * x ^ n
+DedekindNumber	kisielewiczFormula	ne_zero	false	false	∀ x ∈ range (2 ^ 2 ^ n), ∀ x_1 ∈ Icc 1 (2 ^ n), ∀ x_2 ∈ range x_1, x_2 ≠ 0 ∧ (∀ x ∈ range (x_2.log2 + 1), (x_2.testBit x).toNat ≤ 1) ∧ (x.testBit x_2).toNat * (x.testBit x_1).toNat * ∏ m ∈ range (x_2.
+EllipticCurveRank	card_heightLE_div_pow_five_div_six_tensto	ne_zero	false	true	(riemannZeta 10).re ≠ 0
+EllipticCurveRank	card_heightLE_div_pow_five_div_six_tensto	finite	false	true	∀ᶠ (x : ℕ) in atTop, (heightLE x).Finite ∧ 6 ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → 6 ≠ 0) ∧ (↑x = 0 → 0 ≤ 5 / 6) ∧ ↑x ^ (5 / 6) ≠ 0
+EllipticCurveRank	half_rank_zero_and_half_rank_one	finite	true	true	∀ᶠ (x : ℕ) in atTop, (∀ E ∈ heightLE x, Module.rank ℤ E.toWeierstrass.Point < Cardinal.aleph0) ∧ {E | E ∈ heightLE x ∧ E.rank = r}.Finite ∧ (heightLE x).Finite ∧ ↑(heightLE x).ncard ≠ 0
+EllipticCurveRank	avg_rank_lt_0885	finite	false	true	∀ᶠ (x : ℕ) in atTop, (∀ (E : ↑(heightLE x)), Module.rank ℤ (↑E).toWeierstrass.Point < Cardinal.aleph0) ∧ (∀ (a : PLift ↑(heightLE x)), Module.rank ℤ (↑a.down).toWeierstrass.Point < Cardinal.aleph0) ∧ 
+EllipticCurveRank	avg_rank_lt_0885	limsup	false	true	Filter.IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun H ↦ ↑(∑ᶠ (E : ↑(heightLE H)), (↑E).rank) / ↑(heightLE H).ncard
+EllipticCurveRank	avg_rank_lt_0885	limsup	false	true	Filter.IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun H ↦ ↑(∑ᶠ (E : ↑(heightLE H)), (↑E).rank) / ↑(heightLE H).ncard
+EllipticCurveRank	_08375_le_density_rank_zero_one	finite	false	true	∀ᶠ (x : ℕ) in atTop, (∀ E ∈ heightLE x, Module.rank ℤ E.toWeierstrass.Point < Cardinal.aleph0) ∧ (∀ E ∈ heightLE x, ¬E.rank = 0 → Module.rank ℤ E.toWeierstrass.Point < Cardinal.aleph0) ∧ {E | E ∈ heig
+EllipticCurveRank	_08375_le_density_rank_zero_one	limsup	false	true	Filter.IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun H ↦ ↑{E | E ∈ heightLE H ∧ (E.rank = 0 ∨ E.rank = 1)}.ncard / ↑(heightLE H).ncard
+EllipticCurveRank	_08375_le_density_rank_zero_one	limsup	false	true	Filter.IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun H ↦ ↑{E | E ∈ heightLE H ∧ (E.rank = 0 ∨ E.rank = 1)}.ncard / ↑(heightLE H).ncard
+EllipticCurveRank	_02062_le_density_rank_zero	finite	false	true	∀ᶠ (x : ℕ) in atTop, (∀ E ∈ heightLE x, Module.rank ℤ E.toWeierstrass.Point < Cardinal.aleph0) ∧ {E | E ∈ heightLE x ∧ E.rank = 0}.Finite ∧ (heightLE x).Finite ∧ ↑(heightLE x).ncard ≠ 0
+EllipticCurveRank	_02062_le_density_rank_zero	limsup	false	true	Filter.IsBoundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun H ↦ ↑{E | E ∈ heightLE H ∧ E.rank = 0}.ncard / ↑(heightLE H).ncard
+EllipticCurveRank	_02062_le_density_rank_zero	limsup	false	true	Filter.IsCoboundedUnder (fun x1 x2 ↦ x1 ≥ x2) atTop fun H ↦ ↑{E | E ∈ heightLE H ∧ E.rank = 0}.ncard / ↑(heightLE H).ncard
+EllipticCurveRank	goldfeld_conjecture	finite	true	true	∀ᶠ (x : ℕ) in atTop, (∀ d ∈ twistIndexLE x, Module.rank ℤ (E.quadraticTwist d).Point < Cardinal.aleph0) ∧ {d | d ∈ twistIndexLE x ∧ E.twistRank d = r}.Finite ∧ (twistIndexLE x).Finite ∧ ↑(twistIndexLE
+EllipticCurveRank	goldfeld_conjecture.variants.two_le	finite	true	true	∀ᶠ (x : ℕ) in atTop, (∀ d ∈ twistIndexLE x, Module.rank ℤ (E.quadraticTwist d).Point < Cardinal.aleph0) ∧ {d | d ∈ twistIndexLE x ∧ E.twistRank d = r}.Finite ∧ (twistIndexLE x).Finite ∧ ↑(twistIndexLE
+EllipticCurveRank	goldfeld_conjecture.variants.squarefree	finite	true	true	∀ᶠ (x : ℕ) in atTop, (∀ d ∈ twistIndexLE x, Squarefree d → Module.rank ℤ (E.quadraticTwist d).Point < Cardinal.aleph0) ∧ {d | d ∈ twistIndexLE x ∧ Squarefree d ∧ E.twistRank d = r}.Finite ∧ {d | d ∈ t
+EllipticCurveRank	rank_height_count_asymptotic	finite	true	true	∀ᶠ (x : ℕ) in atTop, (∀ E ∈ heightLE x, Module.rank ℤ E.toWeierstrass.Point < Cardinal.aleph0) ∧ {E | E ∈ heightLE x ∧ r ≤ E.rank}.Finite ∧ 24 ≠ 0 ∧ 0 ≤ ↑x ∧ (↑x = 0 → 24 ≠ 0) ∧ (↑x = 0 → 0 ≤ (21 - ↑r
+ErdosRadoSunflowerConjecture	f	finite	true	false	f.Finite
+ErdosRadoSunflowerConjecture	f	finite	true	false	f.Finite
+ErdosRadoSunflowerConjecture	f	finite	true	false	f.Finite
+ErdosRadoSunflowerConjecture	f	finite	true	false	f.Finite
+ErdosRadoSunflowerConjecture	f	finite	true	false	f.Finite
+GaussCircleProblem	error_not_isLittleO	finite	false	true	∀ᶠ (x : ℝ) in atTop, {(m, n) | !₂[↑m, ↑n] ∈ Metric.closedBall 0 x}.Finite
+GaussCircleProblem	error_isBigO	finite	true	true	∀ᶠ (x : ℝ) in atTop, {(m, n) | !₂[↑m, ↑n] ∈ Metric.closedBall 0 x}.Finite
+Hall	weak_hall_conjecture	pos	true	false	∀ C > 0, ∀ (x y : ℤ), y ^ 2 ≠ x ^ 3 → |↑x| = 0 → 0 ≤ 2⁻¹ - ε
+HardyLittlewood	first_hardy_littlewood_conjecture	finite	true	false	m 0 = 0 → Function.Injective m → ∀ (q : { q // Nat.Prime q ∧ 3 ≤ q }), (Set.range fun i ↦ ↑(m i)).Finite
+HardyLittlewood	first_hardy_littlewood_conjecture	ne_zero	true	false	m 0 = 0 → Function.Injective m → ∀ (q : { q // Nat.Prime q ∧ 3 ≤ q }), ↑↑q ≠ 0
+HardyLittlewood	first_hardy_littlewood_conjecture	ne_zero	true	false	↑↑q ≠ 0
+HardyLittlewood	first_hardy_littlewood_conjecture	ne_zero	true	false	m 0 = 0 → Function.Injective m → ∀ (q : { q // Nat.Prime q ∧ 3 ≤ q }), (1 - 1 / ↑↑q) ^ k.succ ≠ 0
+HardyLittlewood	first_hardy_littlewood_conjecture	ne_zero	true	false	(1 - 1 / ↑↑q) ^ k.succ ≠ 0
+HardyLittlewood	first_hardy_littlewood_conjecture	other	true	false	m 0 = 0 → Function.Injective m → Multipliable fun q ↦ (1 - ↑(Nat.numResidues (↑q) m) / ↑↑q) / (1 - 1 / ↑↑q) ^ k.succ
+HardyLittlewood	first_hardy_littlewood_conjecture	pos	true	false	m 0 = 0 → Function.Injective m → ∀ (t : ℝ), 0 < t
+HardyLittlewood	first_hardy_littlewood_conjecture	ne_zero	true	false	m 0 = 0 → Function.Injective m → ∀ (t : ℝ), Real.log t ^ k.succ ≠ 0
+HardyLittlewood	first_hardy_littlewood_conjecture	other	true	false	m 0 = 0 → Function.Injective m → CompleteSpace ℝ
+HardyLittlewood	first_hardy_littlewood_conjecture	ne_zero	true	false	∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Set.uIoc 2 ↑n), 0 < x ∧ Real.log x ^ k.succ ≠ 0
+HardyLittlewood	first_hardy_littlewood_conjecture	integral	true	false	m 0 = 0 → Function.Injective m → ∀ (n : ℕ), IntervalIntegrable (fun t ↦ 1 / Real.log t ^ k.succ) MeasureTheory.volume 2 ↑n
+HardyLittlewood	not_first_and_secondHardyLittlewoodConjecture	finite	true	false	m 0 = 0 → Function.Injective m → ∀ (q : { q // Nat.Prime q ∧ 3 ≤ q }), (Set.range fun i ↦ ↑(m i)).Finite
+HardyLittlewood	not_first_and_secondHardyLittlewoodConjecture	ne_zero	true	false	m 0 = 0 → Function.Injective m → ∀ (q : { q // Nat.Prime q ∧ 3 ≤ q }), ↑↑q ≠ 0
+HardyLittlewood	not_first_and_secondHardyLittlewoodConjecture	ne_zero	true	false	↑↑q ≠ 0
+HardyLittlewood	not_first_and_secondHardyLittlewoodConjecture	ne_zero	true	false	m 0 = 0 → Function.Injective m → ∀ (q : { q // Nat.Prime q ∧ 3 ≤ q }), (1 - 1 / ↑↑q) ^ k.succ ≠ 0
+HardyLittlewood	not_first_and_secondHardyLittlewoodConjecture	ne_zero	true	false	(1 - 1 / ↑↑q) ^ k.succ ≠ 0
+HardyLittlewood	not_first_and_secondHardyLittlewoodConjecture	other	true	false	m 0 = 0 → Function.Injective m → Multipliable fun q ↦ (1 - ↑(Nat.numResidues (↑q) m) / ↑↑q) / (1 - 1 / ↑↑q) ^ k.succ
+HardyLittlewood	not_first_and_secondHardyLittlewoodConjecture	pos	true	false	m 0 = 0 → Function.Injective m → ∀ (t : ℝ), 0 < t
+HardyLittlewood	not_first_and_secondHardyLittlewoodConjecture	ne_zero	true	false	m 0 = 0 → Function.Injective m → ∀ (t : ℝ), Real.log t ^ k.succ ≠ 0
+HardyLittlewood	not_first_and_secondHardyLittlewoodConjecture	other	true	false	m 0 = 0 → Function.Injective m → CompleteSpace ℝ
+HardyLittlewood	not_first_and_secondHardyLittlewoodConjecture	ne_zero	true	false	∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Set.uIoc 2 ↑n), 0 < x ∧ Real.log x ^ k.succ ≠ 0
+HardyLittlewood	not_first_and_secondHardyLittlewoodConjecture	integral	true	false	m 0 = 0 → Function.Injective m → ∀ (n : ℕ), IntervalIntegrable (fun t ↦ 1 / Real.log t ^ k.succ) MeasureTheory.volume 2 ↑n
+LehmerMahlerMeasureProblem	lehmer_mahler_measure_problem	ne_zero	true	false	map (algebraMap ℤ ℂ) f ≠ 0 ∧ 0 ≤ Complex.normSq (map (algebraMap ℤ ℂ) f).leadingCoeff
+LehmerMahlerMeasureProblem	lehmer_mahler_measure_problem	ne_zero	true	false	map (algebraMap ℤ ℂ) f ≠ 0 ∧ 0 ≤ Complex.normSq (map (algebraMap ℤ ℂ) f).leadingCoeff
+LehmerMahlerMeasureProblem	lehmer_mahler_measure_problem.variants.best	ne_zero	false	false	map (algebraMap ℤ ℂ) f ≠ 0 ∧ 0 ≤ Complex.normSq (map (algebraMap ℤ ℂ) f).leadingCoeff
+LehmerMahlerMeasureProblem	lehmer_mahler_measure_problem.variants.best	ne_zero	true	false	map (algebraMap ℤ ℂ) f ≠ 0 ∧ 0 ≤ Complex.normSq (map (algebraMap ℤ ℂ) f).leadingCoeff
+LehmerMahlerMeasureProblem	lehmer_mahler_measure_problem.variants.best	ne_zero	true	false	map (algebraMap ℤ ℂ) lehmerPolynomial ≠ 0 ∧ 0 ≤ Complex.normSq (map (algebraMap ℤ ℂ) lehmerPolynomial).leadingCoeff
+LehmerMahlerMeasureProblem	lehmer_mahler_measure_problem.variants.not_reciprocal	ne_zero	true	false	map (algebraMap ℤ ℂ) f ≠ 0 ∧ 0 ≤ Complex.normSq (map (algebraMap ℤ ℂ) f).leadingCoeff
+LehmerMahlerMeasureProblem	lehmer_mahler_measure_problem.variants.not_reciprocal	ne_zero	true	false	map (algebraMap ℤ ℂ) f ≠ 0 ∧ 0 ≤ Complex.normSq (map (algebraMap ℤ ℂ) f).leadingCoeff
+LehmerMahlerMeasureProblem	lehmer_mahler_measure_problem.variants.not_reciprocal	ne_zero	true	false	map (algebraMap ℤ ℂ) (X ^ 3 - X - 1) ≠ 0 ∧ 0 ≤ Complex.normSq (map (algebraMap ℤ ℂ) (X ^ 3 - X - 1)).leadingCoeff
+LehmerMahlerMeasureProblem	lehmer_mahler_measure_problem.variants.odd	ne_zero	false	false	map (algebraMap ℤ ℂ) f ≠ 0 ∧ 0 ≤ Complex.normSq (map (algebraMap ℤ ℂ) f).leadingCoeff
+LehmerMahlerMeasureProblem	lehmer_mahler_measure_problem.variants.odd	ne_zero	true	false	∀ (i : ℕ), f ≠ 0
+LehmerMahlerMeasureProblem	lehmer_mahler_measure_problem.variants.odd	ne_zero	true	false	map (algebraMap ℤ ℂ) f ≠ 0 ∧ 0 ≤ Complex.normSq (map (algebraMap ℤ ℂ) f).leadingCoeff
+LehmerMahlerMeasureProblem	lehmer_mahler_measure_problem.variants.odd	ne_zero	true	false	map (algebraMap ℤ ℂ) (X ^ 2 - X - 1) ≠ 0 ∧ 0 ≤ Complex.normSq (map (algebraMap ℤ ℂ) (X ^ 2 - X - 1)).leadingCoeff
+LonelyRunnerConjecture	lonely_runner_conjecture.variants.tao_2017	bdd	true	true	∀ᶠ (x : ℕ) in Filter.atTop, (∀ (d : ℝ) (v : Fin x ↪ ℤ), (∀ (i : Fin x), v i ≠ 0) → {δ | ∃ t, ∀ (i : Fin x), δ ≤ dist (v i • t) 0}.Nonempty ∧ BddAbove {δ | ∃ t, ∀ (i : Fin x), δ ≤ dist (v i • t) 0}) ∧ 
+MeanValueProblem	mean_value_problem	ne_zero	true	false	‖z - c‖ ≠ 0
+MeanValueProblem	mean_value_problem_leq_4	ne_zero	true	false	‖z - c‖ ≠ 0
+MeanValueProblem	mean_value_problem_of_real_roots	ne_zero	true	false	p ≠ 0
+MeanValueProblem	mean_value_problem_of_real_roots	ne_zero	true	false	‖z - c‖ ≠ 0
+MeanValueProblem	mean_value_problem_of_real_roots	ne_zero	true	false	↑p.natDegree ≠ 0
+MeanValueProblem	mean_value_problem_of_roots_same_norm	ne_zero	true	false	p ≠ 0
+MeanValueProblem	mean_value_problem_of_roots_same_norm	ne_zero	true	false	‖z - c‖ ≠ 0
+MeanValueProblem	mean_value_problem_of_roots_same_norm	ne_zero	true	false	↑p.natDegree ≠ 0
+Mersenne	new_mersenne_conjecture	ne_zero	true	false	Nat.Prime (mersenne p) → (Odd p → 3 ∣ 2 ^ p + 1) ∧ (Odd p → 3 ≠ 0)
+Mersenne	new_mersenne_conjecture	other	true	false	Odd p → 3 ∣ 2 ^ p + 1
+Mersenne	new_mersenne_conjecture	le	true	false	Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → (∀ (k : ℕ), ¬p = 2 ^ k + 1 → 1 ≤ 2 ^ k) ∧ ∀ (k : ℕ), ¬p = 2 ^ k + 1 → ¬p = 2 ^ k - 1 → ¬p = 4 ^ k + 3 → 3 ≤ 4 ^ k
+Mersenne	new_mersenne_conjecture	le	true	false	∀ (k : ℕ), ¬p = 2 ^ k + 1 → ¬p = 2 ^ k - 1 → ¬p = 4 ^ k + 3 → 3 ≤ 4 ^ k
+Mersenne	new_mersenne_conjecture	le	true	false	(Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → Nat.IsSpecialForm p) → Nat.Prime (mersenne p) → (∀ (k : ℕ), ¬p = 2 ^ k + 1 → 1 ≤ 2 ^ k) ∧ ∀ (k : ℕ), ¬p = 2 ^ k + 1 → ¬p = 2 ^ k - 1 → ¬p = 4 ^ k +
+Mersenne	new_mersenne_conjecture	le	true	false	∀ (k : ℕ), ¬p = 2 ^ k + 1 → ¬p = 2 ^ k - 1 → ¬p = 4 ^ k + 3 → 3 ≤ 4 ^ k
+Mersenne	new_mersenne_conjecture	ne_zero	true	false	(Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → Nat.IsSpecialForm p) → Nat.Prime (mersenne p) ∧ Nat.IsSpecialForm p → (Odd p → 3 ∣ 2 ^ p + 1) ∧ (Odd p → 3 ≠ 0)
+Mersenne	new_mersenne_conjecture	other	true	false	Odd p → 3 ∣ 2 ^ p + 1
+Mersenne	new_mersenne_conjecture	ne_zero	true	false	(Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → Nat.IsSpecialForm p) → (Nat.Prime (mersenne p) ∧ Nat.IsSpecialForm p → Nat.GivesWagstaffPrime p) → (Odd p → 3 ∣ 2 ^ p + 1) ∧ (Odd p → 3 ≠ 0)
+Mersenne	new_mersenne_conjecture	other	true	false	Odd p → 3 ∣ 2 ^ p + 1
+Mersenne	new_mersenne_conjecture	le	true	false	(Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → Nat.IsSpecialForm p) → (Nat.Prime (mersenne p) ∧ Nat.IsSpecialForm p → Nat.GivesWagstaffPrime p) → Nat.GivesWagstaffPrime p → (∀ (k : ℕ), ¬p = 2 ^ 
+Mersenne	new_mersenne_conjecture_of_prime	ne_zero	true	false	Nat.Prime (mersenne p) → (Odd p → 3 ∣ 2 ^ p + 1) ∧ (Odd p → 3 ≠ 0)
+Mersenne	new_mersenne_conjecture_of_prime	other	true	false	Odd p → 3 ∣ 2 ^ p + 1
+Mersenne	new_mersenne_conjecture_of_prime	le	true	false	Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → (∀ (k : ℕ), ¬p = 2 ^ k + 1 → 1 ≤ 2 ^ k) ∧ ∀ (k : ℕ), ¬p = 2 ^ k + 1 → ¬p = 2 ^ k - 1 → ¬p = 4 ^ k + 3 → 3 ≤ 4 ^ k
+Mersenne	new_mersenne_conjecture_of_prime	le	true	false	∀ (k : ℕ), ¬p = 2 ^ k + 1 → ¬p = 2 ^ k - 1 → ¬p = 4 ^ k + 3 → 3 ≤ 4 ^ k
+Mersenne	new_mersenne_conjecture_of_prime	le	true	false	(Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → Nat.IsSpecialForm p) → Nat.Prime (mersenne p) → (∀ (k : ℕ), ¬p = 2 ^ k + 1 → 1 ≤ 2 ^ k) ∧ ∀ (k : ℕ), ¬p = 2 ^ k + 1 → ¬p = 2 ^ k - 1 → ¬p = 4 ^ k +
+Mersenne	new_mersenne_conjecture_of_prime	le	true	false	∀ (k : ℕ), ¬p = 2 ^ k + 1 → ¬p = 2 ^ k - 1 → ¬p = 4 ^ k + 3 → 3 ≤ 4 ^ k
+Mersenne	new_mersenne_conjecture_of_prime	ne_zero	true	false	(Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → Nat.IsSpecialForm p) → Nat.Prime (mersenne p) ∧ Nat.IsSpecialForm p → (Odd p → 3 ∣ 2 ^ p + 1) ∧ (Odd p → 3 ≠ 0)
+Mersenne	new_mersenne_conjecture_of_prime	other	true	false	Odd p → 3 ∣ 2 ^ p + 1
+Mersenne	new_mersenne_conjecture_of_prime	ne_zero	true	false	(Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → Nat.IsSpecialForm p) → (Nat.Prime (mersenne p) ∧ Nat.IsSpecialForm p → Nat.GivesWagstaffPrime p) → (Odd p → 3 ∣ 2 ^ p + 1) ∧ (Odd p → 3 ≠ 0)
+Mersenne	new_mersenne_conjecture_of_prime	other	true	false	Odd p → 3 ∣ 2 ^ p + 1
+Mersenne	new_mersenne_conjecture_of_prime	le	true	false	(Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → Nat.IsSpecialForm p) → (Nat.Prime (mersenne p) ∧ Nat.IsSpecialForm p → Nat.GivesWagstaffPrime p) → Nat.GivesWagstaffPrime p → (∀ (k : ℕ), ¬p = 2 ^ 
+Mersenne	new_mersenne_conjecture_of_prime	ne_zero	true	false	Nat.Prime (mersenne p) → (Odd p → 3 ∣ 2 ^ p + 1) ∧ (Odd p → 3 ≠ 0)
+Mersenne	new_mersenne_conjecture_of_prime	other	true	false	Odd p → 3 ∣ 2 ^ p + 1
+Mersenne	new_mersenne_conjecture_of_prime	le	true	false	Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → (∀ (k : ℕ), ¬p = 2 ^ k + 1 → 1 ≤ 2 ^ k) ∧ ∀ (k : ℕ), ¬p = 2 ^ k + 1 → ¬p = 2 ^ k - 1 → ¬p = 4 ^ k + 3 → 3 ≤ 4 ^ k
+Mersenne	new_mersenne_conjecture_of_prime	le	true	false	∀ (k : ℕ), ¬p = 2 ^ k + 1 → ¬p = 2 ^ k - 1 → ¬p = 4 ^ k + 3 → 3 ≤ 4 ^ k
+Mersenne	new_mersenne_conjecture_of_prime	le	true	false	(Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → Nat.IsSpecialForm p) → Nat.Prime (mersenne p) → (∀ (k : ℕ), ¬p = 2 ^ k + 1 → 1 ≤ 2 ^ k) ∧ ∀ (k : ℕ), ¬p = 2 ^ k + 1 → ¬p = 2 ^ k - 1 → ¬p = 4 ^ k +
+Mersenne	new_mersenne_conjecture_of_prime	le	true	false	∀ (k : ℕ), ¬p = 2 ^ k + 1 → ¬p = 2 ^ k - 1 → ¬p = 4 ^ k + 3 → 3 ≤ 4 ^ k
+Mersenne	new_mersenne_conjecture_of_prime	ne_zero	true	false	(Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → Nat.IsSpecialForm p) → Nat.Prime (mersenne p) ∧ Nat.IsSpecialForm p → (Odd p → 3 ∣ 2 ^ p + 1) ∧ (Odd p → 3 ≠ 0)
+Mersenne	new_mersenne_conjecture_of_prime	other	true	false	Odd p → 3 ∣ 2 ^ p + 1
+Mersenne	new_mersenne_conjecture_of_prime	ne_zero	true	false	(Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → Nat.IsSpecialForm p) → (Nat.Prime (mersenne p) ∧ Nat.IsSpecialForm p → Nat.GivesWagstaffPrime p) → (Odd p → 3 ∣ 2 ^ p + 1) ∧ (Odd p → 3 ≠ 0)
+Mersenne	new_mersenne_conjecture_of_prime	other	true	false	Odd p → 3 ∣ 2 ^ p + 1
+Mersenne	new_mersenne_conjecture_of_prime	le	true	false	(Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → Nat.IsSpecialForm p) → (Nat.Prime (mersenne p) ∧ Nat.IsSpecialForm p → Nat.GivesWagstaffPrime p) → Nat.GivesWagstaffPrime p → (∀ (k : ℕ), ¬p = 2 ^ 
+Mersenne	new_mersenne_conjecture.variants.prime	ne_zero	true	false	Nat.Prime (mersenne p) → (Odd p → 3 ∣ 2 ^ p + 1) ∧ (Odd p → 3 ≠ 0)
+Mersenne	new_mersenne_conjecture.variants.prime	other	true	false	Odd p → 3 ∣ 2 ^ p + 1
+Mersenne	new_mersenne_conjecture.variants.prime	le	true	false	Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → (∀ (k : ℕ), ¬p = 2 ^ k + 1 → 1 ≤ 2 ^ k) ∧ ∀ (k : ℕ), ¬p = 2 ^ k + 1 → ¬p = 2 ^ k - 1 → ¬p = 4 ^ k + 3 → 3 ≤ 4 ^ k
+Mersenne	new_mersenne_conjecture.variants.prime	le	true	false	∀ (k : ℕ), ¬p = 2 ^ k + 1 → ¬p = 2 ^ k - 1 → ¬p = 4 ^ k + 3 → 3 ≤ 4 ^ k
+Mersenne	new_mersenne_conjecture.variants.prime	le	true	false	(Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → Nat.IsSpecialForm p) → Nat.Prime (mersenne p) → (∀ (k : ℕ), ¬p = 2 ^ k + 1 → 1 ≤ 2 ^ k) ∧ ∀ (k : ℕ), ¬p = 2 ^ k + 1 → ¬p = 2 ^ k - 1 → ¬p = 4 ^ k +
+Mersenne	new_mersenne_conjecture.variants.prime	le	true	false	∀ (k : ℕ), ¬p = 2 ^ k + 1 → ¬p = 2 ^ k - 1 → ¬p = 4 ^ k + 3 → 3 ≤ 4 ^ k
+Mersenne	new_mersenne_conjecture.variants.prime	ne_zero	true	false	(Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → Nat.IsSpecialForm p) → Nat.Prime (mersenne p) ∧ Nat.IsSpecialForm p → (Odd p → 3 ∣ 2 ^ p + 1) ∧ (Odd p → 3 ≠ 0)
+Mersenne	new_mersenne_conjecture.variants.prime	other	true	false	Odd p → 3 ∣ 2 ^ p + 1
+Mersenne	new_mersenne_conjecture.variants.prime	ne_zero	true	false	(Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → Nat.IsSpecialForm p) → (Nat.Prime (mersenne p) ∧ Nat.IsSpecialForm p → Nat.GivesWagstaffPrime p) → (Odd p → 3 ∣ 2 ^ p + 1) ∧ (Odd p → 3 ≠ 0)
+Mersenne	new_mersenne_conjecture.variants.prime	other	true	false	Odd p → 3 ∣ 2 ^ p + 1
+Mersenne	new_mersenne_conjecture.variants.prime	le	true	false	(Nat.Prime (mersenne p) ∧ Nat.GivesWagstaffPrime p → Nat.IsSpecialForm p) → (Nat.Prime (mersenne p) ∧ Nat.IsSpecialForm p → Nat.GivesWagstaffPrime p) → Nat.GivesWagstaffPrime p → (∀ (k : ℕ), ¬p = 2 ^ 
+ModularityConjecture	modularity_conjecture	ne_zero	true	false	∀ (N : ℕ+) (f : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (Gamma0 ↑N)) 2), IsNormalisedEigenform f → ∀ (p : ℕ), Nat.Prime p → ↑↑N ≠ 0 → (∀ (P : ZMod p × ZMod p) (x y : ZMod p), P = (x
+PierceBirkhoff	pierce_birkhoff_conjecture	nonempty	true	false	Nonempty κ
+PierceBirkhoff	pierce_birkhoff_conjecture	bdd	true	false	BddBelow (Set.range fun j ↦ (MvPolynomial.eval x) (g i j))
+PierceBirkhoff	pierce_birkhoff_conjecture	nonempty	true	false	Nonempty ι
+PierceBirkhoff	pierce_birkhoff_conjecture	bdd	true	false	BddAbove (Set.range fun i ↦ ⨅ j, (MvPolynomial.eval x) (g i j))
+PierceBirkhoff	pierce_birkhoff_conjecture_dim_one	nonempty	true	false	Nonempty κ
+PierceBirkhoff	pierce_birkhoff_conjecture_dim_one	bdd	true	false	BddBelow (Set.range fun j ↦ Polynomial.eval x (g i j))
+PierceBirkhoff	pierce_birkhoff_conjecture_dim_one	nonempty	true	false	Nonempty ι
+PierceBirkhoff	pierce_birkhoff_conjecture_dim_one	bdd	true	false	BddAbove (Set.range fun i ↦ ⨅ j, Polynomial.eval x (g i j))
+PierceBirkhoff	pierce_birkhoff_conjecture_dim_two	nonempty	true	false	Nonempty κ
+PierceBirkhoff	pierce_birkhoff_conjecture_dim_two	bdd	true	false	BddBelow (Set.range fun j ↦ (MvPolynomial.eval x) (g i j))
+PierceBirkhoff	pierce_birkhoff_conjecture_dim_two	nonempty	true	false	Nonempty ι
+PierceBirkhoff	pierce_birkhoff_conjecture_dim_two	bdd	true	false	BddAbove (Set.range fun i ↦ ⨅ j, (MvPolynomial.eval x) (g i j))
+PollocksConjecture	pollock_tetrahedral.ncard_exceptions	finite	false	false	NotSumOfFourTetrahedral.Finite
+PolyTimeFunctions	isPolyTime_primeFactorsList	ne_zero	false	false	a✝ ≠ 0
+PowerfulNumbersDensity	asymptotic_erdos_szekeres	finite	false	true	∀ᶠ (x : ℝ) in atTop, {n | 0 < n ∧ n.Powerful ∧ ↑n ≤ x}.Finite ∧ 2 ≠ 0 ∧ 0 ≤ x ∧ (x = 0 → 2 ≠ 0) ∧ (x = 0 → 0 ≤ 1 / 2)
+PowerfulNumbersDensity	asymptotic_bateman_grosswald	finite	false	true	∀ᶠ (x : ℝ) in atTop, {n | 0 < n ∧ n.Powerful ∧ ↑n ≤ x}.Finite ∧ 2 ≠ 0 ∧ 0 ≤ x ∧ (x = 0 → 2 ≠ 0) ∧ (x = 0 → 0 ≤ 1 / 2) ∧ 3 ≠ 0 ∧ (x = 0 → 3 ≠ 0) ∧ (x = 0 → 0 ≤ 1 / 3)
+PowerfulNumbersDensity	error_term_improvement	finite	true	true	∀ᶠ (x : ℝ) in atTop, {n | 0 < n ∧ n.Powerful ∧ ↑n ≤ x}.Finite ∧ 2 ≠ 0 ∧ 0 ≤ x ∧ (x = 0 → 2 ≠ 0) ∧ (x = 0 → 0 ≤ 1 / 2) ∧ 3 ≠ 0 ∧ (x = 0 → 3 ≠ 0) ∧ (x = 0 → 0 ≤ 1 / 3)
+QuasiperfectNumbers	exists_quasiperfect	ne_zero	false	false	n ≠ 0
+RegularPrimes	isRegularPrime_iff_Bernoulli	le	true	false	3 ≤ p
+RiemannZetaValues	infinite_irrational_at_odd	other	true	false	2 * ↑n + 1 ≠ 1
+RiemannZetaValues	exists_irrational_of_five_seven_nine_eleven	other	true	false	a ≠ 1
+SatoTateConjecture	satoTateIntegral	pos	false	false	∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Set.uIoc a b), 0 ≤ 1 - x ^ 2
+SatoTateConjecture	satoTateIntegral	pos	true	false	∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Set.uIoc a b), 0 ≤ 1 - x ^ 2
+SatoTateConjecture	satoTate_conjecture	pos	true	true	0 ≤ 1 - b ^ 2 ∧ -1 ≤ b ∧ b ≤ 1
+SatoTateConjecture	satoTate_conjecture	pos	true	true	0 ≤ 1 - a ^ 2 ∧ -1 ≤ a ∧ a ≤ 1
+SatoTateConjecture	satoTate_conjecture	ne_zero	true	true	∀ᶠ (x : ℕ) in Filter.atTop, (∀ x_1 ∈ x.primesBelow, ((∀ (P : ZMod x_1 × ZMod x_1) (x y : ZMod x_1), P = (x, y) → IsUnit ↑E.a₁.den) ∧ (∀ (P : ZMod x_1 × ZMod x_1) (x y : ZMod x_1), P = (x, y) → IsUnit 
+Sendov	IsSendov	ne_zero	false	false	f ≠ 0 IsSendov f is always well defined
+SidorenkoConjecture	sidorenko_even_cycle_graphon	le	true	true	3 ≤ 2 * k
+SidorenkoConjecture	sidorenko_K2	nonempty	true	true	Nonempty (Fin 2) → Nonempty W
+SidorenkoConjecture	sidorenko_K22	nonempty	true	true	Nonempty (Fin 2) → Nonempty W
+SidorenkoConjecture	sidorenko_K22	nonempty	true	true	Nonempty (Fin 2 ⊕ Fin 2) → Nonempty W

@@ -1,0 +1,34 @@
+/-
+Copyright (c) 2026 Project Numina. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Numina Team
+-/
+module
+
+public import Mathlib
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import WellDefinedBenchmark
+
+/-! # LeanTriathlon: `KoebeQuarterTheorem`
+
+Mirrored from `LiveLeanTriathlonSorry/KoebeQuarterTheorem/All.lean`, then maintained by hand (edits
+marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/LeanTriathlon/RESULTS.md` for the triage.
+-/
+
+@[expose] public section
+
+section Main
+
+open Set Metric
+
+@[AMS 30]
+theorem koebe {f : ℂ → ℂ} (f_inj : InjOn f (ball 0 1)) (f_diff : DifferentiableOn ℂ f (ball 0 1)) :
+   ball (f 0) (‖deriv f 0‖ / 4) ⊆ f '' (ball 0 1) := by sorry
+
+#well_defined_obligations koebe
+attribute [well_defined by
+  exact f_diff.differentiableAt (Metric.isOpen_ball.mem_nhds (by simp))
+  ] koebe
+
+end Main

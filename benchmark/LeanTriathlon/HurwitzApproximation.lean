@@ -1,0 +1,41 @@
+/-
+Copyright (c) 2026 Project Numina. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Numina Team
+-/
+module
+
+public import Mathlib.NumberTheory.DiophantineApproximation.ContinuedFractions
+public import Mathlib.NumberTheory.Real.GoldenRatio
+public import Mathlib.Algebra.ContinuedFractions.Determinant
+public import Mathlib.Algebra.ContinuedFractions.Computation.TerminatesIffRat
+public import Mathlib.Tactic.Attr.Register
+public import LiveLeanTriathlonSorry.Util.Attributes
+public import WellDefinedBenchmark
+
+/-! # LeanTriathlon: `HurwitzApproximation`
+
+Mirrored from `LiveLeanTriathlonSorry/HurwitzApproximation/All.lean`, then maintained by hand (edits
+marked `-- ported:`). See `benchmark/README.md` for the source and the markers, and
+`benchmark/LeanTriathlon/RESULTS.md` for the triage.
+-/
+
+@[expose] public section
+
+section Main
+
+open Real GenContFract Set
+noncomputable section
+
+@[AMS 11]
+theorem hurwitz_approximation (ξ : ℝ) (hξ : Irrational ξ) :
+    { q : ℚ | |ξ - q| < 1 / (sqrt 5 * q.den ^ 2) }.Infinite := by sorry
+
+#well_defined_obligations hurwitz_approximation
+attribute [well_defined by
+  all_goals wd_arith
+  ] hurwitz_approximation
+
+end
+
+end Main

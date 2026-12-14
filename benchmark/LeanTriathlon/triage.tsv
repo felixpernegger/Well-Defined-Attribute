@@ -1,0 +1,25 @@
+problem	theorem	kind	guarded	asymptotic	goal
+BauerFike	bauer_fike	pos	true	false	(∀ (M₁ M₂ : Matrix (Fin n) (Fin n) ℂ), norm (M₁ * M₂) ≤ norm M₁ * norm M₂) → ∀ (M : Matrix (Fin n) (Fin n) ℂ) (γ : ℂ), Module.End.HasEigenvalue (toLin' M) γ → 0 ≤ Complex.normSq γ
+BauerFike	bauer_fike	pos	true	false	(∀ (M₁ M₂ : Matrix (Fin n) (Fin n) ℂ), norm (M₁ * M₂) ≤ norm M₁ * norm M₂) → (∀ (M : Matrix (Fin n) (Fin n) ℂ) (γ : ℂ), Module.End.HasEigenvalue (toLin' M) γ → ‖γ‖ ≤ norm M) → (∀ (M : Matrix (Fin n) (
+BauerFike	bauer_fike	nonempty	true	false	(∀ (M₁ M₂ : Matrix (Fin n) (Fin n) ℂ), norm (M₁ * M₂) ≤ norm M₁ * norm M₂) → (∀ (M : Matrix (Fin n) (Fin n) ℂ) (γ : ℂ), Module.End.HasEigenvalue (toLin' M) γ → ‖γ‖ ≤ norm M) → (∀ (M : Matrix (Fin n) (
+BauerFike	bauer_fike	bdd	true	false	(∀ (M₁ M₂ : Matrix (Fin n) (Fin n) ℂ), norm (M₁ * M₂) ≤ norm M₁ * norm M₂) → (∀ (M : Matrix (Fin n) (Fin n) ℂ) (γ : ℂ), Module.End.HasEigenvalue (toLin' M) γ → ‖γ‖ ≤ norm M) → (∀ (M : Matrix (Fin n) (
+BrascampLieb	EssRankAux	le	true	false	Module.rank 𝕜 E < Cardinal.aleph0
+BrascampLieb	EssentialRank	le	true	false	Module.rank 𝕜 E < Cardinal.aleph0
+CriticalLineTheorem	critical_line	other	false	false	s ≠ 1
+ErdosKacTheorem	erdos_kac	ne_zero	true	true	∀ᶠ (x : ℕ) in Filter.atTop, (∀ x_1 ∈ Finset.Icc 1 x, 0 < ↑x_1 ∧ 0 < Real.log ↑x_1 ∧ x_1 ≠ 0 ∧ 0 ≤ Real.log (Real.log ↑x_1) ∧ √(Real.log (Real.log ↑x_1)) ≠ 0 ∧ (a ≤ normalizedOmega x_1 → 0 < ↑x_1) ∧ (a
+FareySequence	FareySet	ne_zero	false	false	∀ x ∈ Finset.range (d + 1), ↑d ≠ 0
+FareySequence	farey_riemann_abs	tsum	true	true	∀ᶠ (x : ℕ) in atTop, True ∧ (∀ (i : Fin (FareyCard x)), True) ∧ (∀ (i : Fin (FareyCard x)), ↑(FareyCard x) - 1 ≠ 0) ∧ Summable fun i ↦ |FareyDifference x i|
+FreimanTheorem	Freiman	ne_zero	true	false	↑(#A) ≠ 0
+GaussLucas	Complex.mem_convexHull_roots_of_mem_derivative_roots	ne_zero	false	false	derivative p ≠ 0
+HardyLittlewoodTauberian	tauberian	tsum	true	true	∀ᶠ (x : ℝ) in 𝓝[>] 0, Summable fun k ↦ a k * rexp (-↑k * x)
+HardyLittlewoodTauberian	tauberian	ne_zero	true	true	∀ᶠ (x : ℝ) in 𝓝[>] 0, x ≠ 0
+KoukoulopoulosMaynard	koukoulopoulos_maynard	ne_zero	true	false	∀ᵐ (x : ℝ), ∀ (x : ℕ × ℕ) (p q : ℕ), x = (p, q) → p.Coprime q → ↑q ≠ 0
+LukacsProportionSumIndependenceTheorem	lukacs_proportion_sum_independence_iff	ne_zero	true	false	X ω + Y ω ≠ 0
+NagellLutzTheorem	NagellLutz1	order	true	false	IsOfFinAddOrder (WeierstrassCurve.Affine.Point.some x y h)
+NagellLutzTheorem	NagellLutz2	order	true	false	IsOfFinAddOrder (WeierstrassCurve.Affine.Point.some x y h)
+StarOfDavid	starofdavid	le	false	false	1 ≤ n
+StarOfDavid	starofdavid	le	false	false	1 ≤ k
+SzemerediTheorem	szemeredi	finite	true	true	∀ (n : ℕ), (A ∩ Icc 0 n).Finite
+SzemerediTheorem	szemeredi	finite	true	true	∀ᶠ (x : ℕ) in atTop, (A ∩ Icc 0 x).Finite ∧ ↑x ≠ 0
+SzemerediTheorem	szemeredi	limsup	true	true	IsBoundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun n ↦ ↑(A ∩ Icc 0 n).ncard / ↑n
+SzemerediTheorem	szemeredi	limsup	true	true	IsCoboundedUnder (fun x1 x2 ↦ x1 ≤ x2) atTop fun n ↦ ↑(A ∩ Icc 0 n).ncard / ↑n
