@@ -16,7 +16,8 @@ operator or the well-formedness checks of Dafny/PVS. The local context grows fro
 
 * `∀ x : T, B`, `fun x : T => B`: first `T`, then `B` assuming `x : T`. For `T : Prop` this
   means that every hypothesis may use the previous hypotheses, and the conclusion may use all
-  of them. This also covers `∃ x, p` and the branches of `dite`.
+  of them. This also covers the branches of `dite`, and `∃ x, p` as long as `Exists` has no tag
+  (the core mirror tags it, see below).
 * `a ∧ b`: first `a`, then `b` assuming `a`. `a ∨ b`: first `a`, then `b` assuming `¬a`.
   `if c then t else e`: first `c`, then `t` assuming `c` and `e` assuming `¬c`.
   `bif c then t else e`: first `c`, then `t` assuming `c = true` and `e` assuming `c = false`.
@@ -33,7 +34,13 @@ operator or the well-formedness checks of Dafny/PVS. The local context grows fro
   (so `Summable f`, the condition of `tsum f`, adds nothing). A
   condition built only from `DefinedAt`s (see `isDelegation`) all of which become `True` is
   dropped: such conditions must hold when the functions are well defined everywhere, which the
-  check of the tag proves (e.g. the obligation `∀ᶠ y in 𝓝 s, True`).
+  check of the tag proves (e.g. the obligation `∀ᶠ y in 𝓝 s, True`). A condition may also use the
+  function where a `DefinedAt` guards it: `∃ x, p x` is tagged
+  `(∀ x, DefinedAt (p x)) ∨ ∃ x, DefinedAt (p x) ∧ p x` (well defined everywhere, or well defined
+  and true at a witness). The conditions that replace a `DefinedAt t` leave out those that follow
+  directly from the hypotheses around it (the guards inside `t`, the context of the use) or are
+  obligations already, and a condition that became trivial this way (see `isTriviallyTrue`) is
+  dropped as well.
 * `f a₁ … aₘ` for a function parameter `f` of the checked declaration that its conditions
   constrain with `DefinedAt (f x₁ … xₙ)`: the obligation `DefinedAt (f a₁ … aₙ)`.
 * `let x := v; b`: checked as `b[v/x]`, so `v` is checked at its uses, under their guards.
@@ -294,11 +301,31 @@ partial def isDelegation (c : Expr) : Bool :=
 def definedAtTrue (c : Expr) : Expr :=
   c.replace fun e => if e.isAppOfArity ``DefinedAt 2 then some (mkConst ``True) else none
 
-/-- Whether `c` is built from `True` with `∀`, `→` and `∧` only (so it holds trivially). -/
+/-- Whether `c` holds trivially: it is built from `True` with `∀`, `→` and `∧`, or is a disjunction
+with such a side (`(∀ x, True) ∨ ∃ x, True ∧ p x`, the condition of `∃ x, p x` for a `p` that is
+well defined everywhere). -/
 partial def isTriviallyTrue (c : Expr) : Bool :=
   match c with
   | .forallE _ _ b _ | .mdata _ b => isTriviallyTrue b
-  | _ => c.isConstOf ``True || (c.isAppOfArity ``And 2 && c.getAppArgs.all isTriviallyTrue)
+  | _ => c.isConstOf ``True || (c.isAppOfArity ``And 2 && c.getAppArgs.all isTriviallyTrue) ||
+    (c.isAppOfArity ``Or 2 && c.getAppArgs.any isTriviallyTrue)
+
+/-- Whether `goal` follows directly from the hypotheses `hyps` (up to reducible unfolding): one of
+them proves it, or one applied to others does (e.g. `DefinedAt (f x)` follows from
+`∀ x ∈ s, DefinedAt (f x)` and `x ∈ s`). -/
+def followsFromHyps (goal : Expr) (hyps : Array Expr) : MetaM Bool :=
+  withReducible <| withoutModifyingState do
+    let byHyp (g : MVarId) : MetaM Bool := hyps.anyM fun h => do
+      if ← isDefEq (← inferType h) (← g.getType) then g.assign h; return true
+      return false
+    let g := (← mkFreshExprMVar goal).mvarId!
+    if ← byHyp g then return true
+    hyps.anyM fun h => do
+      let closed ← observing? do
+        let gs ← g.apply h
+        for g' in gs do
+          unless (← g'.isAssigned) || (← byHyp g') do throwError "not closed"
+      return closed.isSome
 
 /-- Run `k`, which checks that the condition `c` is well defined, one level deeper in the nesting
 of conditions. Fails if the check of `c` depends on itself, or if the nesting is deeper than
@@ -453,11 +480,15 @@ partial def collectGeneric (e : Expr) : CollectM Unit := do
   let r? ← resolveConditions? e
   if r?.all (·.term != e) then
     if let some e' ← unfoldPointwise? e then return ← collect e'
+  -- A use of a term with conditions, recorded here (before its arguments); it is taken back below
+  -- if none of the conditions is needed at this use.
+  let mut recorded := false
   match r? with
   | some r =>
     unless r.conds.isEmpty || (← get).conditional.any (·.1 == e) do
       let msg ← addMessageContext m!"{e}"
       modify fun s => { s with conditional := s.conditional.push (e, msg) }
+      recorded := true
   | none =>
     if let .const c _ := f then modify fun s => { s with untagged := s.untagged.insert c }
     if !(← get).generic.any (·.1 == e) && (← isUnresolvedGeneric e) then
@@ -479,13 +510,17 @@ partial def collectGeneric (e : Expr) : CollectM Unit := do
     if r?.any (·.delegates arg) then continue
     collect arg
     checked := checked.push arg
+  let mut needed := false
   for c in conds do
     -- A condition that uses its function arguments only through `DefinedAt` is not checked again:
     -- the expanded `DefinedAt`s are conditions themselves, and the rest is the tag's own text
     -- (binders, `∀ᶠ`, membership) and arguments that are checked above. Checking it again would
     -- also never end for a tag whose condition uses its own head (`∀ᶠ x in l, DefinedAt p x` for
     -- `Filter.Eventually`).
-    let fns := args.filter fun arg => (definedAtTerms c).any (isAppPrefixOf arg ·)
+    -- The function arguments are those of the term the conditions were found at: for `c ∣ a`,
+    -- which unfolds to `∃ x, a = c * x`, the `fun` of the `∃`.
+    let termArgs := (r?.map (·.term.getAppArgs)).getD args
+    let fns := termArgs.filter fun arg => (definedAtTerms c).any (isAppPrefixOf arg ·)
     let delegatedOnly := !fns.isEmpty && fns.all (!occursOutsideDefinedAt · c)
     let expanded ← withReader (fun ctx => { ctx with checkedFns := ctx.checkedFns ++ checked })
       (expandDefinedAt c)
@@ -496,7 +531,15 @@ partial def collectGeneric (e : Expr) : CollectM Unit := do
     unless delegatedOnly do
       withReader (fun ctx => { ctx with checkedFns := ctx.checkedFns ++ checked })
         (collectCondition expanded)
+    -- So does a condition with `DefinedAt`s that became trivial (see `isTriviallyTrue`), e.g. the
+    -- alternative "well defined everywhere" of `∃ x, p x`.
+    if expanded != c && isTriviallyTrue expanded then continue
+    needed := true
     addObligation expanded
+  -- A term all of whose conditions hold because its function arguments are well defined wherever
+  -- the conditions need them is no use of a term with conditions (`∃ x, x * x = n`).
+  if recorded && !needed then
+    modify fun s => { s with conditional := s.conditional.filter (·.1 != e) }
 
 /-- The hypotheses of each alternative of the `match` `m` that the earlier, overlapping patterns
 did not match, as `fun ys => h` over the alternative's fields `ys`: they are the extra hypotheses
@@ -576,16 +619,34 @@ partial def collectAlt (alt : Expr) (n : Nat) (ys : Array Expr)
 partial def collectCondition (c : Expr) : CollectM Unit :=
   withConditionGuard c (collect c)
 
-/-- The well-definedness conditions of `e`, as a single proposition. -/
-partial def wdProp (e : Expr) : CollectM Expr := do
+/-- The well-definedness conditions of `e`, as a single proposition. With `dropAssumed`, without
+those that hold here anyway: they follow directly from their own hypotheses or those of the local
+context (see `followsFromHyps`; `m ≠ 0 ∧ 10 / m = 5` then has none), or they are obligations
+already (recorded in a context that the current one extends: in `c ∣ a / b`, the condition of
+`a / b / c`, the conditions of `a / b`). -/
+partial def wdProp (e : Expr) (dropAssumed := false) : CollectM Expr := do
   let saved := (← get)
   modify fun s => { s with obligations := #[], visited := {} }
   withReader (fun c => { c with fvars := #[] }) (collect e)
   let obls := (← get).obligations
   modify fun s => { s with obligations := saved.obligations, visited := saved.visited }
-  return mkAndN (obls.map (·.type)).toList
+  let mut types := obls.map (·.type)
+  if dropAssumed then
+    let ctx ← read
+    let binders := ctx.fvars.filter (!ctx.openFVars.contains ·)
+    let recorded (type : Expr) : MetaM Bool :=
+      (List.range (binders.size + 1)).anyM fun k => do
+        let closed ← mkForallFVars (binders.extract 0 k) type
+        return saved.obligations.any (·.type == closed)
+    let outer ← (← getLCtx).getFVars.filterM (isProof ·)
+    types ← types.filterM fun type => do
+      if ← recorded type then return false
+      forallTelescope type fun hs body =>
+        return !(← followsFromHyps body (outer ++ (← hs.filterM (isProof ·))))
+  return mkAndN types.toList
 
-/-- Replace each `DefinedAt t` in `c` by the well-definedness conditions of `t`. -/
+/-- Replace each `DefinedAt t` in `c` by the well-definedness conditions of `t` that do not follow
+directly from the hypotheses there (so that a `t` that is guarded becomes `True`). -/
 partial def expandDefinedAt (c : Expr) : CollectM Expr := do
   if (c.find? (·.isConstOf ``DefinedAt)).isNone then return c
   let checked := (← read).checkedFns
@@ -594,7 +655,7 @@ partial def expandDefinedAt (c : Expr) : CollectM Expr := do
     unless e.isAppOfArity ``DefinedAt 2 do return .continue
     let t := e.appArg!
     if checked.any (isAppPrefixOf · t) then return .done (mkConst ``True)
-    return .done (← withConditionGuard e (wdProp t.headBeta)))
+    return .done (← withConditionGuard e (wdProp t.headBeta (dropAssumed := true))))
 
 end
 
@@ -767,14 +828,24 @@ def collectedOf (decl : Name) : MetaM CollectState := do
 /-- The terms with conditions that the definition of `decl` directly uses (in the types of its
 parameters, its result type, its conditions and its value, see `collectDecl`): the terms whose tag
 has conditions (`a / b`), whether or not they hold there. Terms whose tag has no conditions do not
-count, they are always well defined; neither do the terms inside the definitions that `decl` uses.
+count, they are always well defined; neither do the terms inside the definitions that `decl` uses,
+nor the terms whose conditions only ask that their function arguments are well defined and are met
+(`∃ x, x * x = n`, see `collectGeneric`). A term is listed once, also if it is collected under
+several binders of a condition (the two `DefinedAt (p x)` in the condition of `∃ x, p x`).
 
 An untagged definition counts as always well defined. This is justified if it uses no term with
 conditions (and the untagged definitions it uses are justified in turn), and unchecked otherwise:
 the linter `linter.wellDefined.untagged` warns about the latter (see `WellDefined.Linter`), so
 definitions that only use terms without conditions need no tag. -/
-def conditionalUses (decl : Name) : MetaM (Array (Expr × MessageData)) :=
-  return (← collectedOf decl).conditional
+def conditionalUses (decl : Name) : MetaM (Array (Expr × MessageData)) := do
+  let mut seen : Std.HashSet String := {}
+  let mut uses := #[]
+  for use in (← collectedOf decl).conditional do
+    let shown ← use.2.toString
+    unless seen.contains shown do
+      seen := seen.insert shown
+      uses := uses.push use
+  return uses
 
 /-- The number of terms listed in a message about the terms with conditions of a definition. -/
 def maxListedUses : Nat := 5
@@ -1048,23 +1119,6 @@ def checkPattern (entry : PatternEntry) (tac? : Option (TSyntax ``Lean.Parser.Ta
       {indentExpr entry.pattern}\nhas no value to check (its head is an operation of a class at an \
       instance that cannot be unfolded, a structure projection or an axiom): its conditions are \
       trusted. Mark it `trusted`."
-
-/-- Whether `goal` follows directly from the hypotheses `hyps` (up to reducible unfolding): one of
-them proves it, or one applied to others does (e.g. `DefinedAt (f x)` follows from
-`∀ x ∈ s, DefinedAt (f x)` and `x ∈ s`). -/
-def followsFromHyps (goal : Expr) (hyps : Array Expr) : MetaM Bool :=
-  withReducible <| withoutModifyingState do
-    let byHyp (g : MVarId) : MetaM Bool := hyps.anyM fun h => do
-      if ← isDefEq (← inferType h) (← g.getType) then g.assign h; return true
-      return false
-    let g := (← mkFreshExprMVar goal).mvarId!
-    if ← byHyp g then return true
-    hyps.anyM fun h => do
-      let closed ← observing? do
-        let gs ← g.apply h
-        for g' in gs do
-          unless (← g'.isAssigned) || (← byHyp g') do throwError "not closed"
-      return closed.isSome
 
 /-- The obligation `type` (`∀ ctx, c`) as displayed by `#well_defined_obligations`, given the
 conditions `conds` of the declaration: hypotheses that are among `conds` are dropped (they are

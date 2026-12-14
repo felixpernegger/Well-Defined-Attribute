@@ -7,6 +7,7 @@ public import WellDefinedTest.Instances.Pattern
 public import WellDefinedTest.Statement.Basic
 public import WellDefinedTest.Statement.Mathlib
 public import WellDefinedTest.Statement.Compositional
+public import WellDefinedTest.Statement.Exists
 public import WellDefinedTest.Statement.Features
 public import WellDefinedTest.Statement.Regressions
 public import WellDefinedTest.Statement.Specs

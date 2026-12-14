@@ -674,6 +674,35 @@ variable (s : List Nat)
 
 end
 
+-- A condition may also use the function itself, where a `DefinedAt` guards it. The core mirror
+-- tags `∃ x, p x` this way (untagged, it is a binder like `∀`, see §2): `p` is well defined
+-- everywhere, or it is well defined and true at some `x`. Either way the truth value of the
+-- statement does not depend on a junk value.
+section
+
+set_option linter.wellDefined.trusted false in
+local declare_well_defined trusted {α : Sort _} (p : α → Prop) :
+  Exists p if (∀ x, DefinedAt (p x)) ∨ ∃ x, DefinedAt (p x) ∧ p x
+
+/-- info: (∀ (x : Nat), x ≠ 0) ∨ ∃ x, x ≠ 0 ∧ 10 / x = 5 : Prop -/
+#guard_msgs in
+#check well_defined% (∃ m : Nat, 10 / m = 5)
+
+-- A false `∃` has no witness, so its body must be well defined everywhere. This one is false
+-- only because `10 / 0 = 0`: it cannot be certified.
+/-- info: (∀ (x : Nat), x ≠ 0) ∨ ∃ x, x ≠ 0 ∧ 10 / x = 11 : Prop -/
+#guard_msgs in
+#check well_defined% (¬∃ m : Nat, 10 / m = 11)
+
+-- The conditions that replace `DefinedAt (p x)` leave out what follows directly from the guards
+-- in `p x` (or from the hypotheses around the `∃`). What is left here is `(∀ x, True) ∨ …`,
+-- which is dropped like a delegation that became trivial.
+/-- info: True : Prop -/
+#guard_msgs in
+#check well_defined% (∃ m : Nat, m ≠ 0 ∧ 10 / m = 5)
+
+end
+
 /-! ### Function parameters of a definition
 
 The same `DefinedAt (f x)` in the conditions of a *definition* constrains its parameter `f`: the

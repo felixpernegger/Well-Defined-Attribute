@@ -216,6 +216,14 @@ declare_well_defined (f : α → β) (l : List α) : l.map f if ∀ x ∈ l, Def
   then \co{both inv inv s} still needs \co{inv} everywhere.
 \item \co{DefinedAt t} is about the term \co{t}: \co{DefinedAt (f a b)} covers a binary function,
   and \co{DefinedAt (f 1)} asks for the function \co{f 1} at every argument.
+\item A condition may also use the function where a \co{DefinedAt} guards it. The core mirror
+  tags \co{∃ x, p x} with \co{(∀ x, DefinedAt (p x)) ∨ ∃ x, DefinedAt (p x) ∧ p x}: the body is
+  well defined everywhere, or well defined and true at a witness (untagged, \co{∃} is a binder
+  like \co{∀}, §2). A false \co{∃} therefore needs a body that is well defined everywhere:
+  \co{¬∃ m, 10 / m = 11} holds only because \co{10 / 0 = 0}.
+\item The conditions that replace a \co{DefinedAt t} leave out those that follow directly from
+  the guards in \co{t} or the hypotheses around it, so \co{∃ m, m ≠ 0 ∧ 10 / m = 5} needs
+  nothing.
 \end{itemize}
 
 \textbf{Function parameters.} The same \co{DefinedAt (f x)} in the conditions of a definition

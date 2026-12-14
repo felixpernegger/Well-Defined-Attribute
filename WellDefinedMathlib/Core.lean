@@ -2,6 +2,7 @@ module
 
 public import WellDefined
 public import Batteries.Data.List.Basic
+public import WellDefinedMathlib.Init.Core
 public import WellDefinedMathlib.Init.Data.Array.Basic
 public import WellDefinedMathlib.Init.Data.Array.BinSearch
 public import WellDefinedMathlib.Init.Data.Array.Set

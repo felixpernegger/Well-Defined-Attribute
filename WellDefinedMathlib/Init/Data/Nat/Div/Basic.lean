@@ -2,7 +2,7 @@ module
 
 public import Init.Data.Nat.Div.Basic
 public import WellDefined
-public import WellDefinedMathlib.Init.Prelude
+public import WellDefinedMathlib.Init.Core
 
 /-!
 # Well-definedness tags for `Init.Data.Nat.Div.Basic`
