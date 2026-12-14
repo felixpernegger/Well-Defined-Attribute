@@ -4,15 +4,13 @@ public import Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
-public import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Sign
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.SimpleGraph.Triangle.Removal`
 
-Mirror of `Mathlib.Combinatorics.SimpleGraph.Triangle.Removal` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.Combinatorics.SimpleGraph.Triangle.Removal`) are generated; everything else is edited by
-hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Combinatorics.SimpleGraph.Triangle.Removal` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

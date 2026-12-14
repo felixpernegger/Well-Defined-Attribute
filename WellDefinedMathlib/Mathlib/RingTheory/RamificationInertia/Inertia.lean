@@ -3,24 +3,18 @@ module
 public import Mathlib.RingTheory.RamificationInertia.Inertia
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
-public import WellDefinedMathlib.Mathlib.Algebra.Order.Round
-public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
-public import WellDefinedMathlib.Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
+public import WellDefinedMathlib.Mathlib.Data.Finset.Density
 public import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
-public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-public import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
-public import WellDefinedMathlib.Mathlib.RingTheory.KrullDimension.Basic
-public import WellDefinedMathlib.Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
 public import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.RamificationInertia.Inertia`
 
-Mirror of `Mathlib.RingTheory.RamificationInertia.Inertia` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.RingTheory.RamificationInertia.Inertia`) are generated; everything else is edited by hand.
-A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.RingTheory.RamificationInertia.Inertia` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

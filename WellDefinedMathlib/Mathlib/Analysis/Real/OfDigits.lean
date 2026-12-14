@@ -7,27 +7,14 @@ public import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Real.OfDigits`
 
-Mirror of `Mathlib.Analysis.Real.OfDigits` (see `scripts/mirror.py`). The imports and the `--|`
-lines (a checklist of the declarations of `Mathlib.Analysis.Real.OfDigits`) are generated;
-everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Analysis.Real.OfDigits` (see `scripts/mirror.py`). The
+imports and the `--|` lines (the signature and the docstring of the declaration tagged below them)
+are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def Real.ofDigitsTerm {b : ℕ} (digits : ℕ → Fin b) : ℕ → ℝ
---|   `ofDigits` takes a sequence of digits `(d₀, d₁, ...)` in base `b` and returns the real number
---|   `0.d₀d₁d₂... = ∑ᵢ(dᵢ/bⁱ)`. This auxiliary definition `ofDigitsTerm` sends the sequence to the
---|   function sending `i` to `dᵢ/bⁱ`.
--- `dᵢ / b ^ (i + 1)`; `b ≠ 0` since `Fin b` is inhabited.
--- total
-
---| def Real.ofDigits {b : ℕ} (digits : ℕ → Fin b) : ℝ
---|   `ofDigits d` is the real number `0.d₀d₁d₂...` in base `b`. We allow repeating representations
---|   like `0.999...` here.
--- The series always converges (`summable_ofDigitsTerm`).
--- total
 
 --| def Real.digits (x : ℝ) (b : ℕ) [NeZero b] : ℕ → Fin b
 --|   Converts a real number `x` from the interval `[0, 1)` into sequence of its digits in base `b`.

@@ -3,19 +3,20 @@ module
 public import Mathlib.NumberTheory.NumberField.DirichletDensity
 import all Mathlib.NumberTheory.NumberField.DirichletDensity
 public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import WellDefinedMathlib.Mathlib.FieldTheory.Galois.Basic
-public import WellDefinedMathlib.Mathlib.RingTheory.KrullDimension.Basic
-public import WellDefinedMathlib.Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
+public import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Circuit
+public import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
+public import WellDefinedMathlib.Mathlib.RingTheory.AlgebraicIndependent.Basic
 public import WellDefinedMathlib.Mathlib.RingTheory.Trace.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.NumberField.DirichletDensity`
 
-Mirror of `Mathlib.NumberTheory.NumberField.DirichletDensity` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.NumberTheory.NumberField.DirichletDensity`) are generated; everything else is edited by
-hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.NumberTheory.NumberField.DirichletDensity` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -35,14 +36,6 @@ declare_well_defined {K : Type*} [Field K] [NumberField K]
       absurd (Ideal.absNorm_eq_zero_iff.1 (Nat.cast_eq_zero.1 h)) p.1.ne_bot⟩
   · intro h
     exact absurd (Ideal.absNorm_eq_zero_iff.1 (Nat.cast_eq_zero.1 h)) 𝔭.1.ne_bot
-
---| def NumberField.Set.HasDirichletDensity.{u_1} {K : Type u_1} [Field K] [NumberField K]
---|    (S : Set (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)))
---|    (δ : ℝ) : Prop
---|   `S` has Dirichlet density `δ` when the ratio of the partial sum over `S` to the sum over all
---|   nonzero prime ideals, $$ \frac{\sum_{\mathfrak p \in S} \operatorname{N} \mathfrak p^{-s}}
---|   {\sum_{\mathfrak p} \operatorname{N} \mathfrak p^{-s}}, $$ tends to `δ` as $s \to 1^+$.
--- total
 
 --| def NumberField.Set.dirichletDensity.{u_1} {K : Type u_1} [Field K] [NumberField K]
 --|    (S : Set (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K))) : ℝ

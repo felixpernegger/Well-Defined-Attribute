@@ -2,18 +2,18 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.UnitaryGroup
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
-public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic`
 
-Mirror of `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic`) are generated; everything else is edited by
-hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

@@ -2,18 +2,16 @@ module
 
 public import Mathlib.Algebra.Polynomial.Roots
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Div
 public import WellDefinedMathlib.Mathlib.Data.Set.Card
-public import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
 public import WellDefinedMathlib.Mathlib.RingTheory.Localization.FractionRing
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Polynomial.Roots`
 
-Mirror of `Mathlib.Algebra.Polynomial.Roots` (see `scripts/mirror.py`). The imports and the
-`--|` lines (a checklist of the declarations of `Mathlib.Algebra.Polynomial.Roots`) are generated;
-everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Algebra.Polynomial.Roots` (see `scripts/mirror.py`).
+The imports and the `--|` lines (the signature and the docstring of the declaration tagged below
+them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -72,13 +70,5 @@ declare_well_defined {T S : Type*} [CommRing T] [CommRing S] [IsDomain S] [Algeb
 declare_well_defined {T S : Type*} [CommRing T] [CommRing S] [IsDomain S] [Algebra T S]
     (p : Polynomial T) :
   Polynomial.rootSet p S if p.map (algebraMap T S) ≠ 0
-
---| instance Polynomial.rootSetFintype.{w, u_1} {T : Type w} [CommRing T] (p : Polynomial T)
---|    (S : Type u_1) [CommRing S] [IsDomain S] [Algebra T S] : Fintype ↑(p.rootSet S)
-
---| instance Polynomial.instMulActionElemRootSetOfSMulCommClass.{u, v, u_1} {R : Type u}
---|    {S : Type v} [CommRing R] [IsDomain R] [CommRing S] [Algebra S R] (G : Type u_1)
---|    [Monoid G] [MulSemiringAction G R] [SMulCommClass G S R] (f : Polynomial S) :
---|    MulAction G ↑(f.rootSet R)
 
 /-! ## Tags of operations not declared in this module -/

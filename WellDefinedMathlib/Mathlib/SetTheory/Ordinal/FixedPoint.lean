@@ -3,14 +3,14 @@ module
 public import Mathlib.SetTheory.Ordinal.FixedPoint
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Nat.Log
-public import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Family
+public import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.Arithmetic
 
 /-!
 # Well-definedness tags for `Mathlib.SetTheory.Ordinal.FixedPoint`
 
-Mirror of `Mathlib.SetTheory.Ordinal.FixedPoint` (see `scripts/mirror.py`). The imports and the
-`--|` lines (a checklist of the declarations of `Mathlib.SetTheory.Ordinal.FixedPoint`) are
-generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.SetTheory.Ordinal.FixedPoint` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

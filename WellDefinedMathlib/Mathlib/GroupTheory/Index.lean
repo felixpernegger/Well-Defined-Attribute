@@ -2,22 +2,16 @@ module
 
 public import Mathlib.GroupTheory.Index
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-public import WellDefinedMathlib.Mathlib.Algebra.Group.Submonoid.Membership
-public import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
-public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
 public import WellDefinedMathlib.Mathlib.Data.Set.Card
 public import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
-public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-public import WellDefinedMathlib.Mathlib.GroupTheory.Subgroup.Center
 public import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
 
 /-!
 # Well-definedness tags for `Mathlib.GroupTheory.Index`
 
-Mirror of `Mathlib.GroupTheory.Index` (see `scripts/mirror.py`). The imports and the `--|` lines
-(a checklist of the declarations of `Mathlib.GroupTheory.Index`) are generated; everything else is
-edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.GroupTheory.Index` (see `scripts/mirror.py`). The
+imports and the `--|` lines (the signature and the docstring of the declaration tagged below them)
+are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -61,27 +55,5 @@ declare_well_defined {G : Type*} [Group G] (H K : Subgroup G) :
 declare_well_defined {G : Type*} [AddGroup G] (H K : AddSubgroup G) :
   AddSubgroup.relIndex H K if H.IsFiniteRelIndex K by
   · exact ⟨h_wd.relIndex_ne_zero⟩
-
---| def Subgroup.fintypeOfIndexNeZero.{u_1} {G : Type u_1} [Group G] {H : Subgroup G}
---|    (hH : H.index ≠ 0) : Fintype (G ⧸ H)
---|   Finite index implies finite quotient.
--- The proof argument `H.index ≠ 0` guards it.
--- total
-
---| def AddSubgroup.fintypeOfIndexNeZero.{u_1} {G : Type u_1} [AddGroup G] {H : AddSubgroup G}
---|    (hH : H.index ≠ 0) : Fintype (G ⧸ H)
---|   Finite index implies finite quotient.
--- The proof argument `H.index ≠ 0` guards it.
--- total
-
---| def Subgroup.fintypeQuotientOfFiniteIndex.{u_1} {G : Type u_1} [Group G] {H : Subgroup G}
---|    [H.FiniteIndex] : Fintype (G ⧸ H)
---|   A finite index subgroup has finite quotient.
--- total
-
---| def AddSubgroup.fintypeQuotientOfFiniteIndex.{u_1} {G : Type u_1} [AddGroup G]
---|    {H : AddSubgroup G} [H.FiniteIndex] : Fintype (G ⧸ H)
---|   A finite index subgroup has finite quotient
--- total
 
 /-! ## Tags of operations not declared in this module -/

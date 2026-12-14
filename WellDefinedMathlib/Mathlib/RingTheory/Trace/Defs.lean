@@ -3,16 +3,15 @@ module
 public import Mathlib.RingTheory.Trace.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
-public import WellDefinedMathlib.Mathlib.Data.Nat.Totient
 public import WellDefinedMathlib.Mathlib.GroupTheory.Exponent
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Trace
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.Trace.Defs`
 
-Mirror of `Mathlib.RingTheory.Trace.Defs` (see `scripts/mirror.py`). The imports and the `--|`
-lines (a checklist of the declarations of `Mathlib.RingTheory.Trace.Defs`) are generated; everything
-else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.RingTheory.Trace.Defs` (see `scripts/mirror.py`). The
+imports and the `--|` lines (the signature and the docstring of the declaration tagged below them)
+are generated; everything else is written by hand.
 -/
 
 @[expose] public section

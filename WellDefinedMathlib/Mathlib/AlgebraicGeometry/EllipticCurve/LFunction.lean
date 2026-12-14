@@ -2,7 +2,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 public import WellDefinedMathlib.Mathlib.NumberTheory.ArithmeticFunction.LFunction
@@ -15,10 +14,9 @@ public import WellDefinedMathlib.Mathlib.RingTheory.Trace.Defs
 /-!
 # Well-definedness tags for `Mathlib.AlgebraicGeometry.EllipticCurve.LFunction`
 
-Mirror of `Mathlib.AlgebraicGeometry.EllipticCurve.LFunction` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.AlgebraicGeometry.EllipticCurve.LFunction`) are generated; everything else is edited by
-hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.AlgebraicGeometry.EllipticCurve.LFunction` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -65,19 +63,6 @@ declare_well_defined (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationR
 declare_well_defined (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K : Type*}
     [Field K] [Algebra R K] [IsFractionRing R K] (W : WeierstrassCurve K) (n : ℕ) :
     W.localEulerFactor R n if Finite (IsLocalRing.ResidueField R)
-
---| def WeierstrassCurve.LFunction.{u_1} {K : Type u_1} [Field K] [NumberField K]
---|    (W : WeierstrassCurve K) : ArithmeticFunction ℤ
---|   The L-function of a Weierstrass curve `W` over a number field `K` as a formal Dirichlet
---|   series.
---|
---|   For each prime ideal `p` of the ring of integers of `K` with norm `‖p‖` residue field `κ_p`,
---|   we define the local polynomial `fₚ(T)` as:
---|   * `fₚ = 1 - aₚ T + ‖p‖ T ^ 2` where `aₚ = ‖p‖ + 1 - |W(κ_p)|` if `W` has good reduction at
---|   `p`,
---|   …
--- The residue fields of a number field are finite.
--- total
 
 --| def WeierstrassCurve.LSeries.{u_1} {K : Type u_1} [Field K] [NumberField K]
 --|    (W : WeierstrassCurve K) (s : ℂ) : ℂ

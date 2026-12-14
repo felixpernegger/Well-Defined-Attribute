@@ -3,17 +3,17 @@ module
 public import LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.PosDef
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
-public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Trace
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.UnitaryGroup
 
 /-!
 # Well-definedness tags for `LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.PosDef`
 
-Mirror of `LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.PosDef` (see
-`scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
-`LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.PosDef`) are generated; everything else
-is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in
+`LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.PosDef` (see `scripts/mirror.py`). The
+imports and the `--|` lines (the signature and the docstring of the declaration tagged below them)
+are generated; everything else is written by hand.
 -/
 
 @[expose] public section

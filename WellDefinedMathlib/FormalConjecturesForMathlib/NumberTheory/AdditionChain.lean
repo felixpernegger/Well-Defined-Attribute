@@ -2,31 +2,21 @@ module
 
 public import FormalConjecturesForMathlib.NumberTheory.AdditionChain
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Data.Finset.Max
-public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
+public import WellDefinedMathlib.Mathlib.Data.Finset.Image
+public import WellDefinedMathlib.Mathlib.Data.Nat.Find
 public import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
-public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.NumberTheory.AdditionChain`
 
-Mirror of `FormalConjecturesForMathlib.NumberTheory.AdditionChain` (see `scripts/mirror.py`).
-The imports and the `--|` lines (a checklist of the declarations of
-`FormalConjecturesForMathlib.NumberTheory.AdditionChain`) are generated; everything else is edited
-by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `FormalConjecturesForMathlib.NumberTheory.AdditionChain` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def IsAdditionChain (c : List ℕ) : Prop
---|   An *addition chain* is a strictly increasing sequence $1 = a_0 < a_1 < \cdots < a_r$ in which
---|   every entry after the first is the sum of two (not necessarily distinct) earlier entries.
---|
---|   `IsAdditionChain c` asserts that the list $c$ is such a chain: it starts at $1$, is strictly
---|   increasing, and every entry other than $1$ is a sum of two entries of $c$.
--- total
 
 --| def additionChainLength (n : ℕ) : ℕ
 --|   The *length* $\ell(n)$ of $n$: the minimal number of addition steps (the number of entries
@@ -43,9 +33,5 @@ declare_well_defined (n : ℕ) : additionChainLength n if n ≠ 0 by
       exact ⟨x - 1, by simp only [List.mem_range'_1]; omega, 1, by simp [List.mem_range'_1],
         by omega⟩
     · simp [List.getLast?_eq_getLast_of_ne_nil]
-
---| def additionChainSteps (n : ℕ) : Set ℕ
---|   The set of step counts realised by chains ending at `n`.
--- total
 
 /-! ## Tags of operations not declared in this module -/

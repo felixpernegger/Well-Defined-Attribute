@@ -2,18 +2,19 @@ module
 
 public import Mathlib.RingTheory.RamificationInertia.Ramification
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.Category.ModuleCat.Basic
-public import WellDefinedMathlib.Mathlib.FieldTheory.Galois.Basic
+public import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Circuit
+public import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
 public import WellDefinedMathlib.Mathlib.NumberTheory.RamificationInertia.Ramification
+public import WellDefinedMathlib.Mathlib.RingTheory.AlgebraicIndependent.Basic
 public import WellDefinedMathlib.Mathlib.Topology.OpenPartialHomeomorph.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.RingTheory.RamificationInertia.Ramification`
 
-Mirror of `Mathlib.RingTheory.RamificationInertia.Ramification` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.RingTheory.RamificationInertia.Ramification`) are generated; everything else is edited by
-hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.RingTheory.RamificationInertia.Ramification` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

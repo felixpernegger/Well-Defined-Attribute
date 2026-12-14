@@ -2,35 +2,20 @@ module
 
 public import Mathlib.Algebra.Homology.EulerCharacteristic
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.Category.ModuleCat.Basic
-public import WellDefinedMathlib.Mathlib.Algebra.Homology.HomologicalComplex
 public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Homology.EulerCharacteristic`
 
-Mirror of `Mathlib.Algebra.Homology.EulerCharacteristic` (see `scripts/mirror.py`). The imports
-and the `--|` lines (a checklist of the declarations of
-`Mathlib.Algebra.Homology.EulerCharacteristic`) are generated; everything else is edited by hand. A
-tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Algebra.Homology.EulerCharacteristic` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| abbrev ComplexShape.χ.{u_1} {ι : Type u_1} (c : ComplexShape ι) [c.EulerCharSigns] : ι → ℤˣ
---|   The sign at index `i` for Euler characteristic computations.
--- total
-
---| instance ComplexShape.eulerCharSignsUpInt : (ComplexShape.up ℤ).EulerCharSigns
-
---| instance ComplexShape.eulerCharSignsDownInt : (ComplexShape.down ℤ).EulerCharSigns
-
---| instance ComplexShape.eulerCharSignsUpNat : (ComplexShape.up ℕ).EulerCharSigns
-
---| instance ComplexShape.eulerCharSignsDownNat : (ComplexShape.down ℕ).EulerCharSigns
 
 --| def GradedObject.finrankSupport.{u_1, u_2, u_3} {R : Type u_1} [Ring R] {ι : Type u_2}
 --|    (X : CategoryTheory.GradedObject ι (ModuleCat R)) : Set ι

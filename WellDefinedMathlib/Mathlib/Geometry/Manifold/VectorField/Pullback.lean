@@ -8,10 +8,9 @@ public import WellDefinedMathlib.Mathlib.Geometry.Manifold.VectorBundle.Tangent
 /-!
 # Well-definedness tags for `Mathlib.Geometry.Manifold.VectorField.Pullback`
 
-Mirror of `Mathlib.Geometry.Manifold.VectorField.Pullback` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.Geometry.Manifold.VectorField.Pullback`) are generated; everything else is edited by hand.
-A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Geometry.Manifold.VectorField.Pullback` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

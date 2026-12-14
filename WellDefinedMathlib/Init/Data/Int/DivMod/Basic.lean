@@ -8,9 +8,9 @@ public import WellDefinedMathlib.Init.Data.Nat.Div.Basic
 /-!
 # Well-definedness tags for `Init.Data.Int.DivMod.Basic`
 
-Mirror of `Init.Data.Int.DivMod.Basic` (see `scripts/mirror.py`). The imports and the `--|`
-lines (a checklist of the declarations of `Init.Data.Int.DivMod.Basic`) are generated; everything
-else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Init.Data.Int.DivMod.Basic` (see `scripts/mirror.py`). The
+imports and the `--|` lines (the signature and the docstring of the declaration tagged below them)
+are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -42,10 +42,6 @@ declare_well_defined trusted (a b : Int) : Int.ediv a b if [b ∣ a, b ≠ 0]
 --|   …
 -- Questionable: `a % 0 = a` is documented, but there is no remainder modulo `0`.
 declare_well_defined (a b : Int) : Int.emod a b if b ≠ 0
-
---| instance Int.instDiv : Div Int
-
---| instance Int.instMod : Mod Int
 
 --| def Int.divExact (x y : Int) (h : y ∣ x) : Int
 --|   Division of two divisible integers. Division by `0` returns `0`.

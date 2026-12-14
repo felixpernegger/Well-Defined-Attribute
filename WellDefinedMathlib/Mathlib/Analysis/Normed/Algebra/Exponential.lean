@@ -3,26 +3,18 @@ module
 public import Mathlib.Analysis.Normed.Algebra.Exponential
 import all Mathlib.Analysis.Normed.Algebra.Exponential
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.MonoidAlgebra.Defs
-public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
 public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
 public import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
-public import WellDefinedMathlib.Mathlib.Basic.Complex.Basic
-public import WellDefinedMathlib.Mathlib.Data.Finset.Sort
-public import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
-public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
 public import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
-public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Normed.Algebra.Exponential`
 
-Mirror of `Mathlib.Analysis.Normed.Algebra.Exponential` (see `scripts/mirror.py`). The imports
-and the `--|` lines (a checklist of the declarations of
-`Mathlib.Analysis.Normed.Algebra.Exponential`) are generated; everything else is edited by hand. A
-tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Analysis.Normed.Algebra.Exponential` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -55,17 +47,5 @@ declare_well_defined (𝕂 𝔸 : Type*) [Field 𝕂] [Ring 𝔸] [Algebra 𝕂 
 declare_well_defined {𝔸 : Type*} [Ring 𝔸] [TopologicalSpace 𝔸] [IsTopologicalRing 𝔸] (x : 𝔸) :
     NormedSpace.exp x if Nonempty (Algebra ℚ 𝔸) by
   infer_instance
-
---| def NormedSpace.invertibleExpOfMemBall.{u_1, u_2} {𝕂 : Type u_1} {𝔸 : Type u_2}
---|    [NontriviallyNormedField 𝕂] [NormedRing 𝔸] [NormedAlgebra 𝕂 𝔸] [CompleteSpace 𝔸]
---|    [CharZero 𝕂] {x : 𝔸} (hx : x ∈ Metric.eball 0 (NormedSpace.expSeries 𝕂 𝔸).radius) :
---|    Invertible (NormedSpace.exp x)
---|   `NormedSpace.exp x` has explicit two-sided inverse `NormedSpace.exp (-x)`.
--- total
-
---| def NormedSpace.invertibleExp.{u_1} {𝔸 : Type u_1} [NormedRing 𝔸] [NormedAlgebra ℚ 𝔸]
---|    [CompleteSpace 𝔸] (x : 𝔸) : Invertible (NormedSpace.exp x)
---|   `NormedSpace.exp x` has explicit two-sided inverse `NormedSpace.exp (-x)`.
--- total
 
 /-! ## Tags of operations not declared in this module -/

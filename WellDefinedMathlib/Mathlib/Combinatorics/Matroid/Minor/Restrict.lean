@@ -3,16 +3,13 @@ module
 public import Mathlib.Combinatorics.Matroid.Minor.Restrict
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Data.Set.Card
-public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
-public import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
 
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.Matroid.Minor.Restrict`
 
-Mirror of `Mathlib.Combinatorics.Matroid.Minor.Restrict` (see `scripts/mirror.py`). The imports
-and the `--|` lines (a checklist of the declarations of
-`Mathlib.Combinatorics.Matroid.Minor.Restrict`) are generated; everything else is edited by hand. A
-tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Combinatorics.Matroid.Minor.Restrict` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -34,19 +31,5 @@ declare_well_defined {α : Type*} (M : Matroid α) (R : Set α) :
 -- Questionable: the docstring documents the value for `R ⊄ M.E` instead of calling it junk; tagged
 -- because the honest restriction only makes sense for `R ⊆ M.E` (`M ↾ R ≤r M` needs it).
 declare_well_defined {α : Type*} (M : Matroid α) (R : Set α) : M.restrict R if R ⊆ M.E
-
---| def Matroid.IsRestriction.{u_1} {α : Type u_1} (N M : Matroid α) : Prop
---|   `Restriction N M` means that `N = M ↾ R` for some subset `R` of `M.E`
--- total
-
---| def Matroid.IsStrictRestriction.{u_1} {α : Type u_1} (N M : Matroid α) : Prop
---|   `IsStrictRestriction N M` means that `N = M ↾ R` for some strict subset `R` of `M.E`
--- total
-
---| instance Matroid.instCoeOutMatroidᵣ.{u_2} {α : Type u_2} :
---|    CoeOut (Matroid.Matroidᵣ α) (Matroid α)
-
---| instance Matroid.instPartialOrderMatroidᵣ.{u_2} {α : Type u_2} :
---|    PartialOrder (Matroid.Matroidᵣ α)
 
 /-! ## Tags of operations not declared in this module -/

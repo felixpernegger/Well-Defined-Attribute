@@ -8,10 +8,9 @@ public import WellDefinedMathlib.Mathlib.Probability.Kernel.Composition.CompProd
 /-!
 # Well-definedness tags for `Mathlib.Probability.Kernel.Composition.MeasureCompProd`
 
-Mirror of `Mathlib.Probability.Kernel.Composition.MeasureCompProd` (see `scripts/mirror.py`).
-The imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.Probability.Kernel.Composition.MeasureCompProd`) are generated; everything else is edited
-by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Probability.Kernel.Composition.MeasureCompProd` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

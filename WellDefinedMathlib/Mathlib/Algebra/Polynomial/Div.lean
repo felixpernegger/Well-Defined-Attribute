@@ -3,27 +3,20 @@ module
 public import Mathlib.Algebra.Polynomial.Div
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
-public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Eval.Defs
-public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
 public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 public import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.Polynomial.Div`
 
-Mirror of `Mathlib.Algebra.Polynomial.Div` (see `scripts/mirror.py`). The imports and the `--|`
-lines (a checklist of the declarations of `Mathlib.Algebra.Polynomial.Div`) are generated;
-everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Algebra.Polynomial.Div` (see `scripts/mirror.py`). The
+imports and the `--|` lines (the signature and the docstring of the declaration tagged below them)
+are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def Polynomial.divModByMonicAux.{u} {R : Type u} [Ring R] (_p : Polynomial R)
---|    {q : Polynomial R} : q.Monic → Polynomial R × Polynomial R
---|   See `divByMonic`.
--- skip: implementation detail of `divByMonic` and `modByMonic`
 
 --| def Polynomial.divByMonic.{u} {R : Type u} [Ring R] (p q : Polynomial R) : Polynomial R
 --|   `divByMonic`, denoted as `p /ₘ q`, gives the quotient of `p` by a monic polynomial `q`.

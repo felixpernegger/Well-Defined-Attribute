@@ -2,14 +2,16 @@ module
 
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
+public import WellDefinedMathlib.Mathlib.Data.Set.Card
+public import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
 
 /-!
 # Well-definedness tags for `Mathlib.LinearAlgebra.Dimension.Finrank`
 
-Mirror of `Mathlib.LinearAlgebra.Dimension.Finrank` (see `scripts/mirror.py`). The imports and
-the `--|` lines (a checklist of the declarations of `Mathlib.LinearAlgebra.Dimension.Finrank`) are
-generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.LinearAlgebra.Dimension.Finrank` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

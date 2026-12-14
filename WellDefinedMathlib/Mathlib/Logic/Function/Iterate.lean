@@ -7,9 +7,9 @@ public import WellDefinedMathlib.Mathlib.Logic.Function.Basic
 /-!
 # Well-definedness tags for `Mathlib.Logic.Function.Iterate`
 
-Mirror of `Mathlib.Logic.Function.Iterate` (see `scripts/mirror.py`). The imports and the `--|`
-lines (a checklist of the declarations of `Mathlib.Logic.Function.Iterate`) are generated;
-everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Logic.Function.Iterate` (see `scripts/mirror.py`). The
+imports and the `--|` lines (the signature and the docstring of the declaration tagged below them)
+are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -35,11 +35,5 @@ declare_well_defined trusted {α : Type*} (f : α → α) (k : ℕ) (x : α) :
 -- which unfolds to `DefinedAt (f a)` for arbitrary `a`
 declare_well_defined trusted {α : Type*} (f : α → α) (k : ℕ) (x : α) :
   f^[k] x if ∀ i < k, DefinedAt (f (rawIterate f i x))
-
---| def Function.Iterate.rec.{u, u_1} {α : Type u} (motive : α → Sort u_1) {a : α}
---|    (arg : motive a) {f : α → α} (app : (a : α) → motive a → motive (f a)) (n : ℕ) :
---|    motive (f^[n] a)
---|   A recursor for the iterate of a function.
--- total
 
 /-! ## Tags of operations not declared in this module -/

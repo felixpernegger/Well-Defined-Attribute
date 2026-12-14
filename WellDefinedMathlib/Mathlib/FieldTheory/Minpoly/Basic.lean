@@ -2,25 +2,19 @@ module
 
 public import Mathlib.FieldTheory.Minpoly.Basic
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
-public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Div
-public import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
+public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 public import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
 public import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
-public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
-public import WellDefinedMathlib.Mathlib.Order.Filter.AtTopBot.Defs
-public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
-public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
 public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
+public import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
 
 /-!
 # Well-definedness tags for `Mathlib.FieldTheory.Minpoly.Basic`
 
-Mirror of `Mathlib.FieldTheory.Minpoly.Basic` (see `scripts/mirror.py`). The imports and the
-`--|` lines (a checklist of the declarations of `Mathlib.FieldTheory.Minpoly.Basic`) are generated;
-everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.FieldTheory.Minpoly.Basic` (see `scripts/mirror.py`).
+The imports and the `--|` lines (the signature and the docstring of the declaration tagged below
+them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

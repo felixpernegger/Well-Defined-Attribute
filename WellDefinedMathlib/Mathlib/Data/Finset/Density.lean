@@ -4,19 +4,17 @@ public import Mathlib.Data.Finset.Density
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
-public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+public import WellDefinedMathlib.Mathlib.Data.Finset.Image
 public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
-public import WellDefinedMathlib.Mathlib.Data.Nat.Factorial.Basic
-public import WellDefinedMathlib.Mathlib.Data.PNat.Notation
+public import WellDefinedMathlib.Mathlib.Data.Nat.Find
 public import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Finset.Density`
 
-Mirror of `Mathlib.Data.Finset.Density` (see `scripts/mirror.py`). The imports and the `--|`
-lines (a checklist of the declarations of `Mathlib.Data.Finset.Density`) are generated; everything
-else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Data.Finset.Density` (see `scripts/mirror.py`). The
+imports and the `--|` lines (the signature and the docstring of the declaration tagged below them)
+are generated; everything else is written by hand.
 -/
 
 @[expose] public section

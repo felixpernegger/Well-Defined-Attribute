@@ -2,17 +2,10 @@ module
 
 public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Equiv
-public import WellDefinedMathlib.Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.Defs
-public import WellDefinedMathlib.Mathlib.Basic.Real.ENatENNReal
 public import WellDefinedMathlib.Mathlib.Data.EReal.Operations
-public import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
 public import WellDefinedMathlib.Mathlib.Data.Set.Card
 public import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
-public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-public import WellDefinedMathlib.Mathlib.LinearAlgebra.Span.Defs
 public import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
 public import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
 public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.Bounded
@@ -22,10 +15,9 @@ public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Asymptotics.AsymptoticEquivalent`
 
-Mirror of `Mathlib.Analysis.Asymptotics.AsymptoticEquivalent` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.Analysis.Asymptotics.AsymptoticEquivalent`) are generated; everything else is edited by
-hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Analysis.Asymptotics.AsymptoticEquivalent` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -42,44 +34,5 @@ open WellDefined
 -- to `DefinedAt` of `u` and `v` everywhere
 declare_well_defined trusted {α β : Type*} [NormedAddCommGroup β] (l : Filter α) (u v : α → β) :
   Asymptotics.IsEquivalent l u v if [∀ᶠ x in l, DefinedAt (u x), ∀ᶠ x in l, DefinedAt (v x)]
-
---| instance Asymptotics.transIsEquivalentIsEquivalent.{u_1, u_2} {α : Type u_1} {β : Type u_2}
---|    [NormedAddCommGroup β] {l : Filter α} :
---|    Trans (Asymptotics.IsEquivalent l) (Asymptotics.IsEquivalent l)
---|      (Asymptotics.IsEquivalent l)
-
---| instance Asymptotics.transEventuallyEqIsEquivalent.{u_1, u_2} {α : Type u_1} {β : Type u_2}
---|    [NormedAddCommGroup β] {l : Filter α} :
---|    Trans l.EventuallyEq (Asymptotics.IsEquivalent l) (Asymptotics.IsEquivalent l)
-
---| instance Asymptotics.transIsEquivalentEventuallyEq.{u_1, u_2} {α : Type u_1} {β : Type u_2}
---|    [NormedAddCommGroup β] {l : Filter α} :
---|    Trans (Asymptotics.IsEquivalent l) l.EventuallyEq (Asymptotics.IsEquivalent l)
-
---| instance Asymptotics.transIsEquivalentIsBigO.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2}
---|    {β₂ : Type u_3} [NormedAddCommGroup β] [Norm β₂] {l : Filter α} :
---|    Trans (Asymptotics.IsEquivalent l) (Asymptotics.IsBigO l) (Asymptotics.IsBigO l)
-
---| instance Asymptotics.transIsBigOIsEquivalent.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2}
---|    {β₂ : Type u_3} [NormedAddCommGroup β] [Norm β₂] {l : Filter α} :
---|    Trans (Asymptotics.IsBigO l) (Asymptotics.IsEquivalent l) (Asymptotics.IsBigO l)
-
---| instance Asymptotics.transIsEquivalentIsLittleO.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2}
---|    {β₂ : Type u_3} [NormedAddCommGroup β] [Norm β₂] {l : Filter α} :
---|    Trans (Asymptotics.IsEquivalent l) (Asymptotics.IsLittleO l)
---|      (Asymptotics.IsLittleO l)
-
---| instance Asymptotics.transIsLittleOIsEquivalent.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2}
---|    {β₂ : Type u_3} [NormedAddCommGroup β] [Norm β₂] {l : Filter α} :
---|    Trans (Asymptotics.IsLittleO l) (Asymptotics.IsEquivalent l)
---|      (Asymptotics.IsLittleO l)
-
---| instance Asymptotics.transIsEquivalentIsTheta.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2}
---|    {β₂ : Type u_3} [NormedAddCommGroup β] [Norm β₂] {l : Filter α} :
---|    Trans (Asymptotics.IsEquivalent l) (Asymptotics.IsTheta l) (Asymptotics.IsTheta l)
-
---| instance Asymptotics.transIsThetaIsEquivalent.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2}
---|    {β₂ : Type u_3} [NormedAddCommGroup β] [Norm β₂] {l : Filter α} :
---|    Trans (Asymptotics.IsTheta l) (Asymptotics.IsEquivalent l) (Asymptotics.IsTheta l)
 
 /-! ## Tags of operations not declared in this module -/

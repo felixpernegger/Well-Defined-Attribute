@@ -8,10 +8,9 @@ public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Prod
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue`
 
-Mirror of `Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue`) are generated; everything else is edited by
-hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -38,18 +37,5 @@ declare_well_defined {α : Type*} [MeasurableSpace α] (μ ν : MeasureTheory.Me
 -- (`rnDeriv_of_not_haveLebesgueDecomposition`), documented as a fallback.
 declare_well_defined {α : Type*} [MeasurableSpace α] (μ ν : MeasureTheory.Measure α) :
   MeasureTheory.Measure.rnDeriv μ ν if MeasureTheory.Measure.HaveLebesgueDecomposition μ ν
-
---| def MeasureTheory.Measure.LebesgueDecomposition.measurableLE.{u_1} {α : Type u_1}
---|    {m : MeasurableSpace α} (μ ν : MeasureTheory.Measure α) : Set (α → ENNReal)
---|   Given two measures `μ` and `ν`, `measurableLE μ ν` is the set of measurable functions `f`,
---|   such that, for all measurable sets `A`, `∫⁻ x in A, f x ∂μ ≤ ν A`.
---|
---|   This is useful for the Lebesgue decomposition theorem.
--- total
-
---| def MeasureTheory.Measure.LebesgueDecomposition.measurableLEEval.{u_1} {α : Type u_1}
---|    {m : MeasurableSpace α} (μ ν : MeasureTheory.Measure α) : Set ENNReal
---|   `measurableLEEval μ ν` is the set of `∫⁻ x, f x ∂μ` for all `f ∈ measurableLE μ ν`.
--- total
 
 /-! ## Tags of operations not declared in this module -/

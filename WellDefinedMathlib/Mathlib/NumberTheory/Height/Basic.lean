@@ -9,31 +9,14 @@ public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.Height.Basic`
 
-Mirror of `Mathlib.NumberTheory.Height.Basic` (see `scripts/mirror.py`). The imports and the
-`--|` lines (a checklist of the declarations of `Mathlib.NumberTheory.Height.Basic`) are generated;
-everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.NumberTheory.Height.Basic` (see `scripts/mirror.py`).
+The imports and the `--|` lines (the signature and the docstring of the declaration tagged below
+them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def Height.totalWeight.{u_1} (K : Type u_1) [Field K] [Height.AdmissibleAbsValues K] : ℕ
---|   The `totalWeight` of a field with `AdmissibleAbsValues` is the sum of the multiplicities of
---|   the archimedean places.
--- total
-
---| def Height.mulHeight₁.{u_1} {K : Type u_1} [Field K] [Height.AdmissibleAbsValues K]
---|    (x : K) : ℝ
---|   The multiplicative height of an element of `K`.
--- `mulHeight₁ 0 = 1` is the honest height of `0`.
--- total
-
---| def Height.logHeight₁.{u_1} {K : Type u_1} [Field K] [Height.AdmissibleAbsValues K]
---|    (x : K) : ℝ
---|   The logarithmic height of an element of `K`.
--- `log` of a positive height.
--- total
 
 --| def Height.mulHeight.{u_1, u_2} {K : Type u_1} [Field K] [Height.AdmissibleAbsValues K]
 --|    {ι : Type u_2} (x : ι → K) : ℝ

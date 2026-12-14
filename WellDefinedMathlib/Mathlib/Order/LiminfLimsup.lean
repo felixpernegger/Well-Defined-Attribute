@@ -3,16 +3,16 @@ module
 public import Mathlib.Order.LiminfLimsup
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
-public import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
+public import WellDefinedMathlib.Mathlib.Data.Nat.Find
 public import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
-public import WellDefinedMathlib.Mathlib.Order.Filter.Cofinite
+public import WellDefinedMathlib.Mathlib.Order.Filter.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.Order.LiminfLimsup`
 
-Mirror of `Mathlib.Order.LiminfLimsup` (see `scripts/mirror.py`). The imports and the `--|`
-lines (a checklist of the declarations of `Mathlib.Order.LiminfLimsup`) are generated; everything
-else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Order.LiminfLimsup` (see `scripts/mirror.py`). The
+imports and the `--|` lines (the signature and the docstring of the declaration tagged below them)
+are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -85,53 +85,5 @@ declare_well_defined {α β : Type*} [ConditionallyCompleteLattice α] (u : β �
   -- The delegation holds where `u` is defined everywhere.
   · exact Filter.univ_mem
   · exact Filter.eventually_inf_principal.1 h_wd_1
-
---| def Filter.liminfReparam.{u_1, u_4, u_5} {α : Type u_1} {ι : Type u_4} {ι' : Type u_5}
---|    [ConditionallyCompleteLinearOrder α] (f : ι → α) (s : ι' → Set ι) (p : ι' → Prop)
---|    [Countable (Subtype p)] [Nonempty (Subtype p)] (j : Subtype p) : Subtype p
---|   Given an indexed family of sets `s j` over `j : Subtype p` and a function `f`, then
---|   `liminfReparam j` is equal to `j` if `f` is bounded below on `s j`, and otherwise to some
---|   index `k` such that `f` is bounded below on `s k` (if there exists one). To ensure good
---|   measurability behavior, this index `k` is chosen as the minimal suitable index. This function
---|   is used to write down a liminf in a measurable way, in `Filter.HasBasis.liminf_eq_ciSup_ciInf`
---|   and `Filter.HasBasis.liminf_eq_ite`.
--- skip: auxiliary reindexing for `liminf_eq_iSup_iInf`-style lemmas
-
---| def Filter.limsupReparam.{u_1, u_4, u_5} {α : Type u_1} {ι : Type u_4} {ι' : Type u_5}
---|    [ConditionallyCompleteLinearOrder α] (f : ι → α) (s : ι' → Set ι) (p : ι' → Prop)
---|    [Countable (Subtype p)] [Nonempty (Subtype p)] (j : Subtype p) : Subtype p
---|   Given an indexed family of sets `s j` and a function `f`, then `limsupReparam j` is equal to
---|   `j` if `f` is bounded above on `s j`, and otherwise to some index `k` such that `f` is bounded
---|   above on `s k` (if there exists one). To ensure good measurability behavior, this index `k` is
---|   chosen as the minimal suitable index. This function is used to write down a limsup in a
---|   measurable way, in `Filter.HasBasis.limsup_eq_ciInf_ciSup` and
---|   `Filter.HasBasis.limsup_eq_ite`.
--- skip: auxiliary reindexing for `limsup_eq_iInf_iSup`-style lemmas
-
---| def Filter.liminf_reparam.{u_1, u_4, u_5} {α : Type u_1} {ι : Type u_4} {ι' : Type u_5}
---|    [ConditionallyCompleteLinearOrder α] (f : ι → α) (s : ι' → Set ι) (p : ι' → Prop)
---|    [Countable (Subtype p)] [Nonempty (Subtype p)] (j : Subtype p) : Subtype p
---|   **Alias** of `Filter.liminfReparam`.
---|
---|   ---
---|
---|   Given an indexed family of sets `s j` over `j : Subtype p` and a function `f`, then
---|   `liminfReparam j` is equal to `j` if `f` is bounded below on `s j`, and otherwise to some
---|   index `k` such that `f` is bounded below on `s k` (if there exists one). To ensure good
---|   …
--- skip: deprecated alias of `liminfReparam`
-
---| def Filter.limsup_reparam.{u_1, u_4, u_5} {α : Type u_1} {ι : Type u_4} {ι' : Type u_5}
---|    [ConditionallyCompleteLinearOrder α] (f : ι → α) (s : ι' → Set ι) (p : ι' → Prop)
---|    [Countable (Subtype p)] [Nonempty (Subtype p)] (j : Subtype p) : Subtype p
---|   **Alias** of `Filter.limsupReparam`.
---|
---|   ---
---|
---|   Given an indexed family of sets `s j` and a function `f`, then `limsupReparam j` is equal to
---|   `j` if `f` is bounded above on `s j`, and otherwise to some index `k` such that `f` is bounded
---|   above on `s k` (if there exists one). To ensure good measurability behavior, this index `k` is
---|   …
--- skip: deprecated alias of `limsupReparam`
 
 /-! ## Tags of operations not declared in this module -/

@@ -8,30 +8,14 @@ public import WellDefinedMathlib.Mathlib.Topology.VectorBundle.Basic
 /-!
 # Well-definedness tags for `Mathlib.Geometry.Manifold.VectorBundle.Tangent`
 
-Mirror of `Mathlib.Geometry.Manifold.VectorBundle.Tangent` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.Geometry.Manifold.VectorBundle.Tangent`) are generated; everything else is edited by hand.
-A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Geometry.Manifold.VectorBundle.Tangent` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def tangentBundleCore.{u_1, u_2, u_4, u_6} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
---|    {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_4}
---|    [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H) (M : Type u_6)
---|    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M] :
---|    VectorBundleCore 𝕜 M E ↑(atlas H M)
---|   Let `M` be a `C^1` manifold with model `I` on `(E, H)`. Then `tangentBundleCore I M` is the
---|   vector bundle core for the tangent bundle over `M`. It is indexed by the atlas of `M`, with
---|   fiber `E` and its change of coordinates from the chart `i` to the chart `j` at point `x : M`
---|   is the derivative of the composite
---|   ```
---|     I.symm   i.symm    j     I
---|   E -----> H -----> M --> H --> E
---|   …
--- total
 
 --| abbrev tangentCoordChange.{u_1, u_2, u_4, u_6} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
 --|    {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_4}
@@ -48,26 +32,6 @@ declare_well_defined {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [
     [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H)
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M] (x y z : M) :
     tangentCoordChange I x y z if [z ∈ (extChartAt I x).source, z ∈ (extChartAt I y).source]
-
---| instance instTopologicalSpaceTangentBundle.{u_1, u_2, u_4, u_6} {𝕜 : Type u_1}
---|    [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
---|    {H : Type u_4} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_6}
---|    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M] :
---|    TopologicalSpace (TangentBundle I M)
-
---| instance TangentSpace.fiberBundle.{u_1, u_2, u_4, u_6} {𝕜 : Type u_1}
---|    [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
---|    {H : Type u_4} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_6}
---|    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M] :
---|    FiberBundle E (TangentSpace I)
-
---| def tangentBundleModelSpaceHomeomorph.{u_1, u_2, u_4} {𝕜 : Type u_1}
---|    [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
---|    {H : Type u_4} [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H) :
---|    TangentBundle I H ≃ₜ ModelProd H E
---|   The canonical identification between the tangent bundle to the model space and the product, as
---|   a homeomorphism. For the diffeomorphism version, see `tangentBundleModelSpaceDiffeomorph`.
--- total
 
 --| def inTangentCoordinates.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_9} {𝕜 : Type u_1}
 --|    [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E]

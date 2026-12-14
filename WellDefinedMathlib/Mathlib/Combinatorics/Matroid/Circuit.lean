@@ -7,18 +7,14 @@ public import WellDefinedMathlib.Mathlib.Combinatorics.Matroid.Closure
 /-!
 # Well-definedness tags for `Mathlib.Combinatorics.Matroid.Circuit`
 
-Mirror of `Mathlib.Combinatorics.Matroid.Circuit` (see `scripts/mirror.py`). The imports and the
-`--|` lines (a checklist of the declarations of `Mathlib.Combinatorics.Matroid.Circuit`) are
-generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Combinatorics.Matroid.Circuit` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def Matroid.IsCircuit.{u_1} {α : Type u_1} (M : Matroid α) (x : Set α) : Prop
---|   `M.IsCircuit C` means that `C` is a minimal dependent set in `M`.
--- total
 
 --| def Matroid.fundCircuit.{u_1} {α : Type u_1} (M : Matroid α) (e : α) (I : Set α) : Set α
 --|   For an independent set `I` and some `e ∈ M.closure I \ I`, `M.fundCircuit e I` is the unique
@@ -31,10 +27,6 @@ declare_well_defined {α : Type*} (M : Matroid α) (e : α) (I : Set α) :
   · exact h_wd_1.subset_ground
   · exact Set.singleton_subset_iff.2 (M.closure_subset_ground I h_wd_2)
   · exact h.trans h_wd_1.subset_ground
-
---| abbrev Matroid.IsCocircuit.{u_1} {α : Type u_1} (M : Matroid α) (K : Set α) : Prop
---|   A cocircuit is a circuit of the dual matroid, or equivalently the complement of a hyperplane.
--- total
 
 --| def Matroid.fundCocircuit.{u_1} {α : Type u_1} (M : Matroid α) (e : α) (B : Set α) : Set α
 --|   The fundamental cocircuit for `B` and `e`: that is, the unique cocircuit `K` of `M` for which

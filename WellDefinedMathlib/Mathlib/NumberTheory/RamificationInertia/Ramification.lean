@@ -3,24 +3,19 @@ module
 public import Mathlib.NumberTheory.RamificationInertia.Ramification
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
-public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
-public import WellDefinedMathlib.Mathlib.Algebra.Order.Round
-public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Roots
-public import WellDefinedMathlib.Mathlib.Data.Nat.Choose.Central
+public import WellDefinedMathlib.Mathlib.Data.Finset.Density
 public import WellDefinedMathlib.Mathlib.Data.Nat.Digits.Defs
-public import WellDefinedMathlib.Mathlib.Data.Nat.Totient
-public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-public import WellDefinedMathlib.Mathlib.RingTheory.KrullDimension.Basic
-public import WellDefinedMathlib.Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
+public import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.RamificationInertia.Ramification`
 
-Mirror of `Mathlib.NumberTheory.RamificationInertia.Ramification` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.NumberTheory.RamificationInertia.Ramification`) are generated; everything else is edited by
-hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.NumberTheory.RamificationInertia.Ramification` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

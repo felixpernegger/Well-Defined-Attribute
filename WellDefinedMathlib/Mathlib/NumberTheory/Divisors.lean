@@ -4,19 +4,16 @@ public import Mathlib.NumberTheory.Divisors
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-public import WellDefinedMathlib.Mathlib.Algebra.Order.Group.Unbundled.Abs
-public import WellDefinedMathlib.Mathlib.Algebra.Ring.CharZero
 public import WellDefinedMathlib.Mathlib.Data.Nat.Log
 public import WellDefinedMathlib.Mathlib.Data.Nat.PrimeFin
-public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
 public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.Divisors`
 
-Mirror of `Mathlib.NumberTheory.Divisors` (see `scripts/mirror.py`). The imports and the `--|`
-lines (a checklist of the declarations of `Mathlib.NumberTheory.Divisors`) are generated; everything
-else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.NumberTheory.Divisors` (see `scripts/mirror.py`). The
+imports and the `--|` lines (the signature and the docstring of the declaration tagged below them)
+are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -51,11 +48,6 @@ declare_well_defined trusted (n : ℕ) : n.divisorsAntidiagonal if n ≠ 0
 --|   ordered by increasing `a`. By convention, we set `Nat.divisorsAntidiagonalList 0 = []`.
 -- trusted: delegation, the body maps `n / x` over a filtered list; the guard `x ∣ n` is not used
 declare_well_defined trusted (n : ℕ) : n.divisorsAntidiagonalList if n ≠ 0
-
---| def Nat.Perfect (n : ℕ) : Prop
---|   `n : ℕ` is perfect if and only the sum of the proper divisors of `n` is `n` and `n` is
---|   positive.
--- total
 
 --| def Int.divisors (z : ℤ) : Finset ℤ
 --|   `divisors z` is the `Finset` of divisors of `z`. By convention, we set `divisors 0 = ∅`.

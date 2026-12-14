@@ -2,16 +2,17 @@ module
 
 public import Mathlib.Data.Nat.Factorization.Defs
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Data.Finsupp.Basic
+public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
 public import WellDefinedMathlib.Mathlib.Data.Nat.PadicValNat
 public import WellDefinedMathlib.Mathlib.Data.Nat.PrimeFin
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Factorization.Defs`
 
-Mirror of `Mathlib.Data.Nat.Factorization.Defs` (see `scripts/mirror.py`). The imports and the
-`--|` lines (a checklist of the declarations of `Mathlib.Data.Nat.Factorization.Defs`) are
-generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Data.Nat.Factorization.Defs` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -23,10 +24,6 @@ open WellDefined
 --|   to its multiplicity in `n`.
 -- `Nat.factorization 0 = 0` is not documented.
 declare_well_defined (n : ℕ) : n.factorization if n ≠ 0
-
---| def Nat.factorizationEquiv : ℕ+ ≃ { f // ∀ p ∈ f.support, Nat.Prime p }
---|   The equiv between `ℕ+` and `ℕ →₀ ℕ` with support in the primes.
--- total
 
 --| def Nat.factorizationLCMLeft (a b : ℕ) : ℕ
 --|   If `a = ∏ pᵢ ^ nᵢ` and `b = ∏ pᵢ ^ mᵢ`, then `factorizationLCMLeft = ∏ pᵢ ^ kᵢ`, where `kᵢ =

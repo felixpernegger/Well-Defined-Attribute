@@ -2,16 +2,15 @@ module
 
 public import Mathlib.Data.Nat.PrimeFin
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
-public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
+public import WellDefinedMathlib.Mathlib.Data.Finset.Image
 public import WellDefinedMathlib.Mathlib.Data.Nat.Factors
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.PrimeFin`
 
-Mirror of `Mathlib.Data.Nat.PrimeFin` (see `scripts/mirror.py`). The imports and the `--|` lines
-(a checklist of the declarations of `Mathlib.Data.Nat.PrimeFin`) are generated; everything else is
-edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Data.Nat.PrimeFin` (see `scripts/mirror.py`). The
+imports and the `--|` lines (the signature and the docstring of the declaration tagged below them)
+are generated; everything else is written by hand.
 -/
 
 @[expose] public section

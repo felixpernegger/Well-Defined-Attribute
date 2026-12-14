@@ -8,20 +8,15 @@ public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Diam
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity`
 
-Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity` (see
-`scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
-`FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity`) are generated; everything else
-is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in
+`FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity` (see `scripts/mirror.py`). The
+imports and the `--|` lines (the signature and the docstring of the declaration tagged below them)
+are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def SimpleGraph.maxEccentricityVertices.{u_1} {α : Type u_1} (G : SimpleGraph α) : Set α
---|   The set of vertices of maximum eccentricity.
--- Compares `eccent` and `ediam` in `ℕ∞`, honest also for disconnected graphs.
--- total
 
 --| def SimpleGraph.averageEccentricity.{u_1} {α : Type u_1} [Fintype α] (G : SimpleGraph α) :
 --|    ℝ

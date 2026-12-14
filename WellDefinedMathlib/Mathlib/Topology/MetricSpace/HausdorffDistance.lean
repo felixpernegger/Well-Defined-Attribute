@@ -2,36 +2,26 @@ module
 
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Expect
+public import WellDefinedMathlib.Mathlib.Data.EReal.Inv
 public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+public import WellDefinedMathlib.Mathlib.Data.Set.Card
 public import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
-public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-public import WellDefinedMathlib.Mathlib.Topology.Instances.EReal.Lemmas
+public import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
+public import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
+public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Well-definedness tags for `Mathlib.Topology.MetricSpace.HausdorffDistance`
 
-Mirror of `Mathlib.Topology.MetricSpace.HausdorffDistance` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.Topology.MetricSpace.HausdorffDistance`) are generated; everything else is edited by hand.
-A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Topology.MetricSpace.HausdorffDistance` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def Metric.infEDist.{u} {α : Type u} [PseudoEMetricSpace α] (x : α) (s : Set α) : ENNReal
---|   The minimal edistance of a point to a set
--- An infimum in `ℝ≥0∞`; `⊤` for the empty set is honest.
--- total
-
---| def Metric.hausdorffEDist.{u_2} {α : Type u_2} [PseudoEMetricSpace α] (s t : Set α) :
---|    ENNReal
---|   The Hausdorff edistance between two sets is the smallest `r` such that each set is contained
---|   in the `r`-neighborhood of the other one
--- A supremum in `ℝ≥0∞`; `⊤` is an honest value.
--- total
 
 --| def Metric.infDist.{u} {α : Type u} [PseudoMetricSpace α] (x : α) (s : Set α) : ℝ
 --|   The minimal distance of a point to a set

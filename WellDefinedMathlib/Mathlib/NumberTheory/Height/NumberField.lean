@@ -5,32 +5,21 @@ public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 public import WellDefinedMathlib.Mathlib.NumberTheory.Height.Basic
-public import WellDefinedMathlib.Mathlib.RingTheory.Discriminant
-public import WellDefinedMathlib.Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Inertia
 public import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Ramification
-public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Continuum
+public import WellDefinedMathlib.Mathlib.RingTheory.Trace.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.Height.NumberField`
 
-Mirror of `Mathlib.NumberTheory.Height.NumberField` (see `scripts/mirror.py`). The imports and
-the `--|` lines (a checklist of the declarations of `Mathlib.NumberTheory.Height.NumberField`) are
-generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.NumberTheory.Height.NumberField` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def NumberField.multisetInfinitePlace.{u_1} (K : Type u_1) [Field K] [NumberField K] :
---|    Multiset (AbsoluteValue K ℝ)
---|   The infinite places of a number field `K` as a `Multiset` of absolute values on `K`, with
---|   multiplicity given by `InfinitePlace.mult`.
--- total
-
---| instance NumberField.instAdmissibleAbsValues.{u_1} {K : Type u_1} [Field K] [NumberField K] :
---|    Height.AdmissibleAbsValues K
 
 --| def NumberField.absMulHeight₁.{u_2} {K : Type u_2} [Field K] [CharZero K] (x : K) : ℝ
 --|   The absolute multiplicative height of an algebraic number. This is defined for elements of any

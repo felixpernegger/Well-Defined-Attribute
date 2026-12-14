@@ -2,24 +2,19 @@ module
 
 public import FormalConjecturesForMathlib.NumberTheory.Harmonic
 public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-public import WellDefinedMathlib.Mathlib.Data.Finset.Max
-public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
-public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
 public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
-public import WellDefinedMathlib.Mathlib.Data.Nat.Bits
+public import WellDefinedMathlib.Mathlib.Data.Nat.Find
 public import WellDefinedMathlib.Mathlib.Data.PNat.Basic
-public import WellDefinedMathlib.Mathlib.NumberTheory.Harmonic.Defs
-public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
 public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.NumberTheory.Harmonic`
 
-Mirror of `FormalConjecturesForMathlib.NumberTheory.Harmonic` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`FormalConjecturesForMathlib.NumberTheory.Harmonic`) are generated; everything else is edited by
-hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `FormalConjecturesForMathlib.NumberTheory.Harmonic` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

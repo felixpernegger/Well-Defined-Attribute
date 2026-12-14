@@ -5,20 +5,15 @@ public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
 public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
 public import WellDefinedMathlib.Mathlib.Data.Nat.Find
-public import WellDefinedMathlib.Mathlib.Data.PNat.Notation
-public import WellDefinedMathlib.Mathlib.Order.TypeTags
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Data.Finset.ReciprocalSum`
 
-Mirror of `FormalConjecturesForMathlib.Data.Finset.ReciprocalSum` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`FormalConjecturesForMathlib.Data.Finset.ReciprocalSum`) are generated; everything else is edited by
-hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `FormalConjecturesForMathlib.Data.Finset.ReciprocalSum` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

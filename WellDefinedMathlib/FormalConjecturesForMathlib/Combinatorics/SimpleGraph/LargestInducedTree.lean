@@ -2,16 +2,18 @@ module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Hasse
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.CycleGraph
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Metric
 public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree`
 
-Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree` (see
-`scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
-`FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree`) are generated;
-everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in
+`FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

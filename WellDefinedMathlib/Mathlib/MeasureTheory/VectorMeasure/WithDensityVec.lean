@@ -4,18 +4,15 @@ public import Mathlib.MeasureTheory.VectorMeasure.WithDensityVec
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
-public import WellDefinedMathlib.Mathlib.Analysis.Normed.Affine.Isometry
-public import WellDefinedMathlib.Mathlib.LinearAlgebra.Matrix.Hadamard
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntegrableOn
 public import WellDefinedMathlib.Mathlib.MeasureTheory.VectorMeasure.Integral
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.VectorMeasure.WithDensityVec`
 
-Mirror of `Mathlib.MeasureTheory.VectorMeasure.WithDensityVec` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.MeasureTheory.VectorMeasure.WithDensityVec`) are generated; everything else is edited by
-hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.MeasureTheory.VectorMeasure.WithDensityVec` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

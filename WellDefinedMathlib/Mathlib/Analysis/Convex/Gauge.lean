@@ -2,21 +2,20 @@ module
 
 public import Mathlib.Analysis.Convex.Gauge
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
 public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
-public import WellDefinedMathlib.Mathlib.Data.Finset.Sort
+public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 public import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
-public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
+public import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
 public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
 public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Convex.Gauge`
 
-Mirror of `Mathlib.Analysis.Convex.Gauge` (see `scripts/mirror.py`). The imports and the `--|`
-lines (a checklist of the declarations of `Mathlib.Analysis.Convex.Gauge`) are generated; everything
-else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Analysis.Convex.Gauge` (see `scripts/mirror.py`). The
+imports and the `--|` lines (the signature and the docstring of the declaration tagged below them)
+are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -33,12 +32,5 @@ declare_well_defined {E : Type*} [AddCommGroup E] [Module ℝ E] (s : Set E) (x 
   · obtain ⟨r, hr, h⟩ := h_wd
     exact ⟨r, hr, r⁻¹ • x, h, by simp [smul_smul, hr.ne']⟩
   · exact ⟨0, fun r hr => hr.1.le⟩
-
---| def gaugeSeminorm.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [AddCommGroup E] [Module ℝ E]
---|    {s : Set E} [RCLike 𝕜] [Module 𝕜 E] [IsScalarTower ℝ 𝕜 E] (hs₀ : Balanced 𝕜 s)
---|    (hs₁ : Convex ℝ s) (hs₂ : Absorbent ℝ s) : Seminorm 𝕜 E
---|   `gauge s` as a seminorm when `s` is balanced, convex and absorbent.
--- The balanced, convex, absorbent hypotheses guard the domain.
--- total
 
 /-! ## Tags of operations not declared in this module -/

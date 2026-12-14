@@ -2,16 +2,22 @@ module
 
 public import Mathlib.NumberTheory.NumberField.DedekindZeta
 public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.Base
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.AffineSpace.Dimension
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.CircleIntegral
 public import WellDefinedMathlib.Mathlib.NumberTheory.LSeries.Basic
-public import WellDefinedMathlib.Mathlib.NumberTheory.NumberField.ClassNumber
+public import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Inertia
+public import WellDefinedMathlib.Mathlib.RingTheory.RamificationInertia.Ramification
+public import WellDefinedMathlib.Mathlib.RingTheory.Spectrum.Prime.FreeLocus
+public import WellDefinedMathlib.Mathlib.RingTheory.Trace.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.NumberField.DedekindZeta`
 
-Mirror of `Mathlib.NumberTheory.NumberField.DedekindZeta` (see `scripts/mirror.py`). The imports
-and the `--|` lines (a checklist of the declarations of
-`Mathlib.NumberTheory.NumberField.DedekindZeta`) are generated; everything else is edited by hand. A
-tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.NumberTheory.NumberField.DedekindZeta` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -26,10 +32,5 @@ open WellDefined
 -- trusted: hard, needs summability of the ideal-counting Dirichlet series for `1 < re s`
 declare_well_defined trusted {K : Type*} [Field K] [NumberField K] (s : ℂ) :
   NumberField.dedekindZeta K s if 1 < s.re
-
---| def NumberField.dedekindZeta_residue.{u_1} (K : Type u_1) [Field K] [NumberField K] : ℝ
---|   The value of the residue at `s = 1` of the Dedekind zeta function, see
---|   `NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT`.
--- total
 
 /-! ## Tags of operations not declared in this module -/

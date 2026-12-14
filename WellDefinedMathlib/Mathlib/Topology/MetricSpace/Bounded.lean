@@ -2,15 +2,17 @@ module
 
 public import Mathlib.Topology.MetricSpace.Bounded
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
-public import WellDefinedMathlib.Mathlib.Topology.EMetricSpace.Diam
+public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import WellDefinedMathlib.Mathlib.Basic.ENNReal.Basic
+public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
+public import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 
 /-!
 # Well-definedness tags for `Mathlib.Topology.MetricSpace.Bounded`
 
-Mirror of `Mathlib.Topology.MetricSpace.Bounded` (see `scripts/mirror.py`). The imports and the
-`--|` lines (a checklist of the declarations of `Mathlib.Topology.MetricSpace.Bounded`) are
-generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Topology.MetricSpace.Bounded` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

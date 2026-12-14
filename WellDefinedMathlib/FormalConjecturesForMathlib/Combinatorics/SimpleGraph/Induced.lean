@@ -3,17 +3,18 @@ module
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Hasse
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.CycleGraph
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Metric
 public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
 public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced`
 
-Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced` (see
-`scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
-`FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced`) are generated; everything else is
-edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced`
+(see `scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -40,12 +41,6 @@ declare_well_defined {α : Type*} (G : SimpleGraph α) :
     BddAbove {n | ∃ s : Finset α, (G.induce s).IsBipartite ∧ s.card = n} by
   · exact ⟨0, ∅, ⟨SimpleGraph.Coloring.mk (fun v => absurd v.2 (by simp))
       fun {v} => absurd v.2 (by simp)⟩, rfl⟩
-
---| def SimpleGraph.computableLargestInducedBipartiteSubgraphSize.{u_1} {α : Type u_1}
---|    [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj] : ℕ
---|   Computable largest induced bipartite subgraph size via powerset enumeration.
--- Finite `sup` over the powerset.
--- total
 
 --| def SimpleGraph.b.{u_1} {α : Type u_1} (G : SimpleGraph α) : ℝ
 --|   `b G` is the number of vertices of a largest induced bipartite subgraph of `G`. Returned as a

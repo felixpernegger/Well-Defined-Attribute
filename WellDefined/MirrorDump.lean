@@ -10,8 +10,8 @@ public import WellDefined.Mirror
 the environment variables `WD_MIRROR_MODULES` (the mirrored modules whose declarations are listed,
 separated by spaces) and `WD_MIRROR_OUT` (the output file). It writes a JSON object with
 * `modules`: every imported module with its direct imports,
-* `decls`: for each requested module, the declarations of the review checklist of its mirror,
-  each with signals of junk values for `mirror.py triage`,
+* `decls`: for each requested module, the declarations that can have an entry in its mirror (the
+  `--|` lines above the tags of a declaration), each with its signature and docstring,
 * `mirror`: for each module of `WellDefinedMathlib`, its tags with their heads and homes.
 -/
 
@@ -21,14 +21,14 @@ namespace WellDefined.MirrorDump
 
 open Lean Meta Elab Command
 
-/-- Classes whose instances never carry junk values; they are left out of the checklist. -/
+/-- Classes whose instances never carry junk values; they have no entries. -/
 def boringClasses : List Name :=
   [``Repr, ``ToString, ``Std.ToFormat, ``Hashable, ``Decidable, ``Inhabited, ``Nonempty]
 
-/-- The kind of `c` if it belongs in the review checklist (`def`, `abbrev`, `opaque` or
-`instance`): written in the source, not a proof, a projection, a metaprogram or an instance of a
-class in `boringClasses`. -/
-def checklistKind? (c : Name) : MetaM (Option String) := do
+/-- The kind of `c` if it can have an entry (`def`, `abbrev`, `opaque` or `instance`): written in
+the source, not a proof, a projection, a metaprogram or an instance of a class in
+`boringClasses`. -/
+def entryKind? (c : Name) : MetaM (Option String) := do
   let env ← getEnv
   if isPrivateName c || c.isInternalDetail || isAuxRecursor env c || isNoConfusion env c ||
       isMatcherCore env c || (← isProjectionFn c) then
@@ -55,56 +55,24 @@ def checklistKind? (c : Name) : MetaM (Option String) := do
     return some "instance"
   return some kind
 
-/-- Constants whose use in a value signals a panic (and so a `default` junk value). -/
-def panicConsts : List Name :=
-  [``panic, ``panicCore, ``panicWithPos, ``panicWithPosWithDecl, ``outOfBounds,
-    ``GetElem?.getElem!, ``getElem!]
-
-/-- Signals of junk values of the declaration `c`, for `mirror.py triage` (which adds `doc`, from
-the docstring):
-* `bang`: the name ends in `!`;
-* `panic`: the value panics, or uses an operation that panics;
-* `default`: the value uses `default`, or the result type has an `Inhabited` instance argument;
-* `guarded` (against junk): an argument is a proof, or the result is an `Option` or `Except`. -/
-def signals (c : Name) : MetaM (Array String) := do
-  let info ← getConstInfo c
-  let used := (info.value?.map (·.getUsedConstants)).getD #[]
-  let mut out := #[]
-  if let .str _ s := c then
-    if s.endsWith "!" then out := out.push "bang"
-  if used.any panicConsts.contains then out := out.push "panic"
-  let (inhabited, guarded) ← forallTelescopeReducing info.type fun xs t => do
-    let mut inhabited := used.contains ``Inhabited.default
-    let mut guarded := t.getAppFn.isConstOf ``Option || t.getAppFn.isConstOf ``Except
-    for x in xs do
-      let ty ← inferType x
-      if ty.isAppOfArity ``Inhabited 1 then
-        if ← isDefEq ty.appArg! t then inhabited := true
-      if (← x.fvarId!.getBinderInfo) != .instImplicit && (← isProp ty) then guarded := true
-    return (inhabited, guarded)
-  if inhabited then out := out.push "default"
-  if guarded then out := out.push "guarded"
-  return out
-
-/-- The checklist entries of the module `mod`, in source order. -/
-def checklist (mod : Name) : MetaM (Array Json) := do
+/-- The declarations of the module `mod` that can have an entry, in source order. -/
+def declarations (mod : Name) : MetaM (Array Json) := do
   let env ← getEnv
   let some idx := env.getModuleIdx? mod | return #[]
   let mut out := #[]
   for c in env.header.moduleData[idx.toNat]!.constNames do
-    let some kind ← checklistKind? c | continue
+    let some kind ← entryKind? c | continue
     let sig := (← PrettyPrinter.ppSignature c).fmt.pretty 86
     let doc ← findDocString? env c
     let line := (← findDeclarationRanges? c).map (·.range.pos.line) |>.getD 0
-    let sigs ← try signals c catch _ => pure #[]
     out := out.push <| Json.mkObj [("name", toJson c), ("kind", kind), ("signature", sig),
-      ("doc", toJson doc), ("line", line), ("signals", toJson sigs)]
+      ("doc", toJson doc), ("line", line)]
   return out.qsort fun a b => (a.getObjValAs? Nat "line").toOption.getD 0 <
     (b.getObjValAs? Nat "line").toOption.getD 0
 
-/-- A tag of a mirror module: its head, its pattern (as text), the constants of its pattern (the
-declarations it reviews, e.g. `ArithmeticFunction.sigma` besides the head `DFunLike.coe`),
-whether it has no conditions, and its homes. -/
+/-- A tag of a mirror module: its head, its pattern (as text), the constants of its pattern (e.g.
+`ArithmeticFunction.sigma` besides the head `DFunLike.coe`), whether it has no conditions, and its
+homes. -/
 def tagJson (head : Name) (pattern : Expr) (total : Bool) (consts : Array Name) :
     MetaM Json := do
   let (p, mentions) ← lambdaTelescope pattern fun _ b =>
@@ -138,7 +106,7 @@ def dumpMain : MetaM Unit := do
     -- `m` is written without `«»`, e.g. `FormalConjecturesForMathlib.Geometry.2d`.
     let some mod := env.header.moduleNames.find? (·.toString (escape := false) == m)
       | throwError "unknown module {m}"
-    decls := decls.push (m, Json.arr (← checklist mod))
+    decls := decls.push (m, Json.arr (← declarations mod))
   let json := Json.mkObj [("modules", Json.mkObj modules.toList),
     ("decls", Json.mkObj decls.toList), ("mirror", ← mirrorTags)]
   IO.FS.writeFile outFile json.compress

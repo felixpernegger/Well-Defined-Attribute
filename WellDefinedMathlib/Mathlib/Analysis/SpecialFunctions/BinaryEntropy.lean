@@ -8,10 +8,9 @@ public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.BinaryEntropy`
 
-Mirror of `Mathlib.Analysis.SpecialFunctions.BinaryEntropy` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.Analysis.SpecialFunctions.BinaryEntropy`) are generated; everything else is edited by hand.
-A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Analysis.SpecialFunctions.BinaryEntropy` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

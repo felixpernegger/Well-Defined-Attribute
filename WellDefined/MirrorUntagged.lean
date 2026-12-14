@@ -29,7 +29,7 @@ A last line has `done` (the number of definitions looked at).
 Where this report is empty, "untagged, hence always well defined" is justified relative to the
 tags: every untagged definition only uses terms without conditions. It does not see a junk value
 that is not written with a term with conditions (`if x = 0 then 0 else …`, an operation that
-should have a tag and has none); those are found by review (`mirror.py triage`).
+should have a tag and has none); those are found by reading the definitions.
 -/
 
 public meta section
@@ -46,8 +46,8 @@ def heartbeatsPerDecl : Nat := 400000
 
 /-- The kind of `c` (`def` or `instance`) if the report looks at it: what the linter
 `linter.wellDefined.untagged` looks at in a file, i.e. a definition written in the source (also a
-private one or a `where` helper) that is not a proof; and, as in the review checklist
-(`MirrorDump.checklistKind?`), not a projection, a metaprogram or an instance of a class in
+private one or a `where` helper) that is not a proof; and, as for the entries of the mirror
+(`MirrorDump.entryKind?`), not a projection, a metaprogram or an instance of a class in
 `MirrorDump.boringClasses`. -/
 def kind? (c : Name) : MetaM (Option String) := do
   let env ← getEnv

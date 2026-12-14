@@ -2,24 +2,18 @@ module
 
 public import Mathlib.Dynamics.Newton
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
-public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Derivative
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Div
-public import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
+public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 public import WellDefinedMathlib.Mathlib.Data.Set.Card
-public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
-public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
-public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
 public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
 public import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 
 /-!
 # Well-definedness tags for `Mathlib.Dynamics.Newton`
 
-Mirror of `Mathlib.Dynamics.Newton` (see `scripts/mirror.py`). The imports and the `--|` lines
-(a checklist of the declarations of `Mathlib.Dynamics.Newton`) are generated; everything else is
-edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Dynamics.Newton` (see `scripts/mirror.py`). The
+imports and the `--|` lines (the signature and the docstring of the declaration tagged below them)
+are generated; everything else is written by hand.
 -/
 
 @[expose] public section

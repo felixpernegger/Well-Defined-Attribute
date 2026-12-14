@@ -2,14 +2,14 @@ module
 
 public import Init.Data.Nat.Log2
 public import WellDefined
-public import WellDefinedMathlib.Init.Data.Array.GetLit
+public import WellDefinedMathlib.Init.Data.Array.Basic
 
 /-!
 # Well-definedness tags for `Init.Data.Nat.Log2`
 
-Mirror of `Init.Data.Nat.Log2` (see `scripts/mirror.py`). The imports and the `--|` lines (a
-checklist of the declarations of `Init.Data.Nat.Log2`) are generated; everything else is edited by
-hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Init.Data.Nat.Log2` (see `scripts/mirror.py`). The imports and
+the `--|` lines (the signature and the docstring of the declaration tagged below them) are
+generated; everything else is written by hand.
 -/
 
 @[expose] public section

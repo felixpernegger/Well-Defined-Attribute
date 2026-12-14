@@ -2,21 +2,23 @@ module
 
 public import Mathlib.NumberTheory.ArithmeticFunction.LFunction
 public import WellDefinedMathlib.Core
+public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
 public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
 public import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
+public import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
 public import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
 public import WellDefinedMathlib.Mathlib.RingTheory.Nilpotent.Defs
-public import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.PiTopology
 public import WellDefinedMathlib.Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
+public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Finite
+public import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
 public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.ArithmeticFunction.LFunction`
 
-Mirror of `Mathlib.NumberTheory.ArithmeticFunction.LFunction` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.NumberTheory.ArithmeticFunction.LFunction`) are generated; everything else is edited by
-hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.NumberTheory.ArithmeticFunction.LFunction` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -35,15 +37,6 @@ declare_well_defined {R : Type*} [CommSemiring R] (q : ℕ) :
     ArithmeticFunction.ofPowerSeries (R := R) q if 1 < q by
   · intro a b hab
     simp [Nat.pow_right_injective h_wd hab]
-
---| def ArithmeticFunction.uniformSpace.{u_2} {R : Type u_2} [CommSemiring R] :
---|    UniformSpace (ArithmeticFunction R)
---|   A private uniform space instance on `ArithmeticFunction R` in order to define `eulerProduct`
---|   as a `tprod`. If `R` is viewed as having the discrete topology, then the resulting topology on
---|   `ArithmeticFunction R` is the topology of pointwise convergence (see `tendsto_iff`).
---|
---|   See `tendsTo_eulerProduct_of_tendsTo` for the outward facing `eulerProduct` API.
--- skip: local auxiliary instance for `eulerProduct`
 
 --| def ArithmeticFunction.eulerProduct.{u_1, u_2} {ι : Type u_1} {R : Type u_2}
 --|    [CommSemiring R] (f : ι → ArithmeticFunction R) : ArithmeticFunction R

@@ -7,10 +7,9 @@ public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.SetToL1.Function
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Integral.Bochner.Basic`
 
-Mirror of `Mathlib.MeasureTheory.Integral.Bochner.Basic` (see `scripts/mirror.py`). The imports
-and the `--|` lines (a checklist of the declarations of
-`Mathlib.MeasureTheory.Integral.Bochner.Basic`) are generated; everything else is edited by hand. A
-tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.MeasureTheory.Integral.Bochner.Basic` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -29,11 +28,5 @@ declare_well_defined trusted {α G : Type*} [MeasurableSpace α] [NormedAddCommG
     [NormedSpace ℝ G] (μ : MeasureTheory.Measure α) (f : α → G) :
   MeasureTheory.integral μ f if
     [CompleteSpace G, ∀ᶠ x in MeasureTheory.ae μ, DefinedAt (f x), MeasureTheory.Integrable f μ]
-
---| def MeasureTheory.SimpleFunc.toLargerSpace.{u_6, u_7} {β : Type u_6} {γ : Type u_7}
---|    {m m0 : MeasurableSpace β} (hm : m ≤ m0) (f : MeasureTheory.SimpleFunc β γ) :
---|    MeasureTheory.SimpleFunc β γ
---|   Simple function seen as simple function of a larger `MeasurableSpace`.
--- total
 
 /-! ## Tags of operations not declared in this module -/

@@ -10,25 +10,14 @@ public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Integral.CircleIntegral`
 
-Mirror of `Mathlib.MeasureTheory.Integral.CircleIntegral` (see `scripts/mirror.py`). The imports
-and the `--|` lines (a checklist of the declarations of
-`Mathlib.MeasureTheory.Integral.CircleIntegral`) are generated; everything else is edited by hand. A
-tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.MeasureTheory.Integral.CircleIntegral` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def CircleIntegrable.{u_1} {E : Type u_1} [NormedAddCommGroup E] (f : ℂ → E) (c : ℂ)
---|    (R : ℝ) : Prop
---|   We say that a function `f : ℂ → E` is integrable on the circle with center `c` and radius `R`
---|   if the function `f ∘ circleMap c R` is integrable on `[0, 2π]`.
---|
---|   Note that the actual function used in the definition of `circleIntegral` is `(deriv (circleMap
---|   c R) θ) • f (circleMap c R θ)`. Integrability of this function is equivalent to integrability
---|   of `f ∘ circleMap c R` whenever `R ≠ 0`.
--- total
 
 --| def circleIntegral.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℂ E]
 --|    (f : ℂ → E) (c : ℂ) (R : ℝ) : E

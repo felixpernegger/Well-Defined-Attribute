@@ -2,15 +2,16 @@ module
 
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Function.LpSeminorm.Defs
+public import WellDefinedMathlib.Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Function.L1Space.Integrable`
 
-Mirror of `Mathlib.MeasureTheory.Function.L1Space.Integrable` (see `scripts/mirror.py`). The imports
-and the `--|` lines (a checklist of the declarations of
-`Mathlib.MeasureTheory.Function.L1Space.Integrable`) are generated; everything else is edited by
-hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.MeasureTheory.Function.L1Space.Integrable` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -28,12 +29,5 @@ open WellDefined
 declare_well_defined trusted {α ε : Type*} [MeasurableSpace α] [TopologicalSpace ε]
     [ContinuousENorm ε] (f : α → ε) (μ : MeasureTheory.Measure α) :
   MeasureTheory.Integrable f μ if ∀ᶠ x in MeasureTheory.ae μ, DefinedAt (f x)
-
---| def MeasureTheory.withDensitySMulLI.{u_1, u_7} {α : Type u_1} {m : MeasurableSpace α}
---|    (μ : MeasureTheory.Measure α) {E : Type u_7} [NormedAddCommGroup E]
---|    [NormedSpace ℝ E] {f : α → NNReal} (f_meas : Measurable f) :
---|    ↥(MeasureTheory.Lp E 1 (μ.withDensity fun x ↦ ↑(f x))) →ₗᵢ[ℝ]
---|      ↥(MeasureTheory.Lp E 1 μ)
---|   The map `u ↦ f • u` is an isometry between the `L^1` spaces for `μ.withDensity f` and `μ`.
 
 /-! ## Tags of operations not declared in this module -/

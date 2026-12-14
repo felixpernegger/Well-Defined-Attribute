@@ -9,10 +9,9 @@ public import WellDefinedMathlib.Mathlib.Order.Filter.ENNReal
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Function.LpSeminorm.Defs`
 
-Mirror of `Mathlib.MeasureTheory.Function.LpSeminorm.Defs` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.MeasureTheory.Function.LpSeminorm.Defs`) are generated; everything else is edited by hand.
-A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.MeasureTheory.Function.LpSeminorm.Defs` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -31,13 +30,6 @@ declare_well_defined {α ε : Type*} [ENorm ε] [MeasurableSpace α] (f : α →
     (μ : MeasureTheory.Measure α) :
   MeasureTheory.eLpNorm' f q μ if 0 < q
 
---| def MeasureTheory.eLpNormEssSup.{u_1, u_2} {α : Type u_1} {ε : Type u_2}
---|    {m0 : MeasurableSpace α} [ENorm ε] (f : α → ε) (μ : MeasureTheory.Measure α) :
---|    ENNReal
---|   seminorm for `ℒ∞`, equal to the essential supremum of `‖f‖`.
--- The essential supremum in the complete lattice `ℝ≥0∞`.
--- total
-
 --| def MeasureTheory.eLpNorm.{u_1, u_2} {α : Type u_1} {ε : Type u_2} [ENorm ε]
 --|    [TopologicalSpace ε] {x✝ : MeasurableSpace α} (f : α → ε) (p : ENNReal)
 --|    (μ : MeasureTheory.Measure α := by volume_tac) : ENNReal
@@ -50,13 +42,6 @@ declare_well_defined {α ε : Type*} [ENorm ε] [TopologicalSpace ε] [Measurabl
     (f : α → ε) (p : ENNReal) (μ : MeasureTheory.Measure α) :
   MeasureTheory.eLpNorm f p μ if MeasureTheory.AEStronglyMeasurable f μ by
   · exact ENNReal.toReal_pos ‹_› ‹_›
-
---| def MeasureTheory.MemLp.{u_1, u_2} {α : Type u_1} {ε : Type u_2} {m0 : MeasurableSpace α}
---|    [ENorm ε] [TopologicalSpace ε] (f : α → ε) (p : ENNReal)
---|    (μ : MeasureTheory.Measure α := by volume_tac) : Prop
---|   The property that `f : α → E` is a.e. strongly measurable and `(∫ ‖f a‖ ^ p ∂μ) ^ (1/p)` is
---|   finite if `p < ∞`, or `essSup ‖f‖ < ∞` if `p = ∞`.
--- total
 
 --| def MeasureTheory.lpNorm.{u_1, u_3} {α : Type u_1} {E : Type u_3} {m0 : MeasurableSpace α}
 --|    [NormedAddCommGroup E] (f : α → E) (p : ENNReal) (μ : MeasureTheory.Measure α) : ℝ

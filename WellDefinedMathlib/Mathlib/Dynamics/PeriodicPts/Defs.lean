@@ -2,34 +2,20 @@ module
 
 public import Mathlib.Dynamics.PeriodicPts.Defs
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
-public import WellDefinedMathlib.Mathlib.Data.PNat.Notation
+public import WellDefinedMathlib.Mathlib.Data.Finset.Image
+public import WellDefinedMathlib.Mathlib.Data.Nat.Find
 
 /-!
 # Well-definedness tags for `Mathlib.Dynamics.PeriodicPts.Defs`
 
-Mirror of `Mathlib.Dynamics.PeriodicPts.Defs` (see `scripts/mirror.py`). The imports and the
-`--|` lines (a checklist of the declarations of `Mathlib.Dynamics.PeriodicPts.Defs`) are generated;
-everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Dynamics.PeriodicPts.Defs` (see `scripts/mirror.py`).
+The imports and the `--|` lines (the signature and the docstring of the declaration tagged below
+them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def Function.IsPeriodicPt.{u_1} {α : Type u_1} (f : α → α) (n : ℕ) (x : α) : Prop
---|   A point `x` is a periodic point of `f : α → α` of period `n` if `f^[n] x = x`. Note that we do
---|   not require `0 < n` in this definition. Many theorems about periodic points need this
---|   assumption.
--- total
-
---| def Function.ptsOfPeriod.{u_1} {α : Type u_1} (f : α → α) (n : ℕ) : Set α
---|   The set of periodic points of a given (possibly non-minimal) period.
--- total
-
---| def Function.periodicPts.{u_1} {α : Type u_1} (f : α → α) : Set α
---|   The set of periodic points of a map `f : α → α`.
--- total
 
 --| def Function.minimalPeriod.{u_1} {α : Type u_1} (f : α → α) (x : α) : ℕ
 --|   Minimal period of a point `x` under an endomorphism `f`. If `x` is not a periodic point of

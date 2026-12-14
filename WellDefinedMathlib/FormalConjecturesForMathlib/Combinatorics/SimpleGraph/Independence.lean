@@ -4,28 +4,20 @@ public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
-public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
 public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence`
 
-Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence` (see
-`scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
-`FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence`) are generated; everything else
-is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in
+`FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence` (see `scripts/mirror.py`). The
+imports and the `--|` lines (the signature and the docstring of the declaration tagged below them)
+are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def SimpleGraph.aprime.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α]
---|    (G : SimpleGraph α) [DecidableRel G.Adj] : ℝ
---|   The maximum cardinality among all independent sets `s` that maximize the quantity `|s| -
---|   |N(s)|`, where `N(s)` is the neighborhood of the set `s`.
--- `∅` is an independent set, so both maxima exist and `getD 0` is never used.
--- total
 
 --| def SimpleGraph.indepNeighborsCard.{u_1} {α : Type u_1} (G : SimpleGraph α) (v : α) : ℕ
 --|   Independence number of the neighbourhood of `v`.
@@ -66,19 +58,6 @@ declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) : G.l if Non
 --|   The same quantity under a different name, used in some conjectures.
 -- `l_avg` is an `abbrev` for `averageIndepNeighbors`; the pattern keeps it as the head.
 declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) : G.l_avg if Nonempty α
-
---| def SimpleGraph.computable_indep_num.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α]
---|    (G : SimpleGraph α) [DecidableRel G.Adj] : ℕ
---|   Computable independence number via powerset enumeration.
--- total
-
---| def SimpleGraph.maxLocalIndependence.{u_1} {α : Type u_1} [Fintype α]
---|    (G : SimpleGraph α) : ℕ
---|   Maximum local independence number over all vertices. For each vertex, we compute the
---|   independence number of the subgraph induced by its neighbors, and take the maximum over all
---|   vertices.
--- `0` without vertices is the supremum `⊥` of no values (as `SimpleGraph.maxDegree`).
--- total
 
 --| def SimpleGraph.minLocalIndependence.{u_1} {α : Type u_1} [Fintype α]
 --|    (G : SimpleGraph α) : ℕ

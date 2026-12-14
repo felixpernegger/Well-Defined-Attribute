@@ -3,30 +3,19 @@ module
 public import Mathlib.MeasureTheory.Measure.Map
 import all Mathlib.MeasureTheory.Measure.Map
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Dirac.Def
+public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 
 /-!
 # Well-definedness tags for `Mathlib.MeasureTheory.Measure.Map`
 
-Mirror of `Mathlib.MeasureTheory.Measure.Map` (see `scripts/mirror.py`). The imports and the
-`--|` lines (a checklist of the declarations of `Mathlib.MeasureTheory.Measure.Map`) are generated;
-everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.MeasureTheory.Measure.Map` (see `scripts/mirror.py`).
+The imports and the `--|` lines (the signature and the docstring of the declaration tagged below
+them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def MeasureTheory.Measure.liftLinear.{u_1, u_2} {α : Type u_1} {β : Type u_2}
---|    {mα : MeasurableSpace α} [MeasurableSpace β]
---|    (f : MeasureTheory.OuterMeasure α →ₗ[ENNReal] MeasureTheory.OuterMeasure β)
---|    (hf : ∀ (μ : MeasureTheory.Measure α), inst✝ ≤ (f μ.toOuterMeasure).caratheodory) :
---|    MeasureTheory.Measure α →ₗ[ENNReal] MeasureTheory.Measure β
---|   Lift a linear map between `OuterMeasure` spaces such that for each measure `μ` every
---|   measurable set is Carathéodory-measurable w.r.t. `f μ` to a linear map between `Measure`
---|   spaces.
--- The Carathéodory condition is a hypothesis.
--- total
 
 --| def MeasureTheory.Measure.mapₗ.{u_1, u_2} {α : Type u_1} {β : Type u_2}
 --|    [MeasurableSpace α] [MeasurableSpace β] (f : α → β) :

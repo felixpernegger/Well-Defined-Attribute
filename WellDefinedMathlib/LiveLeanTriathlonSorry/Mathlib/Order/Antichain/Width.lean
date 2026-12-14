@@ -2,17 +2,15 @@ module
 
 public import LiveLeanTriathlonSorry.Mathlib.Order.Antichain.Width
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Data.Finset.Card
+public import WellDefinedMathlib.Mathlib.Data.Finset.Image
 public import WellDefinedMathlib.Mathlib.Data.Nat.Find
-public import WellDefinedMathlib.Mathlib.Order.SetNotation
 
 /-!
 # Well-definedness tags for `LiveLeanTriathlonSorry.Mathlib.Order.Antichain.Width`
 
-Mirror of `LiveLeanTriathlonSorry.Mathlib.Order.Antichain.Width` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`LiveLeanTriathlonSorry.Mathlib.Order.Antichain.Width`) are generated; everything else is edited by
-hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `LiveLeanTriathlonSorry.Mathlib.Order.Antichain.Width` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

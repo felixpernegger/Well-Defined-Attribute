@@ -4,56 +4,21 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 import all Mathlib.Topology.Algebra.InfiniteSum.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Finprod
-public import WellDefinedMathlib.Mathlib.Data.Fin.VecNotation
+public import WellDefinedMathlib.Mathlib.Order.LiminfLimsup
 public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
-public import WellDefinedMathlib.Mathlib.Order.UpperLower.Closure
-public import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.SummationFilter
 public import WellDefinedMathlib.Mathlib.Topology.Defs.Filter
 
 /-!
 # Well-definedness tags for `Mathlib.Topology.Algebra.InfiniteSum.Defs`
 
-Mirror of `Mathlib.Topology.Algebra.InfiniteSum.Defs` (see `scripts/mirror.py`). The imports and
-the `--|` lines (a checklist of the declarations of `Mathlib.Topology.Algebra.InfiniteSum.Defs`) are
-generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Topology.Algebra.InfiniteSum.Defs` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def HasProd.{u_1, u_2} {α : Type u_1} {β : Type u_2} [CommMonoid α] [TopologicalSpace α]
---|    (f : β → α) (a : α) (L : SummationFilter β := SummationFilter.unconditional β) :
---|    Prop
---|   `HasProd f a L` means that the (potentially infinite) product of the `f b` for `b : β`
---|   converges to `a` along the SummationFilter `L`.
---|
---|   By default `L` is the `unconditional` one, corresponding to the limit of all finite sets
---|   towards the entire type. So we take the product over bigger and bigger finite sets. This
---|   product operation is invariant under permuting the terms (while products for more general
---|   summation filters usually are not).
---|   …
--- total
-
---| def HasSum.{u_1, u_2} {α : Type u_1} {β : Type u_2} [AddCommMonoid α] [TopologicalSpace α]
---|    (f : β → α) (a : α) (L : SummationFilter β := SummationFilter.unconditional β) :
---|    Prop
---|   `HasSum f a L` means that the (potentially infinite) sum of the `f b` for `b : β` converges to
---|   `a` along the SummationFilter `L`.
---|
---|   By default `L` is the `unconditional` one, corresponding to the limit of all finite sets
---|   towards the entire type. So we take the sum over bigger and bigger finite sets. This sum
---|   operation is invariant under permuting the terms (while sums for more general summation
---|   filters usually are not). This is based on Mario Carneiro's [infinite sum `df-tsms` in
---|   …
--- total
-
---| def Multipliable.{u_1, u_2} {α : Type u_1} {β : Type u_2} [CommMonoid α]
---|    [TopologicalSpace α] (f : β → α)
---|    (L : SummationFilter β := SummationFilter.unconditional β) : Prop
---|   `Multipliable f` means that `f` has some (infinite) product with respect to `L`. Use `tprod`
---|   to get the value.
--- total
 
 --| def Summable.{u_1, u_2} {α : Type u_1} {β : Type u_2} [AddCommMonoid α]
 --|    [TopologicalSpace α] (f : β → α)

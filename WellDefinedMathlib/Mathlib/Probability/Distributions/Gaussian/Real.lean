@@ -8,10 +8,9 @@ public import WellDefinedMathlib.Mathlib.Probability.Moments.ComplexMGF
 /-!
 # Well-definedness tags for `Mathlib.Probability.Distributions.Gaussian.Real`
 
-Mirror of `Mathlib.Probability.Distributions.Gaussian.Real` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.Probability.Distributions.Gaussian.Real`) are generated; everything else is edited by hand.
-A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Probability.Distributions.Gaussian.Real` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -36,10 +35,5 @@ declare_well_defined (μ : ℝ) (v : NNReal) (x : ℝ) :
 declare_well_defined (μ : ℝ) (v : NNReal) (x : ℝ) :
   ProbabilityTheory.gaussianPDF μ v x if v ≠ 0 by
   · exact ProbabilityTheory.gaussianPDFReal_nonneg μ v x
-
---| def ProbabilityTheory.gaussianReal (μ : ℝ) (v : NNReal) : MeasureTheory.Measure ℝ
---|   A Gaussian distribution on `ℝ` with mean `μ` and variance `v`.
--- `dirac μ` for `v = 0` is the honest degenerate Gaussian.
--- total
 
 /-! ## Tags of operations not declared in this module -/

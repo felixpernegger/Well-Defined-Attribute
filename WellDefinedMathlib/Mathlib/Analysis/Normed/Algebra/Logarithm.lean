@@ -3,19 +3,17 @@ module
 public import Mathlib.Analysis.Normed.Algebra.Logarithm
 import all Mathlib.Analysis.Normed.Algebra.Logarithm
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Analysis.Convex.Hull
 public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
 public import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
-public import WellDefinedMathlib.Mathlib.Data.Finset.Sort
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Normed.Algebra.Logarithm`
 
-Mirror of `Mathlib.Analysis.Normed.Algebra.Logarithm` (see `scripts/mirror.py`). The imports and
-the `--|` lines (a checklist of the declarations of `Mathlib.Analysis.Normed.Algebra.Logarithm`) are
-generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Analysis.Normed.Algebra.Logarithm` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

@@ -2,21 +2,20 @@ module
 
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.MvPolynomial.Rename
 public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.Degree.Defs
-public import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.VectorSpace
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Dimension.Finrank
-public import WellDefinedMathlib.Mathlib.SetTheory.Cardinal.Aleph
+public import WellDefinedMathlib.Mathlib.SetTheory.Ordinal.FixedPoint
 public import WellDefinedMathlib.Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-!
 # Well-definedness tags for `Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic`
 
-Mirror of `Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic`) are generated; everything else is edited by
-hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

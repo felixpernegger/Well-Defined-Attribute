@@ -28,7 +28,7 @@ of the mirror when this folder was created.
   clamped floor on purpose. Drop the tag to accept the clamping.
 - `SimpleGraph.minDegree` ([mirror](../WellDefinedMathlib/Mathlib/Combinatorics/SimpleGraph/Finite.lean)):
   tagged `Nonempty V`. The docstring documents `0` for the graph without vertices, where there is
-  no minimum. (`maxDegree` is `-- total`: `0` is the supremum of no degrees in `ℕ`.)
+  no minimum. (`maxDegree` has no tag: `0` is the supremum of no degrees in `ℕ`.)
 - `Polynomial.natDegree` ([mirror](../WellDefinedMathlib/Mathlib/Algebra/Polynomial/Degree/Defs.lean)):
   tagged `p ≠ 0`. The docstring documents `natDegree 0 = 0`, but the zero polynomial has degree
   `⊥`. Statements often bound `natDegree p` where `p ≠ 0` is obvious; drop the tag if the

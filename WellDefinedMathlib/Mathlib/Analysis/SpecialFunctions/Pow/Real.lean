@@ -7,10 +7,9 @@ public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Complex
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Pow.Real`
 
-Mirror of `Mathlib.Analysis.SpecialFunctions.Pow.Real` (see `scripts/mirror.py`). The imports
-and the `--|` lines (a checklist of the declarations of
-`Mathlib.Analysis.SpecialFunctions.Pow.Real`) are generated; everything else is edited by hand. A
-tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Analysis.SpecialFunctions.Pow.Real` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -31,8 +30,6 @@ declare_well_defined (x y : ℝ) : Real.rpow x y if [0 ≤ x, x = 0 → 0 ≤ y]
     rcases (h_wd_2 hx).lt_or_eq with h0 | h0
     · right; simpa using h0
     · left; simp [← h0]
-
---| instance Real.instPow : Pow ℝ ℝ
 
 /-! ## Tags of operations not declared in this module -/
 

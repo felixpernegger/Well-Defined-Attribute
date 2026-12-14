@@ -2,14 +2,14 @@ module
 
 public import Init.Data.Nat.ToString
 public import WellDefined
-public import WellDefinedMathlib.Init.Data.String.Length
+public import WellDefinedMathlib.Init.Data.String.Basic
 
 /-!
 # Well-definedness tags for `Init.Data.Nat.ToString`
 
-Mirror of `Init.Data.Nat.ToString` (see `scripts/mirror.py`). The imports and the `--|` lines (a
-checklist of the declarations of `Init.Data.Nat.ToString`) are generated; everything else is edited
-by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Init.Data.Nat.ToString` (see `scripts/mirror.py`). The imports
+and the `--|` lines (the signature and the docstring of the declaration tagged below them) are
+generated; everything else is written by hand.
 -/
 
 @[expose] public section

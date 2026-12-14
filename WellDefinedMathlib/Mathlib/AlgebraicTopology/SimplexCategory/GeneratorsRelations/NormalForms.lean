@@ -4,50 +4,23 @@ public import Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.Norm
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.GroupWithZero.WithZero
-public import WellDefinedMathlib.Mathlib.CategoryTheory.ConcreteCategory.Forget
-public import WellDefinedMathlib.Mathlib.CategoryTheory.Limits.Shapes.Products
-public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
-public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-public import WellDefinedMathlib.Mathlib.Data.Finset.Sort
-public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
+public import WellDefinedMathlib.Mathlib.Data.Finset.Image
 public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
-public import WellDefinedMathlib.Mathlib.Data.PNat.Notation
+public import WellDefinedMathlib.Mathlib.Data.Nat.Find
 public import WellDefinedMathlib.Mathlib.Order.SuccPred.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms`
 
-Mirror of `Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms` (see
-`scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms`) are generated;
-everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in
+`Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def SimplexCategoryGenRel.IsAdmissible.getElemAsFin {m : ℕ} {L : List ℕ}
---|    (hl : SimplexCategoryGenRel.IsAdmissible m L) (k : ℕ) (hK : k < L.length) :
---|    Fin (m + k + 1)
---|   An element of an `m`-admissible list, as an element of the appropriate `Fin`
--- total
-
---| def SimplexCategoryGenRel.IsAdmissible.head {m a : ℕ} {L : List ℕ}
---|    (hl : SimplexCategoryGenRel.IsAdmissible m (a :: L)) : Fin (m + 1)
---|   The head of an `m`-admissible list.
--- total
-
---| def SimplexCategoryGenRel.simplicialInsert (a : ℕ) : List ℕ → List ℕ
---|   The construction `simplicialInsert` describes inserting an element in a list of integer and
---|   moving it to its "right place" according to the simplicial relations. Somewhat miraculously,
---|   the algorithm is the same for the first or the fifth simplicial relations, making it "valid"
---|   when we treat the list as a normal form for a morphism satisfying `P_δ`, or for a morphism
---|   satisfying `P_σ`!
---|
---|   This is similar in nature to `List.orderedInsert`, but note that we increment one of the
---|   element every time we perform an exchange, making it a different construction.
--- total
 
 --| def SimplexCategoryGenRel.standardσ (L : List ℕ) {m₁ m₂ : ℕ} (h : m₂ + L.length = m₁) :
 --|    SimplexCategoryGenRel.mk m₁ ⟶ SimplexCategoryGenRel.mk m₂

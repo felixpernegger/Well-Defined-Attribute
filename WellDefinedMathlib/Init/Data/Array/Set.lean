@@ -7,26 +7,14 @@ public import WellDefinedMathlib.Init.Prelude
 /-!
 # Well-definedness tags for `Init.Data.Array.Set`
 
-Mirror of `Init.Data.Array.Set` (see `scripts/mirror.py`). The imports and the `--|` lines (a
-checklist of the declarations of `Init.Data.Array.Set`) are generated; everything else is edited by
-hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Init.Data.Array.Set` (see `scripts/mirror.py`). The imports
+and the `--|` lines (the signature and the docstring of the declaration tagged below them) are
+generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def Array.set.{u_1} {α : Type u_1} (xs : Array α) (i : Nat) (v : α)
---|    (h : i < xs.size := by get_elem_tactic) : Array α
---|   Replaces the element at a given index in an array.
---|
---|   No bounds check is performed, but the function requires a proof that the index is in bounds.
---|   This proof can usually be omitted, and will be synthesized automatically.
---|
---|   The array is modified in-place if there are no other references to it.
---|
---|   …
--- total
 
 --| def Array.setIfInBounds.{u_1} {α : Type u_1} (xs : Array α) (i : Nat) (v : α) : Array α
 --|   Replaces the element at the provided index in an array. The array is returned unmodified if

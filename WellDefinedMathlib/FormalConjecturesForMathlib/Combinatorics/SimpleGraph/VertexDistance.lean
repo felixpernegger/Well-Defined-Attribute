@@ -2,21 +2,19 @@ module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity
-public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import WellDefinedMathlib.Mathlib.Analysis.Real.Sqrt
 public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Metric
 public import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
-public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
+public import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
 public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance`
 
-Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance` (see
-`scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
-`FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance`) are generated; everything
-else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in
+`FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance` (see `scripts/mirror.py`).
+The imports and the `--|` lines (the signature and the docstring of the declaration tagged below
+them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -41,16 +39,6 @@ declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) :
     exact h_wd_2.preconnected x y
   · have h : (1 : ℝ) < Fintype.card α := by exact_mod_cast h_wd_1
     exact (mul_pos (by linarith) (by linarith)).ne'
-
---| def SimpleGraph.isInducedPath.{u_1} {α : Type u_1} (G : SimpleGraph α) (l : List α) : Prop
---|   Check if a list of vertices forms an induced path in `G`.
--- total
-
---| def SimpleGraph.path.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α]
---|    (G : SimpleGraph α) : ℕ
---|   The path number of a graph: The number of vertices of a largest induced path of the graph.
--- `[]` is an induced path, so `max` is never empty and `getD 0` is unused.
--- total
 
 --| def SimpleGraph.ecc.{u_1} {α : Type u_1} [Fintype α] (G : SimpleGraph α) (S : Set α) : ℕ
 --|   Auxiliary quantity `ecc` used in conjecture 34.
@@ -133,17 +121,6 @@ declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) (S : Set α)
     exact ⟨h_wd_1, fun s _ => h_wd_2.preconnected x s⟩
   · exact Nat.cast_ne_zero.2 (by omega)
 
---| def SimpleGraph.graphSquare.{u_1} {α : Type u_1} (G : SimpleGraph α) : SimpleGraph α
---|   The **square** of a graph `G`, denoted `G²`: two distinct vertices are adjacent iff their
---|   distance in `G` is at most 2.
---|
---|   The bound uses the extended distance `SimpleGraph.edist`, which is `⊤` for unreachable
---|   vertices. The natural-valued `SimpleGraph.dist` is `0` there, so it would make distinct
---|   vertices in different components adjacent: the square of the edgeless graph on two vertices
---|   would be the complete graph.
--- Uses `edist`, honest for unreachable vertices.
--- total
-
 --| def SimpleGraph.isInducedC4.{u_1} {α : Type u_1} (G : SimpleGraph α) [DecidableRel G.Adj]
 --|    (a b c d : α) : Bool
 --|   Check whether four distinct vertices form an induced 4-cycle in `G`. We test all three
@@ -153,23 +130,6 @@ declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) (S : Set α)
 -- check can succeed on a single edge (`isInducedC4 G a b a b = true` for `G.Adj a b`).
 declare_well_defined {α : Type*} (G : SimpleGraph α) [DecidableRel G.Adj] (a b c d : α) :
   G.isInducedC4 a b c d if [a ≠ b, a ≠ c, a ≠ d, b ≠ c, b ≠ d, c ≠ d]
-
---| def SimpleGraph.countInducedC4.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α]
---|    (G : SimpleGraph α) [DecidableRel G.Adj] : ℕ
---|   Count of induced C₄ subgraphs of `G`. We count ordered 4-tuples `(a,b,c,d)` of distinct
---|   vertices for which `isInducedC4 G a b c d = true`, then divide by `24 = 4!`.
---|
---|   **Why 24 (and not 8)?** `isInducedC4` tests *all three* perfect-matching pairings of the four
---|   vertices, so any of the `4! = 24` orderings of a fixed unordered induced 4-cycle satisfies the
---|   predicate. Dividing by `8` (the size of the dihedral group `D₄`) would overcount each induced
---|   4-cycle by a factor of `3` — once for each of the three cyclic structures `isInducedC4`
---|   accepts.
--- Each induced `C₄` is counted exactly `24` times; distinctness is guarded.
--- total
-
---| def SimpleGraph.bfs_dist_aux.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α]
---|    (G : SimpleGraph α) [DecidableRel G.Adj] (target : α) : ℕ → ℕ → Finset α → ℕ
--- skip: BFS helper of `SimpleGraph.computable_dist` (implementation detail)
 
 --| def SimpleGraph.computable_dist.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α]
 --|    (G : SimpleGraph α) [DecidableRel G.Adj] (u v : α) : ℕ
@@ -211,12 +171,6 @@ declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) (v : α) :
   · intro x _
     exact h_wd v x
 
---| def SimpleGraph.evenDistancePairs.{u_1} {α : Type u_1} [Fintype α] (G : SimpleGraph α) :
---|    Finset (α × α)
---|   The set of pairs of distinct vertices with even distance > 0.
--- `dist > 0` excludes the unreachable pairs (`dist = 0` junk).
--- total
-
 --| def SimpleGraph.minEvenDistance.{u_1} {α : Type u_1} [Fintype α] (G : SimpleGraph α) : ℕ
 --|   Minimum even distance between distinct vertices in `G`. Only positive even distances are
 --|   considered. Returns 0 if no such distance exists.
@@ -229,13 +183,6 @@ declare_well_defined {α : Type*} [Fintype α] (G : SimpleGraph α) :
     by_contra hr
     have := SimpleGraph.dist_eq_zero_of_not_reachable hr
     omega
-
---| def SimpleGraph.maxEvenDistance.{u_1} {α : Type u_1} [Fintype α] (G : SimpleGraph α) : ℕ
---|   Maximum even distance between distinct vertices in `G`. Only positive even distances are
---|   considered. Returns 0 if no such distance exists.
--- The documented `0` without positive even distances is the `⊥` of no values in `ℕ`
--- (as `maxDegree`).
--- total
 
 --| def SimpleGraph.averageEvenDistance.{u_1} {α : Type u_1} [Fintype α] (G : SimpleGraph α) :
 --|    ℚ

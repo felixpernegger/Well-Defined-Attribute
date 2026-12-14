@@ -2,14 +2,16 @@ module
 
 public import Mathlib.Data.Multiset.Count
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Data.Multiset.Defs
+public import WellDefinedMathlib.Mathlib.Data.List.Defs
+public import WellDefinedMathlib.Mathlib.Data.Set.Operations
+public import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Multiset.Count`
 
-Mirror of `Mathlib.Data.Multiset.Count` (see `scripts/mirror.py`). The imports and the `--|`
-lines (a checklist of the declarations of `Mathlib.Data.Multiset.Count`) are generated; everything
-else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Data.Multiset.Count` (see `scripts/mirror.py`). The
+imports and the `--|` lines (the signature and the docstring of the declaration tagged below them)
+are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -24,10 +26,5 @@ open WellDefined
 -- list, not only on the elements of `s`
 declare_well_defined trusted {α : Type*} (p : α → Prop) [DecidablePred p] (s : Multiset α) :
   Multiset.countP p s if ∀ x ∈ s, DefinedAt (p x)
-
---| def Multiset.count.{u_1} {α : Type u_1} [DecidableEq α] (a : α) : Multiset α → ℕ
---|   `count a s` is the multiplicity of `a` in `s`.
--- `0` for non-members is the honest count.
--- total
 
 /-! ## Tags of operations not declared in this module -/

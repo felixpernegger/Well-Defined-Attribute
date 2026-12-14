@@ -7,34 +7,14 @@ public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Convolution`
 
-Mirror of `Mathlib.Analysis.Convolution` (see `scripts/mirror.py`). The imports and the `--|`
-lines (a checklist of the declarations of `Mathlib.Analysis.Convolution`) are generated; everything
-else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Analysis.Convolution` (see `scripts/mirror.py`). The
+imports and the `--|` lines (the signature and the docstring of the declaration tagged below them)
+are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def MeasureTheory.ConvolutionExistsAt.{u𝕜, uG, uE, uE', uF} {𝕜 : Type u𝕜} {G : Type uG}
---|    {E : Type uE} {E' : Type uE'} {F : Type uF} [NormedAddCommGroup E]
---|    [NormedAddCommGroup E'] [NormedAddCommGroup F] [NontriviallyNormedField 𝕜]
---|    [NormedSpace 𝕜 E] [NormedSpace 𝕜 E'] [NormedSpace 𝕜 F] [MeasurableSpace G] [Sub G]
---|    (f : G → E) (g : G → E') (x : G) (L : E →L[𝕜] E' →L[𝕜] F)
---|    (μ : MeasureTheory.Measure G := by volume_tac) : Prop
---|   The convolution of `f` and `g` exists at `x` when the function `t ↦ L (f t) (g (x - t))` is
---|   integrable. There are various conditions on `f` and `g` to prove this.
--- total
-
---| def MeasureTheory.ConvolutionExists.{u𝕜, uG, uE, uE', uF} {𝕜 : Type u𝕜} {G : Type uG}
---|    {E : Type uE} {E' : Type uE'} {F : Type uF} [NormedAddCommGroup E]
---|    [NormedAddCommGroup E'] [NormedAddCommGroup F] [NontriviallyNormedField 𝕜]
---|    [NormedSpace 𝕜 E] [NormedSpace 𝕜 E'] [NormedSpace 𝕜 F] [MeasurableSpace G] [Sub G]
---|    (f : G → E) (g : G → E') (L : E →L[𝕜] E' →L[𝕜] F)
---|    (μ : MeasureTheory.Measure G := by volume_tac) : Prop
---|   The convolution of `f` and `g` exists when the function `t ↦ L (f t) (g (x - t))` is
---|   integrable for all `x : G`. There are various conditions on `f` and `g` to prove this.
--- total
 
 --| def MeasureTheory.convolution.{u𝕜, uG, uE, uE', uF} {𝕜 : Type u𝕜} {G : Type uG}
 --|    {E : Type uE} {E' : Type uE'} {F : Type uF} [NormedAddCommGroup E]

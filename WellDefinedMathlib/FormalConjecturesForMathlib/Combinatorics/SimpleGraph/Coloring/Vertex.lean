@@ -2,72 +2,25 @@ module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique
-public import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
-public import WellDefinedMathlib.Mathlib.Algebra.Order.Round
-public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
+public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
+public import WellDefinedMathlib.Mathlib.Algebra.Order.Floor.Defs
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Clique
+public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
+public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
 public import WellDefinedMathlib.Mathlib.Data.PNat.Basic
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex`
 
-Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex` (see
-`scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
-`FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex`) are generated; everything
-else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in
+`FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex` (see `scripts/mirror.py`).
+The imports and the `--|` lines (the signature and the docstring of the declaration tagged below
+them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def SimpleGraph.IsCriticalEdges.{u_1} {V : Type u_1} (G : SimpleGraph V)
---|    (edges : Set (Sym2 V)) : Prop
---|   A set of edges is critical if deleting them reduces the chromatic number.
--- total
-
---| def SimpleGraph.IsCriticalEdge.{u_1} {V : Type u_1} (G : SimpleGraph V) (e : Sym2 V) :
---|    Prop
---|   An edge is critical if deleting it reduces the chromatic number.
--- total
-
---| def SimpleGraph.Subgraph.IsCriticalVerts.{u_1} {V : Type u_1} {G : SimpleGraph V}
---|    (verts : Set V) (G' : G.Subgraph) : Prop
---|   A set of vertices is critical if deleting them reduces the chromatic number.
--- total
-
---| def SimpleGraph.Subgraph.IsCriticalVertex.{u_1} {V : Type u_1} {G : SimpleGraph V} (v : V)
---|    (G' : G.Subgraph) : Prop
---|   A vertex is critical if deleting it reduces the chromatic number.
--- total
-
---| def SimpleGraph.IsCritical.{u_1} {V : Type u_1} (G : SimpleGraph V) (k : ℕ) : Prop
---|   A graph `G` is `k`-critical (or vertex-critical) if its chromatic number is `k`, and deleting
---|   any single vertex reduces the chromatic number.
--- total
-
---| def SimpleGraph.Cocolorable.{u_1} {V : Type u_1} (G : SimpleGraph V) (n : ℕ) : Prop
---|   `G.Cocolorable n` means that the vertices of `G` can be colored with `n` colors so that each
---|   color class induces either an independent set or a complete graph.
--- total
-
---| def SimpleGraph.cochromaticNumber.{u_1} {V : Type u_1} (G : SimpleGraph V) : ℕ∞
---|   The cochromatic number of a graph is the minimal number of colors needed to color its vertices
---|   so that each color class induces either an independent set or a complete graph. This is `⊤`
---|   (infinity) iff `G` isn't cocolorable with finitely many colors.
---|
---|   If `G` is cocolorable, then `ENat.toNat G.cochromaticNumber` is the `ℕ`-valued cochromatic
---|   number.
--- `⨅` in `ℕ∞`: `⊤` if not finitely cocolorable, as documented.
--- total
-
---| def SimpleGraph.chromaticCardinal.{u} {V : Type u} (G : SimpleGraph V) : Cardinal.{u}
---|   The chromatic cardinal is the minimal number of colors need to color it. In contrast to
---|   `chromaticNumber`, which assigns `⊤ : ℕ∞` to all non-finitely colorable graphs, this
---|   definition returns a `Cardinal` and can therefore distinguish between different infinite
---|   chromatic numbers.
--- `sInf` of a nonempty set of cardinals (`V` itself colours `G`).
--- total
 
 --| def SimpleGraph.indepNumK.{u_1} {V : Type u_1} (G : SimpleGraph V) (k : ℕ) : ℕ
 --|   The maximum size of the union of k finite independent sets.
@@ -108,18 +61,6 @@ declare_well_defined {V : Type*} (G : SimpleGraph V) (k : ℕ) :
           Finset.sum_le_sum fun i _ => by
             rw [← Set.ncard_eq_toFinset_card _ (key _ (hf i)).1]; exact (key _ (hf i)).2
       _ = k * B := by simp
-
---| def SimpleGraph.CDSColorable.{u_2} {α : Type u_2} [Fintype α] (G : SimpleGraph α) : Prop
---|   A finite graph is CDS-colorable if it has a proper coloring by natural numbers such that for
---|   all `k > 0`, the number of vertices with color `< k` equals the maximum size of the union of
---|   `k` independent sets.
--- total
-
---| def SimpleGraph.IsRainbow.{u_4, u_5, u_6} {α : Type u_4} {V : Type u_5} {K : Type u_6}
---|    {H : SimpleGraph α} {G : SimpleGraph V} (f : H →g G) (c : G.EdgeLabeling K) : Prop
---|   A homomorphism `f : H →g G` is rainbow for an edge labeling `c` of `G` if it maps distinct
---|   edges of `H` to edges of `G` with distinct labels.
--- total
 
 --| def SimpleGraph.antiRamseyNum.{u_4} {α : Type u_4} [Fintype α] (H : SimpleGraph α)
 --|    (n : ℕ) : ℕ

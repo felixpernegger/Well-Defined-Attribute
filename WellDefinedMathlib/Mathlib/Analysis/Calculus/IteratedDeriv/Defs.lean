@@ -3,17 +3,14 @@ module
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
-public import WellDefinedMathlib.Mathlib.Analysis.Normed.Operator.Mul
 public import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
-public import WellDefinedMathlib.Mathlib.GroupTheory.Perm.Sign
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Calculus.IteratedDeriv.Defs`
 
-Mirror of `Mathlib.Analysis.Calculus.IteratedDeriv.Defs` (see `scripts/mirror.py`). The imports
-and the `--|` lines (a checklist of the declarations of
-`Mathlib.Analysis.Calculus.IteratedDeriv.Defs`) are generated; everything else is edited by hand. A
-tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Analysis.Calculus.IteratedDeriv.Defs` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

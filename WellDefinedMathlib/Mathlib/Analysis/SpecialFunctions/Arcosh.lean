@@ -6,14 +6,14 @@ public import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.LogDeriv
 public import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import WellDefinedMathlib.Mathlib.Data.ZMod.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Arcosh`
 
-Mirror of `Mathlib.Analysis.SpecialFunctions.Arcosh` (see `scripts/mirror.py`). The imports and
-the `--|` lines (a checklist of the declarations of `Mathlib.Analysis.SpecialFunctions.Arcosh`) are
-generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Analysis.SpecialFunctions.Arcosh` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -26,13 +26,5 @@ declare_well_defined (x : ℝ) : Real.arcosh x if 1 ≤ x by
   · nlinarith
   · have : 0 ≤ x ^ 2 - 1 := by nlinarith
     positivity
-
---| def Real.coshPartialEquiv : PartialEquiv ℝ ℝ
---|   `Real.cosh` as a `PartialEquiv` from $[0, ∞)$ to $[1, ∞)$.
--- total
-
---| def Real.coshOpenPartialHomeomorph : OpenPartialHomeomorph ℝ ℝ
---|   `Real.cosh` as an `OpenPartialHomeomorph` from $(0, ∞)$ to $(1, ∞)$.
--- total
 
 /-! ## Tags of operations not declared in this module -/

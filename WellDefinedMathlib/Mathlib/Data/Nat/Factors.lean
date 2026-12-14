@@ -2,20 +2,17 @@ module
 
 public import Mathlib.Data.Nat.Factors
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
-public import WellDefinedMathlib.Mathlib.Algebra.Ring.Hom.Defs
 public import WellDefinedMathlib.Mathlib.Data.List.Defs
 public import WellDefinedMathlib.Mathlib.Data.Nat.Find
 public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
 public import WellDefinedMathlib.Mathlib.Data.Set.Operations
-public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Nat.Factors`
 
-Mirror of `Mathlib.Data.Nat.Factors` (see `scripts/mirror.py`). The imports and the `--|` lines
-(a checklist of the declarations of `Mathlib.Data.Nat.Factors`) are generated; everything else is
-edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Data.Nat.Factors` (see `scripts/mirror.py`). The
+imports and the `--|` lines (the signature and the docstring of the declaration tagged below them)
+are generated; everything else is written by hand.
 -/
 
 @[expose] public section

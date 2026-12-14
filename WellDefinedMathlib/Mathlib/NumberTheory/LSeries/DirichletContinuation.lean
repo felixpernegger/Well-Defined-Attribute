@@ -2,17 +2,16 @@ module
 
 public import Mathlib.NumberTheory.LSeries.DirichletContinuation
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.NumberTheory.GaussSum
 public import WellDefinedMathlib.Mathlib.NumberTheory.LSeries.RiemannZeta
 public import WellDefinedMathlib.Mathlib.NumberTheory.PrimeCounting
+public import WellDefinedMathlib.Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.LSeries.DirichletContinuation`
 
-Mirror of `Mathlib.NumberTheory.LSeries.DirichletContinuation` (see `scripts/mirror.py`). The
-imports and the `--|` lines (a checklist of the declarations of
-`Mathlib.NumberTheory.LSeries.DirichletContinuation`) are generated; everything else is edited by
-hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.NumberTheory.LSeries.DirichletContinuation` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -62,12 +61,5 @@ declare_well_defined {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) :
   · intro h
     exact absurd (Nat.cast_eq_zero.1 h) (NeZero.ne N)
   · simp [Complex.cpow_eq_zero_iff, NeZero.ne]
-
---| abbrev DirichletCharacter.LFunctionTrivChar₁ (n : ℕ) [NeZero n] : ℂ → ℂ
---|   The function obtained by "multiplying away" the pole of `L χ` for a trivial Dirichlet
---|   character `χ`. Its (negative) logarithmic derivative is used to prove Dirichlet's Theorem on
---|   primes in arithmetic progression.
--- The pole is multiplied away and the value at `1` is the residue.
--- total
 
 /-! ## Tags of operations not declared in this module -/

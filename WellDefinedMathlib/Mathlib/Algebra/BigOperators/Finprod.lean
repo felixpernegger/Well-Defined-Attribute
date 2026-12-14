@@ -5,22 +5,17 @@ import all Mathlib.Algebra.BigOperators.Finprod
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-public import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
-public import WellDefinedMathlib.Mathlib.Data.Finset.Max
-public import WellDefinedMathlib.Mathlib.Data.Finset.Powerset
-public import WellDefinedMathlib.Mathlib.Data.Finset.Prod
-public import WellDefinedMathlib.Mathlib.Data.Fintype.Card
-public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
 public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
+public import WellDefinedMathlib.Mathlib.Data.Nat.Find
 public import WellDefinedMathlib.Mathlib.Data.PNat.Basic
 public import WellDefinedMathlib.Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-!
 # Well-definedness tags for `Mathlib.Algebra.BigOperators.Finprod`
 
-Mirror of `Mathlib.Algebra.BigOperators.Finprod` (see `scripts/mirror.py`). The imports and the
-`--|` lines (a checklist of the declarations of `Mathlib.Algebra.BigOperators.Finprod`) are
-generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Algebra.BigOperators.Finprod` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

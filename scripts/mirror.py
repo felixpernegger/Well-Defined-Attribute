@@ -15,32 +15,31 @@ and whose rest is hand-written. `#well_defined_home` prints where a tag belongs.
 A mirror module consists of
 * the import block at the top, generated, except for `import all M` lines, added by hand where a
   checked tag needs a value that `M` does not expose (its check fails naming `M`);
-* lines starting with `--|`: a review checklist of the declarations of `Mathlib.M` (signature
+* lines starting with `--|`: the *entry* of a tagged declaration of `Mathlib.M` (its signature
   and docstring), generated;
-* everything else, edited by hand. A tag for a declaration goes below its checklist entry; tags
-  of operations declared elsewhere (e.g. `a / b` for a class declared in `Mathlib.M`) go below
-  the heading `TAIL_HEADING` at the end.
+* everything else, written by hand. The tags of a declaration go below its entry; tags of
+  operations declared elsewhere (e.g. `a / b` for a class declared in `Mathlib.M`) go below the
+  heading `TAIL_HEADING` at the end.
 
-A checklist entry counts as reviewed if a tag of the mirror mentions it (`if []` marks it as total),
-or if one of its hand-written lines is `-- total` (reviewed, no junk value) or starts with
-`-- skip:` (out of scope, with a reason). A comment starting with `-- Questionable` must have an
-entry in `Questionable/<library>.md` naming the declaration in backticks (or, outside a
-checklist entry, linking the mirror file).
+To tag a declaration `Foo.bar` of `Mathlib.M`, write the line `--| def Foo.bar` and the tag below
+it; `sync` completes the line to the signature and the docstring, and keeps them up to date. An
+entry without hand-written lines is removed. Which declarations need a tag is reported by
+`untagged`: a definition without a tag counts as always well defined, which is justified unless
+it directly uses terms whose tag has conditions. A comment starting with `-- Questionable` must
+have an entry in `Questionable/<library>.md` naming the declaration in backticks (or, outside an
+entry, linking the mirror file).
 
 Commands (run from anywhere; Lean runs one process at a time):
   add MODULE…   create the mirrors of the given modules, then `sync` (`sync --core` if they are
                 all core modules)
-  sync [--core] rewire the imports, build, dump, refresh the checklists; with `--core`, only the
+  sync [--core] rewire the imports, build, dump, refresh the entries; with `--core`, only the
                 mirror of core (no Mathlib, seconds)
-  build         build the vendored library and the mirror one module at a time
+  build         build the vendored libraries and the mirror one module at a time
   dump [--core] write the JSON dump of `scripts/MirrorDump.lean` (`MirrorDumpCore.lean`)
-  check [-v]    report misplaced tags, stale imports, questionable comments without an entry and
-                review coverage (from the last dumps)
-  triage [PREFIX]
-                list the unreviewed declarations of the mirrored modules (under `PREFIX`),
-                most likely junk first, with their signals
+  check         report misplaced tags, stale imports, mirror modules without tags and
+                questionable comments without an entry (from the last dumps)
   bump          after updating Mathlib or the toolchain: `sync` and `check`, reporting removed
-                modules and declarations and new declarations
+                modules and the tagged declarations that no longer exist
   untagged [--core] [--last] [-v] [PREFIX…]
                 the linter `linter.wellDefined.untagged` for the mirrored libraries: list their
                 definitions without a tag that directly use terms whose tag has conditions (in
@@ -48,19 +47,6 @@ Commands (run from anywhere; Lean runs one process at a time):
                 `--last`, from the last report; `-v` lists the definitions). Uses the mirror as
                 it is built (`build` first). Only these definitions need a tag: the others only
                 use terms that are always well defined (`WellDefined.MirrorUntagged`)
-  scan          write the scan of all of Mathlib (`scripts/MirrorScan.lean`): each definition
-                with its uses in Mathlib's statements, junk lemmas and signals (~10 min)
-  usage ROOT    count the definitions used by the statements of the formal-conjectures checkout
-                `ROOT` (`scripts/StatementUsage.lean`, ~7 min), into `USAGE_FILE`
-  plan [--next K]
-                rank the modules of Mathlib for tagging (from the scan and the usage counts) and
-                write `Priority.md`; with `--next K`, only print the first K unmirrored ones
-
-Which modules to tag: a definition of Mathlib returning data is a *candidate* if formal-conjectures
-uses it in `MIN_STATEMENTS` statements, or it has a junk lemma (`¬p → f x = 0`, see
-`WellDefined.MirrorScan`) and `MIN_USES_JUNK` uses in Mathlib's statements, or it has a triage
-signal and `MIN_USES_SIGNAL` uses. Modules are ranked by the weights of their candidates
-(`candidate_weight`); `plan --next 15` gives the next batch for `add`.
 """
 
 import json
@@ -96,31 +82,22 @@ SOURCES = {
     "Std": CORE_SOURCES,
 }
 CORE_ROOTS = ("Init", "Std")
-VENDORED = "FormalConjecturesForMathlib"  # the one whose statements `usage` and `plan` count
-VENDORED_LIBS = (VENDORED, "LiveLeanTriathlonSorry")
-DUMP_FILE = REPO / ".lake" / "wd_mirror_new.json"
-CORE_DUMP_FILE = REPO / ".lake" / "wd_mirror_new_core.json"
+VENDORED_LIBS = ("FormalConjecturesForMathlib", "LiveLeanTriathlonSorry")
+DUMP_FILE = REPO / ".lake" / "mirror_dump.json"
+CORE_DUMP_FILE = REPO / ".lake" / "mirror_dump_core.json"
 DUMP_SCRIPT = REPO / "scripts" / "MirrorDump.lean"
 CORE_DUMP_SCRIPT = REPO / "scripts" / "MirrorDumpCore.lean"
-# The scan does not depend on the tags (the old design wrote the same file).
-SCAN_FILE = REPO / ".lake" / "wd_scan.json"
-SCAN_SCRIPT = REPO / "scripts" / "MirrorScan.lean"
-UNTAGGED_FILE = REPO / ".lake" / "wd_untagged.jsonl"
+UNTAGGED_FILE = REPO / ".lake" / "mirror_untagged.jsonl"
 UNTAGGED_SCRIPT = REPO / "scripts" / "MirrorUntagged.lean"
 CORE_UNTAGGED_SCRIPT = REPO / "scripts" / "MirrorUntaggedCore.lean"
 UNTAGGED_TOOLS = "WellDefined.MirrorUntagged"
-USAGE_SCRIPT = REPO / "scripts" / "StatementUsage.lean"
-USAGE_FILE = REPO / "scripts" / "data" / "statement_usage.tsv"
-THEOREMS_FILE = REPO / "scripts" / "data" / "statement_theorems.tsv"
-USAGE_ROOT = "FormalConjectures"
-PRIORITY_FILE = REPO / "Priority.md"
 
 PREFIX = "WellDefinedMathlib."
 ROOT_LIB = "WellDefinedMathlib"
 CORE = "WellDefinedMathlib.Core"
 LIBRARY = "WellDefined"
-# The Lean side of the dump and the scan; not imported by `LIBRARY` (see `WellDefined.Mirror`).
-TOOLS = "WellDefined.MirrorScan"
+# The Lean side of the dump; not imported by `LIBRARY` (see `WellDefined.Mirror`).
+TOOLS = "WellDefined.MirrorDump"
 # Unmirrored modules whose declarations are tagged by hand in `WellDefinedMathlib.Core`
 CORE_EXTRA_IMPORTS = ["Batteries.Data.List.Basic"]
 GEN = "--|"
@@ -331,16 +308,20 @@ def write_if_changed(path, text):
     return True
 
 
+def about(mod):
+    """The text of the module docstring of the mirror of `mod`."""
+    return textwrap.fill(
+        f"The tags that can first be stated in `{mod}` (see `scripts/mirror.py`). The imports and "
+        "the `--|` lines (the signature and the docstring of the declaration tagged below them) "
+        "are generated; everything else is written by hand.", WIDTH)
+
+
 def skeleton(mod):
-    about = textwrap.fill(
-        f"Mirror of `{mod}` (see `scripts/mirror.py`). The imports and the `--|` lines (a "
-        f"checklist of the declarations of `{mod}`) are generated; everything else is edited by "
-        "hand. A tag goes below the checklist entry of its head.", WIDTH)
     return f"""
 /-!
 # Well-definedness tags for `{mod}`
 
-{about}
+{about(mod)}
 -/
 
 @[expose] public section
@@ -364,7 +345,7 @@ core) and every module of the mirror of Mathlib.
     write_if_changed(ROOT_FILE, with_imports(imports, rest))
 
 
-# The checklist
+# The entries of the tagged declarations
 
 def doc_lines(doc):
     """The docstring `doc` wrapped to fit after `--|   `: the lines of a paragraph or list item
@@ -396,8 +377,8 @@ def doc_lines(doc):
 
 
 def generated_lines(decl):
-    """The `--|` lines of the checklist entry of `decl`: `--| kind signature`, then indented
-    lines (the rest of the signature and the docstring)."""
+    """The `--|` lines of the entry of `decl`: `--| kind signature`, then indented lines (the
+    rest of the signature and the docstring)."""
     sig = decl["signature"].split("\n")
     lines = [f"{GEN} {decl['kind']} {sig[0]}"] + [f"{GEN}  {s}" for s in sig[1:]]
     if decl["kind"] != "instance" and decl["doc"]:
@@ -412,8 +393,8 @@ KINDS = ("def", "abbrev", "opaque", "instance")
 
 
 def entry_name(line):
-    """The declaration whose checklist entry starts with `line`, if it starts one (only these
-    lines are not indented after `--| `)."""
+    """The declaration whose entry starts with `line`, if it starts one (only these lines are
+    not indented after `--| `). The line may be a stub, `--| def Foo.bar`."""
     if not line.startswith(GEN + " ") or line[len(GEN) + 1:len(GEN) + 2] in ("", " "):
         return None
     words = line[len(GEN) + 1:].split()
@@ -426,8 +407,8 @@ def entry_name(line):
 
 
 def parse_body(body):
-    """Split the part of a mirror module below its imports into the text before the checklist,
-    the checklist entries (name, generated lines, hand-written lines) and the rest."""
+    """Split the part of a mirror module below its imports into the text before the first entry,
+    the entries (name, generated lines, hand-written lines) and the rest (from `TAIL_HEADING`)."""
     lines = body.split("\n")
     tail_at = next((i for i, l in enumerate(lines) if l.strip() == TAIL_HEADING), len(lines))
     tail = lines[tail_at:]
@@ -454,42 +435,32 @@ def trim(lines):
     return lines
 
 
-def refresh_checklist(text, decls):
-    """`text` with its checklist entries replaced by those of `decls`, keeping the hand-written
-    lines of each entry. Returns the new text and the names of added and removed declarations."""
+def refresh_entries(text, decls):
+    """`text` with the generated lines of its entries replaced by those of `decls` (the
+    declarations of the mirrored module), in the order of `text`. An entry without hand-written
+    lines is dropped; an entry whose declaration is not in `decls` is kept, marked `REMOVED`.
+    Returns the new text and the names of the declarations marked `REMOVED` now."""
     imports, body = split_imports(text)
     pre, entries, tail = parse_body(body)
-    old = {name: (gen, own) for name, gen, own in entries}
-    names = {d["name"] for d in decls}
+    by_name = {d["name"]: d for d in decls}
     out = trim(pre) + [""]
-    added = []
-    for d in decls:
-        out += generated_lines(d)
-        if d["name"] in old:
-            own = trim(old[d["name"]][1])
-        else:
-            own = []
-            added.append(d["name"])
-        out += own + [""]
     removed = []
-    for name, (gen, own) in old.items():
-        if name in names:
-            continue
+    for name, gen, own in entries:
         own = trim(own)
-        if not gen[0].startswith(f"{GEN} REMOVED"):
-            removed.append(name)
         if not own:
             continue  # nothing hand-written to keep
-        if gen[0].startswith(f"{GEN} REMOVED"):
+        if name in by_name:
+            out += generated_lines(by_name[name])
+        elif gen[0].startswith(f"{GEN} REMOVED"):
             out += gen
         else:
-            out += [f"{GEN} REMOVED in this version: {gen[0][len(GEN) + 1:]}"]
+            removed.append(name)
+            out += [f"{GEN} REMOVED in this version: {gen[0][len(GEN) + 1:]}"] + gen[1:]
         out += own + [""]
     if not tail:
         tail = [TAIL_HEADING, ""]
     out += tail
-    return (with_imports(imports, "\n" + "\n".join(out), import_alls(text)), added,
-            removed)
+    return with_imports(imports, "\n" + "\n".join(out), import_alls(text)), removed
 
 
 # Lean
@@ -647,8 +618,8 @@ def existing_and_orphans():
 
 
 def cmd_sync(core_only=False):
-    """Returns the added and removed declarations of each module, and the orphans. With
-    `core_only`, only the mirror of core is synced."""
+    """Returns the tagged declarations of each module that no longer exist, and the orphans.
+    With `core_only`, only the mirror of core is synced."""
     mods, orphans = existing_and_orphans()
     for m in orphans:
         print(f"ORPHAN: {m} no longer exists in {m.split('.')[0]}; move the tags of "
@@ -671,7 +642,7 @@ def cmd_sync(core_only=False):
     if failed:
         sys.exit("the mirror does not build: " + ", ".join(sorted(failed)))
     data = dump(mods, core_only)
-    # The checklists of core come from the dump without Mathlib, whose notation (`ℕ` for `Nat`)
+    # The entries of core come from the dump without Mathlib, whose notation (`ℕ` for `Nat`)
     # would otherwise change them back and forth between `sync` and `sync --core`.
     core_data = data if core_only else dump(mods, True)
     changes = {}
@@ -680,9 +651,9 @@ def cmd_sync(core_only=False):
             continue
         path = mirror_path(mod)
         decls = (core_data if is_core(mod) else data)["decls"].get(mod, [])
-        text, added, removed = refresh_checklist(path.read_text(encoding="utf-8"), decls)
+        text, removed = refresh_entries(path.read_text(encoding="utf-8"), decls)
         write_if_changed(path, text)
-        changes[mod] = (added, removed)
+        changes[mod] = removed
     return changes, orphans
 
 
@@ -698,26 +669,6 @@ def cmd_add(new):
                                             skeleton(mod)))
         print(f"created {path.relative_to(REPO)}")
     cmd_sync(core_only=all(is_core(m) for m in new))
-
-
-MARKER_TOTAL = "-- total"
-MARKER_SKIP = "-- skip:"
-
-
-def markers(mod):
-    """The declarations of the checklist of the mirror of `mod` marked `-- total` or
-    `-- skip: …`, as a map to `"total"` or `"skip"`."""
-    _, body = split_imports(mirror_path(mod).read_text(encoding="utf-8"))
-    _, entries, _ = parse_body(body)
-    out = {}
-    for name, _, own in entries:
-        for line in own:
-            s = line.strip()
-            if s == MARKER_TOTAL:
-                out[name] = "total"
-            elif s.startswith(MARKER_SKIP):
-                out[name] = "skip"
-    return out
 
 
 def questionable_problems(mods):
@@ -740,21 +691,11 @@ def questionable_problems(mods):
                                 f"`{name}` ({rel})")
             elif name is None and rel not in text:
                 problems.append(f"QUESTIONABLE without an entry in {md.relative_to(REPO)}: "
-                                f"a comment of {rel} outside of the checklist")
+                                f"a comment of {rel} outside of an entry")
     return problems
 
 
-def tagged_decls(data):
-    """For each constant mentioned by a tag of the mirror, whether each such tag is total."""
-    tagged = {}
-    for tags in data["mirror"].values():
-        for t in tags:
-            for c in t["mentions"]:
-                tagged.setdefault(c, []).append(t["total"])
-    return tagged
-
-
-def cmd_check(verbose):
+def cmd_check():
     data = load_dump()
     mods, orphans = existing_and_orphans()
     graph = Graph(data["modules"])
@@ -777,6 +718,12 @@ def cmd_check(verbose):
         if mod in data["modules"] and text != expected:
             print(f"STALE IMPORTS: {mirror_path(mod).relative_to(REPO)} (run `sync`)")
             problems += 1
+        if mirror_of(mod) not in data["mirror"]:
+            print(f"NOT DUMPED: {mirror_path(mod).relative_to(REPO)} (run `sync`)")
+            problems += 1
+        elif not data["mirror"][mirror_of(mod)]:
+            print(f"NO TAGS: {mirror_path(mod).relative_to(REPO)} (delete it and run `sync`)")
+            problems += 1
     text = CORE_FILE.read_text(encoding="utf-8")
     if text != with_imports(core_imports(mods), split_imports(text)[1]):
         print(f"STALE IMPORTS: {CORE_FILE.relative_to(REPO)} (run `sync`)")
@@ -784,109 +731,10 @@ def cmd_check(verbose):
     for p in questionable_problems(mods):
         print(p)
         problems += 1
-    # Coverage: a declaration is reviewed if it occurs in the pattern of a tag of the mirror or is
-    # marked `-- total` or `-- skip: …` in the checklist.
-    tagged = tagged_decls(data)
-    print(f"\n{'module':60} {'defs':>5} {'conds':>6} {'total':>6} {'skip':>5} {'open':>5}")
-    for mod in mods:
-        if mod not in data["decls"]:
-            print(f"{mod:60} (not dumped yet; run `sync`)")
-            continue
-        marked = markers(mod)
-        decls = [d for d in data["decls"][mod] if d["kind"] != "instance"]
-        conds = [d for d in decls if d["name"] in tagged and not all(tagged[d["name"]])]
-        total = [d for d in decls if d not in conds and (
-            d["name"] in tagged or marked.get(d["name"]) == "total")]
-        skip = [d for d in decls if d not in conds and d not in total and d["name"] in marked]
-        todo = [d for d in decls if d["name"] not in tagged and d["name"] not in marked]
-        print(f"{mod:60} {len(decls):5} {len(conds):6} {len(total):6} {len(skip):5} "
-              f"{len(todo):5}")
-        if verbose:
-            for d in todo:
-                print(f"    {d['name']}")
-    if SCAN_FILE.exists() and USAGE_FILE.exists():
-        cands = candidates(load_scan(), load_usage()[0])
-        status = review_status(data, mods, cands)
-        done = [c for c in cands.values() if status[c.name] in REVIEWED]
-        weight = sum(c.statements for c in cands.values())
-        print(f"\nPriority coverage: {len(done)} of {len(cands)} candidates reviewed, "
-              f"{sum(c.statements for c in done) / max(weight, 1):.0%} of their uses in "
-              f"statements (see {PRIORITY_FILE.relative_to(REPO)})")
-        if THEOREMS_FILE.exists():
-            print(statement_coverage(data, mods))
+    tags = [t for mirror_mod, ts in data["mirror"].items() if mirror_mod != ROOT_LIB for t in ts]
+    print(f"{len(mods)} mirror modules, {len(tags)} tags "
+          f"({sum(1 for t in tags if t['total'])} without conditions), {problems} problems")
     return problems
-
-
-# Triage: signals of junk values. The dump gives `bang`, `panic`, `default` and `guarded`
-# (see `WellDefined.MirrorDump.signals`); `doc` is a match of `DOC_SIGNAL` in the docstring.
-
-DOC_SIGNAL = re.compile(
-    r"returns? (?:the )?`?default|default value|`default`|panic|out of bounds|out-of-bounds"
-    r"|not found|invalid|junk|truncat|saturat|wraps? around|wrapping|clamp|unspecified"
-    r"|returns? (?:`?0`?|zero|the length|`?\[\]`?|`?none`?)\b"
-    r"|if .{0,40}\b(?:is|are) (?:zero|`?0`?|empty)", re.IGNORECASE)
-SCORES = {"bang": 3, "panic": 3, "default": 2, "doc": 2, "guarded": -2, "junk lemma": 3,
-          "statements": 2}
-
-
-def decl_signals(d, scan=None, usage=None):
-    """The signals of the declaration `d` (of a dump or the scan); with the scan and the usage
-    counts, also `junk lemma` (it has one) and `statements` (formal-conjectures uses it)."""
-    sigs = list(d.get("signals", []))
-    if d["doc"] and DOC_SIGNAL.search(d["doc"]):
-        sigs.append("doc")
-    if scan and scan.get(d["name"], {}).get("njunk"):
-        sigs.append("junk lemma")
-    if usage and usage.get(d["name"], 0) >= MIN_STATEMENTS:
-        sigs.append("statements")
-    return sigs
-
-
-def cmd_triage(prefix):
-    data = load_dump()
-    scan = {d["name"]: d for d in load_scan()} if SCAN_FILE.exists() else None
-    usage = load_usage()[0] if USAGE_FILE.exists() else None
-    mods, _ = existing_and_orphans()
-    tagged = tagged_decls(data)
-    rows = []
-    for mod in mods:
-        if prefix and not (mod == prefix or mod.startswith(prefix + ".")):
-            continue
-        marked = markers(mod)
-        for d in data["decls"].get(mod, []):
-            if d["kind"] == "instance" or d["name"] in tagged or d["name"] in marked:
-                continue
-            sigs = decl_signals(d, scan, usage)
-            rows.append((sum(SCORES[s] for s in sigs), mod, d, sigs))
-    rows.sort(key=lambda r: (-r[0], r[1], r[2]["line"]))
-    for score, mod, d, sigs in rows:
-        doc = (d["doc"] or "").strip().split("\n")[0][:90]
-        print(f"{score:3} {d['name']}  [{', '.join(sigs)}]  ({mod}:{d['line']})")
-        if doc:
-            print(f"      {doc}")
-    print(f"\n{len(rows)} unreviewed declarations")
-
-
-# Priorities: which modules of Mathlib to tag (see the module docstring)
-
-MIN_STATEMENTS = 3
-MIN_USES_JUNK = 20
-MIN_USES_SIGNAL = 100
-PLAN_EXCLUDED = re.compile(r"Mathlib\.(Tactic|Util|Lean|Deprecated|Testing|Mathport)\b")
-REVIEWED = ("tagged", "total", "skip")
-
-
-def cmd_scan():
-    r = run(["lake", "build", LIBRARY, TOOLS])
-    if r.returncode != 0:
-        print(r.stdout[-4000:] + r.stderr[-2000:])
-        sys.exit(f"{LIBRARY} does not build")
-    env = dict(os.environ, WD_SCAN_OUT=str(SCAN_FILE))
-    r = run(["lake", "env", "lean", str(SCAN_SCRIPT.relative_to(REPO))], env)
-    if r.returncode != 0:
-        print(r.stdout[-4000:] + r.stderr[-2000:])
-        sys.exit("the scan failed")
-    print(f"wrote {SCAN_FILE.relative_to(REPO)}")
 
 
 def cmd_untagged(prefixes, core_only=False, last=False, verbose=False):
@@ -942,220 +790,13 @@ def cmd_untagged(prefixes, core_only=False, last=False, verbose=False):
     return len(flagged)
 
 
-def load_scan():
-    if not SCAN_FILE.exists():
-        sys.exit(f"no scan at {SCAN_FILE}; run `scan` first")
-    return json.loads(SCAN_FILE.read_text(encoding="utf-8"))["decls"]
-
-
-def cmd_usage(root):
-    """Run `USAGE_SCRIPT` in the formal-conjectures checkout `root`, importing its statements."""
-    root = Path(root).resolve()
-    src = root / USAGE_ROOT
-    if not src.is_dir():
-        sys.exit(f"{src} does not exist")
-    # Only built modules can be imported; the checkout is not built from here.
-    build = root / ".lake" / "build" / "lib" / "lean"
-    paths = sorted(src.rglob("*.lean"))
-    built = [p for p in paths if (build / p.relative_to(root)).with_suffix(".olean").exists()]
-    if len(built) < len(paths):
-        print(f"skipping {len(paths) - len(built)} modules that are not built in {root}")
-    # Components are quoted one by one: some contain dots (`FormalConjectures.Arxiv.«0805.3777»`).
-    mods = [".".join(c if IDENT_RE.match(c) else f"«{c}»"
-                     for c in p.relative_to(root).with_suffix("").parts) for p in built]
-    stdin = "".join(f"import {m}\n" for m in mods) + USAGE_SCRIPT.read_text(encoding="utf-8")
-    USAGE_FILE.parent.mkdir(parents=True, exist_ok=True)
-    env = dict(os.environ, WD_USAGE_OUT=str(USAGE_FILE), WD_USAGE_ROOT=USAGE_ROOT,
-               WD_USAGE_THEOREMS_OUT=str(THEOREMS_FILE))
-    print(f"$ lake env lean --stdin  (in {root}, {len(mods)} imports)", flush=True)
-    r = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=root, env=env, input=stdin,
-                       capture_output=True, text=True)
-    if r.returncode != 0:
-        print(r.stdout[-4000:] + r.stderr[-2000:])
-        sys.exit("counting the statements failed")
-    print(f"wrote {USAGE_FILE.relative_to(REPO)} and {THEOREMS_FILE.relative_to(REPO)}")
-
-
-def load_usage():
-    """The usage counts: of definitions, and of operations by carrier."""
-    defs, ops = {}, {}
-    for line in USAGE_FILE.read_text(encoding="utf-8").splitlines():
-        if line.startswith("#"):
-            continue
-        count, kind, key, _ = line.split("\t")
-        (defs if kind == "def" else ops)[key] = int(count)
-    return defs, ops
-
-
-class Candidate:
-    """A definition of Mathlib worth reviewing (see the module docstring)."""
-
-    def __init__(self, decl, statements, reasons):
-        self.name = decl["name"]
-        self.module = decl["module"]
-        self.decl = decl
-        self.statements = statements
-        self.reasons = reasons
-
-    def weight(self):
-        """Uses in statements first; uses in Mathlib and junk lemmas break ties."""
-        return (self.statements + 10 * min(self.decl["uses"], 2000) / 2000
-                + (5 if self.decl["njunk"] else 0))
-
-
-def candidates(scan, usage):
-    out = {}
-    for d in scan:
-        if d["result"] != "data" or PLAN_EXCLUDED.match(d["module"]):
-            continue
-        n = usage.get(d["name"], 0)
-        reasons = []
-        if n >= MIN_STATEMENTS:
-            reasons.append(f"{n} statements")
-        if d["njunk"] and d["uses"] >= MIN_USES_JUNK:
-            reasons.append(f"junk lemma `{d['junk'][0]}`")
-        sigs = set(decl_signals(d)) & {"bang", "panic", "default", "doc"}
-        if sigs and d["uses"] >= MIN_USES_SIGNAL:
-            reasons.append("signal " + "/".join(sorted(sigs)))
-        if reasons:
-            out[d["name"]] = Candidate(d, n, reasons)
-    return out
-
-
-def statement_coverage(data, mods):
-    """How many statements of formal-conjectures have all their definitions of Mathlib that return
-    data reviewed, and how many have all their definitions of `FormalConjecturesForMathlib`
-    reviewed as well (those of unmirrored or not vendored modules count as not reviewed)."""
-    scan = {d["name"]: d for d in load_scan()}
-    tagged = tagged_decls(data)
-    marked = {}
-    for mod in mods:
-        marked.update(markers(mod))
-    total = mathlib = full = 0
-    for line in THEOREMS_FILE.read_text(encoding="utf-8").splitlines():
-        _, _, names = line.partition("\t")
-        total += 1
-        names = names.split()
-        todo = [n for n in names if n in scan and scan[n]["result"] == "data"
-                and not PLAN_EXCLUDED.match(scan[n]["module"])
-                and n not in tagged and n not in marked]
-        if not todo:
-            mathlib += 1
-            if all(n in tagged or n in marked for n in names if n in vendored_names()):
-                full += 1
-    return (f"Statements of formal-conjectures whose definitions of Mathlib are all reviewed: "
-            f"{mathlib} of {total} ({mathlib / max(total, 1):.0%}); "
-            f"with those of {VENDORED} as well: {full} ({full / max(total, 1):.0%})")
-
-
-def vendored_names():
-    """The definitions of the vendored library used by the statements, from the usage counts."""
-    if not hasattr(vendored_names, "cache"):
-        vendored_names.cache = {
-            line.split("\t")[2] for line in USAGE_FILE.read_text(encoding="utf-8").splitlines()
-            if not line.startswith("#") and line.split("\t")[3].startswith(VENDORED)}
-    return vendored_names.cache
-
-
-def review_status(data, mods, cands):
-    """For each candidate: `tagged`, `total`, `skip`, `open` (in a mirrored module) or
-    `unmirrored`."""
-    tagged = tagged_decls(data)
-    mirrored = set(mods)
-    marked = {}
-    for mod in {c.module for c in cands.values()} & mirrored:
-        marked.update(markers(mod))
-    status = {}
-    for c in cands.values():
-        if c.name in tagged:
-            status[c.name] = "tagged"
-        elif c.name in marked:
-            status[c.name] = marked[c.name]
-        else:
-            status[c.name] = "open" if c.module in mirrored else "unmirrored"
-    return status
-
-
-def ranked_modules(cands):
-    by_mod = {}
-    for c in cands.values():
-        by_mod.setdefault(c.module, []).append(c)
-    order = sorted(by_mod, key=lambda m: (-sum(c.weight() for c in by_mod[m]), m))
-    return [(m, sorted(by_mod[m], key=lambda c: -c.weight())) for m in order]
-
-
-def module_status(data, mod, mods, tagged):
-    """`unmirrored`, `done`, or the number of open checklist entries of the mirror of `mod`."""
-    if mod not in mods:
-        return "unmirrored"
-    if mod not in data["decls"]:
-        return "not dumped"
-    marked = markers(mod)
-    todo = [d for d in data["decls"][mod] if d["kind"] != "instance"
-            and d["name"] not in tagged and d["name"] not in marked]
-    return f"{len(todo)} open" if todo else "done"
-
-
-def cmd_plan(next_k):
-    scan, (usage, ops) = load_scan(), load_usage()
-    cands = candidates(scan, usage)
-    ranked = ranked_modules(cands)
-    mods, _ = existing_and_orphans()
-    if next_k is not None:
-        print(" ".join([m for m, _ in ranked if m not in mods][:next_k]))
-        return
-    data = load_dump()
-    tagged = tagged_decls(data)
-    status = review_status(data, mods, cands)
-    total = sum(c.statements for c in cands.values())
-    header = USAGE_FILE.read_text(encoding="utf-8").splitlines()[0].lstrip("# ")
-    lines = [
-        "# Priorities for tagging Mathlib",
-        "",
-        "Generated by `python3 scripts/mirror.py plan`; do not edit. The rules are in the",
-        "docstring of `scripts/mirror.py`: a *candidate* is a definition returning data that",
-        "the statements of formal-conjectures use, or that has a junk lemma or a triage signal and",
-        f"is used often in Mathlib. Statements: {header}.",
-        "",
-        f"{len(cands)} candidates in {len(ranked)} modules; "
-        f"{sum(1 for c in cands.values() if status[c.name] in REVIEWED)} reviewed.",
-        "",
-        "| rank | module | status | cumulative uses | candidates (✓ reviewed) |",
-        "|---:|---|---|---:|---|",
-    ]
-    acc = 0
-    for i, (mod, cs) in enumerate(ranked, 1):
-        acc += sum(c.statements for c in cs)
-        names = ", ".join(f"`{c.name}`{' ✓' if status[c.name] in REVIEWED else ''} "
-                          f"({'; '.join(c.reasons)})" for c in cs)
-        lines.append(f"| {i} | `{mod}` | {module_status(data, mod, mods, tagged)} | "
-                     f"{acc / max(total, 1):.0%} | {names} |")
-    lines += [
-        "",
-        "## Operations by carrier",
-        "",
-        "Junk values of notation (`a - b` in `ℝ≥0∞`) are tagged where the instance's class is",
-        "declared, so they do not show up above. Number of statements using each:",
-        "",
-        "| statements | operation |",
-        "|---:|---|",
-    ]
-    lines += [f"| {n} | `{op}` |" for op, n in sorted(ops.items(), key=lambda kv: -kv[1])
-              if n >= MIN_STATEMENTS]
-    write_if_changed(PRIORITY_FILE, "\n".join(lines) + "\n")
-    print(f"wrote {PRIORITY_FILE.relative_to(REPO)}: {len(cands)} candidates in {len(ranked)} "
-          f"modules")
-
-
 def cmd_bump():
     changes, orphans = cmd_sync()
-    print("\nChanges of the checklists:")
-    for mod, (added, removed) in changes.items():
-        if added or removed:
-            print(f"  {mod}: {len(added)} new, {len(removed)} removed")
-            for n in removed:
-                print(f"    removed: {n}")
-    return cmd_check(False)
+    for mod, removed in changes.items():
+        for n in removed:
+            print(f"REMOVED: `{n}` is no longer declared in {mod}; move or delete its tags in "
+                  f"{mirror_path(mod).relative_to(REPO)}")
+    return cmd_check() + sum(len(r) for r in changes.values())
 
 
 def main(argv):
@@ -1174,24 +815,13 @@ def main(argv):
     elif cmd == "dump":
         dump(existing_and_orphans()[0], "--core" in args)
     elif cmd == "check":
-        return 1 if cmd_check("-v" in args) else 0
-    elif cmd == "triage":
-        cmd_triage(args[0] if args else None)
+        return 1 if cmd_check() else 0
     elif cmd == "bump":
         return 1 if cmd_bump() else 0
     elif cmd == "untagged":
         flags = ("--core", "--last", "-v")
         cmd_untagged([unquote(a) for a in args if a not in flags], "--core" in args,
                      "--last" in args, "-v" in args)
-    elif cmd == "scan":
-        cmd_scan()
-    elif cmd == "usage" and len(args) == 1:
-        cmd_usage(args[0])
-    elif cmd == "plan":
-        n = args[args.index("--next") + 1:][:1] if "--next" in args else []
-        if "--next" in args and not (n and n[0].isdigit()):
-            sys.exit("usage: mirror.py plan [--next N]")
-        cmd_plan(int(n[0]) if n else None)
     else:
         print(__doc__)
         return 2

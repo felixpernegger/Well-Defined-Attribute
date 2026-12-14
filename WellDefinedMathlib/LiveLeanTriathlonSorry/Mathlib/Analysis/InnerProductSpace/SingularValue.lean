@@ -3,23 +3,22 @@ module
 public import LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.SingularValue
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
-public import WellDefinedMathlib.Mathlib.Algebra.Polynomial.HasseDeriv
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
 public import WellDefinedMathlib.Mathlib.Analysis.Convex.Gauge
-public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
 public import WellDefinedMathlib.Mathlib.Analysis.Normed.Algebra.Exponential
-public import WellDefinedMathlib.Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Trace
-public import WellDefinedMathlib.Mathlib.RingTheory.Polynomial.Bernstein
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.UnitaryGroup
 
 /-!
 # Well-definedness tags for `LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.SingularValue`
 
-Mirror of `LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.SingularValue` (see
-`scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
-`LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.SingularValue`) are generated; everything
-else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in
+`LiveLeanTriathlonSorry.Mathlib.Analysis.InnerProductSpace.SingularValue` (see `scripts/mirror.py`).
+The imports and the `--|` lines (the signature and the docstring of the declaration tagged below
+them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

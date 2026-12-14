@@ -42,7 +42,7 @@ def mirroredRoots : List Name :=
 /-- The mirrored libraries of core, whose mirrors `WellDefinedMathlib.Core` imports. -/
 def coreRoots : List Name := [`Init, `Std]
 
-/-- The mirror of the module `mod`, e.g. `WellDefinedMathlib.Mathlib.Data.Nat.Defs`. -/
+/-- The mirror of the module `mod`, e.g. `WellDefinedMathlib.Mathlib.Data.Nat.Log`. -/
 def mirrorOf (mod : Name) : Name := mirrorRoot ++ mod
 
 /-- The module mirrored by `mod`, if `mod` is a mirror. -/
@@ -122,7 +122,7 @@ def PatternEntry.constants (entry : PatternEntry) : Array Name :=
   (#[entry.pattern] ++ entry.conds).foldl (fun cs e => pushNew cs e.getUsedConstants) #[]
 
 /-- The source file of the module `mod` in this repository, e.g.
-`WellDefinedMathlib/Mathlib/Data/Nat/Defs.lean`. -/
+`WellDefinedMathlib/Mathlib/Data/Nat/Log.lean`. -/
 def mirrorPath (mod : Name) : String :=
   "/".intercalate (mod.components.map (·.toString)) ++ ".lean"
 

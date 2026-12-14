@@ -3,17 +3,15 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import WellDefinedMathlib.Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Gamma.Basic`
 
-Mirror of `Mathlib.Analysis.SpecialFunctions.Gamma.Basic` (see `scripts/mirror.py`). The imports
-and the `--|` lines (a checklist of the declarations of
-`Mathlib.Analysis.SpecialFunctions.Gamma.Basic`) are generated; everything else is edited by hand. A
-tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Analysis.SpecialFunctions.Gamma.Basic` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

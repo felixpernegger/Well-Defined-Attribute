@@ -2,30 +2,20 @@ module
 
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.DeleteEdges
-public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Walk.Basic
-public import WellDefinedMathlib.Mathlib.Order.Interval.Multiset
+public import WellDefinedMathlib.Mathlib.Combinatorics.SimpleGraph.Finite
 
 /-!
 # Well-definedness tags for `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference`
 
-Mirror of `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference` (see
-`scripts/mirror.py`). The imports and the `--|` lines (a checklist of the declarations of
-`FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference`) are generated; everything
-else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in
+`FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference` (see `scripts/mirror.py`). The
+imports and the `--|` lines (the signature and the docstring of the declaration tagged below them)
+are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def SimpleGraph.cycleLengths.{u_1} {α : Type u_1} (G : SimpleGraph α) : Set ℕ
---|   `G.cycleLengths` is the set of lengths of the cycles in `G`.
--- total
-
---| def SimpleGraph.oddCycleLengths.{u_1} {α : Type u_1} (G : SimpleGraph α) : Set ℕ
---|   `G.oddCycleLengths` is the set of lengths of odd cycles in `G`.
--- total
 
 --| def SimpleGraph.circumference.{u_1} {α : Type u_1} (G : SimpleGraph α)
 --|    [DecidableRel G.Adj] : ℕ

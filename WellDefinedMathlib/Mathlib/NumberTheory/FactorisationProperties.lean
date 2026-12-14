@@ -3,21 +3,15 @@ module
 public import Mathlib.NumberTheory.FactorisationProperties
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Algebra.Field.Defs
-public import WellDefinedMathlib.Mathlib.Algebra.Notation.Indicator
-public import WellDefinedMathlib.Mathlib.Data.Finset.Max
-public import WellDefinedMathlib.Mathlib.Data.Int.Cast.Lemmas
 public import WellDefinedMathlib.Mathlib.Data.NNRat.Defs
-public import WellDefinedMathlib.Mathlib.Data.Nat.Bits
-public import WellDefinedMathlib.Mathlib.Data.PNat.Notation
 public import WellDefinedMathlib.Mathlib.NumberTheory.Divisors
 
 /-!
 # Well-definedness tags for `Mathlib.NumberTheory.FactorisationProperties`
 
-Mirror of `Mathlib.NumberTheory.FactorisationProperties` (see `scripts/mirror.py`). The imports
-and the `--|` lines (a checklist of the declarations of
-`Mathlib.NumberTheory.FactorisationProperties`) are generated; everything else is edited by hand. A
-tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.NumberTheory.FactorisationProperties` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

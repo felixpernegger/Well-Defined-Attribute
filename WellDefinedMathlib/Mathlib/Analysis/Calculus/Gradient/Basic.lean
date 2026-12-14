@@ -3,40 +3,21 @@ module
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import WellDefinedMathlib.Core
 public import WellDefinedMathlib.Mathlib.Analysis.Calculus.Deriv.Basic
-public import WellDefinedMathlib.Mathlib.Analysis.InnerProductSpace.PiL2
+public import WellDefinedMathlib.Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
+public import WellDefinedMathlib.Mathlib.LinearAlgebra.UnitaryGroup
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Calculus.Gradient.Basic`
 
-Mirror of `Mathlib.Analysis.Calculus.Gradient.Basic` (see `scripts/mirror.py`). The imports and
-the `--|` lines (a checklist of the declarations of `Mathlib.Analysis.Calculus.Gradient.Basic`) are
-generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Analysis.Calculus.Gradient.Basic` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def HasGradientAtFilter.{u_1, u_2} {𝕜 : Type u_1} {F : Type u_2} [RCLike 𝕜]
---|    [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F] (f : F → 𝕜)
---|    (f' x : F) (L : Filter F) : Prop
---|   A function `f` has the gradient `f'` as derivative along the filter `L` if `f x' = f x + ⟨f',
---|   x' - x⟩ + o (x' - x)` when `x'` converges along the filter `L`.
--- total
-
---| def HasGradientWithinAt.{u_1, u_2} {𝕜 : Type u_1} {F : Type u_2} [RCLike 𝕜]
---|    [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F] (f : F → 𝕜)
---|    (f' : F) (s : Set F) (x : F) : Prop
---|   `f` has the gradient `f'` at the point `x` within the subset `s` if `f x' = f x + ⟨f', x' - x⟩
---|   + o (x' - x)` where `x'` converges to `x` inside `s`.
--- total
-
---| def HasGradientAt.{u_1, u_2} {𝕜 : Type u_1} {F : Type u_2} [RCLike 𝕜]
---|    [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F] (f : F → 𝕜)
---|    (f' x : F) : Prop
---|   `f` has the gradient `f'` at the point `x` if `f x' = f x + ⟨f', x' - x⟩ + o (x' - x)` where
---|   `x'` converges to `x`.
--- total
 
 --| def gradientWithin.{u_1, u_2} {𝕜 : Type u_1} {F : Type u_2} [RCLike 𝕜]
 --|    [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F] (f : F → 𝕜)

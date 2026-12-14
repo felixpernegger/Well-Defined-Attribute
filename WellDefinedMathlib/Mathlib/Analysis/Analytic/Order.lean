@@ -7,9 +7,9 @@ public import WellDefinedMathlib.Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 /-!
 # Well-definedness tags for `Mathlib.Analysis.Analytic.Order`
 
-Mirror of `Mathlib.Analysis.Analytic.Order` (see `scripts/mirror.py`). The imports and the `--|`
-lines (a checklist of the declarations of `Mathlib.Analysis.Analytic.Order`) are generated;
-everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Analysis.Analytic.Order` (see `scripts/mirror.py`).
+The imports and the `--|` lines (the signature and the docstring of the declaration tagged below
+them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section

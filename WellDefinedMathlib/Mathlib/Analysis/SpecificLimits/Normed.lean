@@ -2,33 +2,30 @@ module
 
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import WellDefinedMathlib.Mathlib.Analysis.Asymptotics.Defs
+public import WellDefinedMathlib.Mathlib.Data.ENat.Lattice
+public import WellDefinedMathlib.Mathlib.Data.EReal.Inv
 public import WellDefinedMathlib.Mathlib.Data.Nat.Prime.Defs
+public import WellDefinedMathlib.Mathlib.Data.Set.Card
 public import WellDefinedMathlib.Mathlib.Dynamics.PeriodicPts.Defs
-public import WellDefinedMathlib.Mathlib.GroupTheory.Coset.Defs
-public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Maps
-public import WellDefinedMathlib.Mathlib.Topology.Instances.EReal.Lemmas
+public import WellDefinedMathlib.Mathlib.Order.OrderIsoNat
+public import WellDefinedMathlib.Mathlib.RingTheory.Multiplicity
+public import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
+public import WellDefinedMathlib.Mathlib.Topology.MetricSpace.Bounded
 public import WellDefinedMathlib.Mathlib.Topology.OpenPartialHomeomorph.Defs
 public import WellDefinedMathlib.Mathlib.Topology.UniformSpace.Completion
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecificLimits.Normed`
 
-Mirror of `Mathlib.Analysis.SpecificLimits.Normed` (see `scripts/mirror.py`). The imports and
-the `--|` lines (a checklist of the declarations of `Mathlib.Analysis.SpecificLimits.Normed`) are
-generated; everything else is edited by hand. A tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Analysis.SpecificLimits.Normed` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def Units.oneSub.{u_4} {R : Type u_4} [NormedRing R] [HasSummableGeomSeries R] (t : R)
---|    (h : ‖t‖ < 1) : Rˣ
---|   In a normed ring with summable geometric series, a perturbation of `1` by an element `t` of
---|   distance less than `1` from `1` is a unit.  Here we construct its `Units` structure.
--- total
 
 /-! ## Tags of operations not declared in this module -/
 

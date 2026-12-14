@@ -2,26 +2,21 @@ module
 
 public import Mathlib.Data.Int.ConditionallyCompleteOrder
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.Group.Equiv.Defs
 public import WellDefinedMathlib.Mathlib.Data.Nat.Find
-public import WellDefinedMathlib.Mathlib.Logic.Embedding.Basic
-public import WellDefinedMathlib.Mathlib.Order.SetNotation
-public import WellDefinedMathlib.Mathlib.Order.SymmDiff
+public import WellDefinedMathlib.Mathlib.Data.Set.Operations
+public import WellDefinedMathlib.Mathlib.Logic.Function.Iterate
 
 /-!
 # Well-definedness tags for `Mathlib.Data.Int.ConditionallyCompleteOrder`
 
-Mirror of `Mathlib.Data.Int.ConditionallyCompleteOrder` (see `scripts/mirror.py`). The imports and
-the `--|` lines (a checklist of the declarations of `Mathlib.Data.Int.ConditionallyCompleteOrder`)
-are generated; everything else is edited by hand. A tag goes below the checklist entry of its
-head.
+The tags that can first be stated in `Mathlib.Data.Int.ConditionallyCompleteOrder` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| instance Int.instConditionallyCompleteLinearOrder : ConditionallyCompleteLinearOrder ℤ
 
 /-! ## Tags of operations not declared in this module -/
 

@@ -2,22 +2,17 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.Algebra.MonoidAlgebra.Defs
 public import WellDefinedMathlib.Mathlib.Analysis.Complex.Trigonometric
 public import WellDefinedMathlib.Mathlib.Analysis.SpecificLimits.Normed
-public import WellDefinedMathlib.Mathlib.Data.Matrix.Basis
 public import WellDefinedMathlib.Mathlib.Data.Nat.Factorization.Defs
-public import WellDefinedMathlib.Mathlib.GroupTheory.FreeGroup.Basic
 public import WellDefinedMathlib.Mathlib.GroupTheory.OrderOfElement
-public import WellDefinedMathlib.Mathlib.LinearAlgebra.Basis.Fin
 
 /-!
 # Well-definedness tags for `Mathlib.Analysis.SpecialFunctions.Log.Basic`
 
-Mirror of `Mathlib.Analysis.SpecialFunctions.Log.Basic` (see `scripts/mirror.py`). The imports
-and the `--|` lines (a checklist of the declarations of
-`Mathlib.Analysis.SpecialFunctions.Log.Basic`) are generated; everything else is edited by hand. A
-tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.Analysis.SpecialFunctions.Log.Basic` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
@@ -30,9 +25,5 @@ open WellDefined
 --|   the formula `log (x * y) = log x + log y` for all nonzero `x` and `y`, and the derivative of
 --|   `log` is `1/x` away from `0`.
 declare_well_defined (x : ℝ) : Real.log x if 0 < x
-
---| def Real.expPartialHomeomorph : OpenPartialHomeomorph ℝ ℝ
---|   `Real.exp` as an `OpenPartialHomeomorph` with `source = univ` and `target = {z | 0 < z}`.
--- total
 
 /-! ## Tags of operations not declared in this module -/

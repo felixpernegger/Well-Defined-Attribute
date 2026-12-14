@@ -3,33 +3,24 @@ module
 public import Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic
 import all Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic
 public import WellDefinedMathlib.Core
-public import WellDefinedMathlib.Mathlib.AlgebraicGeometry.Scheme
+public import WellDefinedMathlib.Mathlib.Algebra.Module.SpanRank
 public import WellDefinedMathlib.Mathlib.Basic.NNReal.Defs
+public import WellDefinedMathlib.Mathlib.Data.Finset.Density
 public import WellDefinedMathlib.Mathlib.FieldTheory.Minpoly.Basic
 public import WellDefinedMathlib.Mathlib.LinearAlgebra.Determinant
-public import WellDefinedMathlib.Mathlib.RingTheory.Ideal.Height
-public import WellDefinedMathlib.Mathlib.RingTheory.PowerSeries.Basic
 public import WellDefinedMathlib.Mathlib.Topology.Algebra.InfiniteSum.Defs
 
 /-!
 # Well-definedness tags for `Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic`
 
-Mirror of `Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic` (see `scripts/mirror.py`). The imports
-and the `--|` lines (a checklist of the declarations of
-`Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic`) are generated; everything else is edited by hand. A
-tag goes below the checklist entry of its head.
+The tags that can first be stated in `Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic` (see
+`scripts/mirror.py`). The imports and the `--|` lines (the signature and the docstring of the
+declaration tagged below them) are generated; everything else is written by hand.
 -/
 
 @[expose] public section
 
 open WellDefined
-
---| def AlgebraicGeometry.Scheme.ordHom.{u} {X : AlgebraicGeometry.Scheme}
---|    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] (z : ↥X)
---|    (hz : Order.coheight z = 1) : ↑X.functionField →*₀ WithZero (Multiplicative ℤ)
---|   Order of vanishing on a locally Noetherian integral scheme as a monoid with zero hom to `ℤᵐ⁰`.
--- The proof argument guards `coheight z = 1`; `0 ↦ 0` in `ℤᵐ⁰` is honest.
--- total
 
 --| def AlgebraicGeometry.Scheme.ord.{u} {X : AlgebraicGeometry.Scheme}
 --|    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]

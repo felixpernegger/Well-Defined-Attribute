@@ -20,8 +20,9 @@ conventions, discharger gaps), to revisit across all libraries.
 
 A questionable tag gets a comment in its mirror module that starts with `-- Questionable:`, and
 an entry in the file of its library. `python3 scripts/mirror.py check` reports every
-`-- Questionable` comment whose declaration (in backticks) has no entry. Comments outside a
-checklist entry need an entry that names the mirror file. Older comments that predate this folder
+`-- Questionable` comment whose declaration (in backticks) has no entry. A comment that is not
+below the `--|` lines of a declaration needs an entry that names the mirror file. Older comments
+that predate this folder
 say "questionable" or "restrictive choice" elsewhere in the text. They are listed here too, but
 `check` does not enforce them.
 
